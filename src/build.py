@@ -3,10 +3,14 @@
 
 Usage: python3 build.py OUT_DIR
 """
+import hashlib as _h
 import json
 import os
 import shutil
 import sys
+
+_STATIC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "static")
+ASSET_V = _h.sha1(b"".join(open(os.path.join(_STATIC, f), "rb").read() for f in ("styles.css", "app.js"))).hexdigest()[:8]
 from html import escape
 
 SITE = {
@@ -338,7 +342,7 @@ def head(t, title, desc, path, alt_path, extra_ld=()):
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/styles.css?v={ASSET_V}">
 {ld(business_ld())}{lds}
 </head>
 <body>
@@ -428,7 +432,7 @@ def footer(t):
   </div>
 </footer>
 {sticky(t)}
-<script src="/app.js" defer></script>
+<script src="/app.js?v={ASSET_V}" defer></script>
 </body>
 </html>
 """
