@@ -184,6 +184,8 @@ T = {
         "areas_h": "Where we work",
         "areas_p": f"Within 50 miles of {SITE['base_city']}: Broward, Miami-Dade and south Palm Beach.",
         "promise_h": "How we work in your home",
+        "guarantee_h": "Our come-back promise",
+        "guarantee_p": "If anything we did is not right within 30 days, we come back and make it right at no charge. No arguing, no extra trip fee.",
         "promise": ["Price agreed in writing before we start", "We text when we are on the way, and we are on time", "Shoe covers on, floors and elevator protected", "The same two people every visit, so you know who is in your home", "Packaging taken away, everything wiped down", "Before and after photos sent to you or your manager", "Pay by card, Zelle or cash after the job"],
         "insured": "Insured. Certificate of insurance (COI) for your building on request.",
         "reviews_h": "Reviews",
@@ -239,6 +241,8 @@ T = {
         "areas_h": "Где работаем",
         "areas_p": f"В радиусе 50 миль от {SITE['base_city']}: Broward, Miami-Dade и юг Palm Beach.",
         "promise_h": "Как мы работаем у вас дома",
+        "guarantee_h": "Обещание вернуться",
+        "guarantee_p": "Если в течение 30 дней что-то из сделанного нами не так, вернёмся и исправим бесплатно. Без споров и без платы за выезд.",
         "promise": ["Цена письменно до начала работ", "Пишем, когда выезжаем, и приезжаем вовремя", "Бахилы, защита пола и лифта", "Каждый раз одни и те же двое, вы знаете, кто у вас дома", "Упаковку забираем, всё протираем", "Фото до и после вам или вашему управляющему", "Оплата картой, Zelle или наличными после работы"],
         "insured": "Застрахованы. Сертификат страховки (COI) для вашего здания по запросу.",
         "reviews_h": "Отзывы",
@@ -360,9 +364,9 @@ def head(t, title, desc, path, alt_path, extra_ld=()):
 <meta property="og:title" content="{escape(title)}">
 <meta property="og:description" content="{escape(desc)}">
 <meta property="og:url" content="{SITE['domain']}{path}">
-<meta name="theme-color" content="#15181c">
+<meta name="theme-color" content="#14201f">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Fraunces:opsz,wght@9..144,400..600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/styles.css?v={ASSET_V}">
 {ld(business_ld())}{lds}
@@ -387,38 +391,34 @@ def logo():
     return MARK + '<span class="word"><span class="w1">Double Duty</span><span class="w2">Crew</span></span>'
 
 
-HERO_ART = """<svg class="art" viewBox="0 0 520 480" role="img" aria-label="Illustration: two crew members built from the brand's two stripes, one carrying a box, one mounting a TV">
-<defs><clipPath id="artclip"><rect width="520" height="480" rx="28"/></clipPath></defs><g clip-path="url(#artclip)">
-<rect width="520" height="480" fill="var(--teal)"/>
-<polygon points="330,0 400,0 170,480 100,480" fill="#fff" opacity=".05"/>
-<rect x="0" y="392" width="520" height="88" fill="#174a46"/><rect x="0" y="386" width="520" height="7" fill="#0f3532"/>
-<g><rect x="250" y="40" width="230" height="132" rx="9" fill="#15181c"/><rect x="259" y="49" width="212" height="114" rx="4" fill="#253038"/>
-<polygon class="shine" points="259,49 340,49 280,163 259,163" fill="#fff" opacity=".07"/><circle cx="470" cy="166" r="2.5" fill="var(--coral)"/></g>
-<g class="crew-b">
- <rect x="318" y="300" width="22" height="88" rx="6" fill="#0e1114"/><rect x="352" y="300" width="22" height="88" rx="6" fill="#0e1114"/>
- <rect x="312" y="380" width="34" height="12" rx="5" fill="#0e1114"/><rect x="348" y="380" width="34" height="12" rx="5" fill="#0e1114"/>
- <g class="bob-b"><polygon points="322,190 392,190 372,312 302,312" fill="var(--ink)"/>
- <polygon points="356,190 376,190 356,312 336,312" fill="#fff" opacity=".08"/>
- <g class="arm"><path d="M380 206 L412 168 L420 176 L392 216 Z" fill="var(--ink)"/>
- <g transform="translate(398 140) rotate(-35)"><rect x="0" y="0" width="54" height="20" rx="6" fill="var(--coral)"/><g class="bit"><rect x="54" y="7" width="22" height="6" rx="2" fill="#b9c2c9"/><rect x="60" y="7" width="3" height="6" fill="#8c979f"/><rect x="68" y="7" width="3" height="6" fill="#8c979f"/></g><rect x="14" y="20" width="14" height="24" rx="3" fill="#0e1114"/></g>
- <g class="sparks"><circle cx="466" cy="104" r="3" fill="#ffd27a"/><circle cx="474" cy="96" r="2" fill="#fff"/><circle cx="460" cy="92" r="2.2" fill="#ffd27a"/></g></g>
- <circle cx="358" cy="164" r="24" fill="#e7b58e"/>
- <path d="M334 160 Q336 134 360 134 Q384 134 384 156 L392 160 L334 160 Z" fill="var(--coral)"/>
- <circle class="eye" cx="366" cy="168" r="2.6" fill="#15181c"/><path d="M360 178 q6 4 12 0" stroke="#15181c" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>
+HERO_ART = """<svg class="art" viewBox="0 0 520 600" role="img" aria-label="Illustration: an oceanfront condo living room with a mounted TV and a leveled shelf">
+<defs><clipPath id="artclip"><rect width="520" height="600" rx="6"/></clipPath>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe0dc"/><stop offset="1" stop-color="#eef0e8"/></linearGradient>
+<linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f6f6a"/><stop offset="1" stop-color="#1d4c49"/></linearGradient></defs>
+<g clip-path="url(#artclip)">
+<rect width="520" height="600" fill="#ece5d9"/>
+<g><rect x="40" y="56" width="300" height="330" fill="url(#sky)"/>
+ <circle class="sun" cx="250" cy="236" r="30" fill="#f3d9b8"/>
+ <rect x="40" y="250" width="300" height="136" fill="url(#sea)"/>
+ <g class="waves" stroke="#ffffff" stroke-opacity=".35" stroke-width="2" fill="none" stroke-linecap="round">
+  <path d="M60 280 q12 -5 24 0 t24 0"/><path d="M180 300 q12 -5 24 0 t24 0"/><path d="M110 330 q12 -5 24 0 t24 0"/><path d="M250 352 q12 -5 24 0 t24 0"/></g>
+ <rect x="40" y="56" width="300" height="330" fill="none" stroke="#14201f" stroke-width="10"/>
+ <rect x="186" y="56" width="8" height="330" fill="#14201f"/>
 </g>
-<g class="crew-a">
- <rect x="118" y="300" width="22" height="88" rx="6" fill="#0e1114"/><rect x="152" y="300" width="22" height="88" rx="6" fill="#0e1114"/>
- <rect x="112" y="380" width="34" height="12" rx="5" fill="#0e1114"/><rect x="148" y="380" width="34" height="12" rx="5" fill="#0e1114"/>
- <g class="bob-a"><polygon points="122,190 192,190 172,312 102,312" fill="var(--coral)"/>
- <polygon points="156,190 176,190 156,312 136,312" fill="#fff" opacity=".14"/>
- <rect x="70" y="222" width="132" height="84" rx="4" fill="#d8b98f"/><rect x="70" y="222" width="132" height="14" fill="#c9a679"/><rect x="126" y="222" width="20" height="84" fill="#e8d2ae"/>
- <path d="M90 268 l9 -11 l9 11 M99 257 v26" stroke="#8a6a44" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
- <rect x="62" y="252" width="20" height="16" rx="8" fill="#e7b58e"/><rect x="190" y="252" width="20" height="16" rx="8" fill="#e7b58e"/>
- <circle cx="158" cy="164" r="24" fill="#e2a77e"/>
- <path d="M134 160 Q136 134 160 134 Q184 134 184 156 L192 160 L134 160 Z" fill="var(--ink)"/>
- <circle class="eye" cx="150" cy="168" r="2.6" fill="#15181c"/><path d="M146 178 q6 4 12 0" stroke="#15181c" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>
-</g>
-<g transform="translate(222 420)"><g class="floor-mark"><polygon points="0,30 12,0 26,0 14,30" fill="var(--coral)"/><polygon points="20,30 32,0 46,0 34,30" fill="#0e1114"/></g></g>
+<rect x="0" y="420" width="520" height="180" fill="#d9cfbf"/><rect x="0" y="416" width="520" height="6" fill="#c9bda9"/>
+<g><rect x="372" y="120" width="128" height="76" rx="3" fill="#14201f"/><rect x="377" y="125" width="118" height="66" fill="#26343a"/>
+ <polygon class="shine" points="377,125 420,125 392,191 377,191" fill="#fff" opacity=".07"/></g>
+<g><rect x="372" y="262" width="128" height="7" fill="#14201f"/>
+ <rect x="410" y="252" width="44" height="10" rx="2" fill="#c8553d"/><rect x="426" y="254" width="12" height="6" rx="3" fill="#f6e7b8"/>
+ <rect x="384" y="236" width="10" height="26" fill="#efe9df"/><rect x="396" y="242" width="7" height="20" fill="#14201f"/>
+ <rect x="472" y="240" width="16" height="22" rx="2" fill="#efe9df"/></g>
+<g><rect x="356" y="350" width="150" height="70" rx="3" fill="#14201f"/><rect x="366" y="362" width="62" height="46" fill="#1f2c2b"/><rect x="434" y="362" width="62" height="46" fill="#1f2c2b"/>
+ <rect x="364" y="420" width="6" height="16" fill="#14201f"/><rect x="492" y="420" width="6" height="16" fill="#14201f"/></g>
+<g class="leaf"><rect x="70" y="440" width="48" height="58" rx="4" fill="#c8553d"/>
+ <path d="M94 440 C74 400 60 392 52 372 C80 384 92 404 94 440 Z" fill="#2f6f6a"/>
+ <path d="M94 440 C104 396 124 384 140 370 C130 400 112 418 94 440 Z" fill="#3d8079"/>
+ <path d="M94 440 C92 410 96 380 98 352 C106 384 102 414 94 440 Z" fill="#245a56"/></g>
+<g transform="translate(196 520)"><polygon points="0,30 12,0 26,0 14,30" fill="#c8553d"/><polygon points="20,30 32,0 46,0 34,30" fill="#14201f"/></g>
 </g>
 </svg>"""
 
@@ -495,14 +495,14 @@ def home(lang):
     cities = "".join(f"<li>{escape(c)}</li>" for c in CITIES)
     prof = "".join(f'<a class="chip" href="{u}" rel="noopener">{n}</a>' for n, u in profiles())
     chips = "".join(f'<button type="button" class="tchip">{escape(c)}</button>' for c in t["ask_chips"])
-    slogan = "".join(f'<span class="splate s{i % 3}">{escape(w)}</span>' for i, w in enumerate(t["slogan"]))
+    slogan = "".join(f'<span class="sw">{escape(w)}</span>' for w in t["slogan"])
     condo = "".join(f'<div class="cbox"><b>{escape(a)}</b><span>{escape(b)}</span></div>' for a, b in t["condo"])
     html = head(t, t["title"], t["desc"], path, alt, [faq_ld(t["faq"])])
     html += f"""<main>
 <section class="hero">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <p class="plates"><span class="plate p1">{escape(t['plates'][0])}</span><span class="plate p2">{escape(t['plates'][1])}</span></p>
+      <p class="kicker">{MARK}<span>{escape(t['plates'][0])} {escape(t['plates'][1])}</span></p>
       <h1>{escape(t['ask_h'])}</h1>
       <p class="lead">{escape(t['ask_p'])}</p>
       <form id="ask" class="ask" data-phone="{SITE['phone_e164']}" data-email="{SITE['email']}" data-hi="{escape(t['msg_hi'])}">
@@ -529,6 +529,7 @@ def home(lang):
   <div><h2>{t['promise_h']}</h2><ul class="ticks">{promise}</ul></div>
   <div><h2>{t['dont_h']}</h2><ul class="crosses">{dont}</ul></div>
 </div></section>
+<section class="sec guarantee" data-reveal><div class="wrap narrow g-in">{MARK}<div><h2>{escape(t['guarantee_h'])}</h2><p>{escape(t['guarantee_p'])}</p></div></div></section>
 <section class="sec condo" data-reveal><div class="wrap"><h2>{escape(t['condo_h'])}</h2><p class="lead">{escape(t['condo_p'])}</p><div class="condo-grid">{condo}</div></div></section>
 <section class="sec areas"><div class="wrap"><h2>{t['areas_h']}</h2><p>{escape(t['areas_p'])}</p><ul class="cities">{cities}</ul></div></section>
 <section class="sec"><div class="wrap narrow"><h2>{t['reviews_h']}</h2><p>{escape(t['reviews_p'])}</p><p class="chips">{prof}</p></div></section>
