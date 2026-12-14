@@ -158,6 +158,17 @@ SERVICES = [
 
 T = {
     "en": {
+        "ask_h": "What needs fixing?",
+        "ask_p": "Tap a job or type your own. We text back a price, usually within an hour.",
+        "ask_ph": "e.g. assemble a crib and mount a 65\" TV",
+        "ask_btn": "Text it to us",
+        "ask_chips": ["Assemble furniture", "Mount a TV", "Hang shelves, art or mirrors", "Carry something heavy", "Small repair", "Snowbird setup"],
+        "plates": ["Two pros.", "One call."],
+        "from_line": f"From ${R1}/hour · TV from $119 · often same or next day",
+        "slogan": ["Assembled.", "Mounted.", "Carried.", "Fixed."],
+        "condo_h": "Made for South Florida condos",
+        "condo_p": "Our home turf is the condo towers from Hallandale Beach to Sunny Isles and Aventura. We work the way your building wants.",
+        "condo": [("Building rules first", "Service elevator, loading hours and quiet hours: we book and follow them."), ("Floors and halls protected", "Covers down before tools out. Packaging leaves with us."), ("Snowbird open and close", "We get the unit ready before you fly in and check it when you leave, with photos."), ("Not in Florida yet?", "Leave our name at the front desk. You get a photo of every step.")],
         "lang": "en", "home": "/", "other": "/ru/", "other_label": "Русский",
         "title": f"Handyman in {SITE['base_city']}, FL — two-person crew | {SITE['name']}",
         "desc": f"Two-person handyman crew in {SITE['base_city']}, Aventura, Sunny Isles and Hollywood, FL. Furniture assembly, TV mounting, heavy lifting, small repairs. ${R1}/hour, upfront prices. Text a photo: {SITE['phone_display']}.",
@@ -202,6 +213,17 @@ T = {
         "review_none": "Our review links are being set up. Text us and we'll send the direct link.",
     },
     "ru": {
+        "ask_h": "Что нужно сделать?",
+        "ask_p": "Нажмите на задачу или напишите свою. Ответим ценой, обычно в течение часа.",
+        "ask_ph": "например, собрать кроватку и повесить ТВ 65\"",
+        "ask_btn": "Отправить нам",
+        "ask_chips": ["Собрать мебель", "Повесить ТВ", "Полки, картины, зеркала", "Занести тяжёлое", "Мелкий ремонт", "Подготовить квартиру к сезону"],
+        "plates": ["Двое мастеров.", "Один звонок."],
+        "from_line": f"От ${R1}/час · ТВ от $119 · часто в тот же или на следующий день",
+        "slogan": ["Собрали.", "Повесили.", "Занесли.", "Починили."],
+        "condo_h": "Для кондо Южной Флориды",
+        "condo_p": "Наш район: кондо-башни от Hallandale Beach до Sunny Isles и Aventura. Работаем по правилам вашего здания.",
+        "condo": [("Сначала правила здания", "Грузовой лифт, часы для работ и тишины: бронируем и соблюдаем."), ("Пол и коридоры под защитой", "Сначала укрытие, потом инструмент. Упаковку забираем."), ("Открыть и закрыть сезон", "Подготовим квартиру к вашему прилёту и проверим при отъезде, с фото."), ("Вы ещё не во Флориде?", "Оставьте наше имя на ресепшене. Пришлём фото каждого шага.")],
         "lang": "ru", "home": "/ru/", "other": "/", "other_label": "English",
         "title": f"Мастер на час в {SITE['base_city']} и Авентуре — бригада из двух | {SITE['name']}",
         "desc": f"Бригада из двух мастеров в Hallandale Beach, Aventura, Sunny Isles, Hollywood. Сборка мебели, монтаж ТВ, тяжёлое, мелкий ремонт. ${R1}/час, цена заранее. Говорим по-русски. {SITE['phone_display']}.",
@@ -365,49 +387,37 @@ def logo():
     return MARK + '<span class="word"><span class="w1">Double Duty</span><span class="w2">Crew</span></span>'
 
 
-HERO_ART = """<svg class="art" viewBox="0 0 520 460" role="img" aria-label="Illustration: a mounted TV, a leveled shelf, a flat-pack box and a drill">
-<defs><clipPath id="artclip"><rect width="520" height="460" rx="28"/></clipPath></defs><g clip-path="url(#artclip)">
-<rect x="0" y="0" width="520" height="460" fill="var(--teal)"/>
-<polygon points="300,0 380,0 140,460 60,460" fill="#ffffff" opacity=".06"/>
-<polygon points="400,0 480,0 240,460 160,460" fill="#ffffff" opacity=".06"/>
-<rect x="0" y="372" width="520" height="88" fill="#174a46"/>
-<rect x="0" y="366" width="520" height="8" fill="#0f3532"/>
-<g>
- <rect x="236" y="148" width="48" height="18" rx="3" fill="#0e1114"/>
- <rect x="120" y="44" width="280" height="160" rx="10" fill="#15181c"/>
- <rect x="130" y="54" width="260" height="140" rx="4" fill="#253038"/>
- <polygon points="130,54 230,54 150,194 130,194" fill="#ffffff" opacity=".07"/>
- <circle cx="390" cy="198" r="2.5" fill="var(--coral)"/>
+HERO_ART = """<svg class="art" viewBox="0 0 520 480" role="img" aria-label="Illustration: two crew members built from the brand's two stripes, one carrying a box, one mounting a TV">
+<defs><clipPath id="artclip"><rect width="520" height="480" rx="28"/></clipPath></defs><g clip-path="url(#artclip)">
+<rect width="520" height="480" fill="var(--teal)"/>
+<polygon points="330,0 400,0 170,480 100,480" fill="#fff" opacity=".05"/>
+<rect x="0" y="392" width="520" height="88" fill="#174a46"/><rect x="0" y="386" width="520" height="7" fill="#0f3532"/>
+<g><rect x="250" y="40" width="230" height="132" rx="9" fill="#15181c"/><rect x="259" y="49" width="212" height="114" rx="4" fill="#253038"/>
+<polygon points="259,49 340,49 280,163 259,163" fill="#fff" opacity=".07"/><circle cx="470" cy="166" r="2.5" fill="var(--coral)"/></g>
+<g class="crew-b">
+ <rect x="318" y="300" width="22" height="88" rx="6" fill="#0e1114"/><rect x="352" y="300" width="22" height="88" rx="6" fill="#0e1114"/>
+ <rect x="312" y="380" width="34" height="12" rx="5" fill="#0e1114"/><rect x="348" y="380" width="34" height="12" rx="5" fill="#0e1114"/>
+ <polygon points="322,190 392,190 372,312 302,312" fill="var(--ink)"/>
+ <polygon points="356,190 376,190 356,312 336,312" fill="#fff" opacity=".08"/>
+ <path d="M380 206 L412 168 L420 176 L392 216 Z" fill="var(--ink)"/>
+ <g transform="translate(398 140) rotate(-35)"><rect x="0" y="0" width="54" height="20" rx="6" fill="var(--coral)"/><rect x="54" y="7" width="22" height="6" rx="2" fill="#b9c2c9"/><rect x="14" y="20" width="14" height="24" rx="3" fill="#0e1114"/></g>
+ <circle cx="358" cy="164" r="24" fill="#e7b58e"/>
+ <path d="M334 160 Q336 134 360 134 Q384 134 384 156 L392 160 L334 160 Z" fill="var(--coral)"/>
+ <circle cx="366" cy="168" r="2.6" fill="#15181c"/><path d="M360 178 q6 4 12 0" stroke="#15181c" stroke-width="2.4" fill="none" stroke-linecap="round"/>
 </g>
-<path d="M260 204 V250" stroke="#0e1114" stroke-width="5" stroke-dasharray="2 6" stroke-linecap="round"/>
-<g>
- <rect x="150" y="252" width="220" height="14" rx="3" fill="var(--sand)"/>
- <rect x="168" y="266" width="10" height="20" fill="#cfc3b3"/><rect x="342" y="266" width="10" height="20" fill="#cfc3b3"/>
- <rect x="196" y="230" width="128" height="22" rx="5" fill="var(--coral)"/>
- <rect x="236" y="235" width="48" height="12" rx="6" fill="#ffe9a8"/>
- <circle cx="260" cy="241" r="4" fill="#7fbf6a"/>
- <rect x="182" y="220" width="16" height="32" rx="2" fill="#e9dfd2"/><rect x="200" y="214" width="12" height="38" rx="2" fill="#15181c"/>
- <rect x="330" y="222" width="22" height="30" rx="3" fill="#e9dfd2"/>
+<g class="crew-a">
+ <rect x="118" y="300" width="22" height="88" rx="6" fill="#0e1114"/><rect x="152" y="300" width="22" height="88" rx="6" fill="#0e1114"/>
+ <rect x="112" y="380" width="34" height="12" rx="5" fill="#0e1114"/><rect x="148" y="380" width="34" height="12" rx="5" fill="#0e1114"/>
+ <polygon points="122,190 192,190 172,312 102,312" fill="var(--coral)"/>
+ <polygon points="156,190 176,190 156,312 136,312" fill="#fff" opacity=".14"/>
+ <rect x="70" y="222" width="132" height="84" rx="4" fill="#d8b98f"/><rect x="70" y="222" width="132" height="14" fill="#c9a679"/><rect x="126" y="222" width="20" height="84" fill="#e8d2ae"/>
+ <path d="M90 268 l9 -11 l9 11 M99 257 v26" stroke="#8a6a44" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+ <rect x="62" y="252" width="20" height="16" rx="8" fill="#e7b58e"/><rect x="190" y="252" width="20" height="16" rx="8" fill="#e7b58e"/>
+ <circle cx="158" cy="164" r="24" fill="#e2a77e"/>
+ <path d="M134 160 Q136 134 160 134 Q184 134 184 156 L192 160 L134 160 Z" fill="var(--ink)"/>
+ <circle cx="150" cy="168" r="2.6" fill="#15181c"/><path d="M146 178 q6 4 12 0" stroke="#15181c" stroke-width="2.4" fill="none" stroke-linecap="round"/>
 </g>
-<g>
- <rect x="56" y="292" width="178" height="96" rx="4" fill="#d8b98f"/>
- <rect x="56" y="292" width="178" height="16" fill="#c9a679"/>
- <rect x="134" y="292" width="22" height="96" fill="#e8d2ae"/>
- <path d="M80 340 l10 -12 l10 12 M90 328 v28" stroke="#8a6a44" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
- <path d="M180 340 l10 -12 l10 12 M190 328 v28" stroke="#8a6a44" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-</g>
-<g transform="translate(318 300)">
- <rect x="0" y="0" width="120" height="40" rx="12" fill="var(--coral)"/>
- <rect x="120" y="14" width="44" height="12" rx="3" fill="#b9c2c9"/>
- <rect x="164" y="18" width="20" height="4" rx="2" fill="#8c979f"/>
- <path d="M40 40 L30 90 Q29 98 37 98 H62 Q70 98 68 90 L74 40 Z" fill="#15181c"/>
- <rect x="26" y="98" width="52" height="16" rx="4" fill="#15181c"/>
- <rect x="10" y="10" width="40" height="20" rx="6" fill="#ffffff" opacity=".18"/>
-</g>
-<g transform="translate(400 70) rotate(18)">
- <rect x="0" y="0" width="70" height="12" rx="6" fill="var(--sand)"/>
- <rect x="62" y="-6" width="16" height="24" rx="3" fill="#b9c2c9"/>
-</g>
+<g transform="translate(222 420)"><polygon points="0,30 12,0 26,0 14,30" fill="var(--coral)"/><polygon points="20,30 32,0 46,0 34,30" fill="#0e1114"/></g>
 </g>
 </svg>"""
 
@@ -483,18 +493,22 @@ def home(lang):
     dont = "".join(f"<li>{escape(p)}</li>" for p in t["dont"])
     cities = "".join(f"<li>{escape(c)}</li>" for c in CITIES)
     prof = "".join(f'<a class="chip" href="{u}" rel="noopener">{n}</a>' for n, u in profiles())
+    chips = "".join(f'<button type="button" class="tchip">{escape(c)}</button>' for c in t["ask_chips"])
+    slogan = "".join(f'<span class="splate s{i % 3}">{escape(w)}</span>' for i, w in enumerate(t["slogan"]))
+    condo = "".join(f'<div class="cbox"><b>{escape(a)}</b><span>{escape(b)}</span></div>' for a, b in t["condo"])
     html = head(t, t["title"], t["desc"], path, alt, [faq_ld(t["faq"])])
     html += f"""<main>
 <section class="hero">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <p class="eyebrow">{escape(t['tagline'])}</p>
-      <h1>{escape(t['hero_h'])}</h1>
-      <p class="lead">{escape(t['hero_p'])}</p>
-      <div class="cta">
-        <a class="btn btn-accent" href="{sms_href()}">{t['text_btn']}</a>
-        <a class="btn btn-line" href="#quote">{t['quote_btn']}</a>
-      </div>
+      <p class="plates"><span class="plate p1">{escape(t['plates'][0])}</span><span class="plate p2">{escape(t['plates'][1])}</span></p>
+      <h1>{escape(t['ask_h'])}</h1>
+      <p class="lead">{escape(t['ask_p'])}</p>
+      <form id="ask" class="ask" data-phone="{SITE['phone_e164']}" data-email="{SITE['email']}" data-hi="{escape(t['msg_hi'])}">
+        <div class="ask-row"><input name="job" maxlength="300" placeholder="{escape(t['ask_ph'])}" aria-label="{escape(t['ask_h'])}"><button class="btn btn-accent" type="submit">{escape(t['ask_btn'])}</button></div>
+        <div class="ask-chips">{chips}</div>
+      </form>
+      <p class="from">{escape(t['from_line'])}</p>
     </div>
     <div class="hero-art">{HERO_ART}</div>
   </div>
@@ -507,12 +521,14 @@ def home(lang):
     <div><b>50 mi</b><span>{escape(SITE['base_city'])}</span></div>
   </div>
 </section>
+<section class="slogan" aria-label="{escape(' '.join(t['slogan']))}"><div class="wrap slogan-in">{slogan}</div></section>
 <section class="sec" id="services"><div class="wrap"><h2>{t['services_h']}</h2><div class="cards">{cards}</div></div></section>
 <section class="sec alt"><div class="wrap"><h2>{t['how_h']}</h2><ol class="how">{how}</ol></div></section>
 <section class="sec"><div class="wrap two">
   <div><h2>{t['promise_h']}</h2><ul class="ticks">{promise}</ul></div>
   <div><h2>{t['dont_h']}</h2><ul class="crosses">{dont}</ul></div>
 </div></section>
+<section class="sec condo"><div class="wrap"><h2>{escape(t['condo_h'])}</h2><p class="lead">{escape(t['condo_p'])}</p><div class="condo-grid">{condo}</div></div></section>
 <section class="sec areas"><div class="wrap"><h2>{t['areas_h']}</h2><p>{escape(t['areas_p'])}</p><ul class="cities">{cities}</ul></div></section>
 <section class="sec"><div class="wrap narrow"><h2>{t['reviews_h']}</h2><p>{escape(t['reviews_p'])}</p><p class="chips">{prof}</p></div></section>
 {faq_html(t, t['faq'])}
