@@ -334,7 +334,9 @@ def head(t, title, desc, path, alt_path, extra_ld=()):
 <meta property="og:title" content="{escape(title)}">
 <meta property="og:description" content="{escape(desc)}">
 <meta property="og:url" content="{SITE['domain']}{path}">
-<meta name="theme-color" content="#0f2a44">
+<meta name="theme-color" content="#15181c">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/styles.css">
 {ld(business_ld())}{lds}
@@ -342,7 +344,7 @@ def head(t, title, desc, path, alt_path, extra_ld=()):
 <body>
 <header class="top">
   <div class="wrap top-in">
-    <a class="logo" href="{t['home']}"><span class="mark">DD</span><span>Double Duty <b>Crew</b></span></a>
+    <a class="logo" href="{t['home']}" aria-label="Double Duty Crew">{logo()}</a>
     <nav class="top-nav">
       <a href="{alt_path}" hreflang="{'ru' if lang == 'en' else 'en'}" class="lang">{t['other_label']}</a>
       <a class="btn btn-sm btn-ghost" href="tel:{SITE['phone_e164']}">{SITE['phone_display']}</a>
@@ -350,6 +352,60 @@ def head(t, title, desc, path, alt_path, extra_ld=()):
   </div>
 </header>
 """
+
+
+MARK = '<svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><polygon points="3,35 16,5 25,5 12,35" fill="var(--coral)"/><polygon points="16,35 29,5 38,5 25,35" fill="currentColor"/></svg>'
+
+
+def logo():
+    return MARK + '<span class="word"><span class="w1">Double Duty</span><span class="w2">Crew</span></span>'
+
+
+HERO_ART = """<svg class="art" viewBox="0 0 520 460" role="img" aria-label="Illustration: a mounted TV, a leveled shelf, a flat-pack box and a drill">
+<defs><clipPath id="artclip"><rect width="520" height="460" rx="28"/></clipPath></defs><g clip-path="url(#artclip)">
+<rect x="0" y="0" width="520" height="460" fill="var(--teal)"/>
+<polygon points="300,0 380,0 140,460 60,460" fill="#ffffff" opacity=".06"/>
+<polygon points="400,0 480,0 240,460 160,460" fill="#ffffff" opacity=".06"/>
+<rect x="0" y="372" width="520" height="88" fill="#174a46"/>
+<rect x="0" y="366" width="520" height="8" fill="#0f3532"/>
+<g>
+ <rect x="236" y="148" width="48" height="18" rx="3" fill="#0e1114"/>
+ <rect x="120" y="44" width="280" height="160" rx="10" fill="#15181c"/>
+ <rect x="130" y="54" width="260" height="140" rx="4" fill="#253038"/>
+ <polygon points="130,54 230,54 150,194 130,194" fill="#ffffff" opacity=".07"/>
+ <circle cx="390" cy="198" r="2.5" fill="var(--coral)"/>
+</g>
+<path d="M260 204 V250" stroke="#0e1114" stroke-width="5" stroke-dasharray="2 6" stroke-linecap="round"/>
+<g>
+ <rect x="150" y="252" width="220" height="14" rx="3" fill="var(--sand)"/>
+ <rect x="168" y="266" width="10" height="20" fill="#cfc3b3"/><rect x="342" y="266" width="10" height="20" fill="#cfc3b3"/>
+ <rect x="196" y="230" width="128" height="22" rx="5" fill="var(--coral)"/>
+ <rect x="236" y="235" width="48" height="12" rx="6" fill="#ffe9a8"/>
+ <circle cx="260" cy="241" r="4" fill="#7fbf6a"/>
+ <rect x="182" y="220" width="16" height="32" rx="2" fill="#e9dfd2"/><rect x="200" y="214" width="12" height="38" rx="2" fill="#15181c"/>
+ <rect x="330" y="222" width="22" height="30" rx="3" fill="#e9dfd2"/>
+</g>
+<g>
+ <rect x="56" y="292" width="178" height="96" rx="4" fill="#d8b98f"/>
+ <rect x="56" y="292" width="178" height="16" fill="#c9a679"/>
+ <rect x="134" y="292" width="22" height="96" fill="#e8d2ae"/>
+ <path d="M80 340 l10 -12 l10 12 M90 328 v28" stroke="#8a6a44" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M180 340 l10 -12 l10 12 M190 328 v28" stroke="#8a6a44" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(318 300)">
+ <rect x="0" y="0" width="120" height="40" rx="12" fill="var(--coral)"/>
+ <rect x="120" y="14" width="44" height="12" rx="3" fill="#b9c2c9"/>
+ <rect x="164" y="18" width="20" height="4" rx="2" fill="#8c979f"/>
+ <path d="M40 40 L30 90 Q29 98 37 98 H62 Q70 98 68 90 L74 40 Z" fill="#15181c"/>
+ <rect x="26" y="98" width="52" height="16" rx="4" fill="#15181c"/>
+ <rect x="10" y="10" width="40" height="20" rx="6" fill="#ffffff" opacity=".18"/>
+</g>
+<g transform="translate(400 70) rotate(18)">
+ <rect x="0" y="0" width="70" height="12" rx="6" fill="var(--sand)"/>
+ <rect x="62" y="-6" width="16" height="24" rx="3" fill="#b9c2c9"/>
+</g>
+</g>
+</svg>"""
 
 
 def sticky(t):
@@ -363,7 +419,8 @@ def footer(t):
     links = " · ".join(f'<a href="{u}" rel="noopener">{n}</a>' for n, u in profiles())
     return f"""<footer class="foot">
   <div class="wrap">
-    <p class="foot-name"><b>{SITE['name']}</b> — {escape(t['tagline'])}</p>
+    <p class="foot-logo">{logo()}</p>
+    <p class="foot-name">{escape(t['tagline'])}</p>
     <p>{escape(t['footer_area'])}<br><a href="tel:{SITE['phone_e164']}">{SITE['phone_display']}</a> · <a href="mailto:{SITE['email']}">{SITE['email']}</a></p>
     <p>{escape(SITE['hours_' + t['lang']])}</p>
     <p class="foot-links">{links}</p>
@@ -425,19 +482,25 @@ def home(lang):
     html = head(t, t["title"], t["desc"], path, alt, [faq_ld(t["faq"])])
     html += f"""<main>
 <section class="hero">
-  <div class="wrap">
-    <p class="eyebrow">{escape(t['tagline'])}</p>
-    <h1>{escape(t['hero_h'])}</h1>
-    <p class="lead">{escape(t['hero_p'])}</p>
-    <div class="cta">
-      <a class="btn btn-accent" href="{sms_href()}">{t['text_btn']}</a>
-      <a class="btn btn-light" href="#quote">{t['quote_btn']}</a>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">{escape(t['tagline'])}</p>
+      <h1>{escape(t['hero_h'])}</h1>
+      <p class="lead">{escape(t['hero_p'])}</p>
+      <div class="cta">
+        <a class="btn btn-accent" href="{sms_href()}">{t['text_btn']}</a>
+        <a class="btn btn-line" href="#quote">{t['quote_btn']}</a>
+      </div>
     </div>
-    <ul class="facts">
-      <li><b>${R1}</b>{t['per_hour']} · {t['min']}</li>
-      <li><b>EN · RU</b></li>
-      <li><b>50 mi</b> · {escape(SITE['base_city'])}</li>
-    </ul>
+    <div class="hero-art">{HERO_ART}</div>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap band-in">
+    <div><b>${R1}</b><span>{t['per_hour'].strip('/')} · {t['min']}</span></div>
+    <div><b>${R2}</b><span>{t['per_hour'].strip('/')} · {'two pros' if lang == 'en' else 'двое мастеров'}</span></div>
+    <div><b>EN · RU</b><span>{'we speak both' if lang == 'en' else 'говорим на обоих'}</span></div>
+    <div><b>50 mi</b><span>{escape(SITE['base_city'])}</span></div>
   </div>
 </section>
 <section class="sec" id="services"><div class="wrap"><h2>{t['services_h']}</h2><div class="cards">{cards}</div></div></section>
@@ -446,7 +509,7 @@ def home(lang):
   <div><h2>{t['promise_h']}</h2><ul class="ticks">{promise}</ul></div>
   <div><h2>{t['dont_h']}</h2><ul class="crosses">{dont}</ul></div>
 </div></section>
-<section class="sec alt"><div class="wrap"><h2>{t['areas_h']}</h2><p>{escape(t['areas_p'])}</p><ul class="cities">{cities}</ul></div></section>
+<section class="sec areas"><div class="wrap"><h2>{t['areas_h']}</h2><p>{escape(t['areas_p'])}</p><ul class="cities">{cities}</ul></div></section>
 <section class="sec"><div class="wrap narrow"><h2>{t['reviews_h']}</h2><p>{escape(t['reviews_p'])}</p><p class="chips">{prof}</p></div></section>
 {faq_html(t, t['faq'])}
 {form(t)}
