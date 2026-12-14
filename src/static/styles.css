@@ -243,3 +243,8 @@ form .btn-accent{background:var(--coral)}form .btn-accent:hover{background:var(-
 }
 @media(max-width:600px){.hero{padding:40px 0 56px}.hero h1{font-size:46px}.sec{padding:68px 0}.g-in{flex-direction:column;gap:14px}.sw:not(:last-child):after{margin-left:16px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+.langs{display:flex;gap:2px;border:1px solid var(--line);border-radius:999px;padding:3px}
+.langs .lang{border:0;padding:6px 10px;border-radius:999px;font:600 13px/1 var(--bf);letter-spacing:.06em;text-decoration:none;color:var(--muted)}
+.langs .lang.on{background:var(--ink);color:var(--sand)}
+.langs .lang:hover:not(.on){color:var(--ink)}
+@media(max-width:600px){.w2{display:none}.word{font-size:16px}.mark{width:30px;height:30px}.langs .lang{padding:6px 8px;font-size:12px}.sticky .btn{padding:0 14px}}

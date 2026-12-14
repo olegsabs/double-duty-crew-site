@@ -22,6 +22,7 @@ SITE = {
     "base_city": "Hallandale Beach",
     "region": "FL",
     "hours_en": "Every day, 8 am – 8 pm. Same-day visits when the schedule allows.",
+    "hours_uk": "Щодня, 8:00–20:00. Того ж дня, якщо є вікно.",
     "hours_ru": "Каждый день, 8:00–20:00. В тот же день, если есть окно.",
     "opening": "Mo-Su 08:00-20:00",
     # Fill in when known. Empty values are skipped everywhere.
@@ -159,7 +160,7 @@ SERVICES = [
 T = {
     "en": {
         "ask_h": "What needs fixing?",
-        "ask_p": "A two-person crew for oceanfront condos from Bal Harbour to Hallandale. English and Russian. Tap a job or type your own, we usually text back a price within the hour.",
+        "ask_p": "A two-person crew for oceanfront condos from Bal Harbour to Hallandale. English, Russian and Ukrainian. Tap a job or type your own, we usually text back a price within the hour.",
         "ask_ph": "e.g. assemble a crib and mount a 65\" TV",
         "ask_btn": "Text it to us",
         "ask_chips": ["Mount a TV", "Assemble furniture", "Hang art or mirrors", "Open my unit for the season", "Storm prep", "Small repair", "Heavy lifting"],
@@ -171,7 +172,7 @@ T = {
         "condo": [("Building rules first", "Service elevator, loading hours and quiet hours: we book and follow them."), ("Floors and halls protected", "Covers down before tools out. Packaging leaves with us."), ("Snowbird open and close", "We get the unit ready before you fly in and check it when you leave, with photos."), ("Not in Florida yet?", "Leave our name at the front desk. You get a photo of every step.")],
         "lang": "en", "home": "/", "other": "/ru/", "other_label": "Русский",
         "title": f"Condo handyman in Sunny Isles, Aventura, Bal Harbour & Hallandale | {SITE['name']}",
-        "desc": f"Two-person handyman crew for condo owners in Sunny Isles, Aventura, Bal Harbour and Hallandale Beach. TV mounting, assembly, snowbird open and close, storm prep. Upfront prices, photo reports, English and Russian. {SITE['phone_display']}.",
+        "desc": f"Two-person handyman crew for condo owners in Sunny Isles, Aventura, Bal Harbour and Hallandale Beach. TV mounting, assembly, snowbird open and close, storm prep. Upfront prices, photo reports, English, Russian and Ukrainian. {SITE['phone_display']}.",
         "tagline": "Two pros. One call. Every small job done right.",
         "hero_h": f"Handyman crew in {SITE['base_city']} that shows up and finishes",
         "hero_p": f"Furniture assembly, TV mounting, heavy lifting and small repairs across South Florida within 50 miles of {SITE['base_city']}. Clear hourly prices. Text us a photo, get a price.",
@@ -195,7 +196,7 @@ T = {
         "faq_h": "Questions",
         "faq": [
             ("How much does a handyman cost in Hallandale Beach?", f"${R1} per hour for one pro and ${R2} per hour for a two-person crew, with a {MH}-hour minimum. TV mounting starts at $149."),
-            ("Do you speak Russian?", "Yes. English and Russian."),
+            ("Do you speak Russian or Ukrainian?", "Yes. English, Russian and Ukrainian."),
             ("How fast can you come?", "Often the same or next day. Text us and we'll give you the nearest slot."),
             ("Which areas do you cover?", "Hallandale Beach, Aventura, Sunny Isles Beach, Hollywood, Dania Beach and the rest of Broward and north Miami-Dade, up to 50 miles."),
             ("How do I pay?", "Card, Zelle or cash, after the job is done."),
@@ -252,7 +253,7 @@ T = {
         "faq_h": "Вопросы",
         "faq": [
             ("Сколько стоит мастер на час в Hallandale Beach?", f"${R1} в час за одного мастера и ${R2} в час за бригаду из двух, минимум {MH} часа. Монтаж ТВ — от $149."),
-            ("Говорите по-русски?", "Да, по-русски и по-английски."),
+            ("Говорите по-русски?", "Да, по-русски, по-украински и по-английски."),
             ("Как быстро приедете?", "Часто в тот же или на следующий день. Напишите — назовём ближайшее окно."),
             ("Какие районы?", "Hallandale Beach, Aventura, Sunny Isles Beach, Hollywood, Dania Beach и остальной Broward и север Miami-Dade, до 50 миль."),
             ("Как оплатить?", "Картой, Zelle или наличными после работы."),
@@ -273,6 +274,27 @@ T = {
     },
 }
 
+LANGS = ("en", "ru", "uk")
+PREFIX = {"en": "", "ru": "/ru", "uk": "/uk"}
+LANG_LABEL = {"en": "EN", "ru": "RU", "uk": "UA"}
+
+
+def _fmt(x):
+    if isinstance(x, str):
+        return x.replace("{R1}", str(R1)).replace("{R2}", str(R2)).replace("{MH}", str(MH)).replace("{PHONE}", SITE["phone_display"]).replace("{CITY}", SITE["base_city"])
+    if isinstance(x, list):
+        return [tuple(_fmt(i)) if isinstance(i, list) else _fmt(i) for i in x]
+    if isinstance(x, dict):
+        return {k: _fmt(v) for k, v in x.items()}
+    return x
+
+
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "uk.json"), encoding="utf-8") as _f:
+    _UK = _fmt(json.load(_f))
+T["uk"] = _UK["T"]
+for _s in SERVICES:
+    _s["uk"] = _UK["S"][_s["slug"]]
+
 ICONS = {
     "box": '<path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/>',
     "tv": '<rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>',
@@ -292,7 +314,7 @@ def price_label(s, t):
 
 
 def svc_url(lang, slug):
-    return ("/ru" if lang == "ru" else "") + f"/services/{slug}/"
+    return PREFIX[lang] + f"/services/{slug}/"
 
 
 def profiles():
@@ -326,7 +348,7 @@ def business_ld():
         "telephone": SITE["phone_e164"],
         "email": SITE["email"],
         "priceRange": "$$",
-        "knowsLanguage": ["en", "ru"],
+        "knowsLanguage": ["en", "ru", "uk"],
         "address": {"@type": "PostalAddress", "addressLocality": SITE["base_city"], "addressRegion": "FL", "addressCountry": "US"},
         "areaServed": [{"@type": "City", "name": f"{c}, FL"} for c in CITIES],
         "openingHours": SITE["opening"],
@@ -345,9 +367,13 @@ def ld(obj):
     return '<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False) + "</script>"
 
 
-def head(t, title, desc, path, alt_path, extra_ld=()):
+def head(t, title, desc, path, paths, extra_ld=()):
     lang = t["lang"]
-    en_path, ru_path = (path, alt_path) if lang == "en" else (alt_path, path)
+    dom = SITE["domain"]
+    alts = "".join(f'<link rel="alternate" hreflang="{l}" href="{dom}{paths[l]}">\n' for l in LANGS)
+    switch = "".join(
+        f'<a href="{paths[l]}" hreflang="{l}" class="lang' + (' on" aria-current="page"' if l == lang else '"') + f'>{LANG_LABEL[l]}</a>'
+        for l in LANGS)
     lds = "".join(ld(x) for x in extra_ld)
     return f"""<!doctype html>
 <html lang="{lang}">
@@ -357,9 +383,7 @@ def head(t, title, desc, path, alt_path, extra_ld=()):
 <title>{escape(title)}</title>
 <meta name="description" content="{escape(desc)}">
 <link rel="canonical" href="{SITE['domain']}{path}">
-<link rel="alternate" hreflang="en" href="{SITE['domain']}{en_path}">
-<link rel="alternate" hreflang="ru" href="{SITE['domain']}{ru_path}">
-<link rel="alternate" hreflang="x-default" href="{SITE['domain']}{en_path}">
+{alts}<link rel="alternate" hreflang="x-default" href="{SITE['domain']}{paths['en']}">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{escape(title)}">
 <meta property="og:description" content="{escape(desc)}">
@@ -376,7 +400,7 @@ def head(t, title, desc, path, alt_path, extra_ld=()):
   <div class="wrap top-in">
     <a class="logo" href="{t['home']}" aria-label="Double Duty Crew">{logo()}</a>
     <nav class="top-nav">
-      <a href="{alt_path}" hreflang="{'ru' if lang == 'en' else 'en'}" class="lang">{t['other_label']}</a>
+      <span class="langs">{switch}</span>
       <a class="btn btn-sm btn-ghost" href="tel:{SITE['phone_e164']}">{SITE['phone_display']}</a>
     </nav>
   </div>
@@ -426,7 +450,7 @@ HERO_ART = """<svg class="art" viewBox="0 0 520 600" role="img" aria-label="Illu
 def sticky(t):
     return f"""<div class="sticky">
   <a class="btn btn-accent" href="{sms_href()}">{t['text_btn']}</a>
-  <a class="btn btn-dark" href="tel:{SITE['phone_e164']}">{t['call_btn']}</a>
+  <a class="btn btn-dark" href="tel:{SITE['phone_e164']}">{t.get('sticky_call', t['call_btn'])}</a>
 </div>"""
 
 
@@ -477,7 +501,7 @@ def faq_html(t, pairs):
 
 def home(lang):
     t = T[lang]
-    path, alt = t["home"], t["other"]
+    path, alt = t["home"], {l: T[l]["home"] for l in LANGS}
     cards = ""
     for s in SERVICES:
         c = s[lang]
@@ -517,8 +541,8 @@ def home(lang):
 <section class="band">
   <div class="wrap band-in">
     <div><b data-count="{R1}" data-pre="$">${R1}</b><span>{t['per_hour'].strip('/')} · {t['min']}</span></div>
-    <div><b data-count="{R2}" data-pre="$">${R2}</b><span>{t['per_hour'].strip('/')} · {'two pros' if lang == 'en' else 'двое мастеров'}</span></div>
-    <div><b>EN · RU</b><span>{'we speak both' if lang == 'en' else 'говорим на обоих'}</span></div>
+    <div><b data-count="{R2}" data-pre="$">${R2}</b><span>{t['per_hour'].strip('/')} · { {'en': 'two pros', 'ru': 'двое мастеров', 'uk': 'двоє майстрів'}[lang] }</span></div>
+    <div><b>EN · RU · UA</b><span>{ {'en': 'we speak all three', 'ru': 'говорим на трёх языках', 'uk': 'говоримо трьома мовами'}[lang] }</span></div>
     <div><b data-count="50" data-suf=" mi">50 mi</b><span>{escape(SITE['base_city'])}</span></div>
   </div>
 </section>
@@ -543,7 +567,7 @@ def home(lang):
 def service_page(lang, s):
     t = T[lang]
     c = s[lang]
-    path, alt = svc_url(lang, s["slug"]), svc_url("ru" if lang == "en" else "en", s["slug"])
+    path, alt = svc_url(lang, s["slug"]), {l: svc_url(l, s["slug"]) for l in LANGS}
     city = SITE["base_city"]
     title = f"{c['name']} — {city}, FL | {SITE['name']}"
     do = "".join(f"<li>{escape(x)}</li>" for x in c["do"])
@@ -575,8 +599,8 @@ def service_page(lang, s):
 
 def review_page(lang):
     t = T[lang]
-    path = "/review/" if lang == "en" else "/ru/review/"
-    alt = "/ru/review/" if lang == "en" else "/review/"
+    path = PREFIX[lang] + "/review/"
+    alt = {l: PREFIX[l] + "/review/" for l in LANGS}
     btns = ""
     if SITE["google_review_url"]:
         btns += f'<a class="btn btn-accent btn-wide" href="{SITE["google_review_url"]}">{t["review_google"]}</a>'
@@ -592,7 +616,7 @@ def review_page(lang):
 
 def llms_txt():
     lines = [f"# {SITE['name']}", "",
-             f"> Two-person handyman crew based in {SITE['base_city']}, Florida, serving homes and condos within 50 miles (Broward, north Miami-Dade, south Palm Beach). English and Russian.", "",
+             f"> Two-person handyman crew based in {SITE['base_city']}, Florida, serving homes and condos within 50 miles (Broward, north Miami-Dade, south Palm Beach). English, Russian and Ukrainian.", "",
              f"- Phone / text: {SITE['phone_display']}", f"- Email: {SITE['email']}", f"- Hours: {SITE['hours_en']}",
              f"- Prices: ${R1}/hour one pro, ${R2}/hour two-person crew, {MH}-hour minimum; TV mounting from $149; season open or close from $295.",
              "- Payment: card, Zelle, cash after the job.",
@@ -601,7 +625,7 @@ def llms_txt():
     for s in SERVICES:
         lines.append(f"- [{s['en']['name']}]({SITE['domain']}{svc_url('en', s['slug'])}): {s['en']['answer']}")
     lines += ["", "## Profiles", ""] + [f"- {n}: {u}" for n, u in profiles()]
-    lines += ["", "## Russian", "", f"- [Русская версия]({SITE['domain']}/ru/)"]
+    lines += ["", "## Other languages", "", f"- [Русская версия]({SITE['domain']}/ru/)", f"- [Українська версія]({SITE['domain']}/uk/)"]
     return "\n".join(lines) + "\n"
 
 
@@ -620,16 +644,16 @@ def main(out):
         shutil.rmtree(out)
     os.makedirs(out)
     urls = []
-    for lang in ("en", "ru"):
+    for lang in LANGS:
         write(out, T[lang]["home"], home(lang)); urls.append(T[lang]["home"])
         for s in SERVICES:
             write(out, svc_url(lang, s["slug"]), service_page(lang, s)); urls.append(svc_url(lang, s["slug"]))
-    write(out, "/review/", review_page("en"))
-    write(out, "/ru/review/", review_page("ru"))
+    for lang in LANGS:
+        write(out, PREFIX[lang] + "/review/", review_page(lang))
     for f in ("styles.css", "app.js", "favicon.svg"):
         shutil.copy(os.path.join(here, "static", f), os.path.join(out, f))
     write(out, "/llms.txt", llms_txt())
-    write(out, "/robots.txt", "User-agent: *\nAllow: /\nDisallow: /review/\nDisallow: /ru/review/\n\n"
+    write(out, "/robots.txt", "User-agent: *\nAllow: /\nDisallow: /review/\nDisallow: /ru/review/\nDisallow: /uk/review/\n\n"
           + "".join(f"User-agent: {b}\nAllow: /\n\n" for b in ("GPTBot", "OAI-SearchBot", "ChatGPT-User", "PerplexityBot", "ClaudeBot", "Claude-SearchBot", "Google-Extended", "Applebot-Extended"))
           + f"Sitemap: {SITE['domain']}/sitemap.xml\n")
     sm = "".join(f"<url><loc>{SITE['domain']}{u}</loc></url>" for u in urls)
