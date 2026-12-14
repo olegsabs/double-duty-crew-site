@@ -104,4 +104,67 @@ form .btn-accent{background:var(--ink)}form .btn-accent:hover{background:var(--i
 @media(min-width:900px){body{padding-bottom:0}.sticky{display:none}}
 @media(max-width:860px){.hero-grid{grid-template-columns:1fr;gap:32px}.hero{padding:32px 0 48px}.band-in{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.top-nav .btn{display:none}.word{font-size:17px}.w2{font-size:10px}.lead{font-size:17px}.sec{padding:56px 0}form{padding:20px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+
+/* ===== motion & detail ===== */
+.hero{position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(21,24,28,.09) 1.2px,transparent 1.3px);background-size:22px 22px;-webkit-mask-image:linear-gradient(180deg,#000 0,transparent 85%);mask-image:linear-gradient(180deg,#000 0,transparent 85%);pointer-events:none}
+.hero .wrap{position:relative}
+.logo .mark polygon{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.logo:hover .mark polygon:first-child{transform:translateX(-3px)}.logo:hover .mark polygon:last-child{transform:translateX(3px)}
+.art .crew-a,.art .crew-b,.art .bob-a,.art .bob-b,.art .arm,.art .bit,.art .sparks,.art .shine,.art .eye,.art .floor-mark{transform-box:fill-box}
+@media (prefers-reduced-motion:no-preference){
+ .plate{animation:plateIn .7s cubic-bezier(.2,.9,.2,1) both}.p2{animation-delay:.12s}
+ @keyframes plateIn{from{opacity:0;transform:skewX(-14deg) translateX(-40px)}to{opacity:1;transform:skewX(-14deg) translateX(0)}}
+ .hero h1,.hero .lead,.ask,.from{animation:up .7s cubic-bezier(.2,.9,.2,1) both}
+ .hero h1{animation-delay:.18s}.hero .lead{animation-delay:.28s}.ask{animation-delay:.36s}.from{animation-delay:.46s}
+ .hero-art{animation:artIn .9s cubic-bezier(.2,.9,.2,1) .2s both}
+ @keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+ @keyframes artIn{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:none}}
+ .art .bob-a{animation:bob 2.6s ease-in-out infinite;transform-origin:50% 100%}
+ .art .bob-b{animation:bob 2.6s ease-in-out -1.3s infinite;transform-origin:50% 100%}
+ @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+ .art .arm{transform-origin:0% 100%;animation:drill 3.2s ease-in-out infinite}
+ @keyframes drill{0%,100%{transform:rotate(0)}40%{transform:rotate(-3deg)}45%,60%{transform:rotate(-3deg) translate(2px,-1px)}50%,65%{transform:rotate(-3deg) translate(-1px,1px)}}
+ .art .bit{animation:spin .12s linear infinite}
+ @keyframes spin{50%{transform:translateY(1px)}}
+ .art .sparks{transform-origin:0 100%;animation:sparks 3.2s ease-out infinite}
+ @keyframes sparks{0%,38%{opacity:0;transform:scale(.4)}48%{opacity:1;transform:scale(1)}66%,100%{opacity:0;transform:scale(1.6) translate(6px,-6px)}}
+ .art .shine{animation:shine 6s ease-in-out infinite}
+ @keyframes shine{0%,60%{transform:translateX(0);opacity:.07}80%{transform:translateX(150px);opacity:.13}100%{transform:translateX(220px);opacity:0}}
+ .art .eye{transform-origin:center;animation:blink 4.5s infinite}
+ @keyframes blink{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+ .art .floor-mark{animation:mark 2.4s ease-in-out infinite}
+ @keyframes mark{0%,100%{transform:translateX(0)}50%{transform:translateX(6px)}}
+ .band:before{animation:tape 1.2s linear infinite}
+ .foot:before{animation:tape 1.8s linear infinite}
+ @keyframes tape{to{background-position:39.7px 0}}
+ [data-reveal]{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.9,.2,1),transform .8s cubic-bezier(.2,.9,.2,1)}
+ [data-reveal].in{opacity:1;transform:none}
+ [data-reveal] .card,[data-reveal] .how li,[data-reveal] .cbox{opacity:0;transform:translateY(22px);transition:opacity .6s,transform .6s cubic-bezier(.2,.9,.2,1)}
+ [data-reveal].in .card,[data-reveal].in .how li,[data-reveal].in .cbox{opacity:1;transform:none}
+ [data-reveal].in :is(.card,.how li,.cbox):nth-child(2){transition-delay:.08s}
+ [data-reveal].in :is(.card,.how li,.cbox):nth-child(3){transition-delay:.16s}
+ [data-reveal].in :is(.card,.how li,.cbox):nth-child(4){transition-delay:.24s}
+ [data-reveal].in :is(.card,.how li,.cbox):nth-child(5){transition-delay:.32s}
+ .slogan[data-reveal]{transform:none}
+ .slogan .splate{opacity:0;transform:skewX(-14deg) translateX(-60px) rotate(-2deg);transition:opacity .6s,transform .7s cubic-bezier(.2,1.2,.3,1)}
+ .slogan .splate:nth-child(even){transform:skewX(-14deg) translateX(60px) rotate(2deg)}
+ .slogan.in .splate{opacity:1;transform:skewX(-14deg) rotate(0)}
+ .slogan.in .splate:nth-child(2){transition-delay:.12s}.slogan.in .splate:nth-child(3){transition-delay:.24s}.slogan.in .splate:nth-child(4){transition-delay:.36s}
+ .ask .btn-accent{position:relative}
+ .ask .btn-accent:after{content:"";position:absolute;inset:-4px;border-radius:999px;border:2px solid var(--coral);opacity:0;animation:ring 2.8s ease-out 1.6s infinite}
+ @keyframes ring{0%{opacity:.7;transform:scale(1)}70%,100%{opacity:0;transform:scale(1.12)}}
+ .tchip.on{animation:pop .28s cubic-bezier(.2,1.6,.4,1)}
+ @keyframes pop{50%{transform:scale(1.08)}}
+}
+.card .ic{transition:transform .25s cubic-bezier(.2,1.4,.4,1),background .25s}
+.card:hover .ic{transform:translateY(-3px) rotate(-6deg);background:var(--coral);stroke:#fff}
+.card .price{transition:letter-spacing .25s}.card:hover .price{letter-spacing:.02em}
+.card{position:relative;overflow:hidden}
+.card:after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:repeating-linear-gradient(115deg,var(--coral) 0 12px,var(--ink) 12px 24px);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.2,.9,.2,1)}
+.card:hover:after{transform:scaleX(1)}
+.tchip:active{transform:scale(.96)}
+.btn:active{transform:translateY(1px) scale(.98)}
+.cbox{transition:transform .25s,border-color .25s}.cbox:hover{transform:translateY(-3px);border-color:#555c66}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}

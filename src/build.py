@@ -393,31 +393,32 @@ HERO_ART = """<svg class="art" viewBox="0 0 520 480" role="img" aria-label="Illu
 <polygon points="330,0 400,0 170,480 100,480" fill="#fff" opacity=".05"/>
 <rect x="0" y="392" width="520" height="88" fill="#174a46"/><rect x="0" y="386" width="520" height="7" fill="#0f3532"/>
 <g><rect x="250" y="40" width="230" height="132" rx="9" fill="#15181c"/><rect x="259" y="49" width="212" height="114" rx="4" fill="#253038"/>
-<polygon points="259,49 340,49 280,163 259,163" fill="#fff" opacity=".07"/><circle cx="470" cy="166" r="2.5" fill="var(--coral)"/></g>
+<polygon class="shine" points="259,49 340,49 280,163 259,163" fill="#fff" opacity=".07"/><circle cx="470" cy="166" r="2.5" fill="var(--coral)"/></g>
 <g class="crew-b">
  <rect x="318" y="300" width="22" height="88" rx="6" fill="#0e1114"/><rect x="352" y="300" width="22" height="88" rx="6" fill="#0e1114"/>
  <rect x="312" y="380" width="34" height="12" rx="5" fill="#0e1114"/><rect x="348" y="380" width="34" height="12" rx="5" fill="#0e1114"/>
- <polygon points="322,190 392,190 372,312 302,312" fill="var(--ink)"/>
+ <g class="bob-b"><polygon points="322,190 392,190 372,312 302,312" fill="var(--ink)"/>
  <polygon points="356,190 376,190 356,312 336,312" fill="#fff" opacity=".08"/>
- <path d="M380 206 L412 168 L420 176 L392 216 Z" fill="var(--ink)"/>
- <g transform="translate(398 140) rotate(-35)"><rect x="0" y="0" width="54" height="20" rx="6" fill="var(--coral)"/><rect x="54" y="7" width="22" height="6" rx="2" fill="#b9c2c9"/><rect x="14" y="20" width="14" height="24" rx="3" fill="#0e1114"/></g>
+ <g class="arm"><path d="M380 206 L412 168 L420 176 L392 216 Z" fill="var(--ink)"/>
+ <g transform="translate(398 140) rotate(-35)"><rect x="0" y="0" width="54" height="20" rx="6" fill="var(--coral)"/><g class="bit"><rect x="54" y="7" width="22" height="6" rx="2" fill="#b9c2c9"/><rect x="60" y="7" width="3" height="6" fill="#8c979f"/><rect x="68" y="7" width="3" height="6" fill="#8c979f"/></g><rect x="14" y="20" width="14" height="24" rx="3" fill="#0e1114"/></g>
+ <g class="sparks"><circle cx="466" cy="104" r="3" fill="#ffd27a"/><circle cx="474" cy="96" r="2" fill="#fff"/><circle cx="460" cy="92" r="2.2" fill="#ffd27a"/></g></g>
  <circle cx="358" cy="164" r="24" fill="#e7b58e"/>
  <path d="M334 160 Q336 134 360 134 Q384 134 384 156 L392 160 L334 160 Z" fill="var(--coral)"/>
- <circle cx="366" cy="168" r="2.6" fill="#15181c"/><path d="M360 178 q6 4 12 0" stroke="#15181c" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+ <circle class="eye" cx="366" cy="168" r="2.6" fill="#15181c"/><path d="M360 178 q6 4 12 0" stroke="#15181c" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>
 </g>
 <g class="crew-a">
  <rect x="118" y="300" width="22" height="88" rx="6" fill="#0e1114"/><rect x="152" y="300" width="22" height="88" rx="6" fill="#0e1114"/>
  <rect x="112" y="380" width="34" height="12" rx="5" fill="#0e1114"/><rect x="148" y="380" width="34" height="12" rx="5" fill="#0e1114"/>
- <polygon points="122,190 192,190 172,312 102,312" fill="var(--coral)"/>
+ <g class="bob-a"><polygon points="122,190 192,190 172,312 102,312" fill="var(--coral)"/>
  <polygon points="156,190 176,190 156,312 136,312" fill="#fff" opacity=".14"/>
  <rect x="70" y="222" width="132" height="84" rx="4" fill="#d8b98f"/><rect x="70" y="222" width="132" height="14" fill="#c9a679"/><rect x="126" y="222" width="20" height="84" fill="#e8d2ae"/>
  <path d="M90 268 l9 -11 l9 11 M99 257 v26" stroke="#8a6a44" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
  <rect x="62" y="252" width="20" height="16" rx="8" fill="#e7b58e"/><rect x="190" y="252" width="20" height="16" rx="8" fill="#e7b58e"/>
  <circle cx="158" cy="164" r="24" fill="#e2a77e"/>
  <path d="M134 160 Q136 134 160 134 Q184 134 184 156 L192 160 L134 160 Z" fill="var(--ink)"/>
- <circle cx="150" cy="168" r="2.6" fill="#15181c"/><path d="M146 178 q6 4 12 0" stroke="#15181c" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+ <circle class="eye" cx="150" cy="168" r="2.6" fill="#15181c"/><path d="M146 178 q6 4 12 0" stroke="#15181c" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>
 </g>
-<g transform="translate(222 420)"><polygon points="0,30 12,0 26,0 14,30" fill="var(--coral)"/><polygon points="20,30 32,0 46,0 34,30" fill="#0e1114"/></g>
+<g transform="translate(222 420)"><g class="floor-mark"><polygon points="0,30 12,0 26,0 14,30" fill="var(--coral)"/><polygon points="20,30 32,0 46,0 34,30" fill="#0e1114"/></g></g>
 </g>
 </svg>"""
 
@@ -515,20 +516,20 @@ def home(lang):
 </section>
 <section class="band">
   <div class="wrap band-in">
-    <div><b>${R1}</b><span>{t['per_hour'].strip('/')} · {t['min']}</span></div>
-    <div><b>${R2}</b><span>{t['per_hour'].strip('/')} · {'two pros' if lang == 'en' else 'двое мастеров'}</span></div>
+    <div><b data-count="{R1}" data-pre="$">${R1}</b><span>{t['per_hour'].strip('/')} · {t['min']}</span></div>
+    <div><b data-count="{R2}" data-pre="$">${R2}</b><span>{t['per_hour'].strip('/')} · {'two pros' if lang == 'en' else 'двое мастеров'}</span></div>
     <div><b>EN · RU</b><span>{'we speak both' if lang == 'en' else 'говорим на обоих'}</span></div>
-    <div><b>50 mi</b><span>{escape(SITE['base_city'])}</span></div>
+    <div><b data-count="50" data-suf=" mi">50 mi</b><span>{escape(SITE['base_city'])}</span></div>
   </div>
 </section>
-<section class="slogan" aria-label="{escape(' '.join(t['slogan']))}"><div class="wrap slogan-in">{slogan}</div></section>
-<section class="sec" id="services"><div class="wrap"><h2>{t['services_h']}</h2><div class="cards">{cards}</div></div></section>
-<section class="sec alt"><div class="wrap"><h2>{t['how_h']}</h2><ol class="how">{how}</ol></div></section>
+<section class="slogan" data-reveal aria-label="{escape(' '.join(t['slogan']))}"><div class="wrap slogan-in">{slogan}</div></section>
+<section class="sec" id="services" data-reveal><div class="wrap"><h2>{t['services_h']}</h2><div class="cards">{cards}</div></div></section>
+<section class="sec alt" data-reveal><div class="wrap"><h2>{t['how_h']}</h2><ol class="how">{how}</ol></div></section>
 <section class="sec"><div class="wrap two">
   <div><h2>{t['promise_h']}</h2><ul class="ticks">{promise}</ul></div>
   <div><h2>{t['dont_h']}</h2><ul class="crosses">{dont}</ul></div>
 </div></section>
-<section class="sec condo"><div class="wrap"><h2>{escape(t['condo_h'])}</h2><p class="lead">{escape(t['condo_p'])}</p><div class="condo-grid">{condo}</div></div></section>
+<section class="sec condo" data-reveal><div class="wrap"><h2>{escape(t['condo_h'])}</h2><p class="lead">{escape(t['condo_p'])}</p><div class="condo-grid">{condo}</div></div></section>
 <section class="sec areas"><div class="wrap"><h2>{t['areas_h']}</h2><p>{escape(t['areas_p'])}</p><ul class="cities">{cities}</ul></div></section>
 <section class="sec"><div class="wrap narrow"><h2>{t['reviews_h']}</h2><p>{escape(t['reviews_p'])}</p><p class="chips">{prof}</p></div></section>
 {faq_html(t, t['faq'])}
