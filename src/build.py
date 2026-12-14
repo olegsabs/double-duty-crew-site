@@ -69,12 +69,12 @@ SERVICES = [
     {
         "slug": "tv-mounting",
         "icon": "tv",
-        "price_from": 119,
+        "price_from": 149,
         "unit": "job",
         "en": {
             "name": "TV & wall mounting",
             "short": "TVs, shelves, mirrors, art, curtain rods and blinds, on drywall or concrete.",
-            "answer": f"TV mounting in {SITE['base_city']} starts at $119 for one TV up to 65 inches on your mount. We drill concrete walls, which most South Florida condos have.",
+            "answer": f"TV mounting in {SITE['base_city']} starts at $149 for one TV up to 65 inches on your mount. We drill concrete walls, which most South Florida condos have.",
             "do": ["TVs up to 85 inches, fixed, tilting or full-motion mounts", "Concrete, block and drywall walls", "Shelves, mirrors, art, gallery walls", "Curtain rods, blinds and shades", "Cable covers on the wall surface"],
             "dont": ["Relocating or adding electrical outlets inside the wall: that needs a licensed electrician"],
             "faq": [("Can you hide the wires?", "We run them in a paintable cover on the wall surface. Running wires inside the wall or adding an outlet is electrical work, and we don't do it."), ("Do you sell mounts?", "We can pick one up for you at cost, or install yours.")],
@@ -82,7 +82,7 @@ SERVICES = [
         "ru": {
             "name": "Монтаж ТВ и навеска",
             "short": "Телевизоры, полки, зеркала, картины, карнизы и жалюзи — на гипсокартон и бетон.",
-            "answer": f"Повесить телевизор в {SITE['base_city']} — от $119 за один ТВ до 65 дюймов на вашем кронштейне. Сверлим бетон, он в большинстве кондо Южной Флориды.",
+            "answer": f"Повесить телевизор в {SITE['base_city']} — от $149 за один ТВ до 65 дюймов на вашем кронштейне. Сверлим бетон, он в большинстве кондо Южной Флориды.",
             "do": ["Телевизоры до 85 дюймов: фиксированные, наклонные, поворотные кронштейны", "Стены из бетона, блока и гипсокартона", "Полки, зеркала, картины, фотостены", "Карнизы, жалюзи, шторы", "Кабель-каналы по стене"],
             "dont": ["Переносить или добавлять розетки в стене: это работа лицензированного электрика"],
             "faq": [("Спрячете провода?", "Уложим в кабель-канал по стене, его можно покрасить. Провода внутри стены и новые розетки — работа электрика, мы её не делаем."), ("Кронштейн купите?", "Можем купить по цене магазина или повесить ваш.")],
@@ -135,23 +135,23 @@ SERVICES = [
     {
         "slug": "home-setup",
         "icon": "home",
-        "price_from": 195,
+        "price_from": 295,
         "unit": "package",
         "en": {
             "name": "Snowbird open, close & storm prep",
             "short": "Your unit ready before you land, closed right when you leave, and storm-ready in between. Photo report every time.",
-            "answer": "The setup package starts at $195 for 3 hours of one pro: assembly, hanging, AC filter and smoke-detector batteries changed, and a photo report for you or your manager.",
+            "answer": "Opening or closing your unit starts at $295 for 3 hours of one pro: assembly, hanging, AC filter and smoke-detector batteries changed, and a photo report for you or your manager.",
             "do": ["Unbox and assemble furniture", "Hang TVs, art, mirrors and curtains", "Replace the AC air filter and smoke-detector batteries", "Walk-through with photos of anything that needs a licensed pro", "Closing checklist when you leave: water off, AC set, fridge and balcony handled", "Storm prep: balcony furniture brought inside, windows and doors checked"],
             "dont": ["AC repair, plumbing or electrical repairs: we flag them and you call a licensed pro"],
-            "faq": [("I'm not in Florida yet. Can you do it before I arrive?", "Yes, if the building lets us in. You get photos of every step."), ("Is it a fixed price?", "$195 covers 3 hours. Extra time is billed hourly, and we tell you before going over.")],
+            "faq": [("I'm not in Florida yet. Can you do it before I arrive?", "Yes, if the building lets us in. You get photos of every step."), ("Is it a fixed price?", "$295 covers 3 hours. Extra time is billed hourly, and we tell you before going over.")],
         },
         "ru": {
             "name": "Открыть и закрыть сезон, подготовка к шторму",
             "short": "Квартира готова к вашему прилёту, правильно закрыта при отъезде и готова к шторму. Фотоотчёт каждый раз.",
-            "answer": "Пакет «заезд» — от $195 за 3 часа мастера: сборка, навеска, замена фильтра кондиционера и батареек в датчиках дыма, фотоотчёт вам или вашему менеджеру.",
+            "answer": "Открыть или закрыть сезон — от $295 за 3 часа мастера: сборка, навеска, замена фильтра кондиционера и батареек в датчиках дыма, фотоотчёт вам или вашему менеджеру.",
             "do": ["Распаковать и собрать мебель", "Повесить ТВ, картины, зеркала, шторы", "Заменить фильтр кондиционера и батарейки датчиков дыма", "Обход с фото всего, где нужен лицензированный мастер", "Чек-лист при отъезде: вода перекрыта, кондиционер выставлен, холодильник и балкон в порядке", "Перед штормом: мебель с балкона внутрь, окна и двери проверены"],
             "dont": ["Ремонт кондиционера, сантехники и электрики: отметим и подскажем вызвать специалиста"],
-            "faq": [("Я ещё не во Флориде. Можно до приезда?", "Да, если здание нас пустит. Фото каждого шага пришлём."), ("Цена фиксированная?", "$195 — это 3 часа. Дальше почасово, и предупредим заранее.")],
+            "faq": [("Я ещё не во Флориде. Можно до приезда?", "Да, если здание нас пустит. Фото каждого шага пришлём."), ("Цена фиксированная?", "$295 — это 3 часа. Дальше почасово, и предупредим заранее.")],
         },
     },
 ]
@@ -192,7 +192,7 @@ T = {
         "dont": ["Electrical or plumbing work", "Jobs over $2,500, structural work or anything that needs a permit", "We are a handyman service, not a contractor"],
         "faq_h": "Questions",
         "faq": [
-            ("How much does a handyman cost in Hallandale Beach?", f"${R1} per hour for one pro and ${R2} per hour for a two-person crew, with a {MH}-hour minimum. TV mounting starts at $119."),
+            ("How much does a handyman cost in Hallandale Beach?", f"${R1} per hour for one pro and ${R2} per hour for a two-person crew, with a {MH}-hour minimum. TV mounting starts at $149."),
             ("Do you speak Russian?", "Yes. English and Russian."),
             ("How fast can you come?", "Often the same or next day. Text us and we'll give you the nearest slot."),
             ("Which areas do you cover?", "Hallandale Beach, Aventura, Sunny Isles Beach, Hollywood, Dania Beach and the rest of Broward and north Miami-Dade, up to 50 miles."),
@@ -247,7 +247,7 @@ T = {
         "dont": ["Электрика и сантехника", "Работы дороже $2,500, несущие конструкции и всё, что требует разрешения", "Мы сервис мастеров на час, а не подрядчик"],
         "faq_h": "Вопросы",
         "faq": [
-            ("Сколько стоит мастер на час в Hallandale Beach?", f"${R1} в час за одного мастера и ${R2} в час за бригаду из двух, минимум {MH} часа. Монтаж ТВ — от $119."),
+            ("Сколько стоит мастер на час в Hallandale Beach?", f"${R1} в час за одного мастера и ${R2} в час за бригаду из двух, минимум {MH} часа. Монтаж ТВ — от $149."),
             ("Говорите по-русски?", "Да, по-русски и по-английски."),
             ("Как быстро приедете?", "Часто в тот же или на следующий день. Напишите — назовём ближайшее окно."),
             ("Какие районы?", "Hallandale Beach, Aventura, Sunny Isles Beach, Hollywood, Dania Beach и остальной Broward и север Miami-Dade, до 50 миль."),
@@ -593,7 +593,7 @@ def llms_txt():
     lines = [f"# {SITE['name']}", "",
              f"> Two-person handyman crew based in {SITE['base_city']}, Florida, serving homes and condos within 50 miles (Broward, north Miami-Dade, south Palm Beach). English and Russian.", "",
              f"- Phone / text: {SITE['phone_display']}", f"- Email: {SITE['email']}", f"- Hours: {SITE['hours_en']}",
-             f"- Prices: ${R1}/hour one pro, ${R2}/hour two-person crew, {MH}-hour minimum; TV mounting from $119; setup package from $195.",
+             f"- Prices: ${R1}/hour one pro, ${R2}/hour two-person crew, {MH}-hour minimum; TV mounting from $149; season open or close from $295.",
              "- Payment: card, Zelle, cash after the job.",
              "- Not offered: electrical, plumbing, permitted or structural work, jobs over $2,500. Handyman service, not a contractor.",
              "- Areas: " + ", ".join(CITIES) + ".", "", "## Services", ""]
