@@ -12,6 +12,8 @@ import sys
 _STATIC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "static")
 ASSET_V = _h.sha1(b"".join(open(os.path.join(_STATIC, f), "rb").read() for f in ("styles.css", "app.js"))).hexdigest()[:8]
 from html import escape
+from urllib.parse import quote
+import datetime
 
 SITE = {
     "name": "Double Duty Crew",
@@ -32,6 +34,14 @@ SITE = {
     "yelp_url": "",
     "facebook_url": "https://www.facebook.com/profile.php?id=61597432566043",
     "nextdoor_url": "https://nextdoor.com/page/double-duty-crew-oakland-park-fl/",
+    # Messengers, analytics and search verification: empty = not shown / not loaded.
+    "whatsapp_e164": "",       # digits only with country code, e.g. "17542310767"
+    "telegram_username": "",   # without @
+    "ga4_id": "",              # e.g. "G-XXXXXXXXXX"
+    "meta_pixel_id": "",
+    "gsc_verification": "",    # Google Search Console meta tag content
+    "bing_verification": "",
+    "geo": (25.9812, -80.1484),
     "insured": False,  # True once GL insurance is active: shows COI line
     "rate_one": 65,
     "rate_two": 110,
@@ -169,7 +179,7 @@ T = {
         "slogan": ["Assembled.", "Mounted.", "Carried.", "Fixed."],
         "condo_h": "Made for oceanfront condo owners",
         "condo_p": "Our home turf is the towers from Bal Harbour and Sunny Isles to Aventura and Hallandale. Many owners here live abroad or up north part of the year, so we work the way you and your building need.",
-        "condo": [("Building rules first", "Service elevator, loading hours and quiet hours: we book and follow them."), ("Floors and halls protected", "Covers down before tools out. Packaging leaves with us."), ("Snowbird open and close", "We get the unit ready before you fly in and check it when you leave, with photos."), ("Not in Florida yet?", "Leave our name at the front desk. You get a photo of every step.")],
+        "condo": [("Building rules first", "Service elevator, loading hours and quiet hours: we check them with your building and follow them."), ("Floors and halls protected", "Covers down before tools out. Packaging leaves with us."), ("Snowbird open and close", "We get the unit ready before you fly in and check it when you leave, with photos."), ("Not in Florida yet?", "Leave our name at the front desk. You get a photo of every step.")],
         "lang": "en", "home": "/", "other": "/ru/", "other_label": "Русский",
         "title": f"Condo handyman in Sunny Isles, Aventura, Bal Harbour & Hallandale | {SITE['name']}",
         "desc": f"Two-person handyman crew for condo owners in Sunny Isles, Aventura, Bal Harbour and Hallandale Beach. TV mounting, assembly, snowbird open and close, storm prep. Upfront prices, photo reports, English, Russian and Ukrainian. {SITE['phone_display']}.",
@@ -198,7 +208,7 @@ T = {
             ("How much does a handyman cost in Hallandale Beach?", f"${R1} per hour for one pro and ${R2} per hour for a two-person crew, with a {MH}-hour minimum. TV mounting starts at $149."),
             ("Do you speak Russian or Ukrainian?", "Yes. English, Russian and Ukrainian."),
             ("How fast can you come?", "Often the same or next day. Text us and we'll give you the nearest slot."),
-            ("Which areas do you cover?", "Hallandale Beach, Aventura, Sunny Isles Beach, Hollywood, Dania Beach and the rest of Broward and north Miami-Dade, up to 50 miles."),
+            ("Which areas do you cover?", "Bal Harbour, Sunny Isles Beach, Golden Beach, Aventura, Hallandale Beach, Hollywood and the rest of Broward and north Miami-Dade, up to 50 miles."),
             ("How do I pay?", "Card, Zelle or cash, after the job is done."),
         ],
         "form_h": "Get a price",
@@ -218,7 +228,7 @@ T = {
     "ru": {
         "ask_h": "Что нужно сделать?",
         "ask_p": "Бригада из двух мастеров для кондо у океана от Bal Harbour до Hallandale. Говорим по-русски. Нажмите на задачу или напишите свою, обычно ответим ценой в течение часа.",
-        "ask_ph": "например, собрать кроватку и повесить ТВ 65\"",
+        "ask_ph": "например, повесить ТВ 65\"",
         "ask_btn": "Отправить нам",
         "ask_chips": ["Повесить ТВ", "Собрать мебель", "Картины и зеркала", "Открыть квартиру к сезону", "Подготовка к шторму", "Мелкий ремонт", "Тяжёлое"],
         "plates": ["Двое мастеров.", "Один звонок."],
@@ -226,10 +236,10 @@ T = {
         "slogan": ["Собрали.", "Повесили.", "Занесли.", "Починили."],
         "condo_h": "Для владельцев кондо у океана",
         "condo_p": "Наш район: башни от Bal Harbour и Sunny Isles до Aventura и Hallandale. Многие владельцы здесь часть года живут в другой стране, поэтому работаем так, как удобно вам и вашему зданию.",
-        "condo": [("Сначала правила здания", "Грузовой лифт, часы для работ и тишины: бронируем и соблюдаем."), ("Пол и коридоры под защитой", "Сначала укрытие, потом инструмент. Упаковку забираем."), ("Открыть и закрыть сезон", "Подготовим квартиру к вашему прилёту и проверим при отъезде, с фото."), ("Вы ещё не во Флориде?", "Оставьте наше имя на ресепшене. Пришлём фото каждого шага.")],
+        "condo": [("Сначала правила здания", "Грузовой лифт, часы для работ и тишины: уточняем у здания и соблюдаем."), ("Пол и коридоры под защитой", "Сначала укрытие, потом инструмент. Упаковку забираем."), ("Открыть и закрыть сезон", "Подготовим квартиру к вашему прилёту и проверим при отъезде, с фото."), ("Вы ещё не во Флориде?", "Оставьте наше имя на ресепшене. Пришлём фото каждого шага.")],
         "lang": "ru", "home": "/ru/", "other": "/", "other_label": "English",
         "title": f"Мастер для кондо в Sunny Isles, Aventura, Bal Harbour и Hallandale | {SITE['name']}",
-        "desc": f"Бригада из двух мастеров в Hallandale Beach, Aventura, Sunny Isles, Hollywood. Сборка мебели, монтаж ТВ, тяжёлое, мелкий ремонт. ${R1}/час, цена заранее. Говорим по-русски. {SITE['phone_display']}.",
+        "desc": f"Бригада из двух мастеров для владельцев кондо в Sunny Isles, Aventura, Bal Harbour и Hallandale Beach. Монтаж ТВ, сборка мебели, открыть и закрыть сезон, подготовка к шторму. Цена заранее, фотоотчёт, говорим по-русски. {SITE['phone_display']}.",
         "tagline": "Двое мастеров. Один звонок. Любая мелочь по дому.",
         "hero_h": "Мастер на час в Hallandale и Aventura, который приезжает и доделывает",
         "hero_p": f"Сборка мебели, монтаж ТВ, тяжёлое и мелкий ремонт в радиусе 50 миль от {SITE['base_city']}. Понятные цены. Пришлите фото — назовём цену. Говорим по-русски.",
@@ -255,7 +265,7 @@ T = {
             ("Сколько стоит мастер на час в Hallandale Beach?", f"${R1} в час за одного мастера и ${R2} в час за бригаду из двух, минимум {MH} часа. Монтаж ТВ — от $149."),
             ("Говорите по-русски?", "Да, по-русски, по-украински и по-английски."),
             ("Как быстро приедете?", "Часто в тот же или на следующий день. Напишите — назовём ближайшее окно."),
-            ("Какие районы?", "Hallandale Beach, Aventura, Sunny Isles Beach, Hollywood, Dania Beach и остальной Broward и север Miami-Dade, до 50 миль."),
+            ("Какие районы?", "Bal Harbour, Sunny Isles Beach, Golden Beach, Aventura, Hallandale Beach, Hollywood и остальной Broward и север Miami-Dade, до 50 миль."),
             ("Как оплатить?", "Картой, Zelle или наличными после работы."),
         ],
         "form_h": "Узнать цену",
@@ -294,6 +304,91 @@ with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "uk.json"), e
 T["uk"] = _UK["T"]
 for _s in SERVICES:
     _s["uk"] = _UK["S"][_s["slug"]]
+
+
+# Strings added by the QA pass. Kept apart so every language sits side by side.
+X = {
+    "en": {
+        "skip": "Skip to content", "miles": "50 mi", "privacy": "Privacy",
+        "fine": f"{SITE['name']} is a handyman service. We do not perform electrical, plumbing or permitted work and we do not take jobs over $2,500.",
+        "pm_h": "For property managers, realtors and designers",
+        "pm_p": "Send the punch list for a unit and we handle it in one visit. You and the owner both get the price in writing before we start and a photo report when we finish.",
+        "pm": [("One contact", "The same two people on every job, reachable by text, call or email."), ("Clear paperwork", "Written price up front, itemized receipt after the job."), ("Owner away", "We arrange access with the front desk or with you and send photos of every step.")],
+        "pm_btn": "Email the list", "pm_subject": "Punch list for a unit",
+        "faq_extra": [("Can you work while I'm away?", "Yes, if your building lets us in. Leave our names at the front desk or with your manager. You get photos before, during and after."), ("Is the estimate free?", "Yes. Send photos and we reply with a price in writing. You pay only for the job.")],
+        "f_building": "Building or condo name (optional)",
+        "sent_h": "Your message is ready", "sent_p": "Send it the way that suits you. We reply within the hour between 8 am and 8 pm, and first thing in the morning after that.",
+        "sent_email": "Open email", "sent_copy": "Copy text", "sent_copied": "Copied", "sent_or": "Or text it to",
+        "alt_line": "Prefer a messenger?",
+        "nf_h": "This page does not exist", "nf_p": "The address may have changed. Start from the home page:",
+    },
+    "ru": {
+        "skip": "К содержимому", "miles": "50 миль", "privacy": "Конфиденциальность",
+        "fine": f"{SITE['name']} — сервис мастеров на час. Мы не делаем электрику, сантехнику и работы, требующие разрешения, и не берём заказы дороже $2,500.",
+        "pm_h": "Управляющим, риелторам и дизайнерам",
+        "pm_p": "Пришлите список работ по квартире, сделаем его за один приезд. Вы и владелец получаете цену письменно до начала и фотоотчёт по окончании.",
+        "pm": [("Один контакт", "Каждый раз одни и те же двое, на связи по SMS, телефону и почте."), ("Понятные документы", "Цена письменно заранее, чек с расшифровкой после работы."), ("Владелец в отъезде", "Договоримся о доступе с ресепшеном или с вами и пришлём фото каждого шага.")],
+        "pm_btn": "Отправить список на почту", "pm_subject": "Список работ по квартире",
+        "faq_extra": [("Можно сделать работу, пока меня нет?", "Да, если здание нас пустит. Оставьте наши имена на ресепшене или у управляющего. Пришлём фото до, во время и после."), ("Оценка бесплатная?", "Да. Пришлите фото, ответим ценой письменно. Платите только за работу.")],
+        "f_building": "Здание или название кондо (необязательно)",
+        "sent_h": "Сообщение готово", "sent_p": "Отправьте его, как вам удобно. С 8:00 до 20:00 отвечаем в течение часа, позже — утром.",
+        "sent_email": "Открыть письмо", "sent_copy": "Скопировать текст", "sent_copied": "Скопировано", "sent_or": "Или отправьте SMS на",
+        "alt_line": "Удобнее в мессенджере?",
+        "nf_h": "Такой страницы нет", "nf_p": "Возможно, адрес изменился. Начните с главной:",
+    },
+    "uk": {
+        "skip": "До вмісту", "miles": "50 миль", "privacy": "Конфіденційність",
+        "fine": f"{SITE['name']} — сервіс майстрів на годину. Ми не робимо електрику, сантехніку та роботи, що потребують дозволу, і не беремо замовлення дорожчі за $2,500.",
+        "pm_h": "Керуючим, рієлторам і дизайнерам",
+        "pm_p": "Надішліть список робіт по квартирі, зробимо його за один приїзд. Ви і власник отримуєте ціну письмово до початку і фотозвіт після завершення.",
+        "pm": [("Один контакт", "Щоразу ті самі двоє, на зв'язку через SMS, телефон і пошту."), ("Зрозумілі документи", "Ціна письмово наперед, чек із розшифровкою після роботи."), ("Власник у від'їзді", "Домовимося про доступ із ресепшеном або з вами і надішлемо фото кожного кроку.")],
+        "pm_btn": "Надіслати список на пошту", "pm_subject": "Список робіт по квартирі",
+        "faq_extra": [("Можна зробити роботу, поки мене немає?", "Так, якщо будівля нас пустить. Залиште наші імена на ресепшені або в керуючого. Надішлемо фото до, під час і після."), ("Оцінка безкоштовна?", "Так. Надішліть фото, відповімо ціною письмово. Платите лише за роботу.")],
+        "f_building": "Будівля або назва кондо (необов'язково)",
+        "sent_h": "Повідомлення готове", "sent_p": "Надішліть його, як вам зручно. З 8:00 до 20:00 відповідаємо протягом години, пізніше — вранці.",
+        "sent_email": "Відкрити лист", "sent_copy": "Скопіювати текст", "sent_copied": "Скопійовано", "sent_or": "Або надішліть SMS на",
+        "alt_line": "Зручніше в месенджері?",
+        "nf_h": "Такої сторінки немає", "nf_p": "Можливо, адреса змінилася. Почніть з головної:",
+    },
+}
+for _l in LANGS:
+    for _k, _v in X[_l].items():
+        T[_l].setdefault(_k, _v)
+    T[_l]["faq"] = list(T[_l]["faq"]) + X[_l]["faq_extra"]
+OG_LOCALE = {"en": "en_US", "ru": "ru_RU", "uk": "uk_UA"}
+FONTS = {
+    "en": "family=Archivo:wdth,wght@118,700..900&family=Fraunces:opsz,wght@9..144,400..600&family=Inter:wght@400;500;600;700",
+    # Fraunces has no Cyrillic, so RU and UK headings use Playfair Display.
+    "ru": "family=Archivo:wdth,wght@118,700..900&family=Playfair+Display:wght@400..600&family=Inter:wght@400;500;600;700",
+}
+FONTS["uk"] = FONTS["ru"]
+
+
+def messengers():
+    m = []
+    if SITE["whatsapp_e164"]:
+        m.append(("WhatsApp", f"https://wa.me/{SITE['whatsapp_e164']}", "whatsapp"))
+    if SITE["telegram_username"]:
+        m.append(("Telegram", f"https://t.me/{SITE['telegram_username']}", "telegram"))
+    return m
+
+
+def tracking():
+    out = ""
+    if SITE["gsc_verification"]:
+        out += f'<meta name="google-site-verification" content="{SITE["gsc_verification"]}">\n'
+    if SITE["bing_verification"]:
+        out += f'<meta name="msvalidate.01" content="{SITE["bing_verification"]}">\n'
+    if SITE["ga4_id"]:
+        g = SITE["ga4_id"]
+        out += (f'<script async src="https://www.googletagmanager.com/gtag/js?id={g}"></script>\n'
+                f"<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());gtag('config','{g}');</script>\n")
+    if SITE["meta_pixel_id"]:
+        out += ("<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};"
+                "if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];"
+                "s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');"
+                f"fbq('init','{SITE['meta_pixel_id']}');fbq('track','PageView');</script>\n")
+    return out
 
 ICONS = {
     "box": '<path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/>',
@@ -352,6 +447,10 @@ def business_ld():
         "address": {"@type": "PostalAddress", "addressLocality": SITE["base_city"], "addressRegion": "FL", "addressCountry": "US"},
         "areaServed": [{"@type": "City", "name": f"{c}, FL"} for c in CITIES],
         "openingHours": SITE["opening"],
+        "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "08:00", "closes": "20:00"}],
+        "geo": {"@type": "GeoCoordinates", "latitude": SITE["geo"][0], "longitude": SITE["geo"][1]},
+        "image": SITE["domain"] + "/og.png",
+        "logo": SITE["domain"] + "/apple-touch-icon.png",
         "paymentAccepted": "Credit card, Zelle, Cash",
         "sameAs": [u for _, u in profiles()],
         "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Handyman services", "itemListElement": offers},
@@ -388,20 +487,31 @@ def head(t, title, desc, path, paths, extra_ld=()):
 <meta property="og:title" content="{escape(title)}">
 <meta property="og:description" content="{escape(desc)}">
 <meta property="og:url" content="{SITE['domain']}{path}">
+<meta property="og:site_name" content="{SITE['name']}">
+<meta property="og:locale" content="{OG_LOCALE[lang]}">
+<meta property="og:image" content="{SITE['domain']}/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{SITE['domain']}/og.png">
 <meta name="theme-color" content="#14201f">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Fraunces:opsz,wght@9..144,400..600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?{FONTS[lang]}&display=swap" rel="stylesheet">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>document.documentElement.className='js'</script>
 <link rel="stylesheet" href="/styles.css?v={ASSET_V}">
-{ld(business_ld())}{lds}
+{tracking()}{ld(business_ld())}{lds}
 </head>
 <body>
+<a class="skip" href="#main">{escape(t['skip'])}</a>
 <header class="top">
   <div class="wrap top-in">
     <a class="logo" href="{t['home']}" aria-label="Double Duty Crew">{logo()}</a>
-    <nav class="top-nav">
+    <nav class="top-nav" aria-label="Main">
       <span class="langs">{switch}</span>
-      <a class="btn btn-sm btn-ghost" href="tel:{SITE['phone_e164']}">{SITE['phone_display']}</a>
+      <a class="btn btn-sm btn-ghost top-tel" href="tel:{SITE['phone_e164']}" data-ev="call">{SITE['phone_display']}</a>
+      <a class="btn btn-sm btn-accent top-cta" href="{t['home']}#quote">{t['quote_btn']}</a>
     </nav>
   </div>
 </header>
@@ -449,21 +559,22 @@ HERO_ART = """<svg class="art" viewBox="0 0 520 600" role="img" aria-label="Illu
 
 def sticky(t):
     return f"""<div class="sticky">
-  <a class="btn btn-accent" href="{sms_href()}">{t['text_btn']}</a>
-  <a class="btn btn-dark" href="tel:{SITE['phone_e164']}">{t.get('sticky_call', t['call_btn'])}</a>
+  <a class="btn btn-accent" href="{sms_href()}" data-ev="sms">{t['text_btn']}</a>
+  <a class="btn btn-dark" href="tel:{SITE['phone_e164']}" data-ev="call">{t.get('sticky_call', t['call_btn'])}</a>
 </div>"""
 
 
 def footer(t):
-    links = " · ".join(f'<a href="{u}" rel="noopener">{n}</a>' for n, u in profiles())
+    links = " · ".join(f'<a href="{u}" rel="noopener"' + (f' data-ev="{e}"' if e else "") + f'>{n}</a>'
+                       for n, u, e in [(n, u, e) for n, u, e in messengers()] + [(n, u, "") for n, u in profiles()])
     return f"""<footer class="foot">
   <div class="wrap">
     <p class="foot-logo">{logo()}</p>
     <p class="foot-name">{escape(t['tagline'])}</p>
-    <p>{escape(t['footer_area'])}<br><a href="tel:{SITE['phone_e164']}">{SITE['phone_display']}</a> · <a href="mailto:{SITE['email']}">{SITE['email']}</a></p>
+    <p>{escape(t['footer_area'])}<br><a href="tel:{SITE['phone_e164']}" data-ev="call">{SITE['phone_display']}</a> · <a href="mailto:{SITE['email']}" data-ev="email">{SITE['email']}</a></p>
     <p>{escape(SITE['hours_' + t['lang']])}</p>
     <p class="foot-links">{links}</p>
-    <p class="fine">{SITE['name']} is a handyman service. We do not perform electrical, plumbing or permitted work and we do not take jobs over $2,500.</p>
+    <p class="fine">{escape(t['fine'])} · <a href="/privacy/">{escape(t['privacy'])}</a></p>
   </div>
 </footer>
 {sticky(t)}
@@ -471,6 +582,14 @@ def footer(t):
 </body>
 </html>
 """
+
+
+def form_data(t):
+    wa = SITE["whatsapp_e164"]
+    return (f'data-phone="{SITE["phone_e164"]}" data-phone-display="{SITE["phone_display"]}" data-email="{SITE["email"]}" data-wa="{wa}" '
+            f'data-hi="{escape(t["msg_hi"])}" data-sent-h="{escape(t["sent_h"])}" data-sent-p="{escape(t["sent_p"])}" '
+            f'data-sent-email="{escape(t["sent_email"])}" data-sent-copy="{escape(t["sent_copy"])}" '
+            f'data-sent-copied="{escape(t["sent_copied"])}" data-sent-or="{escape(t["sent_or"])}"')
 
 
 def form(t):
@@ -481,11 +600,12 @@ def form(t):
   <div class="wrap narrow">
     <h2>{t['form_h']}</h2>
     <p>{t['form_p']}</p>
-    <form id="qform" data-phone="{SITE['phone_e164']}" data-email="{SITE['email']}" data-hi="{escape(t['msg_hi'])}">
+    <form id="qform" {form_data(t)}>
       <label>{t['f_service']}<select name="service">{svc_opts}<option>{t['f_other']}</option></select></label>
       <label>{t['f_city']}<select name="city">{city_opts}<option>{t['f_other']}</option></select></label>
       <label>{t['f_when']}<select name="when">{when_opts}</select></label>
       <label>{t['f_details']}<textarea name="details" rows="3" maxlength="600"></textarea></label>
+      <label>{escape(t['f_building'])}<input name="building" maxlength="80"></label>
       <label>{t['f_name']}<input name="name" maxlength="60" autocomplete="given-name"></label>
       <button class="btn btn-accent btn-wide" type="submit">{t['f_send']}</button>
       <p class="hint">{t['f_hint']}</p>
@@ -518,22 +638,25 @@ def home(lang):
     dont = "".join(f"<li>{escape(p)}</li>" for p in t["dont"])
     cities = "".join(f"<li>{escape(c)}</li>" for c in CITIES)
     prof = "".join(f'<a class="chip" href="{u}" rel="noopener">{n}</a>' for n, u in profiles())
-    chips = "".join(f'<button type="button" class="tchip">{escape(c)}</button>' for c in t["ask_chips"])
+    chips = "".join(f'<button type="button" class="tchip" aria-pressed="false">{escape(c)}</button>' for c in t["ask_chips"])
     slogan = "".join(f'<span class="sw">{escape(w)}</span>' for w in t["slogan"])
     condo = "".join(f'<div class="cbox"><b>{escape(a)}</b><span>{escape(b)}</span></div>' for a, b in t["condo"])
+    pm = "".join(f'<div class="cbox"><b>{escape(a)}</b><span>{escape(b)}</span></div>' for a, b in t["pm"])
+    ms = messengers()
+    alt_html = ('<p class="alt-line">' + escape(t["alt_line"]) + " " + " · ".join(f'<a href="{u}" rel="noopener" data-ev="{e}">{n}</a>' for n, u, e in ms) + "</p>") if ms else ""
     html = head(t, t["title"], t["desc"], path, alt, [faq_ld(t["faq"])])
-    html += f"""<main>
+    html += f"""<main id="main">
 <section class="hero">
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <p class="kicker">{MARK}<span>{escape(t['plates'][0])} {escape(t['plates'][1])}</span></p>
       <h1>{escape(t['ask_h'])}</h1>
       <p class="lead">{escape(t['ask_p'])}</p>
-      <form id="ask" class="ask" data-phone="{SITE['phone_e164']}" data-email="{SITE['email']}" data-hi="{escape(t['msg_hi'])}">
+      <form id="ask" class="ask" {form_data(t)}>
         <div class="ask-row"><input name="job" maxlength="300" placeholder="{escape(t['ask_ph'])}" aria-label="{escape(t['ask_h'])}"><button class="btn btn-accent" type="submit">{escape(t['ask_btn'])}</button></div>
         <div class="ask-chips">{chips}</div>
       </form>
-      <p class="from">{escape(t['from_line'])}</p>
+      <p class="from">{escape(t['from_line'])}</p>{alt_html}
     </div>
     <div class="hero-art">{HERO_ART}</div>
   </div>
@@ -543,7 +666,7 @@ def home(lang):
     <div><b data-count="{R1}" data-pre="$">${R1}</b><span>{t['per_hour'].strip('/')} · {t['min']}</span></div>
     <div><b data-count="{R2}" data-pre="$">${R2}</b><span>{t['per_hour'].strip('/')} · { {'en': 'two pros', 'ru': 'двое мастеров', 'uk': 'двоє майстрів'}[lang] }</span></div>
     <div><b>EN · RU · UA</b><span>{ {'en': 'we speak all three', 'ru': 'говорим на трёх языках', 'uk': 'говоримо трьома мовами'}[lang] }</span></div>
-    <div><b data-count="50" data-suf=" mi">50 mi</b><span>{escape(SITE['base_city'])}</span></div>
+    <div><b data-count="50" data-suf="{t['miles'][2:]}">{t['miles']}</b><span>{escape(SITE['base_city'])}</span></div>
   </div>
 </section>
 <section class="slogan" data-reveal aria-label="{escape(' '.join(t['slogan']))}"><div class="wrap slogan-in">{slogan}</div></section>
@@ -555,6 +678,7 @@ def home(lang):
 </div></section>
 <section class="sec guarantee" data-reveal><div class="wrap narrow g-in">{MARK}<div><h2>{escape(t['guarantee_h'])}</h2><p>{escape(t['guarantee_p'])}</p></div></div></section>
 <section class="sec condo" data-reveal><div class="wrap"><h2>{escape(t['condo_h'])}</h2><p class="lead">{escape(t['condo_p'])}</p><div class="condo-grid">{condo}</div></div></section>
+<section class="sec pm" data-reveal><div class="wrap"><h2>{escape(t['pm_h'])}</h2><p class="lead">{escape(t['pm_p'])}</p><div class="condo-grid">{pm}</div><p class="pm-cta"><a class="btn btn-line" href="mailto:{SITE['email']}?subject={quote(t['pm_subject'])}" data-ev="email">{escape(t['pm_btn'])}</a></p></div></section>
 <section class="sec areas"><div class="wrap"><h2>{t['areas_h']}</h2><p>{escape(t['areas_p'])}</p><ul class="cities">{cities}</ul></div></section>
 <section class="sec"><div class="wrap narrow"><h2>{t['reviews_h']}</h2><p>{escape(t['reviews_p'])}</p><p class="chips">{prof}</p></div></section>
 {faq_html(t, t['faq'])}
@@ -578,13 +702,13 @@ def service_page(lang, s):
               "areaServed": [f"{x}, FL" for x in CITIES],
               "offers": {"@type": "Offer", "price": s["price_from"], "priceCurrency": "USD"}}
     html = head(t, title, c["answer"], path, alt, [svc_ld, faq_ld(c["faq"])])
-    html += f"""<main>
+    html += f"""<main id="main">
 <section class="hero hero-sm"><div class="wrap">
   <p class="eyebrow"><a href="{t['home']}#services">← {t['back']}</a></p>
   <h1>{escape(c['name'])} · {escape(city)}</h1>
   <p class="lead">{escape(c['answer'])}</p>
   <p class="price big">{price_label(s, t)}</p>
-  <div class="cta"><a class="btn btn-accent" href="{sms_href()}">{t['text_btn']}</a><a class="btn btn-light" href="#quote">{t['quote_btn']}</a></div>
+  <div class="cta"><a class="btn btn-accent" href="{sms_href()}" data-ev="sms">{t['text_btn']}</a><a class="btn btn-light" href="#quote">{t['quote_btn']}</a></div>
 </div></section>
 <section class="sec"><div class="wrap narrow">
   <h2>{t['includes']}</h2><ul class="ticks">{do}</ul>
@@ -610,13 +734,46 @@ def review_page(lang):
         btns = f'<p>{escape(t["review_none"])}</p><a class="btn btn-accent" href="{sms_href()}">{t["text_btn"]}</a>'
     redirect = f'<meta http-equiv="refresh" content="0;url={SITE["google_review_url"]}">' if SITE["google_review_url"] and lang == "en" else ""
     html = head(t, f'{t["review_h"]} | {SITE["name"]}', t["review_p"], path, alt).replace("</head>", redirect + '<meta name="robots" content="noindex">\n</head>')
-    html += f'<main><section class="hero"><div class="wrap narrow"><h1>{t["review_h"]}</h1><p class="lead">{t["review_p"]}</p><div class="stack">{btns}</div></div></section></main>'
+    html += f'<main id="main"><section class="hero"><div class="wrap narrow"><h1>{t["review_h"]}</h1><p class="lead">{t["review_p"]}</p><div class="stack">{btns}</div></div></section></main>'
     return html + footer(t)
+
+
+def simple_page(lang, path, title, body, paths=None):
+    t = T[lang]
+    paths = paths or {l: path for l in LANGS}
+    html = head(t, f"{title} | {SITE['name']}", title, path, paths).replace("</head>", '<meta name="robots" content="noindex">\n</head>')
+    return html + f'<main id="main"><section class="hero hero-sm"><div class="wrap narrow">{body}</div></section></main>' + footer(t)
+
+
+def not_found():
+    body = "".join(f'<h2 lang="{l}">{escape(T[l]["nf_h"])}</h2><p lang="{l}">{escape(T[l]["nf_p"])} <a href="{T[l]["home"]}">{SITE["domain"].split("//")[1]}{T[l]["home"]}</a></p>' for l in LANGS)
+    return simple_page("en", "/404.html", "Page not found", "<h1>404</h1>" + body, {l: T[l]["home"] for l in LANGS})
+
+
+def privacy_page():
+    third = []
+    if SITE["ga4_id"]:
+        third.append("Google Analytics, to count visits and see which pages are read")
+    if SITE["meta_pixel_id"]:
+        third.append("the Meta Pixel, to measure our Facebook and Instagram ads")
+    track = ("We use " + " and ".join(third) + ". These services set cookies and receive your IP address and device details."
+             if third else "This site sets no cookies and runs no analytics or advertising trackers.")
+    body = f"""<h1>Privacy</h1>
+<p class="lead">{SITE['name']} keeps as little about you as possible.</p>
+<h2>The quote form</h2>
+<p>The form does not send anything to this website. It only prepares a text message or an email on your own device, and you decide whether to send it. What you send reaches our phone ({SITE['phone_display']}) or our mailbox ({SITE['email']}).</p>
+<h2>What we do with your message</h2>
+<p>We use your name, phone number, address and photos only to quote and do the job you asked for. We do not sell or share them. Ask us to delete them at any time and we will.</p>
+<h2>Visits to this site</h2>
+<p>{track} Fonts are loaded from Google Fonts and the site is hosted on GitHub Pages; both see your IP address, as any web host does.</p>
+<h2>Contact</h2>
+<p><a href="mailto:{SITE['email']}">{SITE['email']}</a> · <a href="tel:{SITE['phone_e164']}">{SITE['phone_display']}</a></p>"""
+    return simple_page("en", "/privacy/", "Privacy", body)
 
 
 def llms_txt():
     lines = [f"# {SITE['name']}", "",
-             f"> Two-person handyman crew based in {SITE['base_city']}, Florida, serving homes and condos within 50 miles (Broward, north Miami-Dade, south Palm Beach). English, Russian and Ukrainian.", "",
+             f"> Two-person handyman crew based in {SITE['base_city']}, Florida, focused on oceanfront condo owners, many of them seasonal, from Bal Harbour and Sunny Isles Beach to Aventura and Hallandale Beach. Also serves homes and condos within 50 miles (Broward, north Miami-Dade, south Palm Beach). Photo report after every job; can work while the owner is away if the building allows access. English, Russian and Ukrainian.", "",
              f"- Phone / text: {SITE['phone_display']}", f"- Email: {SITE['email']}", f"- Hours: {SITE['hours_en']}",
              f"- Prices: ${R1}/hour one pro, ${R2}/hour two-person crew, {MH}-hour minimum; TV mounting from $149; season open or close from $295.",
              "- Payment: card, Zelle, cash after the job.",
@@ -650,15 +807,24 @@ def main(out):
             write(out, svc_url(lang, s["slug"]), service_page(lang, s)); urls.append(svc_url(lang, s["slug"]))
     for lang in LANGS:
         write(out, PREFIX[lang] + "/review/", review_page(lang))
-    for f in ("styles.css", "app.js", "favicon.svg"):
+    for f in ("styles.css", "app.js", "favicon.svg", "og.png", "apple-touch-icon.png"):
         shutil.copy(os.path.join(here, "static", f), os.path.join(out, f))
     write(out, "/llms.txt", llms_txt())
     write(out, "/robots.txt", "User-agent: *\nAllow: /\nDisallow: /review/\nDisallow: /ru/review/\nDisallow: /uk/review/\n\n"
           + "".join(f"User-agent: {b}\nAllow: /\n\n" for b in ("GPTBot", "OAI-SearchBot", "ChatGPT-User", "PerplexityBot", "ClaudeBot", "Claude-SearchBot", "Google-Extended", "Applebot-Extended"))
           + f"Sitemap: {SITE['domain']}/sitemap.xml\n")
-    sm = "".join(f"<url><loc>{SITE['domain']}{u}</loc></url>" for u in urls)
-    write(out, "/sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>\n')
-    write(out, "/404.html", home("en"))
+    today = datetime.date.today().isoformat()
+    groups = [{l: T[l]["home"] for l in LANGS}] + [{l: svc_url(l, sv["slug"]) for l in LANGS} for sv in SERVICES]
+    sm = ""
+    for g in groups:
+        alts = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{SITE["domain"]}{g[l]}"/>' for l in LANGS)
+        alts += f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE["domain"]}{g["en"]}"/>'
+        for l in LANGS:
+            sm += f'<url><loc>{SITE["domain"]}{g[l]}</loc><lastmod>{today}</lastmod>{alts}</url>'
+    assert len(groups) * len(LANGS) == len(urls)
+    write(out, "/sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">{sm}</urlset>\n')
+    write(out, "/privacy/", privacy_page())
+    write(out, "/404.html", not_found())
     write(out, "/CNAME", "doubledutycrew.com\n")
     write(out, "/.nojekyll", "")
     print(f"built {len(urls)} pages into {out}")

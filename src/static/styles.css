@@ -248,3 +248,43 @@ form .btn-accent{background:var(--coral)}form .btn-accent:hover{background:var(-
 .langs .lang.on{background:var(--ink);color:var(--sand)}
 .langs .lang:hover:not(.on){color:var(--ink)}
 @media(max-width:600px){.w2{display:none}.word{font-size:16px}.mark{width:30px;height:30px}.langs .lang{padding:6px 8px;font-size:12px}.sticky .btn{padding:0 14px}}
+
+/* ===== QA pass ===== */
+/* Cyrillic headings: Fraunces has no Cyrillic glyphs */
+html:lang(ru),html:lang(uk){--sf:"Playfair Display",Georgia,"Times New Roman",serif}
+html:lang(ru) .hero h1,html:lang(uk) .hero h1{letter-spacing:-.015em}
+html:lang(ru) h1,html:lang(ru) h2,html:lang(uk) h1,html:lang(uk) h2{letter-spacing:-.01em}
+/* content stays visible when the script does not run */
+html:not(.js) [data-reveal],html:not(.js) [data-reveal] :is(.card,.how li,.cbox,.sw){opacity:1!important;transform:none!important}
+.skip{position:absolute;left:12px;top:-60px;z-index:20;background:var(--ink);color:var(--sand);padding:12px 18px;border-radius:6px;font-weight:600;text-decoration:none}
+.skip:focus{top:12px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:4px}
+select:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid var(--teal);outline-offset:1px}
+.ask-row input:focus-visible{outline:none}.ask-row:focus-within{border-color:var(--teal)}
+/* tap targets */
+.tchip{min-height:44px}
+.langs .lang{min-height:38px;min-width:40px;display:inline-flex;align-items:center;justify-content:center}
+.langs{position:relative}
+.foot p a{display:inline-block;padding:6px 0}
+.faq summary{min-height:44px;align-items:center}
+.eyebrow a{display:inline-block;padding:6px 2px}
+/* header call to action */
+.top-cta{display:none}
+@media(min-width:900px){.top-cta{display:inline-flex}}
+@media(max-width:600px){.top-nav .top-tel{display:none}}
+/* desktop "message ready" panel */
+.sent{background:#fffdf9;color:var(--ink);border:1px solid var(--line);border-left:3px solid var(--coral);border-radius:8px;padding:24px;margin-top:16px}
+.sent h3{margin:0 0 6px;font-size:20px}.sent p{margin:0 0 12px;color:var(--ink2);font-size:16px}
+.sent textarea{font-size:15px;background:var(--sand);resize:vertical}
+.sent-row{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 4px}
+.sent .btn-accent{background:var(--ink);color:var(--sand)}.sent .btn-line{border:1px solid var(--ink);background:transparent}
+.sent .hint{text-align:left;margin:10px 0 0}.sent .hint a{font-weight:600}
+.hero .sent{max-width:560px}
+.alt-line{margin:10px 0 0;font-size:15px;color:var(--muted)}.alt-line a{font-weight:600;color:var(--ink)}
+/* property managers */
+.pm{background:var(--sand2)}
+.pm .cbox{border-top:1px solid var(--ink);color:var(--ink)}.pm .cbox span{color:var(--ink2)}
+.pm .cbox:hover{border-color:var(--ink)}
+.pm-cta{margin:28px 0 0}.pm .btn-line{border:1px solid var(--ink)}
+.fine{color:#9a958e}
+.hero-sm h2{margin-top:1.2em;font-size:clamp(22px,2.4vw,30px)}
