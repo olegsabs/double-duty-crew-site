@@ -1,0 +1,192 @@
+{
+ "engines": [
+  "google_web",
+  "google_local",
+  "google_ai_overview",
+  "chatgpt",
+  "perplexity",
+  "gemini"
+ ],
+ "queries": [
+  {
+   "id": 1,
+   "q": "handyman Sunny Isles Beach",
+   "lang": "en",
+   "intent": "city"
+  },
+  {
+   "id": 2,
+   "q": "handyman Bal Harbour",
+   "lang": "en",
+   "intent": "city"
+  },
+  {
+   "id": 3,
+   "q": "handyman Aventura",
+   "lang": "en",
+   "intent": "city"
+  },
+  {
+   "id": 4,
+   "q": "handyman Golden Beach FL",
+   "lang": "en",
+   "intent": "city"
+  },
+  {
+   "id": 5,
+   "q": "handyman Hallandale Beach",
+   "lang": "en",
+   "intent": "city"
+  },
+  {
+   "id": 6,
+   "q": "TV mounting Aventura",
+   "lang": "en",
+   "intent": "service"
+  },
+  {
+   "id": 7,
+   "q": "TV mounting Sunny Isles Beach",
+   "lang": "en",
+   "intent": "service"
+  },
+  {
+   "id": 8,
+   "q": "TV mounting Hallandale Beach",
+   "lang": "en",
+   "intent": "service"
+  },
+  {
+   "id": 9,
+   "q": "furniture assembly Hallandale Beach",
+   "lang": "en",
+   "intent": "service"
+  },
+  {
+   "id": 10,
+   "q": "furniture assembly Sunny Isles Beach",
+   "lang": "en",
+   "intent": "service"
+  },
+  {
+   "id": 11,
+   "q": "IKEA assembly Aventura",
+   "lang": "en",
+   "intent": "service"
+  },
+  {
+   "id": 12,
+   "q": "curtain rod installation Sunny Isles Beach",
+   "lang": "en",
+   "intent": "service"
+  },
+  {
+   "id": 13,
+   "q": "picture hanging service Bal Harbour",
+   "lang": "en",
+   "intent": "service"
+  },
+  {
+   "id": 14,
+   "q": "who can assemble furniture in Hallandale Beach",
+   "lang": "en",
+   "intent": "conversational"
+  },
+  {
+   "id": 15,
+   "q": "Who can mount a TV in a condo in Sunny Isles Beach FL? Recommend specific local handymen.",
+   "lang": "en",
+   "intent": "conversational"
+  },
+  {
+   "id": 16,
+   "q": "best handyman for a Bal Harbour condo",
+   "lang": "en",
+   "intent": "conversational"
+  },
+  {
+   "id": 17,
+   "q": "can you mount a TV on a concrete wall in a Miami condo",
+   "lang": "en",
+   "intent": "informational"
+  },
+  {
+   "id": 18,
+   "q": "snowbird condo opening and closing service Sunny Isles",
+   "lang": "en",
+   "intent": "service"
+  },
+  {
+   "id": 19,
+   "q": "hurricane prep for my condo in Aventura while I'm away",
+   "lang": "en",
+   "intent": "conversational"
+  },
+  {
+   "id": 20,
+   "q": "Airbnb setup handyman Miami Beach",
+   "lang": "en",
+   "intent": "service"
+  },
+  {
+   "id": 21,
+   "q": "two person crew to carry heavy furniture Hallandale",
+   "lang": "en",
+   "intent": "service"
+  },
+  {
+   "id": 22,
+   "q": "handyman near Hollywood FL",
+   "lang": "en",
+   "intent": "city"
+  },
+  {
+   "id": 23,
+   "q": "Russian speaking handyman Sunny Isles Beach",
+   "lang": "en",
+   "intent": "language"
+  },
+  {
+   "id": 24,
+   "q": "Посоветуй русскоязычного мастера на час в Sunny Isles Beach или Aventura для сборки мебели",
+   "lang": "ru",
+   "intent": "language"
+  },
+  {
+   "id": 25,
+   "q": "мастер на час Авентура",
+   "lang": "ru",
+   "intent": "language"
+  },
+  {
+   "id": 26,
+   "q": "повесить телевизор Халландейл Бич",
+   "lang": "ru",
+   "intent": "language"
+  },
+  {
+   "id": 27,
+   "q": "сборка мебели IKEA Майами русский мастер",
+   "lang": "ru",
+   "intent": "language"
+  },
+  {
+   "id": 28,
+   "q": "майстер на годину Маямі українською",
+   "lang": "uk",
+   "intent": "language"
+  },
+  {
+   "id": 29,
+   "q": "Double Duty Crew handyman",
+   "lang": "en",
+   "intent": "brand"
+  },
+  {
+   "id": 30,
+   "q": "site:doubledutycrew.com",
+   "lang": "en",
+   "intent": "brand"
+  }
+ ]
+}

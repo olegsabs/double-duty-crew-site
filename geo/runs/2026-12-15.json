@@ -1,0 +1,19 @@
+{
+ "date": "2026-12-15",
+ "note": "Baseline, day 2 of the site. GBP unverified, 0 reviews. Google: 10 queries via same-origin fetch, then 429 rate limit; the rest not measured. ChatGPT: logged out, 2 queries. Perplexity: logged out asks to sign up, not measured.",
+ "scale": "3 = recommended first, 2 = named/listed, 1 = our page or profile cited as a source, 0 = absent, null = not measured",
+ "results": {
+  "1":  {"google_web": 0, "google_local": 0, "top": ["Elkin - Handyman Services", "FLATRATE HANDYMAN", "Affordable Handyman Services", "yelp.com", "mrhandyman.com", "thumbtack.com", "angi.com", "nextdoor.com"]},
+  "2":  {"google_web": 0, "top": ["housecallpro", "eugenesoulhandyman.com", "flatratehandymanfl.com", "mrhandyman.com", "angi.com", "yelp.com"]},
+  "3":  {"google_web": 0, "top": ["aventura-handyman.com", "handyman4less.net", "yelp.com", "thumbtack.com", "mrhandyman.com", "alexhandymanservicesaventura.com", "nextdoor.com"]},
+  "4":  {"google_web": 0, "top": ["alexhandymanservicesaventura.com", "bensfix.com", "flatratehandymanfl.com", "yelp.com"]},
+  "5":  {"google_web": 0, "top": ["mrhandyman.com", "bensfix.com", "yelp.com", "thumbtack.com", "craigslist.org", "handymaninhallandale.com", "nextdoor.com"]},
+  "6":  {"google_web": 0, "top": ["tv-mount-experts.com", "quickmounttv-miami.com", "yelp.com", "prontohandyman.com", "taskrabbit.com"]},
+  "7":  {"google_web": 0, "top": ["tv-mount-experts.com", "quickmounttv-miami.com", "herotvmount.com", "yelp.com"]},
+  "8":  {"google_web": 0, "top": ["tv-mount-experts.com", "housecallpro", "easytvmounting.com", "yelp.com", "thumbtack.com"]},
+  "15": {"chatgpt": 0, "top": ["Elkin - Handyman Services", "Double Handyman", "Rezero Painting and Handyman Service", "Handytech Installation", "NikSun's TV Mounting"], "insight": "ChatGPT uses map listings with ratings and tells the buyer to ask for a COI and concrete-wall experience."},
+  "24": {"chatgpt": 0, "top": ["Vitali Handyman Services ($40/h published)", "Snap & Fixed (Ukrainian team)", "Kudol (RU/UK listed)", "Miami Furniture Assembly & Mounting"], "insight": "ChatGPT quotes languages and hourly prices written in listings and ads."},
+  "29": {"google_web": 2, "top": ["facebook.com", "thumbtack.com"]},
+  "30": {"google_web": 2, "note": "site is indexed"}
+ }
+}

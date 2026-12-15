@@ -1,0 +1,32 @@
+name: IndexNow ping
+# After every deploy to main, tell Bing/Yandex/Seznam (IndexNow) which URLs exist.
+# Bing's index feeds ChatGPT search and Copilot, so fresh pages reach AI answers faster.
+on:
+  push:
+    branches: [main]
+    paths: ["docs/**"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Wait for GitHub Pages to publish
+        run: sleep 90
+      - name: Submit sitemap URLs
+        run: |
+          KEY=$(ls docs | grep -E '^[0-9a-f]{32}\.txt$' | head -1 | sed 's/\.txt$//')
+          test -n "$KEY"
+          python3 - "$KEY" <<'PY'
+          import json, re, sys, urllib.request
+          key = sys.argv[1]
+          urls = re.findall(r"<loc>([^<]+)</loc>", open("docs/sitemap.xml").read())
+          body = json.dumps({"host": "doubledutycrew.com", "key": key,
+                             "keyLocation": f"https://doubledutycrew.com/{key}.txt", "urlList": urls}).encode()
+          req = urllib.request.Request("https://api.indexnow.org/indexnow", data=body,
+                                       headers={"Content-Type": "application/json; charset=utf-8"})
+          with urllib.request.urlopen(req, timeout=30) as r:
+              print("IndexNow", r.status, "for", len(urls), "URLs")
+          PY

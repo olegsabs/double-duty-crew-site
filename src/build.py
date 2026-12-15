@@ -448,7 +448,13 @@ def business_ld():
         "priceRange": "$$",
         "knowsLanguage": ["en", "ru", "uk"],
         "address": {"@type": "PostalAddress", "addressLocality": SITE["base_city"], "addressRegion": "FL", "addressCountry": "US"},
-        "areaServed": [{"@type": "City", "name": f"{c}, FL"} for c in CITIES],
+        "additionalType": "https://en.wikipedia.org/wiki/Handyman",
+        "areaServed": [{"@type": "City", "name": f"{c}, FL"} for c in CITIES]
+        + [{"@type": "GeoCircle", "geoMidpoint": {"@type": "GeoCoordinates", "latitude": SITE["geo"][0], "longitude": SITE["geo"][1]}, "geoRadius": 80467}],
+        "knowsAbout": ["TV mounting on concrete walls", "Furniture assembly", "IKEA assembly", "Condo move-in setup",
+                       "Snowbird condo opening and closing", "Hurricane preparation for condos", "Small home repairs"],
+        "contactPoint": {"@type": "ContactPoint", "telephone": SITE["phone_e164"], "contactType": "customer service",
+                         "availableLanguage": ["English", "Russian", "Ukrainian"], "areaServed": "US-FL"},
         "openingHours": SITE["opening"],
         "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "08:00", "closes": "20:00"}],
         "geo": {"@type": "GeoCoordinates", "latitude": SITE["geo"][0], "longitude": SITE["geo"][1]},
@@ -795,6 +801,12 @@ def area_url(lang, slug):
     return PREFIX[lang] + f"/areas/{slug}/"
 
 
+def area_extra(lang, a):
+    """Links from a city page to its city x service pages (GEO). Defined late: uses geo helpers."""
+    items = [(G.CS_T[sv][lang]["h1"].format(c=a["city"]), cs_url(lang, a["slug"], sv)) for sv in G.CITY_SERVICES]
+    return f'<section class="sec"><div class="wrap narrow">{link_list(items)}</div></section>'
+
+
 def area_page(lang, a):
     t, at, c, city = T[lang], AREA_T[lang], a[lang], a["city"]
     path, paths = area_url(lang, a["slug"]), {l: area_url(l, a["slug"]) for l in LANGS}
@@ -815,6 +827,106 @@ def area_page(lang, a):
 </div></section>
 <section class="sec"><div class="wrap narrow"><h2>{escape(at['why'].format(c=city))}</h2><ul class="ticks">{pts}</ul></div></section>
 <section class="sec alt"><div class="wrap"><h2>{escape(at['svc'].format(c=city))}</h2><div class="cards">{cards}</div></div></section>
+{area_extra(lang, a)}
+{faq_html(t, faq)}
+{form(t, city)}
+</main>
+"""
+    return html + footer(t)
+
+
+# ---- GEO / AEO pages (content in geo.py; owned by the GEO loop, see geo/README.md) ----
+import geo as G  # noqa: E402
+
+SVC_BY_SLUG = {s["slug"]: s for s in SERVICES}
+
+
+def answer_url(lang, slug=""):
+    return PREFIX[lang] + "/answers/" + (f"{slug}/" if slug else "")
+
+
+def cs_url(lang, city_slug, svc_slug):
+    return PREFIX[lang] + f"/areas/{city_slug}/{svc_slug}/"
+
+
+def link_list(items):
+    return '<ul class="ticks">' + "".join(f'<li><a href="{u}">{escape(n)}</a></li>' for n, u in items) + "</ul>"
+
+
+def answer_page(lang, a):
+    t, at, c = T[lang], G.ANSWER_T[lang], a[lang]
+    path, paths = answer_url(lang, a["slug"]), {l: answer_url(l, a["slug"]) for l in LANGS}
+    url = SITE["domain"] + path
+    steps = "".join(f"<li>{escape(x)}</li>" for x in c["steps"])
+    note = f'<p class="from">{escape(c["note"])}</p>' if c["note"] else ""
+    rel = link_list([(SVC_BY_SLUG[s][lang]["name"], svc_url(lang, s)) for s in a["services"]])
+    more = link_list([(o[lang]["q"], answer_url(lang, o["slug"])) for o in G.ANSWERS if o is not a][:4])
+    qa_ld = {"@context": "https://schema.org", "@type": "FAQPage", "@id": url + "#faq", "inLanguage": lang,
+             "dateModified": a["updated"], "url": url,
+             "publisher": {"@id": SITE["domain"] + "/#business"}, "about": {"@id": SITE["domain"] + "/#business"},
+             "mainEntity": [{"@type": "Question", "name": c["q"], "acceptedAnswer": {"@type": "Answer", "text": c["a"] + " " + " ".join(c["steps"])}}]}
+    howto = {"@context": "https://schema.org", "@type": "HowTo", "name": c["q"], "inLanguage": lang,
+             "step": [{"@type": "HowToStep", "position": i + 1, "text": x} for i, x in enumerate(c["steps"])]}
+    html = head(t, f'{c["q"]} | {SITE["name"]}', c["a"][:155], path, paths, [qa_ld, howto])
+    html += f"""<main id="main">
+<article>
+<section class="hero hero-sm"><div class="wrap narrow">
+  <p class="eyebrow"><a href="{answer_url(lang)}">← {escape(at['hub_h'])}</a></p>
+  <h1>{escape(c['q'])}</h1>
+  <p class="lead">{escape(c['a'])}</p>
+  <p class="from">{escape(at['updated'])}: <time datetime="{a['updated']}">{a['updated']}</time> · {SITE['name']} · <a href="tel:{SITE['phone_e164']}">{SITE['phone_display']}</a></p>
+  <div class="cta"><a class="btn btn-accent" href="{sms_href()}" data-ev="sms">{t['text_btn']}</a><a class="btn btn-light" href="#quote">{t['quote_btn']}</a></div>
+</div></section>
+<section class="sec"><div class="wrap narrow"><h2>{escape(at['steps'])}</h2><ol class="ticks">{steps}</ol>{note}
+<h2>{escape(at['related'])}</h2>{rel}<h2>{escape(at['more'])}</h2>{more}</div></section>
+</article>
+{form(t)}
+</main>
+"""
+    return html + footer(t)
+
+
+def answers_hub(lang):
+    t, at = T[lang], G.ANSWER_T[lang]
+    path, paths = answer_url(lang), {l: answer_url(l) for l in LANGS}
+    items = "".join(f'<details><summary>{escape(a[lang]["q"])}</summary><p>{escape(a[lang]["a"])} <a href="{answer_url(lang, a["slug"])}">→</a></p></details>' for a in G.ANSWERS)
+    html = head(t, f'{at["hub_title"]} | {SITE["name"]}', at["hub_p"], path, paths,
+                [faq_ld([(a[lang]["q"], a[lang]["a"]) for a in G.ANSWERS])])
+    html += f"""<main id="main">
+<section class="hero hero-sm"><div class="wrap narrow"><h1>{escape(at['hub_h'])}</h1><p class="lead">{escape(at['hub_p'])}</p></div></section>
+<section class="sec"><div class="wrap narrow"><div class="faq">{items}</div></div></section>
+{form(t)}
+</main>
+"""
+    return html + footer(t)
+
+
+def city_service_page(lang, area, svc_slug):
+    t, s, city = T[lang], SVC_BY_SLUG[svc_slug], area["city"]
+    ct = G.CS_T[svc_slug][lang]
+    d = G.DIST[area["slug"]][lang]
+    path, paths = cs_url(lang, area["slug"], svc_slug), {l: cs_url(l, area["slug"], svc_slug) for l in LANGS}
+    lead = ct["lead"].format(c=city, d=d)
+    faq = [(ct["q1"].format(c=city), ct["a1"]), (ct["q2"].format(c=city), ct["a2"])]
+    do = "".join(f"<li>{escape(x)}</li>" for x in s[lang]["do"])
+    pts = "".join(f"<li>{escape(x)}</li>" for x in area[lang]["pts"])
+    answers = link_list([(a[lang]["q"], answer_url(lang, a["slug"])) for a in G.ANSWERS if svc_slug in a["services"]])
+    svc_ld = {"@context": "https://schema.org", "@type": "Service", "name": ct["h1"].format(c=city), "description": lead,
+              "serviceType": s["en"]["name"], "provider": {"@id": SITE["domain"] + "/#business"},
+              "areaServed": {"@type": "City", "name": f"{city}, FL"},
+              "offers": {"@type": "Offer", "price": s["price_from"], "priceCurrency": "USD"}}
+    html = head(t, ct["title"].format(c=city), lead[:155], path, paths, [svc_ld, faq_ld(faq)])
+    html += f"""<main id="main">
+<section class="hero hero-sm"><div class="wrap">
+  <p class="eyebrow"><a href="{area_url(lang, area['slug'])}">← {escape(AREA_T[lang]['h1'].format(c=city))}</a></p>
+  <h1>{escape(ct['h1'].format(c=city))}</h1>
+  <p class="lead">{escape(lead)}</p>
+  <p class="price big">{price_label(s, t)}</p>
+  <div class="cta"><a class="btn btn-accent" href="{sms_href()}" data-ev="sms">{t['text_btn']}</a><a class="btn btn-light" href="#quote">{t['quote_btn']}</a></div>
+</div></section>
+<section class="sec"><div class="wrap narrow"><h2>{t['includes']}</h2><ul class="ticks">{do}</ul>
+<h2>{escape(AREA_T[lang]['why'].format(c=city))}</h2><ul class="ticks">{pts}</ul>
+<h2>{escape(G.ANSWER_T[lang]['more'])}</h2>{answers}</div></section>
 {faq_html(t, faq)}
 {form(t, city)}
 </main>
@@ -867,6 +979,8 @@ def llms_txt():
     for s in SERVICES:
         lines.append(f"- [{s['en']['name']}]({SITE['domain']}{svc_url('en', s['slug'])}): {s['en']['answer']}")
     lines += ["", "## Areas", ""] + [f"- [{a['city']}]({SITE['domain']}{area_url('en', a['slug'])}): {a['en']['lead']}" for a in AREAS]
+    lines += ["", "## Answers", ""] + [f"- [{a['en']['q']}]({SITE['domain']}{answer_url('en', a['slug'])}): {a['en']['a']}" for a in G.ANSWERS]
+    lines += ["", "## City services", ""] + [f"- [{G.CS_T[sv]['en']['h1'].format(c=a['city'])}]({SITE['domain']}{cs_url('en', a['slug'], sv)})" for a in AREAS for sv in G.CITY_SERVICES]
     lines += ["", "## Profiles", ""] + [f"- {n}: {u}" for n, u in profiles()]
     lines += ["", "## Other languages", "", f"- [Русская версия]({SITE['domain']}/ru/)", f"- [Українська версія]({SITE['domain']}/uk/)"]
     return "\n".join(lines) + "\n"
@@ -895,6 +1009,13 @@ def main(out):
         for lang in LANGS:
             write(out, area_url(lang, a["slug"]), area_page(lang, a)); urls.append(area_url(lang, a["slug"]))
     for lang in LANGS:
+        write(out, answer_url(lang), answers_hub(lang)); urls.append(answer_url(lang))
+        for a in G.ANSWERS:
+            write(out, answer_url(lang, a["slug"]), answer_page(lang, a)); urls.append(answer_url(lang, a["slug"]))
+        for a in AREAS:
+            for sv in G.CITY_SERVICES:
+                write(out, cs_url(lang, a["slug"], sv), city_service_page(lang, a, sv)); urls.append(cs_url(lang, a["slug"], sv))
+    for lang in LANGS:
         write(out, PREFIX[lang] + "/review/", review_page(lang))
     for f in ("styles.css", "app.js", "favicon.svg", "og.png", "apple-touch-icon.png"):
         shutil.copy(os.path.join(here, "static", f), os.path.join(out, f))
@@ -904,6 +1025,8 @@ def main(out):
           + f"Sitemap: {SITE['domain']}/sitemap.xml\n")
     today = datetime.date.today().isoformat()
     groups = [{l: T[l]["home"] for l in LANGS}] + [{l: svc_url(l, sv["slug"]) for l in LANGS} for sv in SERVICES] + [{l: area_url(l, a["slug"]) for l in LANGS} for a in AREAS]
+    groups += [{l: answer_url(l) for l in LANGS}] + [{l: answer_url(l, a["slug"]) for l in LANGS} for a in G.ANSWERS]
+    groups += [{l: cs_url(l, a["slug"], sv) for l in LANGS} for a in AREAS for sv in G.CITY_SERVICES]
     sm = ""
     for g in groups:
         alts = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{SITE["domain"]}{g[l]}"/>' for l in LANGS)
