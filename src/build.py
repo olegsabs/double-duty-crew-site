@@ -592,9 +592,9 @@ def form_data(t):
             f'data-sent-copied="{escape(t["sent_copied"])}" data-sent-or="{escape(t["sent_or"])}"')
 
 
-def form(t):
+def form(t, city=None):
     svc_opts = "".join(f"<option>{escape(s[t['lang']]['name'])}</option>" for s in SERVICES)
-    city_opts = "".join(f"<option>{escape(c)}</option>" for c in CITIES)
+    city_opts = "".join(f"<option{' selected' if c == city else ''}>{escape(c)}</option>" for c in CITIES)
     when_opts = "".join(f"<option>{escape(w)}</option>" for w in t["f_when_opts"])
     return f"""<section class="sec quote" id="quote">
   <div class="wrap narrow">
@@ -636,7 +636,7 @@ def home(lang):
     if SITE["insured"]:
         promise += f"<li>{escape(t['insured'])}</li>"
     dont = "".join(f"<li>{escape(p)}</li>" for p in t["dont"])
-    cities = "".join(f"<li>{escape(c)}</li>" for c in CITIES)
+    cities = "".join((f'<li><a href="{area_url(lang, AREA_SLUG[c])}">{escape(c)}</a></li>' if c in AREA_SLUG else f"<li>{escape(c)}</li>") for c in CITIES)
     prof = "".join(f'<a class="chip" href="{u}" rel="noopener">{n}</a>' for n, u in profiles())
     chips = "".join(f'<button type="button" class="tchip" aria-pressed="false">{escape(c)}</button>' for c in t["ask_chips"])
     slogan = "".join(f'<span class="sw">{escape(w)}</span>' for w in t["slogan"])
@@ -679,7 +679,7 @@ def home(lang):
 <section class="sec guarantee" data-reveal><div class="wrap narrow g-in">{MARK}<div><h2>{escape(t['guarantee_h'])}</h2><p>{escape(t['guarantee_p'])}</p></div></div></section>
 <section class="sec condo" data-reveal><div class="wrap"><h2>{escape(t['condo_h'])}</h2><p class="lead">{escape(t['condo_p'])}</p><div class="condo-grid">{condo}</div></div></section>
 <section class="sec pm" data-reveal><div class="wrap"><h2>{escape(t['pm_h'])}</h2><p class="lead">{escape(t['pm_p'])}</p><div class="condo-grid">{pm}</div><p class="pm-cta"><a class="btn btn-line" href="mailto:{SITE['email']}?subject={quote(t['pm_subject'])}" data-ev="email">{escape(t['pm_btn'])}</a></p></div></section>
-<section class="sec areas"><div class="wrap"><h2>{t['areas_h']}</h2><p>{escape(t['areas_p'])}</p><ul class="cities">{cities}</ul></div></section>
+<section class="sec areas" id="areas"><div class="wrap"><h2>{t['areas_h']}</h2><p>{escape(t['areas_p'])}</p><ul class="cities">{cities}</ul></div></section>
 <section class="sec"><div class="wrap narrow"><h2>{t['reviews_h']}</h2><p>{escape(t['reviews_p'])}</p><p class="chips">{prof}</p></div></section>
 {faq_html(t, t['faq'])}
 {form(t)}
@@ -738,6 +738,87 @@ def review_page(lang):
     return html + footer(t)
 
 
+# City landing pages. Facts only: what kind of housing is there and what we usually do in it.
+AREAS = [
+    {"slug": "sunny-isles-beach", "city": "Sunny Isles Beach",
+     "en": {"lead": "Sunny Isles Beach is a wall of oceanfront towers along Collins Avenue, with many owners who live here only part of the year and a large Russian-speaking community. We are a few minutes north, in Hallandale Beach.",
+            "pts": ["Concrete walls in most towers: we bring the right drill and anchors for TVs, shelves and curtain rods", "Units opened before you fly in and closed when you leave, with a photo report", "English, Russian and Ukrainian, with you, your manager and the front desk"]},
+     "ru": {"lead": "Sunny Isles Beach — это стена башен у океана вдоль Collins Avenue, где многие владельцы живут только часть года, и большая русскоязычная община. Мы в нескольких минутах севернее, в Hallandale Beach.",
+            "pts": ["В большинстве башен бетонные стены: привозим нужный перфоратор и анкеры для ТВ, полок и карнизов", "Откроем квартиру к вашему прилёту и закроем при отъезде, с фотоотчётом", "По-русски, по-украински и по-английски: с вами, управляющим и ресепшеном"]},
+     "uk": {"lead": "Sunny Isles Beach — це стіна веж біля океану вздовж Collins Avenue, де багато власників живуть лише частину року, і велика російськомовна та україномовна громада. Ми за кілька хвилин на північ, у Hallandale Beach.",
+            "pts": ["У більшості веж бетонні стіни: привозимо потрібний перфоратор і анкери для ТВ, полиць і карнизів", "Відкриємо квартиру до вашого прильоту і закриємо при від'їзді, з фотозвітом", "Українською, російською та англійською: з вами, керуючим і ресепшеном"]}},
+    {"slug": "bal-harbour", "city": "Bal Harbour",
+     "en": {"lead": "Bal Harbour is a small village of oceanfront condominiums at the north end of Collins Avenue. Buildings here run on strict rules, so we plan every visit around them.",
+            "pts": ["We ask the building for its work hours and service-elevator rules before we come", "Floors, corners and elevator protected; packaging leaves with us", "Art, mirrors and TVs hung level on concrete, with wires in a paintable cover"]},
+     "ru": {"lead": "Bal Harbour — небольшой посёлок кондоминиумов у океана на северном конце Collins Avenue. Здания здесь живут по строгим правилам, и мы планируем каждый приезд под них.",
+            "pts": ["До приезда уточняем у здания часы работ и правила грузового лифта", "Пол, углы и лифт под защитой; упаковку забираем", "Картины, зеркала и ТВ вешаем по уровню на бетон, провода в кабель-канале под покраску"]},
+     "uk": {"lead": "Bal Harbour — невелике селище кондомініумів біля океану на північному кінці Collins Avenue. Будівлі тут живуть за суворими правилами, і ми плануємо кожен приїзд під них.",
+            "pts": ["До приїзду уточнюємо в будівлі години робіт і правила вантажного ліфта", "Підлога, кути і ліфт під захистом; пакування забираємо", "Картини, дзеркала і ТВ вішаємо за рівнем на бетон, дроти в кабель-каналі під фарбування"]}},
+    {"slug": "aventura", "city": "Aventura",
+     "en": {"lead": "Aventura is condo towers and gated communities around the mall and the Intracoastal, with many seasonal residents. It is the city next door to our base in Hallandale Beach.",
+            "pts": ["New furniture delivered? We assemble it, place it and take the boxes to the trash room", "A whole punch list in one visit: hinges, caulk, door stops, shelves, blinds", "Same-day or next-day visits when the schedule allows"]},
+     "ru": {"lead": "Aventura — это башни кондо и закрытые комьюнити вокруг молла и Intracoastal, где много сезонных жителей. Это соседний город с нашей базой в Hallandale Beach.",
+            "pts": ["Привезли новую мебель? Соберём, расставим и отнесём коробки в мусорную комнату", "Весь список мелочей за один приезд: петли, герметик, стопоры, полки, жалюзи", "В тот же или на следующий день, если есть окно"]},
+     "uk": {"lead": "Aventura — це вежі кондо і закриті ком'юніті навколо молу та Intracoastal, де багато сезонних мешканців. Це сусіднє місто з нашою базою в Hallandale Beach.",
+            "pts": ["Привезли нові меблі? Зберемо, розставимо і віднесемо коробки до сміттєвої кімнати", "Увесь список дрібниць за один приїзд: петлі, герметик, стопори, полиці, жалюзі", "Того ж або наступного дня, якщо є вікно"]}},
+    {"slug": "golden-beach", "city": "Golden Beach",
+     "en": {"lead": "Golden Beach is a quiet town of single-family homes between the ocean and the Intracoastal, with no towers. It sits right between Sunny Isles and our base in Hallandale Beach.",
+            "pts": ["Outdoor and patio furniture assembled and placed", "Heavy pieces carried and rearranged by two people, floors protected", "Storm prep: outdoor furniture brought in, doors and windows checked, photos sent to you"]},
+     "ru": {"lead": "Golden Beach — тихий город частных домов между океаном и Intracoastal, без башен. Он находится прямо между Sunny Isles и нашей базой в Hallandale Beach.",
+            "pts": ["Соберём и расставим уличную мебель и мебель для патио", "Тяжёлое носим и переставляем вдвоём, пол под защитой", "Перед штормом: уличную мебель внутрь, двери и окна проверены, фото вам"]},
+     "uk": {"lead": "Golden Beach — тихе місто приватних будинків між океаном та Intracoastal, без веж. Воно розташоване просто між Sunny Isles і нашою базою в Hallandale Beach.",
+            "pts": ["Зберемо і розставимо вуличні меблі та меблі для патіо", "Важке носимо і переставляємо вдвох, підлога під захистом", "Перед штормом: вуличні меблі всередину, двері та вікна перевірені, фото вам"]}},
+    {"slug": "hallandale-beach", "city": "Hallandale Beach",
+     "en": {"lead": "Hallandale Beach is our home base: oceanfront condos along Ocean Drive, the Three Islands and Golden Isles neighborhoods, and everything in between. Being local means the fastest slots are here.",
+            "pts": ["Often the same day, because we start and end our day here", "Condo rules, service elevators and trash rooms are our daily routine", "One-item jobs welcome: a TV, a crib, a sticky door"]},
+     "ru": {"lead": "Hallandale Beach — наша база: кондо у океана вдоль Ocean Drive, районы Three Islands и Golden Isles и всё, что между ними. Мы местные, поэтому здесь самые быстрые окна.",
+            "pts": ["Часто в тот же день: здесь мы начинаем и заканчиваем рабочий день", "Правила кондо, грузовые лифты и мусорные комнаты — наша ежедневная рутина", "Берём и одну задачу: телевизор, кроватку, заедающую дверь"]},
+     "uk": {"lead": "Hallandale Beach — наша база: кондо біля океану вздовж Ocean Drive, райони Three Islands і Golden Isles та все, що між ними. Ми місцеві, тому тут найшвидші вікна.",
+            "pts": ["Часто того ж дня: тут ми починаємо і закінчуємо робочий день", "Правила кондо, вантажні ліфти і сміттєві кімнати — наша щоденна рутина", "Беремо й одне завдання: телевізор, ліжечко, двері, що заїдають"]}},
+]
+AREA_T = {
+    "en": {"h1": "Handyman in {c}", "title": "Handyman in {c}, FL: TV mounting, furniture assembly, condo setup", "why": "What we usually do in {c}", "svc": "Services and prices in {c}", "all": "All areas",
+           "q1": "How much does a handyman cost in {c}?", "q2": "How fast can you come to {c}?", "a2": "Often the same or next day. Text us a photo of the job and we reply with a price and the nearest slot."},
+    "ru": {"h1": "Мастер на час в {c}", "title": "Мастер на час в {c}, FL: монтаж ТВ, сборка мебели, подготовка кондо", "why": "Что мы обычно делаем в {c}", "svc": "Услуги и цены в {c}", "all": "Все районы",
+           "q1": "Сколько стоит мастер на час в {c}?", "q2": "Как быстро приедете в {c}?", "a2": "Часто в тот же или на следующий день. Пришлите фото задачи, ответим ценой и ближайшим окном."},
+    "uk": {"h1": "Майстер на годину в {c}", "title": "Майстер на годину в {c}, FL: монтаж ТВ, збирання меблів, підготовка кондо", "why": "Що ми зазвичай робимо в {c}", "svc": "Послуги та ціни в {c}", "all": "Усі райони",
+           "q1": "Скільки коштує майстер на годину в {c}?", "q2": "Як швидко приїдете в {c}?", "a2": "Часто того ж або наступного дня. Надішліть фото завдання, відповімо ціною і найближчим вікном."},
+}
+AREA_SLUG = {a["city"]: a["slug"] for a in AREAS}
+
+
+def area_url(lang, slug):
+    return PREFIX[lang] + f"/areas/{slug}/"
+
+
+def area_page(lang, a):
+    t, at, c, city = T[lang], AREA_T[lang], a[lang], a["city"]
+    path, paths = area_url(lang, a["slug"]), {l: area_url(l, a["slug"]) for l in LANGS}
+    faq = [(at["q1"].format(c=city), T[lang]["faq"][0][1]), (at["q2"].format(c=city), at["a2"])]
+    pts = "".join(f"<li>{escape(x)}</li>" for x in c["pts"])
+    cards = "".join(f'<a class="card" href="{svc_url(lang, s["slug"])}">{icon(s["icon"])}<h3>{escape(s[lang]["name"])}</h3><p>{escape(s[lang]["short"])}</p><p class="price">{price_label(s, t)}</p></a>' for s in SERVICES)
+    svc_ld = {"@context": "https://schema.org", "@type": "Service", "name": at["h1"].format(c=city), "description": c["lead"],
+              "serviceType": "Handyman", "provider": {"@id": SITE["domain"] + "/#business"},
+              "areaServed": {"@type": "City", "name": f"{city}, FL"}}
+    html = head(t, f"{at['title'].format(c=city)} | {SITE['name']}", c["lead"], path, paths, [svc_ld, faq_ld(faq)])
+    html += f"""<main id="main">
+<section class="hero hero-sm"><div class="wrap">
+  <p class="eyebrow"><a href="{t['home']}#areas">← {at['all']}</a></p>
+  <h1>{escape(at['h1'].format(c=city))}</h1>
+  <p class="lead">{escape(c['lead'])}</p>
+  <p class="from">{escape(t['from_line'])}</p>
+  <div class="cta"><a class="btn btn-accent" href="{sms_href()}" data-ev="sms">{t['text_btn']}</a><a class="btn btn-light" href="#quote">{t['quote_btn']}</a></div>
+</div></section>
+<section class="sec"><div class="wrap narrow"><h2>{escape(at['why'].format(c=city))}</h2><ul class="ticks">{pts}</ul></div></section>
+<section class="sec alt"><div class="wrap"><h2>{escape(at['svc'].format(c=city))}</h2><div class="cards">{cards}</div></div></section>
+{faq_html(t, faq)}
+{form(t, city)}
+</main>
+"""
+    return html + footer(t)
+
+
+
 def simple_page(lang, path, title, body, paths=None):
     t = T[lang]
     paths = paths or {l: path for l in LANGS}
@@ -781,6 +862,7 @@ def llms_txt():
              "- Areas: " + ", ".join(CITIES) + ".", "", "## Services", ""]
     for s in SERVICES:
         lines.append(f"- [{s['en']['name']}]({SITE['domain']}{svc_url('en', s['slug'])}): {s['en']['answer']}")
+    lines += ["", "## Areas", ""] + [f"- [{a['city']}]({SITE['domain']}{area_url('en', a['slug'])}): {a['en']['lead']}" for a in AREAS]
     lines += ["", "## Profiles", ""] + [f"- {n}: {u}" for n, u in profiles()]
     lines += ["", "## Other languages", "", f"- [Русская версия]({SITE['domain']}/ru/)", f"- [Українська версія]({SITE['domain']}/uk/)"]
     return "\n".join(lines) + "\n"
@@ -805,6 +887,9 @@ def main(out):
         write(out, T[lang]["home"], home(lang)); urls.append(T[lang]["home"])
         for s in SERVICES:
             write(out, svc_url(lang, s["slug"]), service_page(lang, s)); urls.append(svc_url(lang, s["slug"]))
+    for a in AREAS:
+        for lang in LANGS:
+            write(out, area_url(lang, a["slug"]), area_page(lang, a)); urls.append(area_url(lang, a["slug"]))
     for lang in LANGS:
         write(out, PREFIX[lang] + "/review/", review_page(lang))
     for f in ("styles.css", "app.js", "favicon.svg", "og.png", "apple-touch-icon.png"):
@@ -814,7 +899,7 @@ def main(out):
           + "".join(f"User-agent: {b}\nAllow: /\n\n" for b in ("GPTBot", "OAI-SearchBot", "ChatGPT-User", "PerplexityBot", "ClaudeBot", "Claude-SearchBot", "Google-Extended", "Applebot-Extended"))
           + f"Sitemap: {SITE['domain']}/sitemap.xml\n")
     today = datetime.date.today().isoformat()
-    groups = [{l: T[l]["home"] for l in LANGS}] + [{l: svc_url(l, sv["slug"]) for l in LANGS} for sv in SERVICES]
+    groups = [{l: T[l]["home"] for l in LANGS}] + [{l: svc_url(l, sv["slug"]) for l in LANGS} for sv in SERVICES] + [{l: area_url(l, a["slug"]) for l in LANGS} for a in AREAS]
     sm = ""
     for g in groups:
         alts = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{SITE["domain"]}{g[l]}"/>' for l in LANGS)
@@ -824,6 +909,8 @@ def main(out):
     assert len(groups) * len(LANGS) == len(urls)
     write(out, "/sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">{sm}</urlset>\n')
     write(out, "/privacy/", privacy_page())
+    for f in sorted(os.listdir(os.path.join(here, "verify"))):  # search-engine ownership files, served from the site root
+        shutil.copy(os.path.join(here, "verify", f), os.path.join(out, f))
     write(out, "/404.html", not_found())
     write(out, "/CNAME", "doubledutycrew.com\n")
     write(out, "/.nojekyll", "")
