@@ -309,6 +309,7 @@ for _s in SERVICES:
 # Strings added by the QA pass. Kept apart so every language sits side by side.
 X = {
     "en": {
+        "consent": "By sending, you agree we may call or text you about this request, including with our AI assistant. Msg & data rates may apply. Reply STOP to opt out.",
         "skip": "Skip to content", "miles": "50 mi", "privacy": "Privacy",
         "fine": f"{SITE['name']} is a handyman service. We do not perform electrical, plumbing or permitted work and we do not take jobs over $2,500.",
         "pm_h": "For property managers, realtors and designers",
@@ -323,6 +324,7 @@ X = {
         "nf_h": "This page does not exist", "nf_p": "The address may have changed. Start from the home page:",
     },
     "ru": {
+        "consent": "Отправляя заявку, вы соглашаетесь, что мы можем позвонить или написать вам по этой заявке, в том числе с помощью нашего ИИ-ассистента. Может взиматься плата за сообщения и передачу данных. Чтобы отказаться, ответьте STOP.",
         "skip": "К содержимому", "miles": "50 миль", "privacy": "Конфиденциальность",
         "fine": f"{SITE['name']} — сервис мастеров на час. Мы не делаем электрику, сантехнику и работы, требующие разрешения, и не берём заказы дороже $2,500.",
         "pm_h": "Управляющим, риелторам и дизайнерам",
@@ -337,6 +339,7 @@ X = {
         "nf_h": "Такой страницы нет", "nf_p": "Возможно, адрес изменился. Начните с главной:",
     },
     "uk": {
+        "consent": "Надсилаючи заявку, ви погоджуєтеся, що ми можемо зателефонувати або написати вам щодо цієї заявки, зокрема за допомогою нашого ШІ-асистента. Може стягуватися плата за повідомлення та передачу даних. Щоб відмовитися, надішліть STOP.",
         "skip": "До вмісту", "miles": "50 миль", "privacy": "Конфіденційність",
         "fine": f"{SITE['name']} — сервіс майстрів на годину. Ми не робимо електрику, сантехніку та роботи, що потребують дозволу, і не беремо замовлення дорожчі за $2,500.",
         "pm_h": "Керуючим, рієлторам і дизайнерам",
@@ -609,6 +612,7 @@ def form(t, city=None):
       <label>{t['f_name']}<input name="name" maxlength="60" autocomplete="given-name"></label>
       <button class="btn btn-accent btn-wide" type="submit">{t['f_send']}</button>
       <p class="hint">{t['f_hint']}</p>
+      <p class="consent">{escape(t['consent'])}</p>
     </form>
   </div>
 </section>"""
