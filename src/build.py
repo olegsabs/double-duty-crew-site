@@ -25,6 +25,7 @@ SITE = {
     "region": "FL",
     "hours_en": "Every day, 8 am – 8 pm. Same-day visits when the schedule allows.",
     "hours_uk": "Щодня, 8:00–20:00. Того ж дня, якщо є вікно.",
+    "hours_es": "Todos los días, 8 am – 8 pm. Visitas el mismo día cuando la agenda lo permite.",
     "hours_ru": "Каждый день, 8:00–20:00. В тот же день, если есть окно.",
     "opening": "Mo-Su 08:00-20:00",
     # Fill in when known. Empty values are skipped everywhere.
@@ -284,9 +285,9 @@ T = {
     },
 }
 
-LANGS = ("en", "ru", "uk")
-PREFIX = {"en": "", "ru": "/ru", "uk": "/uk"}
-LANG_LABEL = {"en": "EN", "ru": "RU", "uk": "UA"}
+LANGS = ("en", "ru", "uk", "es")
+PREFIX = {"en": "", "ru": "/ru", "uk": "/uk", "es": "/es"}
+LANG_LABEL = {"en": "EN", "ru": "RU", "uk": "UA", "es": "ES"}
 
 
 def _fmt(x):
@@ -299,11 +300,12 @@ def _fmt(x):
     return x
 
 
-with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "uk.json"), encoding="utf-8") as _f:
-    _UK = _fmt(json.load(_f))
-T["uk"] = _UK["T"]
-for _s in SERVICES:
-    _s["uk"] = _UK["S"][_s["slug"]]
+for _code in ("uk", "es"):  # translations kept as JSON next to this file
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), f"{_code}.json"), encoding="utf-8") as _f:
+        _TR = _fmt(json.load(_f))
+    T[_code] = _TR["T"]
+    for _s in SERVICES:
+        _s[_code] = _TR["S"][_s["slug"]]
 
 
 # Strings added by the QA pass. Kept apart so every language sits side by side.
@@ -353,18 +355,34 @@ X = {
         "alt_line": "Зручніше в месенджері?",
         "nf_h": "Такої сторінки немає", "nf_p": "Можливо, адреса змінилася. Почніть з головної:",
     },
+    "es": {
+        "consent": "Al enviar, acepta que podamos llamarle o escribirle sobre esta solicitud, incluso con nuestro asistente de IA. Pueden aplicarse tarifas de mensajes y datos. Responda STOP para darse de baja.",
+        "skip": "Ir al contenido", "miles": "50 millas", "privacy": "Privacidad",
+        "fine": f"{SITE['name']} es un servicio de handyman. No hacemos trabajos eléctricos, de plomería ni que requieran permiso, y no aceptamos trabajos de más de $2,500.",
+        "pm_h": "Para administradores, realtors y diseñadores",
+        "pm_p": "Envíe la lista de pendientes de una unidad y la resolvemos en una visita. Usted y el dueño reciben el precio por escrito antes de empezar y un reporte con fotos al terminar.",
+        "pm": [("Un solo contacto", "Las mismas dos personas en cada trabajo, por mensaje, llamada o correo."), ("Papeles claros", "Precio por escrito antes, recibo detallado después del trabajo."), ("Dueño de viaje", "Coordinamos el acceso con recepción o con usted y enviamos fotos de cada paso.")],
+        "pm_btn": "Enviar la lista por correo", "pm_subject": "Lista de pendientes de una unidad",
+        "faq_extra": [("¿Pueden trabajar mientras no estoy?", "Sí, si su edificio nos deja entrar. Deje nuestros nombres en recepción o con su administrador. Recibe fotos antes, durante y después."), ("¿El estimado es gratis?", "Sí. Envíe fotos y le respondemos con un precio por escrito. Solo paga por el trabajo.")],
+        "f_building": "Edificio o nombre del condominio (opcional)",
+        "sent_h": "Su mensaje está listo", "sent_p": "Envíelo como prefiera. Respondemos en menos de una hora entre 8 am y 8 pm, y a primera hora de la mañana fuera de ese horario.",
+        "sent_email": "Abrir correo", "sent_copy": "Copiar texto", "sent_copied": "Copiado", "sent_or": "O envíe un mensaje al",
+        "alt_line": "¿Prefiere un mensajero?",
+        "nf_h": "Esta página no existe", "nf_p": "La dirección puede haber cambiado. Empiece en la página principal:",
+    },
 }
 for _l in LANGS:
     for _k, _v in X[_l].items():
         T[_l].setdefault(_k, _v)
     T[_l]["faq"] = list(T[_l]["faq"]) + X[_l]["faq_extra"]
-OG_LOCALE = {"en": "en_US", "ru": "ru_RU", "uk": "uk_UA"}
+OG_LOCALE = {"en": "en_US", "ru": "ru_RU", "uk": "uk_UA", "es": "es_US"}
 FONTS = {
     "en": "family=Archivo:wdth,wght@118,700..900&family=Fraunces:opsz,wght@9..144,400..600&family=Inter:wght@400;500;600;700",
     # Fraunces has no Cyrillic, so RU and UK headings use Playfair Display.
     "ru": "family=Archivo:wdth,wght@118,700..900&family=Playfair+Display:wght@400..600&family=Inter:wght@400;500;600;700",
 }
 FONTS["uk"] = FONTS["ru"]
+FONTS["es"] = FONTS["en"]
 
 
 def messengers():
@@ -674,8 +692,8 @@ def home(lang):
 <section class="band">
   <div class="wrap band-in">
     <div><b data-count="{R1}" data-pre="$">${R1}</b><span>{t['per_hour'].strip('/')} · {t['min']}</span></div>
-    <div><b data-count="{R2}" data-pre="$">${R2}</b><span>{t['per_hour'].strip('/')} · { {'en': 'two pros', 'ru': 'двое мастеров', 'uk': 'двоє майстрів'}[lang] }</span></div>
-    <div><b>EN · RU · UA</b><span>{ {'en': 'we speak all three', 'ru': 'говорим на трёх языках', 'uk': 'говоримо трьома мовами'}[lang] }</span></div>
+    <div><b data-count="{R2}" data-pre="$">${R2}</b><span>{t['per_hour'].strip('/')} · { {'en': 'two pros', 'ru': 'двое мастеров', 'uk': 'двоє майстрів', 'es': 'dos profesionales'}[lang] }</span></div>
+    <div><b>EN · RU · UA</b><span>{ {'en': 'we speak all three', 'ru': 'говорим на трёх языках', 'uk': 'говоримо трьома мовами', 'es': 'hablamos inglés, ruso y ucraniano'}[lang] }</span></div>
     <div><b data-count="50" data-suf="{t['miles'][2:]}">{t['miles']}</b><span>{escape(SITE['base_city'])}</span></div>
   </div>
 </section>
@@ -794,6 +812,22 @@ AREA_T = {
     "uk": {"h1": "Майстер на годину в {c}", "title": "Майстер на годину в {c}, FL: монтаж ТВ, збирання меблів, підготовка кондо", "why": "Що ми зазвичай робимо в {c}", "svc": "Послуги та ціни в {c}", "all": "Усі райони",
            "q1": "Скільки коштує майстер на годину в {c}?", "q2": "Як швидко приїдете в {c}?", "a2": "Часто того ж або наступного дня. Надішліть фото завдання, відповімо ціною і найближчим вікном."},
 }
+AREAS_ES = {
+    "sunny-isles-beach": {"lead": "Sunny Isles Beach es una hilera de torres frente al mar a lo largo de Collins Avenue, con muchos dueños que viven aquí solo parte del año. Estamos a pocos minutos al norte, en Hallandale Beach.",
+                          "pts": ["Paredes de concreto en la mayoría de las torres: traemos el taladro y los anclajes correctos para TVs, repisas y barras de cortina", "Abrimos la unidad antes de que llegue y la cerramos cuando se va, con reporte de fotos", "Coordinamos en inglés con usted, su administrador y la recepción"]},
+    "bal-harbour": {"lead": "Bal Harbour es un pequeño pueblo de condominios frente al mar en el extremo norte de Collins Avenue. Los edificios tienen reglas estrictas, así que planeamos cada visita según ellas.",
+                    "pts": ["Antes de ir, pedimos al edificio su horario de trabajo y las reglas del ascensor de servicio", "Pisos, esquinas y ascensor protegidos; el embalaje se va con nosotros", "Cuadros, espejos y TVs nivelados sobre concreto, con cables en canaleta pintable"]},
+    "aventura": {"lead": "Aventura son torres de condominios y comunidades cerradas alrededor del mall y el Intracoastal, con muchos residentes de temporada. Es la ciudad vecina de nuestra base en Hallandale Beach.",
+                 "pts": ["¿Le llegaron muebles nuevos? Los armamos, los colocamos y llevamos las cajas al cuarto de basura", "Toda una lista de pendientes en una visita: bisagras, sellador, topes, repisas, persianas", "Visitas el mismo día o al siguiente cuando la agenda lo permite"]},
+    "golden-beach": {"lead": "Golden Beach es un pueblo tranquilo de casas unifamiliares entre el mar y el Intracoastal, sin torres. Está justo entre Sunny Isles y nuestra base en Hallandale Beach.",
+                     "pts": ["Muebles de exterior y de patio armados y colocados", "Piezas pesadas cargadas y reacomodadas por dos personas, con pisos protegidos", "Preparación para tormentas: muebles de exterior adentro, puertas y ventanas revisadas, fotos para usted"]},
+    "hallandale-beach": {"lead": "Hallandale Beach es nuestra base: condominios frente al mar en Ocean Drive, los barrios Three Islands y Golden Isles, y todo lo que hay entre ellos. Al ser locales, aquí están los horarios más rápidos.",
+                         "pts": ["A menudo el mismo día, porque aquí empezamos y terminamos la jornada", "Reglas de condominio, ascensores de servicio y cuartos de basura son nuestra rutina diaria", "Aceptamos trabajos de una sola cosa: un TV, una cuna, una puerta que se traba"]},
+}
+for _a in AREAS:
+    _a["es"] = AREAS_ES[_a["slug"]]
+AREA_T["es"] = {"h1": "Handyman en {c}", "title": "Handyman en {c}, FL: montaje de TV, armado de muebles, preparación de condominios", "why": "Lo que solemos hacer en {c}", "svc": "Servicios y precios en {c}", "all": "Todas las zonas",
+                "q1": "¿Cuánto cuesta un handyman en {c}?", "q2": "¿Qué tan rápido pueden venir a {c}?", "a2": "A menudo el mismo día o al siguiente. Envíenos una foto del trabajo y le respondemos con precio y el horario más cercano."}
 AREA_SLUG = {a["city"]: a["slug"] for a in AREAS}
 
 
@@ -982,7 +1016,7 @@ def llms_txt():
     lines += ["", "## Answers", ""] + [f"- [{a['en']['q']}]({SITE['domain']}{answer_url('en', a['slug'])}): {a['en']['a']}" for a in G.ANSWERS]
     lines += ["", "## City services", ""] + [f"- [{G.CS_T[sv]['en']['h1'].format(c=a['city'])}]({SITE['domain']}{cs_url('en', a['slug'], sv)})" for a in AREAS for sv in G.CITY_SERVICES]
     lines += ["", "## Profiles", ""] + [f"- {n}: {u}" for n, u in profiles()]
-    lines += ["", "## Other languages", "", f"- [Русская версия]({SITE['domain']}/ru/)", f"- [Українська версія]({SITE['domain']}/uk/)"]
+    lines += ["", "## Other languages", "", f"- [Русская версия]({SITE['domain']}/ru/)", f"- [Українська версія]({SITE['domain']}/uk/)", f"- [Versión en español]({SITE['domain']}/es/)"]
     return "\n".join(lines) + "\n"
 
 

@@ -358,3 +358,99 @@ DIST = {
     "golden-beach": {"en": "about 5 minutes away", "ru": "примерно в 5 минутах", "uk": "приблизно за 5 хвилин"},
     "hallandale-beach": {"en": "right here", "ru": "прямо здесь", "uk": "просто тут"},
 }
+
+# ---- Spanish (es). Hablamos inglés, ruso y ucraniano: never claim we speak Spanish. ----
+_ES = {
+    "mount-tv-concrete-wall-condo": {
+        "q": "¿Se puede montar un TV en una pared de concreto en un condominio de Florida?",
+        "a": "Sí. La mayoría de las torres frente al mar en Sunny Isles Beach, Bal Harbour, Aventura y Hallandale Beach tienen paredes de concreto o bloque, y un TV queda muy firme en ellas con un rotomartillo y anclajes para concreto. Double Duty Crew monta un TV de hasta 65 pulgadas en su soporte desde $149.",
+        "steps": ["Díganos el tamaño del TV, el tipo de soporte (fijo, inclinable o articulado) y envíe una foto de la pared.",
+                  "Revisamos la pared por cables y tuberías ocultos antes de perforar.",
+                  "Perforamos con rotomartillo y colocamos tornillos o anclajes para concreto según el peso del TV y del soporte.",
+                  "Nivelamos el TV, ordenamos los cables en una canaleta pintable y aspiramos el polvo."],
+        "note": "Reubicar un tomacorriente o pasar electricidad por dentro de la pared es trabajo de un electricista con licencia; no lo hacemos."},
+    "tv-mounting-cost-sunny-isles-aventura": {
+        "q": "¿Cuánto cuesta montar un TV en Sunny Isles Beach, Aventura y Hallandale Beach?",
+        "a": "En Double Duty Crew, montar un TV de hasta 65 pulgadas en su soporte cuesta desde $149, en concreto o drywall, con canaleta para cables incluida. TVs más grandes, TVs extra en la misma visita, barras de sonido, repisas o cuadros se suman por tiempo a $65 la hora.",
+        "steps": ["El precio depende del tamaño del TV, el tipo de pared y el soporte (el articulado toma más tiempo).",
+                  "Un segundo TV en la misma visita cuesta menos que otro viaje.",
+                  "Podemos comprarle el soporte a precio de tienda o instalar el suyo.",
+                  "Envíe una foto de la pared y el modelo del TV al (754) 231-0767 y le damos un precio fijo antes de ir."],
+        "note": "Pasar cables o electricidad por dentro de la pared es trabajo eléctrico y no forma parte de nuestro servicio."},
+    "hide-tv-wires-condo": {
+        "q": "¿Un handyman puede esconder los cables del TV en la pared de un condominio?",
+        "a": "Un handyman puede esconder los cables del TV en una canaleta delgada y pintable sobre la superficie de la pared, que es la solución habitual en torres de concreto. Abrir la pared para pasar cables o electricidad por dentro, o agregar un tomacorriente detrás del TV, es trabajo eléctrico que requiere un electricista con licencia y, en un condominio, normalmente también la aprobación de la asociación.",
+        "steps": ["Canaleta: un canal delgado del TV al tomacorriente, pintado del color de la pared.",
+                  "Los cables de baja tensión (HDMI, parlantes) pueden ir en la misma canaleta; el cable de corriente sigue siendo un cable.",
+                  "Un mueble o repisa debajo del TV puede ocultar el resto.",
+                  "Si quiere un tomacorriente detrás del TV, primero un electricista con licencia; después montamos el TV."],
+        "note": "Double Duty Crew solo instala canaletas sobre la pared y no hace trabajo eléctrico."},
+    "ikea-pax-assembly-time": {
+        "q": "¿Cuánto tiempo toma armar un clóset IKEA PAX o una cama IKEA?",
+        "a": "Para un armador con experiencia, una cama IKEA suele tomar de 1 a 2 horas y la estructura de un clóset PAX con puertas de 2 a 4 horas, más si lleva muchos cajones y accesorios interiores. Double Duty Crew cobra $65 por hora por un profesional o $110 por hora por dos, con un mínimo de 2 horas, y ancla a la pared los muebles altos.",
+        "steps": ["Envíe la lista del pedido de IKEA o una foto de las cajas; estimamos las horas antes de ir.",
+                  "Los clósets altos se arman acostados y los levantan dos personas, por eso un equipo de dos es más rápido con PAX.",
+                  "Los muebles altos se anclan a la pared contra vuelcos; en concreto usamos anclajes para concreto.",
+                  "Las cajas y el embalaje se desarman y se llevan al cuarto de basura del edificio."],
+        "note": ""},
+    "close-condo-for-summer-checklist": {
+        "q": "¿Cómo cierro mi condominio del sur de Florida para el verano? (lista para snowbirds)",
+        "a": "Antes de dejar un condominio del sur de Florida para el verano: cierre la llave principal del agua, deje el aire acondicionado controlando la humedad en lugar de apagarlo, vacíe o deje entreabierta la nevera, entre los muebles del balcón, desenchufe los electrónicos y acuerde quién revisará la unidad después de las tormentas. Double Duty Crew hace la visita de cierre desde $295 con reporte de fotos.",
+        "steps": ["Agua: llave principal cerrada, máquina de hielo apagada, calentador según las reglas del edificio.",
+                  "Aire: el aire acondicionado en un ajuste seguro para la humedad (muchos dueños usan entre 78 y 82 °F) y un filtro nuevo.",
+                  "Cocina: nevera vacía y limpia, o funcionando sin nada perecedero.",
+                  "Balcón: muebles, plantas y todo lo suelto adentro antes de la temporada de huracanes.",
+                  "Electrónicos desenchufados, ventanas y puertas cerradas con llave, fotos de cada cuarto para sus registros.",
+                  "Deje una llave y un contacto en recepción o con su administrador para revisiones tras tormentas."],
+        "note": "Los problemas de aire acondicionado, plomería o electricidad que encontremos van en el reporte de fotos para un profesional con licencia; no los reparamos."},
+    "condo-balcony-hurricane-prep": {
+        "q": "¿Cómo preparo el balcón de un condominio para un huracán en Miami-Dade o Broward?",
+        "a": "Saque del balcón todo lo que el viento pueda levantar: muebles, macetas, parrillas, decoración y cojines. Cierre y trabe las puertas corredizas, baje las persianas, aleje los objetos de valor del vidrio y siga las instrucciones de su edificio sobre contraventanas y evacuación. Si usted está fuera, Double Duty Crew hace la preparación y le envía fotos, desde $295.",
+        "steps": ["Balcón completamente vacío; las macetas pesadas las entran dos personas.",
+                  "Puertas corredizas trabadas, toallas en los rieles por donde entra agua.",
+                  "Contraventanas o paneles: las reglas del edificio deciden quién los instala; ayudamos con los que no necesitan herramientas más allá de las instrucciones del edificio.",
+                  "Nevera en frío, electrónicos desenchufados, fotos de cada cuarto para usted.",
+                  "Después de la tormenta: recorrido con fotos de todo lo que necesite un profesional con licencia."],
+        "note": "No hacemos techos, cambio de ventanas, trabajo eléctrico ni estructural."},
+    "condo-building-rules-handyman": {
+        "q": "¿Qué exigen los edificios de condominios en Miami antes de un handyman o una entrega de muebles?",
+        "a": "La mayoría de las torres frente al mar en Bal Harbour, Sunny Isles Beach y Aventura fijan horarios de trabajo (a menudo solo días de semana), exigen reservar el ascensor de servicio, piden el nombre del proveedor en una lista de recepción, y muchas piden a los proveedores un certificado de seguro (COI). Pregunte a la administración sus reglas para proveedores antes de contratar a nadie.",
+        "steps": ["Pregunte a la administración: horario permitido, reglas de ruido para perforar, reserva del ascensor de servicio.",
+                  "Pregunte si los proveedores necesitan un COI y a nombre de quién; díganoslo antes de reservar.",
+                  "Ponga el nombre del equipo en la lista de recepción y reserve el ascensor por las horas estimadas.",
+                  "Pisos y ascensor protegidos; el embalaje se va con el equipo o al cuarto de basura."],
+        "note": "Las reglas cambian según el edificio; las reglas escritas de su asociación son la fuente oficial."},
+    "handyman-vs-licensed-pro-florida": {
+        "q": "¿Qué trabajos de la casa necesitan un profesional con licencia y no un handyman en Florida?",
+        "a": "En Florida, los trabajos eléctricos, de plomería, aire acondicionado, techos, estructurales y todo lo que requiera permiso de construcción son para un profesional con licencia. Un handyman como Double Duty Crew se encarga de armado, montaje, colgar cosas, sellador, parches de drywall, ajustes de puertas y gabinetes, herrajes pequeños y objetos pesados, en trabajos de menos de $2,500.",
+        "steps": ["Handyman: armado de muebles, montaje de TV y en pared, barras de cortina y persianas, repisas, cuadros.",
+                  "Handyman: parches de drywall, sellador nuevo, puertas que se traban, bisagras, burletes, barras de apoyo.",
+                  "Profesional con licencia: tomacorrientes, interruptores, lámparas conectadas dentro de la pared, paneles.",
+                  "Profesional con licencia: fugas, tuberías, inodoros, calentadores de agua, reparación de aire acondicionado, techos, ventanas, todo lo estructural o con permiso."],
+        "note": "¿No sabe cuál necesita? Envíe una foto al (754) 231-0767 y le decimos honestamente."},
+    "russian-ukrainian-speaking-handyman-miami": {
+        "q": "¿Hay un handyman que hable ruso o ucraniano en Sunny Isles Beach, Aventura o Hallandale Beach?",
+        "a": "Sí. Double Duty Crew es un equipo de dos handymen con base en Hallandale Beach que habla inglés, ruso y ucraniano con dueños, administradores y recepciones. Atiende Sunny Isles Beach, Bal Harbour, Golden Beach, Aventura y hasta 50 millas, a $65 por hora por un profesional o $110 por dos.",
+        "steps": ["Escriba o llame al (754) 231-0767 en inglés, ruso o ucraniano.",
+                  "Envíe fotos del trabajo; recibe precio y el horario más cercano.",
+                  "Nosotros hablamos en inglés con la recepción y el administrador de su edificio.",
+                  "Reporte con fotos después del trabajo."],
+        "note": ""},
+}
+for _a in ANSWERS:
+    _a["es"] = _ES[_a["slug"]]
+
+ANSWER_T["es"] = {"hub_h": "Respuestas directas", "hub_p": "Respuestas cortas y con datos a lo que más nos preguntan los dueños de condominios en Bal Harbour, Sunny Isles Beach, Aventura y Hallandale Beach.",
+                  "steps": "Paso a paso", "updated": "Actualizado", "related": "Servicio relacionado", "more": "Más respuestas", "hub_title": "Respuestas de handyman para dueños de condominios en el sur de Florida"}
+
+CS_T["tv-mounting"]["es"] = {"h1": "Montaje de TV en {c}", "title": "Montaje de TV en {c}, FL — desde $149, paredes de concreto | Double Duty Crew",
+    "lead": "El montaje de TV en {c} empieza en $149 por un TV de hasta 65 pulgadas en su soporte, en concreto o drywall, con canaleta incluida. Nuestra base está en Hallandale Beach, {d}.",
+    "q1": "¿Cuánto cuesta montar un TV en {c}?", "a1": "Desde $149 por un TV de hasta 65 pulgadas en su soporte. TVs extra, barras de sonido, repisas y cuadros se suman a $65 por hora.",
+    "q2": "¿Pueden perforar las paredes de concreto de los condominios de {c}?", "a2": "Sí. Traemos rotomartillo y anclajes para concreto según el peso del TV, y revisamos cables y tuberías antes de perforar."}
+CS_T["furniture-assembly"]["es"] = {"h1": "Armado de muebles en {c}", "title": "Armado de muebles en {c}, FL — IKEA, Wayfair, $65/h | Double Duty Crew",
+    "lead": "El armado de muebles en {c} cuesta $65 por hora por un profesional o $110 por un equipo de dos, con mínimo de 2 horas: IKEA, Wayfair, Amazon, camas, clósets, cunas y muebles de patio. Nuestra base está en Hallandale Beach, {d}.",
+    "q1": "¿Cuánto cuesta armar muebles en {c}?", "a1": "$65 por hora por un profesional, $110 por hora por dos, con mínimo de 2 horas. Una cama IKEA suele tomar 1–2 horas; un clóset PAX, 2–4 horas.",
+    "q2": "¿Se llevan las cajas?", "a2": "Sí. Desarmamos el embalaje y lo llevamos al cuarto de basura del edificio o a la acera."}
+for _slug, _d in {"sunny-isles-beach": "a unos 10 minutos", "bal-harbour": "a unos 15 minutos", "aventura": "la ciudad vecina",
+                  "golden-beach": "a unos 5 minutos", "hallandale-beach": "aquí mismo"}.items():
+    DIST[_slug]["es"] = _d

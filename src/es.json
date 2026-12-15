@@ -1,0 +1,281 @@
+{
+ "T": {
+  "lang": "es",
+  "home": "/es/",
+  "title": "Handyman para condominios en Sunny Isles, Aventura, Bal Harbour y Hallandale | Double Duty Crew",
+  "desc": "Equipo de dos handymen para dueños de condominios en Sunny Isles, Aventura, Bal Harbour y Hallandale Beach. Montaje de TV, armado de muebles, apertura y cierre de temporada, preparación para tormentas. Precio por adelantado y reporte con fotos. {PHONE}.",
+  "tagline": "Dos profesionales. Una llamada. Cada trabajo pequeño, bien hecho.",
+  "hero_h": "Handyman en {CITY} que llega y termina el trabajo",
+  "hero_p": "Armado de muebles, montaje de TV, cargar y mover objetos pesados y reparaciones menores en el sur de Florida, hasta 50 millas de {CITY}. Precios claros por hora. Envíenos una foto y le damos el precio.",
+  "ask_h": "¿Qué necesita arreglar?",
+  "ask_p": "Un equipo de dos profesionales para condominios frente al mar, de Bal Harbour a Hallandale. Hablamos inglés, ruso y ucraniano, y puede escribirnos en español. Elija un trabajo o escriba el suyo; normalmente respondemos con un precio en menos de una hora.",
+  "ask_ph": "p. ej., armar una cuna y montar un TV de 65\"",
+  "ask_btn": "Envíenoslo",
+  "ask_chips": [
+   "Montar un TV",
+   "Armar muebles",
+   "Colgar cuadros o espejos",
+   "Abrir mi unidad para la temporada",
+   "Preparación para tormentas",
+   "Reparación menor",
+   "Objetos pesados"
+  ],
+  "plates": [
+   "Dos profesionales.",
+   "Una llamada."
+  ],
+  "from_line": "Precio antes de empezar · desde ${R1}/hora · reporte con fotos después de cada trabajo",
+  "slogan": [
+   "Armado.",
+   "Montado.",
+   "Cargado.",
+   "Arreglado."
+  ],
+  "condo_h": "Pensado para dueños de condominios frente al mar",
+  "condo_p": "Nuestra zona son las torres desde Bal Harbour y Sunny Isles hasta Aventura y Hallandale. Muchos dueños viven fuera o en el norte parte del año, así que trabajamos como usted y su edificio lo necesitan.",
+  "condo": [
+   [
+    "Primero, las reglas del edificio",
+    "Ascensor de servicio, horario de trabajo y de silencio: lo confirmamos con su edificio y lo respetamos."
+   ],
+   [
+    "Pisos y pasillos protegidos",
+    "Primero las protecciones, después las herramientas. El embalaje se va con nosotros."
+   ],
+   [
+    "Apertura y cierre de temporada",
+    "Dejamos la unidad lista antes de que llegue y la revisamos cuando se va, con fotos."
+   ],
+   [
+    "¿Todavía no está en Florida?",
+    "Deje nuestro nombre en recepción. Le enviamos una foto de cada paso."
+   ]
+  ],
+  "text_btn": "Envíenos una foto",
+  "call_btn": "Llamar",
+  "quote_btn": "Pedir precio",
+  "from": "desde",
+  "per_hour": "/hora",
+  "per_job": "por TV",
+  "per_package": "paquete",
+  "min": "mínimo {MH} horas",
+  "services_h": "Lo que hacemos",
+  "more": "Detalles",
+  "how_h": "Cómo funciona",
+  "how": [
+   [
+    "Envíe una foto",
+    "Mande una foto del trabajo y su ciudad."
+   ],
+   [
+    "Reciba el precio",
+    "Respondemos con un estimado por hora y un horario, normalmente en menos de una hora."
+   ],
+   [
+    "Hecho y limpio",
+    "Terminamos, limpiamos, tomamos una foto del resultado y usted paga cuando esté conforme."
+   ]
+  ],
+  "areas_h": "Dónde trabajamos",
+  "areas_p": "Hasta 50 millas de {CITY}: Broward, Miami-Dade y el sur de Palm Beach.",
+  "promise_h": "Cómo trabajamos en su casa",
+  "guarantee_h": "Nuestra promesa de regreso",
+  "guarantee_p": "Si algo de lo que hicimos no queda bien dentro de 30 días, volvemos y lo corregimos sin costo. Sin discusiones y sin cargo por visita.",
+  "promise": [
+   "Precio acordado por escrito antes de empezar",
+   "Le avisamos por mensaje cuando vamos en camino, y llegamos a tiempo",
+   "Cubrezapatos puestos, pisos y ascensor protegidos",
+   "Las mismas dos personas en cada visita, para que sepa quién entra en su casa",
+   "Nos llevamos el embalaje y dejamos todo limpio",
+   "Fotos de antes y después para usted o su administrador",
+   "Pago con tarjeta, Zelle o efectivo después del trabajo"
+  ],
+  "insured": "Asegurados. Certificado de seguro (COI) para su edificio a pedido.",
+  "reviews_h": "Reseñas",
+  "reviews_p": "Somos un equipo nuevo y solo mostramos reseñas reales de clientes reales. Véalas en nuestros perfiles:",
+  "dont_h": "Lo que no hacemos",
+  "dont": [
+   "Trabajos eléctricos o de plomería",
+   "Trabajos de más de $2,500, estructurales o que requieran permiso",
+   "Somos un servicio de handyman"
+  ],
+  "faq_h": "Preguntas",
+  "faq": [
+   [
+    "¿Cuánto cuesta un handyman en Hallandale Beach?",
+    "${R1} por hora por un profesional y ${R2} por hora por un equipo de dos, con un mínimo de {MH} horas. El montaje de TV empieza en $149."
+   ],
+   [
+    "¿Hablan español?",
+    "Hablamos inglés, ruso y ucraniano. Puede escribirnos en español y le respondemos."
+   ],
+   [
+    "¿Qué tan rápido pueden venir?",
+    "A menudo el mismo día o al siguiente. Escríbanos y le damos el horario más cercano."
+   ],
+   [
+    "¿Qué zonas cubren?",
+    "Bal Harbour, Sunny Isles Beach, Golden Beach, Aventura, Hallandale Beach, Hollywood y el resto de Broward y el norte de Miami-Dade, hasta 50 millas."
+   ],
+   [
+    "¿Cómo pago?",
+    "Tarjeta, Zelle o efectivo, al terminar el trabajo."
+   ]
+  ],
+  "form_h": "Pedir precio",
+  "form_p": "Complete esto y su teléfono abrirá un mensaje listo para nosotros. Adjunte una foto ahí.",
+  "f_service": "Servicio",
+  "f_city": "Ciudad",
+  "f_when": "Cuándo",
+  "f_details": "Qué hay que hacer",
+  "f_name": "Su nombre",
+  "f_when_opts": [
+   "Lo antes posible",
+   "Esta semana",
+   "La próxima semana",
+   "Solo quiero el precio"
+  ],
+  "f_other": "Otra cosa",
+  "f_send": "Abrir mensaje de texto",
+  "f_hint": "¿En una computadora? Abriremos un correo, o escriba directamente al {PHONE}.",
+  "msg_hi": "¡Hola, Double Duty Crew!",
+  "footer_area": "Trabajamos en {CITY}, FL y 50 millas alrededor.",
+  "back": "Todos los servicios",
+  "includes": "Qué incluye",
+  "excludes": "Qué no incluye",
+  "review_h": "Gracias por elegirnos",
+  "review_p": "Una reseña corta ayuda a un equipo pequeño más que cualquier anuncio. Toma un minuto.",
+  "review_google": "Déjenos una reseña en Google",
+  "review_tt": "Déjenos una reseña en Thumbtack",
+  "review_none": "Estamos preparando los enlaces de reseñas. Escríbanos y le enviamos el enlace directo.",
+  "sticky_call": "Llamar"
+ },
+ "S": {
+  "furniture-assembly": {
+   "name": "Armado de muebles",
+   "short": "IKEA, Wayfair, Amazon: camas, clósets, escritorios, cunas, muebles de patio.",
+   "answer": "El armado de muebles en {CITY} y alrededores cuesta ${R1} por hora con un mínimo de {MH} horas. Una cama IKEA suele tomar 1–2 horas; un clóset PAX, 2–4 horas.",
+   "do": [
+    "Muebles para armar de IKEA, Wayfair, Amazon, West Elm y similares",
+    "Camas, clósets, cómodas, escritorios, libreros, cunas",
+    "Anclaje a la pared de muebles altos (contra vuelcos)",
+    "Muebles de patio y balcón",
+    "Desarmamos el embalaje y lo llevamos al cuarto de basura del edificio"
+   ],
+   "faq": [
+    [
+     "¿Tengo que estar en casa?",
+     "Alguien tiene que abrirnos y revisar el resultado. No hace falta que nos mire trabajar."
+    ],
+    [
+     "¿Traen herramientas?",
+     "Sí. Taladros, brocas, anclajes y niveles van con nosotros. Usted solo pone los muebles."
+    ]
+   ]
+  },
+  "tv-mounting": {
+   "name": "Montaje de TV y pared",
+   "short": "TVs, repisas, espejos, cuadros, barras de cortina y persianas, en drywall o concreto.",
+   "answer": "El montaje de TV en {CITY} empieza en $149 por un TV de hasta 65 pulgadas en su soporte. Perforamos paredes de concreto, que tienen la mayoría de los condominios del sur de Florida.",
+   "do": [
+    "TVs de hasta 85 pulgadas, soportes fijos, inclinables o articulados",
+    "Paredes de concreto, bloque y drywall",
+    "Repisas, espejos, cuadros, paredes de galería",
+    "Barras de cortina, persianas y estores",
+    "Canaletas para cables sobre la pared"
+   ],
+   "dont": [
+    "Mover o agregar tomacorrientes dentro de la pared: eso lo hace un electricista con licencia"
+   ],
+   "faq": [
+    [
+     "¿Pueden esconder los cables?",
+     "Los pasamos por una canaleta pintable sobre la pared. Pasar cables por dentro de la pared o agregar un tomacorriente es trabajo eléctrico y no lo hacemos."
+    ],
+    [
+     "¿Venden soportes?",
+     "Podemos comprarle uno a precio de tienda o instalar el suyo."
+    ]
+   ]
+  },
+  "heavy-lifting": {
+   "name": "Cargar y mover objetos pesados",
+   "short": "Dos pares de manos fuertes: reacomodar cuartos, llevar al depósito, cargar o descargar su camión o contenedor.",
+   "answer": "Un equipo de dos personas para objetos pesados cuesta ${R2} por hora con un mínimo de {MH} horas. Cargamos, reacomodamos y subimos o bajamos; no transportamos objetos en nuestro vehículo.",
+   "do": [
+    "Reacomodar muebles dentro de su casa o condominio",
+    "Llevar y traer cosas del depósito de su edificio",
+    "Cargar o descargar un camión de alquiler o contenedor que usted reservó",
+    "Colocar un sofá, colchón o electrodoméstico nuevo en su lugar",
+    "Bajar muebles viejos a la acera o al cuarto de basura"
+   ],
+   "dont": [
+    "Transportar sus pertenencias en nuestro vehículo",
+    "Desconectar electrodomésticos de gas, agua o electricidad"
+   ],
+   "faq": [
+    [
+     "¿Traen camión?",
+     "No. Somos la mano de obra. Usted alquila el camión o contenedor, nosotros cargamos y descargamos."
+    ],
+    [
+     "¿Pueden reservar el ascensor de servicio?",
+     "Lo reserva su edificio; le decimos cuánto tiempo pedir."
+    ]
+   ]
+  },
+  "small-repairs": {
+   "name": "Reparaciones menores",
+   "short": "Parches de drywall, sellador nuevo, puertas que se traban, bisagras, burletes, herrajes.",
+   "answer": "Las reparaciones menores cuestan ${R1} por hora con un mínimo de {MH} horas. Envíe una foto de la lista y le decimos cuántas horas toma antes de ir.",
+   "do": [
+    "Huecos y golpes en drywall parchados y lijados",
+    "Sellador nuevo en bañera, ducha y cocina",
+    "Puertas que se traban o no cierran, bisagras de gabinetes, correderas de cajones",
+    "Burletes, barredores de puerta, mirillas, topes",
+    "Barras de apoyo, toalleros, ganchos y otros herrajes"
+   ],
+   "dont": [
+    "Cualquier trabajo eléctrico más allá de cambiar un bombillo",
+    "Plomería: fugas, tuberías, inodoros, calentadores de agua",
+    "Trabajos de más de $2,500, estructurales o que requieran permiso"
+   ],
+   "faq": [
+    [
+     "¿Pueden hacer toda una lista en una visita?",
+     "Sí. Envíenos la lista con fotos y le cotizamos las horas."
+    ],
+    [
+     "¿Pintan?",
+     "Retoques después de nuestros propios parches, sí. Cuartos completos, todavía no."
+    ]
+   ]
+  },
+  "home-setup": {
+   "name": "Apertura, cierre de temporada y preparación para tormentas",
+   "short": "Su unidad lista antes de que aterrice, bien cerrada cuando se va y preparada para tormentas. Reporte con fotos cada vez.",
+   "answer": "Abrir o cerrar su unidad empieza en $295 por 3 horas de un profesional: armado, colgar cosas, cambio del filtro del aire acondicionado y de las baterías de los detectores de humo, y un reporte con fotos para usted o su administrador.",
+   "do": [
+    "Desempacar y armar muebles",
+    "Colgar TVs, cuadros, espejos y cortinas",
+    "Cambiar el filtro del aire acondicionado y las baterías de los detectores de humo",
+    "Recorrido con fotos de todo lo que necesite un profesional con licencia",
+    "Lista de cierre al irse: agua cerrada, aire configurado, nevera y balcón listos",
+    "Antes de una tormenta: muebles del balcón adentro, ventanas y puertas revisadas"
+   ],
+   "dont": [
+    "Reparación de aire acondicionado, plomería o electricidad: lo anotamos y le sugerimos llamar a un profesional con licencia"
+   ],
+   "faq": [
+    [
+     "Todavía no estoy en Florida. ¿Pueden hacerlo antes de que llegue?",
+     "Sí, si el edificio nos deja entrar. Recibe fotos de cada paso."
+    ],
+    [
+     "¿Es precio fijo?",
+     "$295 cubre 3 horas. El tiempo extra se cobra por hora y le avisamos antes de pasarnos."
+    ]
+   ]
+  }
+ }
+}

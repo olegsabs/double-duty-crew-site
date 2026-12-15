@@ -1,6 +1,6 @@
 # GEO / AEO / local SEO loop for doubledutycrew.com
 
-Goal: when someone in Bal Harbour, Sunny Isles Beach, Golden Beach, Aventura or Hallandale Beach asks Google, Google Maps, ChatGPT, Perplexity or Gemini for a handyman, TV mounting or furniture assembly (in English, Russian or Ukrainian), Double Duty Crew is named, ideally first.
+Goal: when someone in Bal Harbour, Sunny Isles Beach, Golden Beach, Aventura or Hallandale Beach asks Google, Google Maps, ChatGPT, Perplexity or Gemini for a handyman, TV mounting or furniture assembly (in English, Russian, Ukrainian or Spanish), Double Duty Crew is named, ideally first.
 
 ## How AI engines pick a local handyman (what we optimise)
 
@@ -40,6 +40,7 @@ Plus technical: `llms.txt`, AI crawlers allowed in `robots.txt`, IndexNow ping o
 - No fake or incentivised reviews, no reviews written by us, no sock-puppet posts.
 - Never claim licensed, insured, bonded or contractor; never "moving"/"movers" (another company's trademark in class 39).
 - No electrical, plumbing, HVAC, roof or permit work offered; jobs under $2,500.
+- Spanish pages: never claim we speak Spanish ("hablamos inglés, ruso y ucraniano; puede escribirnos en español"); no "mudanza", "contratista", "con licencia" claims about us.
 - Crew number (754) 231-0767 only; never Oleg's personal phone or Gmail.
 - No new paid spend (ads, paid listings, tools) without Oleg's explicit OK.
 - Prices on pages must match `SITE` in `src/build.py`.

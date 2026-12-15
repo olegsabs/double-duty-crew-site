@@ -187,6 +187,24 @@
    "q": "site:doubledutycrew.com",
    "lang": "en",
    "intent": "brand"
+  },
+  {
+   "id": 31,
+   "q": "handyman en Aventura",
+   "lang": "es",
+   "intent": "language"
+  },
+  {
+   "id": 32,
+   "q": "montaje de TV en Sunny Isles Beach",
+   "lang": "es",
+   "intent": "language"
+  },
+  {
+   "id": 33,
+   "q": "quién arma muebles en Hallandale Beach",
+   "lang": "es",
+   "intent": "language"
   }
  ]
 }
