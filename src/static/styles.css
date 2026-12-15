@@ -290,3 +290,4 @@ select:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px soli
 .hero-sm h2{margin-top:1.2em;font-size:clamp(22px,2.4vw,30px)}
 .cities li a{color:inherit;text-decoration:none;display:block;margin:-8px -16px;padding:8px 16px}
 .cities li:has(a){border-color:rgba(255,255,255,.5)}.cities li:has(a):hover{background:rgba(255,255,255,.2)}
+.consent{margin:10px 0 0;font-size:13px;line-height:1.45;color:var(--muted)}
