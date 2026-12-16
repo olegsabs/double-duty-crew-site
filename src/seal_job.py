@@ -6,14 +6,17 @@ the server: whoever has the link opens the card at once, on any device, with no 
 password; whoever browses the repository sees noise. The page is noindex and /j/ is
 disallowed in robots.txt; it is never in the sitemap.
 
-Usage: python3 src/seal_job.py CARD.html [--token TOKEN] [--key KEY]
-  Images referenced as src="img/x.jpg" next to CARD.html are inlined as data: URIs.
+Usage: python3 src/seal_job.py CARD.html [--lang uk=CARD.uk.html ...] [--token TOKEN] [--key KEY]
+  CARD.html is the Russian card; each --lang adds a translation and a RU / UK switch on the
+  page (the choice is remembered in the browser). Images referenced as src="img/x.jpg"
+  next to the cards are stored once and shared by all languages.
   Re-sealing an existing card: pass its --token and --key so the link stays the same.
   Prints the link. Needs the `cryptography` package (only here; the site build has no deps).
 """
 
 import argparse
 import base64
+import json
 import mimetypes
 import os
 import re
@@ -35,17 +38,17 @@ def unb64u(text: str) -> bytes:
     return base64.urlsafe_b64decode(text + "=" * (-len(text) % 4))
 
 
-def inline_images(html: str, base: str) -> str:
-    def repl(m):
-        path = os.path.join(base, m.group(2))
-        if not os.path.isfile(path):
-            return m.group(0)
+IMG = re.compile(r'src="((?!https?:|data:)[^"]+)"')
+
+
+def assets_of(html: str, base: str, into: dict) -> None:
+    for rel in IMG.findall(html):
+        path = os.path.join(base, rel)
+        if rel in into or not os.path.isfile(path):
+            continue
         mime = mimetypes.guess_type(path)[0] or "application/octet-stream"
         with open(path, "rb") as fh:
-            data = base64.b64encode(fh.read()).decode()
-        return f'{m.group(1)}="data:{mime};base64,{data}"'
-
-    return re.sub(r'(src)="((?!https?:|data:)[^"]+)"', repl, html)
+            into[rel] = f"data:{mime};base64,{base64.b64encode(fh.read()).decode()}"
 
 
 LOADER = """<!doctype html>
@@ -66,7 +69,20 @@ addEventListener("load", async () => {
   try {
     const raw = b(document.getElementById("c").textContent.trim());
     const key = await crypto.subtle.importKey("raw", b(k), "AES-GCM", false, ["decrypt"]);
-    const html = new TextDecoder().decode(await crypto.subtle.decrypt({name: "AES-GCM", iv: raw.slice(0, 12)}, key, raw.slice(12)));
+    let html = new TextDecoder().decode(await crypto.subtle.decrypt({name: "AES-GCM", iv: raw.slice(0, 12)}, key, raw.slice(12)));
+    if (html[0] === "{") {
+      const card = JSON.parse(html), langs = Object.keys(card.langs);
+      let lang = ""; try { lang = localStorage.getItem("ddc-card-lang") || ""; } catch (e) {}
+      if (!card.langs[lang]) lang = langs[0];
+      html = card.langs[lang].replace(/src="([^"]+)"/g, (s, p) => card.assets[p] ? 'src="' + card.assets[p] + '"' : s);
+      if (langs.length > 1) {
+        const pick = langs.map(l => l === lang
+          ? '<b style="padding:6px 12px;border-radius:999px;background:#14201f;color:#fff">' + l.toUpperCase() + '</b>'
+          : '<a href="#" onclick="try{localStorage.setItem(&quot;ddc-card-lang&quot;,this.dataset.l)}catch(e){};location.reload();return false" data-l="' + l + '" style="padding:6px 12px;color:#14201f;text-decoration:none">' + l.toUpperCase() + '</a>').join("");
+        const bar = '<div style="position:fixed;right:12px;bottom:12px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:999px;background:#fffdf9;border:1px solid #e2dccf;box-shadow:0 4px 16px rgba(0,0,0,.15);font:600 15px/1 system-ui,sans-serif">' + pick + '</div>';
+        html = html.includes("</body>") ? html.replace("</body>", bar + "</body>") : html + bar;
+      }
+    }
     document.open(); document.write(html); document.close();
   } catch (e) { m.textContent = "Не открылось: ссылка повреждена или устарела."; }
 });
@@ -74,13 +90,17 @@ addEventListener("load", async () => {
 """
 
 
-def seal(card: str, token: str | None, key: str | None) -> str:
-    with open(card, encoding="utf-8") as fh:
-        html = inline_images(fh.read(), os.path.dirname(os.path.abspath(card)))
+def seal(card: str, token: str | None, key: str | None, langs: list[str] = ()) -> str:
+    pages, assets = {}, {}
+    for lang, path in [("ru", card)] + [tuple(x.split("=", 1)) for x in langs]:
+        with open(path, encoding="utf-8") as fh:
+            pages[lang] = fh.read()
+        assets_of(pages[lang], os.path.dirname(os.path.abspath(path)), assets)
+    plain = json.dumps({"langs": pages, "assets": assets}, ensure_ascii=False)
     token = token or b64u(secrets.token_bytes(12))
     raw_key = unb64u(key) if key else AESGCM.generate_key(bit_length=256)
     nonce = secrets.token_bytes(12)
-    cipher = nonce + AESGCM(raw_key).encrypt(nonce, html.encode("utf-8"), None)
+    cipher = nonce + AESGCM(raw_key).encrypt(nonce, plain.encode("utf-8"), None)
     out = os.path.join(JOBS, token)
     os.makedirs(out, exist_ok=True)
     with open(os.path.join(out, "index.html"), "w", encoding="utf-8") as fh:
@@ -93,6 +113,7 @@ if __name__ == "__main__":
     ap.add_argument("card")
     ap.add_argument("--token")
     ap.add_argument("--key")
+    ap.add_argument("--lang", action="append", default=[], help="uk=path/to/card.uk.html")
     a = ap.parse_args()
-    print(seal(a.card, a.token, a.key))
+    print(seal(a.card, a.token, a.key, a.lang))
     sys.exit(0)
