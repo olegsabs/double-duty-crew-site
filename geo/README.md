@@ -29,6 +29,7 @@ Plus technical: `llms.txt`, AI crawlers allowed in `robots.txt`, IndexNow ping o
    - ChatGPT logged out: `https://chatgpt.com/?q=<query>&hints=search`, wait ~25 s, read `document.body.innerText`.
    - Google: navigate one query at a time, ≥45 s apart (a burst of fetches gets HTTP 429 after ~10). Record organic top 20, local pack, AI Overview if shown.
    - Perplexity / Gemini: only if a logged-in session exists in that browser.
+   - Google Search Console, property https://doubledutycrew.com/ (Oleg's Google account in his Chrome or the built-in browser): Performance → the Search generative AI report (AI Overviews and AI Mode), last 7 days. Record clicks, impressions, CTR, and the top pages and queries in `gsc_ai` of the run file. Also record the regular Web search totals for comparison. Data is thin for a new site; after 2–3 weeks use it to decide which `/answers/` or `/areas/` pages to expand.
    Save `runs/YYYY-MM-DD.json` in the same format and run `python3 geo/score.py geo/runs/<file>`.
 2. **Pick the top 3 gaps** (service and city queries first, then language, then conversational).
 3. **Ship site fixes** for gaps the site can close: a new answer page, a better first paragraph, a city × service pair, schema, sameAs. One PR, rebuilt `docs/`, rules checked (below).
