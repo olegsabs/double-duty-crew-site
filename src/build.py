@@ -1054,8 +1054,8 @@ def main(out):
     for f in ("styles.css", "app.js", "favicon.svg", "og.png", "apple-touch-icon.png"):
         shutil.copy(os.path.join(here, "static", f), os.path.join(out, f))
     write(out, "/llms.txt", llms_txt())
-    write(out, "/robots.txt", "User-agent: *\nAllow: /\nDisallow: /review/\nDisallow: /ru/review/\nDisallow: /uk/review/\n\n"
-          + "".join(f"User-agent: {b}\nAllow: /\n\n" for b in ("GPTBot", "OAI-SearchBot", "ChatGPT-User", "PerplexityBot", "ClaudeBot", "Claude-SearchBot", "Google-Extended", "Applebot-Extended"))
+    write(out, "/robots.txt", "User-agent: *\nAllow: /\nDisallow: /review/\nDisallow: /ru/review/\nDisallow: /uk/review/\nDisallow: /j/\n\n"
+          + "".join(f"User-agent: {b}\nAllow: /\nDisallow: /j/\n\n" for b in ("GPTBot", "OAI-SearchBot", "ChatGPT-User", "PerplexityBot", "ClaudeBot", "Claude-SearchBot", "Google-Extended", "Applebot-Extended"))
           + f"Sitemap: {SITE['domain']}/sitemap.xml\n")
     today = datetime.date.today().isoformat()
     groups = [{l: T[l]["home"] for l in LANGS}] + [{l: svc_url(l, sv["slug"]) for l in LANGS} for sv in SERVICES] + [{l: area_url(l, a["slug"]) for l in LANGS} for a in AREAS]
@@ -1072,6 +1072,9 @@ def main(out):
     write(out, "/privacy/", privacy_page())
     for f in sorted(os.listdir(os.path.join(here, "verify"))):  # search-engine ownership files, served from the site root
         shutil.copy(os.path.join(here, "verify", f), os.path.join(out, f))
+    jobs = os.path.join(here, "jobs")  # sealed crew job cards (src/seal_job.py), unlisted
+    if os.path.isdir(jobs):
+        shutil.copytree(jobs, os.path.join(out, "j"))
     write(out, "/404.html", not_found())
     write(out, "/CNAME", "doubledutycrew.com\n")
     write(out, "/.nojekyll", "")
