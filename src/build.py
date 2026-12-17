@@ -32,6 +32,9 @@ SITE = {
     "google_review_url": "",  # from GBP after verification: "Ask for reviews" link
     "google_profile_url": "",
     "thumbtack_url": "",
+    # Thumbtack "Copy shareable link" (profile > Reviews): reviews from clients who did not
+    # hire through Thumbtack, up to 10. Thumbtack clients get the request inside Thumbtack.
+    "thumbtack_review_url": "https://www.thumbtack.com/reviews/services/598086987298037783/write-customer-review?token=1%2C598086987298037783%2C1800038888%2C47b7ce4e70ad627092fe2043cba564db93bfea07a54d4c861cd9ccafcc00c427",
     "yelp_url": "",
     "facebook_url": "https://www.facebook.com/profile.php?id=61597432566043",
     "nextdoor_url": "https://nextdoor.com/page/double-duty-crew-oakland-park-fl/",
@@ -224,6 +227,8 @@ T = {
         "review_h": "Thank you for choosing us",
         "review_p": "A short review helps a small crew more than any ad. It takes a minute.",
         "review_google": "Review us on Google", "review_tt": "Review us on Thumbtack",
+        "review_fb": "Recommend us on Facebook", "review_nd": "Recommend us on Nextdoor",
+        "review_pick": "Pick the one you already use. More than one helps even more.",
         "review_none": "Our review links are being set up. Text us and we'll send the direct link.",
     },
     "ru": {
@@ -281,6 +286,8 @@ T = {
         "review_h": "Спасибо, что выбрали нас",
         "review_p": "Короткий отзыв помогает маленькой бригаде больше любой рекламы. Это минута.",
         "review_google": "Отзыв в Google", "review_tt": "Отзыв в Thumbtack",
+        "review_fb": "Рекомендация в Facebook", "review_nd": "Рекомендация в Nextdoor",
+        "review_pick": "Выберите площадку, которой уже пользуетесь. Если их несколько, это помогает ещё больше.",
         "review_none": "Ссылки на отзывы настраиваются. Напишите нам — пришлём прямую ссылку.",
     },
 }
@@ -753,15 +760,23 @@ def review_page(lang):
     t = T[lang]
     path = PREFIX[lang] + "/review/"
     alt = {l: PREFIX[l] + "/review/" for l in LANGS}
-    btns = ""
-    if SITE["google_review_url"]:
-        btns += f'<a class="btn btn-accent btn-wide" href="{SITE["google_review_url"]}">{t["review_google"]}</a>'
-    if SITE["thumbtack_url"]:
-        btns += f'<a class="btn btn-light btn-wide" href="{SITE["thumbtack_url"]}">{t["review_tt"]}</a>'
-    if not btns:
+    # Hub: every place a client can review us, one tap each. No redirect, the client picks.
+    fb = SITE["facebook_url"]
+    links = [
+        (SITE["google_review_url"], t["review_google"]),
+        (SITE["thumbtack_review_url"], t["review_tt"]),
+        (fb + ("&" if "?" in fb else "?") + "sk=reviews" if fb else "", t["review_fb"]),
+        (SITE["nextdoor_url"], t["review_nd"]),
+    ]
+    links = [(u, label) for u, label in links if u]
+    btns = "".join(
+        f'<a class="btn {"btn-accent" if i == 0 else "btn-light"} btn-wide" href="{escape(u)}" rel="noopener">{label}</a>'
+        for i, (u, label) in enumerate(links))
+    if btns:
+        btns = f'<p>{escape(t["review_pick"])}</p>' + btns
+    else:
         btns = f'<p>{escape(t["review_none"])}</p><a class="btn btn-accent" href="{sms_href()}">{t["text_btn"]}</a>'
-    redirect = f'<meta http-equiv="refresh" content="0;url={SITE["google_review_url"]}">' if SITE["google_review_url"] and lang == "en" else ""
-    html = head(t, f'{t["review_h"]} | {SITE["name"]}', t["review_p"], path, alt).replace("</head>", redirect + '<meta name="robots" content="noindex">\n</head>')
+    html = head(t, f'{t["review_h"]} | {SITE["name"]}', t["review_p"], path, alt).replace("</head>", '<meta name="robots" content="noindex">\n</head>')
     html += f'<main id="main"><section class="hero"><div class="wrap narrow"><h1>{t["review_h"]}</h1><p class="lead">{t["review_p"]}</p><div class="stack">{btns}</div></div></section></main>'
     return html + footer(t)
 

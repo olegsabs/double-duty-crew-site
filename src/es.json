@@ -147,6 +147,9 @@
   "review_p": "Una reseña corta ayuda a un equipo pequeño más que cualquier anuncio. Toma un minuto.",
   "review_google": "Déjenos una reseña en Google",
   "review_tt": "Déjenos una reseña en Thumbtack",
+  "review_fb": "Recomiéndenos en Facebook",
+  "review_nd": "Recomiéndenos en Nextdoor",
+  "review_pick": "Elija el sitio que ya usa. Más de uno ayuda todavía más.",
   "review_none": "Estamos preparando los enlaces de reseñas. Escríbanos y le enviamos el enlace directo.",
   "sticky_call": "Llamar"
  },
