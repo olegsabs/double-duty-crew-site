@@ -322,7 +322,6 @@ X = {
         "optin_msg": "I agree to receive texts and calls from Double Duty Crew about this request.",
         "pp": "Privacy Policy",
         "terms": "SMS Terms",
-        "consent": "By sending, you agree we may call or text you about this request, including with our AI assistant. Msg & data rates may apply. Reply STOP to opt out.",
         "skip": "Skip to content", "miles": "50 mi", "privacy": "Privacy",
         "fine": f"{SITE['name']} is a handyman service. We do not perform electrical, plumbing or permitted work and we do not take jobs over $2,500.",
         "pm_h": "For property managers, realtors and designers",
@@ -341,7 +340,6 @@ X = {
         "optin_msg": "Я согласен(на) получать SMS и звонки от Double Duty Crew по этой заявке.",
         "pp": "Политика конфиденциальности",
         "terms": "Условия SMS",
-        "consent": "Отправляя заявку, вы соглашаетесь, что мы можем позвонить или написать вам по этой заявке, в том числе с помощью нашего ИИ-ассистента. Может взиматься плата за сообщения и передачу данных. Чтобы отказаться, ответьте STOP.",
         "skip": "К содержимому", "miles": "50 миль", "privacy": "Конфиденциальность",
         "fine": f"{SITE['name']} — сервис мастеров на час. Мы не делаем электрику, сантехнику и работы, требующие разрешения, и не берём заказы дороже $2,500.",
         "pm_h": "Управляющим, риелторам и дизайнерам",
@@ -360,7 +358,6 @@ X = {
         "optin_msg": "Я погоджуюся отримувати SMS і дзвінки від Double Duty Crew щодо цієї заявки.",
         "pp": "Політика конфіденційності",
         "terms": "Умови SMS",
-        "consent": "Надсилаючи заявку, ви погоджуєтеся, що ми можемо зателефонувати або написати вам щодо цієї заявки, зокрема за допомогою нашого ШІ-асистента. Може стягуватися плата за повідомлення та передачу даних. Щоб відмовитися, надішліть STOP.",
         "skip": "До вмісту", "miles": "50 миль", "privacy": "Конфіденційність",
         "fine": f"{SITE['name']} — сервіс майстрів на годину. Ми не робимо електрику, сантехніку та роботи, що потребують дозволу, і не беремо замовлення дорожчі за $2,500.",
         "pm_h": "Керуючим, рієлторам і дизайнерам",
@@ -379,7 +376,6 @@ X = {
         "optin_msg": "Acepto recibir mensajes de texto y llamadas de Double Duty Crew sobre esta solicitud.",
         "pp": "Política de privacidad",
         "terms": "Términos de SMS",
-        "consent": "Al enviar, acepta que podamos llamarle o escribirle sobre esta solicitud, incluso con nuestro asistente de IA. Pueden aplicarse tarifas de mensajes y datos. Responda STOP para darse de baja.",
         "skip": "Ir al contenido", "miles": "50 millas", "privacy": "Privacidad",
         "fine": f"{SITE['name']} es un servicio de handyman. No hacemos trabajos eléctricos, de plomería ni que requieran permiso, y no aceptamos trabajos de más de $2,500.",
         "pm_h": "Para administradores, realtors y diseñadores",
@@ -660,7 +656,6 @@ def form(t, city=None):
       <label class="optin"><input type="checkbox" name="optin" value="yes"><span>{escape(t['optin'])} <a href="/privacy/">{escape(t['pp'])}</a> · <a href="/terms/">{escape(t['terms'])}</a></span></label>
       <button class="btn btn-accent btn-wide" type="submit">{t['f_send']}</button>
       <p class="hint">{t['f_hint']}</p>
-      <p class="consent">{escape(t['consent'])}</p>
     </form>
   </div>
 </section>"""
