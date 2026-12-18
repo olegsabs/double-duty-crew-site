@@ -318,6 +318,8 @@ for _code in ("uk", "es"):  # translations kept as JSON next to this file
 # Strings added by the QA pass. Kept apart so every language sits side by side.
 X = {
     "en": {
+        "work_h": 'Recent work', "work_p": "A vacation rental home in Delray Beach, set up in one day in December 2026. Photos shared with the owner's permission.",
+        "work": ['Glass end tables assembled, TV mounted on the wall', 'Canvas art hung in line with the window shade', 'Brass rod and floor-length curtains in the bedroom', 'Curtain rod and panels over the French doors'],
         "optin": "I agree to receive texts and calls (including from an AI assistant) from Double Duty Crew about my request. Msg frequency varies, msg & data rates may apply. Reply STOP to opt out, HELP for help.",
         "optin_msg": "I agree to receive texts and calls from Double Duty Crew about this request.",
         "pp": "Privacy Policy",
@@ -336,6 +338,8 @@ X = {
         "nf_h": "This page does not exist", "nf_p": "The address may have changed. Start from the home page:",
     },
     "ru": {
+        "work_h": 'Недавняя работа', "work_p": 'Дом под краткосрочную аренду в Delray Beach, подготовили за один день в декабре 2026. Фото публикуем с разрешения владелицы.',
+        "work": ['Собрали стеклянные столики, повесили телевизор на стену', 'Повесили картину на одной линии с жалюзи', 'Латунный карниз и шторы в пол в спальне', 'Карниз и шторы над французской дверью'],
         "optin": "Я согласен(на) получать SMS и звонки (в том числе от ИИ-ассистента) от Double Duty Crew по моей заявке. Частота сообщений бывает разной, может взиматься плата за сообщения и передачу данных. Ответьте STOP, чтобы отказаться, HELP, чтобы получить помощь.",
         "optin_msg": "Я согласен(на) получать SMS и звонки от Double Duty Crew по этой заявке.",
         "pp": "Политика конфиденциальности",
@@ -354,6 +358,8 @@ X = {
         "nf_h": "Такой страницы нет", "nf_p": "Возможно, адрес изменился. Начните с главной:",
     },
     "uk": {
+        "work_h": 'Нещодавня робота', "work_p": 'Будинок під короткострокову оренду в Delray Beach, підготували за один день у грудні 2026. Фото публікуємо з дозволу власниці.',
+        "work": ['Зібрали скляні столики, повісили телевізор на стіну', 'Повісили картину на одній лінії з жалюзі', 'Латунний карниз і штори до підлоги у спальні', 'Карниз і штори над французькими дверима'],
         "optin": "Я погоджуюся отримувати SMS і дзвінки (зокрема від ШІ-асистента) від Double Duty Crew щодо моєї заявки. Частота повідомлень буває різною, може стягуватися плата за повідомлення та передачу даних. Надішліть STOP, щоб відмовитися, HELP, щоб отримати допомогу.",
         "optin_msg": "Я погоджуюся отримувати SMS і дзвінки від Double Duty Crew щодо цієї заявки.",
         "pp": "Політика конфіденційності",
@@ -372,6 +378,8 @@ X = {
         "nf_h": "Такої сторінки немає", "nf_p": "Можливо, адреса змінилася. Почніть з головної:",
     },
     "es": {
+        "work_h": 'Trabajo reciente', "work_p": 'Una casa de alquiler vacacional en Delray Beach, preparada en un día en diciembre de 2026. Fotos publicadas con permiso de la propietaria.',
+        "work": ['Mesas auxiliares de vidrio armadas y televisor montado en la pared', 'Cuadro colgado a la altura de la persiana', 'Barra de latón y cortinas hasta el piso en el dormitorio', 'Barra y cortinas sobre las puertas francesas'],
         "optin": "Acepto recibir mensajes de texto y llamadas (incluso de un asistente de IA) de Double Duty Crew sobre mi solicitud. La frecuencia de los mensajes varía; pueden aplicarse tarifas de mensajes y datos. Responda STOP para darse de baja, HELP para obtener ayuda.",
         "optin_msg": "Acepto recibir mensajes de texto y llamadas de Double Duty Crew sobre esta solicitud.",
         "pp": "Política de privacidad",
@@ -666,6 +674,18 @@ def faq_html(t, pairs):
     return f'<section class="sec"><div class="wrap narrow"><h2>{t["faq_h"]}</h2><div class="faq">{items}</div></div></section>'
 
 
+WORK = ("end-tables", "art", "bedroom-curtains", "french-door-curtains")
+
+
+def work(t):
+    figs = "".join(
+        f'<figure><img src="/work/{n}-640.jpg" srcset="/work/{n}-640.jpg 640w, /work/{n}-1200.jpg 1200w" '
+        f'sizes="(min-width:700px) 540px, 92vw" width="1200" height="900" loading="lazy" decoding="async" alt="{escape(c)}">'
+        f'<figcaption>{escape(c)}</figcaption></figure>' for n, c in zip(WORK, t["work"]))
+    return (f'<section class="sec work" id="work" data-reveal><div class="wrap"><h2>{escape(t["work_h"])}</h2>'
+            f'<p class="lead">{escape(t["work_p"])}</p><div class="work-grid">{figs}</div></div></section>')
+
+
 def home(lang):
     t = T[lang]
     path, alt = t["home"], {l: T[l]["home"] for l in LANGS}
@@ -719,6 +739,7 @@ def home(lang):
 <section class="slogan" data-reveal aria-label="{escape(' '.join(t['slogan']))}"><div class="wrap slogan-in">{slogan}</div></section>
 <section class="sec" id="services" data-reveal><div class="wrap"><h2>{t['services_h']}</h2><div class="cards">{cards}</div></div></section>
 <section class="sec alt" data-reveal><div class="wrap"><h2>{t['how_h']}</h2><ol class="how">{how}</ol></div></section>
+{work(t)}
 <section class="sec"><div class="wrap two">
   <div><h2>{t['promise_h']}</h2><ul class="ticks">{promise}</ul></div>
   <div><h2>{t['dont_h']}</h2><ul class="crosses">{dont}</ul></div>
@@ -1109,6 +1130,7 @@ def main(out):
         write(out, PREFIX[lang] + "/review/", review_page(lang))
     for f in ("styles.css", "app.js", "favicon.svg", "og.png", "apple-touch-icon.png"):
         shutil.copy(os.path.join(here, "static", f), os.path.join(out, f))
+    shutil.copytree(os.path.join(here, "static", "work"), os.path.join(out, "work"), dirs_exist_ok=True)
     write(out, "/llms.txt", llms_txt())
     write(out, "/robots.txt", "User-agent: *\nAllow: /\nDisallow: /review/\nDisallow: /ru/review/\nDisallow: /uk/review/\nDisallow: /j/\n\n"
           + "".join(f"User-agent: {b}\nAllow: /\nDisallow: /j/\n\n" for b in ("GPTBot", "OAI-SearchBot", "ChatGPT-User", "PerplexityBot", "ClaudeBot", "Claude-SearchBot", "Google-Extended", "Applebot-Extended"))
