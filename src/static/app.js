@@ -77,6 +77,7 @@
     if (det) lines.push(det);
     var name = (d.get('name') || '').trim();
     if (name) lines.push('— ' + name);
+    if (d.get('optin') && q.dataset.optin) lines.push(q.dataset.optin);
     deliver(q, 'Quote request: ' + d.get('service'), lines.join('\n'));
   });
 

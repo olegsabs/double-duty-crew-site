@@ -318,6 +318,10 @@ for _code in ("uk", "es"):  # translations kept as JSON next to this file
 # Strings added by the QA pass. Kept apart so every language sits side by side.
 X = {
     "en": {
+        "optin": "I agree to receive texts and calls (including from an AI assistant) from Double Duty Crew about my request. Msg frequency varies, msg & data rates may apply. Reply STOP to opt out, HELP for help.",
+        "optin_msg": "I agree to receive texts and calls from Double Duty Crew about this request.",
+        "pp": "Privacy Policy",
+        "terms": "SMS Terms",
         "consent": "By sending, you agree we may call or text you about this request, including with our AI assistant. Msg & data rates may apply. Reply STOP to opt out.",
         "skip": "Skip to content", "miles": "50 mi", "privacy": "Privacy",
         "fine": f"{SITE['name']} is a handyman service. We do not perform electrical, plumbing or permitted work and we do not take jobs over $2,500.",
@@ -333,6 +337,10 @@ X = {
         "nf_h": "This page does not exist", "nf_p": "The address may have changed. Start from the home page:",
     },
     "ru": {
+        "optin": "Я согласен(на) получать SMS и звонки (в том числе от ИИ-ассистента) от Double Duty Crew по моей заявке. Частота сообщений бывает разной, может взиматься плата за сообщения и передачу данных. Ответьте STOP, чтобы отказаться, HELP, чтобы получить помощь.",
+        "optin_msg": "Я согласен(на) получать SMS и звонки от Double Duty Crew по этой заявке.",
+        "pp": "Политика конфиденциальности",
+        "terms": "Условия SMS",
         "consent": "Отправляя заявку, вы соглашаетесь, что мы можем позвонить или написать вам по этой заявке, в том числе с помощью нашего ИИ-ассистента. Может взиматься плата за сообщения и передачу данных. Чтобы отказаться, ответьте STOP.",
         "skip": "К содержимому", "miles": "50 миль", "privacy": "Конфиденциальность",
         "fine": f"{SITE['name']} — сервис мастеров на час. Мы не делаем электрику, сантехнику и работы, требующие разрешения, и не берём заказы дороже $2,500.",
@@ -348,6 +356,10 @@ X = {
         "nf_h": "Такой страницы нет", "nf_p": "Возможно, адрес изменился. Начните с главной:",
     },
     "uk": {
+        "optin": "Я погоджуюся отримувати SMS і дзвінки (зокрема від ШІ-асистента) від Double Duty Crew щодо моєї заявки. Частота повідомлень буває різною, може стягуватися плата за повідомлення та передачу даних. Надішліть STOP, щоб відмовитися, HELP, щоб отримати допомогу.",
+        "optin_msg": "Я погоджуюся отримувати SMS і дзвінки від Double Duty Crew щодо цієї заявки.",
+        "pp": "Політика конфіденційності",
+        "terms": "Умови SMS",
         "consent": "Надсилаючи заявку, ви погоджуєтеся, що ми можемо зателефонувати або написати вам щодо цієї заявки, зокрема за допомогою нашого ШІ-асистента. Може стягуватися плата за повідомлення та передачу даних. Щоб відмовитися, надішліть STOP.",
         "skip": "До вмісту", "miles": "50 миль", "privacy": "Конфіденційність",
         "fine": f"{SITE['name']} — сервіс майстрів на годину. Ми не робимо електрику, сантехніку та роботи, що потребують дозволу, і не беремо замовлення дорожчі за $2,500.",
@@ -363,6 +375,10 @@ X = {
         "nf_h": "Такої сторінки немає", "nf_p": "Можливо, адреса змінилася. Почніть з головної:",
     },
     "es": {
+        "optin": "Acepto recibir mensajes de texto y llamadas (incluso de un asistente de IA) de Double Duty Crew sobre mi solicitud. La frecuencia de los mensajes varía; pueden aplicarse tarifas de mensajes y datos. Responda STOP para darse de baja, HELP para obtener ayuda.",
+        "optin_msg": "Acepto recibir mensajes de texto y llamadas de Double Duty Crew sobre esta solicitud.",
+        "pp": "Política de privacidad",
+        "terms": "Términos de SMS",
         "consent": "Al enviar, acepta que podamos llamarle o escribirle sobre esta solicitud, incluso con nuestro asistente de IA. Pueden aplicarse tarifas de mensajes y datos. Responda STOP para darse de baja.",
         "skip": "Ir al contenido", "miles": "50 millas", "privacy": "Privacidad",
         "fine": f"{SITE['name']} es un servicio de handyman. No hacemos trabajos eléctricos, de plomería ni que requieran permiso, y no aceptamos trabajos de más de $2,500.",
@@ -608,7 +624,7 @@ def footer(t):
     <p>{escape(t['footer_area'])}<br><a href="tel:{SITE['phone_e164']}" data-ev="call">{SITE['phone_display']}</a> · <a href="mailto:{SITE['email']}" data-ev="email">{SITE['email']}</a></p>
     <p>{escape(SITE['hours_' + t['lang']])}</p>
     <p class="foot-links">{links}</p>
-    <p class="fine">{escape(t['fine'])} · <a href="/privacy/">{escape(t['privacy'])}</a></p>
+    <p class="fine">{escape(t['fine'])} · <a href="/privacy/">{escape(t['pp'])}</a> · <a href="/terms/">{escape(t['terms'])}</a></p>
   </div>
 </footer>
 {sticky(t)}
@@ -623,7 +639,7 @@ def form_data(t):
     return (f'data-phone="{SITE["phone_e164"]}" data-phone-display="{SITE["phone_display"]}" data-email="{SITE["email"]}" data-wa="{wa}" '
             f'data-hi="{escape(t["msg_hi"])}" data-sent-h="{escape(t["sent_h"])}" data-sent-p="{escape(t["sent_p"])}" '
             f'data-sent-email="{escape(t["sent_email"])}" data-sent-copy="{escape(t["sent_copy"])}" '
-            f'data-sent-copied="{escape(t["sent_copied"])}" data-sent-or="{escape(t["sent_or"])}"')
+            f'data-sent-copied="{escape(t["sent_copied"])}" data-sent-or="{escape(t["sent_or"])}" data-optin="{escape(t["optin_msg"])}"')
 
 
 def form(t, city=None):
@@ -641,6 +657,7 @@ def form(t, city=None):
       <label>{t['f_details']}<textarea name="details" rows="3" maxlength="600"></textarea></label>
       <label>{escape(t['f_building'])}<input name="building" maxlength="80"></label>
       <label>{t['f_name']}<input name="name" maxlength="60" autocomplete="given-name"></label>
+      <label class="optin"><input type="checkbox" name="optin" value="yes"><span>{escape(t['optin'])} <a href="/privacy/">{escape(t['pp'])}</a> · <a href="/terms/">{escape(t['terms'])}</a></span></label>
       <button class="btn btn-accent btn-wide" type="submit">{t['f_send']}</button>
       <p class="hint">{t['f_hint']}</p>
       <p class="consent">{escape(t['consent'])}</p>
@@ -984,10 +1001,12 @@ def city_service_page(lang, area, svc_slug):
 
 
 
-def simple_page(lang, path, title, body, paths=None):
+def simple_page(lang, path, title, body, paths=None, index=False):
     t = T[lang]
     paths = paths or {l: path for l in LANGS}
-    html = head(t, f"{title} | {SITE['name']}", title, path, paths).replace("</head>", '<meta name="robots" content="noindex">\n</head>')
+    html = head(t, f"{title} | {SITE['name']}", title, path, paths)
+    if not index:
+        html = html.replace("</head>", '<meta name="robots" content="noindex">\n</head>')
     return html + f'<main id="main"><section class="hero hero-sm"><div class="wrap narrow">{body}</div></section></main>' + footer(t)
 
 
@@ -1004,17 +1023,44 @@ def privacy_page():
         third.append("the Meta Pixel, to measure our Facebook and Instagram ads")
     track = ("We use " + " and ".join(third) + ". These services set cookies and receive your IP address and device details."
              if third else "This site sets no cookies and runs no analytics or advertising trackers.")
-    body = f"""<h1>Privacy</h1>
+    body = f"""<h1>Privacy Policy</h1>
 <p class="lead">{SITE['name']} keeps as little about you as possible.</p>
+<h2>What we collect</h2>
+<p>Only what you give us when you ask for a quote or a job: your name, phone number, email address if you write to us by email, the address or building of the job, the details and photos of the job, and the texts, emails and calls you exchange with us.</p>
+<h2>How we use it</h2>
+<p>We use it to answer your request: to quote the job, confirm it, agree on a visit time, ask for photos, do the work, send your receipt and follow up on that job. Calls and texts to and from {SITE['phone_display']} may be handled by our AI assistant, and they pass through the phone and messaging providers that deliver them. We keep the messages and notes of the calls so we can handle your request.</p>
+<h2>Text messages (SMS)</h2>
+<p>We text you only about a request you made, and only if you contacted us or agreed to receive texts. Agreeing to texts is optional and is not a condition of any purchase. Reply STOP at any time to opt out, or HELP for help. Details are in our <a href="/terms/">SMS Terms</a>.</p>
+<p><strong>We do not sell or share your SMS opt-in data or personal information with third parties for marketing purposes.</strong></p>
 <h2>The quote form</h2>
 <p>The form does not send anything to this website. It only prepares a text message or an email on your own device, and you decide whether to send it. What you send reaches our phone ({SITE['phone_display']}) or our mailbox ({SITE['email']}).</p>
-<h2>What we do with your message</h2>
-<p>We use your name, phone number, address and photos only to quote and do the job you asked for. We do not sell or share them. Ask us to delete them at any time and we will.</p>
+<h2>Keeping and deleting</h2>
+<p>We keep job records for as long as we need them for the job, the receipt and our own bookkeeping. Ask us to delete your details at any time and we will, unless the law requires us to keep a record.</p>
 <h2>Visits to this site</h2>
 <p>{track} Fonts are loaded from Google Fonts and the site is hosted on GitHub Pages; both see your IP address, as any web host does.</p>
 <h2>Contact</h2>
-<p><a href="mailto:{SITE['email']}">{SITE['email']}</a> · <a href="tel:{SITE['phone_e164']}">{SITE['phone_display']}</a></p>"""
-    return simple_page("en", "/privacy/", "Privacy", body)
+<p>{SITE['name']} · <a href="mailto:{SITE['email']}">{SITE['email']}</a> · <a href="tel:{SITE['phone_e164']}">{SITE['phone_display']}</a></p>"""
+    return simple_page("en", "/privacy/", "Privacy Policy", body, index=True)
+
+
+def terms_page():
+    body = f"""<h1>SMS Terms</h1>
+<p class="lead">Program name: {SITE['name']} customer care texts.</p>
+<h2>What we send</h2>
+<p>When you ask {SITE['name']} for a quote or a job and agree to receive texts, we text you about that request: confirmations, requests for photos, visit times, estimates and follow-ups. We do not send marketing or promotional texts under this program.</p>
+<h2>How you opt in</h2>
+<p>You opt in by ticking the optional box on our quote form, or by texting or calling us first and asking us to reply by text. Consent is not a condition of any purchase.</p>
+<h2>Frequency and cost</h2>
+<p>Message frequency varies. Message and data rates may apply.</p>
+<h2>Opt out and help</h2>
+<p>Reply STOP to opt out, HELP for help. After STOP we send one message confirming that you are unsubscribed and then no more texts. For help you can also call or text <a href="tel:{SITE['phone_e164']}">{SITE['phone_display']}</a> or write to <a href="mailto:{SITE['email']}">{SITE['email']}</a>.</p>
+<h2>Carriers</h2>
+<p>Carriers are not liable for delayed or undelivered messages.</p>
+<h2>Privacy</h2>
+<p>We do not sell or share your SMS opt-in data or personal information with third parties for marketing purposes. See our <a href="/privacy/">Privacy Policy</a>.</p>
+<h2>Contact</h2>
+<p>{SITE['name']} · <a href="tel:{SITE['phone_e164']}">{SITE['phone_display']}</a> · <a href="mailto:{SITE['email']}">{SITE['email']}</a></p>"""
+    return simple_page("en", "/terms/", "SMS Terms", body, index=True)
 
 
 def llms_txt():
@@ -1085,6 +1131,7 @@ def main(out):
     assert len(groups) * len(LANGS) == len(urls)
     write(out, "/sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">{sm}</urlset>\n')
     write(out, "/privacy/", privacy_page())
+    write(out, "/terms/", terms_page())
     for f in sorted(os.listdir(os.path.join(here, "verify"))):  # search-engine ownership files, served from the site root
         shutil.copy(os.path.join(here, "verify", f), os.path.join(out, f))
     jobs = os.path.join(here, "jobs")  # sealed crew job cards (src/seal_job.py), unlisted
