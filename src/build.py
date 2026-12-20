@@ -50,6 +50,7 @@ SITE = {
     "rate_one": 65,
     "rate_two": 110,
     "min_hours": 2,
+    "visit_min": 129,  # price menu v2: charged when the order adds up to less
 }
 
 CITIES = [
@@ -58,25 +59,32 @@ CITIES = [
     "Dania Beach", "Pembroke Pines",
 ]
 
+# Real client reviews, word for word as posted on Thumbtack. Never edit the text; add only real ones.
+REVIEWS = [
+    ("Very nice responded right away. Price was very affordable, and I got it done before Christmas to have my family over to enjoy. I definitely highly recommend", "Sabrina E.", "Thumbtack"),
+    ("They are two nice gentlemen and worked pretty quickly for a fair price.", "Yanick R.", "Thumbtack"),
+    ("Excellent work very professional and very friendly.", "Marco B.", "Thumbtack"),
+]
 R1, R2, MH = SITE["rate_one"], SITE["rate_two"], SITE["min_hours"]
+VM = SITE["visit_min"]
 
 SERVICES = [
     {
         "slug": "furniture-assembly",
         "icon": "box",
-        "price_from": R1,
-        "unit": "hour",
+        "price_from": VM,
+        "unit": "visit",
         "en": {
             "name": "Furniture assembly",
             "short": "IKEA, Wayfair, Amazon: beds, wardrobes, desks, cribs, patio sets.",
-            "answer": f"Furniture assembly in {SITE['base_city']} and nearby costs ${R1} per hour with a {MH}-hour minimum. Most IKEA beds take 1–2 hours; a PAX wardrobe takes 2–4 hours.",
+            "answer": f"Furniture assembly in {SITE['base_city']} and nearby has a flat price per piece: bed frame $109, dresser $99, desk or table $99, nightstand $59, IKEA PAX $169 per section. The visit minimum is ${VM}, and you get the total before we come.",
             "do": ["IKEA, Wayfair, Amazon, West Elm and similar flat-pack furniture", "Beds, wardrobes, dressers, desks, bookcases, cribs", "Wall anchoring of tall furniture (tip-over safety)", "Patio and balcony furniture", "Packaging broken down and taken to your building's trash room"],
             "faq": [("Do I need to be home?", "Someone has to let us in and check the result. You don't need to watch us work."), ("Do you bring tools?", "Yes. Drills, bits, anchors and levels come with us. You only provide the furniture.")],
         },
         "ru": {
             "name": "Сборка мебели",
             "short": "IKEA, Wayfair, Amazon: кровати, шкафы, столы, детские кроватки, мебель для балкона.",
-            "answer": f"Сборка мебели в {SITE['base_city']} и рядом — ${R1} в час, минимум {MH} часа. Кровать IKEA обычно 1–2 часа, шкаф PAX 2–4 часа.",
+            "answer": f"Сборка мебели в {SITE['base_city']} и рядом — фиксированная цена за предмет: каркас кровати $109, комод $99, стол $99, тумбочка $59, шкаф IKEA PAX $169 за секцию. Минимальный выезд ${VM}, итог называем до приезда.",
             "do": ["Мебель IKEA, Wayfair, Amazon, West Elm и похожая", "Кровати, шкафы, комоды, столы, стеллажи, кроватки", "Крепление высокой мебели к стене от опрокидывания", "Мебель для патио и балкона", "Упаковку разбираем и относим в мусорную комнату здания"],
             "faq": [("Нужно ли быть дома?", "Кто-то должен открыть дверь и принять работу. Стоять рядом не нужно."), ("Инструмент ваш?", "Да, всё привозим с собой. От вас только мебель.")],
         },
@@ -89,7 +97,7 @@ SERVICES = [
         "en": {
             "name": "TV & wall mounting",
             "short": "TVs, shelves, mirrors, art, curtain rods and blinds, on drywall or concrete.",
-            "answer": f"TV mounting in {SITE['base_city']} starts at $149 for one TV up to 65 inches on your mount. We drill concrete walls, which most South Florida condos have.",
+            "answer": f"TV mounting in {SITE['base_city']} starts at $149 for one TV up to 65 inches on your mount. Concrete, block or metal-stud walls, which most South Florida condos have, add $50.",
             "do": ["TVs up to 85 inches, fixed, tilting or full-motion mounts", "Concrete, block and drywall walls", "Shelves, mirrors, art, gallery walls", "Curtain rods, blinds and shades", "Cable covers on the wall surface"],
             "dont": ["Relocating or adding electrical outlets inside the wall: that needs a licensed electrician"],
             "faq": [("Can you hide the wires?", "We run them in a paintable cover on the wall surface. Running wires inside the wall or adding an outlet is electrical work, and we don't do it."), ("Do you sell mounts?", "We can pick one up for you at cost, or install yours.")],
@@ -97,7 +105,7 @@ SERVICES = [
         "ru": {
             "name": "Монтаж ТВ и навеска",
             "short": "Телевизоры, полки, зеркала, картины, карнизы и жалюзи — на гипсокартон и бетон.",
-            "answer": f"Повесить телевизор в {SITE['base_city']} — от $149 за один ТВ до 65 дюймов на вашем кронштейне. Сверлим бетон, он в большинстве кондо Южной Флориды.",
+            "answer": f"Повесить телевизор в {SITE['base_city']} — от $149 за один ТВ до 65 дюймов на вашем кронштейне. Бетон, блок или металлические стойки, как в большинстве кондо Южной Флориды, +$50.",
             "do": ["Телевизоры до 85 дюймов: фиксированные, наклонные, поворотные кронштейны", "Стены из бетона, блока и гипсокартона", "Полки, зеркала, картины, фотостены", "Карнизы, жалюзи, шторы", "Кабель-каналы по стене"],
             "dont": ["Переносить или добавлять розетки в стене: это работа лицензированного электрика"],
             "faq": [("Спрячете провода?", "Уложим в кабель-канал по стене, его можно покрасить. Провода внутри стены и новые розетки — работа электрика, мы её не делаем."), ("Кронштейн купите?", "Можем купить по цене магазина или повесить ваш.")],
@@ -106,12 +114,12 @@ SERVICES = [
     {
         "slug": "heavy-lifting",
         "icon": "lift",
-        "price_from": R2,
-        "unit": "hour",
+        "price_from": 300,
+        "unit": "block",
         "en": {
             "name": "Heavy lifting & loading help",
             "short": "Two strong hands: rearrange rooms, carry to storage, load or unload your truck or container.",
-            "answer": f"A two-person crew for heavy lifting costs ${R2} per hour with a {MH}-hour minimum. We carry, rearrange and load; we don't transport items in our vehicle.",
+            "answer": "A two-person crew for heavy lifting costs $300 for up to 2 hours, $450 for up to 3 and $600 for up to 4. We carry, rearrange and load; we don't transport items in our vehicle.",
             "do": ["Rearranging furniture inside your home or condo", "Carrying items to and from a storage unit in your building", "Loading or unloading a rental truck or portable container you booked", "Getting a new sofa, mattress or appliance into place", "Taking old furniture down to the curb or trash room"],
             "dont": ["Transporting your belongings in our vehicle", "Disconnecting gas, water or electrical appliances"],
             "faq": [("Do you bring a truck?", "No. We are the labor. You rent the truck or container, we load and unload it."), ("Can you book the service elevator?", "Your building books it; we'll tell you how much time to reserve.")],
@@ -119,7 +127,7 @@ SERVICES = [
         "ru": {
             "name": "Тяжёлое: поднять, переставить, погрузить",
             "short": "Две пары сильных рук: переставить мебель, отнести в сторедж, загрузить или разгрузить ваш трак.",
-            "answer": f"Бригада из двух человек — ${R2} в час, минимум {MH} часа. Носим, переставляем и грузим; в своей машине вещи не перевозим.",
+            "answer": "Бригада из двух человек — $300 до 2 часов, $450 до 3 часов, $600 до 4 часов. Носим, переставляем и грузим; в своей машине вещи не перевозим.",
             "do": ["Перестановка мебели в доме или кондо", "Отнести вещи в сторедж здания и обратно", "Загрузка и разгрузка арендованного вами трака или контейнера", "Занести и поставить новый диван, матрас, технику", "Вынести старую мебель к мусорке"],
             "dont": ["Перевозка ваших вещей в нашей машине", "Отключение газа, воды или электрики у техники"],
             "faq": [("Своя машина есть?", "Мы — рабочие руки. Трак или контейнер арендуете вы, мы грузим и разгружаем."), ("Грузовой лифт закажете?", "Его бронирует здание; скажем, на сколько времени брать.")],
@@ -128,23 +136,23 @@ SERVICES = [
     {
         "slug": "small-repairs",
         "icon": "wrench",
-        "price_from": R1,
-        "unit": "hour",
+        "price_from": VM,
+        "unit": "visit",
         "en": {
             "name": "Small home repairs",
             "short": "Drywall patches, re-caulking, sticky doors, cabinet hinges, weatherstripping, hardware.",
-            "answer": f"Small repairs cost ${R1} per hour with a {MH}-hour minimum. Send a photo of the list and we'll tell you how many hours it takes before we come.",
+            "answer": f"Small repairs have flat prices: the first small fix is $79 and each extra one is $39; a drywall patch or a re-caulked tub is $149. The visit minimum is ${VM}. Send a photo of the list and we'll send one total before we come.",
             "do": ["Drywall holes and dents patched and sanded", "Bathtub, shower and kitchen re-caulking", "Doors that stick or don't latch, cabinet hinges, drawer slides", "Weatherstripping, door sweeps, peepholes, door stops", "Grab bars, towel bars, hooks and other hardware"],
             "dont": ["Electrical work of any kind beyond changing a light bulb", "Plumbing work: leaks, pipes, toilets, water heaters", "Any job over $2,500, structural work or work that needs a permit"],
-            "faq": [("Can you do a whole punch list in one visit?", "Yes. Text us the list with photos and we'll quote the hours."), ("Do you paint?", "Touch-ups after our own patches, yes. Whole rooms, not yet.")],
+            "faq": [("Can you do a whole punch list in one visit?", "Yes. Text us the list with photos and we'll send one flat total."), ("Do you paint?", "Touch-ups after our own patches, yes. Whole rooms, not yet.")],
         },
         "ru": {
             "name": "Мелкий ремонт",
             "short": "Дыры в гипсокартоне, замена герметика, заедающие двери, петли шкафов, уплотнители, фурнитура.",
-            "answer": f"Мелкий ремонт — ${R1} в час, минимум {MH} часа. Пришлите фото списка, и мы скажем, сколько часов это займёт, до приезда.",
+            "answer": f"Мелкий ремонт по фиксированным ценам: первая мелкая починка $79, каждая следующая $39; заделка гипсокартона или новый герметик у ванны $149. Минимальный выезд ${VM}. Пришлите фото списка, и мы назовём общую сумму до приезда.",
             "do": ["Заделать дыры и вмятины в гипсокартоне", "Заменить герметик у ванны, душа, на кухне", "Заедающие двери, петли шкафов, направляющие ящиков", "Уплотнители, пороги, глазки, стопоры", "Поручни, полотенцесушители, крючки и фурнитура"],
             "dont": ["Электрика, кроме замены лампочки", "Сантехника: протечки, трубы, унитазы, бойлеры", "Работы дороже $2,500, несущие конструкции и всё, что требует разрешения"],
-            "faq": [("Можно весь список за один приезд?", "Да. Пришлите список с фото, назовём часы."), ("Красите?", "Подкрашиваем свои заделки. Целые комнаты пока нет.")],
+            "faq": [("Можно весь список за один приезд?", "Да. Пришлите список с фото, назовём одну сумму."), ("Красите?", "Подкрашиваем свои заделки. Целые комнаты пока нет.")],
         },
     },
     {
@@ -179,7 +187,7 @@ T = {
         "ask_btn": "Text it to us",
         "ask_chips": ["Mount a TV", "Assemble furniture", "Hang art or mirrors", "Open my unit for the season", "Storm prep", "Small repair", "Heavy lifting"],
         "plates": ["Two pros.", "One call."],
-        "from_line": f"Upfront price before we start · from ${R1}/hour · photo report after every job",
+        "from_line": f"Flat price before we start · visit minimum ${VM} · photo report after every job",
         "slogan": ["Assembled.", "Mounted.", "Carried.", "Fixed."],
         "condo_h": "Made for oceanfront condo owners",
         "condo_p": "Our home turf is the towers from Bal Harbour and Sunny Isles to Aventura and Hallandale. Many owners here live abroad or up north part of the year, so we work the way you and your building need.",
@@ -189,13 +197,13 @@ T = {
         "desc": f"Two-person handyman crew for condo owners in Sunny Isles, Aventura, Bal Harbour and Hallandale Beach. TV mounting, assembly, snowbird open and close, storm prep. Upfront prices, photo reports, English, Russian and Ukrainian. {SITE['phone_display']}.",
         "tagline": "Two pros. One call. Every small job done right.",
         "hero_h": f"Handyman crew in {SITE['base_city']} that shows up and finishes",
-        "hero_p": f"Furniture assembly, TV mounting, heavy lifting and small repairs across South Florida within 50 miles of {SITE['base_city']}. Clear hourly prices. Text us a photo, get a price.",
+        "hero_p": f"Furniture assembly, TV mounting, heavy lifting and small repairs across South Florida within 50 miles of {SITE['base_city']}. Flat prices per task. Text us a photo, get a price.",
         "text_btn": "Text us a photo", "call_btn": "Call", "quote_btn": "Get a price",
-        "from": "from", "per_hour": "/hour", "per_job": "per TV", "per_package": "package",
+        "from": "from", "per_hour": "/hour", "per_job": "per TV", "per_package": "package", "per_visit": "per visit", "per_block": "up to 2 hours",
         "min": f"{MH}-hour minimum",
         "services_h": "What we do", "more": "Details",
         "how_h": "How it works",
-        "how": [("Text a photo", "Send a photo of the job and your city. Russian or English."), ("Get a price", "We reply with an hourly estimate and a time slot, usually within an hour."), ("Done and cleaned up", "We finish, clean up, take an after photo, and you pay when you're happy.")],
+        "how": [("Text a photo", "Send a photo of the job and your city. Russian or English."), ("Get a price", "We reply with a flat price and a time slot, usually within an hour."), ("Done and cleaned up", "We finish, clean up, take an after photo, and you pay when you're happy.")],
         "areas_h": "Where we work",
         "areas_p": f"Within 50 miles of {SITE['base_city']}: Broward, Miami-Dade and south Palm Beach.",
         "promise_h": "How we work in your home",
@@ -204,12 +212,12 @@ T = {
         "promise": ["Price agreed in writing before we start", "We text when we are on the way, and we are on time", "Shoe covers on, floors and elevator protected", "The same two people every visit, so you know who is in your home", "Packaging taken away, everything wiped down", "Before and after photos sent to you or your manager", "Pay by card, Zelle or cash after the job"],
         "insured": "Insured. Certificate of insurance (COI) for your building on request.",
         "reviews_h": "Reviews",
-        "reviews_p": "We are a new crew and we only show real reviews from real clients. See them on our profiles:",
+        "reviews_p": "Real reviews from real clients, word for word from Thumbtack. More on our profiles:",
         "dont_h": "What we don't do",
         "dont": ["Electrical or plumbing work", "Jobs over $2,500, structural work or anything that needs a permit", "We are a handyman service, not a contractor"],
         "faq_h": "Questions",
         "faq": [
-            ("How much does a handyman cost in Hallandale Beach?", f"${R1} per hour for one pro and ${R2} per hour for a two-person crew, with a {MH}-hour minimum. TV mounting starts at $149."),
+            ("How much does a handyman cost in Hallandale Beach?", f"Each task has a flat price and the visit minimum is ${VM}. TV mounting is $149 for a TV up to 65 inches, a bed frame is $109, the first small fix is $79. Three or more different tasks in one visit get 10% off, up to $60."),
             ("Do you speak Russian or Ukrainian?", "Yes. English, Russian and Ukrainian."),
             ("How fast can you come?", "Often the same or next day. Text us and we'll give you the nearest slot."),
             ("Which areas do you cover?", "Bal Harbour, Sunny Isles Beach, Golden Beach, Aventura, Hallandale Beach, Hollywood and the rest of Broward and north Miami-Dade, up to 50 miles."),
@@ -238,7 +246,7 @@ T = {
         "ask_btn": "Отправить нам",
         "ask_chips": ["Повесить ТВ", "Собрать мебель", "Картины и зеркала", "Открыть квартиру к сезону", "Подготовка к шторму", "Мелкий ремонт", "Тяжёлое"],
         "plates": ["Двое мастеров.", "Один звонок."],
-        "from_line": f"Цена до начала работ · от ${R1}/час · фотоотчёт после каждой работы",
+        "from_line": f"Фиксированная цена до начала работ · минимальный выезд ${VM} · фотоотчёт после каждой работы",
         "slogan": ["Собрали.", "Повесили.", "Занесли.", "Починили."],
         "condo_h": "Для владельцев кондо у океана",
         "condo_p": "Наш район: башни от Bal Harbour и Sunny Isles до Aventura и Hallandale. Многие владельцы здесь часть года живут в другой стране, поэтому работаем так, как удобно вам и вашему зданию.",
@@ -250,11 +258,11 @@ T = {
         "hero_h": "Мастер на час в Hallandale и Aventura, который приезжает и доделывает",
         "hero_p": f"Сборка мебели, монтаж ТВ, тяжёлое и мелкий ремонт в радиусе 50 миль от {SITE['base_city']}. Понятные цены. Пришлите фото — назовём цену. Говорим по-русски.",
         "text_btn": "Прислать фото", "call_btn": "Позвонить", "quote_btn": "Узнать цену",
-        "from": "от", "per_hour": "/час", "per_job": "за ТВ", "per_package": "пакет",
+        "from": "от", "per_hour": "/час", "per_job": "за ТВ", "per_package": "пакет", "per_visit": "за выезд", "per_block": "до 2 часов",
         "min": f"минимум {MH} часа",
         "services_h": "Что делаем", "more": "Подробнее",
         "how_h": "Как это работает",
-        "how": [("Фото задачи", "Пришлите фото и город. По-русски или по-английски."), ("Цена и время", "Ответим оценкой в часах и окном, обычно в течение часа."), ("Сделано и убрано", "Делаем, убираем, фото результата. Оплата, когда всё нравится.")],
+        "how": [("Фото задачи", "Пришлите фото и город. По-русски или по-английски."), ("Цена и время", "Ответим фиксированной ценой и окном, обычно в течение часа."), ("Сделано и убрано", "Делаем, убираем, фото результата. Оплата, когда всё нравится.")],
         "areas_h": "Где работаем",
         "areas_p": f"В радиусе 50 миль от {SITE['base_city']}: Broward, Miami-Dade и юг Palm Beach.",
         "promise_h": "Как мы работаем у вас дома",
@@ -263,12 +271,12 @@ T = {
         "promise": ["Цена письменно до начала работ", "Пишем, когда выезжаем, и приезжаем вовремя", "Бахилы, защита пола и лифта", "Каждый раз одни и те же двое, вы знаете, кто у вас дома", "Упаковку забираем, всё протираем", "Фото до и после вам или вашему управляющему", "Оплата картой, Zelle или наличными после работы"],
         "insured": "Застрахованы. Сертификат страховки (COI) для вашего здания по запросу.",
         "reviews_h": "Отзывы",
-        "reviews_p": "Мы новая бригада и показываем только настоящие отзывы реальных клиентов. Смотрите их в профилях:",
+        "reviews_p": "Настоящие отзывы реальных клиентов, дословно с Thumbtack. Остальные в профилях:",
         "dont_h": "Чего не делаем",
         "dont": ["Электрика и сантехника", "Работы дороже $2,500, несущие конструкции и всё, что требует разрешения", "Мы сервис мастеров на час, а не подрядчик"],
         "faq_h": "Вопросы",
         "faq": [
-            ("Сколько стоит мастер на час в Hallandale Beach?", f"${R1} в час за одного мастера и ${R2} в час за бригаду из двух, минимум {MH} часа. Монтаж ТВ — от $149."),
+            ("Сколько стоит мастер на час в Hallandale Beach?", f"У каждой работы фиксированная цена, минимальный выезд ${VM}. Монтаж ТВ до 65 дюймов $149, сборка каркаса кровати $109, первая мелкая починка $79. Три и больше разных работ за один приезд: скидка 10%, до $60."),
             ("Говорите по-русски?", "Да, по-русски, по-украински и по-английски."),
             ("Как быстро приедете?", "Часто в тот же или на следующий день. Напишите — назовём ближайшее окно."),
             ("Какие районы?", "Bal Harbour, Sunny Isles Beach, Golden Beach, Aventura, Hallandale Beach, Hollywood и остальной Broward и север Miami-Dade, до 50 миль."),
@@ -452,7 +460,8 @@ def icon(name):
 
 
 def price_label(s, t):
-    unit = {"hour": t["per_hour"], "job": " " + t["per_job"], "package": " " + t["per_package"]}[s["unit"]]
+    unit = {"hour": t["per_hour"], "job": " " + t["per_job"], "package": " " + t["per_package"],
+            "visit": " " + t["per_visit"], "block": " " + t["per_block"]}[s["unit"]]
     return f'{t["from"]} ${s["price_from"]}{unit}'
 
 
@@ -705,6 +714,7 @@ def home(lang):
     dont = "".join(f"<li>{escape(p)}</li>" for p in t["dont"])
     cities = "".join((f'<li><a href="{area_url(lang, AREA_SLUG[c])}">{escape(c)}</a></li>' if c in AREA_SLUG else f"<li>{escape(c)}</li>") for c in CITIES)
     prof = "".join(f'<a class="chip" href="{u}" rel="noopener">{n}</a>' for n, u in profiles())
+    rv = "".join(f'<figure class="rv"><blockquote lang="en">“{escape(q)}”</blockquote><figcaption><b>{escape(n)}</b> · {escape(src)}</figcaption></figure>' for q, n, src in REVIEWS)
     chips = "".join(f'<button type="button" class="tchip" aria-pressed="false">{escape(c)}</button>' for c in t["ask_chips"])
     slogan = "".join(f'<span class="sw">{escape(w)}</span>' for w in t["slogan"])
     condo = "".join(f'<div class="cbox"><b>{escape(a)}</b><span>{escape(b)}</span></div>' for a, b in t["condo"])
@@ -730,8 +740,8 @@ def home(lang):
 </section>
 <section class="band">
   <div class="wrap band-in">
-    <div><b data-count="{R1}" data-pre="$">${R1}</b><span>{t['per_hour'].strip('/')} · {t['min']}</span></div>
-    <div><b data-count="{R2}" data-pre="$">${R2}</b><span>{t['per_hour'].strip('/')} · { {'en': 'two pros', 'ru': 'двое мастеров', 'uk': 'двоє майстрів', 'es': 'dos profesionales'}[lang] }</span></div>
+    <div><b data-count="{VM}" data-pre="$">${VM}</b><span>{ {'en': 'visit minimum', 'ru': 'минимальный выезд', 'uk': 'мінімальний виїзд', 'es': 'visita mínima'}[lang] }</span></div>
+    <div><b data-count="149" data-pre="$">$149</b><span>{ {'en': 'TV on the wall, up to 65 in', 'ru': 'ТВ на стену, до 65 дюймов', 'uk': 'ТВ на стіну, до 65 дюймів', 'es': 'TV en la pared, hasta 65 pulgadas'}[lang] }</span></div>
     <div><b>EN · RU · UA</b><span>{ {'en': 'we speak all three', 'ru': 'говорим на трёх языках', 'uk': 'говоримо трьома мовами', 'es': 'hablamos inglés, ruso y ucraniano'}[lang] }</span></div>
     <div><b data-count="50" data-suf="{t['miles'][2:]}">{t['miles']}</b><span>{escape(SITE['base_city'])}</span></div>
   </div>
@@ -748,7 +758,7 @@ def home(lang):
 <section class="sec condo" data-reveal><div class="wrap"><h2>{escape(t['condo_h'])}</h2><p class="lead">{escape(t['condo_p'])}</p><div class="condo-grid">{condo}</div></div></section>
 <section class="sec pm" data-reveal><div class="wrap"><h2>{escape(t['pm_h'])}</h2><p class="lead">{escape(t['pm_p'])}</p><div class="condo-grid">{pm}</div><p class="pm-cta"><a class="btn btn-line" href="mailto:{SITE['email']}?subject={quote(t['pm_subject'])}" data-ev="email">{escape(t['pm_btn'])}</a></p></div></section>
 <section class="sec areas" id="areas"><div class="wrap"><h2>{t['areas_h']}</h2><p>{escape(t['areas_p'])}</p><ul class="cities">{cities}</ul></div></section>
-<section class="sec"><div class="wrap narrow"><h2>{t['reviews_h']}</h2><p>{escape(t['reviews_p'])}</p><p class="chips">{prof}</p></div></section>
+<section class="sec"><div class="wrap narrow"><h2>{t['reviews_h']}</h2><p>{escape(t['reviews_p'])}</p><div class="rv-grid">{rv}</div><p class="chips">{prof}</p></div></section>
 {faq_html(t, t['faq'])}
 {form(t)}
 </main>
@@ -1083,7 +1093,7 @@ def llms_txt():
     lines = [f"# {SITE['name']}", "",
              f"> Two-person handyman crew based in {SITE['base_city']}, Florida, focused on oceanfront condo owners, many of them seasonal, from Bal Harbour and Sunny Isles Beach to Aventura and Hallandale Beach. Also serves homes and condos within 50 miles (Broward, north Miami-Dade, south Palm Beach). Photo report after every job; can work while the owner is away if the building allows access. English, Russian and Ukrainian.", "",
              f"- Phone / text: {SITE['phone_display']}", f"- Email: {SITE['email']}", f"- Hours: {SITE['hours_en']}",
-             f"- Prices: ${R1}/hour one pro, ${R2}/hour two-person crew, {MH}-hour minimum; TV mounting from $149; season open or close from $295.",
+             f"- Prices: flat price per task, visit minimum ${VM}; TV mounting $149 up to 65 inches (concrete or metal studs +$50); bed frame assembly $109; first small fix $79; season open or close from $295.",
              "- Payment: card, Zelle, cash after the job.",
              "- Not offered: electrical, plumbing, permitted or structural work, jobs over $2,500. Handyman service, not a contractor.",
              "- Areas: " + ", ".join(CITIES) + ".", "", "## Services", ""]

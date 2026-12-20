@@ -298,3 +298,5 @@ form label.optin{display:flex;align-items:flex-start;gap:10px;font-weight:400;fo
 .work-grid img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r);background:var(--sand2)}
 .work-grid figcaption{margin-top:10px;font-size:15px;color:var(--muted)}
 @media(min-width:700px){.work-grid{grid-template-columns:1fr 1fr;gap:28px}}
+
+.rv-grid{display:grid;gap:14px;margin:22px 0}.rv{margin:0;padding:20px 22px;background:#fff;border:1px solid var(--line);border-radius:var(--r)}.rv blockquote{margin:0 0 10px;font-size:17px;line-height:1.5}.rv figcaption{color:var(--muted);font-size:14px}.rv figcaption b{color:var(--ink)}
