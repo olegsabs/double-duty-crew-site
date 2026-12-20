@@ -6,7 +6,7 @@
   "desc": "Equipo de dos handymen para dueños de condominios en Sunny Isles, Aventura, Bal Harbour y Hallandale Beach. Montaje de TV, armado de muebles, apertura y cierre de temporada, preparación para tormentas. Precio por adelantado y reporte con fotos. {PHONE}.",
   "tagline": "Dos profesionales. Una llamada. Cada trabajo pequeño, bien hecho.",
   "hero_h": "Handyman en {CITY} que llega y termina el trabajo",
-  "hero_p": "Armado de muebles, montaje de TV, cargar y mover objetos pesados y reparaciones menores en el sur de Florida, hasta 50 millas de {CITY}. Precios claros por hora. Envíenos una foto y le damos el precio.",
+  "hero_p": "Armado de muebles, montaje de TV, cargar y mover objetos pesados y reparaciones menores en el sur de Florida, hasta 50 millas de {CITY}. Precios fijos por tarea. Envíenos una foto y le damos el precio.",
   "ask_h": "¿Qué necesita arreglar?",
   "ask_p": "Un equipo de dos profesionales para condominios frente al mar, de Bal Harbour a Hallandale. Hablamos inglés, ruso y ucraniano, y puede escribirnos en español. Elija un trabajo o escriba el suyo; normalmente respondemos con un precio en menos de una hora.",
   "ask_ph": "p. ej., armar una cuna y montar un TV de 65\"",
@@ -24,7 +24,7 @@
    "Dos profesionales.",
    "Una llamada."
   ],
-  "from_line": "Precio antes de empezar · desde ${R1}/hora · reporte con fotos después de cada trabajo",
+  "from_line": "Precio fijo antes de empezar · visita mínima $129 · reporte con fotos después de cada trabajo",
   "slogan": [
    "Armado.",
    "Montado.",
@@ -58,6 +58,8 @@
   "per_hour": "/hora",
   "per_job": "por TV",
   "per_package": "paquete",
+  "per_visit": "por visita",
+  "per_block": "hasta 2 horas",
   "min": "mínimo {MH} horas",
   "services_h": "Lo que hacemos",
   "more": "Detalles",
@@ -69,7 +71,7 @@
    ],
    [
     "Reciba el precio",
-    "Respondemos con un estimado por hora y un horario, normalmente en menos de una hora."
+    "Respondemos con un precio fijo y un horario, normalmente en menos de una hora."
    ],
    [
     "Hecho y limpio",
@@ -92,7 +94,7 @@
   ],
   "insured": "Asegurados. Certificado de seguro (COI) para su edificio a pedido.",
   "reviews_h": "Reseñas",
-  "reviews_p": "Somos un equipo nuevo y solo mostramos reseñas reales de clientes reales. Véalas en nuestros perfiles:",
+  "reviews_p": "Reseñas reales de clientes reales, tal cual en Thumbtack. Más en nuestros perfiles:",
   "dont_h": "Lo que no hacemos",
   "dont": [
    "Trabajos eléctricos o de plomería",
@@ -103,7 +105,7 @@
   "faq": [
    [
     "¿Cuánto cuesta un handyman en Hallandale Beach?",
-    "${R1} por hora por un profesional y ${R2} por hora por un equipo de dos, con un mínimo de {MH} horas. El montaje de TV empieza en $149."
+    "Cada tarea tiene precio fijo y la visita mínima es de $129. El montaje de un TV de hasta 65 pulgadas cuesta $149, una base de cama $109 y el primer arreglo pequeño $79. Tres o más tareas distintas en una visita: 10% de descuento, hasta $60."
    ],
    [
     "¿Hablan español?",
@@ -157,7 +159,7 @@
   "furniture-assembly": {
    "name": "Armado de muebles",
    "short": "IKEA, Wayfair, Amazon: camas, clósets, escritorios, cunas, muebles de patio.",
-   "answer": "El armado de muebles en {CITY} y alrededores cuesta ${R1} por hora con un mínimo de {MH} horas. Una cama IKEA suele tomar 1–2 horas; un clóset PAX, 2–4 horas.",
+   "answer": "El armado de muebles en {CITY} y alrededores tiene precio fijo por pieza: base de cama $109, cómoda $99, escritorio o mesa $99, mesa de noche $59, clóset IKEA PAX $169 por sección. La visita mínima es de $129 y le damos el total antes de ir.",
    "do": [
     "Muebles para armar de IKEA, Wayfair, Amazon, West Elm y similares",
     "Camas, clósets, cómodas, escritorios, libreros, cunas",
@@ -179,7 +181,7 @@
   "tv-mounting": {
    "name": "Montaje de TV y pared",
    "short": "TVs, repisas, espejos, cuadros, barras de cortina y persianas, en drywall o concreto.",
-   "answer": "El montaje de TV en {CITY} empieza en $149 por un TV de hasta 65 pulgadas en su soporte. Perforamos paredes de concreto, que tienen la mayoría de los condominios del sur de Florida.",
+   "answer": "El montaje de TV en {CITY} empieza en $149 por un TV de hasta 65 pulgadas en su soporte. En paredes de concreto, bloque o montantes metálicos, como en la mayoría de los condominios del sur de Florida, se suman $50.",
    "do": [
     "TVs de hasta 85 pulgadas, soportes fijos, inclinables o articulados",
     "Paredes de concreto, bloque y drywall",
@@ -204,7 +206,7 @@
   "heavy-lifting": {
    "name": "Cargar y mover objetos pesados",
    "short": "Dos pares de manos fuertes: reacomodar cuartos, llevar al depósito, cargar o descargar su camión o contenedor.",
-   "answer": "Un equipo de dos personas para objetos pesados cuesta ${R2} por hora con un mínimo de {MH} horas. Cargamos, reacomodamos y subimos o bajamos; no transportamos objetos en nuestro vehículo.",
+   "answer": "Un equipo de dos personas para objetos pesados cuesta $300 hasta 2 horas, $450 hasta 3 y $600 hasta 4. Cargamos, reacomodamos y subimos o bajamos; no transportamos objetos en nuestro vehículo.",
    "do": [
     "Reacomodar muebles dentro de su casa o condominio",
     "Llevar y traer cosas del depósito de su edificio",
@@ -230,7 +232,7 @@
   "small-repairs": {
    "name": "Reparaciones menores",
    "short": "Parches de drywall, sellador nuevo, puertas que se traban, bisagras, burletes, herrajes.",
-   "answer": "Las reparaciones menores cuestan ${R1} por hora con un mínimo de {MH} horas. Envíe una foto de la lista y le decimos cuántas horas toma antes de ir.",
+   "answer": "Las reparaciones menores tienen precio fijo: el primer arreglo pequeño $79 y cada adicional $39; un parche de drywall o resellar una tina $149. La visita mínima es de $129. Envíe una foto de la lista y le damos un total antes de ir.",
    "do": [
     "Huecos y golpes en drywall parchados y lijados",
     "Sellador nuevo en bañera, ducha y cocina",
@@ -246,7 +248,7 @@
    "faq": [
     [
      "¿Pueden hacer toda una lista en una visita?",
-     "Sí. Envíenos la lista con fotos y le cotizamos las horas."
+     "Sí. Envíenos la lista con fotos y le damos un solo total."
     ],
     [
      "¿Pintan?",
