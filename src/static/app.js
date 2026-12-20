@@ -149,8 +149,12 @@
       function fallback() { btn.disabled = false; btn.textContent = label; deliver(q, subject, text); }
       tsToken(q, function (token) {
         if (!token) return fallback();
+        // A stalled connection must not leave the button dead: give up after 10 seconds.
+        var ac = window.AbortController ? new AbortController() : null;
+        var timer = setTimeout(function () { if (ac) ac.abort(); }, 10000);
         fetch(api, {
           method: 'POST',
+          signal: ac ? ac.signal : undefined,
           headers: { 'content-type': 'application/json' },
           body: JSON.stringify({
             token: token, phone: phone, name: name, service: d.get('service'), city: d.get('city'), building: b,
@@ -158,10 +162,11 @@
             lang: q.dataset.lang, page: location.pathname
           })
         }).then(function (r) { return r.ok ? r.json() : { ok: false }; }).then(function (out) {
+          clearTimeout(timer);
           if (!out.ok) return fallback();
           btn.disabled = false; btn.textContent = label;
           received(q);
-        }).catch(fallback);
+        }).catch(function () { clearTimeout(timer); fallback(); });
       });
     });
   }

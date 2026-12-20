@@ -125,8 +125,14 @@ async function listLeads(request, env) {
   const key = env.LEADS_PULL_KEY;
   if (!key || request.headers.get('authorization') !== 'Bearer ' + key) return json(401, { ok: false });
   const after = new URL(request.url).searchParams.get('after') || '';
-  const page = await env.LEADS.list({ prefix: 'lead:', limit: 1000 });
-  const names = page.keys.map((k) => k.name).filter((n) => n > 'lead:' + after).sort().slice(0, 50);
+  // KV lists keys in order, a page at a time; walk the pages until 50 newer leads are found.
+  const names = [];
+  let cursor;
+  do {
+    const page = await env.LEADS.list({ prefix: 'lead:', limit: 1000, cursor });
+    for (const k of page.keys) if (k.name > 'lead:' + after && names.length < 50) names.push(k.name);
+    cursor = page.list_complete === false ? page.cursor : undefined;
+  } while (cursor && names.length < 50);
   const leads = [];
   for (const n of names) {
     const v = await env.LEADS.get(n);

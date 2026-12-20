@@ -8,7 +8,13 @@ function kvStub() {
     m,
     async get(k) { return m.has(k) ? m.get(k) : null; },
     async put(k, v) { m.set(k, v); },
-    async list({ prefix }) { return { keys: [...m.keys()].filter((k) => k.startsWith(prefix)).map((name) => ({ name })) }; },
+    // Pages of two, in key order, like the real store's cursor.
+    async list({ prefix, cursor }) {
+      const all = [...m.keys()].filter((k) => k.startsWith(prefix)).sort();
+      const from = cursor ? Number(cursor) : 0;
+      const done = from + 2 >= all.length;
+      return { keys: all.slice(from, from + 2).map((name) => ({ name })), list_complete: done, cursor: done ? undefined : String(from + 2) };
+    },
   };
 }
 
@@ -124,4 +130,12 @@ test('saved leads are listed only with the pull key', async () => {
 test('nothing is accepted until the secret and the store exist', async () => {
   const r = await handle(post(good), {}, null, async () => new Response('{}'));
   assert.equal(r.status, 503);
+});
+
+test('the pull walks past the first page of keys', async () => {
+  const { env, fetcher } = setup();
+  for (let i = 1; i <= 5; i++) env.LEADS.m.set('lead:2026010100000000' + i + '-x', JSON.stringify({ lead: { id: i } }));
+  const url = 'https://doubledutycrew.com/api/leads?after=20260101000000003-x';
+  const r = await handle(new Request(url, { headers: { authorization: 'Bearer pull' } }), env, null, fetcher);
+  assert.deepEqual((await r.json()).leads.map((l) => l.lead.id), [4, 5]);
 });
