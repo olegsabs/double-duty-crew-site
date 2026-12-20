@@ -300,3 +300,5 @@ form label.optin{display:flex;align-items:flex-start;gap:10px;font-weight:400;fo
 @media(min-width:700px){.work-grid{grid-template-columns:1fr 1fr;gap:28px}}
 
 .rv-grid{display:grid;gap:14px;margin:22px 0}.rv{margin:0;padding:20px 22px;background:#fff;border:1px solid var(--line);border-radius:var(--r)}.rv blockquote{margin:0 0 10px;font-size:17px;line-height:1.5}.rv figcaption{color:var(--muted);font-size:14px}.rv figcaption b{color:var(--ink)}
+form label.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.ts:not(:empty){margin:0 0 14px}

@@ -65,21 +65,111 @@
     box.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   }
 
+  // Turnstile loads only when someone starts filling the form.
+  var ts = { id: null, token: '', wait: null, loading: false };
+  function tsLoad(form) {
+    if (ts.loading || !form.dataset.sitekey) return;
+    ts.loading = true;
+    window.ddcTs = function () {
+      ts.id = turnstile.render(form.querySelector('[data-ts]'), {
+        sitekey: form.dataset.sitekey,
+        appearance: 'interaction-only',
+        callback: function (t) { ts.token = t; if (ts.wait) { ts.wait(t); ts.wait = null; } },
+        'expired-callback': function () { ts.token = ''; },
+        'error-callback': function () { if (ts.wait) { ts.wait(''); ts.wait = null; } }
+      });
+    };
+    var sc = document.createElement('script');
+    sc.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=ddcTs';
+    sc.async = true;
+    sc.onerror = function () { ts.failed = true; if (ts.wait) { ts.wait(''); ts.wait = null; } };
+    document.head.appendChild(sc);
+  }
+  function tsToken(form, cb) {
+    if (ts.token) return cb(ts.token);
+    if (ts.failed) return cb('');
+    var done = false;
+    function once(t) { if (!done) { done = true; cb(t); } }
+    ts.wait = once;
+    tsLoad(form);
+    setTimeout(function () { once(''); }, 12000);
+  }
+
+  function received(f) {
+    var d = f.dataset;
+    track('lead');
+    var old = f.parentNode.querySelector('.sent');
+    if (old) old.remove();
+    var box = el('div', 'sent');
+    box.setAttribute('role', 'status');
+    box.appendChild(el('h3', '', d.okH));
+    var p = el('p', '', d.okP + ' ');
+    var tel = el('a', '', d.phoneDisplay);
+    tel.href = 'sms:' + d.phone;
+    p.appendChild(tel);
+    p.appendChild(document.createTextNode('.'));
+    box.appendChild(p);
+    f.parentNode.insertBefore(box, f.nextSibling);
+    f.reset();
+    ts.token = '';
+    try { if (window.turnstile && ts.id !== null) turnstile.reset(ts.id); } catch (e) {}
+    box.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+
   var q = document.getElementById('qform');
-  if (q) q.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var d = new FormData(q);
-    var where = d.get('city');
-    var b = (d.get('building') || '').trim();
-    if (b) where += ', ' + b;
-    var lines = [q.dataset.hi, d.get('service') + ' — ' + where, d.get('when')];
-    var det = (d.get('details') || '').trim();
-    if (det) lines.push(det);
-    var name = (d.get('name') || '').trim();
-    if (name) lines.push('— ' + name);
-    if (d.get('optin') && q.dataset.optin) lines.push(q.dataset.optin);
-    deliver(q, 'Quote request: ' + d.get('service'), lines.join('\n'));
-  });
+  if (q) {
+    var api = q.dataset.api;
+    if (api) q.addEventListener('focusin', function () { tsLoad(q); });
+    q.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var d = new FormData(q);
+      var where = d.get('city');
+      var b = (d.get('building') || '').trim();
+      if (b) where += ', ' + b;
+      var lines = [q.dataset.hi, d.get('service') + ' — ' + where, d.get('when')];
+      var det = (d.get('details') || '').trim();
+      if (det) lines.push(det);
+      var name = (d.get('name') || '').trim();
+      var phone = (d.get('phone') || '').trim();
+      if (name || phone) lines.push('— ' + [name, phone].filter(Boolean).join(', '));
+      if (d.get('optin') && q.dataset.optin) lines.push(q.dataset.optin);
+      var subject = 'Quote request: ' + d.get('service');
+      var text = lines.join('\n');
+      if (!api) return deliver(q, subject, text);
+
+      var pin = q.elements.phone;
+      var digits = phone.replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '');
+      pin.setCustomValidity(/^[2-9]\d{2}[2-9]\d{6}$/.test(digits) ? '' : q.dataset.phoneErr);
+      if (!q.reportValidity()) { pin.addEventListener('input', function () { pin.setCustomValidity(''); }, { once: true }); return; }
+
+      var btn = q.querySelector('button[type=submit]');
+      var label = btn.textContent;
+      btn.disabled = true; btn.textContent = q.dataset.sending;
+      // Any failure falls back to the ready text message, so the request is never lost.
+      function fallback() { btn.disabled = false; btn.textContent = label; deliver(q, subject, text); }
+      tsToken(q, function (token) {
+        if (!token) return fallback();
+        // A stalled connection must not leave the button dead: give up after 10 seconds.
+        var ac = window.AbortController ? new AbortController() : null;
+        var timer = setTimeout(function () { if (ac) ac.abort(); }, 10000);
+        fetch(api, {
+          method: 'POST',
+          signal: ac ? ac.signal : undefined,
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({
+            token: token, phone: phone, name: name, service: d.get('service'), city: d.get('city'), building: b,
+            when: d.get('when'), details: det, optin: !!d.get('optin'), website: d.get('website') || '',
+            lang: q.dataset.lang, page: location.pathname
+          })
+        }).then(function (r) { return r.ok ? r.json() : { ok: false }; }).then(function (out) {
+          clearTimeout(timer);
+          if (!out.ok) return fallback();
+          btn.disabled = false; btn.textContent = label;
+          received(q);
+        }).catch(function () { clearTimeout(timer); fallback(); });
+      });
+    });
+  }
 
   var f = document.getElementById('ask');
   if (f) {

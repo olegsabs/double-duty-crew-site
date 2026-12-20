@@ -41,6 +41,8 @@ SITE = {
     # Messengers, analytics and search verification: empty = not shown / not loaded.
     "whatsapp_e164": "",       # digits only with country code, e.g. "17542310767"
     "telegram_username": "",   # without @
+    "lead_api": "/api/lead",   # served by the Worker in worker/
+    "turnstile_sitekey": "",   # public site key; empty keeps the form on the text-message path
     "ga4_id": "",              # e.g. "G-XXXXXXXXXX"
     "meta_pixel_id": "",
     "gsc_verification": "",    # Google Search Console meta tag content
@@ -340,6 +342,7 @@ X = {
         "pm_btn": "Email the list", "pm_subject": "Punch list for a unit",
         "faq_extra": [("Can you work while I'm away?", "Yes, if your building lets us in. Leave our names at the front desk or with your manager. You get photos before, during and after."), ("Is the estimate free?", "Yes. Send photos and we reply with a price in writing. You pay only for the job.")],
         "f_building": "Building or condo name (optional)",
+        "f_phone": "Mobile number", "api_p": "Tell us what needs doing. We text back a flat price within the hour, 8 am to 8 pm.", "api_send": "Send request", "api_hint": "No spam. We use your number only for this request.", "sending": "Sending…", "phone_err": "Please enter a 10-digit US mobile number.", "ok_h": "Got it. Your request is in.", "ok_p": "We text you a flat price within the hour between 8 am and 8 pm, and first thing in the morning after that. A photo helps: text it to ",
         "sent_h": "Your message is ready", "sent_p": "Send it the way that suits you. We reply within the hour between 8 am and 8 pm, and first thing in the morning after that.",
         "sent_email": "Open email", "sent_copy": "Copy text", "sent_copied": "Copied", "sent_or": "Or text it to",
         "alt_line": "Prefer a messenger?",
@@ -360,6 +363,7 @@ X = {
         "pm_btn": "Отправить список на почту", "pm_subject": "Список работ по квартире",
         "faq_extra": [("Можно сделать работу, пока меня нет?", "Да, если здание нас пустит. Оставьте наши имена на ресепшене или у управляющего. Пришлём фото до, во время и после."), ("Оценка бесплатная?", "Да. Пришлите фото, ответим ценой письменно. Платите только за работу.")],
         "f_building": "Здание или название кондо (необязательно)",
+        "f_phone": "Мобильный номер", "api_p": "Напишите, что нужно сделать. Пришлём фиксированную цену в течение часа, с 8:00 до 20:00.", "api_send": "Отправить заявку", "api_hint": "Без спама. Номер нужен только для этой заявки.", "sending": "Отправляем…", "phone_err": "Введите мобильный номер США из 10 цифр.", "ok_h": "Заявка у нас.", "ok_p": "С 8:00 до 20:00 пришлём фиксированную цену в течение часа, позже — утром. Фото поможет: отправьте его на ",
         "sent_h": "Сообщение готово", "sent_p": "Отправьте его, как вам удобно. С 8:00 до 20:00 отвечаем в течение часа, позже — утром.",
         "sent_email": "Открыть письмо", "sent_copy": "Скопировать текст", "sent_copied": "Скопировано", "sent_or": "Или отправьте SMS на",
         "alt_line": "Удобнее в мессенджере?",
@@ -380,6 +384,7 @@ X = {
         "pm_btn": "Надіслати список на пошту", "pm_subject": "Список робіт по квартирі",
         "faq_extra": [("Можна зробити роботу, поки мене немає?", "Так, якщо будівля нас пустить. Залиште наші імена на ресепшені або в керуючого. Надішлемо фото до, під час і після."), ("Оцінка безкоштовна?", "Так. Надішліть фото, відповімо ціною письмово. Платите лише за роботу.")],
         "f_building": "Будівля або назва кондо (необов'язково)",
+        "f_phone": "Мобільний номер", "api_p": "Напишіть, що треба зробити. Надішлемо фіксовану ціну протягом години, з 8:00 до 20:00.", "api_send": "Надіслати заявку", "api_hint": "Без спаму. Номер потрібен лише для цієї заявки.", "sending": "Надсилаємо…", "phone_err": "Введіть мобільний номер США з 10 цифр.", "ok_h": "Заявка у нас.", "ok_p": "З 8:00 до 20:00 надішлемо фіксовану ціну протягом години, пізніше — вранці. Фото допоможе: надішліть його на ",
         "sent_h": "Повідомлення готове", "sent_p": "Надішліть його, як вам зручно. З 8:00 до 20:00 відповідаємо протягом години, пізніше — вранці.",
         "sent_email": "Відкрити лист", "sent_copy": "Скопіювати текст", "sent_copied": "Скопійовано", "sent_or": "Або надішліть SMS на",
         "alt_line": "Зручніше в месенджері?",
@@ -400,6 +405,7 @@ X = {
         "pm_btn": "Enviar la lista por correo", "pm_subject": "Lista de pendientes de una unidad",
         "faq_extra": [("¿Pueden trabajar mientras no estoy?", "Sí, si su edificio nos deja entrar. Deje nuestros nombres en recepción o con su administrador. Recibe fotos antes, durante y después."), ("¿El estimado es gratis?", "Sí. Envíe fotos y le respondemos con un precio por escrito. Solo paga por el trabajo.")],
         "f_building": "Edificio o nombre del condominio (opcional)",
+        "f_phone": "Número de celular", "api_p": "Cuéntenos qué necesita. Le enviamos un precio fijo en menos de una hora, de 8 am a 8 pm.", "api_send": "Enviar solicitud", "api_hint": "Sin spam. Usamos su número solo para esta solicitud.", "sending": "Enviando…", "phone_err": "Ingrese un número de celular de EE. UU. de 10 dígitos.", "ok_h": "Recibido. Su solicitud ya está con nosotros.", "ok_p": "Le enviamos un precio fijo en menos de una hora entre 8 am y 8 pm, y a primera hora de la mañana fuera de ese horario. Una foto ayuda: envíela al ",
         "sent_h": "Su mensaje está listo", "sent_p": "Envíelo como prefiera. Respondemos en menos de una hora entre 8 am y 8 pm, y a primera hora de la mañana fuera de ese horario.",
         "sent_email": "Abrir correo", "sent_copy": "Copiar texto", "sent_copied": "Copiado", "sent_or": "O envíe un mensaje al",
         "alt_line": "¿Prefiere un mensajero?",
@@ -652,17 +658,21 @@ def form_data(t):
     return (f'data-phone="{SITE["phone_e164"]}" data-phone-display="{SITE["phone_display"]}" data-email="{SITE["email"]}" data-wa="{wa}" '
             f'data-hi="{escape(t["msg_hi"])}" data-sent-h="{escape(t["sent_h"])}" data-sent-p="{escape(t["sent_p"])}" '
             f'data-sent-email="{escape(t["sent_email"])}" data-sent-copy="{escape(t["sent_copy"])}" '
-            f'data-sent-copied="{escape(t["sent_copied"])}" data-sent-or="{escape(t["sent_or"])}" data-optin="{escape(t["optin_msg"])}"')
+            f'data-sent-copied="{escape(t["sent_copied"])}" data-sent-or="{escape(t["sent_or"])}" data-optin="{escape(t["optin_msg"])}" '
+            f'data-api="{SITE["lead_api"] if SITE["turnstile_sitekey"] else ""}" data-sitekey="{SITE["turnstile_sitekey"]}" data-lang="{t["lang"]}" '
+            f'data-sending="{escape(t["sending"])}" data-phone-err="{escape(t["phone_err"])}" data-ok-h="{escape(t["ok_h"])}" data-ok-p="{escape(t["ok_p"])}"')
 
 
 def form(t, city=None):
     svc_opts = "".join(f"<option>{escape(s[t['lang']]['name'])}</option>" for s in SERVICES)
     city_opts = "".join(f"<option{' selected' if c == city else ''}>{escape(c)}</option>" for c in CITIES)
     when_opts = "".join(f"<option>{escape(w)}</option>" for w in t["f_when_opts"])
+    api = bool(SITE["turnstile_sitekey"])
+    form_p, f_send, f_hint = (t["api_p"], t["api_send"], t["api_hint"]) if api else (t["form_p"], t["f_send"], t["f_hint"])
     return f"""<section class="sec quote" id="quote">
   <div class="wrap narrow">
     <h2>{t['form_h']}</h2>
-    <p>{t['form_p']}</p>
+    <p>{form_p}</p>
     <form id="qform" {form_data(t)}>
       <label>{t['f_service']}<select name="service">{svc_opts}<option>{t['f_other']}</option></select></label>
       <label>{t['f_city']}<select name="city">{city_opts}<option>{t['f_other']}</option></select></label>
@@ -670,9 +680,12 @@ def form(t, city=None):
       <label>{t['f_details']}<textarea name="details" rows="3" maxlength="600"></textarea></label>
       <label>{escape(t['f_building'])}<input name="building" maxlength="80"></label>
       <label>{t['f_name']}<input name="name" maxlength="60" autocomplete="given-name"></label>
+      <label>{escape(t['f_phone'])}<input name="phone" type="tel" inputmode="tel" maxlength="20" autocomplete="tel"{' required' if api else ''}></label>
+      <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
       <label class="optin"><input type="checkbox" name="optin" value="yes"><span>{escape(t['optin'])} <a href="/privacy/">{escape(t['pp'])}</a> · <a href="/terms/">{escape(t['terms'])}</a></span></label>
-      <button class="btn btn-accent btn-wide" type="submit">{t['f_send']}</button>
-      <p class="hint">{t['f_hint']}</p>
+      <div class="ts" data-ts></div>
+      <button class="btn btn-accent btn-wide" type="submit">{f_send}</button>
+      <p class="hint">{f_hint}</p>
     </form>
   </div>
 </section>"""
@@ -1049,6 +1062,9 @@ def privacy_page():
         third.append("the Meta Pixel, to measure our Facebook and Instagram ads")
     track = ("We use " + " and ".join(third) + ". These services set cookies and receive your IP address and device details."
              if third else "This site sets no cookies and runs no analytics or advertising trackers.")
+    if SITE["turnstile_sitekey"]:
+        track += (" The quote form is protected from spam by Cloudflare Turnstile. When you use the form, Cloudflare checks that"
+                  " a person is sending it and receives your IP address and browser details for that check.")
     body = f"""<h1>Privacy Policy</h1>
 <p class="lead">{SITE['name']} keeps as little about you as possible.</p>
 <h2>What we collect</h2>
