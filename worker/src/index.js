@@ -1,0 +1,154 @@
+// Lead intake for doubledutycrew.com.
+// POST /api/lead   the site form: Turnstile check, limits, raw save to KV, then a notice to the crew.
+// GET  /api/leads  the crew's own machine pulls saved leads (Bearer LEADS_PULL_KEY).
+//
+// Order matters: a lead is acknowledged to the visitor only after it is written to KV.
+// The notice is best effort; a lead that was saved is never lost because a notice failed.
+
+const VERIFY_URL = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
+const MAX_BODY = 6000;
+const LIMITS = { ipHour: 5, phoneDay: 3, allDay: 200 };
+const FIELDS = { service: 80, city: 60, when: 60, details: 600, building: 80, name: 60, lang: 5, page: 200 };
+
+function json(status, body) {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' },
+  });
+}
+
+// US numbers only: ten digits, optional leading 1. Returns E.164 or ''.
+export function normalizePhone(raw) {
+  const d = String(raw || '').replace(/\D/g, '');
+  const ten = d.length === 11 && d[0] === '1' ? d.slice(1) : d;
+  if (ten.length !== 10 || !/^[2-9]\d{2}[2-9]\d{6}$/.test(ten)) return '';
+  return '+1' + ten;
+}
+
+function clean(v, max) {
+  return String(v == null ? '' : v).replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, '').trim().slice(0, max);
+}
+
+async function bump(kv, key, ttl) {
+  const n = (parseInt(await kv.get(key), 10) || 0) + 1;
+  await kv.put(key, String(n), { expirationTtl: ttl });
+  return n;
+}
+
+async function count(kv, key) {
+  return parseInt(await kv.get(key), 10) || 0;
+}
+
+async function verifyTurnstile(env, token, ip, fetcher) {
+  const body = new URLSearchParams({ secret: env.TURNSTILE_SECRET, response: token });
+  if (ip) body.set('remoteip', ip);
+  const r = await fetcher(VERIFY_URL, { method: 'POST', body });
+  if (!r.ok) return false;
+  const out = await r.json();
+  return out.success === true;
+}
+
+function noticeText(lead) {
+  const rows = [
+    'New site lead',
+    lead.service + ' / ' + lead.city + (lead.building ? ', ' + lead.building : ''),
+    lead.when,
+  ];
+  if (lead.details) rows.push(lead.details);
+  rows.push((lead.name || 'No name') + ' ' + lead.phone);
+  rows.push('Texts and calls: ' + (lead.optin ? 'agreed' : 'NOT agreed, reply by text only if they wrote first'));
+  return rows.join('\n');
+}
+
+async function notify(env, lead, fetcher) {
+  if (!env.TG_BOT_TOKEN || !env.TG_CHAT_ID) return;
+  await fetcher('https://api.telegram.org/bot' + env.TG_BOT_TOKEN + '/sendMessage', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ chat_id: env.TG_CHAT_ID, text: noticeText(lead), disable_web_page_preview: true }),
+  });
+}
+
+async function postLead(request, env, ctx, fetcher) {
+  if (!env.TURNSTILE_SECRET || !env.LEADS) return json(503, { ok: false, error: 'not_configured' });
+
+  const origin = request.headers.get('origin') || '';
+  const allowed = (env.ALLOWED_ORIGINS || 'https://doubledutycrew.com').split(',');
+  if (!allowed.includes(origin)) return json(403, { ok: false, error: 'origin' });
+
+  const rawText = await request.text();
+  if (rawText.length > MAX_BODY) return json(413, { ok: false, error: 'too_large' });
+  let body;
+  try { body = JSON.parse(rawText); } catch (e) { return json(400, { ok: false, error: 'json' }); }
+  if (!body || typeof body !== 'object') return json(400, { ok: false, error: 'json' });
+
+  // Honeypot: a real visitor never sees this field. Answer as if all went well.
+  if (clean(body.website, 50)) return json(200, { ok: true });
+
+  const phone = normalizePhone(body.phone);
+  if (!phone) return json(422, { ok: false, error: 'phone' });
+
+  const ip = request.headers.get('cf-connecting-ip') || '';
+  const day = new Date().toISOString().slice(0, 10);
+  const hour = new Date().toISOString().slice(0, 13);
+  const kIp = 'rl:ip:' + ip + ':' + hour;
+  const kPhone = 'rl:ph:' + phone + ':' + day;
+  const kAll = 'rl:all:' + day;
+  const kv = env.LEADS;
+  if (await count(kv, kIp) >= LIMITS.ipHour || await count(kv, kPhone) >= LIMITS.phoneDay
+      || await count(kv, kAll) >= LIMITS.allDay) {
+    return json(429, { ok: false, error: 'limit' });
+  }
+
+  const human = await verifyTurnstile(env, clean(body.token, 2100), ip, fetcher);
+  if (!human) return json(403, { ok: false, error: 'turnstile' });
+
+  const lead = { phone, optin: body.optin === true };
+  for (const [k, max] of Object.entries(FIELDS)) lead[k] = clean(body[k], max);
+  lead.at = new Date().toISOString();
+  lead.id = lead.at.replace(/\D/g, '').slice(0, 17) + '-' + crypto.randomUUID().slice(0, 8);
+  lead.country = (request.cf && request.cf.country) || '';
+
+  // Saved first, with the body exactly as it arrived. Kept 90 days.
+  await kv.put('lead:' + lead.id, JSON.stringify({ lead, raw: rawText }), { expirationTtl: 90 * 86400 });
+
+  await bump(kv, kIp, 3600);
+  await bump(kv, kPhone, 86400);
+  await bump(kv, kAll, 86400);
+
+  const sending = notify(env, lead, fetcher).catch(() => {});
+  if (ctx && ctx.waitUntil) ctx.waitUntil(sending); else await sending;
+  return json(200, { ok: true, id: lead.id });
+}
+
+async function listLeads(request, env) {
+  const key = env.LEADS_PULL_KEY;
+  if (!key || request.headers.get('authorization') !== 'Bearer ' + key) return json(401, { ok: false });
+  const after = new URL(request.url).searchParams.get('after') || '';
+  const page = await env.LEADS.list({ prefix: 'lead:', limit: 1000 });
+  const names = page.keys.map((k) => k.name).filter((n) => n > 'lead:' + after).sort().slice(0, 50);
+  const leads = [];
+  for (const n of names) {
+    const v = await env.LEADS.get(n);
+    if (v) leads.push(JSON.parse(v));
+  }
+  return json(200, { ok: true, leads });
+}
+
+export async function handle(request, env, ctx, fetcher = fetch) {
+  const path = new URL(request.url).pathname;
+  if (path === '/api/lead' && request.method === 'POST') return postLead(request, env, ctx, fetcher);
+  if (path === '/api/leads' && request.method === 'GET') return listLeads(request, env);
+  return json(404, { ok: false, error: 'not_found' });
+}
+
+export default {
+  async fetch(request, env, ctx) {
+    try {
+      return await handle(request, env, ctx);
+    } catch (e) {
+      // The visitor's browser falls back to the text-message path on any non-200.
+      return json(500, { ok: false, error: 'server' });
+    }
+  },
+};

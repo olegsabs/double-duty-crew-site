@@ -1,0 +1,22 @@
+name = "ddc-lead"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+
+routes = [
+  { pattern = "doubledutycrew.com/api/*", zone_name = "doubledutycrew.com" },
+]
+
+[vars]
+ALLOWED_ORIGINS = "https://doubledutycrew.com"
+
+# Create once: `npx wrangler kv namespace create LEADS`, then put the id here.
+[[kv_namespaces]]
+binding = "LEADS"
+id = "REPLACE_WITH_KV_NAMESPACE_ID"
+
+# Secrets, set with `npx wrangler secret put <NAME>`, never committed:
+#   TURNSTILE_SECRET  the Turnstile widget's secret key
+#   LEADS_PULL_KEY    key the crew's own machine uses on GET /api/leads
+#   TG_BOT_TOKEN      optional: bot that posts the notice
+#   TG_CHAT_ID        optional: chat that gets the notice
