@@ -15,6 +15,7 @@ Usage: python3 src/seal_job.py CARD.html [--lang uk=CARD.uk.html ...] [--token T
 """
 
 import argparse
+from datetime import datetime, timezone
 import base64
 import json
 import mimetypes
@@ -56,22 +57,26 @@ LOADER = """<!doctype html>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
 <title>Double Duty Crew</title>
 <style>body{font:16px/1.5 system-ui,sans-serif;margin:0;display:grid;place-items:center;min-height:100vh;background:#f6f2ea;color:#14201f}p{max-width:30em;padding:1.5em;text-align:center}</style>
 </head><body><p id="m">Открываю карточку…</p>
 <script id="c" type="application/octet-stream">__CIPHER__</script>
 <script>
+let CIPHER = "", card = null;
 addEventListener("load", async () => {
   const m = document.getElementById("m");
   const b = s => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((s.length + 3) % 4)), c => c.charCodeAt(0));
   const k = location.hash.slice(1);
   if (!k) { m.textContent = "Ссылка неполная: в ней нет ключа после #. Скопируй её целиком."; return; }
   try {
-    const raw = b(document.getElementById("c").textContent.trim());
+    CIPHER = document.getElementById("c").textContent.trim();
+    const raw = b(CIPHER);
     const key = await crypto.subtle.importKey("raw", b(k), "AES-GCM", false, ["decrypt"]);
     let html = new TextDecoder().decode(await crypto.subtle.decrypt({name: "AES-GCM", iv: raw.slice(0, 12)}, key, raw.slice(12)));
     if (html[0] === "{") {
-      const card = JSON.parse(html), langs = Object.keys(card.langs);
+      card = JSON.parse(html); const langs = Object.keys(card.langs);
       let lang = ""; try { lang = localStorage.getItem("ddc-card-lang") || ""; } catch (e) {}
       if (!card.langs[lang]) lang = langs[0];
       html = card.langs[lang].replace(/src="([^"]+)"/g, (s, p) => card.assets[p] ? 'src="' + card.assets[p] + '"' : s);
@@ -83,7 +88,26 @@ addEventListener("load", async () => {
         html = html.includes("</body>") ? html.replace("</body>", bar + "</body>") : html + bar;
       }
     }
+    if (card && card.sealed) {
+      const t = new Date(card.sealed).toLocaleString("ru-RU", {timeZone: "America/New_York", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit"});
+      const stamp = '<div style="position:sticky;top:0;z-index:9998;background:#14201f;color:#fff;font:600 15px/1.3 system-ui,sans-serif;padding:8px 12px;text-align:center">🕒 обновлено ' + t + '</div>';
+      html = /<body[^>]*>/.test(html) ? html.replace(/<body[^>]*>/, s => s + stamp) : stamp + html;
+    }
     document.open(); document.write(html); document.close();
+    // A card can be re-sealed under the same link (new address, new time).
+    // An open tab or a cached copy must not keep the old one: re-check the
+    // page when the tab comes back and every minute while it is visible.
+    const fresh = async () => {
+      try {
+        const r = await fetch(location.pathname + "?v=" + Date.now(), {cache: "no-store"});
+        const t = await r.text(), i = t.indexOf('type="application/octet-stream">');
+        if (i < 0) return;
+        const c = t.slice(i + 32, t.indexOf("<" + "/script>", i)).trim();
+        if (c && c !== CIPHER) location.replace(location.pathname + "?v=" + Date.now() + location.hash);
+      } catch (e) {}
+    };
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) fresh(); });
+    setInterval(() => { if (!document.hidden) fresh(); }, 60000);
   } catch (e) { m.textContent = "Не открылось: ссылка повреждена или устарела."; }
 });
 </script></body></html>
@@ -96,7 +120,8 @@ def seal(card: str, token: str | None, key: str | None, langs: list[str] = ()) -
         with open(path, encoding="utf-8") as fh:
             pages[lang] = fh.read()
         assets_of(pages[lang], os.path.dirname(os.path.abspath(path)), assets)
-    plain = json.dumps({"langs": pages, "assets": assets}, ensure_ascii=False)
+    sealed = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    plain = json.dumps({"langs": pages, "assets": assets, "sealed": sealed}, ensure_ascii=False)
     token = token or b64u(secrets.token_bytes(12))
     raw_key = unb64u(key) if key else AESGCM.generate_key(bit_length=256)
     nonce = secrets.token_bytes(12)
