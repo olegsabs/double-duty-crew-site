@@ -162,8 +162,11 @@
     ['details', 'building', 'name', 'phone'].forEach(function (n) { if (f.elements[n] && d[n]) f.elements[n].value = d[n]; });
     ['service', 'city', 'when'].forEach(function (n) {
       var sel = f.elements[n];
-      // A page about one service or one city keeps its own choice.
-      if (sel && sel.selectedIndex === 0 && d[n] > 0 && d[n] < sel.options.length) sel.selectedIndex = d[n];
+      if (!sel || !(d[n] > 0) || d[n] >= sel.options.length) return;
+      // A page about one service or one city keeps its own choice. Only the option the page was
+      // built with counts: a choice left in a page restored by Back gives way to the newer draft.
+      var own = [].some.call(sel.options, function (o, i) { return i > 0 && o.defaultSelected; });
+      if (!own) sel.selectedIndex = d[n];
     });
     // The consent box is never restored: consent to texts is ticked by the person each time.
   }
@@ -175,8 +178,9 @@
     draftLoad(q);
     q.addEventListener('input', function () { draftSave(q); });
     q.addEventListener('change', function () { draftSave(q); });
-    // Safari restores a page from its back/forward cache without running this script again.
-    window.addEventListener('pageshow', function (e) { if (e.persisted) draftLoad(q); });
+    // On Back the browser puts its own remembered form values in after this script ran, or shows
+    // the page from its back/forward cache without running it at all. The saved draft is newer.
+    window.addEventListener('pageshow', function () { draftLoad(q); });
     if (api) q.addEventListener('focusin', function () { tsLoad(q); });
     q.addEventListener('submit', function (e) {
       e.preventDefault();
