@@ -781,7 +781,63 @@ def home(lang):
 
 # Landing blocks for services we send ads to. Prices are the flat menu v2.
 TV_P = {"base": 149, "big": 199, "hard": 50, "motion": 40, "soundbar": 59, "cord": 59, "takedown": 49, "second_off": 20, "late": 30}
+FURN_P = [("bed", 109), ("dresser", 99), ("nightstand", 59), ("desk", 99), ("pax", 169), ("crib", 109), ("outdoor", 159), ("antitip", 25)]
 LANDINGS = {
+    "furniture-assembly": {
+        "photos": ("end-tables", "nightstand"),
+        "en": {
+            "h1": "Furniture assembled, flat price per piece",
+            "calc_h": "Build your price", "calc_p": "Set how many of each. This is the price you pay, set before we come.",
+            "items_h": "What needs assembling",
+            "items": {"bed": "Bed frame", "dresser": "Dresser", "nightstand": "Nightstand", "desk": "Desk or table", "pax": "IKEA PAX wardrobe, per section", "crib": "Crib", "outdoor": "Outdoor set", "antitip": "Anchor a tall piece to the wall"},
+            "total": "Your price", "send": "Send me this price", "msg": "Furniture assembly from the price builder:",
+            "note": "The visit minimum is $129. Evenings and Sundays add $30. Something not on the list? Send a photo or a link and we text a flat price.",
+            "photos_h": "A real job, not a stock photo",
+            "caps": ("Glass end tables assembled in a Delray Beach rental, December 2026.", "One of two nightstands from the same visit, drawers aligned."),
+            "steps_h": "How it goes", "steps": [("Send the list", "Builder above, or photos and links by text. We confirm the price and a time window."), ("We come as two", "Tools, bits and anchors come with us. Boxes are broken down and taken to the trash room."), ("You check, then pay", "Zelle, card or cash after you have opened every drawer and door.")],
+            "g_h": "90 days on the assembly", "g_p": "If something we assembled loosens or sticks within 90 days, we come back and fix it at no charge.",
+            "rev_h": "What clients say",
+        },
+        "ru": {
+            "h1": "Сборка мебели, цена за предмет известна заранее",
+            "calc_h": "Соберите свою цену", "calc_p": "Укажите, сколько чего. Это цена, которую вы платите. Она известна до нашего приезда.",
+            "items_h": "Что собрать",
+            "items": {"bed": "Каркас кровати", "dresser": "Комод", "nightstand": "Тумбочка", "desk": "Стол", "pax": "Шкаф IKEA PAX, за секцию", "crib": "Детская кроватка", "outdoor": "Комплект уличной мебели", "antitip": "Закрепить высокий предмет к стене"},
+            "total": "Ваша цена", "send": "Отправить эту цену", "msg": "Сборка мебели, расчёт с сайта:",
+            "note": "Минимальный выезд $129. Вечером и в воскресенье +$30. Чего-то нет в списке? Пришлите фото или ссылку, назовём фиксированную цену.",
+            "photos_h": "Наша работа, а не картинка из интернета",
+            "caps": ("Стеклянные столики, собранные в доме под аренду в Делрей-Бич, декабрь 2026.", "Одна из двух тумбочек с того же визита, ящики выставлены ровно."),
+            "steps_h": "Как это проходит", "steps": [("Пришлите список", "Расчёт выше или фото и ссылки в сообщении. Подтвердим цену и окно времени."), ("Приезжаем вдвоём", "Инструмент и крепёж привозим с собой. Коробки разбираем и относим в мусорную комнату."), ("Проверили и оплатили", "Zelle, карта или наличные, когда вы открыли каждый ящик и дверцу.")],
+            "g_h": "90 дней на сборку", "g_p": "Если в течение 90 дней что-то из собранного нами разболтается или начнёт заедать, приедем и исправим бесплатно.",
+            "rev_h": "Что говорят клиенты",
+        },
+        "uk": {
+            "h1": "Збирання меблів, ціна за предмет відома заздалегідь",
+            "calc_h": "Складіть свою ціну", "calc_p": "Вкажіть, скільки чого. Це ціна, яку ви платите. Вона відома до нашого приїзду.",
+            "items_h": "Що зібрати",
+            "items": {"bed": "Каркас ліжка", "dresser": "Комод", "nightstand": "Тумбочка", "desk": "Стіл", "pax": "Шафа IKEA PAX, за секцію", "crib": "Дитяче ліжечко", "outdoor": "Комплект вуличних меблів", "antitip": "Закріпити високий предмет до стіни"},
+            "total": "Ваша ціна", "send": "Надіслати цю ціну", "msg": "Збирання меблів, розрахунок із сайту:",
+            "note": "Мінімальний виїзд $129. Увечері та в неділю +$30. Чогось немає у списку? Надішліть фото або посилання, назвемо фіксовану ціну.",
+            "photos_h": "Наша робота, а не картинка з інтернету",
+            "caps": ("Скляні столики, зібрані в орендному будинку в Делрей-Біч, грудень 2026.", "Одна з двох тумбочок із того самого візиту, шухляди виставлені рівно."),
+            "steps_h": "Як це відбувається", "steps": [("Надішліть список", "Розрахунок вище або фото й посилання в повідомленні. Підтвердимо ціну й вікно часу."), ("Приїжджаємо вдвох", "Інструмент і кріплення привозимо з собою. Коробки розбираємо й відносимо до сміттєвої кімнати."), ("Перевірили й оплатили", "Zelle, картка або готівка, коли ви відкрили кожну шухляду й дверцята.")],
+            "g_h": "90 днів на збирання", "g_p": "Якщо протягом 90 днів щось із зібраного нами розхитається або почне заїдати, приїдемо й виправимо безкоштовно.",
+            "rev_h": "Що кажуть клієнти",
+        },
+        "es": {
+            "h1": "Muebles armados, precio fijo por pieza",
+            "calc_h": "Arme su precio", "calc_p": "Indique cuántos de cada uno. Este es el precio que paga, definido antes de que lleguemos.",
+            "items_h": "Qué hay que armar",
+            "items": {"bed": "Base de cama", "dresser": "Cómoda", "nightstand": "Mesa de noche", "desk": "Escritorio o mesa", "pax": "Clóset IKEA PAX, por sección", "crib": "Cuna", "outdoor": "Juego de exterior", "antitip": "Anclar un mueble alto a la pared"},
+            "total": "Su precio", "send": "Enviarme este precio", "msg": "Armado de muebles, cálculo del sitio:",
+            "note": "La visita mínima es de $129. Noches y domingos, $30 más. ¿Algo que no está en la lista? Envíe una foto o un enlace y le damos un precio fijo.",
+            "photos_h": "Un trabajo real, no una foto de catálogo",
+            "caps": ("Mesas de vidrio armadas en una casa de alquiler en Delray Beach, diciembre de 2026.", "Una de dos mesas de noche de la misma visita, con los cajones alineados."),
+            "steps_h": "Cómo funciona", "steps": [("Envíe la lista", "El cálculo de arriba, o fotos y enlaces por mensaje. Confirmamos el precio y el horario."), ("Vamos los dos", "Llevamos herramientas y anclajes. Desarmamos las cajas y las llevamos al cuarto de basura."), ("Revisa y luego paga", "Zelle, tarjeta o efectivo cuando ya abrió cada cajón y puerta.")],
+            "g_h": "90 días en el armado", "g_p": "Si algo que armamos se afloja o se traba en 90 días, volvemos y lo arreglamos sin cargo.",
+            "rev_h": "Lo que dicen los clientes",
+        },
+    },
     "tv-mounting": {
         "photos": ("tv-wall", "tv-mount"),
         "en": {
@@ -857,7 +913,7 @@ def reviews_html():
                    for q, n, src in REVIEWS)
 
 
-def tv_landing(t, s, c, L):
+def landing(t, s, c, L):
     P = TV_P
     def radio(group, label, price, checked=False, plus=True):
         tag = (f"+${price}" if price else "$0") if plus else f"${price}"
@@ -873,6 +929,20 @@ def tv_landing(t, s, c, L):
     do = "".join(f"<li>{escape(x)}</li>" for x in c["do"])
     dont = "".join(f"<li>{escape(x)}</li>" for x in c.get("dont", []))
     hero = LANDINGS[s["slug"]]["photos"][0]
+    if s["slug"] == "tv-mounting":
+        fields = (f"<fieldset><legend>{escape(L['size'])}</legend>{radio('size', L['size_a'], P['base'], True, False)}{radio('size', L['size_b'], P['big'], False, False)}</fieldset>"
+                  f"<fieldset><legend>{escape(L['wall'])}</legend>{radio('wall', L['wall_a'], 0, True)}{radio('wall', L['wall_b'], P['hard'])}</fieldset>"
+                  f"<fieldset><legend>{escape(L['mount'])}</legend>{radio('mount', L['mount_a'], 0, True)}{radio('mount', L['mount_b'], P['motion'])}</fieldset>"
+                  f"<fieldset><legend>{escape(L['extras'])}</legend>{check(L['soundbar'], P['soundbar'])}{check(L['cord'], P['cord'])}{check(L['takedown'], P['takedown'])}"
+                  f'<label class="opt"><input type="checkbox" data-second data-label="{escape(L["second"])}"><span>{escape(L["second"])}</span><b>{escape(L["second_note"])}</b></label></fieldset>')
+        start, floor = P["base"], 0
+    else:
+        rows = "".join(
+            f'<label class="opt qty"><span>{escape(L["items"][k])}</span><b>${pr}</b>'
+            f'<input type="number" inputmode="numeric" min="0" max="20" value="{1 if k == "bed" else 0}" data-u="{pr}" data-label="{escape(L["items"][k])}" aria-label="{escape(L["items"][k])}"></label>'
+            for k, pr in FURN_P)
+        fields = f"<fieldset><legend>{escape(L['items_h'])}</legend>{rows}</fieldset>"
+        start, floor = VM, VM
     return f"""<main id="main">
 <section class="hero hero-sm land"><div class="wrap land-grid">
   <div>
@@ -886,13 +956,9 @@ def tv_landing(t, s, c, L):
 </div></section>
 <section class="sec" id="calc"><div class="wrap narrow">
   <h2>{escape(L['calc_h'])}</h2><p>{escape(L['calc_p'])}</p>
-  <form class="calc" data-calc data-off="{P['second_off']}" data-msg="{escape(L['msg'])}" data-total-label="{escape(L['total'])}" data-service="{escape(c['name'])}">
-    <fieldset><legend>{escape(L['size'])}</legend>{radio('size', L['size_a'], P['base'], True, False)}{radio('size', L['size_b'], P['big'], False, False)}</fieldset>
-    <fieldset><legend>{escape(L['wall'])}</legend>{radio('wall', L['wall_a'], 0, True)}{radio('wall', L['wall_b'], P['hard'])}</fieldset>
-    <fieldset><legend>{escape(L['mount'])}</legend>{radio('mount', L['mount_a'], 0, True)}{radio('mount', L['mount_b'], P['motion'])}</fieldset>
-    <fieldset><legend>{escape(L['extras'])}</legend>{check(L['soundbar'], P['soundbar'])}{check(L['cord'], P['cord'])}{check(L['takedown'], P['takedown'])}
-      <label class="opt"><input type="checkbox" data-second data-label="{escape(L['second'])}"><span>{escape(L['second'])}</span><b>{escape(L['second_note'])}</b></label></fieldset>
-    <div class="calc-total"><span>{escape(L['total'])}</span><output data-total>${P['base']}</output></div>
+  <form class="calc" data-calc data-off="{P['second_off']}" data-msg="{escape(L['msg'])}" data-total-label="{escape(L['total'])}" data-service="{escape(c['name'])}" data-min="{floor}">
+    {fields}
+    <div class="calc-total"><span>{escape(L['total'])}</span><output data-total>${start}</output></div>
     <button class="btn btn-accent btn-wide" type="submit">{escape(L['send'])}</button>
     <p class="hint">{escape(L['note'])}</p>
   </form>
@@ -903,7 +969,7 @@ def tv_landing(t, s, c, L):
 <section class="sec"><div class="wrap narrow"><h2>{escape(L['rev_h'])}</h2><div class="rv-grid">{reviews_html()}</div></div></section>
 <section class="sec"><div class="wrap narrow">
   <h2>{t['includes']}</h2><ul class="ticks">{do}</ul>
-  <h2>{t['excludes']}</h2><ul class="crosses">{dont}</ul>
+  {f'<h2>{t["excludes"]}</h2><ul class="crosses">{dont}</ul>' if dont else ''}
 </div></section>
 {faq_html(t, c['faq'])}
 {form(t, service=c['name'])}
@@ -927,7 +993,7 @@ def service_page(lang, s):
     html = head(t, title, c["answer"], path, alt, [svc_ld, faq_ld(c["faq"])])
     land = LANDINGS.get(s["slug"])
     if land:
-        return html + tv_landing(t, s, c, land[lang]) + footer(t)
+        return html + landing(t, s, c, land[lang]) + footer(t)
     html += f"""<main id="main">
 <section class="hero hero-sm"><div class="wrap">
   <p class="eyebrow"><a href="{t['home']}#services">← {t['back']}</a></p>
