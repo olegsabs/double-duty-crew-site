@@ -302,3 +302,14 @@ form label.optin{display:flex;align-items:flex-start;gap:10px;font-weight:400;fo
 .rv-grid{display:grid;gap:14px;margin:22px 0}.rv{margin:0;padding:20px 22px;background:#fff;border:1px solid var(--line);border-radius:var(--r)}.rv blockquote{margin:0 0 10px;font-size:17px;line-height:1.5}.rv figcaption{color:var(--muted);font-size:14px}.rv figcaption b{color:var(--ink)}
 form label.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .ts:not(:empty){margin:0 0 14px}
+
+.land-grid{display:grid;gap:28px;align-items:center}.land-img{width:100%;height:auto;border-radius:var(--r);border:1px solid var(--line)}
+@media(min-width:900px){.land-grid{grid-template-columns:1.05fr .95fr;gap:48px}}
+.calc{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px;margin-top:18px}
+.calc fieldset{border:0;padding:0;margin:0 0 18px}.calc legend{font-weight:800;font-size:15px;padding:0;margin-bottom:8px}
+.calc label.opt{display:flex;align-items:center;gap:12px;font-weight:500;font-size:16px;margin:0 0 8px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;background:var(--sand)}
+.calc label.opt:has(input:checked){border-color:var(--ink);background:#fff}
+.calc label.opt input{width:20px;height:20px;flex:none;accent-color:var(--coral2);margin:0}
+.calc label.opt span{flex:1}.calc label.opt b{font-weight:700;color:var(--teal);white-space:nowrap;font-size:15px}
+.calc-total{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding:16px 0 14px;font-weight:700}
+.calc-total output{font-family:var(--hf);font-weight:900;font-size:38px;color:var(--coral2);line-height:1}

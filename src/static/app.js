@@ -171,6 +171,36 @@
     });
   }
 
+  // Price builder on a service landing: the total is the sum of what is ticked.
+  var calc = document.querySelector('[data-calc]');
+  if (calc) {
+    var outEl = calc.querySelector('[data-total]');
+    function sum() {
+      var total = 0, core = 0, parts = [];
+      calc.querySelectorAll('input[data-p]:checked').forEach(function (i) {
+        var n = +i.dataset.p; total += n; if (i.hasAttribute('data-core')) core += n;
+        if (n || i.name === 'size' || i.name === 'wall') parts.push(i.dataset.label);
+      });
+      var second = calc.querySelector('[data-second]');
+      if (second && second.checked) { total += core - (+calc.dataset.off); parts.push(second.dataset.label); }
+      outEl.textContent = '$' + total;
+      return { total: total, parts: parts };
+    }
+    calc.addEventListener('change', sum);
+    sum();
+    calc.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var r = sum();
+      var qf = document.getElementById('qform');
+      if (!qf) return;
+      qf.elements.details.value = calc.dataset.msg + '\n' + r.parts.join('\n') + '\n' + calc.dataset.totalLabel + ': $' + r.total;
+      [].forEach.call(qf.elements.service.options, function (o) { if (o.textContent === calc.dataset.service) o.selected = true; });
+      track('calc');
+      document.getElementById('quote').scrollIntoView({ behavior: 'smooth' });
+      setTimeout(function () { (qf.elements.phone || qf.elements.name).focus({ preventScroll: true }); }, 500);
+    });
+  }
+
   var f = document.getElementById('ask');
   if (f) {
     var inp = f.querySelector('input[name=job]');

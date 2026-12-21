@@ -663,8 +663,8 @@ def form_data(t):
             f'data-sending="{escape(t["sending"])}" data-phone-err="{escape(t["phone_err"])}" data-ok-h="{escape(t["ok_h"])}" data-ok-p="{escape(t["ok_p"])}"')
 
 
-def form(t, city=None):
-    svc_opts = "".join(f"<option>{escape(s[t['lang']]['name'])}</option>" for s in SERVICES)
+def form(t, city=None, service=None):
+    svc_opts = "".join(f"<option{' selected' if s[t['lang']]['name'] == service else ''}>{escape(s[t['lang']]['name'])}</option>" for s in SERVICES)
     city_opts = "".join(f"<option{' selected' if c == city else ''}>{escape(c)}</option>" for c in CITIES)
     when_opts = "".join(f"<option>{escape(w)}</option>" for w in t["f_when_opts"])
     api = bool(SITE["turnstile_sitekey"])
@@ -779,6 +779,138 @@ def home(lang):
     return html + footer(t)
 
 
+# Landing blocks for services we send ads to. Prices are the flat menu v2.
+TV_P = {"base": 149, "big": 199, "hard": 50, "motion": 40, "soundbar": 59, "cord": 59, "takedown": 49, "second_off": 20, "late": 30}
+LANDINGS = {
+    "tv-mounting": {
+        "photos": ("tv-wall", "tv-mount"),
+        "en": {
+            "h1": "Your TV on the wall, flat price",
+            "calc_h": "Build your price", "calc_p": "Pick what fits. This is the price you pay, set before we come.",
+            "size": "TV size", "size_a": "Up to 65 in", "size_b": "66 to 85 in",
+            "wall": "Wall", "wall_a": "Drywall on wood studs", "wall_b": "Concrete, block or metal studs",
+            "mount": "Mount", "mount_a": "Fixed or tilting", "mount_b": "Full-motion arm",
+            "extras": "Add to the visit", "soundbar": "Mount a soundbar", "cord": "Cord cover on the wall", "takedown": "Take down the old TV",
+            "second": "Second TV in the same visit", "second_note": "$20 off the second one",
+            "total": "Your price", "send": "Send me this price", "msg": "TV mounting from the price builder:",
+            "note": "You provide the mount, or we pick one up at store cost. Evenings and Sundays add $30. Not sure about the wall? Pick drywall and send a photo, we will tell you before we come.",
+            "photos_h": "A real job, not a stock photo",
+            "caps": ("65-inch TV on a full-motion mount, Delray Beach, December 2026.", "The same mount: every lag bolt in solid framing, checked with a level."),
+            "steps_h": "How it goes", "steps": [("Send the price", "Builder above or a photo by text. We confirm the price and a time window."), ("We come as two", "One holds, one levels. Most TVs take under an hour."), ("You check, then pay", "Zelle, card or cash after you have seen it hang straight.")],
+            "g_h": "12 months on the mounting", "g_p": "If anything we mounted comes loose within a year, we come back and fix it at no charge.",
+            "rev_h": "What clients say",
+        },
+        "ru": {
+            "h1": "Телевизор на стене, цена известна заранее",
+            "calc_h": "Соберите свою цену", "calc_p": "Отметьте, что подходит. Это цена, которую вы платите. Она известна до нашего приезда.",
+            "size": "Диагональ", "size_a": "До 65 дюймов", "size_b": "От 66 до 85 дюймов",
+            "wall": "Стена", "wall_a": "Гипсокартон на деревянных стойках", "wall_b": "Бетон, блок или металлические стойки",
+            "mount": "Кронштейн", "mount_a": "Фиксированный или наклонный", "mount_b": "Поворотный на рычаге",
+            "extras": "Добавить к визиту", "soundbar": "Повесить саундбар", "cord": "Кабель-канал по стене", "takedown": "Снять старый телевизор",
+            "second": "Второй телевизор в тот же визит", "second_note": "на второй скидка $20",
+            "total": "Ваша цена", "send": "Отправить эту цену", "msg": "Монтаж ТВ, расчёт с сайта:",
+            "note": "Кронштейн ваш, или купим по цене магазина. Вечером и в воскресенье +$30. Не знаете, какая стена? Выберите гипсокартон и пришлите фото, скажем до приезда.",
+            "photos_h": "Наша работа, а не картинка из интернета",
+            "caps": ("Телевизор 65 дюймов на поворотном кронштейне, Делрей-Бич, декабрь 2026.", "Тот же кронштейн: каждый болт в каркасе стены, выставлено по уровню."),
+            "steps_h": "Как это проходит", "steps": [("Отправьте цену", "Расчёт выше или фото в сообщении. Подтвердим цену и окно времени."), ("Приезжаем вдвоём", "Один держит, второй выставляет по уровню. Обычно меньше часа."), ("Проверили и оплатили", "Zelle, карта или наличные, когда увидели, что висит ровно.")],
+            "g_h": "12 месяцев на монтаж", "g_p": "Если в течение года что-то из повешенного нами ослабнет, приедем и исправим бесплатно.",
+            "rev_h": "Что говорят клиенты",
+        },
+        "uk": {
+            "h1": "Телевізор на стіні, ціна відома заздалегідь",
+            "calc_h": "Складіть свою ціну", "calc_p": "Позначте, що підходить. Це ціна, яку ви платите. Вона відома до нашого приїзду.",
+            "size": "Діагональ", "size_a": "До 65 дюймів", "size_b": "Від 66 до 85 дюймів",
+            "wall": "Стіна", "wall_a": "Гіпсокартон на дерев'яних стійках", "wall_b": "Бетон, блок або металеві стійки",
+            "mount": "Кронштейн", "mount_a": "Фіксований або нахильний", "mount_b": "Поворотний на важелі",
+            "extras": "Додати до візиту", "soundbar": "Повісити саундбар", "cord": "Кабель-канал по стіні", "takedown": "Зняти старий телевізор",
+            "second": "Другий телевізор у той самий візит", "second_note": "на другий знижка $20",
+            "total": "Ваша ціна", "send": "Надіслати цю ціну", "msg": "Монтаж ТВ, розрахунок із сайту:",
+            "note": "Кронштейн ваш, або купимо за ціною магазину. Увечері та в неділю +$30. Не знаєте, яка стіна? Оберіть гіпсокартон і надішліть фото, скажемо до приїзду.",
+            "photos_h": "Наша робота, а не картинка з інтернету",
+            "caps": ("Телевізор 65 дюймів на поворотному кронштейні, Делрей-Біч, грудень 2026.", "Той самий кронштейн: кожен болт у каркасі стіни, виставлено за рівнем."),
+            "steps_h": "Як це відбувається", "steps": [("Надішліть ціну", "Розрахунок вище або фото в повідомленні. Підтвердимо ціну й вікно часу."), ("Приїжджаємо вдвох", "Один тримає, другий виставляє за рівнем. Зазвичай менше години."), ("Перевірили й оплатили", "Zelle, картка або готівка, коли побачили, що висить рівно.")],
+            "g_h": "12 місяців на монтаж", "g_p": "Якщо протягом року щось із повішеного нами ослабне, приїдемо й виправимо безкоштовно.",
+            "rev_h": "Що кажуть клієнти",
+        },
+        "es": {
+            "h1": "Su TV en la pared, a precio fijo",
+            "calc_h": "Arme su precio", "calc_p": "Marque lo que aplica. Este es el precio que paga, definido antes de que lleguemos.",
+            "size": "Tamaño del TV", "size_a": "Hasta 65 pulgadas", "size_b": "De 66 a 85 pulgadas",
+            "wall": "Pared", "wall_a": "Drywall con montantes de madera", "wall_b": "Concreto, bloque o montantes de metal",
+            "mount": "Soporte", "mount_a": "Fijo o inclinable", "mount_b": "Brazo articulado",
+            "extras": "Agregar a la visita", "soundbar": "Montar una barra de sonido", "cord": "Canaleta para cables en la pared", "takedown": "Bajar el TV anterior",
+            "second": "Segundo TV en la misma visita", "second_note": "$20 menos en el segundo",
+            "total": "Su precio", "send": "Enviarme este precio", "msg": "Montaje de TV, cálculo del sitio:",
+            "note": "Usted pone el soporte, o lo compramos al precio de la tienda. Noches y domingos, $30 más. ¿No sabe qué pared tiene? Elija drywall y envíe una foto, le avisamos antes de ir.",
+            "photos_h": "Un trabajo real, no una foto de catálogo",
+            "caps": ("TV de 65 pulgadas en soporte articulado, Delray Beach, diciembre de 2026.", "El mismo soporte: cada tornillo en la estructura de la pared, revisado con nivel."),
+            "steps_h": "Cómo funciona", "steps": [("Envíe el precio", "El cálculo de arriba o una foto por mensaje. Confirmamos el precio y el horario."), ("Vamos los dos", "Uno sostiene, el otro nivela. La mayoría toma menos de una hora."), ("Revisa y luego paga", "Zelle, tarjeta o efectivo cuando ya lo vio derecho.")],
+            "g_h": "12 meses en el montaje", "g_p": "Si algo que montamos se afloja en un año, volvemos y lo arreglamos sin cargo.",
+            "rev_h": "Lo que dicen los clientes",
+        },
+    },
+}
+
+
+def reviews_html():
+    return "".join(f'<figure class="rv"><blockquote>{escape(q)}</blockquote><figcaption>{escape(n)} · {escape(src)}</figcaption></figure>'
+                   for q, n, src in REVIEWS)
+
+
+def tv_landing(t, s, c, L):
+    P = TV_P
+    def radio(group, label, price, checked=False, plus=True):
+        tag = (f"+${price}" if price else "$0") if plus else f"${price}"
+        return (f'<label class="opt"><input type="radio" name="{group}" data-core data-p="{price}" data-label="{escape(label)}"'
+                f'{" checked" if checked else ""}><span>{escape(label)}</span><b>{tag}</b></label>')
+    def check(label, price):
+        return f'<label class="opt"><input type="checkbox" data-p="{price}" data-label="{escape(label)}"><span>{escape(label)}</span><b>+${price}</b></label>'
+    figs = "".join(
+        f'<figure><img src="/work/{n}-640.jpg" srcset="/work/{n}-640.jpg 640w, /work/{n}-1200.jpg 1200w" sizes="(min-width:700px) 540px, 92vw" '
+        f'width="1200" height="900" loading="lazy" decoding="async" alt="{escape(cap)}"><figcaption>{escape(cap)}</figcaption></figure>'
+        for n, cap in zip(LANDINGS[s["slug"]]["photos"], L["caps"]))
+    steps = "".join(f"<li><b>{escape(a)}</b><span>{escape(b)}</span></li>" for a, b in L["steps"])
+    do = "".join(f"<li>{escape(x)}</li>" for x in c["do"])
+    dont = "".join(f"<li>{escape(x)}</li>" for x in c.get("dont", []))
+    hero = LANDINGS[s["slug"]]["photos"][0]
+    return f"""<main id="main">
+<section class="hero hero-sm land"><div class="wrap land-grid">
+  <div>
+    <p class="eyebrow"><a href="{t['home']}#services">← {t['back']}</a></p>
+    <h1>{escape(L['h1'])}</h1>
+    <p class="lead">{escape(c['answer'])}</p>
+    <p class="price big">{price_label(s, t)}</p>
+    <div class="cta"><a class="btn btn-accent" href="#calc">{escape(L['calc_h'])}</a><a class="btn btn-light" href="{sms_href()}" data-ev="sms">{t['text_btn']}</a></div>
+  </div>
+  <img class="land-img" src="/work/{hero}-640.jpg" srcset="/work/{hero}-640.jpg 640w, /work/{hero}-1200.jpg 1200w" sizes="(min-width:900px) 520px, 92vw" width="1200" height="900" alt="{escape(L['caps'][0])}" fetchpriority="high">
+</div></section>
+<section class="sec" id="calc"><div class="wrap narrow">
+  <h2>{escape(L['calc_h'])}</h2><p>{escape(L['calc_p'])}</p>
+  <form class="calc" data-calc data-off="{P['second_off']}" data-msg="{escape(L['msg'])}" data-total-label="{escape(L['total'])}" data-service="{escape(c['name'])}">
+    <fieldset><legend>{escape(L['size'])}</legend>{radio('size', L['size_a'], P['base'], True, False)}{radio('size', L['size_b'], P['big'], False, False)}</fieldset>
+    <fieldset><legend>{escape(L['wall'])}</legend>{radio('wall', L['wall_a'], 0, True)}{radio('wall', L['wall_b'], P['hard'])}</fieldset>
+    <fieldset><legend>{escape(L['mount'])}</legend>{radio('mount', L['mount_a'], 0, True)}{radio('mount', L['mount_b'], P['motion'])}</fieldset>
+    <fieldset><legend>{escape(L['extras'])}</legend>{check(L['soundbar'], P['soundbar'])}{check(L['cord'], P['cord'])}{check(L['takedown'], P['takedown'])}
+      <label class="opt"><input type="checkbox" data-second data-label="{escape(L['second'])}"><span>{escape(L['second'])}</span><b>{escape(L['second_note'])}</b></label></fieldset>
+    <div class="calc-total"><span>{escape(L['total'])}</span><output data-total>${P['base']}</output></div>
+    <button class="btn btn-accent btn-wide" type="submit">{escape(L['send'])}</button>
+    <p class="hint">{escape(L['note'])}</p>
+  </form>
+</div></section>
+<section class="sec work"><div class="wrap"><h2>{escape(L['photos_h'])}</h2><div class="work-grid">{figs}</div></div></section>
+<section class="sec"><div class="wrap"><h2>{escape(L['steps_h'])}</h2><ol class="how">{steps}</ol></div></section>
+<section class="sec guarantee"><div class="wrap narrow g-in">{MARK}<div><h2>{escape(L['g_h'])}</h2><p>{escape(L['g_p'])}</p></div></div></section>
+<section class="sec"><div class="wrap narrow"><h2>{escape(L['rev_h'])}</h2><div class="rv-grid">{reviews_html()}</div></div></section>
+<section class="sec"><div class="wrap narrow">
+  <h2>{t['includes']}</h2><ul class="ticks">{do}</ul>
+  <h2>{t['excludes']}</h2><ul class="crosses">{dont}</ul>
+</div></section>
+{faq_html(t, c['faq'])}
+{form(t, service=c['name'])}
+</main>
+"""
+
+
 def service_page(lang, s):
     t = T[lang]
     c = s[lang]
@@ -793,6 +925,9 @@ def service_page(lang, s):
               "areaServed": [f"{x}, FL" for x in CITIES],
               "offers": {"@type": "Offer", "price": s["price_from"], "priceCurrency": "USD"}}
     html = head(t, title, c["answer"], path, alt, [svc_ld, faq_ld(c["faq"])])
+    land = LANDINGS.get(s["slug"])
+    if land:
+        return html + tv_landing(t, s, c, land[lang]) + footer(t)
     html += f"""<main id="main">
 <section class="hero hero-sm"><div class="wrap">
   <p class="eyebrow"><a href="{t['home']}#services">← {t['back']}</a></p>
