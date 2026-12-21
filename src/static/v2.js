@@ -1529,6 +1529,8 @@ function saveDraft() {
     function group(at,parent=scene) {
       const g=new T.Group();g.position.set(...at);parent.add(g);return g;
     }
+    // Parts start further out than the bare choreography, so the assembly reads at a glance.
+    const FLY=1.7;
     const clamp=n=>Math.max(0,Math.min(1,n));
     const settle=n=>n*n*n*(10+n*(-15+n*6));
     function move(node,time,span,delta,turn=[0,0,0],lift=0){
@@ -1537,7 +1539,7 @@ function saveDraft() {
         node.visible=t>=time;
         if(!node.visible)return;
         const u=clamp((t-time)/span),left=1-settle(u);
-        node.position.set(base.x+delta[0]*left,base.y+delta[1]*left+lift*Math.sin(Math.PI*u),base.z+delta[2]*left);
+        node.position.set(base.x+delta[0]*FLY*left,base.y+delta[1]*FLY*left+lift*FLY*Math.sin(Math.PI*u),base.z+delta[2]*FLY*left);
         node.rotation.set(angles.x+turn[0]*left,angles.y+turn[1]*left,angles.z+turn[2]*left);
         const grow=.01+.99*settle(clamp(u*4.4));
         node.scale.setScalar(grow);
@@ -1636,7 +1638,7 @@ function saveDraft() {
     clearTimeout(disposeTimer);before(false);
     waiting=true;replay.disabled=true;
     const boot=performance.now();
-    const limit=initial?4000:boot+4000;
+    const limit=initial?9000:boot+6000;
     let expired=false;
     const timeout=setTimeout(()=>{expired=true;stop();},Math.max(0,limit-boot));
     try{
@@ -1652,16 +1654,17 @@ function saveDraft() {
       clearTimeout(timeout);
       film.draw(0);
       replay.hidden=false;
-      if(initial&&(stage.getBoundingClientRect().bottom<60||performance.now()>1470)){stop();return;}
+      if(initial&&stage.getBoundingClientRect().bottom<60){stop();return;}
       stage.classList.add('v2-playing');stage.classList.remove('v2-armed');
       const start=performance.now();
-      const speed=initial?Math.max(1,2440/(2740-start)):1;
+      // The whole assembly takes about five seconds, on load and on replay alike.
+      const speed=.48;
       let last=start,stalls=0;
       function tick(now){
         if(now-last>112)stalls++;
         last=now;
         const t=(now-start)*speed/1000;
-        if((initial&&stalls>3)||t>2.4||document.hidden||motionOff.matches){stop();return;}
+        if((initial&&stalls>12)||t>2.4||document.hidden||motionOff.matches){stop();return;}
         try{film.draw(t);raf=requestAnimationFrame(tick);}catch{stop();replay.hidden=true;}
       }
       raf=requestAnimationFrame(tick);
@@ -1672,7 +1675,7 @@ function saveDraft() {
       || navigator.hardwareConcurrency<=2 || navigator.deviceMemory<=2;
   if(!motionOff.matches&&!constrained){
     requestAnimationFrame(()=>requestAnimationFrame(()=>{
-      if(!stage.classList.contains('v2-before')&&performance.now()<4000) play(true);else stop();
+      if(!stage.classList.contains('v2-before')&&performance.now()<9000) play(true);else stop();
     }));
   } else stop();
 }
