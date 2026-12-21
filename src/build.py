@@ -544,7 +544,7 @@ def business_ld():
         "additionalType": "https://en.wikipedia.org/wiki/Handyman",
         "areaServed": [{"@type": "AdministrativeArea", "name": f"{c} County, FL"} for c, _ in COUNTIES]
         + [{"@type": "City", "name": f"{c}, FL"} for c in CITIES]
-        + [{"@type": "GeoCircle", "geoMidpoint": {"@type": "GeoCoordinates", "latitude": SITE["geo"][0], "longitude": SITE["geo"][1]}, "geoRadius": 80467}],
+        + [{"@type": "AdministrativeArea", "name": f"{county} County, FL"} for county, _ in COUNTIES],
         "knowsAbout": ["TV mounting on concrete walls", "Furniture assembly", "IKEA assembly", "Condo move-in setup",
                        "Snowbird condo opening and closing", "Hurricane preparation for condos", "Small home repairs"],
         "contactPoint": {"@type": "ContactPoint", "telephone": SITE["phone_e164"], "contactType": "customer service",
@@ -1489,6 +1489,7 @@ def llms_txt():
     lines += ["", "## Areas", ""] + [f"- [{a['city']}]({SITE['domain']}{area_url('en', a['slug'])}): {a['en']['lead']}" for a in AREAS]
     lines += ["", "## Answers", ""] + [f"- [{a['en']['q']}]({SITE['domain']}{answer_url('en', a['slug'])}): {a['en']['a']}" for a in G.ANSWERS]
     lines += ["", "## City services", ""] + [f"- [{G.CS_T[sv]['en']['h1'].format(c=a['city'])}]({SITE['domain']}{cs_url('en', a['slug'], sv)})" for a in AREAS for sv in G.CITY_SERVICES]
+    lines += ["", "## Reviews (verbatim, from our public profiles)", ""] + [f'- "{txt}" — {who}, {src}' for txt, who, src in REVIEWS]
     lines += ["", "## Profiles", ""] + [f"- {n}: {u}" for n, u in profiles()]
     lines += ["", "## Other languages", "", f"- [Русская версия]({SITE['domain']}/ru/)", f"- [Українська версія]({SITE['domain']}/uk/)", f"- [Versión en español]({SITE['domain']}/es/)"]
     return "\n".join(lines) + "\n"
