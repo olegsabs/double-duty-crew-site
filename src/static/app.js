@@ -100,8 +100,11 @@
     if (ts.loading || !form.dataset.sitekey) return;
     ts.loading = true;
     window.ddcTs = function () {
-      ts.id = turnstile.render(form.querySelector('[data-ts]'), {
+      var box = form.querySelector('[data-ts]');
+      ts.id = turnstile.render(box, {
         sitekey: form.dataset.sitekey,
+        // The standard widget is a fixed 300 px and gets cut off on a narrow phone.
+        size: box.clientWidth && box.clientWidth < 300 ? 'compact' : 'flexible',
         appearance: 'interaction-only',
         callback: function (t) { ts.token = t; if (ts.wait) { ts.wait(t); ts.wait = null; } },
         'expired-callback': function () { ts.token = ''; },
@@ -139,15 +142,48 @@
     p.appendChild(document.createTextNode('.'));
     box.appendChild(p);
     f.parentNode.insertBefore(box, f.nextSibling);
+    draftClear();
     f.reset();
     ts.token = '';
     try { if (window.turnstile && ts.id !== null) turnstile.reset(ts.id); } catch (e) {}
     box.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   }
 
+  // Draft of the quote form, kept in this browser: a language switch or a reload must not wipe
+  // what the visitor typed. Selects are stored by position, which is the same in every language.
+  var DRAFT = 'ddc_draft', DRAFT_DAYS = 7;
+  function draftSave(f) {
+    var d = { t: Date.now() };
+    ['details', 'building', 'name', 'phone'].forEach(function (n) { if (f.elements[n]) d[n] = f.elements[n].value; });
+    ['service', 'city', 'when'].forEach(function (n) { if (f.elements[n]) d[n] = f.elements[n].selectedIndex; });
+    try { localStorage.setItem(DRAFT, JSON.stringify(d)); } catch (e) {}
+  }
+  function draftLoad(f) {
+    var d;
+    try { d = JSON.parse(localStorage.getItem(DRAFT) || 'null'); } catch (e) {}
+    if (!d || !d.t || Date.now() - d.t > DRAFT_DAYS * 864e5) return;
+    ['details', 'building', 'name', 'phone'].forEach(function (n) { if (f.elements[n] && d[n]) f.elements[n].value = d[n]; });
+    ['service', 'city', 'when'].forEach(function (n) {
+      var sel = f.elements[n];
+      if (!sel || !(d[n] > 0) || d[n] >= sel.options.length) return;
+      // A page about one service or one city keeps its own choice. Only the option the page was
+      // built with counts: a choice left in a page restored by Back gives way to the newer draft.
+      var own = [].some.call(sel.options, function (o, i) { return i > 0 && o.defaultSelected; });
+      if (!own) sel.selectedIndex = d[n];
+    });
+    // The consent box is never restored: consent to texts is ticked by the person each time.
+  }
+  function draftClear() { try { localStorage.removeItem(DRAFT); } catch (e) {} }
+
   var q = document.getElementById('qform');
   if (q) {
     var api = q.dataset.api;
+    draftLoad(q);
+    q.addEventListener('input', function () { draftSave(q); });
+    q.addEventListener('change', function () { draftSave(q); });
+    // On Back the browser puts its own remembered form values in after this script ran, or shows
+    // the page from its back/forward cache without running it at all. The saved draft is newer.
+    window.addEventListener('pageshow', function () { draftLoad(q); });
     if (api) q.addEventListener('focusin', function () { tsLoad(q); });
     q.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -231,6 +267,7 @@
       if (!qf) return;
       qf.elements.details.value = calc.dataset.msg + '\n' + r.parts.join('\n') + '\n' + calc.dataset.totalLabel + ': $' + r.total;
       [].forEach.call(qf.elements.service.options, function (o) { if (o.textContent === calc.dataset.service) o.selected = true; });
+      draftSave(qf);
       track('calc');
       document.getElementById('quote').scrollIntoView({ behavior: 'smooth' });
       setTimeout(function () { (qf.elements.phone || qf.elements.name).focus({ preventScroll: true }); }, 500);
