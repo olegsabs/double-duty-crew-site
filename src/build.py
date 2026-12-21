@@ -42,7 +42,7 @@ SITE = {
     "whatsapp_e164": "",       # digits only with country code, e.g. "17542310767"
     "telegram_username": "",   # without @
     "lead_api": "/api/lead",   # served by the Worker in worker/
-    "turnstile_sitekey": "",   # public site key; empty keeps the form on the text-message path
+    "turnstile_sitekey": "0x4AAAAAAG5aL__Bjr9G7gDF",   # public site key; empty keeps the form on the text-message path
     "ga4_id": "",              # e.g. "G-XXXXXXXXXX"
     "meta_pixel_id": "",
     "gsc_verification": "",    # Google Search Console meta tag content
