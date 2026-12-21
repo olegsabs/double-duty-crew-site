@@ -21,3 +21,8 @@ id = "ed4793f583a14c499ce8b1297dd0e77b"
 #   LEADS_PULL_KEY    key the crew's own machine uses on GET /api/leads
 #   TG_BOT_TOKEN      optional: bot that posts the notice
 #   TG_CHAT_ID        optional: chat that gets the notice
+#   META_CAPI_TOKEN   optional: Conversions API token from Meta Events Manager
+# Optional plain vars (add under [vars] when the Pixel exists):
+#   META_PIXEL_ID        same id as SITE["meta_pixel_id"] in src/build.py
+#   META_GRAPH_VERSION   Graph API version, default v24.0; check the current one in Meta's docs
+#   META_TEST_EVENT_CODE only while testing in Events Manager, then remove

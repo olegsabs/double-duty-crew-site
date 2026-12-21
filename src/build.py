@@ -44,7 +44,10 @@ SITE = {
     "lead_api": "/api/lead",   # served by the Worker in worker/
     "turnstile_sitekey": "0x4AAAAAAG5aL__Bjr9G7gDF",   # public site key; empty keeps the form on the text-message path
     "ga4_id": "",              # e.g. "G-XXXXXXXXXX"
-    "meta_pixel_id": "",
+    "meta_pixel_id": "",       # Meta Pixel id; the Worker sends the same Lead server-side (worker/README.md)
+    "gads_id": "",             # Google Ads tag, e.g. "AW-123456789"
+    "gads_lead_label": "",     # conversion label for a lead the Worker saved
+    "gads_call_label": "",     # conversion label for a tap on the phone number
     "gsc_verification": "",    # Google Search Console meta tag content
     "bing_verification": "",
     "geo": (25.9812, -80.1484),
@@ -443,10 +446,15 @@ def tracking():
         out += f'<meta name="google-site-verification" content="{SITE["gsc_verification"]}">\n'
     if SITE["bing_verification"]:
         out += f'<meta name="msvalidate.01" content="{SITE["bing_verification"]}">\n'
-    if SITE["ga4_id"]:
-        g = SITE["ga4_id"]
-        out += (f'<script async src="https://www.googletagmanager.com/gtag/js?id={g}"></script>\n'
-                f"<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());gtag('config','{g}');</script>\n")
+    tags = [t for t in (SITE["ga4_id"], SITE["gads_id"]) if t]
+    if tags:
+        cfg = "".join(f"gtag('config','{t}');" for t in tags)
+        out += (f'<script async src="https://www.googletagmanager.com/gtag/js?id={tags[0]}"></script>\n'
+                f"<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());{cfg}</script>\n")
+    if SITE["gads_id"]:
+        conv = {k: f'{SITE["gads_id"]}/{SITE[f"gads_{k}_label"]}' for k in ("lead", "call") if SITE[f"gads_{k}_label"]}
+        if conv:
+            out += f"<script>window.ddcAds={json.dumps(conv)};</script>\n"
     if SITE["meta_pixel_id"]:
         out += ("<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};"
                 "if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];"
@@ -1266,13 +1274,25 @@ def privacy_page():
     third = []
     if SITE["ga4_id"]:
         third.append("Google Analytics, to count visits and see which pages are read")
+    if SITE["gads_id"]:
+        third.append("the Google Ads tag, to measure our Google ads")
     if SITE["meta_pixel_id"]:
         third.append("the Meta Pixel, to measure our Facebook and Instagram ads")
     track = ("We use " + " and ".join(third) + ". These services set cookies and receive your IP address and device details."
              if third else "This site sets no cookies and runs no analytics or advertising trackers.")
+    if SITE["meta_pixel_id"]:
+        track += (" When you send the quote form, we also tell Meta that a request came from an ad, with your phone number"
+                  " scrambled (hashed) so Meta can match it to the ad without reading it.")
     if SITE["turnstile_sitekey"]:
         track += (" The quote form is protected from spam by Cloudflare Turnstile. When you use the form, Cloudflare checks that"
                   " a person is sending it and receives your IP address and browser details for that check.")
+    if SITE["turnstile_sitekey"]:
+        form_text = ("When you send the quote form, what you typed goes to our own server and from there to our phone,"
+                     " so we can call or text you back. If that fails, the form prepares a text message or an email on your device"
+                     f" instead, and you decide whether to send it to {SITE['phone_display']} or {SITE['email']}.")
+    else:
+        form_text = ("The form does not send anything to this website. It only prepares a text message or an email on your own device,"
+                     f" and you decide whether to send it. What you send reaches our phone ({SITE['phone_display']}) or our mailbox ({SITE['email']}).")
     body = f"""<h1>Privacy Policy</h1>
 <p class="lead">{SITE['name']} keeps as little about you as possible.</p>
 <h2>What we collect</h2>
@@ -1283,7 +1303,7 @@ def privacy_page():
 <p>We text you only about a request you made, and only if you contacted us or agreed to receive texts. Agreeing to texts is optional and is not a condition of any purchase. Reply STOP at any time to opt out, or HELP for help. Details are in our <a href="/terms/">SMS Terms</a>.</p>
 <p><strong>We do not sell or share your SMS opt-in data or personal information with third parties for marketing purposes.</strong></p>
 <h2>The quote form</h2>
-<p>The form does not send anything to this website. It only prepares a text message or an email on your own device, and you decide whether to send it. What you send reaches our phone ({SITE['phone_display']}) or our mailbox ({SITE['email']}).</p>
+<p>{form_text}</p>
 <h2>Keeping and deleting</h2>
 <p>We keep job records for as long as we need them for the job, the receipt and our own bookkeeping. Ask us to delete your details at any time and we will, unless the law requires us to keep a record.</p>
 <h2>Visits to this site</h2>
