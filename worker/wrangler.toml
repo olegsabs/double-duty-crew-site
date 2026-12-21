@@ -2,6 +2,7 @@ name = "ddc-lead"
 main = "src/index.js"
 compatibility_date = "2026-12-01"
 workers_dev = false
+account_id = "7a043521b64797d8e62231e5f0988329"
 
 routes = [
   { pattern = "doubledutycrew.com/api/*", zone_name = "doubledutycrew.com" },
@@ -10,10 +11,10 @@ routes = [
 [vars]
 ALLOWED_ORIGINS = "https://doubledutycrew.com"
 
-# Create once: `npx wrangler kv namespace create LEADS`, then put the id here.
+# Created 2026-12-21 with `npx wrangler kv namespace create LEADS`.
 [[kv_namespaces]]
 binding = "LEADS"
-id = "REPLACE_WITH_KV_NAMESPACE_ID"
+id = "ed4793f583a14c499ce8b1297dd0e77b"
 
 # Secrets, set with `npx wrangler secret put <NAME>`, never committed:
 #   TURNSTILE_SECRET  the Turnstile widget's secret key
