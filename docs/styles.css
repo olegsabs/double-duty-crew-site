@@ -314,3 +314,10 @@ form label.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidde
 .calc-total{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding:16px 0 14px;font-weight:700}
 .calc-total output{font-family:var(--hf);font-weight:900;font-size:38px;color:var(--coral2);line-height:1}
 .calc label.opt.qty input{width:72px;height:44px;text-align:center;font:600 17px var(--bf);border:1.5px solid var(--line);border-radius:10px;background:#fff;padding:0 6px}
+.rvbar{background:var(--ink);color:var(--sand);font-size:14px;font-weight:600}
+.rvbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:38px}
+.rvbar a{color:inherit;text-decoration:none;padding:9px 0}.rvbar a:hover{text-decoration:underline}.rvbar-go{color:#ffb9a8!important;white-space:nowrap}
+.rvstrip{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0}
+.rvstrip-in{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.rvstrip blockquote{margin:0;font-size:17px;flex:1 1 320px}.rvstrip cite{font-style:normal;color:var(--muted);font-size:14px;white-space:nowrap}
+.rvstrip-btns{display:flex;gap:10px;flex-wrap:wrap}.rvstrip .btn-line{border:1.5px solid var(--ink);background:transparent;color:var(--ink)}

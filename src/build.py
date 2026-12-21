@@ -214,6 +214,7 @@ T = {
         "promise": ["Price agreed in writing before we start", "We text when we are on the way, and we are on time", "Shoe covers on, floors and elevator protected", "The same two people every visit, so you know who is in your home", "Packaging taken away, everything wiped down", "Before and after photos sent to you or your manager", "Pay by card, Zelle or cash after the job"],
         "insured": "Insured. Certificate of insurance (COI) for your building on request.",
         "reviews_h": "Reviews",
+        "rv_read": "Client reviews", "rv_leave": "Leave a review", "rv_more": "All reviews",
         "reviews_p": "Real reviews from real clients, word for word from Thumbtack. More on our profiles:",
         "dont_h": "What we don't do",
         "dont": ["Electrical or plumbing work", "Jobs over $2,500, structural work or anything that needs a permit", "We are a handyman service, not a contractor"],
@@ -273,6 +274,7 @@ T = {
         "promise": ["Цена письменно до начала работ", "Пишем, когда выезжаем, и приезжаем вовремя", "Бахилы, защита пола и лифта", "Каждый раз одни и те же двое, вы знаете, кто у вас дома", "Упаковку забираем, всё протираем", "Фото до и после вам или вашему управляющему", "Оплата картой, Zelle или наличными после работы"],
         "insured": "Застрахованы. Сертификат страховки (COI) для вашего здания по запросу.",
         "reviews_h": "Отзывы",
+        "rv_read": "Отзывы клиентов", "rv_leave": "Оставить отзыв", "rv_more": "Все отзывы",
         "reviews_p": "Настоящие отзывы реальных клиентов, дословно с Thumbtack. Остальные в профилях:",
         "dont_h": "Чего не делаем",
         "dont": ["Электрика и сантехника", "Работы дороже $2,500, несущие конструкции и всё, что требует разрешения", "Мы сервис мастеров на час, а не подрядчик"],
@@ -574,6 +576,7 @@ def head(t, title, desc, path, paths, extra_ld=()):
 </head>
 <body>
 <a class="skip" href="#main">{escape(t['skip'])}</a>
+<div class="rvbar"><div class="wrap"><a href="{t['home']}#reviews">★ {escape(t['rv_read'])}</a><a class="rvbar-go" href="{PREFIX[t['lang']]}/review/">{escape(t['rv_leave'])} →</a></div></div>
 <header class="top">
   <div class="wrap top-in">
     <a class="logo" href="{t['home']}" aria-label="Double Duty Crew">{logo()}</a>
@@ -751,6 +754,10 @@ def home(lang):
     <div class="hero-art">{HERO_ART}</div>
   </div>
 </section>
+<section class="rvstrip"><div class="wrap rvstrip-in">
+  <blockquote>“{escape(REVIEWS[1][0])}” <cite>{escape(REVIEWS[1][1])} · {escape(REVIEWS[1][2])}</cite></blockquote>
+  <div class="rvstrip-btns"><a class="btn btn-sm btn-line" href="#reviews">{escape(t['rv_more'])}</a><a class="btn btn-sm btn-accent" href="{PREFIX[lang]}/review/">{escape(t['rv_leave'])}</a></div>
+</div></section>
 <section class="band">
   <div class="wrap band-in">
     <div><b data-count="{VM}" data-pre="$">${VM}</b><span>{ {'en': 'visit minimum', 'ru': 'минимальный выезд', 'uk': 'мінімальний виїзд', 'es': 'visita mínima'}[lang] }</span></div>
@@ -771,7 +778,7 @@ def home(lang):
 <section class="sec condo" data-reveal><div class="wrap"><h2>{escape(t['condo_h'])}</h2><p class="lead">{escape(t['condo_p'])}</p><div class="condo-grid">{condo}</div></div></section>
 <section class="sec pm" data-reveal><div class="wrap"><h2>{escape(t['pm_h'])}</h2><p class="lead">{escape(t['pm_p'])}</p><div class="condo-grid">{pm}</div><p class="pm-cta"><a class="btn btn-line" href="mailto:{SITE['email']}?subject={quote(t['pm_subject'])}" data-ev="email">{escape(t['pm_btn'])}</a></p></div></section>
 <section class="sec areas" id="areas"><div class="wrap"><h2>{t['areas_h']}</h2><p>{escape(t['areas_p'])}</p><ul class="cities">{cities}</ul></div></section>
-<section class="sec"><div class="wrap narrow"><h2>{t['reviews_h']}</h2><p>{escape(t['reviews_p'])}</p><div class="rv-grid">{rv}</div><p class="chips">{prof}</p></div></section>
+<section class="sec" id="reviews"><div class="wrap narrow"><h2>{t['reviews_h']}</h2><p>{escape(t['reviews_p'])}</p><div class="rv-grid">{rv}</div><p class="chips">{prof}</p><p><a class="btn btn-accent" href="{PREFIX[lang]}/review/">{escape(t['rv_leave'])}</a></p></div></section>
 {faq_html(t, t['faq'])}
 {form(t)}
 </main>

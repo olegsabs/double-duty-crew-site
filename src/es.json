@@ -153,7 +153,10 @@
   "review_nd": "Recomiéndenos en Nextdoor",
   "review_pick": "Elija el sitio que ya usa. Más de uno ayuda todavía más.",
   "review_none": "Estamos preparando los enlaces de reseñas. Escríbanos y le enviamos el enlace directo.",
-  "sticky_call": "Llamar"
+  "sticky_call": "Llamar",
+  "rv_read": "Opiniones de clientes",
+  "rv_leave": "Dejar una opinión",
+  "rv_more": "Todas las opiniones"
  },
  "S": {
   "furniture-assembly": {
