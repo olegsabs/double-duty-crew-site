@@ -168,18 +168,18 @@ SERVICES = [
         "en": {
             "name": "Snowbird open, close & storm prep",
             "short": "Your unit ready before you land, closed right when you leave, and storm-ready in between. Photo report every time.",
-            "answer": "Opening or closing your unit starts at $295 for 3 hours of one pro: assembly, hanging, AC filter and smoke-detector batteries changed, and a photo report for you or your manager.",
+            "answer": "Opening or closing your unit starts at $295 for the two of us for 1.5 hours: assembly, hanging, AC filter and smoke-detector batteries changed, and a photo report for you or your manager.",
             "do": ["Unbox and assemble furniture", "Hang TVs, art, mirrors and curtains", "Replace the AC air filter and smoke-detector batteries", "Walk-through with photos of anything that needs a licensed pro", "Closing checklist when you leave: water off, AC set, fridge and balcony handled", "Storm prep: balcony furniture brought inside, windows and doors checked"],
             "dont": ["AC repair, plumbing or electrical repairs: we flag them and you call a licensed pro"],
-            "faq": [("I'm not in Florida yet. Can you do it before I arrive?", "Yes, if the building lets us in. You get photos of every step."), ("Is it a fixed price?", "$295 covers 3 hours. Extra time is billed hourly, and we tell you before going over.")],
+            "faq": [("I'm not in Florida yet. Can you do it before I arrive?", "Yes, if the building lets us in. You get photos of every step."), ("Is it a fixed price?", "$295 covers the two of us for 1.5 hours. Extra time is billed hourly, and we tell you before going over.")],
         },
         "ru": {
             "name": "Открыть и закрыть сезон, подготовка к шторму",
             "short": "Квартира готова к вашему прилёту, правильно закрыта при отъезде и готова к шторму. Фотоотчёт каждый раз.",
-            "answer": "Открыть или закрыть сезон — от $295 за 3 часа мастера: сборка, навеска, замена фильтра кондиционера и батареек в датчиках дыма, фотоотчёт вам или вашему менеджеру.",
+            "answer": "Открыть или закрыть сезон — от $295 за 1,5 часа работы вдвоём: сборка, навеска, замена фильтра кондиционера и батареек в датчиках дыма, фотоотчёт вам или вашему менеджеру.",
             "do": ["Распаковать и собрать мебель", "Повесить ТВ, картины, зеркала, шторы", "Заменить фильтр кондиционера и батарейки датчиков дыма", "Обход с фото всего, где нужен лицензированный мастер", "Чек-лист при отъезде: вода перекрыта, кондиционер выставлен, холодильник и балкон в порядке", "Перед штормом: мебель с балкона внутрь, окна и двери проверены"],
             "dont": ["Ремонт кондиционера, сантехники и электрики: отметим и подскажем вызвать специалиста"],
-            "faq": [("Я ещё не во Флориде. Можно до приезда?", "Да, если здание нас пустит. Фото каждого шага пришлём."), ("Цена фиксированная?", "$295 — это 3 часа. Дальше почасово, и предупредим заранее.")],
+            "faq": [("Я ещё не во Флориде. Можно до приезда?", "Да, если здание нас пустит. Фото каждого шага пришлём."), ("Цена фиксированная?", "$295 — это 1,5 часа работы вдвоём. Дальше почасово, и предупредим заранее.")],
         },
     },
 ]

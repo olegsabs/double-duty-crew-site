@@ -263,7 +263,7 @@
   "home-setup": {
    "name": "Apertura, cierre de temporada y preparación para tormentas",
    "short": "Su unidad lista antes de que aterrice, bien cerrada cuando se va y preparada para tormentas. Reporte con fotos cada vez.",
-   "answer": "Abrir o cerrar su unidad empieza en $295 por 3 horas de un profesional: armado, colgar cosas, cambio del filtro del aire acondicionado y de las baterías de los detectores de humo, y un reporte con fotos para usted o su administrador.",
+   "answer": "Abrir o cerrar su unidad empieza en $295 por 1.5 horas de los dos: armado, colgar cosas, cambio del filtro del aire acondicionado y de las baterías de los detectores de humo, y un reporte con fotos para usted o su administrador.",
    "do": [
     "Desempacar y armar muebles",
     "Colgar TVs, cuadros, espejos y cortinas",
@@ -282,7 +282,7 @@
     ],
     [
      "¿Es precio fijo?",
-     "$295 cubre 3 horas. El tiempo extra se cobra por hora y le avisamos antes de pasarnos."
+     "$295 cubre 1.5 horas de los dos. El tiempo extra se cobra por hora y le avisamos antes de pasarnos."
     ]
    ]
   }
