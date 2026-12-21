@@ -4,12 +4,41 @@
   var mobile = /Android|iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
   var touch = window.matchMedia && matchMedia('(pointer: coarse)').matches;
 
-  function track(name) {
+  // Ad tags load only when their ids are set in build.py. A lead counts once, when the Worker saved it;
+  // its id is the event id, so the Pixel and the Worker's server-side Lead are counted as one.
+  function track(name, id) {
     try {
-      if (window.gtag) gtag('event', name === 'lead' ? 'generate_lead' : 'contact_' + name);
-      if (window.fbq) fbq('track', name === 'lead' ? 'Lead' : 'Contact');
+      var ads = window.ddcAds || {};
+      if (window.gtag) {
+        gtag('event', name === 'lead' ? 'generate_lead' : 'contact_' + name);
+        var conv = name === 'lead' ? ads.lead : name === 'call' ? ads.call : '';
+        if (conv) gtag('event', 'conversion', id ? { send_to: conv, transaction_id: id } : { send_to: conv });
+      }
+      if (window.fbq) {
+        if (name === 'lead') fbq('track', 'Lead', {}, id ? { eventID: id } : {});
+        else fbq('track', 'Contact');
+      }
     } catch (e) {}
   }
+
+  // Where the visitor came from: ad click ids and utm tags, kept 90 days in this browser only.
+  var ATTR_KEYS = ['gclid', 'gbraid', 'wbraid', 'fbclid', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
+  function attribution() {
+    var saved = {};
+    try { saved = JSON.parse(localStorage.getItem('ddc_attr') || '{}') || {}; } catch (e) {}
+    if (saved.at && Date.now() - saved.at > 90 * 864e5) saved = {};
+    var qs = new URLSearchParams(location.search), fresh = {};
+    ATTR_KEYS.forEach(function (k) { var v = qs.get(k); if (v) fresh[k] = v.slice(0, 200); });
+    if (Object.keys(fresh).length) {
+      saved = fresh; saved.at = Date.now();
+      try { localStorage.setItem('ddc_attr', JSON.stringify(saved)); } catch (e) {}
+    }
+    var out = {};
+    ATTR_KEYS.forEach(function (k) { if (saved[k]) out[k] = saved[k]; });
+    if (saved.at) out.click_at = saved.at;
+    return out;
+  }
+  var attr = attribution();
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('[data-ev]');
     if (a) track(a.getAttribute('data-ev'));
@@ -25,7 +54,7 @@
   // On a phone: open the ready text message. On a computer: show the message with ways to send it.
   function deliver(f, subject, text) {
     var d = f.dataset;
-    track('lead');
+    track('sms');
     if (mobile) { window.location.href = 'sms:' + d.phone + '?&body=' + encodeURIComponent(text); return; }
     var old = f.parentNode.querySelector('.sent');
     if (old) old.remove();
@@ -95,9 +124,9 @@
     setTimeout(function () { once(''); }, 12000);
   }
 
-  function received(f) {
+  function received(f, id) {
     var d = f.dataset;
-    track('lead');
+    track('lead', id);
     var old = f.parentNode.querySelector('.sent');
     if (old) old.remove();
     var box = el('div', 'sent');
@@ -159,13 +188,13 @@
           body: JSON.stringify({
             token: token, phone: phone, name: name, service: d.get('service'), city: d.get('city'), building: b,
             when: d.get('when'), details: det, optin: !!d.get('optin'), website: d.get('website') || '',
-            lang: q.dataset.lang, page: location.pathname
+            lang: q.dataset.lang, page: location.pathname, attr: attr
           })
         }).then(function (r) { return r.ok ? r.json() : { ok: false }; }).then(function (out) {
           clearTimeout(timer);
           if (!out.ok) return fallback();
           btn.disabled = false; btn.textContent = label;
-          received(q);
+          received(q, out.id);
         }).catch(function () { clearTimeout(timer); fallback(); });
       });
     });

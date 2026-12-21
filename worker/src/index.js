@@ -1,6 +1,8 @@
 // Lead intake for doubledutycrew.com.
 // POST /api/lead   the site form: Turnstile check, limits, raw save to KV, then a notice to the crew.
 // GET  /api/leads  the crew's own machine pulls saved leads (Bearer LEADS_PULL_KEY).
+// When META_PIXEL_ID and META_CAPI_TOKEN are set, a saved lead is also reported to Meta's
+// Conversions API as a Lead (phone hashed), with the lead id as the event id the browser Pixel uses.
 //
 // Order matters: a lead is acknowledged to the visitor only after it is written to KV.
 // The notice is best effort; a lead that was saved is never lost because a notice failed.
@@ -9,6 +11,8 @@ const VERIFY_URL = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
 const MAX_BODY = 6000;
 const LIMITS = { ipHour: 5, phoneDay: 3, allDay: 200 };
 const FIELDS = { service: 80, city: 60, when: 60, details: 600, building: 80, name: 60, lang: 5, page: 200 };
+const ATTR = { gclid: 200, gbraid: 200, wbraid: 200, fbclid: 200, utm_source: 80, utm_medium: 80, utm_campaign: 120, utm_term: 120, utm_content: 120 };
+const SITE_URL = 'https://doubledutycrew.com';
 
 function json(status, body) {
   return new Response(JSON.stringify(body), {
@@ -69,6 +73,46 @@ async function notify(env, lead, fetcher) {
   });
 }
 
+async function sha256(text) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+function cookie(request, name) {
+  const all = request.headers.get('cookie') || '';
+  const m = all.match(new RegExp('(?:^|;\\s*)' + name + '=([^;]*)'));
+  return m ? decodeURIComponent(m[1]).slice(0, 300) : '';
+}
+
+// Meta Conversions API: one Lead per saved lead. Best effort; never blocks or loses the lead.
+export async function metaEvent(env, lead, request, fetcher) {
+  if (!env.META_PIXEL_ID || !env.META_CAPI_TOKEN) return null;
+  const user = { ph: [await sha256(lead.phone.replace(/\D/g, ''))] };
+  const ip = request.headers.get('cf-connecting-ip');
+  const ua = request.headers.get('user-agent');
+  if (ip) user.client_ip_address = ip;
+  if (ua) user.client_user_agent = ua.slice(0, 400);
+  const fbp = cookie(request, '_fbp');
+  let fbc = cookie(request, '_fbc');
+  if (!fbc && lead.attr.fbclid) fbc = 'fb.1.' + (lead.attr.click_at || Date.parse(lead.at)) + '.' + lead.attr.fbclid;
+  if (fbp) user.fbp = fbp;
+  if (fbc) user.fbc = fbc;
+  const event = {
+    event_name: 'Lead',
+    event_time: Math.floor(Date.parse(lead.at) / 1000),
+    event_id: lead.id,
+    action_source: 'website',
+    event_source_url: SITE_URL + (lead.page.startsWith('/') ? lead.page : '/'),
+    user_data: user,
+    custom_data: { content_category: lead.service },
+  };
+  const body = { data: [event] };
+  if (env.META_TEST_EVENT_CODE) body.test_event_code = env.META_TEST_EVENT_CODE;
+  const version = env.META_GRAPH_VERSION || 'v24.0';
+  const url = 'https://graph.facebook.com/' + version + '/' + env.META_PIXEL_ID + '/events?access_token=' + encodeURIComponent(env.META_CAPI_TOKEN);
+  return fetcher(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+}
+
 async function postLead(request, env, ctx, fetcher) {
   if (!env.TURNSTILE_SECRET || !env.LEADS) return json(503, { ok: false, error: 'not_configured' });
 
@@ -105,6 +149,11 @@ async function postLead(request, env, ctx, fetcher) {
 
   const lead = { phone, optin: body.optin === true };
   for (const [k, max] of Object.entries(FIELDS)) lead[k] = clean(body[k], max);
+  const a = body.attr && typeof body.attr === 'object' ? body.attr : {};
+  lead.attr = {};
+  for (const [k, max] of Object.entries(ATTR)) if (a[k]) lead.attr[k] = clean(a[k], max);
+  const clickAt = Number(a.click_at);
+  if (Number.isFinite(clickAt) && clickAt > 1.6e12 && clickAt < Date.now() + 864e5) lead.attr.click_at = Math.floor(clickAt);
   lead.at = new Date().toISOString();
   lead.id = lead.at.replace(/\D/g, '').slice(0, 17) + '-' + crypto.randomUUID().slice(0, 8);
   lead.country = (request.cf && request.cf.country) || '';
@@ -116,7 +165,10 @@ async function postLead(request, env, ctx, fetcher) {
   await bump(kv, kPhone, 86400);
   await bump(kv, kAll, 86400);
 
-  const sending = notify(env, lead, fetcher).catch(() => {});
+  const sending = Promise.all([
+    notify(env, lead, fetcher).catch(() => {}),
+    metaEvent(env, lead, request, fetcher).catch(() => {}),
+  ]);
   if (ctx && ctx.waitUntil) ctx.waitUntil(sending); else await sending;
   return json(200, { ok: true, id: lead.id });
 }
