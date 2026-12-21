@@ -6,7 +6,7 @@
   "desc": "Equipo de dos handymen para dueños de condominios en Sunny Isles, Aventura, Bal Harbour y Hallandale Beach. Montaje de TV, armado de muebles, apertura y cierre de temporada, preparación para tormentas. Precio por adelantado y reporte con fotos. {PHONE}.",
   "tagline": "Dos profesionales. Una llamada. Cada trabajo pequeño, bien hecho.",
   "hero_h": "Handyman en {CITY} que llega y termina el trabajo",
-  "hero_p": "Armado de muebles, montaje de TV, cargar y mover objetos pesados y reparaciones menores en el sur de Florida, hasta 50 millas de {CITY}. Precios fijos por tarea. Envíenos una foto y le damos el precio.",
+  "hero_p": "Armado de muebles, montaje de TV, cargar y mover objetos pesados y reparaciones menores en todo el sureste de Florida: Miami-Dade, Broward y Palm Beach. Precios fijos por tarea. Envíenos una foto y le damos el precio.",
   "ask_h": "¿Qué necesita arreglar?",
   "ask_p": "Un equipo de dos profesionales para condominios frente al mar, de Bal Harbour a Hallandale. Hablamos inglés, ruso y ucraniano, y puede escribirnos en español. Elija un trabajo o escriba el suyo; normalmente respondemos con un precio en menos de una hora.",
   "ask_ph": "p. ej., armar una cuna y montar un TV de 65\"",
@@ -79,7 +79,7 @@
    ]
   ],
   "areas_h": "Dónde trabajamos",
-  "areas_p": "Hasta 50 millas de {CITY}: Broward, Miami-Dade y el sur de Palm Beach.",
+  "areas_p": "Todo el sureste de Florida: los condados de Miami-Dade, Broward y Palm Beach. Nuestra base está en {CITY}.",
   "promise_h": "Cómo trabajamos en su casa",
   "guarantee_h": "Nuestra promesa de regreso",
   "guarantee_p": "Si algo de lo que hicimos no queda bien dentro de 30 días, volvemos y lo corregimos sin costo. Sin discusiones y sin cargo por visita.",
@@ -117,7 +117,7 @@
    ],
    [
     "¿Qué zonas cubren?",
-    "Bal Harbour, Sunny Isles Beach, Golden Beach, Aventura, Hallandale Beach, Hollywood y el resto de Broward y el norte de Miami-Dade, hasta 50 millas."
+    "Bal Harbour, Sunny Isles Beach, Golden Beach, Aventura, Hallandale Beach, Hollywood y el resto del sureste de Florida: los condados de Miami-Dade, Broward y Palm Beach."
    ],
    [
     "¿Cómo pago?",
@@ -142,7 +142,7 @@
   "f_send": "Abrir mensaje de texto",
   "f_hint": "¿En una computadora? Abriremos un correo, o escriba directamente al {PHONE}.",
   "msg_hi": "¡Hola, Double Duty Crew!",
-  "footer_area": "Trabajamos en {CITY}, FL y 50 millas alrededor.",
+  "footer_area": "Base en {CITY}, FL. Trabajamos en Miami-Dade, Broward y Palm Beach.",
   "back": "Todos los servicios",
   "includes": "Qué incluye",
   "excludes": "Qué no incluye",
@@ -263,7 +263,7 @@
   "home-setup": {
    "name": "Apertura, cierre de temporada y preparación para tormentas",
    "short": "Su unidad lista antes de que aterrice, bien cerrada cuando se va y preparada para tormentas. Reporte con fotos cada vez.",
-   "answer": "Abrir o cerrar su unidad empieza en $295 por 3 horas de un profesional: armado, colgar cosas, cambio del filtro del aire acondicionado y de las baterías de los detectores de humo, y un reporte con fotos para usted o su administrador.",
+   "answer": "Abrir o cerrar su unidad empieza en $295 por 1.5 horas de los dos: armado, colgar cosas, cambio del filtro del aire acondicionado y de las baterías de los detectores de humo, y un reporte con fotos para usted o su administrador.",
    "do": [
     "Desempacar y armar muebles",
     "Colgar TVs, cuadros, espejos y cortinas",
@@ -282,7 +282,7 @@
     ],
     [
      "¿Es precio fijo?",
-     "$295 cubre 3 horas. El tiempo extra se cobra por hora y le avisamos antes de pasarnos."
+     "$295 cubre 1.5 horas de los dos. El tiempo extra se cobra por hora y le avisamos antes de pasarnos."
     ]
    ]
   }

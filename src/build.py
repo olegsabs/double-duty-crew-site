@@ -58,11 +58,33 @@ SITE = {
     "visit_min": 129,  # price menu v2: charged when the order adds up to less
 }
 
+# The core condo cities: chips on the home page and the short lists in structured data.
 CITIES = [
     "Bal Harbour", "Sunny Isles Beach", "Golden Beach", "Aventura", "Hallandale Beach",
     "Surfside", "Miami Beach", "Hollywood", "Fort Lauderdale", "North Miami Beach",
     "Dania Beach", "Pembroke Pines",
 ]
+# The whole service area, Southeast Florida, by county. The quote form offers every one of them.
+COUNTIES = [
+    ("Miami-Dade", [
+        "Aventura", "Bal Harbour", "Bay Harbor Islands", "Coral Gables", "Cutler Bay", "Doral", "Golden Beach",
+        "Hialeah", "Homestead", "Kendall", "Key Biscayne", "Miami", "Miami Beach", "Miami Gardens", "Miami Lakes",
+        "Miami Shores", "North Bay Village", "North Miami", "North Miami Beach", "Palmetto Bay", "Pinecrest",
+        "South Miami", "Sunny Isles Beach", "Surfside",
+    ]),
+    ("Broward", [
+        "Coconut Creek", "Cooper City", "Coral Springs", "Dania Beach", "Davie", "Deerfield Beach",
+        "Fort Lauderdale", "Hallandale Beach", "Hollywood", "Lauderdale-by-the-Sea", "Lauderhill",
+        "Lighthouse Point", "Margate", "Miramar", "Oakland Park", "Parkland", "Pembroke Pines", "Plantation",
+        "Pompano Beach", "Sunrise", "Tamarac", "Weston", "Wilton Manors",
+    ]),
+    ("Palm Beach", [
+        "Boca Raton", "Boynton Beach", "Delray Beach", "Highland Beach", "Jupiter", "Lake Worth Beach",
+        "Palm Beach", "Palm Beach Gardens", "Wellington", "West Palm Beach",
+    ]),
+]
+ALL_CITIES = [c for _, cs in COUNTIES for c in cs]
+assert set(CITIES) <= set(ALL_CITIES) and len(ALL_CITIES) == len(set(ALL_CITIES))
 
 # Real client reviews, word for word as posted on Thumbtack. Never edit the text; add only real ones.
 REVIEWS = [
@@ -168,18 +190,18 @@ SERVICES = [
         "en": {
             "name": "Snowbird open, close & storm prep",
             "short": "Your unit ready before you land, closed right when you leave, and storm-ready in between. Photo report every time.",
-            "answer": "Opening or closing your unit starts at $295 for 3 hours of one pro: assembly, hanging, AC filter and smoke-detector batteries changed, and a photo report for you or your manager.",
+            "answer": "Opening or closing your unit starts at $295 for the two of us for 1.5 hours: assembly, hanging, AC filter and smoke-detector batteries changed, and a photo report for you or your manager.",
             "do": ["Unbox and assemble furniture", "Hang TVs, art, mirrors and curtains", "Replace the AC air filter and smoke-detector batteries", "Walk-through with photos of anything that needs a licensed pro", "Closing checklist when you leave: water off, AC set, fridge and balcony handled", "Storm prep: balcony furniture brought inside, windows and doors checked"],
             "dont": ["AC repair, plumbing or electrical repairs: we flag them and you call a licensed pro"],
-            "faq": [("I'm not in Florida yet. Can you do it before I arrive?", "Yes, if the building lets us in. You get photos of every step."), ("Is it a fixed price?", "$295 covers 3 hours. Extra time is billed hourly, and we tell you before going over.")],
+            "faq": [("I'm not in Florida yet. Can you do it before I arrive?", "Yes, if the building lets us in. You get photos of every step."), ("Is it a fixed price?", "$295 covers the two of us for 1.5 hours. Extra time is billed hourly, and we tell you before going over.")],
         },
         "ru": {
-            "name": "Открыть и закрыть сезон, подготовка к шторму",
+            "name": "Квартира к приезду и отъезду, подготовка к шторму",
             "short": "Квартира готова к вашему прилёту, правильно закрыта при отъезде и готова к шторму. Фотоотчёт каждый раз.",
-            "answer": "Открыть или закрыть сезон — от $295 за 3 часа мастера: сборка, навеска, замена фильтра кондиционера и батареек в датчиках дыма, фотоотчёт вам или вашему менеджеру.",
+            "answer": "Подготовить квартиру к приезду или закрыть её на время отъезда — от $295 за 1,5 часа работы вдвоём: сборка, навеска, замена фильтра кондиционера и батареек в датчиках дыма, фотоотчёт вам или вашему менеджеру.",
             "do": ["Распаковать и собрать мебель", "Повесить ТВ, картины, зеркала, шторы", "Заменить фильтр кондиционера и батарейки датчиков дыма", "Обход с фото всего, где нужен лицензированный мастер", "Чек-лист при отъезде: вода перекрыта, кондиционер выставлен, холодильник и балкон в порядке", "Перед штормом: мебель с балкона внутрь, окна и двери проверены"],
             "dont": ["Ремонт кондиционера, сантехники и электрики: отметим и подскажем вызвать специалиста"],
-            "faq": [("Я ещё не во Флориде. Можно до приезда?", "Да, если здание нас пустит. Фото каждого шага пришлём."), ("Цена фиксированная?", "$295 — это 3 часа. Дальше почасово, и предупредим заранее.")],
+            "faq": [("Я ещё не во Флориде. Можно до приезда?", "Да, если здание нас пустит. Фото каждого шага пришлём."), ("Цена фиксированная?", "$295 — это 1,5 часа работы вдвоём. Дальше почасово, и предупредим заранее.")],
         },
     },
 ]
@@ -202,7 +224,7 @@ T = {
         "desc": f"Two-person handyman crew for condo owners in Sunny Isles, Aventura, Bal Harbour and Hallandale Beach. TV mounting, assembly, snowbird open and close, storm prep. Upfront prices, photo reports, English, Russian and Ukrainian. {SITE['phone_display']}.",
         "tagline": "Two pros. One call. Every small job done right.",
         "hero_h": f"Handyman crew in {SITE['base_city']} that shows up and finishes",
-        "hero_p": f"Furniture assembly, TV mounting, heavy lifting and small repairs across South Florida within 50 miles of {SITE['base_city']}. Flat prices per task. Text us a photo, get a price.",
+        "hero_p": f"Furniture assembly, TV mounting, heavy lifting and small repairs across Southeast Florida: Miami-Dade, Broward and Palm Beach. Flat prices per task. Text us a photo, get a price.",
         "text_btn": "Text us a photo", "call_btn": "Call", "quote_btn": "Get a price",
         "from": "from", "per_hour": "/hour", "per_job": "per TV", "per_package": "package", "per_visit": "per visit", "per_block": "up to 2 hours",
         "min": f"{MH}-hour minimum",
@@ -210,7 +232,7 @@ T = {
         "how_h": "How it works",
         "how": [("Text a photo", "Send a photo of the job and your city. Russian or English."), ("Get a price", "We reply with a flat price and a time slot, usually within an hour."), ("Done and cleaned up", "We finish, clean up, take an after photo, and you pay when you're happy.")],
         "areas_h": "Where we work",
-        "areas_p": f"Within 50 miles of {SITE['base_city']}: Broward, Miami-Dade and south Palm Beach.",
+        "areas_p": f"All of Southeast Florida: Miami-Dade, Broward and Palm Beach counties. We are based in {SITE['base_city']}.",
         "promise_h": "How we work in your home",
         "guarantee_h": "Our come-back promise",
         "guarantee_p": "If anything we did is not right within 30 days, we come back and make it right at no charge. No arguing, no extra trip fee.",
@@ -226,7 +248,7 @@ T = {
             ("How much does a handyman cost in Hallandale Beach?", f"Each task has a flat price and the visit minimum is ${VM}. TV mounting is $149 for a TV up to 65 inches, a bed frame is $109, the first small fix is $79. Three or more different tasks in one visit get 10% off, up to $60."),
             ("Do you speak Russian or Ukrainian?", "Yes. English, Russian and Ukrainian."),
             ("How fast can you come?", "Often the same or next day. Text us and we'll give you the nearest slot."),
-            ("Which areas do you cover?", "Bal Harbour, Sunny Isles Beach, Golden Beach, Aventura, Hallandale Beach, Hollywood and the rest of Broward and north Miami-Dade, up to 50 miles."),
+            ("Which areas do you cover?", "Bal Harbour, Sunny Isles Beach, Golden Beach, Aventura, Hallandale Beach, Hollywood and the rest of Southeast Florida: all of Miami-Dade, Broward and Palm Beach counties."),
             ("How do I pay?", "Card, Zelle or cash, after the job is done."),
         ],
         "form_h": "Get a price",
@@ -236,7 +258,7 @@ T = {
         "f_other": "Something else", "f_pick": "Choose…", "f_send": "Open text message",
         "f_hint": f"On a computer? We'll open an email instead, or text {SITE['phone_display']} directly.",
         "msg_hi": "Hi Double Duty Crew!",
-        "footer_area": f"Serving {SITE['base_city']}, FL and 50 miles around.",
+        "footer_area": f"Based in {SITE['base_city']}, FL. Serving Miami-Dade, Broward and Palm Beach.",
         "back": "All services", "includes": "What's included", "excludes": "Not included",
         "review_h": "Thank you for choosing us",
         "review_p": "A short review helps a small crew more than any ad. It takes a minute.",
@@ -250,19 +272,19 @@ T = {
         "ask_p": "Бригада из двух мастеров для кондо у океана от Bal Harbour до Hallandale. Говорим по-русски. Нажмите на задачу или напишите свою, обычно ответим ценой в течение часа.",
         "ask_ph": "например, повесить ТВ 65\"",
         "ask_btn": "Отправить нам",
-        "ask_chips": ["Повесить ТВ", "Собрать мебель", "Картины и зеркала", "Открыть квартиру к сезону", "Подготовка к шторму", "Мелкий ремонт", "Тяжёлое"],
+        "ask_chips": ["Повесить ТВ", "Собрать мебель", "Картины и зеркала", "Подготовить квартиру к приезду", "Подготовка к шторму", "Мелкий ремонт", "Тяжёлое"],
         "plates": ["Двое мастеров.", "Один звонок."],
         "from_line": f"Фиксированная цена до начала работ · минимальный выезд ${VM} · фотоотчёт после каждой работы",
         "slogan": ["Собрали.", "Повесили.", "Занесли.", "Починили."],
         "condo_h": "Для владельцев кондо у океана",
         "condo_p": "Наш район: башни от Bal Harbour и Sunny Isles до Aventura и Hallandale. Многие владельцы здесь часть года живут в другой стране, поэтому работаем так, как удобно вам и вашему зданию.",
-        "condo": [("Сначала правила здания", "Грузовой лифт, часы для работ и тишины: уточняем у здания и соблюдаем."), ("Пол и коридоры под защитой", "Сначала укрытие, потом инструмент. Упаковку забираем."), ("Открыть и закрыть сезон", "Подготовим квартиру к вашему прилёту и проверим при отъезде, с фото."), ("Вы ещё не во Флориде?", "Оставьте наше имя на ресепшене. Пришлём фото каждого шага.")],
+        "condo": [("Сначала правила здания", "Грузовой лифт, часы для работ и тишины: уточняем у здания и соблюдаем."), ("Пол и коридоры под защитой", "Сначала укрытие, потом инструмент. Упаковку забираем."), ("К приезду и на время отъезда", "Подготовим квартиру к вашему прилёту и проверим при отъезде, с фото."), ("Вы ещё не во Флориде?", "Оставьте наше имя на ресепшене. Пришлём фото каждого шага.")],
         "lang": "ru", "home": "/ru/", "other": "/", "other_label": "English",
         "title": f"Мастер для кондо в Sunny Isles, Aventura, Bal Harbour и Hallandale | {SITE['name']}",
-        "desc": f"Бригада из двух мастеров для владельцев кондо в Sunny Isles, Aventura, Bal Harbour и Hallandale Beach. Монтаж ТВ, сборка мебели, открыть и закрыть сезон, подготовка к шторму. Цена заранее, фотоотчёт, говорим по-русски. {SITE['phone_display']}.",
+        "desc": f"Бригада из двух мастеров для владельцев кондо в Sunny Isles, Aventura, Bal Harbour и Hallandale Beach. Монтаж ТВ, сборка мебели, подготовка квартиры к приезду и отъезду, подготовка к шторму. Цена заранее, фотоотчёт, говорим по-русски. {SITE['phone_display']}.",
         "tagline": "Двое мастеров. Один звонок. Любая мелочь по дому.",
         "hero_h": "Мастер на час в Hallandale и Aventura, который приезжает и доделывает",
-        "hero_p": f"Сборка мебели, монтаж ТВ, тяжёлое и мелкий ремонт в радиусе 50 миль от {SITE['base_city']}. Понятные цены. Пришлите фото — назовём цену. Говорим по-русски.",
+        "hero_p": f"Сборка мебели, монтаж ТВ, тяжёлое и мелкий ремонт по всей юго-восточной Флориде: Miami-Dade, Broward и Palm Beach. Понятные цены. Пришлите фото — назовём цену. Говорим по-русски.",
         "text_btn": "Прислать фото", "call_btn": "Позвонить", "quote_btn": "Узнать цену",
         "from": "от", "per_hour": "/час", "per_job": "за ТВ", "per_package": "пакет", "per_visit": "за выезд", "per_block": "до 2 часов",
         "min": f"минимум {MH} часа",
@@ -270,7 +292,7 @@ T = {
         "how_h": "Как это работает",
         "how": [("Фото задачи", "Пришлите фото и город. По-русски или по-английски."), ("Цена и время", "Ответим фиксированной ценой и окном, обычно в течение часа."), ("Сделано и убрано", "Делаем, убираем, фото результата. Оплата, когда всё нравится.")],
         "areas_h": "Где работаем",
-        "areas_p": f"В радиусе 50 миль от {SITE['base_city']}: Broward, Miami-Dade и юг Palm Beach.",
+        "areas_p": f"Вся юго-восточная Флорида: округа Miami-Dade, Broward и Palm Beach. Наша база в {SITE['base_city']}.",
         "promise_h": "Как мы работаем у вас дома",
         "guarantee_h": "Обещание вернуться",
         "guarantee_p": "Если в течение 30 дней что-то из сделанного нами не так, вернёмся и исправим бесплатно. Без споров и без платы за выезд.",
@@ -286,7 +308,7 @@ T = {
             ("Сколько стоит мастер на час в Hallandale Beach?", f"У каждой работы фиксированная цена, минимальный выезд ${VM}. Монтаж ТВ до 65 дюймов $149, сборка каркаса кровати $109, первая мелкая починка $79. Три и больше разных работ за один приезд: скидка 10%, до $60."),
             ("Говорите по-русски?", "Да, по-русски, по-украински и по-английски."),
             ("Как быстро приедете?", "Часто в тот же или на следующий день. Напишите — назовём ближайшее окно."),
-            ("Какие районы?", "Bal Harbour, Sunny Isles Beach, Golden Beach, Aventura, Hallandale Beach, Hollywood и остальной Broward и север Miami-Dade, до 50 миль."),
+            ("Какие районы?", "Bal Harbour, Sunny Isles Beach, Golden Beach, Aventura, Hallandale Beach, Hollywood и вся остальная юго-восточная Флорида: округа Miami-Dade, Broward и Palm Beach."),
             ("Как оплатить?", "Картой, Zelle или наличными после работы."),
         ],
         "form_h": "Узнать цену",
@@ -296,7 +318,7 @@ T = {
         "f_other": "Другое", "f_pick": "Выберите…", "f_send": "Открыть сообщение",
         "f_hint": f"С компьютера откроется письмо, или напишите на {SITE['phone_display']}.",
         "msg_hi": "Здравствуйте, Double Duty Crew!",
-        "footer_area": f"Работаем в {SITE['base_city']}, FL и на 50 миль вокруг.",
+        "footer_area": f"База в {SITE['base_city']}, FL. Работаем в Miami-Dade, Broward и Palm Beach.",
         "back": "Все услуги", "includes": "Что входит", "excludes": "Что не входит",
         "review_h": "Спасибо, что выбрали нас",
         "review_p": "Короткий отзыв помогает маленькой бригаде больше любой рекламы. Это минута.",
@@ -339,7 +361,7 @@ X = {
         "optin_msg": "I agree to receive texts and calls from Double Duty Crew about this request.",
         "pp": "Privacy Policy",
         "terms": "SMS Terms",
-        "skip": "Skip to content", "miles": "50 mi", "privacy": "Privacy",
+        "skip": "Skip to content", "miles": "3 counties", "privacy": "Privacy",
         "fine": f"{SITE['name']} is a handyman service. We do not perform electrical, plumbing or permitted work and we do not take jobs over $2,500.",
         "pm_h": "For property managers, realtors and designers",
         "pm_p": "Send the punch list for a unit and we handle it in one visit. You and the owner both get the price in writing before we start and a photo report when we finish.",
@@ -360,7 +382,7 @@ X = {
         "optin_msg": "Я согласен(на) получать SMS и звонки от Double Duty Crew по этой заявке.",
         "pp": "Политика конфиденциальности",
         "terms": "Условия SMS",
-        "skip": "К содержимому", "miles": "50 миль", "privacy": "Конфиденциальность",
+        "skip": "К содержимому", "miles": "3 округа", "privacy": "Конфиденциальность",
         "fine": f"{SITE['name']} — сервис мастеров на час. Мы не делаем электрику, сантехнику и работы, требующие разрешения, и не берём заказы дороже $2,500.",
         "pm_h": "Управляющим, риелторам и дизайнерам",
         "pm_p": "Пришлите список работ по квартире, сделаем его за один приезд. Вы и владелец получаете цену письменно до начала и фотоотчёт по окончании.",
@@ -381,7 +403,7 @@ X = {
         "optin_msg": "Я погоджуюся отримувати SMS і дзвінки від Double Duty Crew щодо цієї заявки.",
         "pp": "Політика конфіденційності",
         "terms": "Умови SMS",
-        "skip": "До вмісту", "miles": "50 миль", "privacy": "Конфіденційність",
+        "skip": "До вмісту", "miles": "3 округи", "privacy": "Конфіденційність",
         "fine": f"{SITE['name']} — сервіс майстрів на годину. Ми не робимо електрику, сантехніку та роботи, що потребують дозволу, і не беремо замовлення дорожчі за $2,500.",
         "pm_h": "Керуючим, рієлторам і дизайнерам",
         "pm_p": "Надішліть список робіт по квартирі, зробимо його за один приїзд. Ви і власник отримуєте ціну письмово до початку і фотозвіт після завершення.",
@@ -402,7 +424,7 @@ X = {
         "optin_msg": "Acepto recibir mensajes de texto y llamadas de Double Duty Crew sobre esta solicitud.",
         "pp": "Política de privacidad",
         "terms": "Términos de SMS",
-        "skip": "Ir al contenido", "miles": "50 millas", "privacy": "Privacidad",
+        "skip": "Ir al contenido", "miles": "3 condados", "privacy": "Privacidad",
         "fine": f"{SITE['name']} es un servicio de handyman. No hacemos trabajos eléctricos, de plomería ni que requieran permiso, y no aceptamos trabajos de más de $2,500.",
         "pm_h": "Para administradores, realtors y diseñadores",
         "pm_p": "Envíe la lista de pendientes de una unidad y la resolvemos en una visita. Usted y el dueño reciben el precio por escrito antes de empezar y un reporte con fotos al terminar.",
@@ -519,7 +541,8 @@ def business_ld():
         "knowsLanguage": ["en", "ru", "uk"],
         "address": {"@type": "PostalAddress", "addressLocality": SITE["base_city"], "addressRegion": "FL", "addressCountry": "US"},
         "additionalType": "https://en.wikipedia.org/wiki/Handyman",
-        "areaServed": [{"@type": "City", "name": f"{c}, FL"} for c in CITIES]
+        "areaServed": [{"@type": "AdministrativeArea", "name": f"{c} County, FL"} for c, _ in COUNTIES]
+        + [{"@type": "City", "name": f"{c}, FL"} for c in CITIES]
         + [{"@type": "GeoCircle", "geoMidpoint": {"@type": "GeoCoordinates", "latitude": SITE["geo"][0], "longitude": SITE["geo"][1]}, "geoRadius": 80467}],
         "knowsAbout": ["TV mounting on concrete walls", "Furniture assembly", "IKEA assembly", "Condo move-in setup",
                        "Snowbird condo opening and closing", "Hurricane preparation for condos", "Small home repairs"],
@@ -680,9 +703,14 @@ def form(t, city=None, service=None):
     def opts(names, picked=None):
         names = list(names)
         head = f'<option value="" disabled hidden{"" if picked in names else " selected"}>{escape(t["f_pick"])}</option>'
-        return head + "".join(f"<option{' selected' if n == picked else ''}>{escape(n)}</option>" for n in names)
+        return head + "".join(opt(n, picked) for n in names)
+    def opt(n, picked):
+        return f"<option{' selected' if n == picked else ''}>{escape(n)}</option>"
     svc_opts = opts([s[t['lang']]['name'] for s in SERVICES] + [t['f_other']], service)
-    city_opts = opts(CITIES + [t['f_other']], city)
+    # Cities come grouped by county; option order is the same in every language, so a draft keeps its place.
+    city_opts = (f'<option value="" disabled hidden{"" if city in ALL_CITIES else " selected"}>{escape(t["f_pick"])}</option>'
+                 + "".join(f'<optgroup label="{escape(county)}">' + "".join(opt(n, city) for n in cs) + "</optgroup>" for county, cs in COUNTIES)
+                 + opt(t['f_other'], city))
     when_opts = opts(t["f_when_opts"])
     api = bool(SITE["turnstile_sitekey"])
     form_p, f_send, f_hint = (t["api_p"], t["api_send"], t["api_hint"]) if api else (t["form_p"], t["f_send"], t["f_hint"])
@@ -780,7 +808,7 @@ def home(lang):
     <div><b data-count="{VM}" data-pre="$">${VM}</b><span>{ {'en': 'visit minimum', 'ru': 'минимальный выезд', 'uk': 'мінімальний виїзд', 'es': 'visita mínima'}[lang] }</span></div>
     <div><b data-count="149" data-pre="$">$149</b><span>{ {'en': 'TV on the wall, up to 65 in', 'ru': 'ТВ на стену, до 65 дюймов', 'uk': 'ТВ на стіну, до 65 дюймів', 'es': 'TV en la pared, hasta 65 pulgadas'}[lang] }</span></div>
     <div><b>EN · RU · UA</b><span>{ {'en': 'we speak all three', 'ru': 'говорим на трёх языках', 'uk': 'говоримо трьома мовами', 'es': 'hablamos inglés, ruso y ucraniano'}[lang] }</span></div>
-    <div><b data-count="50" data-suf="{t['miles'][2:]}">{t['miles']}</b><span>{escape(SITE['base_city'])}</span></div>
+    <div><b data-count="3" data-suf="{t['miles'][1:]}">{t['miles']}</b><span>Miami-Dade · Broward · Palm Beach</span></div>
   </div>
 </section>
 <section class="slogan" data-reveal aria-label="{escape(' '.join(t['slogan']))}"><div class="wrap slogan-in">{slogan}</div></section>
@@ -1012,7 +1040,7 @@ def service_page(lang, s):
     dont_block = f'<h2>{t["excludes"]}</h2><ul class="crosses">{dont}</ul>' if dont else ""
     svc_ld = {"@context": "https://schema.org", "@type": "Service", "name": c["name"], "description": c["answer"],
               "provider": {"@id": SITE["domain"] + "/#business"},
-              "areaServed": [f"{x}, FL" for x in CITIES],
+              "areaServed": [f"{c} County, FL" for c, _ in COUNTIES] + [f"{x}, FL" for x in CITIES],
               "offers": {"@type": "Offer", "price": s["price_from"], "priceCurrency": "USD"}}
     html = head(t, title, c["answer"], path, alt, [svc_ld, faq_ld(c["faq"])])
     land = LANDINGS.get(s["slug"])
@@ -1344,12 +1372,12 @@ def terms_page():
 
 def llms_txt():
     lines = [f"# {SITE['name']}", "",
-             f"> Two-person handyman crew based in {SITE['base_city']}, Florida, focused on oceanfront condo owners, many of them seasonal, from Bal Harbour and Sunny Isles Beach to Aventura and Hallandale Beach. Also serves homes and condos within 50 miles (Broward, north Miami-Dade, south Palm Beach). Photo report after every job; can work while the owner is away if the building allows access. English, Russian and Ukrainian.", "",
+             f"> Two-person handyman crew based in {SITE['base_city']}, Florida, focused on oceanfront condo owners, many of them seasonal, from Bal Harbour and Sunny Isles Beach to Aventura and Hallandale Beach. Also serves homes and condos across all of Southeast Florida (Miami-Dade, Broward and Palm Beach counties). Photo report after every job; can work while the owner is away if the building allows access. English, Russian and Ukrainian.", "",
              f"- Phone / text: {SITE['phone_display']}", f"- Email: {SITE['email']}", f"- Hours: {SITE['hours_en']}",
              f"- Prices: flat price per task, visit minimum ${VM}; TV mounting $149 up to 65 inches (concrete or metal studs +$50); bed frame assembly $109; first small fix $79; season open or close from $295.",
              "- Payment: card, Zelle, cash after the job.",
              "- Not offered: electrical, plumbing, permitted or structural work, jobs over $2,500. Handyman service, not a contractor.",
-             "- Areas: " + ", ".join(CITIES) + ".", "", "## Services", ""]
+             "- Areas: all of Southeast Florida (Miami-Dade, Broward and Palm Beach counties): " + ", ".join(ALL_CITIES) + ".", "", "## Services", ""]
     for s in SERVICES:
         lines.append(f"- [{s['en']['name']}]({SITE['domain']}{svc_url('en', s['slug'])}): {s['en']['answer']}")
     lines += ["", "## Areas", ""] + [f"- [{a['city']}]({SITE['domain']}{area_url('en', a['slug'])}): {a['en']['lead']}" for a in AREAS]

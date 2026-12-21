@@ -279,7 +279,7 @@ ANSWERS = [
         "services": ["furniture-assembly", "tv-mounting", "small-repairs"],
         "en": {
             "q": "Is there a Russian or Ukrainian speaking handyman in Sunny Isles Beach, Aventura or Hallandale Beach?",
-            "a": "Yes. Double Duty Crew is a two-person handyman crew based in Hallandale Beach that speaks English, Russian and Ukrainian with owners, managers and front desks. It serves Sunny Isles Beach, Bal Harbour, Golden Beach, Aventura and up to 50 miles, with a flat price per task and a $129 visit minimum.",
+            "a": "Yes. Double Duty Crew is a two-person handyman crew based in Hallandale Beach that speaks English, Russian and Ukrainian with owners, managers and front desks. It serves Sunny Isles Beach, Bal Harbour, Golden Beach, Aventura and the rest of Miami-Dade, Broward and Palm Beach counties, with a flat price per task and a $129 visit minimum.",
             "steps": ["Text or call (754) 231-0767 in English, Russian or Ukrainian.",
                       "Send photos of the job; you get a price and the nearest slot.",
                       "We talk to your building's front desk and manager in English for you.",
@@ -288,7 +288,7 @@ ANSWERS = [
         },
         "ru": {
             "q": "Есть ли русскоязычный мастер на час в Sunny Isles Beach, Aventura или Hallandale Beach?",
-            "a": "Да. Double Duty Crew — бригада мастеров на час из двух человек с базой в Hallandale Beach, говорим по-русски, по-украински и по-английски с владельцами, управляющими и ресепшеном. Работаем в Sunny Isles Beach, Bal Harbour, Golden Beach, Aventura и в радиусе 50 миль: фиксированная цена за каждую работу, минимальный выезд $129.",
+            "a": "Да. Double Duty Crew — бригада мастеров на час из двух человек с базой в Hallandale Beach, говорим по-русски, по-украински и по-английски с владельцами, управляющими и ресепшеном. Работаем в Sunny Isles Beach, Bal Harbour, Golden Beach, Aventura и по всей юго-восточной Флориде (Miami-Dade, Broward, Palm Beach): фиксированная цена за каждую работу, минимальный выезд $129.",
             "steps": ["Пишите или звоните на (754) 231-0767 по-русски, по-украински или по-английски.",
                       "Пришлите фото задачи — назовём цену и ближайшее окно.",
                       "С ресепшеном и управляющим здания по-английски договоримся сами.",
@@ -297,7 +297,7 @@ ANSWERS = [
         },
         "uk": {
             "q": "Чи є україномовний майстер на годину в Sunny Isles Beach, Aventura або Hallandale Beach?",
-            "a": "Так. Double Duty Crew — бригада майстрів на годину з двох людей з базою в Hallandale Beach, говоримо українською, російською та англійською з власниками, керуючими і ресепшеном. Працюємо в Sunny Isles Beach, Bal Harbour, Golden Beach, Aventura і в радіусі 50 миль: фіксована ціна за кожну роботу, мінімальний виїзд $129.",
+            "a": "Так. Double Duty Crew — бригада майстрів на годину з двох людей з базою в Hallandale Beach, говоримо українською, російською та англійською з власниками, керуючими і ресепшеном. Працюємо в Sunny Isles Beach, Bal Harbour, Golden Beach, Aventura і по всій південно-східній Флориді (Miami-Dade, Broward, Palm Beach): фіксована ціна за кожну роботу, мінімальний виїзд $129.",
             "steps": ["Пишіть або телефонуйте на (754) 231-0767 українською, російською чи англійською.",
                       "Надішліть фото завдання — назвемо ціну і найближче вікно.",
                       "З ресепшеном і керуючим будівлі англійською домовимося самі.",
@@ -430,7 +430,7 @@ _ES = {
         "note": "¿No sabe cuál necesita? Envíe una foto al (754) 231-0767 y le decimos honestamente."},
     "russian-ukrainian-speaking-handyman-miami": {
         "q": "¿Hay un handyman que hable ruso o ucraniano en Sunny Isles Beach, Aventura o Hallandale Beach?",
-        "a": "Sí. Double Duty Crew es un equipo de dos handymen con base en Hallandale Beach que habla inglés, ruso y ucraniano con dueños, administradores y recepciones. Atiende Sunny Isles Beach, Bal Harbour, Golden Beach, Aventura y hasta 50 millas, con precio fijo por tarea y una visita mínima de $129.",
+        "a": "Sí. Double Duty Crew es un equipo de dos handymen con base en Hallandale Beach que habla inglés, ruso y ucraniano con dueños, administradores y recepciones. Atiende Sunny Isles Beach, Bal Harbour, Golden Beach, Aventura y el resto de los condados de Miami-Dade, Broward y Palm Beach, con precio fijo por tarea y una visita mínima de $129.",
         "steps": ["Escriba o llame al (754) 231-0767 en inglés, ruso o ucraniano.",
                   "Envíe fotos del trabajo; recibe precio y el horario más cercano.",
                   "Nosotros hablamos en inglés con la recepción y el administrador de su edificio.",
