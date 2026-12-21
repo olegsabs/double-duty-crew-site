@@ -139,15 +139,44 @@
     p.appendChild(document.createTextNode('.'));
     box.appendChild(p);
     f.parentNode.insertBefore(box, f.nextSibling);
+    draftClear();
     f.reset();
     ts.token = '';
     try { if (window.turnstile && ts.id !== null) turnstile.reset(ts.id); } catch (e) {}
     box.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   }
 
+  // Draft of the quote form, kept in this browser: a language switch or a reload must not wipe
+  // what the visitor typed. Selects are stored by position, which is the same in every language.
+  var DRAFT = 'ddc_draft', DRAFT_DAYS = 7;
+  function draftSave(f) {
+    var d = { t: Date.now() };
+    ['details', 'building', 'name', 'phone'].forEach(function (n) { if (f.elements[n]) d[n] = f.elements[n].value; });
+    ['service', 'city', 'when'].forEach(function (n) { if (f.elements[n]) d[n] = f.elements[n].selectedIndex; });
+    try { localStorage.setItem(DRAFT, JSON.stringify(d)); } catch (e) {}
+  }
+  function draftLoad(f) {
+    var d;
+    try { d = JSON.parse(localStorage.getItem(DRAFT) || 'null'); } catch (e) {}
+    if (!d || !d.t || Date.now() - d.t > DRAFT_DAYS * 864e5) return;
+    ['details', 'building', 'name', 'phone'].forEach(function (n) { if (f.elements[n] && d[n]) f.elements[n].value = d[n]; });
+    ['service', 'city', 'when'].forEach(function (n) {
+      var sel = f.elements[n];
+      // A page about one service or one city keeps its own choice.
+      if (sel && sel.selectedIndex === 0 && d[n] > 0 && d[n] < sel.options.length) sel.selectedIndex = d[n];
+    });
+    // The consent box is never restored: consent to texts is ticked by the person each time.
+  }
+  function draftClear() { try { localStorage.removeItem(DRAFT); } catch (e) {} }
+
   var q = document.getElementById('qform');
   if (q) {
     var api = q.dataset.api;
+    draftLoad(q);
+    q.addEventListener('input', function () { draftSave(q); });
+    q.addEventListener('change', function () { draftSave(q); });
+    // Safari restores a page from its back/forward cache without running this script again.
+    window.addEventListener('pageshow', function (e) { if (e.persisted) draftLoad(q); });
     if (api) q.addEventListener('focusin', function () { tsLoad(q); });
     q.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -231,6 +260,7 @@
       if (!qf) return;
       qf.elements.details.value = calc.dataset.msg + '\n' + r.parts.join('\n') + '\n' + calc.dataset.totalLabel + ': $' + r.total;
       [].forEach.call(qf.elements.service.options, function (o) { if (o.textContent === calc.dataset.service) o.selected = true; });
+      draftSave(qf);
       track('calc');
       document.getElementById('quote').scrollIntoView({ behavior: 'smooth' });
       setTimeout(function () { (qf.elements.phone || qf.elements.name).focus({ preventScroll: true }); }, 500);

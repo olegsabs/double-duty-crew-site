@@ -233,7 +233,7 @@ T = {
         "form_p": "Fill this in and your phone opens a ready text to us. Attach a photo there.",
         "f_service": "Service", "f_city": "City", "f_when": "When", "f_details": "What needs doing", "f_name": "Your name",
         "f_when_opts": ["As soon as possible", "This week", "Next week", "Just pricing"],
-        "f_other": "Something else", "f_send": "Open text message",
+        "f_other": "Something else", "f_pick": "Choose…", "f_send": "Open text message",
         "f_hint": f"On a computer? We'll open an email instead, or text {SITE['phone_display']} directly.",
         "msg_hi": "Hi Double Duty Crew!",
         "footer_area": f"Serving {SITE['base_city']}, FL and 50 miles around.",
@@ -293,7 +293,7 @@ T = {
         "form_p": "Заполните — телефон откроет готовое сообщение нам. Фото прикрепите там же.",
         "f_service": "Услуга", "f_city": "Город", "f_when": "Когда", "f_details": "Что сделать", "f_name": "Имя",
         "f_when_opts": ["Как можно скорее", "На этой неделе", "На следующей неделе", "Пока только цена"],
-        "f_other": "Другое", "f_send": "Открыть сообщение",
+        "f_other": "Другое", "f_pick": "Выберите…", "f_send": "Открыть сообщение",
         "f_hint": f"С компьютера откроется письмо, или напишите на {SITE['phone_display']}.",
         "msg_hi": "Здравствуйте, Double Duty Crew!",
         "footer_area": f"Работаем в {SITE['base_city']}, FL и на 50 миль вокруг.",
@@ -675,9 +675,15 @@ def form_data(t):
 
 
 def form(t, city=None, service=None):
-    svc_opts = "".join(f"<option{' selected' if s[t['lang']]['name'] == service else ''}>{escape(s[t['lang']]['name'])}</option>" for s in SERVICES)
-    city_opts = "".join(f"<option{' selected' if c == city else ''}>{escape(c)}</option>" for c in CITIES)
-    when_opts = "".join(f"<option>{escape(w)}</option>" for w in t["f_when_opts"])
+    # Nothing is chosen for the visitor: a select starts on a "Choose…" line unless the page itself
+    # is about one service or one city. data-i lets a saved draft survive a language switch.
+    def opts(names, picked=None):
+        names = list(names)
+        head = f'<option value="" disabled hidden{"" if picked in names else " selected"}>{escape(t["f_pick"])}</option>'
+        return head + "".join(f"<option{' selected' if n == picked else ''}>{escape(n)}</option>" for n in names)
+    svc_opts = opts([s[t['lang']]['name'] for s in SERVICES] + [t['f_other']], service)
+    city_opts = opts(CITIES + [t['f_other']], city)
+    when_opts = opts(t["f_when_opts"])
     api = bool(SITE["turnstile_sitekey"])
     form_p, f_send, f_hint = (t["api_p"], t["api_send"], t["api_hint"]) if api else (t["form_p"], t["f_send"], t["f_hint"])
     return f"""<section class="sec quote" id="quote">
@@ -685,9 +691,9 @@ def form(t, city=None, service=None):
     <h2>{t['form_h']}</h2>
     <p>{form_p}</p>
     <form id="qform" {form_data(t)}>
-      <label>{t['f_service']}<select name="service">{svc_opts}<option>{t['f_other']}</option></select></label>
-      <label>{t['f_city']}<select name="city">{city_opts}<option>{t['f_other']}</option></select></label>
-      <label>{t['f_when']}<select name="when">{when_opts}</select></label>
+      <label>{t['f_service']}<select name="service" required>{svc_opts}</select></label>
+      <label>{t['f_city']}<select name="city" required>{city_opts}</select></label>
+      <label>{t['f_when']}<select name="when" required>{when_opts}</select></label>
       <label>{t['f_details']}<textarea name="details" rows="3" maxlength="600"></textarea></label>
       <label>{escape(t['f_building'])}<input name="building" maxlength="80"></label>
       <label>{t['f_name']}<input name="name" maxlength="60" autocomplete="given-name"></label>

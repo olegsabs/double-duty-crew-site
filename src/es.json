@@ -138,6 +138,7 @@
    "Solo quiero el precio"
   ],
   "f_other": "Otra cosa",
+  "f_pick": "Elija…",
   "f_send": "Abrir mensaje de texto",
   "f_hint": "¿En una computadora? Abriremos un correo, o escriba directamente al {PHONE}.",
   "msg_hi": "¡Hola, Double Duty Crew!",
