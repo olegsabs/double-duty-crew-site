@@ -10,7 +10,7 @@ import shutil
 import sys
 
 _STATIC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "static")
-ASSET_V = _h.sha1(b"".join(open(os.path.join(_STATIC, f), "rb").read() for f in ("styles.css", "app.js"))).hexdigest()[:8]
+ASSET_V = _h.sha1(b"".join(open(os.path.join(_STATIC, f), "rb").read() for f in ("styles.css", "app.js", "track.js"))).hexdigest()[:8]
 from html import escape
 from urllib.parse import quote
 import datetime
@@ -45,6 +45,7 @@ SITE = {
     "turnstile_sitekey": "0x4AAAAAAG5aL__Bjr9G7gDF",   # public site key; empty keeps the form on the text-message path
     "ga4_id": "",              # e.g. "G-XXXXXXXXXX"
     "meta_pixel_id": "",       # Meta Pixel id; the Worker sends the same Lead server-side (worker/README.md)
+    "clarity_id": "",          # Microsoft Clarity project id: session recordings + heatmaps, form fields masked
     "gads_id": "",             # Google Ads tag, e.g. "AW-123456789"
     "gads_lead_label": "",     # conversion label for a lead the Worker saved
     "gads_call_label": "",     # conversion label for a tap on the phone number
@@ -460,6 +461,12 @@ def tracking():
                 "if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];"
                 "s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');"
                 f"fbq('init','{SITE['meta_pixel_id']}');fbq('track','PageView');</script>\n")
+    if SITE["clarity_id"]:
+        out += ('<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};'
+                't=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];'
+                f'y.parentNode.insertBefore(t,y)}})(window,document,"clarity","script","{SITE["clarity_id"]}");</script>\n')
+    if SITE["ga4_id"] or SITE["clarity_id"] or SITE["meta_pixel_id"]:
+        out += f'<script src="/track.js?v={ASSET_V}" defer></script>\n'
     return out
 
 ICONS = {
@@ -693,7 +700,7 @@ def form(t, city=None, service=None):
   <div class="wrap narrow">
     <h2>{t['form_h']}</h2>
     <p>{form_p}</p>
-    <form id="qform" {form_data(t)}>
+    <form id="qform" data-clarity-mask="True" {form_data(t)}>
       <label>{t['f_service']}<select name="service" required>{svc_opts}</select></label>
       <label>{t['f_city']}<select name="city" required>{city_opts}</select></label>
       <label>{t['f_when']}<select name="when" required>{when_opts}</select></label>
@@ -1282,7 +1289,10 @@ def not_found():
 def privacy_page():
     third = []
     if SITE["ga4_id"]:
-        third.append("Google Analytics, to count visits and see which pages are read")
+        third.append("Google Analytics, to count visits and see which pages and parts of a page are read")
+    if SITE["clarity_id"]:
+        third.append("Microsoft Clarity, which records how the site is used (clicks, scrolling, pages) so we can see where it is hard to use;"
+                     " what you type into the form is hidden from these recordings")
     if SITE["gads_id"]:
         third.append("the Google Ads tag, to measure our Google ads")
     if SITE["meta_pixel_id"]:
@@ -1391,7 +1401,7 @@ def main(out):
                 write(out, cs_url(lang, a["slug"], sv), city_service_page(lang, a, sv)); urls.append(cs_url(lang, a["slug"], sv))
     for lang in LANGS:
         write(out, PREFIX[lang] + "/review/", review_page(lang))
-    for f in ("styles.css", "app.js", "favicon.svg", "og.png", "apple-touch-icon.png"):
+    for f in ("styles.css", "app.js", "track.js", "favicon.svg", "og.png", "apple-touch-icon.png"):
         shutil.copy(os.path.join(here, "static", f), os.path.join(out, f))
     shutil.copytree(os.path.join(here, "static", "work"), os.path.join(out, "work"), dirs_exist_ok=True)
     write(out, "/llms.txt", llms_txt())

@@ -7,6 +7,7 @@
   // Ad tags load only when their ids are set in build.py. A lead counts once, when the Worker saved it;
   // its id is the event id, so the Pixel and the Worker's server-side Lead are counted as one.
   function track(name, id) {
+    try { document.dispatchEvent(new CustomEvent('ddc:track', { detail: { name: name, id: id } })); } catch (e) {}
     try {
       var ads = window.ddcAds || {};
       if (window.gtag) {
