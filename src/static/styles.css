@@ -313,3 +313,4 @@ form label.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidde
 .calc label.opt span{flex:1}.calc label.opt b{font-weight:700;color:var(--teal);white-space:nowrap;font-size:15px}
 .calc-total{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding:16px 0 14px;font-weight:700}
 .calc-total output{font-family:var(--hf);font-weight:900;font-size:38px;color:var(--coral2);line-height:1}
+.calc label.opt.qty input{width:72px;height:44px;text-align:center;font:600 17px var(--bf);border:1.5px solid var(--line);border-radius:10px;background:#fff;padding:0 6px}

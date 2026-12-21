@@ -181,12 +181,19 @@
         var n = +i.dataset.p; total += n; if (i.hasAttribute('data-core')) core += n;
         if (n || i.name === 'size' || i.name === 'wall') parts.push(i.dataset.label);
       });
+      calc.querySelectorAll('input[data-u]').forEach(function (i) {
+        var q = Math.max(0, Math.min(20, parseInt(i.value, 10) || 0));
+        if (q) { total += q * (+i.dataset.u); parts.push(i.dataset.label + ' x ' + q); }
+      });
+      var floor = +calc.dataset.min || 0;
+      if (total && total < floor) total = floor;
       var second = calc.querySelector('[data-second]');
       if (second && second.checked) { total += core - (+calc.dataset.off); parts.push(second.dataset.label); }
       outEl.textContent = '$' + total;
       return { total: total, parts: parts };
     }
     calc.addEventListener('change', sum);
+    calc.addEventListener('input', sum);
     sum();
     calc.addEventListener('submit', function (e) {
       e.preventDefault();
