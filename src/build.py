@@ -6,12 +6,13 @@ Usage: python3 build.py OUT_DIR
 import hashlib as _h
 import json
 import os
+import re
 import shutil
 import sys
 
 _STATIC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "static")
 ASSET_V = _h.sha1(b"".join(open(os.path.join(_STATIC, f), "rb").read() for f in ("styles.css", "app.js"))).hexdigest()[:8]
-from html import escape
+from html import escape, unescape
 from urllib.parse import quote
 import datetime
 
@@ -832,6 +833,111 @@ def home(lang):
 
 
 # Landing blocks for services we send ads to. Prices are the flat menu v2.
+# ---- Home page v2 -------------------------------------------------------------------------
+# The page is a hand-built template (src/home_v2/index.html + static/v2.css + static/v2.js).
+# The generator writes it once per language: texts from the template (EN) and from the `locales`
+# table inside v2.js (RU/UK/ES), plus the head, links, form settings and the city list from here.
+# v2.js is the only script on this page: app.js is NOT loaded, or the form would send twice.
+_V2_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "home_v2")
+V2_V = _h.sha1(b"".join(open(os.path.join(_STATIC, f), "rb").read() for f in ("v2.css", "v2.js"))).hexdigest()[:8]
+
+
+def _v2_locales():
+    js = open(os.path.join(_STATIC, "v2.js"), encoding="utf-8").read()
+    a = js.index("const locales = ") + len("const locales = ")
+    return json.loads(js[a:js.index("\n};", a) + 2])
+
+
+V2_L = _v2_locales()
+
+
+def v2_text(lang, key, en):
+    row = V2_L.get(key)
+    return en if lang == "en" or not row else row[("ru", "uk", "es").index(lang)]
+
+
+def home_v2(lang):
+    t = T[lang]
+    path, alt = t["home"], {l: T[l]["home"] for l in LANGS}
+    src = open(os.path.join(_V2_DIR, "index.html"), encoding="utf-8").read()
+    body = src[src.index("<body>"):src.index("</html>")]
+
+    def once(a, b):
+        nonlocal body
+        assert body.count(a) == 1, a[:60]
+        body = body.replace(a, b)
+
+    # Prices live in the template as numbers; they must be the menu's. A menu change fails the build here.
+    fp = dict(FURN_P)
+    menu = {"tv": TV_P["base"], "cover": TV_P["cord"], "sound": TV_P["soundbar"], "bed": fp["bed"], "night": fp["nightstand"],
+            "dresser": fp["dresser"], "crib": fp["crib"], "anchor": fp["antitip"]}
+    for key, price in menu.items():
+        found = set(re.findall(rf'data-(?:key|task)="{key}" data-[pu]="(\d+)"', body))
+        assert found == {str(price)}, (key, found, price)
+    assert f'data-calc data-min="{VM}" data-off="{TV_P["second_off"]}"' in body
+    assert set(re.findall(r'name="wall" value="(?:metal|concrete)" data-core data-p="(\d+)"', body)) == {str(TV_P["hard"])}
+
+    # Texts. An element with data-i18n holds text only, so everything up to the next tag is its text.
+    body = re.sub(r'(<[^<>]*\sdata-i18n="([^"]+)"[^<>]*>)([^<]*)',
+                  lambda m: m.group(1) + escape(v2_text(lang, m.group(2), unescape(m.group(3))), quote=False), body)
+    body = re.sub(r'alt="([^"]*)" data-alt="([^"]+)"',
+                  lambda m: f'alt="{escape(v2_text(lang, m.group(2), unescape(m.group(1))))}" data-alt="{m.group(2)}"', body)
+    title = v2_text(lang, "page.title", re.search(r"<title[^>]*>([^<]*)", src).group(1))
+
+    # Links: service-area and review pages exist per language, privacy and terms only once.
+    body = re.sub(r'href="/(areas|review)/', lambda m: f'href="{PREFIX[lang]}/{m.group(1)}/', body)
+    for l in LANGS:
+        a = f'data-lang-switch="{l}" data-ev="language" aria-pressed="{"true" if l == "en" else "false"}"'
+        once(a, f'data-lang-switch="{l}" data-href="{alt[l]}" data-ev="language" aria-pressed="{"true" if l == lang else "false"}"')
+
+    # Form: endpoint, Turnstile key and phone come from SITE, the city list is the full one.
+    body = re.sub(r'<form method="post" action="/api/lead" id="qform"[^>]*>',
+                  f'<form method="post" action="{SITE["lead_api"]}" id="qform" data-clarity-mask="True" {form_data(t)}>', body, count=1)
+    a = body.index('<select name="city" required>') + len('<select name="city" required>')
+    old = body[a:body.index("</select>", a)]
+    pick, other = re.search(r'<option data-i18n="choose"[^>]*>[^<]*</option>', old).group(0), re.search(r'<option data-i18n="city13"[^>]*>[^<]*</option>', old).group(0)
+    for c in re.findall(r'data-city="([^"]+)"', body):
+        assert c in ALL_CITIES, c
+    groups = "".join(f'<optgroup label="{escape(county)}">' + "".join(f"<option>{escape(n)}</option>" for n in cs) + "</optgroup>" for county, cs in COUNTIES)
+    body = body[:a] + pick + groups + other + body[a + len(old):]
+
+    # Footer: the service pages stay one click from the home page.
+    svc = "".join(f'<a href="{svc_url(lang, s["slug"])}" data-ev="service_page" class="v2-link">{escape(s[lang]["name"])}</a>' for s in SERVICES)
+    once("</div></footer>", f' <div class="v2-foot-services">{svc}</div>\n</div></footer>')
+    once("boot.src='./v2.js'", f"boot.src='/v2.js?v={V2_V}'")
+
+    alts = "".join(f'<link rel="alternate" hreflang="{l}" href="{SITE["domain"]}{alt[l]}">\n' for l in LANGS)
+    desc = t["desc"]
+    return f"""<!doctype html>
+<html lang="{lang}" id="top" data-packed-three>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{escape(title)}</title>
+<meta name="description" content="{escape(desc)}">
+<link rel="canonical" href="{SITE['domain']}{path}">
+{alts}<link rel="alternate" hreflang="x-default" href="{SITE['domain']}{alt['en']}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{escape(title)}">
+<meta property="og:description" content="{escape(desc)}">
+<meta property="og:url" content="{SITE['domain']}{path}">
+<meta property="og:site_name" content="{SITE['name']}">
+<meta property="og:locale" content="{OG_LOCALE[lang]}">
+<meta property="og:image" content="{SITE['domain']}/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{SITE['domain']}/og.png">
+<meta name="theme-color" content="#f6f2ea">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/v2.css?v={V2_V}">
+{tracking()}{ld(business_ld())}
+</head>
+{body}</html>
+"""
+
+
 TV_P = {"base": 149, "big": 199, "hard": 50, "motion": 40, "soundbar": 59, "cord": 59, "takedown": 49, "second_off": 20, "late": 30}
 FURN_P = [("bed", 109), ("dresser", 99), ("nightstand", 59), ("desk", 99), ("pax", 169), ("crib", 109), ("outdoor", 159), ("antitip", 25)]
 LANDINGS = {
@@ -1404,7 +1510,7 @@ def main(out):
     os.makedirs(out)
     urls = []
     for lang in LANGS:
-        write(out, T[lang]["home"], home(lang)); urls.append(T[lang]["home"])
+        write(out, T[lang]["home"], home_v2(lang)); urls.append(T[lang]["home"])
         for s in SERVICES:
             write(out, svc_url(lang, s["slug"]), service_page(lang, s)); urls.append(svc_url(lang, s["slug"]))
     for a in AREAS:
@@ -1419,7 +1525,7 @@ def main(out):
                 write(out, cs_url(lang, a["slug"], sv), city_service_page(lang, a, sv)); urls.append(cs_url(lang, a["slug"], sv))
     for lang in LANGS:
         write(out, PREFIX[lang] + "/review/", review_page(lang))
-    for f in ("styles.css", "app.js", "favicon.svg", "og.png", "apple-touch-icon.png"):
+    for f in ("styles.css", "app.js", "v2.css", "v2.js", "favicon.svg", "og.png", "apple-touch-icon.png"):
         shutil.copy(os.path.join(here, "static", f), os.path.join(out, f))
     shutil.copytree(os.path.join(here, "static", "work"), os.path.join(out, "work"), dirs_exist_ok=True)
     write(out, "/llms.txt", llms_txt())
