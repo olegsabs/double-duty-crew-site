@@ -45,6 +45,7 @@ SITE = {
     "turnstile_sitekey": "0x4AAAAAAG5aL__Bjr9G7gDF",   # public site key; empty keeps the form on the text-message path
     "ga4_id": "",              # e.g. "G-XXXXXXXXXX"
     "meta_pixel_id": "",       # Meta Pixel id; the Worker sends the same Lead server-side (worker/README.md)
+    "cf_web_analytics": True,  # Cloudflare Web Analytics, switched on in the Cloudflare dashboard (beacon injected by the proxy)
     "clarity_id": "",          # Microsoft Clarity project id: session recordings + heatmaps, form fields masked
     "gads_id": "",             # Google Ads tag, e.g. "AW-123456789"
     "gads_lead_label": "",     # conversion label for a lead the Worker saved
@@ -1298,7 +1299,10 @@ def privacy_page():
     if SITE["meta_pixel_id"]:
         third.append("the Meta Pixel, to measure our Facebook and Instagram ads")
     track = ("We use " + " and ".join(third) + ". These services set cookies and receive your IP address and device details."
-             if third else "This site sets no cookies and runs no analytics or advertising trackers.")
+             if third else "This site sets no cookies and runs no advertising trackers.")
+    if SITE["cf_web_analytics"]:
+        track += (" Cloudflare Web Analytics counts page views and measures how fast pages load for visitors;"
+                  " it sets no cookies and does not follow you across sites.")
     if SITE["meta_pixel_id"]:
         track += (" When you send the quote form, we also tell Meta that a request came from an ad, with your phone number"
                   " scrambled (hashed) so Meta can match it to the ad without reading it.")
