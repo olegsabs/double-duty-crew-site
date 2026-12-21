@@ -302,6 +302,9 @@ form label.optin{display:flex;align-items:flex-start;gap:10px;font-weight:400;fo
 .rv-grid{display:grid;gap:14px;margin:22px 0}.rv{margin:0;padding:20px 22px;background:#fff;border:1px solid var(--line);border-radius:var(--r)}.rv blockquote{margin:0 0 10px;font-size:17px;line-height:1.5}.rv figcaption{color:var(--muted);font-size:14px}.rv figcaption b{color:var(--ink)}
 form label.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .ts:not(:empty){margin:0 0 14px}
+.ts{max-width:100%}.ts iframe{max-width:100%}
+form .fnote{display:block;font-weight:400;font-size:13px;line-height:1.4;margin-top:6px;opacity:.8}
+form .hint b{font-weight:700}
 
 .land-grid{display:grid;gap:28px;align-items:center}.land-img{width:100%;height:auto;border-radius:var(--r);border:1px solid var(--line)}
 @media(min-width:900px){.land-grid{grid-template-columns:1.05fr .95fr;gap:48px}}

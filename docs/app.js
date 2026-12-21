@@ -100,8 +100,11 @@
     if (ts.loading || !form.dataset.sitekey) return;
     ts.loading = true;
     window.ddcTs = function () {
-      ts.id = turnstile.render(form.querySelector('[data-ts]'), {
+      var box = form.querySelector('[data-ts]');
+      ts.id = turnstile.render(box, {
         sitekey: form.dataset.sitekey,
+        // The standard widget is a fixed 300 px and gets cut off on a narrow phone.
+        size: box.clientWidth && box.clientWidth < 300 ? 'compact' : 'flexible',
         appearance: 'interaction-only',
         callback: function (t) { ts.token = t; if (ts.wait) { ts.wait(t); ts.wait = null; } },
         'expired-callback': function () { ts.token = ''; },
