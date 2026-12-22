@@ -1,0 +1,23 @@
+{
+ "date": "2026-12-21",
+ "note": "Week 1. Google: 12 queries via paced same-origin fetch (~1/min), organic top 20 + local pack presence by string match. ChatGPT logged out: 2 answers, then a login wall, so only 2 measured. Perplexity/Gemini: not logged in, not measured. GBP still unverified as far as known.",
+ "scale": "3 = recommended first, 2 = named/listed, 1 = our page or profile cited as a source, 0 = absent, null = not measured",
+ "results": {
+  "1":  {"google_web": 0},
+  "2":  {"google_web": 0},
+  "3":  {"google_web": 0},
+  "5":  {"google_web": 0},
+  "6":  {"google_web": 0, "chatgpt": 0, "top": ["Alex Handyman Services", "TV Mount Hero", "TV Mount Squad", "Handytech Installation"], "insight": "ChatGPT logged out now shows a paid ad (TV Mount Master, from $55) above the answer."},
+  "7":  {"google_web": 0},
+  "9":  {"google_web": 0},
+  "10": {"google_web": 0},
+  "15": {"chatgpt": 0, "top": ["Elkin - Handyman Services", "NikSun's TV Mounting", "Rezero Painting and Handyman Service", "Vitali Handyman Services", "HandyTech Installation"]},
+  "17": {"google_web": 0},
+  "23": {"google_web": 2, "url": "https://doubledutycrew.com/areas/sunny-isles-beach/", "insight": "First non-brand appearance: the Sunny Isles city page, on the language angle."},
+  "25": {"google_web": 0},
+  "31": {"google_web": 0}
+ },
+ "gsc_web_7d": {"clicks": 1, "impressions": 28, "ctr": 0.036, "position": 2.7,
+  "top_pages": [["/", 1, 21], ["/areas/aventura/furniture-assembly/", 0, 8], ["/services/small-repairs/", 0, 7], ["/services/heavy-lifting/", 0, 7], ["/answers/close-condo-for-summer-checklist/", 0, 6], ["/answers/condo-building-rules-handyman/", 0, 6], ["/areas/hallandale-beach/", 0, 5], ["/areas/sunny-isles-beach/", 0, 5], ["/answers/mount-tv-concrete-wall-condo/", 0, 5], ["/services/home-setup/", 0, 4]]},
+ "gsc_ai": {"impressions": 0, "note": "The Search generative AI report is not in the property's menu yet: no AI Overview / AI Mode impressions recorded for the site."}
+}

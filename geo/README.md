@@ -14,8 +14,8 @@ Measured on 2026-12-15 (see `runs/2026-12-15.json`):
 
 ## The six levers
 
-1. **Entity consistency (NAP).** Exactly: `Double Duty Crew` · `(754) 231-0767` · Hallandale Beach, FL, service area 50 mi · https://doubledutycrew.com · category Handyman. Same on GBP, Bing Places, Apple Business Connect, Yelp, Nextdoor (fix Oakland Park), Facebook, Thumbtack, TaskRabbit, Angi. Every profile states: English/Russian/Ukrainian, $65/h one, $110/h two, TV from $149, concrete condo walls, condo towers.
-2. **Structured data.** `HomeAndConstructionBusiness` + `GeoCircle` 50 mi + `contactPoint.availableLanguage` + `knowsAbout`, `Service` per page, `FAQPage` + `HowTo` on answer pages, `sameAs` to every live profile (fill `SITE[...]_url` in `src/build.py`). `Review`/`AggregateRating` only from real reviews shown on the page.
+1. **Entity consistency (NAP).** Exactly: `Double Duty Crew` · `(754) 231-0767` · Hallandale Beach, FL, service area Miami-Dade, Broward and Palm Beach counties · https://doubledutycrew.com · category Handyman. Same on GBP, Bing Places, Apple Business Connect, Yelp, Nextdoor (fix Oakland Park), Facebook, Thumbtack, TaskRabbit, Angi. Every profile states: English/Russian/Ukrainian, flat prices per task (visit minimum, TV from $149, prices as in `SERVICES` in `src/build.py`), concrete condo walls, condo towers.
+2. **Structured data.** `HomeAndConstructionBusiness` + county `AdministrativeArea`s + `contactPoint.availableLanguage` + `knowsAbout`, `Service` per page, `FAQPage` + `HowTo` on answer pages, `sameAs` to every live profile (fill `SITE[...]_url` in `src/build.py`). `Review`/`AggregateRating` only from real reviews shown on the page.
 3. **Answer pages** (`src/geo.py` `ANSWERS`, `/answers/`): one real question per page, direct answer in the first 2 sentences, steps, date. Source of new questions: the queries we lose, client questions from leads, the 32-job KB.
 4. **City × service pages** (`/areas/<city>/<service>/`): only pairs people search. Each must carry a real city fact, not a template swap.
 5. **Citations and mentions.** Local directories, condo/PM partners (building vendor lists), honest Reddit/forum/Facebook-group answers from Oleg's own account, Russian-speaking community lists. Never fake reviews, never sock puppets.
@@ -26,10 +26,10 @@ Plus technical: `llms.txt`, AI crawlers allowed in `robots.txt`, IndexNow ping o
 ## Weekly loop (every Monday)
 
 1. **Measure.** Run the queries in `queries.json` through the built-in browser on Oleg's Mac, slowly:
-   - ChatGPT logged out: `https://chatgpt.com/?q=<query>&hints=search`, wait ~25 s, read `document.body.innerText`.
+   - ChatGPT logged out: `https://chatgpt.com/?q=<query>&hints=search`, wait ~40 s, read `document.querySelector('main').innerText` (or `p,li,h3` textContent when a login modal covers it). Since 2026-12-21 a logged-out browser gets only 1–2 answers, then a login wall; full coverage needs a logged-in ChatGPT session in the built-in browser.
    - Google: navigate one query at a time, ≥45 s apart (a burst of fetches gets HTTP 429 after ~10). Record organic top 20, local pack, AI Overview if shown.
    - Perplexity / Gemini: only if a logged-in session exists in that browser.
-   - Google Search Console, property https://doubledutycrew.com/ (Oleg's Google account in his Chrome or the built-in browser): Performance → the Search generative AI report (AI Overviews and AI Mode), last 7 days. Record clicks, impressions, CTR, and the top pages and queries in `gsc_ai` of the run file. Also record the regular Web search totals for comparison. Data is thin for a new site; after 2–3 weeks use it to decide which `/answers/` or `/areas/` pages to expand.
+   - Google Search Console, property https://doubledutycrew.com/ (Oleg's Google account, signed in in the built-in browser): Performance (web) totals and top pages, plus the Search generative AI report (AI Overviews and AI Mode), last 7 days. That report shows impressions only and appears in the menu only once the site has AI impressions. Record impressions, and the top pages and queries in `gsc_ai` of the run file. Also record the regular Web search totals for comparison. Data is thin for a new site; after 2–3 weeks use it to decide which `/answers/` or `/areas/` pages to expand.
    Save `runs/YYYY-MM-DD.json` in the same format and run `python3 geo/score.py geo/runs/<file>`.
 2. **Pick the top 3 gaps** (service and city queries first, then language, then conversational).
 3. **Ship site fixes** for gaps the site can close: a new answer page, a better first paragraph, a city × service pair, schema, sameAs. One PR, rebuilt `docs/`, rules checked (below).
