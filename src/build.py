@@ -105,14 +105,14 @@ SERVICES = [
         "en": {
             "name": "Furniture assembly",
             "short": "IKEA, Wayfair, Amazon: beds, wardrobes, desks, cribs, patio sets.",
-            "answer": f"Furniture assembly in {SITE['base_city']} and nearby has a flat price per piece: bed frame up to queen $109 (king $189), dresser from $129, desk or table $99, nightstand $59, IKEA PAX $169 per section. The visit minimum is ${VM}, and you get the total before we come.",
+            "answer": f"Furniture assembly in {SITE['base_city']} and nearby has a flat price per piece: bed frame up to queen $109 (king $189), dresser from $129, desk or table $99, nightstand $59, IKEA PAX $169 per section. Three or four pieces in one visit: 5% off the assembly; five or more: 10% off. The visit minimum is ${VM}, and you get the total before we come.",
             "do": ["IKEA, Wayfair, Amazon, West Elm and similar flat-pack furniture", "Beds, wardrobes, dressers, desks, bookcases, cribs", "Wall anchoring of tall furniture (tip-over safety)", "Patio and balcony furniture", "Packaging broken down and taken to your building's trash room"],
             "faq": [("Do I need to be home?", "Someone has to let us in and check the result. You don't need to watch us work."), ("Do you bring tools?", "Yes. Drills, bits, anchors and levels come with us. You only provide the furniture.")],
         },
         "ru": {
             "name": "Сборка мебели",
             "short": "IKEA, Wayfair, Amazon: кровати, шкафы, столы, детские кроватки, мебель для балкона.",
-            "answer": f"Сборка мебели в {SITE['base_city']} и рядом — фиксированная цена за предмет: каркас кровати до queen $109 (king $189), комод от $129, стол $99, тумбочка $59, шкаф IKEA PAX $169 за секцию. Минимальный выезд ${VM}, итог называем до приезда.",
+            "answer": f"Сборка мебели в {SITE['base_city']} и рядом — фиксированная цена за предмет: каркас кровати до queen $109 (king $189), комод от $129, стол $99, тумбочка $59, шкаф IKEA PAX $169 за секцию. Три-четыре предмета за один выезд: скидка 5% на сборку, от пяти предметов 10%. Минимальный выезд ${VM}, итог называем до приезда.",
             "do": ["Мебель IKEA, Wayfair, Amazon, West Elm и похожая", "Кровати, шкафы, комоды, столы, стеллажи, кроватки", "Крепление высокой мебели к стене от опрокидывания", "Мебель для патио и балкона", "Упаковку разбираем и относим в мусорную комнату здания"],
             "faq": [("Нужно ли быть дома?", "Кто-то должен открыть дверь и принять работу. Стоять рядом не нужно."), ("Инструмент ваш?", "Да, всё привозим с собой. От вас только мебель.")],
         },
@@ -948,8 +948,8 @@ LANDINGS = {
             "calc_h": "Build your price", "calc_p": "Set how many of each. This is the price you pay, set before we come.",
             "items_h": "What needs assembling",
             "items": {"bed": "Bed frame, up to queen", "kingbed": "King bed frame", "dresser": "Dresser, up to 4 drawers", "dresser5": "Dresser, 5-6 drawers", "dresser7": "Dresser, 7 or more drawers", "nightstand": "Nightstand", "desk": "Desk or table", "pax": "IKEA PAX wardrobe, per section", "crib": "Crib", "outdoor": "Outdoor set", "antitip": "Anchor a tall piece to the wall"},
-            "total": "Your price", "send": "Send me this price", "msg": "Furniture assembly from the price builder:",
-            "note": "The visit minimum is $129. Evenings and Sundays add $30. Something not on the list? Send a photo or a link and we text a flat price.",
+            "total": "Your price", "send": "Send me this price", "msg": "Furniture assembly from the price builder:", "volume": "Assembly {sum}, volume discount {pct}%: −{off}",
+            "note": "Three or four pieces in one visit: 5% off the assembly; five or more: 10% off. The visit minimum is $129. Evenings and Sundays add $30. Something not on the list? Send a photo or a link and we text a flat price.",
             "photos_h": "A real job, not a stock photo",
             "caps": ("Glass end tables assembled in a Delray Beach rental, December 2026.", "One of two nightstands from the same visit, drawers aligned."),
             "steps_h": "How it goes", "steps": [("Send the list", "Builder above, or photos and links by text. We confirm the price and a time window."), ("We come as two", "Tools, bits and anchors come with us. Boxes are broken down and taken to the trash room."), ("You check, then pay", "Zelle, card or cash after you have opened every drawer and door.")],
@@ -961,8 +961,8 @@ LANDINGS = {
             "calc_h": "Соберите свою цену", "calc_p": "Укажите, сколько чего. Это цена, которую вы платите. Она известна до нашего приезда.",
             "items_h": "Что собрать",
             "items": {"bed": "Каркас кровати до queen", "kingbed": "Каркас кровати king", "dresser": "Комод до 4 ящиков", "dresser5": "Комод, 5–6 ящиков", "dresser7": "Комод от 7 ящиков", "nightstand": "Тумбочка", "desk": "Стол", "pax": "Шкаф IKEA PAX, за секцию", "crib": "Детская кроватка", "outdoor": "Комплект уличной мебели", "antitip": "Закрепить высокий предмет к стене"},
-            "total": "Ваша цена", "send": "Отправить эту цену", "msg": "Сборка мебели, расчёт с сайта:",
-            "note": "Минимальный выезд $129. Вечером и в воскресенье +$30. Чего-то нет в списке? Пришлите фото или ссылку, назовём фиксированную цену.",
+            "total": "Ваша цена", "send": "Отправить эту цену", "msg": "Сборка мебели, расчёт с сайта:", "volume": "Сборка {sum}, скидка за объём {pct}%: −{off}",
+            "note": "Три-четыре предмета за один выезд: скидка 5% на сборку, от пяти предметов 10%. Минимальный выезд $129. Вечером и в воскресенье +$30. Чего-то нет в списке? Пришлите фото или ссылку, назовём фиксированную цену.",
             "photos_h": "Наша работа, а не картинка из интернета",
             "caps": ("Стеклянные столики, собранные в доме под аренду в Делрей-Бич, декабрь 2026.", "Одна из двух тумбочек с того же визита, ящики выставлены ровно."),
             "steps_h": "Как это проходит", "steps": [("Пришлите список", "Расчёт выше или фото и ссылки в сообщении. Подтвердим цену и окно времени."), ("Приезжаем вдвоём", "Инструмент и крепёж привозим с собой. Коробки разбираем и относим в мусорную комнату."), ("Проверили и оплатили", "Zelle, карта или наличные, когда вы открыли каждый ящик и дверцу.")],
@@ -974,8 +974,8 @@ LANDINGS = {
             "calc_h": "Складіть свою ціну", "calc_p": "Вкажіть, скільки чого. Це ціна, яку ви платите. Вона відома до нашого приїзду.",
             "items_h": "Що зібрати",
             "items": {"bed": "Каркас ліжка до queen", "kingbed": "Каркас ліжка king", "dresser": "Комод до 4 шухляд", "dresser5": "Комод, 5–6 шухляд", "dresser7": "Комод від 7 шухляд", "nightstand": "Тумбочка", "desk": "Стіл", "pax": "Шафа IKEA PAX, за секцію", "crib": "Дитяче ліжечко", "outdoor": "Комплект вуличних меблів", "antitip": "Закріпити високий предмет до стіни"},
-            "total": "Ваша ціна", "send": "Надіслати цю ціну", "msg": "Збирання меблів, розрахунок із сайту:",
-            "note": "Мінімальний виїзд $129. Увечері та в неділю +$30. Чогось немає у списку? Надішліть фото або посилання, назвемо фіксовану ціну.",
+            "total": "Ваша ціна", "send": "Надіслати цю ціну", "msg": "Збирання меблів, розрахунок із сайту:", "volume": "Збирання {sum}, знижка за обсяг {pct}%: −{off}",
+            "note": "Три-чотири предмети за один виїзд: знижка 5% на збирання, від п’яти предметів 10%. Мінімальний виїзд $129. Увечері та в неділю +$30. Чогось немає у списку? Надішліть фото або посилання, назвемо фіксовану ціну.",
             "photos_h": "Наша робота, а не картинка з інтернету",
             "caps": ("Скляні столики, зібрані в орендному будинку в Делрей-Біч, грудень 2026.", "Одна з двох тумбочок із того самого візиту, шухляди виставлені рівно."),
             "steps_h": "Як це відбувається", "steps": [("Надішліть список", "Розрахунок вище або фото й посилання в повідомленні. Підтвердимо ціну й вікно часу."), ("Приїжджаємо вдвох", "Інструмент і кріплення привозимо з собою. Коробки розбираємо й відносимо до сміттєвої кімнати."), ("Перевірили й оплатили", "Zelle, картка або готівка, коли ви відкрили кожну шухляду й дверцята.")],
@@ -987,8 +987,8 @@ LANDINGS = {
             "calc_h": "Arme su precio", "calc_p": "Indique cuántos de cada uno. Este es el precio que paga, definido antes de que lleguemos.",
             "items_h": "Qué hay que armar",
             "items": {"bed": "Base de cama, hasta queen", "kingbed": "Base de cama king", "dresser": "Cómoda de hasta 4 cajones", "dresser5": "Cómoda de 5 a 6 cajones", "dresser7": "Cómoda de 7 cajones o más", "nightstand": "Mesa de noche", "desk": "Escritorio o mesa", "pax": "Clóset IKEA PAX, por sección", "crib": "Cuna", "outdoor": "Juego de exterior", "antitip": "Anclar un mueble alto a la pared"},
-            "total": "Su precio", "send": "Enviarme este precio", "msg": "Armado de muebles, cálculo del sitio:",
-            "note": "La visita mínima es de $129. Noches y domingos, $30 más. ¿Algo que no está en la lista? Envíe una foto o un enlace y le damos un precio fijo.",
+            "total": "Su precio", "send": "Enviarme este precio", "msg": "Armado de muebles, cálculo del sitio:", "volume": "Armado {sum}, descuento por volumen {pct}%: −{off}",
+            "note": "Tres o cuatro piezas en una visita: 5% de descuento en el armado; cinco o más: 10%. La visita mínima es de $129. Noches y domingos, $30 más. ¿Algo que no está en la lista? Envíe una foto o un enlace y le damos un precio fijo.",
             "photos_h": "Un trabajo real, no una foto de catálogo",
             "caps": ("Mesas de vidrio armadas en una casa de alquiler en Delray Beach, diciembre de 2026.", "Una de dos mesas de noche de la misma visita, con los cajones alineados."),
             "steps_h": "Cómo funciona", "steps": [("Envíe la lista", "El cálculo de arriba, o fotos y enlaces por mensaje. Confirmamos el precio y el horario."), ("Vamos los dos", "Llevamos herramientas y anclajes. Desarmamos las cajas y las llevamos al cuarto de basura."), ("Revisa y luego paga", "Zelle, tarjeta o efectivo cuando ya abrió cada cajón y puerta.")],
@@ -1097,7 +1097,7 @@ def landing(t, s, c, L):
     else:
         rows = "".join(
             f'<label class="opt qty"><span>{escape(L["items"][k])}</span><b>${pr}</b>'
-            f'<input type="number" inputmode="numeric" min="0" max="20" value="{1 if k == "bed" else 0}" data-u="{pr}" data-label="{escape(L["items"][k])}" aria-label="{escape(L["items"][k])}"></label>'
+            f'<input type="number" inputmode="numeric" min="0" max="20" value="{1 if k == "bed" else 0}" data-u="{pr}"{"" if k == "antitip" else ' data-piece="one"' if k == "pax" else ' data-piece="n"'} data-label="{escape(L["items"][k])}" aria-label="{escape(L["items"][k])}"></label>'
             for k, pr in FURN_P)
         fields = f"<fieldset><legend>{escape(L['items_h'])}</legend>{rows}</fieldset>"
         start, floor = VM, VM
@@ -1114,8 +1114,9 @@ def landing(t, s, c, L):
 </div></section>
 <section class="sec" id="calc"><div class="wrap narrow">
   <h2>{escape(L['calc_h'])}</h2><p>{escape(L['calc_p'])}</p>
-  <form class="calc" data-calc data-off="{P['second_off']}" data-msg="{escape(L['msg'])}" data-total-label="{escape(L['total'])}" data-service="{escape(c['name'])}" data-min="{floor}">
+  <form class="calc" data-calc data-off="{P['second_off']}" data-msg="{escape(L['msg'])}" data-total-label="{escape(L['total'])}" data-service="{escape(c['name'])}" data-min="{floor}"{f' data-volume="{escape(L["volume"])}"' if L.get("volume") else ""}>
     {fields}
+    {'<p class="hint" data-volume hidden></p>' if L.get("volume") else ""}
     <div class="calc-total"><span>{escape(L['total'])}</span><output data-total>${start}</output></div>
     <button class="btn btn-accent btn-wide" type="submit">{escape(L['send'])}</button>
     <p class="hint">{escape(L['note'])}</p>

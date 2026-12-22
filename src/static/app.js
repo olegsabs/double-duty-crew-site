@@ -249,7 +249,7 @@
   if (calc) {
     var outEl = calc.querySelector('[data-total]');
     function sum() {
-      var total = 0, core = 0, parts = [];
+      var total = 0, core = 0, parts = [], pieces = 0, assembly = 0;
       calc.querySelectorAll('input[data-p]:checked').forEach(function (i) {
         var n = +i.dataset.p; total += n; if (i.hasAttribute('data-core')) core += n;
         if (n || i.name === 'size' || i.name === 'wall') parts.push(i.dataset.label);
@@ -257,7 +257,16 @@
       calc.querySelectorAll('input[data-u]').forEach(function (i) {
         var q = Math.max(0, Math.min(20, parseInt(i.value, 10) || 0));
         if (q) { total += q * (+i.dataset.u); parts.push(i.dataset.label + ' x ' + q); }
+        // Furniture volume discount counts pieces; a wardrobe is one piece however many sections.
+        if (q && i.dataset.piece) { pieces += i.dataset.piece === 'one' ? 1 : q; assembly += q * (+i.dataset.u); }
       });
+      var rate = pieces >= 5 ? 10 : pieces >= 3 ? 5 : 0, off = Math.round(assembly * rate / 100);
+      var offEl = calc.querySelector('[data-volume]');
+      if (offEl) {
+        var line = off ? calc.dataset.volume.replace('{sum}', '$' + assembly).replace('{pct}', rate).replace('{off}', '$' + off) : '';
+        offEl.hidden = !off; offEl.textContent = line;
+        if (off) { total -= off; parts.push(line); }
+      }
       var floor = +calc.dataset.min || 0;
       if (total && total < floor) total = floor;
       var second = calc.querySelector('[data-second]');

@@ -337,15 +337,15 @@ CS_T = {
     "furniture-assembly": {
         "en": {"h1": "Furniture assembly in {c}", "title": "Furniture assembly in {c}, FL — IKEA, Wayfair, flat prices | Double Duty Crew",
                "lead": "Furniture assembly in {c} has a flat price per piece: bed frame up to queen $109 (king $189), dresser from $129, desk $99, IKEA PAX $169 per section, visit minimum $129. We assemble IKEA, Wayfair, Amazon, beds, wardrobes, cribs and patio sets. We are based in Hallandale Beach, {d}.",
-               "q1": "How much is furniture assembly in {c}?", "a1": "Flat price per piece: bed frame up to queen $109 (king $189), dresser from $129, desk or table $99, nightstand $59, PAX $169 per section. The visit minimum is $129.",
+               "q1": "How much is furniture assembly in {c}?", "a1": "Flat price per piece: bed frame up to queen $109 (king $189), dresser from $129, desk or table $99, nightstand $59, PAX $169 per section. Three or four pieces in one visit: 5% off the assembly; five or more: 10% off. The visit minimum is $129.",
                "q2": "Do you take the boxes away?", "a2": "Yes. Packaging is broken down and taken to your building's trash room or curb."},
         "ru": {"h1": "Сборка мебели в {c}", "title": "Сборка мебели в {c}, FL — IKEA, Wayfair, цена за предмет | Double Duty Crew",
                "lead": "Сборка мебели в {c} — фиксированная цена за предмет: каркас кровати до queen $109 (king $189), комод от $129, стол $99, IKEA PAX $169 за секцию, минимальный выезд $129. Собираем IKEA, Wayfair, Amazon, кровати, шкафы, кроватки, мебель для балкона. Наша база в Hallandale Beach, {d}.",
-               "q1": "Сколько стоит сборка мебели в {c}?", "a1": "Фиксированная цена за предмет: каркас кровати до queen $109 (king $189), комод от $129, стол $99, тумбочка $59, PAX $169 за секцию. Минимальный выезд $129.",
+               "q1": "Сколько стоит сборка мебели в {c}?", "a1": "Фиксированная цена за предмет: каркас кровати до queen $109 (king $189), комод от $129, стол $99, тумбочка $59, PAX $169 за секцию. Три-четыре предмета за один выезд: скидка 5% на сборку, от пяти предметов 10%. Минимальный выезд $129.",
                "q2": "Коробки заберёте?", "a2": "Да. Упаковку разбираем и относим в мусорную комнату здания или к обочине."},
         "uk": {"h1": "Збирання меблів у {c}", "title": "Збирання меблів у {c}, FL — IKEA, Wayfair, ціна за предмет | Double Duty Crew",
                "lead": "Збирання меблів у {c} — фіксована ціна за предмет: каркас ліжка до queen $109 (king $189), комод від $129, стіл $99, IKEA PAX $169 за секцію, мінімальний виїзд $129. Збираємо IKEA, Wayfair, Amazon, ліжка, шафи, ліжечка, меблі для балкона. Наша база в Hallandale Beach, {d}.",
-               "q1": "Скільки коштує збирання меблів у {c}?", "a1": "Фіксована ціна за предмет: каркас ліжка до queen $109 (king $189), комод від $129, стіл $99, тумбочка $59, PAX $169 за секцію. Мінімальний виїзд $129.",
+               "q1": "Скільки коштує збирання меблів у {c}?", "a1": "Фіксована ціна за предмет: каркас ліжка до queen $109 (king $189), комод від $129, стіл $99, тумбочка $59, PAX $169 за секцію. Три-чотири предмети за один виїзд: знижка 5% на збирання, від п’яти предметів 10%. Мінімальний виїзд $129.",
                "q2": "Коробки заберете?", "a2": "Так. Пакування розбираємо і відносимо до сміттєвої кімнати будівлі або до узбіччя."},
     },
 }
@@ -449,7 +449,7 @@ CS_T["tv-mounting"]["es"] = {"h1": "Montaje de TV en {c}", "title": "Montaje de 
     "q2": "¿Pueden perforar las paredes de concreto de los condominios de {c}?", "a2": "Sí. Traemos rotomartillo y anclajes para concreto según el peso del TV, y revisamos cables y tuberías antes de perforar."}
 CS_T["furniture-assembly"]["es"] = {"h1": "Armado de muebles en {c}", "title": "Armado de muebles en {c}, FL — IKEA, Wayfair, precio fijo | Double Duty Crew",
     "lead": "El armado de muebles en {c} tiene precio fijo por pieza: base de cama hasta queen $109 (king $189), cómoda desde $129, escritorio $99, IKEA PAX $169 por sección, visita mínima de $129. Armamos IKEA, Wayfair, Amazon, camas, clósets, cunas y muebles de patio. Nuestra base está en Hallandale Beach, {d}.",
-    "q1": "¿Cuánto cuesta armar muebles en {c}?", "a1": "Precio fijo por pieza: base de cama hasta queen $109 (king $189), cómoda desde $129, escritorio o mesa $99, mesa de noche $59, PAX $169 por sección. La visita mínima es de $129.",
+    "q1": "¿Cuánto cuesta armar muebles en {c}?", "a1": "Precio fijo por pieza: base de cama hasta queen $109 (king $189), cómoda desde $129, escritorio o mesa $99, mesa de noche $59, PAX $169 por sección. Tres o cuatro piezas en una visita: 5% de descuento en el armado; cinco o más: 10%. La visita mínima es de $129.",
     "q2": "¿Se llevan las cajas?", "a2": "Sí. Desarmamos el embalaje y lo llevamos al cuarto de basura del edificio o a la acera."}
 for _slug, _d in {"sunny-isles-beach": "a unos 10 minutos", "bal-harbour": "a unos 15 minutos", "aventura": "la ciudad vecina",
                   "golden-beach": "a unos 5 minutos", "hallandale-beach": "aquí mismo"}.items():
