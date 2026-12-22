@@ -454,3 +454,10 @@ CS_T["furniture-assembly"]["es"] = {"h1": "Armado de muebles en {c}", "title": "
 for _slug, _d in {"sunny-isles-beach": "a unos 10 minutos", "bal-harbour": "a unos 15 minutos", "aventura": "la ciudad vecina",
                   "golden-beach": "a unos 5 minutos", "hallandale-beach": "aquí mismo"}.items():
     DIST[_slug]["es"] = _d
+
+# ---- Batch 2 (2026-12-22): more answers and city pages; files geo_answers2.py, geo_areas.py ----
+from geo_answers2 import ANSWERS2  # noqa: E402
+from geo_areas import EXTRA_DIST  # noqa: E402
+
+ANSWERS += ANSWERS2
+DIST.update(EXTRA_DIST)

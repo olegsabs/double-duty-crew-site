@@ -1237,11 +1237,11 @@ AREAS = [
 ]
 AREA_T = {
     "en": {"h1": "Handyman in {c}", "title": "Handyman in {c}, FL: TV mounting, furniture assembly, condo setup", "why": "What we usually do in {c}", "svc": "Services and prices in {c}", "all": "All areas",
-           "q1": "How much does a handyman cost in {c}?", "q2": "How fast can you come to {c}?", "a2": "Often the same or next day. Text us a photo of the job and we reply with a price and the nearest slot."},
+           "q1": "How much does a handyman cost in {c}?", "q2": "How fast can you come to {c}?", "a2_far": "We come to {c} on route days, when we already work nearby, usually within a few days. An order of $600 or more opens its own day there. Text us a photo and we name the nearest date.", "a2": "Often the same or next day. Text us a photo of the job and we reply with a price and the nearest slot."},
     "ru": {"h1": "Мастер на час в {c}", "title": "Мастер на час в {c}, FL: монтаж ТВ, сборка мебели, подготовка кондо", "why": "Что мы обычно делаем в {c}", "svc": "Услуги и цены в {c}", "all": "Все районы",
-           "q1": "Сколько стоит мастер на час в {c}?", "q2": "Как быстро приедете в {c}?", "a2": "Часто в тот же или на следующий день. Пришлите фото задачи, ответим ценой и ближайшим окном."},
+           "q1": "Сколько стоит мастер на час в {c}?", "q2": "Как быстро приедете в {c}?", "a2_far": "В {c} приезжаем в дни маршрута, когда уже работаем рядом, обычно в течение нескольких дней. Заказ от $600 открывает отдельный день там. Пришлите фото задачи, назовём ближайшую дату.", "a2": "Часто в тот же или на следующий день. Пришлите фото задачи, ответим ценой и ближайшим окном."},
     "uk": {"h1": "Майстер на годину в {c}", "title": "Майстер на годину в {c}, FL: монтаж ТВ, збирання меблів, підготовка кондо", "why": "Що ми зазвичай робимо в {c}", "svc": "Послуги та ціни в {c}", "all": "Усі райони",
-           "q1": "Скільки коштує майстер на годину в {c}?", "q2": "Як швидко приїдете в {c}?", "a2": "Часто того ж або наступного дня. Надішліть фото завдання, відповімо ціною і найближчим вікном."},
+           "q1": "Скільки коштує майстер на годину в {c}?", "q2": "Як швидко приїдете в {c}?", "a2_far": "У {c} приїжджаємо в дні маршруту, коли вже працюємо поруч, зазвичай протягом кількох днів. Замовлення від $600 відкриває окремий день там. Надішліть фото завдання, назвемо найближчу дату.", "a2": "Часто того ж або наступного дня. Надішліть фото завдання, відповімо ціною і найближчим вікном."},
 }
 AREAS_ES = {
     "sunny-isles-beach": {"lead": "Sunny Isles Beach es una hilera de torres frente al mar a lo largo de Collins Avenue, con muchos dueños que viven aquí solo parte del año. Estamos a pocos minutos al norte, en Hallandale Beach.",
@@ -1258,7 +1258,9 @@ AREAS_ES = {
 for _a in AREAS:
     _a["es"] = AREAS_ES[_a["slug"]]
 AREA_T["es"] = {"h1": "Handyman en {c}", "title": "Handyman en {c}, FL: montaje de TV, armado de muebles, preparación de condominios", "why": "Lo que solemos hacer en {c}", "svc": "Servicios y precios en {c}", "all": "Todas las zonas",
-                "q1": "¿Cuánto cuesta un handyman en {c}?", "q2": "¿Qué tan rápido pueden venir a {c}?", "a2": "A menudo el mismo día o al siguiente. Envíenos una foto del trabajo y le respondemos con precio y el horario más cercano."}
+                "q1": "¿Cuánto cuesta un handyman en {c}?", "q2": "¿Qué tan rápido pueden venir a {c}?", "a2_far": "Vamos a {c} en días de ruta, cuando ya trabajamos cerca, normalmente en pocos días. Un pedido de $600 o más abre su propio día allí. Envíenos una foto y le decimos la fecha más cercana.", "a2": "A menudo el mismo día o al siguiente. Envíenos una foto del trabajo y le respondemos con precio y el horario más cercano."}
+from geo_areas import EXTRA_AREAS, FAR_AREAS  # noqa: E402  (GEO loop: more city pages)
+AREAS += EXTRA_AREAS
 AREA_SLUG = {a["city"]: a["slug"] for a in AREAS}
 
 
@@ -1269,13 +1271,16 @@ def area_url(lang, slug):
 def area_extra(lang, a):
     """Links from a city page to its city x service pages (GEO). Defined late: uses geo helpers."""
     items = [(G.CS_T[sv][lang]["h1"].format(c=a["city"]), cs_url(lang, a["slug"], sv)) for sv in G.CITY_SERVICES]
-    return f'<section class="sec"><div class="wrap narrow">{link_list(items)}</div></section>'
+    others = [(AREA_T[lang]["h1"].format(c=o["city"]), area_url(lang, o["slug"])) for o in AREAS if o is not a]
+    return (f'<section class="sec"><div class="wrap narrow">{link_list(items)}'
+            f'<h2>{escape(AREA_T[lang]["all"])}</h2>{link_list(others)}</div></section>')
 
 
 def area_page(lang, a):
     t, at, c, city = T[lang], AREA_T[lang], a[lang], a["city"]
     path, paths = area_url(lang, a["slug"]), {l: area_url(l, a["slug"]) for l in LANGS}
-    faq = [(at["q1"].format(c=city), T[lang]["faq"][0][1]), (at["q2"].format(c=city), at["a2"])]
+    a2 = at["a2_far"].format(c=city) if a["slug"] in FAR_AREAS else at["a2"]
+    faq = [(at["q1"].format(c=city), T[lang]["faq"][0][1]), (at["q2"].format(c=city), a2)]
     pts = "".join(f"<li>{escape(x)}</li>" for x in c["pts"])
     cards = "".join(f'<a class="card" href="{svc_url(lang, s["slug"])}">{icon(s["icon"])}<h3>{escape(s[lang]["name"])}</h3><p>{escape(s[lang]["short"])}</p><p class="price">{price_label(s, t)}</p></a>' for s in SERVICES)
     svc_ld = {"@context": "https://schema.org", "@type": "Service", "name": at["h1"].format(c=city), "description": c["lead"],
