@@ -259,9 +259,9 @@ const locales = {
     "Mesa de noche"
   ],
   "task.dresser": [
-    "Комод",
-    "Комод",
-    "Cómoda"
+    "Комод до 4 ящиков",
+    "Комод до 4 шухляд",
+    "Cómoda de hasta 4 cajones"
   ],
   "task.crib": [
     "Детская кроватка",

@@ -105,14 +105,14 @@ SERVICES = [
         "en": {
             "name": "Furniture assembly",
             "short": "IKEA, Wayfair, Amazon: beds, wardrobes, desks, cribs, patio sets.",
-            "answer": f"Furniture assembly in {SITE['base_city']} and nearby has a flat price per piece: bed frame $109, dresser $99, desk or table $99, nightstand $59, IKEA PAX $169 per section. The visit minimum is ${VM}, and you get the total before we come.",
+            "answer": f"Furniture assembly in {SITE['base_city']} and nearby has a flat price per piece: bed frame up to queen $109 (king $189), dresser from $129, desk or table $99, nightstand $59, IKEA PAX $169 per section. The visit minimum is ${VM}, and you get the total before we come.",
             "do": ["IKEA, Wayfair, Amazon, West Elm and similar flat-pack furniture", "Beds, wardrobes, dressers, desks, bookcases, cribs", "Wall anchoring of tall furniture (tip-over safety)", "Patio and balcony furniture", "Packaging broken down and taken to your building's trash room"],
             "faq": [("Do I need to be home?", "Someone has to let us in and check the result. You don't need to watch us work."), ("Do you bring tools?", "Yes. Drills, bits, anchors and levels come with us. You only provide the furniture.")],
         },
         "ru": {
             "name": "Сборка мебели",
             "short": "IKEA, Wayfair, Amazon: кровати, шкафы, столы, детские кроватки, мебель для балкона.",
-            "answer": f"Сборка мебели в {SITE['base_city']} и рядом — фиксированная цена за предмет: каркас кровати $109, комод $99, стол $99, тумбочка $59, шкаф IKEA PAX $169 за секцию. Минимальный выезд ${VM}, итог называем до приезда.",
+            "answer": f"Сборка мебели в {SITE['base_city']} и рядом — фиксированная цена за предмет: каркас кровати до queen $109 (king $189), комод от $129, стол $99, тумбочка $59, шкаф IKEA PAX $169 за секцию. Минимальный выезд ${VM}, итог называем до приезда.",
             "do": ["Мебель IKEA, Wayfair, Amazon, West Elm и похожая", "Кровати, шкафы, комоды, столы, стеллажи, кроватки", "Крепление высокой мебели к стене от опрокидывания", "Мебель для патио и балкона", "Упаковку разбираем и относим в мусорную комнату здания"],
             "faq": [("Нужно ли быть дома?", "Кто-то должен открыть дверь и принять работу. Стоять рядом не нужно."), ("Инструмент ваш?", "Да, всё привозим с собой. От вас только мебель.")],
         },
@@ -246,7 +246,7 @@ T = {
         "dont": ["Electrical or plumbing work", "Jobs over $2,500, structural work or anything that needs a permit", "We are a handyman service, not a contractor"],
         "faq_h": "Questions",
         "faq": [
-            ("How much does a handyman cost in Hallandale Beach?", f"Each task has a flat price and the visit minimum is ${VM}. TV mounting is $149 for a TV up to 65 inches, a bed frame is $109, the first small fix is $79. Three or more different tasks in one visit get 10% off, up to $60."),
+            ("How much does a handyman cost in Hallandale Beach?", f"Each task has a flat price and the visit minimum is ${VM}. TV mounting is $149 for a TV up to 65 inches, a bed frame up to queen is $109, the first small fix is $79. Three or more different tasks in one visit get 10% off, up to $60."),
             ("Do you speak Russian or Ukrainian?", "Yes. English, Russian and Ukrainian."),
             ("How fast can you come?", "Often the same or next day. Text us and we'll give you the nearest slot."),
             ("Which areas do you cover?", "Bal Harbour, Sunny Isles Beach, Golden Beach, Aventura, Hallandale Beach, Hollywood and the rest of Southeast Florida: all of Miami-Dade, Broward and Palm Beach counties."),
@@ -306,7 +306,7 @@ T = {
         "dont": ["Электрика и сантехника", "Работы дороже $2,500, несущие конструкции и всё, что требует разрешения", "Мы сервис мастеров на час, а не подрядчик"],
         "faq_h": "Вопросы",
         "faq": [
-            ("Сколько стоит мастер на час в Hallandale Beach?", f"У каждой работы фиксированная цена, минимальный выезд ${VM}. Монтаж ТВ до 65 дюймов $149, сборка каркаса кровати $109, первая мелкая починка $79. Три и больше разных работ за один приезд: скидка 10%, до $60."),
+            ("Сколько стоит мастер на час в Hallandale Beach?", f"У каждой работы фиксированная цена, минимальный выезд ${VM}. Монтаж ТВ до 65 дюймов $149, сборка каркаса кровати до queen $109, первая мелкая починка $79. Три и больше разных работ за один приезд: скидка 10%, до $60."),
             ("Говорите по-русски?", "Да, по-русски, по-украински и по-английски."),
             ("Как быстро приедете?", "Часто в тот же или на следующий день. Напишите — назовём ближайшее окно."),
             ("Какие районы?", "Bal Harbour, Sunny Isles Beach, Golden Beach, Aventura, Hallandale Beach, Hollywood и вся остальная юго-восточная Флорида: округа Miami-Dade, Broward и Palm Beach."),
@@ -869,7 +869,7 @@ def home_v2(lang):
 
     # Prices live in the template as numbers; they must be the menu's. A menu change fails the build here.
     fp = dict(FURN_P)
-    menu = {"tv": TV_P["base"], "cover": TV_P["cord"], "sound": TV_P["soundbar"], "bed": fp["bed"], "night": fp["nightstand"],
+    menu = {"tv": TV_P["base"], "cover": TV_P["cord"], "sound": TV_P["soundbar"], "bed": fp["kingbed"], "night": fp["nightstand"],
             "dresser": fp["dresser"], "crib": fp["crib"], "anchor": fp["antitip"]}
     for key, price in menu.items():
         found = set(re.findall(rf'data-(?:key|task)="{key}" data-[pu]="(\d+)"', body))
@@ -939,7 +939,7 @@ def home_v2(lang):
 
 
 TV_P = {"base": 149, "big": 199, "hard": 50, "motion": 40, "soundbar": 59, "cord": 59, "takedown": 49, "second_off": 20, "late": 30}
-FURN_P = [("bed", 109), ("dresser", 99), ("nightstand", 59), ("desk", 99), ("pax", 169), ("crib", 109), ("outdoor", 159), ("antitip", 25)]
+FURN_P = [("bed", 109), ("kingbed", 189), ("dresser", 129), ("dresser5", 159), ("dresser7", 189), ("nightstand", 59), ("desk", 99), ("pax", 169), ("crib", 109), ("outdoor", 159), ("antitip", 25)]
 LANDINGS = {
     "furniture-assembly": {
         "photos": ("end-tables", "nightstand"),
@@ -947,7 +947,7 @@ LANDINGS = {
             "h1": "Furniture assembled, flat price per piece",
             "calc_h": "Build your price", "calc_p": "Set how many of each. This is the price you pay, set before we come.",
             "items_h": "What needs assembling",
-            "items": {"bed": "Bed frame", "dresser": "Dresser", "nightstand": "Nightstand", "desk": "Desk or table", "pax": "IKEA PAX wardrobe, per section", "crib": "Crib", "outdoor": "Outdoor set", "antitip": "Anchor a tall piece to the wall"},
+            "items": {"bed": "Bed frame, up to queen", "kingbed": "King bed frame", "dresser": "Dresser, up to 4 drawers", "dresser5": "Dresser, 5-6 drawers", "dresser7": "Dresser, 7 or more drawers", "nightstand": "Nightstand", "desk": "Desk or table", "pax": "IKEA PAX wardrobe, per section", "crib": "Crib", "outdoor": "Outdoor set", "antitip": "Anchor a tall piece to the wall"},
             "total": "Your price", "send": "Send me this price", "msg": "Furniture assembly from the price builder:",
             "note": "The visit minimum is $129. Evenings and Sundays add $30. Something not on the list? Send a photo or a link and we text a flat price.",
             "photos_h": "A real job, not a stock photo",
@@ -960,7 +960,7 @@ LANDINGS = {
             "h1": "Сборка мебели, цена за предмет известна заранее",
             "calc_h": "Соберите свою цену", "calc_p": "Укажите, сколько чего. Это цена, которую вы платите. Она известна до нашего приезда.",
             "items_h": "Что собрать",
-            "items": {"bed": "Каркас кровати", "dresser": "Комод", "nightstand": "Тумбочка", "desk": "Стол", "pax": "Шкаф IKEA PAX, за секцию", "crib": "Детская кроватка", "outdoor": "Комплект уличной мебели", "antitip": "Закрепить высокий предмет к стене"},
+            "items": {"bed": "Каркас кровати до queen", "kingbed": "Каркас кровати king", "dresser": "Комод до 4 ящиков", "dresser5": "Комод, 5–6 ящиков", "dresser7": "Комод от 7 ящиков", "nightstand": "Тумбочка", "desk": "Стол", "pax": "Шкаф IKEA PAX, за секцию", "crib": "Детская кроватка", "outdoor": "Комплект уличной мебели", "antitip": "Закрепить высокий предмет к стене"},
             "total": "Ваша цена", "send": "Отправить эту цену", "msg": "Сборка мебели, расчёт с сайта:",
             "note": "Минимальный выезд $129. Вечером и в воскресенье +$30. Чего-то нет в списке? Пришлите фото или ссылку, назовём фиксированную цену.",
             "photos_h": "Наша работа, а не картинка из интернета",
@@ -973,7 +973,7 @@ LANDINGS = {
             "h1": "Збирання меблів, ціна за предмет відома заздалегідь",
             "calc_h": "Складіть свою ціну", "calc_p": "Вкажіть, скільки чого. Це ціна, яку ви платите. Вона відома до нашого приїзду.",
             "items_h": "Що зібрати",
-            "items": {"bed": "Каркас ліжка", "dresser": "Комод", "nightstand": "Тумбочка", "desk": "Стіл", "pax": "Шафа IKEA PAX, за секцію", "crib": "Дитяче ліжечко", "outdoor": "Комплект вуличних меблів", "antitip": "Закріпити високий предмет до стіни"},
+            "items": {"bed": "Каркас ліжка до queen", "kingbed": "Каркас ліжка king", "dresser": "Комод до 4 шухляд", "dresser5": "Комод, 5–6 шухляд", "dresser7": "Комод від 7 шухляд", "nightstand": "Тумбочка", "desk": "Стіл", "pax": "Шафа IKEA PAX, за секцію", "crib": "Дитяче ліжечко", "outdoor": "Комплект вуличних меблів", "antitip": "Закріпити високий предмет до стіни"},
             "total": "Ваша ціна", "send": "Надіслати цю ціну", "msg": "Збирання меблів, розрахунок із сайту:",
             "note": "Мінімальний виїзд $129. Увечері та в неділю +$30. Чогось немає у списку? Надішліть фото або посилання, назвемо фіксовану ціну.",
             "photos_h": "Наша робота, а не картинка з інтернету",
@@ -986,7 +986,7 @@ LANDINGS = {
             "h1": "Muebles armados, precio fijo por pieza",
             "calc_h": "Arme su precio", "calc_p": "Indique cuántos de cada uno. Este es el precio que paga, definido antes de que lleguemos.",
             "items_h": "Qué hay que armar",
-            "items": {"bed": "Base de cama", "dresser": "Cómoda", "nightstand": "Mesa de noche", "desk": "Escritorio o mesa", "pax": "Clóset IKEA PAX, por sección", "crib": "Cuna", "outdoor": "Juego de exterior", "antitip": "Anclar un mueble alto a la pared"},
+            "items": {"bed": "Base de cama, hasta queen", "kingbed": "Base de cama king", "dresser": "Cómoda de hasta 4 cajones", "dresser5": "Cómoda de 5 a 6 cajones", "dresser7": "Cómoda de 7 cajones o más", "nightstand": "Mesa de noche", "desk": "Escritorio o mesa", "pax": "Clóset IKEA PAX, por sección", "crib": "Cuna", "outdoor": "Juego de exterior", "antitip": "Anclar un mueble alto a la pared"},
             "total": "Su precio", "send": "Enviarme este precio", "msg": "Armado de muebles, cálculo del sitio:",
             "note": "La visita mínima es de $129. Noches y domingos, $30 más. ¿Algo que no está en la lista? Envíe una foto o un enlace y le damos un precio fijo.",
             "photos_h": "Un trabajo real, no una foto de catálogo",
@@ -1480,7 +1480,7 @@ def llms_txt():
     lines = [f"# {SITE['name']}", "",
              f"> Two-person handyman crew based in {SITE['base_city']}, Florida, focused on oceanfront condo owners, many of them seasonal, from Bal Harbour and Sunny Isles Beach to Aventura and Hallandale Beach. Also serves homes and condos across all of Southeast Florida (Miami-Dade, Broward and Palm Beach counties). Photo report after every job; can work while the owner is away if the building allows access. English, Russian and Ukrainian.", "",
              f"- Phone / text: {SITE['phone_display']}", f"- Email: {SITE['email']}", f"- Hours: {SITE['hours_en']}",
-             f"- Prices: flat price per task, visit minimum ${VM}; TV mounting $149 up to 65 inches (concrete or metal studs +$50); bed frame assembly $109; first small fix $79; season open or close from $295.",
+             f"- Prices: flat price per task, visit minimum ${VM}; TV mounting $149 up to 65 inches (concrete or metal studs +$50); bed frame assembly up to queen $109 (king $189); first small fix $79; season open or close from $295.",
              "- Payment: card, Zelle, cash after the job.",
              "- Not offered: electrical, plumbing, permitted or structural work, jobs over $2,500. Handyman service, not a contractor.",
              "- Areas: all of Southeast Florida (Miami-Dade, Broward and Palm Beach counties): " + ", ".join(ALL_CITIES) + ".", "", "## Services", ""]

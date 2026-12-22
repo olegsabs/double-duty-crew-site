@@ -110,7 +110,7 @@ ANSWERS = [
         "services": ["furniture-assembly"],
         "en": {
             "q": "How long does it take to assemble an IKEA PAX wardrobe or an IKEA bed?",
-            "a": "For an experienced assembler, an IKEA bed frame usually takes 1 to 2 hours and a PAX wardrobe frame with doors takes 2 to 4 hours, more with many drawers and interior fittings. Double Duty Crew charges a flat price per piece: bed frame $109, PAX $169 per section, visit minimum $129, and anchors tall pieces to the wall for $25 each.",
+            "a": "For an experienced assembler, an IKEA bed frame usually takes 1 to 2 hours and a PAX wardrobe frame with doors takes 2 to 4 hours, more with many drawers and interior fittings. Double Duty Crew charges a flat price per piece: bed frame up to queen $109 (king $189), PAX $169 per section, visit minimum $129, and anchors tall pieces to the wall for $25 each.",
             "steps": ["Send the IKEA order list or a photo of the boxes; we send the total before coming.",
                       "Tall wardrobes are assembled lying down and raised by two people, so a two-person crew is faster for PAX.",
                       "Tall furniture is anchored to the wall against tip-over; in concrete we use concrete anchors.",
@@ -119,7 +119,7 @@ ANSWERS = [
         },
         "ru": {
             "q": "Сколько времени занимает сборка шкафа IKEA PAX или кровати IKEA?",
-            "a": "У опытного сборщика кровать IKEA обычно занимает 1–2 часа, каркас шкафа PAX с дверями — 2–4 часа, дольше с ящиками и наполнением. Double Duty Crew берёт фиксированную цену за предмет: каркас кровати $109, PAX $169 за секцию, минимальный выезд $129, и крепит высокую мебель к стене за $25 за предмет.",
+            "a": "У опытного сборщика кровать IKEA обычно занимает 1–2 часа, каркас шкафа PAX с дверями — 2–4 часа, дольше с ящиками и наполнением. Double Duty Crew берёт фиксированную цену за предмет: каркас кровати до queen $109 (king $189), PAX $169 за секцию, минимальный выезд $129, и крепит высокую мебель к стене за $25 за предмет.",
             "steps": ["Пришлите список заказа IKEA или фото коробок — назовём сумму до приезда.",
                       "Высокий шкаф собирают лёжа и поднимают вдвоём, поэтому PAX быстрее делает бригада из двух.",
                       "Высокую мебель крепим к стене от опрокидывания; в бетон — анкерами по бетону.",
@@ -128,7 +128,7 @@ ANSWERS = [
         },
         "uk": {
             "q": "Скільки часу займає збирання шафи IKEA PAX або ліжка IKEA?",
-            "a": "У досвідченого збирача ліжко IKEA зазвичай займає 1–2 години, каркас шафи PAX з дверима — 2–4 години, довше з шухлядами і наповненням. Double Duty Crew бере фіксовану ціну за предмет: каркас ліжка $109, PAX $169 за секцію, мінімальний виїзд $129, і кріпить високі меблі до стіни за $25 за предмет.",
+            "a": "У досвідченого збирача ліжко IKEA зазвичай займає 1–2 години, каркас шафи PAX з дверима — 2–4 години, довше з шухлядами і наповненням. Double Duty Crew бере фіксовану ціну за предмет: каркас ліжка до queen $109 (king $189), PAX $169 за секцію, мінімальний виїзд $129, і кріпить високі меблі до стіни за $25 за предмет.",
             "steps": ["Надішліть список замовлення IKEA або фото коробок — назвемо суму до приїзду.",
                       "Високу шафу збирають лежачи і піднімають удвох, тому PAX швидше робить бригада з двох.",
                       "Високі меблі кріпимо до стіни від перекидання; у бетон — анкерами по бетону.",
@@ -336,16 +336,16 @@ CS_T = {
     },
     "furniture-assembly": {
         "en": {"h1": "Furniture assembly in {c}", "title": "Furniture assembly in {c}, FL — IKEA, Wayfair, flat prices | Double Duty Crew",
-               "lead": "Furniture assembly in {c} has a flat price per piece: bed frame $109, dresser $99, desk $99, IKEA PAX $169 per section, visit minimum $129. We assemble IKEA, Wayfair, Amazon, beds, wardrobes, cribs and patio sets. We are based in Hallandale Beach, {d}.",
-               "q1": "How much is furniture assembly in {c}?", "a1": "Flat price per piece: bed frame $109, dresser $99, desk or table $99, nightstand $59, PAX $169 per section. The visit minimum is $129.",
+               "lead": "Furniture assembly in {c} has a flat price per piece: bed frame up to queen $109 (king $189), dresser from $129, desk $99, IKEA PAX $169 per section, visit minimum $129. We assemble IKEA, Wayfair, Amazon, beds, wardrobes, cribs and patio sets. We are based in Hallandale Beach, {d}.",
+               "q1": "How much is furniture assembly in {c}?", "a1": "Flat price per piece: bed frame up to queen $109 (king $189), dresser from $129, desk or table $99, nightstand $59, PAX $169 per section. The visit minimum is $129.",
                "q2": "Do you take the boxes away?", "a2": "Yes. Packaging is broken down and taken to your building's trash room or curb."},
         "ru": {"h1": "Сборка мебели в {c}", "title": "Сборка мебели в {c}, FL — IKEA, Wayfair, цена за предмет | Double Duty Crew",
-               "lead": "Сборка мебели в {c} — фиксированная цена за предмет: каркас кровати $109, комод $99, стол $99, IKEA PAX $169 за секцию, минимальный выезд $129. Собираем IKEA, Wayfair, Amazon, кровати, шкафы, кроватки, мебель для балкона. Наша база в Hallandale Beach, {d}.",
-               "q1": "Сколько стоит сборка мебели в {c}?", "a1": "Фиксированная цена за предмет: каркас кровати $109, комод $99, стол $99, тумбочка $59, PAX $169 за секцию. Минимальный выезд $129.",
+               "lead": "Сборка мебели в {c} — фиксированная цена за предмет: каркас кровати до queen $109 (king $189), комод от $129, стол $99, IKEA PAX $169 за секцию, минимальный выезд $129. Собираем IKEA, Wayfair, Amazon, кровати, шкафы, кроватки, мебель для балкона. Наша база в Hallandale Beach, {d}.",
+               "q1": "Сколько стоит сборка мебели в {c}?", "a1": "Фиксированная цена за предмет: каркас кровати до queen $109 (king $189), комод от $129, стол $99, тумбочка $59, PAX $169 за секцию. Минимальный выезд $129.",
                "q2": "Коробки заберёте?", "a2": "Да. Упаковку разбираем и относим в мусорную комнату здания или к обочине."},
         "uk": {"h1": "Збирання меблів у {c}", "title": "Збирання меблів у {c}, FL — IKEA, Wayfair, ціна за предмет | Double Duty Crew",
-               "lead": "Збирання меблів у {c} — фіксована ціна за предмет: каркас ліжка $109, комод $99, стіл $99, IKEA PAX $169 за секцію, мінімальний виїзд $129. Збираємо IKEA, Wayfair, Amazon, ліжка, шафи, ліжечка, меблі для балкона. Наша база в Hallandale Beach, {d}.",
-               "q1": "Скільки коштує збирання меблів у {c}?", "a1": "Фіксована ціна за предмет: каркас ліжка $109, комод $99, стіл $99, тумбочка $59, PAX $169 за секцію. Мінімальний виїзд $129.",
+               "lead": "Збирання меблів у {c} — фіксована ціна за предмет: каркас ліжка до queen $109 (king $189), комод від $129, стіл $99, IKEA PAX $169 за секцію, мінімальний виїзд $129. Збираємо IKEA, Wayfair, Amazon, ліжка, шафи, ліжечка, меблі для балкона. Наша база в Hallandale Beach, {d}.",
+               "q1": "Скільки коштує збирання меблів у {c}?", "a1": "Фіксована ціна за предмет: каркас ліжка до queen $109 (king $189), комод від $129, стіл $99, тумбочка $59, PAX $169 за секцію. Мінімальний виїзд $129.",
                "q2": "Коробки заберете?", "a2": "Так. Пакування розбираємо і відносимо до сміттєвої кімнати будівлі або до узбіччя."},
     },
 }
@@ -387,7 +387,7 @@ _ES = {
         "note": "Double Duty Crew solo instala canaletas sobre la pared y no hace trabajo eléctrico."},
     "ikea-pax-assembly-time": {
         "q": "¿Cuánto tiempo toma armar un clóset IKEA PAX o una cama IKEA?",
-        "a": "Para un armador con experiencia, una cama IKEA suele tomar de 1 a 2 horas y la estructura de un clóset PAX con puertas de 2 a 4 horas, más si lleva muchos cajones y accesorios interiores. Double Duty Crew cobra un precio fijo por pieza: base de cama $109, PAX $169 por sección, visita mínima de $129, y ancla a la pared los muebles altos por $25 cada uno.",
+        "a": "Para un armador con experiencia, una cama IKEA suele tomar de 1 a 2 horas y la estructura de un clóset PAX con puertas de 2 a 4 horas, más si lleva muchos cajones y accesorios interiores. Double Duty Crew cobra un precio fijo por pieza: base de cama hasta queen $109 (king $189), PAX $169 por sección, visita mínima de $129, y ancla a la pared los muebles altos por $25 cada uno.",
         "steps": ["Envíe la lista del pedido de IKEA o una foto de las cajas; le damos el total antes de ir.",
                   "Los clósets altos se arman acostados y los levantan dos personas, por eso un equipo de dos es más rápido con PAX.",
                   "Los muebles altos se anclan a la pared contra vuelcos; en concreto usamos anclajes para concreto.",
@@ -448,8 +448,8 @@ CS_T["tv-mounting"]["es"] = {"h1": "Montaje de TV en {c}", "title": "Montaje de 
     "q1": "¿Cuánto cuesta montar un TV en {c}?", "a1": "$149 por un TV de hasta 65 pulgadas en su soporte, más $50 en concreto o montantes metálicos. Un segundo TV en la misma visita tiene $20 de descuento; la barra de sonido o la canaleta cuestan $59 cada una.",
     "q2": "¿Pueden perforar las paredes de concreto de los condominios de {c}?", "a2": "Sí. Traemos rotomartillo y anclajes para concreto según el peso del TV, y revisamos cables y tuberías antes de perforar."}
 CS_T["furniture-assembly"]["es"] = {"h1": "Armado de muebles en {c}", "title": "Armado de muebles en {c}, FL — IKEA, Wayfair, precio fijo | Double Duty Crew",
-    "lead": "El armado de muebles en {c} tiene precio fijo por pieza: base de cama $109, cómoda $99, escritorio $99, IKEA PAX $169 por sección, visita mínima de $129. Armamos IKEA, Wayfair, Amazon, camas, clósets, cunas y muebles de patio. Nuestra base está en Hallandale Beach, {d}.",
-    "q1": "¿Cuánto cuesta armar muebles en {c}?", "a1": "Precio fijo por pieza: base de cama $109, cómoda $99, escritorio o mesa $99, mesa de noche $59, PAX $169 por sección. La visita mínima es de $129.",
+    "lead": "El armado de muebles en {c} tiene precio fijo por pieza: base de cama hasta queen $109 (king $189), cómoda desde $129, escritorio $99, IKEA PAX $169 por sección, visita mínima de $129. Armamos IKEA, Wayfair, Amazon, camas, clósets, cunas y muebles de patio. Nuestra base está en Hallandale Beach, {d}.",
+    "q1": "¿Cuánto cuesta armar muebles en {c}?", "a1": "Precio fijo por pieza: base de cama hasta queen $109 (king $189), cómoda desde $129, escritorio o mesa $99, mesa de noche $59, PAX $169 por sección. La visita mínima es de $129.",
     "q2": "¿Se llevan las cajas?", "a2": "Sí. Desarmamos el embalaje y lo llevamos al cuarto de basura del edificio o a la acera."}
 for _slug, _d in {"sunny-isles-beach": "a unos 10 minutos", "bal-harbour": "a unos 15 minutos", "aventura": "la ciudad vecina",
                   "golden-beach": "a unos 5 minutos", "hallandale-beach": "aquí mismo"}.items():
