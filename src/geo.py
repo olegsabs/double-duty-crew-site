@@ -457,7 +457,8 @@ for _slug, _d in {"sunny-isles-beach": "a unos 10 minutos", "bal-harbour": "a un
 
 # ---- Batch 2 (2026-12-22): more answers and city pages; files geo_answers2.py, geo_areas.py ----
 from geo_answers2 import ANSWERS2  # noqa: E402
+from geo_answers3 import ANSWERS3  # noqa: E402
 from geo_areas import EXTRA_DIST  # noqa: E402
 
-ANSWERS += ANSWERS2
+ANSWERS += ANSWERS2 + ANSWERS3
 DIST.update(EXTRA_DIST)
