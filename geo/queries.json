@@ -205,6 +205,48 @@
    "q": "quién arma muebles en Hallandale Beach",
    "lang": "es",
    "intent": "language"
+  },
+  {
+   "id": 34,
+   "q": "handyman Fort Lauderdale condo",
+   "lang": "en",
+   "intent": "local"
+  },
+  {
+   "id": 35,
+   "q": "TV mounting Miami Beach concrete wall",
+   "lang": "en",
+   "intent": "local"
+  },
+  {
+   "id": 36,
+   "q": "furniture assembly cost Miami",
+   "lang": "en",
+   "intent": "price"
+  },
+  {
+   "id": 37,
+   "q": "Airbnb setup service Fort Lauderdale",
+   "lang": "en",
+   "intent": "service"
+  },
+  {
+   "id": 38,
+   "q": "sliding glass door hard to slide condo fix Miami",
+   "lang": "en",
+   "intent": "problem"
+  },
+  {
+   "id": 39,
+   "q": "handyman Boca Raton",
+   "lang": "en",
+   "intent": "local"
+  },
+  {
+   "id": 40,
+   "q": "мастер на час Майами Бич",
+   "lang": "ru",
+   "intent": "local"
   }
  ]
 }
