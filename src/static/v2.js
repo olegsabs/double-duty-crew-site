@@ -228,6 +228,11 @@ const locales = {
     "Разом за виїзд",
     "Total de la visita"
   ],
+  "kits.volume": [
+    "Сборка {sum}, скидка за объём {pct}%: −{off}",
+    "Збирання {sum}, знижка за обсяг {pct}%: −{off}",
+    "Armado {sum}, descuento por volumen {pct}%: −{off}"
+  ],
   "kits.minimum": [
     "С учётом минимума",
     "З урахуванням мінімуму",
@@ -259,9 +264,9 @@ const locales = {
     "Mesa de noche"
   ],
   "task.dresser": [
-    "Комод",
-    "Комод",
-    "Cómoda"
+    "Комод до 4 ящиков",
+    "Комод до 4 шухляд",
+    "Cómoda de hasta 4 cajones"
   ],
   "task.crib": [
     "Детская кроватка",
@@ -918,6 +923,18 @@ const service = form.elements.service;
 const notes = form.elements.details;
 const groups = all('[data-group]',builder);
 const usd = n=>'$'+n;
+// Furniture volume discount: 3-4 pieces 5% off the assembly lines, 5 or more 10%, rounded to a dollar.
+const PIECES = ['bed','night','dresser','console','crib'];
+function volume(pieces,sum){
+  const rate = pieces>=5 ? 10 : pieces>=3 ? 5 : 0;
+  return {rate, off: Math.round(sum*rate/100)};
+}
+const volumeLine = (sum,v)=>text('kits.volume').replace('{sum}',usd(sum)).replace('{pct}',v.rate).replace('{off}',usd(v.off));
+function showVolume(scope,sum,v){
+  const note=$('[data-volume]',scope);
+  note.hidden=!v.off;
+  note.textContent=v.off ? volumeLine(sum,v) : '';
+}
 const getWall = ()=> $('input[name=wall]:checked',builder);
 const selected = input => input.type==='number' ? Math.min(20, Math.max(0, Math.floor(Number(input.value)||0))) : Number(input.checked);
 function put(input,n) {
@@ -1001,7 +1018,7 @@ function updatePlan(sync=false) {
   reconcileRooms();
   const costs=[], lines=[];
   activeServices=[];
-  let check=false;
+  let check=false, pieces=0, assembly=0;
   for (const [i,group] of groups.entries()){
     let cost=0, count=0, uncertain=false;
     for (const item of all('[data-key]',group)) {
@@ -1019,6 +1036,7 @@ function updatePlan(sync=false) {
         if (item===fields.tv) label+=' ('+text('how.'+wall.value+'Wall')+')';
       }
       if (item===fields.home || item===fields.other) uncertain=true;
+      if(PIECES.includes(item.dataset.key)){pieces+=quantity;assembly+=amount;}
       cost+=amount;
       count+=quantity;
       lines.push(label+(quantity>1?' ×'+quantity:'')+(amount?' '+usd(amount):''));
@@ -1029,7 +1047,9 @@ function updatePlan(sync=false) {
     $('[data-subtotal]',group).textContent = uncertain?'…':cost ? usd(cost) : '';
   }
   if(sync || activeServices.length) service.selectedIndex = activeServices.length>1 ? service.options.length-1 : activeServices[0]||0;
-  const subtotal=costs.reduce((a,b)=>a+b,0);
+  const saved=volume(pieces,assembly);
+  if(saved.off) lines.push(volumeLine(assembly,saved));
+  const subtotal=costs.reduce((a,b)=>a+b,0)-saved.off;
   const floor=Number(builder.dataset.min);
   const total=subtotal ? Math.max(floor,subtotal) : 0;
   const hasTasks=!!activeServices.length;
@@ -1046,6 +1066,7 @@ function updatePlan(sync=false) {
   show(summary,'plan.note',!hasTasks&&!check);
   show(summary,'plan.checkNote',check);
   show(summary,'kits.minimum',!check && subtotal>0 && subtotal<floor);
+  showVolume(summary,assembly,check ? {off:0} : saved);
   $('[data-clear]',builder).hidden=!hasTasks&&!check;
   planned=hasTasks ? [text('plan.kicker'),...lines,check?text('plan.check'):text('kits.total')+' '+usd(total)].join('\n') : '';
   validateNotes();
@@ -1062,7 +1083,11 @@ function kitLines(kit){
   return units;
 }
 function updateKit(kit) {
-  const raw=all('input:checked',kit).reduce((sum,input)=>sum+Number(input.dataset.p),0);
+  const built=all('input:checked',kit).filter(input=>PIECES.includes(input.dataset.task));
+  const assembly=built.reduce((sum,input)=>sum+Number(input.dataset.p),0);
+  const saved=volume(built.length,assembly);
+  const raw=all('input:checked',kit).reduce((sum,input)=>sum+Number(input.dataset.p),0)-saved.off;
+  showVolume(kit,assembly,saved);
   const floor=Number(kit.dataset.min);
   const included=raw && allocations[kit.dataset.kit];
   if(kit.dataset.kit==='media')show(kit,'kits.surcharge',Number(getWall().dataset.p)&&kitLines(kit).tv);

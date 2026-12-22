@@ -105,7 +105,7 @@
   "faq": [
    [
     "¿Cuánto cuesta un handyman en Hallandale Beach?",
-    "Cada tarea tiene precio fijo y la visita mínima es de $129. El montaje de un TV de hasta 65 pulgadas cuesta $149, una base de cama $109 y el primer arreglo pequeño $79. Tres o más tareas distintas en una visita: 10% de descuento, hasta $60."
+    "Cada tarea tiene precio fijo y la visita mínima es de $129. El montaje de un TV de hasta 65 pulgadas cuesta $149, una base de cama hasta queen $109 y el primer arreglo pequeño $79. Tres o más tareas distintas en una visita: 10% de descuento, hasta $60."
    ],
    [
     "¿Hablan español?",
@@ -163,7 +163,7 @@
   "furniture-assembly": {
    "name": "Armado de muebles",
    "short": "IKEA, Wayfair, Amazon: camas, clósets, escritorios, cunas, muebles de patio.",
-   "answer": "El armado de muebles en {CITY} y alrededores tiene precio fijo por pieza: base de cama $109, cómoda $99, escritorio o mesa $99, mesa de noche $59, clóset IKEA PAX $169 por sección. La visita mínima es de $129 y le damos el total antes de ir.",
+   "answer": "El armado de muebles en {CITY} y alrededores tiene precio fijo por pieza: base de cama hasta queen $109 (king $189), cómoda desde $129, escritorio o mesa $99, mesa de noche $59, clóset IKEA PAX $169 por sección. Tres o cuatro piezas en una visita: 5% de descuento en el armado; cinco o más: 10%. La visita mínima es de $129 y le damos el total antes de ir.",
    "do": [
     "Muebles para armar de IKEA, Wayfair, Amazon, West Elm y similares",
     "Camas, clósets, cómodas, escritorios, libreros, cunas",
