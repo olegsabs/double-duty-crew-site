@@ -163,6 +163,8 @@ async function postLead(request, env, ctx, fetcher) {
 
   // Saved first, with the body exactly as it arrived. Kept 90 days.
   await kv.put('lead:' + lead.id, JSON.stringify({ lead, raw: rawText }), { expirationTtl: 90 * 86400 });
+  // Only a hint for the pull: without it the lead shows up at the next full look.
+  try { await kv.put(NEWEST, lead.id); } catch (e) { console.error('newest', e && e.message); }
 
   await bump(kv, kIp, 3600);
   await bump(kv, kPhone, 86400);
@@ -176,18 +178,30 @@ async function postLead(request, env, ctx, fetcher) {
   return json(200, { ok: true, id: lead.id });
 }
 
-async function listLeads(request, env) {
+// The free plan allows 1,000 KV list calls a day and the crew's machine asks every minute (1,440).
+// So the newest lead id is kept in one key, and the store is listed only when that id is new to
+// the caller, when it is unknown, or every 15 minutes as a safety net for a stale hint.
+const NEWEST = 'newest:lead';
+
+async function listLeads(request, env, now) {
   const key = env.LEADS_PULL_KEY;
   if (!key || request.headers.get('authorization') !== 'Bearer ' + key) return json(401, { ok: false });
   const after = new URL(request.url).searchParams.get('after') || '';
+  const hint = await env.LEADS.get(NEWEST);
+  if (after && hint !== null && hint <= after && now.getUTCMinutes() % 15) return json(200, { ok: true, leads: [] });
   // KV lists keys in order, a page at a time; walk the pages until 50 newer leads are found.
   const names = [];
   let cursor;
+  let newest = '';
   do {
     const page = await env.LEADS.list({ prefix: 'lead:', limit: 1000, cursor });
     for (const k of page.keys) if (k.name > 'lead:' + after && names.length < 50) names.push(k.name);
+    if (page.keys.length) newest = page.keys[page.keys.length - 1].name.slice('lead:'.length);
     cursor = page.list_complete === false ? page.cursor : undefined;
   } while (cursor && names.length < 50);
+  if (!cursor && (hint === null || newest > hint)) {
+    try { await env.LEADS.put(NEWEST, newest); } catch (e) { console.error('newest', e && e.message); }
+  }
   const leads = [];
   for (const n of names) {
     const v = await env.LEADS.get(n);
@@ -196,10 +210,10 @@ async function listLeads(request, env) {
   return json(200, { ok: true, leads });
 }
 
-export async function handle(request, env, ctx, fetcher = fetch) {
+export async function handle(request, env, ctx, fetcher = fetch, now = new Date()) {
   const path = new URL(request.url).pathname;
   if (path === '/api/lead' && request.method === 'POST') return postLead(request, env, ctx, fetcher);
-  if (path === '/api/leads' && request.method === 'GET') return listLeads(request, env);
+  if (path === '/api/leads' && request.method === 'GET') return listLeads(request, env, now);
   const pay = await handlePay(request, env, fetcher);
   if (pay) return pay;
   return json(404, { ok: false, error: 'not_found' });
