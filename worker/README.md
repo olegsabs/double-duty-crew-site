@@ -27,4 +27,21 @@ npx wrangler secret put TURNSTILE_SECRET   # and LEADS_PULL_KEY, optionally TG_B
 npx wrangler deploy
 ```
 
+## Card payment with a tip
+
+`doubledutycrew.com/pay/#<id>` shows the price and asks for a tip: 10, 20 or 30 percent in dollars, an own amount, or
+no tip. Nothing is chosen in advance. The client then pays on Stripe Checkout, where the tip is its own line. The price
+is kept in KV; the browser can only send the tip choice. Code: `src/pay.js`, page: `../src/static/pay.html`.
+
+On the crew's Mac (the key comes from the Keychain):
+
+```bash
+node paylink.mjs new 129 "Motorized shade setup" --name Susan --lang en   # prints the link for the client
+node paylink.mjs list                                                    # paid or not, the tip on its own
+node paylink.mjs void <id>                                               # the client paid another way
+```
+
+Needs the secret `STRIPE_KEY`: a restricted key with one permission, Checkout Sessions: Write. Without it the pay
+endpoints answer 503 and the rest of the Worker is unaffected.
+
 Secrets never go into the repository.

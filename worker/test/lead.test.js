@@ -140,6 +140,27 @@ test('the pull walks past the first page of keys', async () => {
   assert.deepEqual((await r.json()).leads.map((l) => l.lead.id), [4, 5]);
 });
 
+test('a pull with nothing new does not list the store, and a new lead is seen at once', async () => {
+  const { env, fetcher } = setup();
+  let lists = 0;
+  const real = env.LEADS.list;
+  env.LEADS.list = (o) => { lists += 1; return real(o); };
+  const at = (min) => new Date(Date.UTC(2026, 11, 23, 12, min));
+  const pull = async (after, min) => (await (await handle(new Request('https://doubledutycrew.com/api/leads?after=' + after, { headers: { authorization: 'Bearer pull' } }), env, null, fetcher, at(min))).json()).leads;
+  env.LEADS.m.set('lead:20260101000000001-x', JSON.stringify({ lead: { id: '20260101000000001-x' } }));
+  // An old lead without the hint: listed once, then the hint is there.
+  assert.equal((await pull('20260101000000001-x', 1)).length, 0);
+  assert.equal(lists, 1);
+  for (let m = 2; m < 15; m++) assert.equal((await pull('20260101000000001-x', m)).length, 0);
+  assert.equal(lists, 1);
+  const { id } = await (await handle(post(good), env, null, fetcher)).json();
+  assert.deepEqual((await pull('20260101000000001-x', 14)).map((l) => l.lead.id), [id]);
+  // A lead whose hint was lost comes with the quarter-hour look.
+  env.LEADS.m.set('lead:9-x', JSON.stringify({ lead: { id: '9-x' } }));
+  assert.equal((await pull(id, 16)).length, 0);
+  assert.deepEqual((await pull(id, 30)).map((l) => l.lead.id), ['9-x']);
+});
+
 test('ad click ids are saved with the lead', async () => {
   const { env, fetcher } = setup();
   const attr = { gclid: 'G1', fbclid: 'F1', utm_source: 'google', click_at: Date.now() - 1000, junk: 'x' };
