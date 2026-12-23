@@ -553,4 +553,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .v2-setup-price small{font-size:14px;color:var(--muted)}
 .v2-setup-price strong{font-family:var(--headline);font-size:clamp(32px,2.8vw,46px);font-weight:500;white-space:nowrap}
 .v2-setup-note{font-size:14px;line-height:1.5;color:var(--muted)}
+.v2-brands{display:grid;gap:clamp(28px,3.4vw,54px)}
+.v2-brands-lead{margin-top:18px;font-size:clamp(16px,1.24vw,20px);line-height:1.54;color:var(--muted);max-width:46ch}
+.v2-brands-list{display:grid;border-top:1px solid var(--line)}
+.v2-brands-row{display:grid;gap:10px;padding:clamp(18px,2vw,30px) 0;border-bottom:1px solid var(--line)}
+.v2-brands-label{text-transform:uppercase;letter-spacing:.145em;font-size:clamp(11px,.85vw,13px);font-weight:650;color:var(--muted)}
+.v2-brands-row ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px clamp(18px,2.4vw,40px);font:500 clamp(24px,2.7vw,42px)/1.18 var(--headline);letter-spacing:-.04em}
+.v2-brands-row:nth-child(n+2) ul{color:#2b3a38}
+.v2-brands-note{font-size:13px;line-height:1.5;color:var(--muted);max-width:74ch}
+@media(min-width:880px){.v2-brands-row{grid-template-columns:minmax(150px,.22fr) 1fr;align-items:baseline}}
 @media(min-width:880px){.v2-setup{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(40px,5vw,90px);align-items:start}}

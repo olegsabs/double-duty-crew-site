@@ -208,6 +208,41 @@ const locales = {
     "Спальня",
     "Dormitorio"
   ],
+  "brands.kicker": [
+    "Любая коробка, любой магазин",
+    "Будь-яка коробка, будь-який магазин",
+    "Cualquier caja, cualquier tienda"
+  ],
+  "brands.title": [
+    "Собираем то, что вы купили",
+    "Збираємо те, що ви купили",
+    "Armamos lo que usted compró"
+  ],
+  "brands.lead": [
+    "Плоская коробка или дизайнерская вещь, с инструкцией или без. Цена зависит от предмета, а не от марки.",
+    "Пласка коробка чи дизайнерська річ, з інструкцією або без. Ціна залежить від предмета, а не від марки.",
+    "Caja plana o pieza de diseño, con manual o sin él. El precio depende del mueble, no de la marca."
+  ],
+  "brands.g1": [
+    "Дизайнерские магазины",
+    "Дизайнерські магазини",
+    "Tiendas de diseño"
+  ],
+  "brands.g2": [
+    "На каждый день",
+    "На щодень",
+    "Para todos los días"
+  ],
+  "brands.g3": [
+    "Гардеробные и полки",
+    "Гардеробні та полиці",
+    "Clósets y repisas"
+  ],
+  "brands.note": [
+    "Double Duty Crew работает независимо. Мы не связаны с этими марками, не уполномочены и не рекомендованы ими. Все названия принадлежат их владельцам.",
+    "Double Duty Crew працює незалежно. Ми не пов’язані з цими марками, не уповноважені й не рекомендовані ними. Усі назви належать їхнім власникам.",
+    "Double Duty Crew es un servicio independiente. No estamos afiliados a estas marcas ni autorizados o avalados por ellas. Todos los nombres pertenecen a sus dueños."
+  ],
   "setup.kicker": [
     "Только переехали",
     "Щойно переїхали",
