@@ -79,9 +79,9 @@ const locales = {
     "Enviar foto"
   ],
   "min": [
-    "Минимум за выезд $129",
-    "Мінімум за виїзд $129",
-    "Mínimo por visita $129"
+    "Минимум за выезд $129, с мебелью $149",
+    "Мінімум за виїзд $129, з меблями $149",
+    "Mínimo por visita $129, con muebles $149"
   ],
   "hero.tv": [
     "ТВ на стене",
@@ -93,10 +93,10 @@ const locales = {
     "Збирання меблів",
     "Armado de muebles"
   ],
-  "from59": [
-    "от $59",
-    "від $59",
-    "desde $59"
+  "from69": [
+    "от $69",
+    "від $69",
+    "desde $69"
   ],
   "hero.alt": [
     "Квартира у океана с телевизором на стене и тумбой из ореха.",
@@ -1050,7 +1050,8 @@ function updatePlan(sync=false) {
   const saved=volume(pieces,assembly);
   if(saved.off) lines.push(volumeLine(assembly,saved));
   const subtotal=costs.reduce((a,b)=>a+b,0)-saved.off;
-  const floor=Number(builder.dataset.min);
+  // With furniture assembly in the visit the minimum is the furniture one.
+  const floor=Number(pieces ? builder.dataset.minFurniture : builder.dataset.min);
   const total=subtotal ? Math.max(floor,subtotal) : 0;
   const hasTasks=!!activeServices.length;
   const summary=$('.v2-summary');
@@ -1088,7 +1089,7 @@ function updateKit(kit) {
   const saved=volume(built.length,assembly);
   const raw=all('input:checked',kit).reduce((sum,input)=>sum+Number(input.dataset.p),0)-saved.off;
   showVolume(kit,assembly,saved);
-  const floor=Number(kit.dataset.min);
+  const floor=Number(built.length ? kit.dataset.minFurniture : kit.dataset.min);
   const included=raw && allocations[kit.dataset.kit];
   if(kit.dataset.kit==='media')show(kit,'kits.surcharge',Number(getWall().dataset.p)&&kitLines(kit).tv);
   $('[data-total]',kit).value=usd(raw ? Math.max(floor,raw) : 0);
