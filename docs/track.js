@@ -86,15 +86,19 @@
   }
   addEventListener('scroll', function () { clearTimeout(depth.t); depth.t = setTimeout(depth, 200); }, { passive: true });
 
+  // A block is named by its id, else its own class, else its place on the page (s1, s2...). The place
+  // is the same in every language because all languages share one template; the h2 text rides along.
   if ('IntersectionObserver' in window) {
+    var secs = [].slice.call(document.querySelectorAll('main section'));
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (en) {
         if (!en.isIntersecting) return;
         io.unobserve(en.target);
-        var id = en.target.id || (en.target.className || '').split(' ').filter(function (c) { return c !== 'sec'; })[0] || 'section';
-        send('section_view', { section: id });
+        var s = en.target, cls = (s.getAttribute('class') || '').split(/\s+/).filter(function (c) { return c && c !== 'sec' && c !== 'alt'; })[0];
+        var h = s.querySelector('h1,h2');
+        send('section_view', { section: s.id || cls || 's' + (secs.indexOf(s) + 1), heading: h ? h.textContent.trim().slice(0, 60) : '' });
       });
     }, { threshold: 0.5 });
-    document.querySelectorAll('main section').forEach(function (s) { io.observe(s); });
+    secs.forEach(function (s) { io.observe(s); });
   }
 })();

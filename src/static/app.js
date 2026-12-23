@@ -151,12 +151,16 @@
   }
 
   // Draft of the quote form, kept in this browser: a language switch or a reload must not wipe
-  // what the visitor typed. Selects are stored by position, which is the same in every language.
+  // what the visitor typed. Service and timing are stored by position, the same in every language.
+  // The city is stored by name (city names are not translated), so the list can grow or be
+  // reordered; a draft from before that only knew a position, and its city is not restored.
   var DRAFT = 'ddc_draft', DRAFT_DAYS = 7;
   function draftSave(f) {
     var d = { t: Date.now() };
     ['details', 'building', 'name', 'phone'].forEach(function (n) { if (f.elements[n]) d[n] = f.elements[n].value; });
-    ['service', 'city', 'when'].forEach(function (n) { if (f.elements[n]) d[n] = f.elements[n].selectedIndex; });
+    ['service', 'when'].forEach(function (n) { if (f.elements[n]) d[n] = f.elements[n].selectedIndex; });
+    var c = f.elements.city;
+    if (c && c.selectedIndex > 0) { if (c.selectedIndex === c.options.length - 1) d.cityOther = 1; else d.cityName = c.value; }
     try { localStorage.setItem(DRAFT, JSON.stringify(d)); } catch (e) {}
   }
   function draftLoad(f) {
@@ -164,13 +168,17 @@
     try { d = JSON.parse(localStorage.getItem(DRAFT) || 'null'); } catch (e) {}
     if (!d || !d.t || Date.now() - d.t > DRAFT_DAYS * 864e5) return;
     ['details', 'building', 'name', 'phone'].forEach(function (n) { if (f.elements[n] && d[n]) f.elements[n].value = d[n]; });
+    var c = f.elements.city, ci = 0;
+    if (c && d.cityOther) ci = c.options.length - 1;
+    else if (c && d.cityName) [].forEach.call(c.options, function (o, i) { if (i > 0 && o.value === d.cityName) ci = i; });
+    var pos = { service: d.service, when: d.when, city: ci };
     ['service', 'city', 'when'].forEach(function (n) {
       var sel = f.elements[n];
-      if (!sel || !(d[n] > 0) || d[n] >= sel.options.length) return;
+      if (!sel || !(pos[n] > 0) || pos[n] >= sel.options.length) return;
       // A page about one service or one city keeps its own choice. Only the option the page was
       // built with counts: a choice left in a page restored by Back gives way to the newer draft.
       var own = [].some.call(sel.options, function (o, i) { return i > 0 && o.defaultSelected; });
-      if (!own) sel.selectedIndex = d[n];
+      if (!own) sel.selectedIndex = pos[n];
     });
     // The consent box is never restored: consent to texts is ticked by the person each time.
   }
@@ -242,7 +250,7 @@
   if (calc) {
     var outEl = calc.querySelector('[data-total]');
     function sum() {
-      var total = 0, core = 0, parts = [];
+      var total = 0, core = 0, parts = [], pieces = 0, assembly = 0;
       calc.querySelectorAll('input[data-p]:checked').forEach(function (i) {
         var n = +i.dataset.p; total += n; if (i.hasAttribute('data-core')) core += n;
         if (n || i.name === 'size' || i.name === 'wall') parts.push(i.dataset.label);
@@ -250,7 +258,16 @@
       calc.querySelectorAll('input[data-u]').forEach(function (i) {
         var q = Math.max(0, Math.min(20, parseInt(i.value, 10) || 0));
         if (q) { total += q * (+i.dataset.u); parts.push(i.dataset.label + ' x ' + q); }
+        // Furniture volume discount counts pieces; a wardrobe is one piece however many sections.
+        if (q && i.dataset.piece) { pieces += i.dataset.piece === 'one' ? 1 : q; assembly += q * (+i.dataset.u); }
       });
+      var rate = pieces >= 5 ? 10 : pieces >= 3 ? 5 : 0, off = Math.round(assembly * rate / 100);
+      var offEl = calc.querySelector('[data-volume]');
+      if (offEl) {
+        var line = off ? calc.dataset.volume.replace('{sum}', '$' + assembly).replace('{pct}', rate).replace('{off}', '$' + off) : '';
+        offEl.hidden = !off; offEl.textContent = line;
+        if (off) { total -= off; parts.push(line); }
+      }
       var floor = +calc.dataset.min || 0;
       if (total && total < floor) total = floor;
       var second = calc.querySelector('[data-second]');

@@ -6,12 +6,13 @@ Usage: python3 build.py OUT_DIR
 import hashlib as _h
 import json
 import os
+import re
 import shutil
 import sys
 
 _STATIC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "static")
 ASSET_V = _h.sha1(b"".join(open(os.path.join(_STATIC, f), "rb").read() for f in ("styles.css", "app.js", "track.js"))).hexdigest()[:8]
-from html import escape
+from html import escape, unescape
 from urllib.parse import quote
 import datetime
 
@@ -60,11 +61,33 @@ SITE = {
     "visit_min": 129,  # price menu v2: charged when the order adds up to less
 }
 
+# The core condo cities: chips on the home page and the short lists in structured data.
 CITIES = [
     "Bal Harbour", "Sunny Isles Beach", "Golden Beach", "Aventura", "Hallandale Beach",
     "Surfside", "Miami Beach", "Hollywood", "Fort Lauderdale", "North Miami Beach",
     "Dania Beach", "Pembroke Pines",
 ]
+# The whole service area, Southeast Florida, by county. The quote form offers every one of them.
+COUNTIES = [
+    ("Miami-Dade", [
+        "Aventura", "Bal Harbour", "Bay Harbor Islands", "Coral Gables", "Cutler Bay", "Doral", "Golden Beach",
+        "Hialeah", "Homestead", "Kendall", "Key Biscayne", "Miami", "Miami Beach", "Miami Gardens", "Miami Lakes",
+        "Miami Shores", "North Bay Village", "North Miami", "North Miami Beach", "Palmetto Bay", "Pinecrest",
+        "South Miami", "Sunny Isles Beach", "Surfside",
+    ]),
+    ("Broward", [
+        "Coconut Creek", "Cooper City", "Coral Springs", "Dania Beach", "Davie", "Deerfield Beach",
+        "Fort Lauderdale", "Hallandale Beach", "Hollywood", "Lauderdale-by-the-Sea", "Lauderhill",
+        "Lighthouse Point", "Margate", "Miramar", "Oakland Park", "Parkland", "Pembroke Pines", "Plantation",
+        "Pompano Beach", "Sunrise", "Tamarac", "Weston", "Wilton Manors",
+    ]),
+    ("Palm Beach", [
+        "Boca Raton", "Boynton Beach", "Delray Beach", "Highland Beach", "Jupiter", "Lake Worth Beach",
+        "Palm Beach", "Palm Beach Gardens", "Wellington", "West Palm Beach",
+    ]),
+]
+ALL_CITIES = [c for _, cs in COUNTIES for c in cs]
+assert set(CITIES) <= set(ALL_CITIES) and len(ALL_CITIES) == len(set(ALL_CITIES))
 
 # Real client reviews, word for word as posted on Thumbtack. Never edit the text; add only real ones.
 REVIEWS = [
@@ -84,14 +107,14 @@ SERVICES = [
         "en": {
             "name": "Furniture assembly",
             "short": "IKEA, Wayfair, Amazon: beds, wardrobes, desks, cribs, patio sets.",
-            "answer": f"Furniture assembly in {SITE['base_city']} and nearby has a flat price per piece: bed frame $109, dresser $99, desk or table $99, nightstand $59, IKEA PAX $169 per section. The visit minimum is ${VM}, and you get the total before we come.",
+            "answer": f"Furniture assembly in {SITE['base_city']} and nearby has a flat price per piece: bed frame up to queen $109 (king $189), dresser from $129, desk or table $99, nightstand $59, IKEA PAX $169 per section. Three or four pieces in one visit: 5% off the assembly; five or more: 10% off. The visit minimum is ${VM}, and you get the total before we come.",
             "do": ["IKEA, Wayfair, Amazon, West Elm and similar flat-pack furniture", "Beds, wardrobes, dressers, desks, bookcases, cribs", "Wall anchoring of tall furniture (tip-over safety)", "Patio and balcony furniture", "Packaging broken down and taken to your building's trash room"],
             "faq": [("Do I need to be home?", "Someone has to let us in and check the result. You don't need to watch us work."), ("Do you bring tools?", "Yes. Drills, bits, anchors and levels come with us. You only provide the furniture.")],
         },
         "ru": {
             "name": "Сборка мебели",
             "short": "IKEA, Wayfair, Amazon: кровати, шкафы, столы, детские кроватки, мебель для балкона.",
-            "answer": f"Сборка мебели в {SITE['base_city']} и рядом — фиксированная цена за предмет: каркас кровати $109, комод $99, стол $99, тумбочка $59, шкаф IKEA PAX $169 за секцию. Минимальный выезд ${VM}, итог называем до приезда.",
+            "answer": f"Сборка мебели в {SITE['base_city']} и рядом — фиксированная цена за предмет: каркас кровати до queen $109 (king $189), комод от $129, стол $99, тумбочка $59, шкаф IKEA PAX $169 за секцию. Три-четыре предмета за один выезд: скидка 5% на сборку, от пяти предметов 10%. Минимальный выезд ${VM}, итог называем до приезда.",
             "do": ["Мебель IKEA, Wayfair, Amazon, West Elm и похожая", "Кровати, шкафы, комоды, столы, стеллажи, кроватки", "Крепление высокой мебели к стене от опрокидывания", "Мебель для патио и балкона", "Упаковку разбираем и относим в мусорную комнату здания"],
             "faq": [("Нужно ли быть дома?", "Кто-то должен открыть дверь и принять работу. Стоять рядом не нужно."), ("Инструмент ваш?", "Да, всё привозим с собой. От вас только мебель.")],
         },
@@ -170,18 +193,18 @@ SERVICES = [
         "en": {
             "name": "Snowbird open, close & storm prep",
             "short": "Your unit ready before you land, closed right when you leave, and storm-ready in between. Photo report every time.",
-            "answer": "Opening or closing your unit starts at $295 for 3 hours of one pro: assembly, hanging, AC filter and smoke-detector batteries changed, and a photo report for you or your manager.",
+            "answer": "Opening or closing your unit starts at $295 for the two of us for 1.5 hours: assembly, hanging, AC filter and smoke-detector batteries changed, and a photo report for you or your manager.",
             "do": ["Unbox and assemble furniture", "Hang TVs, art, mirrors and curtains", "Replace the AC air filter and smoke-detector batteries", "Walk-through with photos of anything that needs a licensed pro", "Closing checklist when you leave: water off, AC set, fridge and balcony handled", "Storm prep: balcony furniture brought inside, windows and doors checked"],
             "dont": ["AC repair, plumbing or electrical repairs: we flag them and you call a licensed pro"],
-            "faq": [("I'm not in Florida yet. Can you do it before I arrive?", "Yes, if the building lets us in. You get photos of every step."), ("Is it a fixed price?", "$295 covers 3 hours. Extra time is billed hourly, and we tell you before going over.")],
+            "faq": [("I'm not in Florida yet. Can you do it before I arrive?", "Yes, if the building lets us in. You get photos of every step."), ("Is it a fixed price?", "$295 covers the two of us for 1.5 hours. Extra time is billed hourly, and we tell you before going over.")],
         },
         "ru": {
-            "name": "Открыть и закрыть сезон, подготовка к шторму",
+            "name": "Квартира к приезду и отъезду, подготовка к шторму",
             "short": "Квартира готова к вашему прилёту, правильно закрыта при отъезде и готова к шторму. Фотоотчёт каждый раз.",
-            "answer": "Открыть или закрыть сезон — от $295 за 3 часа мастера: сборка, навеска, замена фильтра кондиционера и батареек в датчиках дыма, фотоотчёт вам или вашему менеджеру.",
+            "answer": "Подготовить квартиру к приезду или закрыть её на время отъезда — от $295 за 1,5 часа работы вдвоём: сборка, навеска, замена фильтра кондиционера и батареек в датчиках дыма, фотоотчёт вам или вашему менеджеру.",
             "do": ["Распаковать и собрать мебель", "Повесить ТВ, картины, зеркала, шторы", "Заменить фильтр кондиционера и батарейки датчиков дыма", "Обход с фото всего, где нужен лицензированный мастер", "Чек-лист при отъезде: вода перекрыта, кондиционер выставлен, холодильник и балкон в порядке", "Перед штормом: мебель с балкона внутрь, окна и двери проверены"],
             "dont": ["Ремонт кондиционера, сантехники и электрики: отметим и подскажем вызвать специалиста"],
-            "faq": [("Я ещё не во Флориде. Можно до приезда?", "Да, если здание нас пустит. Фото каждого шага пришлём."), ("Цена фиксированная?", "$295 — это 3 часа. Дальше почасово, и предупредим заранее.")],
+            "faq": [("Я ещё не во Флориде. Можно до приезда?", "Да, если здание нас пустит. Фото каждого шага пришлём."), ("Цена фиксированная?", "$295 — это 1,5 часа работы вдвоём. Дальше почасово, и предупредим заранее.")],
         },
     },
 ]
@@ -204,7 +227,7 @@ T = {
         "desc": f"Two-person handyman crew for condo owners in Sunny Isles, Aventura, Bal Harbour and Hallandale Beach. TV mounting, assembly, snowbird open and close, storm prep. Upfront prices, photo reports, English, Russian and Ukrainian. {SITE['phone_display']}.",
         "tagline": "Two pros. One call. Every small job done right.",
         "hero_h": f"Handyman crew in {SITE['base_city']} that shows up and finishes",
-        "hero_p": f"Furniture assembly, TV mounting, heavy lifting and small repairs across South Florida within 50 miles of {SITE['base_city']}. Flat prices per task. Text us a photo, get a price.",
+        "hero_p": f"Furniture assembly, TV mounting, heavy lifting and small repairs across Southeast Florida: Miami-Dade, Broward and Palm Beach. Flat prices per task. Text us a photo, get a price.",
         "text_btn": "Text us a photo", "call_btn": "Call", "quote_btn": "Get a price",
         "from": "from", "per_hour": "/hour", "per_job": "per TV", "per_package": "package", "per_visit": "per visit", "per_block": "up to 2 hours",
         "min": f"{MH}-hour minimum",
@@ -212,7 +235,7 @@ T = {
         "how_h": "How it works",
         "how": [("Text a photo", "Send a photo of the job and your city. Russian or English."), ("Get a price", "We reply with a flat price and a time slot, usually within an hour."), ("Done and cleaned up", "We finish, clean up, take an after photo, and you pay when you're happy.")],
         "areas_h": "Where we work",
-        "areas_p": f"Within 50 miles of {SITE['base_city']}: Broward, Miami-Dade and south Palm Beach.",
+        "areas_p": f"All of Southeast Florida: Miami-Dade, Broward and Palm Beach counties. We are based in {SITE['base_city']}.",
         "promise_h": "How we work in your home",
         "guarantee_h": "Our come-back promise",
         "guarantee_p": "If anything we did is not right within 30 days, we come back and make it right at no charge. No arguing, no extra trip fee.",
@@ -225,10 +248,10 @@ T = {
         "dont": ["Electrical or plumbing work", "Jobs over $2,500, structural work or anything that needs a permit", "We are a handyman service, not a contractor"],
         "faq_h": "Questions",
         "faq": [
-            ("How much does a handyman cost in Hallandale Beach?", f"Each task has a flat price and the visit minimum is ${VM}. TV mounting is $149 for a TV up to 65 inches, a bed frame is $109, the first small fix is $79. Three or more different tasks in one visit get 10% off, up to $60."),
+            ("How much does a handyman cost in Hallandale Beach?", f"Each task has a flat price and the visit minimum is ${VM}. TV mounting is $149 for a TV up to 65 inches, a bed frame up to queen is $109, the first small fix is $79. Three or more different tasks in one visit get 10% off, up to $60."),
             ("Do you speak Russian or Ukrainian?", "Yes. English, Russian and Ukrainian."),
             ("How fast can you come?", "Often the same or next day. Text us and we'll give you the nearest slot."),
-            ("Which areas do you cover?", "Bal Harbour, Sunny Isles Beach, Golden Beach, Aventura, Hallandale Beach, Hollywood and the rest of Broward and north Miami-Dade, up to 50 miles."),
+            ("Which areas do you cover?", "Bal Harbour, Sunny Isles Beach, Golden Beach, Aventura, Hallandale Beach, Hollywood and the rest of Southeast Florida: all of Miami-Dade, Broward and Palm Beach counties."),
             ("How do I pay?", "Card, Zelle or cash, after the job is done."),
         ],
         "form_h": "Get a price",
@@ -238,7 +261,7 @@ T = {
         "f_other": "Something else", "f_pick": "Choose…", "f_send": "Open text message",
         "f_hint": f"On a computer? We'll open an email instead, or text {SITE['phone_display']} directly.",
         "msg_hi": "Hi Double Duty Crew!",
-        "footer_area": f"Serving {SITE['base_city']}, FL and 50 miles around.",
+        "footer_area": f"Based in {SITE['base_city']}, FL. Serving Miami-Dade, Broward and Palm Beach.",
         "back": "All services", "includes": "What's included", "excludes": "Not included",
         "review_h": "Thank you for choosing us",
         "review_p": "A short review helps a small crew more than any ad. It takes a minute.",
@@ -252,19 +275,19 @@ T = {
         "ask_p": "Бригада из двух мастеров для кондо у океана от Bal Harbour до Hallandale. Говорим по-русски. Нажмите на задачу или напишите свою, обычно ответим ценой в течение часа.",
         "ask_ph": "например, повесить ТВ 65\"",
         "ask_btn": "Отправить нам",
-        "ask_chips": ["Повесить ТВ", "Собрать мебель", "Картины и зеркала", "Открыть квартиру к сезону", "Подготовка к шторму", "Мелкий ремонт", "Тяжёлое"],
+        "ask_chips": ["Повесить ТВ", "Собрать мебель", "Картины и зеркала", "Подготовить квартиру к приезду", "Подготовка к шторму", "Мелкий ремонт", "Тяжёлое"],
         "plates": ["Двое мастеров.", "Один звонок."],
         "from_line": f"Фиксированная цена до начала работ · минимальный выезд ${VM} · фотоотчёт после каждой работы",
         "slogan": ["Собрали.", "Повесили.", "Занесли.", "Починили."],
         "condo_h": "Для владельцев кондо у океана",
         "condo_p": "Наш район: башни от Bal Harbour и Sunny Isles до Aventura и Hallandale. Многие владельцы здесь часть года живут в другой стране, поэтому работаем так, как удобно вам и вашему зданию.",
-        "condo": [("Сначала правила здания", "Грузовой лифт, часы для работ и тишины: уточняем у здания и соблюдаем."), ("Пол и коридоры под защитой", "Сначала укрытие, потом инструмент. Упаковку забираем."), ("Открыть и закрыть сезон", "Подготовим квартиру к вашему прилёту и проверим при отъезде, с фото."), ("Вы ещё не во Флориде?", "Оставьте наше имя на ресепшене. Пришлём фото каждого шага.")],
+        "condo": [("Сначала правила здания", "Грузовой лифт, часы для работ и тишины: уточняем у здания и соблюдаем."), ("Пол и коридоры под защитой", "Сначала укрытие, потом инструмент. Упаковку забираем."), ("К приезду и на время отъезда", "Подготовим квартиру к вашему прилёту и проверим при отъезде, с фото."), ("Вы ещё не во Флориде?", "Оставьте наше имя на ресепшене. Пришлём фото каждого шага.")],
         "lang": "ru", "home": "/ru/", "other": "/", "other_label": "English",
         "title": f"Мастер для кондо в Sunny Isles, Aventura, Bal Harbour и Hallandale | {SITE['name']}",
-        "desc": f"Бригада из двух мастеров для владельцев кондо в Sunny Isles, Aventura, Bal Harbour и Hallandale Beach. Монтаж ТВ, сборка мебели, открыть и закрыть сезон, подготовка к шторму. Цена заранее, фотоотчёт, говорим по-русски. {SITE['phone_display']}.",
+        "desc": f"Бригада из двух мастеров для владельцев кондо в Sunny Isles, Aventura, Bal Harbour и Hallandale Beach. Монтаж ТВ, сборка мебели, подготовка квартиры к приезду и отъезду, подготовка к шторму. Цена заранее, фотоотчёт, говорим по-русски. {SITE['phone_display']}.",
         "tagline": "Двое мастеров. Один звонок. Любая мелочь по дому.",
         "hero_h": "Мастер на час в Hallandale и Aventura, который приезжает и доделывает",
-        "hero_p": f"Сборка мебели, монтаж ТВ, тяжёлое и мелкий ремонт в радиусе 50 миль от {SITE['base_city']}. Понятные цены. Пришлите фото — назовём цену. Говорим по-русски.",
+        "hero_p": f"Сборка мебели, монтаж ТВ, тяжёлое и мелкий ремонт по всей юго-восточной Флориде: Miami-Dade, Broward и Palm Beach. Понятные цены. Пришлите фото — назовём цену. Говорим по-русски.",
         "text_btn": "Прислать фото", "call_btn": "Позвонить", "quote_btn": "Узнать цену",
         "from": "от", "per_hour": "/час", "per_job": "за ТВ", "per_package": "пакет", "per_visit": "за выезд", "per_block": "до 2 часов",
         "min": f"минимум {MH} часа",
@@ -272,7 +295,7 @@ T = {
         "how_h": "Как это работает",
         "how": [("Фото задачи", "Пришлите фото и город. По-русски или по-английски."), ("Цена и время", "Ответим фиксированной ценой и окном, обычно в течение часа."), ("Сделано и убрано", "Делаем, убираем, фото результата. Оплата, когда всё нравится.")],
         "areas_h": "Где работаем",
-        "areas_p": f"В радиусе 50 миль от {SITE['base_city']}: Broward, Miami-Dade и юг Palm Beach.",
+        "areas_p": f"Вся юго-восточная Флорида: округа Miami-Dade, Broward и Palm Beach. Наша база в {SITE['base_city']}.",
         "promise_h": "Как мы работаем у вас дома",
         "guarantee_h": "Обещание вернуться",
         "guarantee_p": "Если в течение 30 дней что-то из сделанного нами не так, вернёмся и исправим бесплатно. Без споров и без платы за выезд.",
@@ -285,10 +308,10 @@ T = {
         "dont": ["Электрика и сантехника", "Работы дороже $2,500, несущие конструкции и всё, что требует разрешения", "Мы сервис мастеров на час, а не подрядчик"],
         "faq_h": "Вопросы",
         "faq": [
-            ("Сколько стоит мастер на час в Hallandale Beach?", f"У каждой работы фиксированная цена, минимальный выезд ${VM}. Монтаж ТВ до 65 дюймов $149, сборка каркаса кровати $109, первая мелкая починка $79. Три и больше разных работ за один приезд: скидка 10%, до $60."),
+            ("Сколько стоит мастер на час в Hallandale Beach?", f"У каждой работы фиксированная цена, минимальный выезд ${VM}. Монтаж ТВ до 65 дюймов $149, сборка каркаса кровати до queen $109, первая мелкая починка $79. Три и больше разных работ за один приезд: скидка 10%, до $60."),
             ("Говорите по-русски?", "Да, по-русски, по-украински и по-английски."),
             ("Как быстро приедете?", "Часто в тот же или на следующий день. Напишите — назовём ближайшее окно."),
-            ("Какие районы?", "Bal Harbour, Sunny Isles Beach, Golden Beach, Aventura, Hallandale Beach, Hollywood и остальной Broward и север Miami-Dade, до 50 миль."),
+            ("Какие районы?", "Bal Harbour, Sunny Isles Beach, Golden Beach, Aventura, Hallandale Beach, Hollywood и вся остальная юго-восточная Флорида: округа Miami-Dade, Broward и Palm Beach."),
             ("Как оплатить?", "Картой, Zelle или наличными после работы."),
         ],
         "form_h": "Узнать цену",
@@ -298,7 +321,7 @@ T = {
         "f_other": "Другое", "f_pick": "Выберите…", "f_send": "Открыть сообщение",
         "f_hint": f"С компьютера откроется письмо, или напишите на {SITE['phone_display']}.",
         "msg_hi": "Здравствуйте, Double Duty Crew!",
-        "footer_area": f"Работаем в {SITE['base_city']}, FL и на 50 миль вокруг.",
+        "footer_area": f"База в {SITE['base_city']}, FL. Работаем в Miami-Dade, Broward и Palm Beach.",
         "back": "Все услуги", "includes": "Что входит", "excludes": "Что не входит",
         "review_h": "Спасибо, что выбрали нас",
         "review_p": "Короткий отзыв помогает маленькой бригаде больше любой рекламы. Это минута.",
@@ -341,7 +364,7 @@ X = {
         "optin_msg": "I agree to receive texts and calls from Double Duty Crew about this request.",
         "pp": "Privacy Policy",
         "terms": "SMS Terms",
-        "skip": "Skip to content", "miles": "50 mi", "privacy": "Privacy",
+        "skip": "Skip to content", "miles": "3 counties", "privacy": "Privacy",
         "fine": f"{SITE['name']} is a handyman service. We do not perform electrical, plumbing or permitted work and we do not take jobs over $2,500.",
         "pm_h": "For property managers, realtors and designers",
         "pm_p": "Send the punch list for a unit and we handle it in one visit. You and the owner both get the price in writing before we start and a photo report when we finish.",
@@ -362,7 +385,7 @@ X = {
         "optin_msg": "Я согласен(на) получать SMS и звонки от Double Duty Crew по этой заявке.",
         "pp": "Политика конфиденциальности",
         "terms": "Условия SMS",
-        "skip": "К содержимому", "miles": "50 миль", "privacy": "Конфиденциальность",
+        "skip": "К содержимому", "miles": "3 округа", "privacy": "Конфиденциальность",
         "fine": f"{SITE['name']} — сервис мастеров на час. Мы не делаем электрику, сантехнику и работы, требующие разрешения, и не берём заказы дороже $2,500.",
         "pm_h": "Управляющим, риелторам и дизайнерам",
         "pm_p": "Пришлите список работ по квартире, сделаем его за один приезд. Вы и владелец получаете цену письменно до начала и фотоотчёт по окончании.",
@@ -383,7 +406,7 @@ X = {
         "optin_msg": "Я погоджуюся отримувати SMS і дзвінки від Double Duty Crew щодо цієї заявки.",
         "pp": "Політика конфіденційності",
         "terms": "Умови SMS",
-        "skip": "До вмісту", "miles": "50 миль", "privacy": "Конфіденційність",
+        "skip": "До вмісту", "miles": "3 округи", "privacy": "Конфіденційність",
         "fine": f"{SITE['name']} — сервіс майстрів на годину. Ми не робимо електрику, сантехніку та роботи, що потребують дозволу, і не беремо замовлення дорожчі за $2,500.",
         "pm_h": "Керуючим, рієлторам і дизайнерам",
         "pm_p": "Надішліть список робіт по квартирі, зробимо його за один приїзд. Ви і власник отримуєте ціну письмово до початку і фотозвіт після завершення.",
@@ -404,7 +427,7 @@ X = {
         "optin_msg": "Acepto recibir mensajes de texto y llamadas de Double Duty Crew sobre esta solicitud.",
         "pp": "Política de privacidad",
         "terms": "Términos de SMS",
-        "skip": "Ir al contenido", "miles": "50 millas", "privacy": "Privacidad",
+        "skip": "Ir al contenido", "miles": "3 condados", "privacy": "Privacidad",
         "fine": f"{SITE['name']} es un servicio de handyman. No hacemos trabajos eléctricos, de plomería ni que requieran permiso, y no aceptamos trabajos de más de $2,500.",
         "pm_h": "Para administradores, realtors y diseñadores",
         "pm_p": "Envíe la lista de pendientes de una unidad y la resolvemos en una visita. Usted y el dueño reciben el precio por escrito antes de empezar y un reporte con fotos al terminar.",
@@ -527,8 +550,9 @@ def business_ld():
         "knowsLanguage": ["en", "ru", "uk"],
         "address": {"@type": "PostalAddress", "addressLocality": SITE["base_city"], "addressRegion": "FL", "addressCountry": "US"},
         "additionalType": "https://en.wikipedia.org/wiki/Handyman",
-        "areaServed": [{"@type": "City", "name": f"{c}, FL"} for c in CITIES]
-        + [{"@type": "GeoCircle", "geoMidpoint": {"@type": "GeoCoordinates", "latitude": SITE["geo"][0], "longitude": SITE["geo"][1]}, "geoRadius": 80467}],
+        "areaServed": [{"@type": "AdministrativeArea", "name": f"{c} County, FL"} for c, _ in COUNTIES]
+        + [{"@type": "City", "name": f"{c}, FL"} for c in CITIES]
+        + [{"@type": "AdministrativeArea", "name": f"{county} County, FL"} for county, _ in COUNTIES],
         "knowsAbout": ["TV mounting on concrete walls", "Furniture assembly", "IKEA assembly", "Condo move-in setup",
                        "Snowbird condo opening and closing", "Hurricane preparation for condos", "Small home repairs"],
         "contactPoint": {"@type": "ContactPoint", "telephone": SITE["phone_e164"], "contactType": "customer service",
@@ -688,9 +712,14 @@ def form(t, city=None, service=None):
     def opts(names, picked=None):
         names = list(names)
         head = f'<option value="" disabled hidden{"" if picked in names else " selected"}>{escape(t["f_pick"])}</option>'
-        return head + "".join(f"<option{' selected' if n == picked else ''}>{escape(n)}</option>" for n in names)
+        return head + "".join(opt(n, picked) for n in names)
+    def opt(n, picked):
+        return f"<option{' selected' if n == picked else ''}>{escape(n)}</option>"
     svc_opts = opts([s[t['lang']]['name'] for s in SERVICES] + [t['f_other']], service)
-    city_opts = opts(CITIES + [t['f_other']], city)
+    # Cities come grouped by county; option order is the same in every language, so a draft keeps its place.
+    city_opts = (f'<option value="" disabled hidden{"" if city in ALL_CITIES else " selected"}>{escape(t["f_pick"])}</option>'
+                 + "".join(f'<optgroup label="{escape(county)}">' + "".join(opt(n, city) for n in cs) + "</optgroup>" for county, cs in COUNTIES)
+                 + opt(t['f_other'], city))
     when_opts = opts(t["f_when_opts"])
     api = bool(SITE["turnstile_sitekey"])
     form_p, f_send, f_hint = (t["api_p"], t["api_send"], t["api_hint"]) if api else (t["form_p"], t["f_send"], t["f_hint"])
@@ -788,7 +817,7 @@ def home(lang):
     <div><b data-count="{VM}" data-pre="$">${VM}</b><span>{ {'en': 'visit minimum', 'ru': 'минимальный выезд', 'uk': 'мінімальний виїзд', 'es': 'visita mínima'}[lang] }</span></div>
     <div><b data-count="149" data-pre="$">$149</b><span>{ {'en': 'TV on the wall, up to 65 in', 'ru': 'ТВ на стену, до 65 дюймов', 'uk': 'ТВ на стіну, до 65 дюймів', 'es': 'TV en la pared, hasta 65 pulgadas'}[lang] }</span></div>
     <div><b>EN · RU · UA</b><span>{ {'en': 'we speak all three', 'ru': 'говорим на трёх языках', 'uk': 'говоримо трьома мовами', 'es': 'hablamos inglés, ruso y ucraniano'}[lang] }</span></div>
-    <div><b data-count="50" data-suf="{t['miles'][2:]}">{t['miles']}</b><span>{escape(SITE['base_city'])}</span></div>
+    <div><b data-count="3" data-suf="{t['miles'][1:]}">{t['miles']}</b><span>Miami-Dade · Broward · Palm Beach</span></div>
   </div>
 </section>
 <section class="slogan" data-reveal aria-label="{escape(' '.join(t['slogan']))}"><div class="wrap slogan-in">{slogan}</div></section>
@@ -812,8 +841,113 @@ def home(lang):
 
 
 # Landing blocks for services we send ads to. Prices are the flat menu v2.
+# ---- Home page v2 -------------------------------------------------------------------------
+# The page is a hand-built template (src/home_v2/index.html + static/v2.css + static/v2.js).
+# The generator writes it once per language: texts from the template (EN) and from the `locales`
+# table inside v2.js (RU/UK/ES), plus the head, links, form settings and the city list from here.
+# v2.js is the only script on this page: app.js is NOT loaded, or the form would send twice.
+_V2_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "home_v2")
+V2_V = _h.sha1(b"".join(open(os.path.join(_STATIC, f), "rb").read() for f in ("v2.css", "v2.js"))).hexdigest()[:8]
+
+
+def _v2_locales():
+    js = open(os.path.join(_STATIC, "v2.js"), encoding="utf-8").read()
+    a = js.index("const locales = ") + len("const locales = ")
+    return json.loads(js[a:js.index("\n};", a) + 2])
+
+
+V2_L = _v2_locales()
+
+
+def v2_text(lang, key, en):
+    row = V2_L.get(key)
+    return en if lang == "en" or not row else row[("ru", "uk", "es").index(lang)]
+
+
+def home_v2(lang):
+    t = T[lang]
+    path, alt = t["home"], {l: T[l]["home"] for l in LANGS}
+    src = open(os.path.join(_V2_DIR, "index.html"), encoding="utf-8").read()
+    body = src[src.index("<body>"):src.index("</html>")]
+
+    def once(a, b):
+        nonlocal body
+        assert body.count(a) == 1, a[:60]
+        body = body.replace(a, b)
+
+    # Prices live in the template as numbers; they must be the menu's. A menu change fails the build here.
+    fp = dict(FURN_P)
+    menu = {"tv": TV_P["base"], "cover": TV_P["cord"], "sound": TV_P["soundbar"], "bed": fp["kingbed"], "night": fp["nightstand"],
+            "dresser": fp["dresser"], "crib": fp["crib"], "anchor": fp["antitip"]}
+    for key, price in menu.items():
+        found = set(re.findall(rf'data-(?:key|task)="{key}" data-[pu]="(\d+)"', body))
+        assert found == {str(price)}, (key, found, price)
+    assert f'data-calc data-min="{VM}" data-off="{TV_P["second_off"]}"' in body
+    assert set(re.findall(r'name="wall" value="(?:metal|concrete)" data-core data-p="(\d+)"', body)) == {str(TV_P["hard"])}
+
+    # Texts. An element with data-i18n holds text only, so everything up to the next tag is its text.
+    body = re.sub(r'(<[^<>]*\sdata-i18n="([^"]+)"[^<>]*>)([^<]*)',
+                  lambda m: m.group(1) + escape(v2_text(lang, m.group(2), unescape(m.group(3))), quote=False), body)
+    body = re.sub(r'alt="([^"]*)" data-alt="([^"]+)"',
+                  lambda m: f'alt="{escape(v2_text(lang, m.group(2), unescape(m.group(1))))}" data-alt="{m.group(2)}"', body)
+    title = v2_text(lang, "page.title", re.search(r"<title[^>]*>([^<]*)", src).group(1))
+
+    # Links: service-area and review pages exist per language, privacy and terms only once.
+    body = re.sub(r'href="/(areas|review)/', lambda m: f'href="{PREFIX[lang]}/{m.group(1)}/', body)
+    for l in LANGS:
+        a = f'data-lang-switch="{l}" data-ev="language" aria-pressed="{"true" if l == "en" else "false"}"'
+        once(a, f'data-lang-switch="{l}" data-href="{alt[l]}" data-ev="language" aria-pressed="{"true" if l == lang else "false"}"')
+
+    # Form: endpoint, Turnstile key and phone come from SITE, the city list is the full one.
+    body = re.sub(r'<form method="post" action="/api/lead" id="qform"[^>]*>',
+                  f'<form method="post" action="{SITE["lead_api"]}" id="qform" data-clarity-mask="True" {form_data(t)}>', body, count=1)
+    a = body.index('<select name="city" required>') + len('<select name="city" required>')
+    old = body[a:body.index("</select>", a)]
+    pick, other = re.search(r'<option data-i18n="choose"[^>]*>[^<]*</option>', old).group(0), re.search(r'<option data-i18n="city13"[^>]*>[^<]*</option>', old).group(0)
+    for c in re.findall(r'data-city="([^"]+)"', body):
+        assert c in ALL_CITIES, c
+    groups = "".join(f'<optgroup label="{escape(county)}">' + "".join(f"<option>{escape(n)}</option>" for n in cs) + "</optgroup>" for county, cs in COUNTIES)
+    body = body[:a] + pick + groups + other + body[a + len(old):]
+
+    # Footer: the service pages stay one click from the home page.
+    svc = "".join(f'<a href="{svc_url(lang, s["slug"])}" data-ev="service_page" class="v2-link">{escape(s[lang]["name"])}</a>' for s in SERVICES)
+    once("</div></footer>", f' <div class="v2-foot-services">{svc}</div>\n</div></footer>')
+    once("boot.src='./v2.js'", f"boot.src='/v2.js?v={V2_V}'")
+
+    alts = "".join(f'<link rel="alternate" hreflang="{l}" href="{SITE["domain"]}{alt[l]}">\n' for l in LANGS)
+    desc = t["desc"]
+    return f"""<!doctype html>
+<html lang="{lang}" id="top" data-packed-three>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{escape(title)}</title>
+<meta name="description" content="{escape(desc)}">
+<link rel="canonical" href="{SITE['domain']}{path}">
+{alts}<link rel="alternate" hreflang="x-default" href="{SITE['domain']}{alt['en']}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{escape(title)}">
+<meta property="og:description" content="{escape(desc)}">
+<meta property="og:url" content="{SITE['domain']}{path}">
+<meta property="og:site_name" content="{SITE['name']}">
+<meta property="og:locale" content="{OG_LOCALE[lang]}">
+<meta property="og:image" content="{SITE['domain']}/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{SITE['domain']}/og.png">
+<meta name="theme-color" content="#f6f2ea">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/v2.css?v={V2_V}">
+{tracking()}{ld(business_ld())}
+</head>
+{body}</html>
+"""
+
+
 TV_P = {"base": 149, "big": 199, "hard": 50, "motion": 40, "soundbar": 59, "cord": 59, "takedown": 49, "second_off": 20, "late": 30}
-FURN_P = [("bed", 109), ("dresser", 99), ("nightstand", 59), ("desk", 99), ("pax", 169), ("crib", 109), ("outdoor", 159), ("antitip", 25)]
+FURN_P = [("bed", 109), ("kingbed", 189), ("dresser", 129), ("dresser5", 159), ("dresser7", 189), ("nightstand", 59), ("desk", 99), ("pax", 169), ("crib", 109), ("outdoor", 159), ("antitip", 25)]
 LANDINGS = {
     "furniture-assembly": {
         "photos": ("end-tables", "nightstand"),
@@ -821,9 +955,9 @@ LANDINGS = {
             "h1": "Furniture assembled, flat price per piece",
             "calc_h": "Build your price", "calc_p": "Set how many of each. This is the price you pay, set before we come.",
             "items_h": "What needs assembling",
-            "items": {"bed": "Bed frame", "dresser": "Dresser", "nightstand": "Nightstand", "desk": "Desk or table", "pax": "IKEA PAX wardrobe, per section", "crib": "Crib", "outdoor": "Outdoor set", "antitip": "Anchor a tall piece to the wall"},
-            "total": "Your price", "send": "Send me this price", "msg": "Furniture assembly from the price builder:",
-            "note": "The visit minimum is $129. Evenings and Sundays add $30. Something not on the list? Send a photo or a link and we text a flat price.",
+            "items": {"bed": "Bed frame, up to queen", "kingbed": "King bed frame", "dresser": "Dresser, up to 4 drawers", "dresser5": "Dresser, 5-6 drawers", "dresser7": "Dresser, 7 or more drawers", "nightstand": "Nightstand", "desk": "Desk or table", "pax": "IKEA PAX wardrobe, per section", "crib": "Crib", "outdoor": "Outdoor set", "antitip": "Anchor a tall piece to the wall"},
+            "total": "Your price", "send": "Send me this price", "msg": "Furniture assembly from the price builder:", "volume": "Assembly {sum}, volume discount {pct}%: −{off}",
+            "note": "Three or four pieces in one visit: 5% off the assembly; five or more: 10% off. The visit minimum is $129. Evenings and Sundays add $30. Something not on the list? Send a photo or a link and we text a flat price.",
             "photos_h": "A real job, not a stock photo",
             "caps": ("Glass end tables assembled in a Delray Beach rental, December 2026.", "One of two nightstands from the same visit, drawers aligned."),
             "steps_h": "How it goes", "steps": [("Send the list", "Builder above, or photos and links by text. We confirm the price and a time window."), ("We come as two", "Tools, bits and anchors come with us. Boxes are broken down and taken to the trash room."), ("You check, then pay", "Zelle, card or cash after you have opened every drawer and door.")],
@@ -834,9 +968,9 @@ LANDINGS = {
             "h1": "Сборка мебели, цена за предмет известна заранее",
             "calc_h": "Соберите свою цену", "calc_p": "Укажите, сколько чего. Это цена, которую вы платите. Она известна до нашего приезда.",
             "items_h": "Что собрать",
-            "items": {"bed": "Каркас кровати", "dresser": "Комод", "nightstand": "Тумбочка", "desk": "Стол", "pax": "Шкаф IKEA PAX, за секцию", "crib": "Детская кроватка", "outdoor": "Комплект уличной мебели", "antitip": "Закрепить высокий предмет к стене"},
-            "total": "Ваша цена", "send": "Отправить эту цену", "msg": "Сборка мебели, расчёт с сайта:",
-            "note": "Минимальный выезд $129. Вечером и в воскресенье +$30. Чего-то нет в списке? Пришлите фото или ссылку, назовём фиксированную цену.",
+            "items": {"bed": "Каркас кровати до queen", "kingbed": "Каркас кровати king", "dresser": "Комод до 4 ящиков", "dresser5": "Комод, 5–6 ящиков", "dresser7": "Комод от 7 ящиков", "nightstand": "Тумбочка", "desk": "Стол", "pax": "Шкаф IKEA PAX, за секцию", "crib": "Детская кроватка", "outdoor": "Комплект уличной мебели", "antitip": "Закрепить высокий предмет к стене"},
+            "total": "Ваша цена", "send": "Отправить эту цену", "msg": "Сборка мебели, расчёт с сайта:", "volume": "Сборка {sum}, скидка за объём {pct}%: −{off}",
+            "note": "Три-четыре предмета за один выезд: скидка 5% на сборку, от пяти предметов 10%. Минимальный выезд $129. Вечером и в воскресенье +$30. Чего-то нет в списке? Пришлите фото или ссылку, назовём фиксированную цену.",
             "photos_h": "Наша работа, а не картинка из интернета",
             "caps": ("Стеклянные столики, собранные в доме под аренду в Делрей-Бич, декабрь 2026.", "Одна из двух тумбочек с того же визита, ящики выставлены ровно."),
             "steps_h": "Как это проходит", "steps": [("Пришлите список", "Расчёт выше или фото и ссылки в сообщении. Подтвердим цену и окно времени."), ("Приезжаем вдвоём", "Инструмент и крепёж привозим с собой. Коробки разбираем и относим в мусорную комнату."), ("Проверили и оплатили", "Zelle, карта или наличные, когда вы открыли каждый ящик и дверцу.")],
@@ -847,9 +981,9 @@ LANDINGS = {
             "h1": "Збирання меблів, ціна за предмет відома заздалегідь",
             "calc_h": "Складіть свою ціну", "calc_p": "Вкажіть, скільки чого. Це ціна, яку ви платите. Вона відома до нашого приїзду.",
             "items_h": "Що зібрати",
-            "items": {"bed": "Каркас ліжка", "dresser": "Комод", "nightstand": "Тумбочка", "desk": "Стіл", "pax": "Шафа IKEA PAX, за секцію", "crib": "Дитяче ліжечко", "outdoor": "Комплект вуличних меблів", "antitip": "Закріпити високий предмет до стіни"},
-            "total": "Ваша ціна", "send": "Надіслати цю ціну", "msg": "Збирання меблів, розрахунок із сайту:",
-            "note": "Мінімальний виїзд $129. Увечері та в неділю +$30. Чогось немає у списку? Надішліть фото або посилання, назвемо фіксовану ціну.",
+            "items": {"bed": "Каркас ліжка до queen", "kingbed": "Каркас ліжка king", "dresser": "Комод до 4 шухляд", "dresser5": "Комод, 5–6 шухляд", "dresser7": "Комод від 7 шухляд", "nightstand": "Тумбочка", "desk": "Стіл", "pax": "Шафа IKEA PAX, за секцію", "crib": "Дитяче ліжечко", "outdoor": "Комплект вуличних меблів", "antitip": "Закріпити високий предмет до стіни"},
+            "total": "Ваша ціна", "send": "Надіслати цю ціну", "msg": "Збирання меблів, розрахунок із сайту:", "volume": "Збирання {sum}, знижка за обсяг {pct}%: −{off}",
+            "note": "Три-чотири предмети за один виїзд: знижка 5% на збирання, від п’яти предметів 10%. Мінімальний виїзд $129. Увечері та в неділю +$30. Чогось немає у списку? Надішліть фото або посилання, назвемо фіксовану ціну.",
             "photos_h": "Наша робота, а не картинка з інтернету",
             "caps": ("Скляні столики, зібрані в орендному будинку в Делрей-Біч, грудень 2026.", "Одна з двох тумбочок із того самого візиту, шухляди виставлені рівно."),
             "steps_h": "Як це відбувається", "steps": [("Надішліть список", "Розрахунок вище або фото й посилання в повідомленні. Підтвердимо ціну й вікно часу."), ("Приїжджаємо вдвох", "Інструмент і кріплення привозимо з собою. Коробки розбираємо й відносимо до сміттєвої кімнати."), ("Перевірили й оплатили", "Zelle, картка або готівка, коли ви відкрили кожну шухляду й дверцята.")],
@@ -860,9 +994,9 @@ LANDINGS = {
             "h1": "Muebles armados, precio fijo por pieza",
             "calc_h": "Arme su precio", "calc_p": "Indique cuántos de cada uno. Este es el precio que paga, definido antes de que lleguemos.",
             "items_h": "Qué hay que armar",
-            "items": {"bed": "Base de cama", "dresser": "Cómoda", "nightstand": "Mesa de noche", "desk": "Escritorio o mesa", "pax": "Clóset IKEA PAX, por sección", "crib": "Cuna", "outdoor": "Juego de exterior", "antitip": "Anclar un mueble alto a la pared"},
-            "total": "Su precio", "send": "Enviarme este precio", "msg": "Armado de muebles, cálculo del sitio:",
-            "note": "La visita mínima es de $129. Noches y domingos, $30 más. ¿Algo que no está en la lista? Envíe una foto o un enlace y le damos un precio fijo.",
+            "items": {"bed": "Base de cama, hasta queen", "kingbed": "Base de cama king", "dresser": "Cómoda de hasta 4 cajones", "dresser5": "Cómoda de 5 a 6 cajones", "dresser7": "Cómoda de 7 cajones o más", "nightstand": "Mesa de noche", "desk": "Escritorio o mesa", "pax": "Clóset IKEA PAX, por sección", "crib": "Cuna", "outdoor": "Juego de exterior", "antitip": "Anclar un mueble alto a la pared"},
+            "total": "Su precio", "send": "Enviarme este precio", "msg": "Armado de muebles, cálculo del sitio:", "volume": "Armado {sum}, descuento por volumen {pct}%: −{off}",
+            "note": "Tres o cuatro piezas en una visita: 5% de descuento en el armado; cinco o más: 10%. La visita mínima es de $129. Noches y domingos, $30 más. ¿Algo que no está en la lista? Envíe una foto o un enlace y le damos un precio fijo.",
             "photos_h": "Un trabajo real, no una foto de catálogo",
             "caps": ("Mesas de vidrio armadas en una casa de alquiler en Delray Beach, diciembre de 2026.", "Una de dos mesas de noche de la misma visita, con los cajones alineados."),
             "steps_h": "Cómo funciona", "steps": [("Envíe la lista", "El cálculo de arriba, o fotos y enlaces por mensaje. Confirmamos el precio y el horario."), ("Vamos los dos", "Llevamos herramientas y anclajes. Desarmamos las cajas y las llevamos al cuarto de basura."), ("Revisa y luego paga", "Zelle, tarjeta o efectivo cuando ya abrió cada cajón y puerta.")],
@@ -971,7 +1105,7 @@ def landing(t, s, c, L):
     else:
         rows = "".join(
             f'<label class="opt qty"><span>{escape(L["items"][k])}</span><b>${pr}</b>'
-            f'<input type="number" inputmode="numeric" min="0" max="20" value="{1 if k == "bed" else 0}" data-u="{pr}" data-label="{escape(L["items"][k])}" aria-label="{escape(L["items"][k])}"></label>'
+            f'<input type="number" inputmode="numeric" min="0" max="20" value="{1 if k == "bed" else 0}" data-u="{pr}"{"" if k == "antitip" else ' data-piece="one"' if k == "pax" else ' data-piece="n"'} data-label="{escape(L["items"][k])}" aria-label="{escape(L["items"][k])}"></label>'
             for k, pr in FURN_P)
         fields = f"<fieldset><legend>{escape(L['items_h'])}</legend>{rows}</fieldset>"
         start, floor = VM, VM
@@ -988,8 +1122,9 @@ def landing(t, s, c, L):
 </div></section>
 <section class="sec" id="calc"><div class="wrap narrow">
   <h2>{escape(L['calc_h'])}</h2><p>{escape(L['calc_p'])}</p>
-  <form class="calc" data-calc data-off="{P['second_off']}" data-msg="{escape(L['msg'])}" data-total-label="{escape(L['total'])}" data-service="{escape(c['name'])}" data-min="{floor}">
+  <form class="calc" data-calc data-off="{P['second_off']}" data-msg="{escape(L['msg'])}" data-total-label="{escape(L['total'])}" data-service="{escape(c['name'])}" data-min="{floor}"{f' data-volume="{escape(L["volume"])}"' if L.get("volume") else ""}>
     {fields}
+    {'<p class="hint" data-volume hidden></p>' if L.get("volume") else ""}
     <div class="calc-total"><span>{escape(L['total'])}</span><output data-total>${start}</output></div>
     <button class="btn btn-accent btn-wide" type="submit">{escape(L['send'])}</button>
     <p class="hint">{escape(L['note'])}</p>
@@ -1020,7 +1155,7 @@ def service_page(lang, s):
     dont_block = f'<h2>{t["excludes"]}</h2><ul class="crosses">{dont}</ul>' if dont else ""
     svc_ld = {"@context": "https://schema.org", "@type": "Service", "name": c["name"], "description": c["answer"],
               "provider": {"@id": SITE["domain"] + "/#business"},
-              "areaServed": [f"{x}, FL" for x in CITIES],
+              "areaServed": [f"{c} County, FL" for c, _ in COUNTIES] + [f"{x}, FL" for x in CITIES],
               "offers": {"@type": "Offer", "price": s["price_from"], "priceCurrency": "USD"}}
     html = head(t, title, c["answer"], path, alt, [svc_ld, faq_ld(c["faq"])])
     land = LANDINGS.get(s["slug"])
@@ -1110,11 +1245,11 @@ AREAS = [
 ]
 AREA_T = {
     "en": {"h1": "Handyman in {c}", "title": "Handyman in {c}, FL: TV mounting, furniture assembly, condo setup", "why": "What we usually do in {c}", "svc": "Services and prices in {c}", "all": "All areas",
-           "q1": "How much does a handyman cost in {c}?", "q2": "How fast can you come to {c}?", "a2": "Often the same or next day. Text us a photo of the job and we reply with a price and the nearest slot."},
+           "q1": "How much does a handyman cost in {c}?", "q2": "How fast can you come to {c}?", "a2_far": "We come to {c} on route days, when we already work nearby, usually within a few days. An order of $600 or more opens its own day there. Text us a photo and we name the nearest date.", "a2": "Often the same or next day. Text us a photo of the job and we reply with a price and the nearest slot."},
     "ru": {"h1": "Мастер на час в {c}", "title": "Мастер на час в {c}, FL: монтаж ТВ, сборка мебели, подготовка кондо", "why": "Что мы обычно делаем в {c}", "svc": "Услуги и цены в {c}", "all": "Все районы",
-           "q1": "Сколько стоит мастер на час в {c}?", "q2": "Как быстро приедете в {c}?", "a2": "Часто в тот же или на следующий день. Пришлите фото задачи, ответим ценой и ближайшим окном."},
+           "q1": "Сколько стоит мастер на час в {c}?", "q2": "Как быстро приедете в {c}?", "a2_far": "В {c} приезжаем в дни маршрута, когда уже работаем рядом, обычно в течение нескольких дней. Заказ от $600 открывает отдельный день там. Пришлите фото задачи, назовём ближайшую дату.", "a2": "Часто в тот же или на следующий день. Пришлите фото задачи, ответим ценой и ближайшим окном."},
     "uk": {"h1": "Майстер на годину в {c}", "title": "Майстер на годину в {c}, FL: монтаж ТВ, збирання меблів, підготовка кондо", "why": "Що ми зазвичай робимо в {c}", "svc": "Послуги та ціни в {c}", "all": "Усі райони",
-           "q1": "Скільки коштує майстер на годину в {c}?", "q2": "Як швидко приїдете в {c}?", "a2": "Часто того ж або наступного дня. Надішліть фото завдання, відповімо ціною і найближчим вікном."},
+           "q1": "Скільки коштує майстер на годину в {c}?", "q2": "Як швидко приїдете в {c}?", "a2_far": "У {c} приїжджаємо в дні маршруту, коли вже працюємо поруч, зазвичай протягом кількох днів. Замовлення від $600 відкриває окремий день там. Надішліть фото завдання, назвемо найближчу дату.", "a2": "Часто того ж або наступного дня. Надішліть фото завдання, відповімо ціною і найближчим вікном."},
 }
 AREAS_ES = {
     "sunny-isles-beach": {"lead": "Sunny Isles Beach es una hilera de torres frente al mar a lo largo de Collins Avenue, con muchos dueños que viven aquí solo parte del año. Estamos a pocos minutos al norte, en Hallandale Beach.",
@@ -1131,7 +1266,9 @@ AREAS_ES = {
 for _a in AREAS:
     _a["es"] = AREAS_ES[_a["slug"]]
 AREA_T["es"] = {"h1": "Handyman en {c}", "title": "Handyman en {c}, FL: montaje de TV, armado de muebles, preparación de condominios", "why": "Lo que solemos hacer en {c}", "svc": "Servicios y precios en {c}", "all": "Todas las zonas",
-                "q1": "¿Cuánto cuesta un handyman en {c}?", "q2": "¿Qué tan rápido pueden venir a {c}?", "a2": "A menudo el mismo día o al siguiente. Envíenos una foto del trabajo y le respondemos con precio y el horario más cercano."}
+                "q1": "¿Cuánto cuesta un handyman en {c}?", "q2": "¿Qué tan rápido pueden venir a {c}?", "a2_far": "Vamos a {c} en días de ruta, cuando ya trabajamos cerca, normalmente en pocos días. Un pedido de $600 o más abre su propio día allí. Envíenos una foto y le decimos la fecha más cercana.", "a2": "A menudo el mismo día o al siguiente. Envíenos una foto del trabajo y le respondemos con precio y el horario más cercano."}
+from geo_areas import EXTRA_AREAS, FAR_AREAS  # noqa: E402  (GEO loop: more city pages)
+AREAS += EXTRA_AREAS
 AREA_SLUG = {a["city"]: a["slug"] for a in AREAS}
 
 
@@ -1142,13 +1279,16 @@ def area_url(lang, slug):
 def area_extra(lang, a):
     """Links from a city page to its city x service pages (GEO). Defined late: uses geo helpers."""
     items = [(G.CS_T[sv][lang]["h1"].format(c=a["city"]), cs_url(lang, a["slug"], sv)) for sv in G.CITY_SERVICES]
-    return f'<section class="sec"><div class="wrap narrow">{link_list(items)}</div></section>'
+    others = [(AREA_T[lang]["h1"].format(c=o["city"]), area_url(lang, o["slug"])) for o in AREAS if o is not a]
+    return (f'<section class="sec"><div class="wrap narrow">{link_list(items)}'
+            f'<h2>{escape(AREA_T[lang]["all"])}</h2>{link_list(others)}</div></section>')
 
 
 def area_page(lang, a):
     t, at, c, city = T[lang], AREA_T[lang], a[lang], a["city"]
     path, paths = area_url(lang, a["slug"]), {l: area_url(l, a["slug"]) for l in LANGS}
-    faq = [(at["q1"].format(c=city), T[lang]["faq"][0][1]), (at["q2"].format(c=city), at["a2"])]
+    a2 = at["a2_far"].format(c=city) if a["slug"] in FAR_AREAS else at["a2"]
+    faq = [(at["q1"].format(c=city), T[lang]["faq"][0][1]), (at["q2"].format(c=city), a2)]
     pts = "".join(f"<li>{escape(x)}</li>" for x in c["pts"])
     cards = "".join(f'<a class="card" href="{svc_url(lang, s["slug"])}">{icon(s["icon"])}<h3>{escape(s[lang]["name"])}</h3><p>{escape(s[lang]["short"])}</p><p class="price">{price_label(s, t)}</p></a>' for s in SERVICES)
     svc_ld = {"@context": "https://schema.org", "@type": "Service", "name": at["h1"].format(c=city), "description": c["lead"],
@@ -1358,17 +1498,18 @@ def terms_page():
 
 def llms_txt():
     lines = [f"# {SITE['name']}", "",
-             f"> Two-person handyman crew based in {SITE['base_city']}, Florida, focused on oceanfront condo owners, many of them seasonal, from Bal Harbour and Sunny Isles Beach to Aventura and Hallandale Beach. Also serves homes and condos within 50 miles (Broward, north Miami-Dade, south Palm Beach). Photo report after every job; can work while the owner is away if the building allows access. English, Russian and Ukrainian.", "",
+             f"> Two-person handyman crew based in {SITE['base_city']}, Florida, focused on oceanfront condo owners, many of them seasonal, from Bal Harbour and Sunny Isles Beach to Aventura and Hallandale Beach. Also serves homes and condos across all of Southeast Florida (Miami-Dade, Broward and Palm Beach counties). Photo report after every job; can work while the owner is away if the building allows access. English, Russian and Ukrainian.", "",
              f"- Phone / text: {SITE['phone_display']}", f"- Email: {SITE['email']}", f"- Hours: {SITE['hours_en']}",
-             f"- Prices: flat price per task, visit minimum ${VM}; TV mounting $149 up to 65 inches (concrete or metal studs +$50); bed frame assembly $109; first small fix $79; season open or close from $295.",
+             f"- Prices: flat price per task, visit minimum ${VM}; TV mounting $149 up to 65 inches (concrete or metal studs +$50); bed frame assembly up to queen $109 (king $189); first small fix $79; season open or close from $295.",
              "- Payment: card, Zelle, cash after the job.",
              "- Not offered: electrical, plumbing, permitted or structural work, jobs over $2,500. Handyman service, not a contractor.",
-             "- Areas: " + ", ".join(CITIES) + ".", "", "## Services", ""]
+             "- Areas: all of Southeast Florida (Miami-Dade, Broward and Palm Beach counties): " + ", ".join(ALL_CITIES) + ".", "", "## Services", ""]
     for s in SERVICES:
         lines.append(f"- [{s['en']['name']}]({SITE['domain']}{svc_url('en', s['slug'])}): {s['en']['answer']}")
     lines += ["", "## Areas", ""] + [f"- [{a['city']}]({SITE['domain']}{area_url('en', a['slug'])}): {a['en']['lead']}" for a in AREAS]
     lines += ["", "## Answers", ""] + [f"- [{a['en']['q']}]({SITE['domain']}{answer_url('en', a['slug'])}): {a['en']['a']}" for a in G.ANSWERS]
     lines += ["", "## City services", ""] + [f"- [{G.CS_T[sv]['en']['h1'].format(c=a['city'])}]({SITE['domain']}{cs_url('en', a['slug'], sv)})" for a in AREAS for sv in G.CITY_SERVICES]
+    lines += ["", "## Reviews (verbatim, from our public profiles)", ""] + [f'- "{txt}" — {who}, {src}' for txt, who, src in REVIEWS]
     lines += ["", "## Profiles", ""] + [f"- {n}: {u}" for n, u in profiles()]
     lines += ["", "## Other languages", "", f"- [Русская версия]({SITE['domain']}/ru/)", f"- [Українська версія]({SITE['domain']}/uk/)", f"- [Versión en español]({SITE['domain']}/es/)"]
     return "\n".join(lines) + "\n"
@@ -1390,7 +1531,7 @@ def main(out):
     os.makedirs(out)
     urls = []
     for lang in LANGS:
-        write(out, T[lang]["home"], home(lang)); urls.append(T[lang]["home"])
+        write(out, T[lang]["home"], home_v2(lang)); urls.append(T[lang]["home"])
         for s in SERVICES:
             write(out, svc_url(lang, s["slug"]), service_page(lang, s)); urls.append(svc_url(lang, s["slug"]))
     for a in AREAS:
@@ -1405,11 +1546,11 @@ def main(out):
                 write(out, cs_url(lang, a["slug"], sv), city_service_page(lang, a, sv)); urls.append(cs_url(lang, a["slug"], sv))
     for lang in LANGS:
         write(out, PREFIX[lang] + "/review/", review_page(lang))
-    for f in ("styles.css", "app.js", "track.js", "favicon.svg", "og.png", "apple-touch-icon.png"):
+    for f in ("styles.css", "app.js", "track.js", "v2.css", "v2.js", "favicon.svg", "og.png", "apple-touch-icon.png"):
         shutil.copy(os.path.join(here, "static", f), os.path.join(out, f))
     shutil.copytree(os.path.join(here, "static", "work"), os.path.join(out, "work"), dirs_exist_ok=True)
     write(out, "/llms.txt", llms_txt())
-    write(out, "/robots.txt", "User-agent: *\nAllow: /\nDisallow: /review/\nDisallow: /ru/review/\nDisallow: /uk/review/\nDisallow: /j/\n\n"
+    write(out, "/robots.txt", "User-agent: *\nAllow: /\nDisallow: /review/\nDisallow: /ru/review/\nDisallow: /uk/review/\nDisallow: /j/\nDisallow: /pay/\n\n"
           + "".join(f"User-agent: {b}\nAllow: /\nDisallow: /j/\n\n" for b in ("GPTBot", "OAI-SearchBot", "ChatGPT-User", "PerplexityBot", "ClaudeBot", "Claude-SearchBot", "Google-Extended", "Applebot-Extended"))
           + f"Sitemap: {SITE['domain']}/sitemap.xml\n")
     today = datetime.date.today().isoformat()
@@ -1431,6 +1572,8 @@ def main(out):
     jobs = os.path.join(here, "jobs")  # sealed crew job cards (src/seal_job.py), unlisted
     if os.path.isdir(jobs):
         shutil.copytree(jobs, os.path.join(out, "j"))
+    os.makedirs(os.path.join(out, "pay"))  # card payment with a tip; talks to worker/src/pay.js
+    shutil.copy(os.path.join(here, "static", "pay.html"), os.path.join(out, "pay", "index.html"))
     write(out, "/404.html", not_found())
     write(out, "/CNAME", "doubledutycrew.com\n")
     write(out, "/.nojekyll", "")

@@ -110,7 +110,7 @@ ANSWERS = [
         "services": ["furniture-assembly"],
         "en": {
             "q": "How long does it take to assemble an IKEA PAX wardrobe or an IKEA bed?",
-            "a": "For an experienced assembler, an IKEA bed frame usually takes 1 to 2 hours and a PAX wardrobe frame with doors takes 2 to 4 hours, more with many drawers and interior fittings. Double Duty Crew charges a flat price per piece: bed frame $109, PAX $169 per section, visit minimum $129, and anchors tall pieces to the wall for $25 each.",
+            "a": "For an experienced assembler, an IKEA bed frame usually takes 1 to 2 hours and a PAX wardrobe frame with doors takes 2 to 4 hours, more with many drawers and interior fittings. Double Duty Crew charges a flat price per piece: bed frame up to queen $109 (king $189), PAX $169 per section, visit minimum $129, and anchors tall pieces to the wall for $25 each.",
             "steps": ["Send the IKEA order list or a photo of the boxes; we send the total before coming.",
                       "Tall wardrobes are assembled lying down and raised by two people, so a two-person crew is faster for PAX.",
                       "Tall furniture is anchored to the wall against tip-over; in concrete we use concrete anchors.",
@@ -119,7 +119,7 @@ ANSWERS = [
         },
         "ru": {
             "q": "Сколько времени занимает сборка шкафа IKEA PAX или кровати IKEA?",
-            "a": "У опытного сборщика кровать IKEA обычно занимает 1–2 часа, каркас шкафа PAX с дверями — 2–4 часа, дольше с ящиками и наполнением. Double Duty Crew берёт фиксированную цену за предмет: каркас кровати $109, PAX $169 за секцию, минимальный выезд $129, и крепит высокую мебель к стене за $25 за предмет.",
+            "a": "У опытного сборщика кровать IKEA обычно занимает 1–2 часа, каркас шкафа PAX с дверями — 2–4 часа, дольше с ящиками и наполнением. Double Duty Crew берёт фиксированную цену за предмет: каркас кровати до queen $109 (king $189), PAX $169 за секцию, минимальный выезд $129, и крепит высокую мебель к стене за $25 за предмет.",
             "steps": ["Пришлите список заказа IKEA или фото коробок — назовём сумму до приезда.",
                       "Высокий шкаф собирают лёжа и поднимают вдвоём, поэтому PAX быстрее делает бригада из двух.",
                       "Высокую мебель крепим к стене от опрокидывания; в бетон — анкерами по бетону.",
@@ -128,7 +128,7 @@ ANSWERS = [
         },
         "uk": {
             "q": "Скільки часу займає збирання шафи IKEA PAX або ліжка IKEA?",
-            "a": "У досвідченого збирача ліжко IKEA зазвичай займає 1–2 години, каркас шафи PAX з дверима — 2–4 години, довше з шухлядами і наповненням. Double Duty Crew бере фіксовану ціну за предмет: каркас ліжка $109, PAX $169 за секцію, мінімальний виїзд $129, і кріпить високі меблі до стіни за $25 за предмет.",
+            "a": "У досвідченого збирача ліжко IKEA зазвичай займає 1–2 години, каркас шафи PAX з дверима — 2–4 години, довше з шухлядами і наповненням. Double Duty Crew бере фіксовану ціну за предмет: каркас ліжка до queen $109 (king $189), PAX $169 за секцію, мінімальний виїзд $129, і кріпить високі меблі до стіни за $25 за предмет.",
             "steps": ["Надішліть список замовлення IKEA або фото коробок — назвемо суму до приїзду.",
                       "Високу шафу збирають лежачи і піднімають удвох, тому PAX швидше робить бригада з двох.",
                       "Високі меблі кріпимо до стіни від перекидання; у бетон — анкерами по бетону.",
@@ -249,7 +249,7 @@ ANSWERS = [
             "q": "Which home jobs need a licensed pro instead of a handyman in Florida?",
             "a": "In Florida, electrical, plumbing, air-conditioning, roofing, structural work and anything that needs a building permit go to a licensed professional. A handyman like Double Duty Crew covers assembly, mounting, hanging, caulking, drywall patches, door and cabinet adjustments, small hardware and heavy lifting, on jobs under $2,500.",
             "steps": ["Handyman: furniture assembly, TV and wall mounting, curtain rods and blinds, shelves, art.",
-                      "Handyman: drywall patches, re-caulking, sticky doors, hinges, weatherstripping, grab bars.",
+                      "Handyman: drywall patches, re-caulking, sticky doors, hinges, weatherstripping.",
                       "Licensed pro: outlets, switches, fixtures wired into the wall, panels.",
                       "Licensed pro: leaks, pipes, toilets, water heaters, AC repair, roofs, windows, anything structural or permitted."],
             "note": "Not sure which one you need? Text a photo to (754) 231-0767 and we'll tell you honestly.",
@@ -258,7 +258,7 @@ ANSWERS = [
             "q": "Какие работы по дому во Флориде делает лицензированный специалист, а не мастер на час?",
             "a": "Во Флориде электрика, сантехника, кондиционеры, крыши, несущие конструкции и всё, на что нужно разрешение (permit), — это работа лицензированного специалиста. Мастер на час вроде Double Duty Crew берёт сборку, монтаж, навеску, герметик, заделку гипсокартона, регулировку дверей и шкафов, мелкую фурнитуру и тяжёлое — на заказах до $2,500.",
             "steps": ["Мастер на час: сборка мебели, монтаж ТВ и навеска, карнизы и жалюзи, полки, картины.",
-                      "Мастер на час: заделка гипсокартона, герметик, заедающие двери, петли, уплотнители, поручни.",
+                      "Мастер на час: заделка гипсокартона, герметик, заедающие двери, петли, уплотнители.",
                       "Лицензированный специалист: розетки, выключатели, светильники с подключением в стене, щитки.",
                       "Лицензированный специалист: протечки, трубы, унитазы, бойлеры, ремонт кондиционера, крыши, окна, несущие и разрешительные работы."],
             "note": "Не уверены, кто нужен? Пришлите фото на (754) 231-0767 — скажем честно.",
@@ -267,7 +267,7 @@ ANSWERS = [
             "q": "Які роботи вдома у Флориді робить ліцензований фахівець, а не майстер на годину?",
             "a": "У Флориді електрика, сантехніка, кондиціонери, дахи, несучі конструкції і все, на що потрібен дозвіл (permit), — це робота ліцензованого фахівця. Майстер на годину на кшталт Double Duty Crew бере збирання, монтаж, навішування, герметик, закладання гіпсокартону, регулювання дверей і шаф, дрібну фурнітуру та важке — на замовленнях до $2,500.",
             "steps": ["Майстер на годину: збирання меблів, монтаж ТВ і навішування, карнизи й жалюзі, полиці, картини.",
-                      "Майстер на годину: закладання гіпсокартону, герметик, двері, що заїдають, петлі, ущільнювачі, поручні.",
+                      "Майстер на годину: закладання гіпсокартону, герметик, двері, що заїдають, петлі, ущільнювачі.",
                       "Ліцензований фахівець: розетки, вимикачі, світильники з підключенням у стіні, щитки.",
                       "Ліцензований фахівець: протікання, труби, унітази, бойлери, ремонт кондиціонера, дахи, вікна, несучі та дозвільні роботи."],
             "note": "Не впевнені, хто потрібен? Надішліть фото на (754) 231-0767 — скажемо чесно.",
@@ -279,7 +279,7 @@ ANSWERS = [
         "services": ["furniture-assembly", "tv-mounting", "small-repairs"],
         "en": {
             "q": "Is there a Russian or Ukrainian speaking handyman in Sunny Isles Beach, Aventura or Hallandale Beach?",
-            "a": "Yes. Double Duty Crew is a two-person handyman crew based in Hallandale Beach that speaks English, Russian and Ukrainian with owners, managers and front desks. It serves Sunny Isles Beach, Bal Harbour, Golden Beach, Aventura and up to 50 miles, with a flat price per task and a $129 visit minimum.",
+            "a": "Yes. Double Duty Crew is a two-person handyman crew based in Hallandale Beach that speaks English, Russian and Ukrainian with owners, managers and front desks. It serves Sunny Isles Beach, Bal Harbour, Golden Beach, Aventura and the rest of Miami-Dade, Broward and Palm Beach counties, with a flat price per task and a $129 visit minimum.",
             "steps": ["Text or call (754) 231-0767 in English, Russian or Ukrainian.",
                       "Send photos of the job; you get a price and the nearest slot.",
                       "We talk to your building's front desk and manager in English for you.",
@@ -288,7 +288,7 @@ ANSWERS = [
         },
         "ru": {
             "q": "Есть ли русскоязычный мастер на час в Sunny Isles Beach, Aventura или Hallandale Beach?",
-            "a": "Да. Double Duty Crew — бригада мастеров на час из двух человек с базой в Hallandale Beach, говорим по-русски, по-украински и по-английски с владельцами, управляющими и ресепшеном. Работаем в Sunny Isles Beach, Bal Harbour, Golden Beach, Aventura и в радиусе 50 миль: фиксированная цена за каждую работу, минимальный выезд $129.",
+            "a": "Да. Double Duty Crew — бригада мастеров на час из двух человек с базой в Hallandale Beach, говорим по-русски, по-украински и по-английски с владельцами, управляющими и ресепшеном. Работаем в Sunny Isles Beach, Bal Harbour, Golden Beach, Aventura и по всей юго-восточной Флориде (Miami-Dade, Broward, Palm Beach): фиксированная цена за каждую работу, минимальный выезд $129.",
             "steps": ["Пишите или звоните на (754) 231-0767 по-русски, по-украински или по-английски.",
                       "Пришлите фото задачи — назовём цену и ближайшее окно.",
                       "С ресепшеном и управляющим здания по-английски договоримся сами.",
@@ -297,7 +297,7 @@ ANSWERS = [
         },
         "uk": {
             "q": "Чи є україномовний майстер на годину в Sunny Isles Beach, Aventura або Hallandale Beach?",
-            "a": "Так. Double Duty Crew — бригада майстрів на годину з двох людей з базою в Hallandale Beach, говоримо українською, російською та англійською з власниками, керуючими і ресепшеном. Працюємо в Sunny Isles Beach, Bal Harbour, Golden Beach, Aventura і в радіусі 50 миль: фіксована ціна за кожну роботу, мінімальний виїзд $129.",
+            "a": "Так. Double Duty Crew — бригада майстрів на годину з двох людей з базою в Hallandale Beach, говоримо українською, російською та англійською з власниками, керуючими і ресепшеном. Працюємо в Sunny Isles Beach, Bal Harbour, Golden Beach, Aventura і по всій південно-східній Флориді (Miami-Dade, Broward, Palm Beach): фіксована ціна за кожну роботу, мінімальний виїзд $129.",
             "steps": ["Пишіть або телефонуйте на (754) 231-0767 українською, російською чи англійською.",
                       "Надішліть фото завдання — назвемо ціну і найближче вікно.",
                       "З ресепшеном і керуючим будівлі англійською домовимося самі.",
@@ -336,16 +336,16 @@ CS_T = {
     },
     "furniture-assembly": {
         "en": {"h1": "Furniture assembly in {c}", "title": "Furniture assembly in {c}, FL — IKEA, Wayfair, flat prices | Double Duty Crew",
-               "lead": "Furniture assembly in {c} has a flat price per piece: bed frame $109, dresser $99, desk $99, IKEA PAX $169 per section, visit minimum $129. We assemble IKEA, Wayfair, Amazon, beds, wardrobes, cribs and patio sets. We are based in Hallandale Beach, {d}.",
-               "q1": "How much is furniture assembly in {c}?", "a1": "Flat price per piece: bed frame $109, dresser $99, desk or table $99, nightstand $59, PAX $169 per section. The visit minimum is $129.",
+               "lead": "Furniture assembly in {c} has a flat price per piece: bed frame up to queen $109 (king $189), dresser from $129, desk $99, IKEA PAX $169 per section, visit minimum $129. We assemble IKEA, Wayfair, Amazon, beds, wardrobes, cribs and patio sets. We are based in Hallandale Beach, {d}.",
+               "q1": "How much is furniture assembly in {c}?", "a1": "Flat price per piece: bed frame up to queen $109 (king $189), dresser from $129, desk or table $99, nightstand $59, PAX $169 per section. Three or four pieces in one visit: 5% off the assembly; five or more: 10% off. The visit minimum is $129.",
                "q2": "Do you take the boxes away?", "a2": "Yes. Packaging is broken down and taken to your building's trash room or curb."},
         "ru": {"h1": "Сборка мебели в {c}", "title": "Сборка мебели в {c}, FL — IKEA, Wayfair, цена за предмет | Double Duty Crew",
-               "lead": "Сборка мебели в {c} — фиксированная цена за предмет: каркас кровати $109, комод $99, стол $99, IKEA PAX $169 за секцию, минимальный выезд $129. Собираем IKEA, Wayfair, Amazon, кровати, шкафы, кроватки, мебель для балкона. Наша база в Hallandale Beach, {d}.",
-               "q1": "Сколько стоит сборка мебели в {c}?", "a1": "Фиксированная цена за предмет: каркас кровати $109, комод $99, стол $99, тумбочка $59, PAX $169 за секцию. Минимальный выезд $129.",
+               "lead": "Сборка мебели в {c} — фиксированная цена за предмет: каркас кровати до queen $109 (king $189), комод от $129, стол $99, IKEA PAX $169 за секцию, минимальный выезд $129. Собираем IKEA, Wayfair, Amazon, кровати, шкафы, кроватки, мебель для балкона. Наша база в Hallandale Beach, {d}.",
+               "q1": "Сколько стоит сборка мебели в {c}?", "a1": "Фиксированная цена за предмет: каркас кровати до queen $109 (king $189), комод от $129, стол $99, тумбочка $59, PAX $169 за секцию. Три-четыре предмета за один выезд: скидка 5% на сборку, от пяти предметов 10%. Минимальный выезд $129.",
                "q2": "Коробки заберёте?", "a2": "Да. Упаковку разбираем и относим в мусорную комнату здания или к обочине."},
         "uk": {"h1": "Збирання меблів у {c}", "title": "Збирання меблів у {c}, FL — IKEA, Wayfair, ціна за предмет | Double Duty Crew",
-               "lead": "Збирання меблів у {c} — фіксована ціна за предмет: каркас ліжка $109, комод $99, стіл $99, IKEA PAX $169 за секцію, мінімальний виїзд $129. Збираємо IKEA, Wayfair, Amazon, ліжка, шафи, ліжечка, меблі для балкона. Наша база в Hallandale Beach, {d}.",
-               "q1": "Скільки коштує збирання меблів у {c}?", "a1": "Фіксована ціна за предмет: каркас ліжка $109, комод $99, стіл $99, тумбочка $59, PAX $169 за секцію. Мінімальний виїзд $129.",
+               "lead": "Збирання меблів у {c} — фіксована ціна за предмет: каркас ліжка до queen $109 (king $189), комод від $129, стіл $99, IKEA PAX $169 за секцію, мінімальний виїзд $129. Збираємо IKEA, Wayfair, Amazon, ліжка, шафи, ліжечка, меблі для балкона. Наша база в Hallandale Beach, {d}.",
+               "q1": "Скільки коштує збирання меблів у {c}?", "a1": "Фіксована ціна за предмет: каркас ліжка до queen $109 (king $189), комод від $129, стіл $99, тумбочка $59, PAX $169 за секцію. Три-чотири предмети за один виїзд: знижка 5% на збирання, від п’яти предметів 10%. Мінімальний виїзд $129.",
                "q2": "Коробки заберете?", "a2": "Так. Пакування розбираємо і відносимо до сміттєвої кімнати будівлі або до узбіччя."},
     },
 }
@@ -387,7 +387,7 @@ _ES = {
         "note": "Double Duty Crew solo instala canaletas sobre la pared y no hace trabajo eléctrico."},
     "ikea-pax-assembly-time": {
         "q": "¿Cuánto tiempo toma armar un clóset IKEA PAX o una cama IKEA?",
-        "a": "Para un armador con experiencia, una cama IKEA suele tomar de 1 a 2 horas y la estructura de un clóset PAX con puertas de 2 a 4 horas, más si lleva muchos cajones y accesorios interiores. Double Duty Crew cobra un precio fijo por pieza: base de cama $109, PAX $169 por sección, visita mínima de $129, y ancla a la pared los muebles altos por $25 cada uno.",
+        "a": "Para un armador con experiencia, una cama IKEA suele tomar de 1 a 2 horas y la estructura de un clóset PAX con puertas de 2 a 4 horas, más si lleva muchos cajones y accesorios interiores. Double Duty Crew cobra un precio fijo por pieza: base de cama hasta queen $109 (king $189), PAX $169 por sección, visita mínima de $129, y ancla a la pared los muebles altos por $25 cada uno.",
         "steps": ["Envíe la lista del pedido de IKEA o una foto de las cajas; le damos el total antes de ir.",
                   "Los clósets altos se arman acostados y los levantan dos personas, por eso un equipo de dos es más rápido con PAX.",
                   "Los muebles altos se anclan a la pared contra vuelcos; en concreto usamos anclajes para concreto.",
@@ -424,13 +424,13 @@ _ES = {
         "q": "¿Qué trabajos de la casa necesitan un profesional con licencia y no un handyman en Florida?",
         "a": "En Florida, los trabajos eléctricos, de plomería, aire acondicionado, techos, estructurales y todo lo que requiera permiso de construcción son para un profesional con licencia. Un handyman como Double Duty Crew se encarga de armado, montaje, colgar cosas, sellador, parches de drywall, ajustes de puertas y gabinetes, herrajes pequeños y objetos pesados, en trabajos de menos de $2,500.",
         "steps": ["Handyman: armado de muebles, montaje de TV y en pared, barras de cortina y persianas, repisas, cuadros.",
-                  "Handyman: parches de drywall, sellador nuevo, puertas que se traban, bisagras, burletes, barras de apoyo.",
+                  "Handyman: parches de drywall, sellador nuevo, puertas que se traban, bisagras, burletes.",
                   "Profesional con licencia: tomacorrientes, interruptores, lámparas conectadas dentro de la pared, paneles.",
                   "Profesional con licencia: fugas, tuberías, inodoros, calentadores de agua, reparación de aire acondicionado, techos, ventanas, todo lo estructural o con permiso."],
         "note": "¿No sabe cuál necesita? Envíe una foto al (754) 231-0767 y le decimos honestamente."},
     "russian-ukrainian-speaking-handyman-miami": {
         "q": "¿Hay un handyman que hable ruso o ucraniano en Sunny Isles Beach, Aventura o Hallandale Beach?",
-        "a": "Sí. Double Duty Crew es un equipo de dos handymen con base en Hallandale Beach que habla inglés, ruso y ucraniano con dueños, administradores y recepciones. Atiende Sunny Isles Beach, Bal Harbour, Golden Beach, Aventura y hasta 50 millas, con precio fijo por tarea y una visita mínima de $129.",
+        "a": "Sí. Double Duty Crew es un equipo de dos handymen con base en Hallandale Beach que habla inglés, ruso y ucraniano con dueños, administradores y recepciones. Atiende Sunny Isles Beach, Bal Harbour, Golden Beach, Aventura y el resto de los condados de Miami-Dade, Broward y Palm Beach, con precio fijo por tarea y una visita mínima de $129.",
         "steps": ["Escriba o llame al (754) 231-0767 en inglés, ruso o ucraniano.",
                   "Envíe fotos del trabajo; recibe precio y el horario más cercano.",
                   "Nosotros hablamos en inglés con la recepción y el administrador de su edificio.",
@@ -448,9 +448,17 @@ CS_T["tv-mounting"]["es"] = {"h1": "Montaje de TV en {c}", "title": "Montaje de 
     "q1": "¿Cuánto cuesta montar un TV en {c}?", "a1": "$149 por un TV de hasta 65 pulgadas en su soporte, más $50 en concreto o montantes metálicos. Un segundo TV en la misma visita tiene $20 de descuento; la barra de sonido o la canaleta cuestan $59 cada una.",
     "q2": "¿Pueden perforar las paredes de concreto de los condominios de {c}?", "a2": "Sí. Traemos rotomartillo y anclajes para concreto según el peso del TV, y revisamos cables y tuberías antes de perforar."}
 CS_T["furniture-assembly"]["es"] = {"h1": "Armado de muebles en {c}", "title": "Armado de muebles en {c}, FL — IKEA, Wayfair, precio fijo | Double Duty Crew",
-    "lead": "El armado de muebles en {c} tiene precio fijo por pieza: base de cama $109, cómoda $99, escritorio $99, IKEA PAX $169 por sección, visita mínima de $129. Armamos IKEA, Wayfair, Amazon, camas, clósets, cunas y muebles de patio. Nuestra base está en Hallandale Beach, {d}.",
-    "q1": "¿Cuánto cuesta armar muebles en {c}?", "a1": "Precio fijo por pieza: base de cama $109, cómoda $99, escritorio o mesa $99, mesa de noche $59, PAX $169 por sección. La visita mínima es de $129.",
+    "lead": "El armado de muebles en {c} tiene precio fijo por pieza: base de cama hasta queen $109 (king $189), cómoda desde $129, escritorio $99, IKEA PAX $169 por sección, visita mínima de $129. Armamos IKEA, Wayfair, Amazon, camas, clósets, cunas y muebles de patio. Nuestra base está en Hallandale Beach, {d}.",
+    "q1": "¿Cuánto cuesta armar muebles en {c}?", "a1": "Precio fijo por pieza: base de cama hasta queen $109 (king $189), cómoda desde $129, escritorio o mesa $99, mesa de noche $59, PAX $169 por sección. Tres o cuatro piezas en una visita: 5% de descuento en el armado; cinco o más: 10%. La visita mínima es de $129.",
     "q2": "¿Se llevan las cajas?", "a2": "Sí. Desarmamos el embalaje y lo llevamos al cuarto de basura del edificio o a la acera."}
 for _slug, _d in {"sunny-isles-beach": "a unos 10 minutos", "bal-harbour": "a unos 15 minutos", "aventura": "la ciudad vecina",
                   "golden-beach": "a unos 5 minutos", "hallandale-beach": "aquí mismo"}.items():
     DIST[_slug]["es"] = _d
+
+# ---- Batch 2 (2026-12-22): more answers and city pages; files geo_answers2.py, geo_areas.py ----
+from geo_answers2 import ANSWERS2  # noqa: E402
+from geo_answers3 import ANSWERS3  # noqa: E402
+from geo_areas import EXTRA_DIST  # noqa: E402
+
+ANSWERS += ANSWERS2 + ANSWERS3
+DIST.update(EXTRA_DIST)
