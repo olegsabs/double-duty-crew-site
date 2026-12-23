@@ -66,6 +66,9 @@ SITE = {
     "rate_two": 110,
     "min_hours": 2,
     "visit_min": 129,  # price menu v2: charged when the order adds up to less
+    # Friend gift (/gift/?from=Kim&c=KIM-7Q): the friend gets money off a first job; the client
+    # who shares it gets nothing. Change the amounts here only; the page is built from them.
+    "gift": {"small_usd": 50, "small_min_usd": 249, "big_usd": 100, "big_min_usd": 599, "valid_days": 90},
 }
 
 # The core condo cities: chips on the home page and the short lists in structured data.
@@ -1873,6 +1876,18 @@ def llms_txt():
     return "\n".join(lines) + "\n"
 
 
+def gift_page():
+    g = SITE["gift"]
+    assert 0 < g["small_usd"] < g["big_usd"] and g["small_min_usd"] < g["big_min_usd"] and g["small_usd"] < g["small_min_usd"]
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "static", "gift.html"), encoding="utf-8") as f:
+        html = f.read()
+    for key, val in (("__SMALL_MIN__", g["small_min_usd"]), ("__BIG_MIN__", g["big_min_usd"]),
+                     ("__SMALL__", g["small_usd"]), ("__BIG__", g["big_usd"]), ("__DAYS__", g["valid_days"])):
+        html = html.replace(key, str(val))
+    assert "__" not in html.replace("__name__", "")
+    return html
+
+
 def write(out, rel, content):
     p = os.path.join(out, rel.lstrip("/"))
     if p.endswith("/"):
@@ -1934,7 +1949,7 @@ def main(out):
         shutil.copy(os.path.join(_COAST_DIR, f), os.path.join(out, "coast", f))
     shutil.copytree(os.path.join(here, "static", "fonts"), os.path.join(out, "fonts"), dirs_exist_ok=True)
     write(out, "/llms.txt", llms_txt())
-    write(out, "/robots.txt", "User-agent: *\nAllow: /\nDisallow: /review/\nDisallow: /ru/review/\nDisallow: /uk/review/\nDisallow: /j/\nDisallow: /pay/\nDisallow: /money/\n\n"
+    write(out, "/robots.txt", "User-agent: *\nAllow: /\nDisallow: /review/\nDisallow: /ru/review/\nDisallow: /uk/review/\nDisallow: /j/\nDisallow: /pay/\nDisallow: /money/\nDisallow: /gift/\n\n"
           + "".join(f"User-agent: {b}\nAllow: /\nDisallow: /j/\n\n" for b in ("GPTBot", "OAI-SearchBot", "ChatGPT-User", "PerplexityBot", "ClaudeBot", "Claude-SearchBot", "Google-Extended", "Applebot-Extended"))
           + f"Sitemap: {SITE['domain']}/sitemap.xml\n")
     today = datetime.date.today().isoformat()
@@ -1958,6 +1973,7 @@ def main(out):
     jobs = os.path.join(here, "jobs")  # sealed crew job cards (src/seal_job.py), unlisted
     if os.path.isdir(jobs):
         shutil.copytree(jobs, os.path.join(out, "j"))
+    write(out, "/gift/", gift_page())  # friend gift, unlisted
     os.makedirs(os.path.join(out, "pay"))  # card payment with a tip; talks to worker/src/pay.js
     shutil.copy(os.path.join(here, "static", "pay.html"), os.path.join(out, "pay", "index.html"))
     os.makedirs(os.path.join(out, "money"))  # the crew's sealed money page; worker/src/money.js

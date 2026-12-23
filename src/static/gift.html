@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A gift from a friend | Double Duty Crew</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="origin">
+<meta name="description" content="A friend sent you a gift: $__SMALL__ off your first job with Double Duty Crew.">
+<meta property="og:title" content="A gift from a friend: $__SMALL__ off your first job">
+<meta property="og:description" content="Double Duty Crew: TV mounting, furniture assembly and small repairs in South Florida. Fixed prices.">
+<meta property="og:image" content="https://doubledutycrew.com/og.png">
+<meta name="theme-color" content="#f6f2ea">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- No analytics here: the address carries a client's first name. -->
+<style>
+:root{--ink:#14201f;--sand:#f6f2ea;--line:#d8d0c0;--coral:#b54731;--teal:#2f6f6a;--muted:#465652;color-scheme:light}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--sand);color:var(--ink);font:400 16px/1.5 Inter,system-ui,sans-serif;letter-spacing:-.01em}
+main{max-width:440px;margin:0 auto;padding:20px 20px 40px}
+header{display:flex;align-items:center;margin-bottom:32px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:700;color:inherit;text-decoration:none;min-height:44px}
+.brand svg{width:26px;height:26px}
+.from{font-weight:600;color:var(--teal);margin:0 0 6px}
+h1{font:500 34px/1.1 Fraunces,Inter,serif;letter-spacing:-.03em;margin:0 0 18px}
+p{margin:0}.muted{color:var(--muted)}
+.card{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:18px 20px;margin:0 0 22px}
+.tier{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:6px 0;font-variant-numeric:tabular-nums}
+.tier b{font-size:30px;font-weight:650;letter-spacing:-.04em}
+.tier + .tier{border-top:1px solid var(--line)}
+ul{margin:0 0 24px;padding-left:20px}li{margin:4px 0}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:58px;border-radius:100px;font:600 18px/1.2 Inter,sans-serif;text-decoration:none}
+.btn.go{background:var(--coral);color:#fff}
+.btn.line{border:1.5px solid var(--ink);color:inherit;margin-top:12px;min-height:52px;font-size:16px}
+.btn:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.code{text-align:center;margin:12px 0 0;font-size:14px}
+.code b{font-family:ui-monospace,Menlo,monospace;letter-spacing:.04em}
+.fine{margin-top:26px;font-size:14px;color:var(--muted)}
+.fine p + p{margin-top:8px}
+footer{margin-top:36px;text-align:center;font-size:14px;color:var(--muted)}footer a{color:inherit;display:inline-block;padding:10px 4px}
+</style>
+</head>
+<body>
+<main>
+<header>
+<a class="brand" href="/"><svg viewBox="0 0 40 40" aria-hidden="true"><polygon points="3,35 16,5 25,5 12,35" fill="#c8553d"/><polygon points="16,35 29,5 38,5 25,35" fill="currentColor"/></svg>Double Duty Crew</a>
+</header>
+<p class="from" id="from">A friend sent you a gift</p>
+<h1>$__SMALL__ off your first job with us</h1>
+<div class="card" aria-label="Your gift">
+<div class="tier"><span>Jobs from $__SMALL_MIN__</span><b>−$__SMALL__</b></div>
+<div class="tier"><span>Jobs from $__BIG_MIN__</span><b>−$__BIG__</b></div>
+</div>
+<ul>
+<li>TV mounting, furniture assembly, shelves, curtains, pictures, small repairs</li>
+<li>One fixed price before we start, no hourly surprises</li>
+<li>Two-person crew, South Florida: Miami-Dade, Broward, Palm Beach</li>
+</ul>
+<a class="btn go" id="claim" href="sms:+17542310767">Text us to claim your gift</a>
+<p class="code muted" id="codeline" hidden>Your gift code: <b id="code"></b></p>
+<a class="btn line" href="tel:+17542310767">Or call (754) 231-0767</a>
+<div class="fine">
+<p>For a first job with Double Duty Crew, one gift per household. Valid for __DAYS__ days after you text us. If a bundle discount gives you more, you get the bigger one; they don't add up. Not exchangeable for cash.</p>
+<p id="nothing">Your friend gets nothing for sharing this. It's simply their gift to you.</p>
+</div>
+<footer><a href="/">doubledutycrew.com</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">SMS terms</a></footer>
+</main>
+<script>
+(function(){
+  var q=new URLSearchParams(location.search);
+  // First name only: letters, spaces, apostrophes, hyphens. Shown with textContent, never as HTML.
+  var name=(q.get('from')||'').replace(/[^A-Za-zÀ-ÿ' -]/g,'').replace(/\s+/g,' ').trim().slice(0,24);
+  var code=(q.get('c')||'').toUpperCase().replace(/[^A-Z0-9-]/g,'').slice(0,16);
+  if(!code&&name)code=name.toUpperCase().replace(/[^A-Z]/g,'').slice(0,10)+'-GIFT';
+  if(name){
+    document.getElementById('from').textContent=name+' sent you a gift';
+    document.getElementById('nothing').textContent=name+' gets nothing for sharing this. It\u2019s simply their gift to you.';
+    document.title=name+'\u2019s gift | Double Duty Crew';
+  }
+  var body='Hi! '+(name?name+' sent me a gift':'A friend sent me a gift')+(code?'. Code '+code:'')+'. I need help with: ';
+  document.getElementById('claim').href='sms:+17542310767?&body='+encodeURIComponent(body);
+  if(code){document.getElementById('code').textContent=code;document.getElementById('codeline').hidden=false}
+})();
+</script>
+</body>
+</html>
