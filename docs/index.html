@@ -26,6 +26,8 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/v2.css?v=c5e5f2b2">
+<link rel="stylesheet" href="/film.css?v=df8e9917">
+<script>(function(h){var c=navigator.connection||{},t="deviceMemory" in navigator;var s=c.saveData||/2g$/.test(c.effectiveType||"")||(t&&(navigator.deviceMemory<=2||navigator.hardwareConcurrency<=2));h.classList.add(matchMedia("(prefers-reduced-motion: reduce)").matches?"film-calm":s?"film-ask":"film-on")})(document.documentElement)</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-NLW1N5JJJ5"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-NLW1N5JJJ5');gtag('config','AW-18647650214');</script>
 <script>window.ddcAds={"lead": "AW-18647650214/QGcBCNOejdMdEKaf8rtF", "call": "AW-18647650214/aVT0CNaejdMdEKaf8rtF"};</script>
@@ -98,6 +100,24 @@
   <div class="v2-cost"><span data-i18n="services.from295">from $295</span></div>
   <a href="#plan" data-pick="home" data-ev="plan_home" class="v2-btn v2-dark"><span data-i18n="services.pick">Plan this service</span><svg class="v2-ic" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
 </article></div></div></div></section>
+<section class="v2-film-track" id="film" data-film="/film/dd01-35e2e4b4/home/" data-room="stage" data-told="4,5,7" style="--screens:7" aria-label="Film: the DD-01 walnut console is assembled from the first bolt to the finished piece on brass legs.">
+  <a class="v2-film-skip" href="#kits" data-ev="film_skip">Skip the film</a>
+  <div class="v2-film-stage">
+    <div class="v2-film-load"></div>
+    <div class="v2-film-pic">
+      <picture class="v2-film-poster"><source media="(orientation: portrait)" srcset="/film/dd01-35e2e4b4/home/stage/poster-s.webp"><img src="/film/dd01-35e2e4b4/home/stage/poster-w.webp" alt="" loading="lazy" decoding="async"></picture>
+      <canvas width="1280" height="720" role="img" aria-label="Film: the DD-01 walnut console is assembled from the first bolt to the finished piece on brass legs."></canvas>
+      <div class="v2-film-melt top"></div><div class="v2-film-melt bottom"></div>
+    </div>
+    <picture class="v2-film-done"><source media="(orientation: portrait)" srcset="/film/dd01-35e2e4b4/home/stage/done-s.webp"><img src="/film/dd01-35e2e4b4/home/stage/done-w.webp" alt="The assembled DD-01 console: walnut, brass handles and legs" loading="lazy" decoding="async"></picture>
+    <ol class="v2-film-beats"><li data-card="bolt"><span class="v2-film-step">01 · Bolt</span><h3>The bolt goes into the side panel</h3><p>Four turns, 3 mm thread pitch.</p></li><li data-card="dock"><span class="v2-film-step">02 · Docking</span><h3>The side panel meets the base</h3><p>The dowel finds its hole and the bolt head slides into the channel.</p></li><li data-card="cam"><span class="v2-film-step">03 · Cam lock</span><h3>Half a turn and the gap is closed</h3><p>The cam takes the bolt by its head and pulls the panels together.</p></li><li data-card="cap"><span class="v2-film-step">04 · Cap</span><h3>Brass covers the fitting</h3><p>No hardware left in sight.</p></li><li data-card="carcass"><span class="v2-film-step">05 · Carcass</span><h3>The side and the back panel close the carcass</h3><p>Each fitting locks with half a turn.</p></li><li data-card="legs"><span class="v2-film-step">06 · Legs</span><h3>The legs meet the floor</h3><p>Four legs, each on its own plate.</p></li><li data-card="done"><span class="v2-film-step">07 · Done</span><h3>This is how we assemble yours</h3><p>Every fitting seated, every gap closed, nothing left on the floor.</p><a href="#plan" data-ev="film_cta">Get my price</a></li></ol>
+    <button class="v2-film-ask" type="button">Show the film</button>
+  </div>
+</section>
+<script>(function(){var t=document.getElementById("film"),h=document.documentElement,done=false;if(!t)return;
+function go(){if(done)return;done=true;var s=document.createElement("script");s.src="/film.js?v=df8e9917";s.onload=function(){window.ddcHomeFilm=ddcFilm.mount(t)};document.head.appendChild(s)}
+if(h.classList.contains("film-on")){if("IntersectionObserver" in window)new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();go()}},{rootMargin:"150% 0px"}).observe(t);else go()}
+var a=t.querySelector(".v2-film-ask");if(a)a.addEventListener("click",function(){h.classList.remove("film-ask");h.classList.add("film-on");go();t.scrollIntoView()})})()</script>
 <section id="kits"><div class="v2-wrap"><div class="v2-caption"><div><p data-i18n="nav.kits" class="v2-eyebrow">Room kits</p><h2 data-i18n="kits.title">Pick a room</h2></div><p data-i18n="kits.help">Uncheck what’s already done. The visit minimum applies once, across all rooms.</p></div><div class="v2-cards"><article class="v2-kit" data-kit="media" data-calc data-min="129" data-min-furniture="149">
   <img alt="" width="2720" height="1530" loading="lazy" data-reuse="movie-night">
   <div><h3 data-i18n="kits.media">Media Wall</h3>

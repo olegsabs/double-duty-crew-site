@@ -26,6 +26,8 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/v2.css?v=c5e5f2b2">
+<link rel="stylesheet" href="/film.css?v=df8e9917">
+<script>(function(h){var c=navigator.connection||{},t="deviceMemory" in navigator;var s=c.saveData||/2g$/.test(c.effectiveType||"")||(t&&(navigator.deviceMemory<=2||navigator.hardwareConcurrency<=2));h.classList.add(matchMedia("(prefers-reduced-motion: reduce)").matches?"film-calm":s?"film-ask":"film-on")})(document.documentElement)</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-NLW1N5JJJ5"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-NLW1N5JJJ5');gtag('config','AW-18647650214');</script>
 <script>window.ddcAds={"lead": "AW-18647650214/QGcBCNOejdMdEKaf8rtF", "call": "AW-18647650214/aVT0CNaejdMdEKaf8rtF"};</script>
@@ -98,6 +100,24 @@
   <div class="v2-cost"><span data-i18n="services.from295">desde $295</span></div>
   <a href="#plan" data-pick="home" data-ev="plan_home" class="v2-btn v2-dark"><span data-i18n="services.pick">Planificar servicio</span><svg class="v2-ic" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
 </article></div></div></div></section>
+<section class="v2-film-track" id="film" data-film="/film/dd01-35e2e4b4/home/" data-room="stage" data-told="4,5,7" style="--screens:7" aria-label="Película: la consola de nogal DD-01 se arma desde el primer perno hasta la pieza terminada sobre patas de latón.">
+  <a class="v2-film-skip" href="#kits" data-ev="film_skip">Saltar la película</a>
+  <div class="v2-film-stage">
+    <div class="v2-film-load"></div>
+    <div class="v2-film-pic">
+      <picture class="v2-film-poster"><source media="(orientation: portrait)" srcset="/film/dd01-35e2e4b4/home/stage/poster-s.webp"><img src="/film/dd01-35e2e4b4/home/stage/poster-w.webp" alt="" loading="lazy" decoding="async"></picture>
+      <canvas width="1280" height="720" role="img" aria-label="Película: la consola de nogal DD-01 se arma desde el primer perno hasta la pieza terminada sobre patas de latón."></canvas>
+      <div class="v2-film-melt top"></div><div class="v2-film-melt bottom"></div>
+    </div>
+    <picture class="v2-film-done"><source media="(orientation: portrait)" srcset="/film/dd01-35e2e4b4/home/stage/done-s.webp"><img src="/film/dd01-35e2e4b4/home/stage/done-w.webp" alt="La consola DD-01 armada: nogal, tiradores y patas de latón" loading="lazy" decoding="async"></picture>
+    <ol class="v2-film-beats"><li data-card="bolt"><span class="v2-film-step">01 · Perno</span><h3>El perno entra en el panel lateral</h3><p>Cuatro vueltas, paso de rosca de 3 mm.</p></li><li data-card="dock"><span class="v2-film-step">02 · Unión</span><h3>El lateral se une a la base</h3><p>La espiga encuentra su orificio y la cabeza del perno entra en el canal.</p></li><li data-card="cam"><span class="v2-film-step">03 · Excéntrica</span><h3>Media vuelta y la junta se cierra</h3><p>La excéntrica toma el perno por la cabeza y junta los paneles.</p></li><li data-card="cap"><span class="v2-film-step">04 · Tapa</span><h3>El latón cubre el herraje</h3><p>Ya no se ve ningún herraje.</p></li><li data-card="carcass"><span class="v2-film-step">05 · Cuerpo</span><h3>El lateral y el panel trasero cierran el cuerpo</h3><p>Cada herraje se bloquea con media vuelta.</p></li><li data-card="legs"><span class="v2-film-step">06 · Patas</span><h3>Las patas tocan el piso</h3><p>Cuatro patas, cada una en su placa.</p></li><li data-card="done"><span class="v2-film-step">07 · Listo</span><h3>Así armamos también sus muebles</h3><p>Cada herraje en su lugar, cada junta cerrada, nada en el piso.</p><a href="#plan" data-ev="film_cta">Ver mi precio</a></li></ol>
+    <button class="v2-film-ask" type="button">Ver la película</button>
+  </div>
+</section>
+<script>(function(){var t=document.getElementById("film"),h=document.documentElement,done=false;if(!t)return;
+function go(){if(done)return;done=true;var s=document.createElement("script");s.src="/film.js?v=df8e9917";s.onload=function(){window.ddcHomeFilm=ddcFilm.mount(t)};document.head.appendChild(s)}
+if(h.classList.contains("film-on")){if("IntersectionObserver" in window)new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();go()}},{rootMargin:"150% 0px"}).observe(t);else go()}
+var a=t.querySelector(".v2-film-ask");if(a)a.addEventListener("click",function(){h.classList.remove("film-ask");h.classList.add("film-on");go();t.scrollIntoView()})})()</script>
 <section id="kits"><div class="v2-wrap"><div class="v2-caption"><div><p data-i18n="nav.kits" class="v2-eyebrow">Paquetes</p><h2 data-i18n="kits.title">Elige una habitación</h2></div><p data-i18n="kits.help">Desmarca lo que ya está hecho. El mínimo se aplica una sola vez por visita.</p></div><div class="v2-cards"><article class="v2-kit" data-kit="media" data-calc data-min="129" data-min-furniture="149">
   <img alt="" width="2720" height="1530" loading="lazy" data-reuse="movie-night">
   <div><h3 data-i18n="kits.media">Zona de TV</h3>

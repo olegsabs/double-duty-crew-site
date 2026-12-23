@@ -45,7 +45,7 @@ SITE = {
     "lead_api": "/api/lead",   # served by the Worker in worker/
     # Scroll film of the DD-01 console on the home page. Frames live on the ddc-film Worker (film/), never in docs/.
     # "on": False builds the page without it, which is also the rollback. "version" is the package folder, e.g. "dd01-1a2b3c4d".
-    "film": {"on": False, "version": "", "set": "home", "room": "stage", "screens": 7, "told": "4,5,7"},
+    "film": {"on": True, "version": "dd01-35e2e4b4", "set": "home", "room": "stage", "screens": 7, "told": "4,5,7"},
     "turnstile_sitekey": "0x4AAAAAAG5aL__Bjr9G7gDF",   # public site key; empty keeps the form on the text-message path
     "ga4_id": "G-NLW1N5JJJ5",  # e.g. "G-XXXXXXXXXX"
     "meta_pixel_id": "1816630559408556",  # Meta Pixel id; the Worker sends the same Lead server-side (worker/README.md)
