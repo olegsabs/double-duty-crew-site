@@ -793,30 +793,55 @@ const locales = {
     "Де ми працюємо",
     "Dónde trabajamos"
   ],
-  "coast.help": [
-    "Выберите город на карте, и мы добавим его в заявку.",
-    "Виберіть місто на карті, і ми додамо його до заявки.",
-    "Elige una ciudad en el mapa para añadirla a tu solicitud."
-  ],
   "coast.base": [
     "Наша база в Hallandale Beach",
     "Наша база в Hallandale Beach",
     "Nuestra base en Hallandale Beach"
   ],
-  "coast.guides": [
-    "Услуги по городам",
-    "Послуги за містами",
-    "Servicios por ciudad"
+  "coast.help": [
+    "Выберите город на доске или в списке. Мы добавим его в заявку.",
+    "Оберіть місто на дошці або у списку. Ми додамо його до заявки.",
+    "Elija una ciudad en el tablero o en la lista. La añadimos a su solicitud."
   ],
-  "coast.north": [
-    "С",
-    "Пн",
-    "N"
+  "coast.beatA": [
+    "Наша база: Hallandale Beach",
+    "Наша база: Hallandale Beach",
+    "Nuestra base: Hallandale Beach"
   ],
-  "coast.ocean": [
-    "Атлантический океан",
-    "Атлантичний океан",
-    "Océano Atlántico"
+  "coast.beatB": [
+    "Три округа. Один берег.",
+    "Три округи. Один берег.",
+    "Tres condados. Una costa."
+  ],
+  "coast.alt": [
+    "Ореховая доска с береговой линией юго-востока Флориды от Homestead до Jupiter. Латунными штифтами отмечены города из списка.",
+    "Горіхова дошка з береговою лінією південного сходу Флориди від Homestead до Jupiter. Латунними штифтами позначені міста зі списку.",
+    "Tablero de nogal con la costa del sureste de Florida, de Homestead a Jupiter. Los pines de latón marcan las ciudades de la lista."
+  ],
+  "coast.picked": [
+    "{city} уже в вашей заявке",
+    "{city} уже у вашій заявці",
+    "{city} ya está en su solicitud"
+  ],
+  "coast.request": [
+    "К заявке",
+    "До заявки",
+    "Ir a la solicitud"
+  ],
+  "coast.guide": [
+    "Услуги в городе",
+    "Послуги в місті",
+    "Servicios en la ciudad"
+  ],
+  "coast.whole": [
+    "Весь берег",
+    "Весь берег",
+    "Toda la costa"
+  ],
+  "coast.more": [
+    "Нет вашего города? В форме заявки есть все {n}.",
+    "Немає вашого міста? У формі заявки є всі {n}.",
+    "¿No ve su ciudad? En el formulario están las {n}."
   ],
   "choose": [
     "Выберите…",
@@ -910,7 +935,7 @@ for (const b of all('[data-lang-switch]')) b.addEventListener('click', () => {
   location.href = b.dataset.href + (low ? '#plan' : '');
 });
 
-// Reuse the small encoded photos for local previews, kits and the balcony transition.
+// Reuse the small encoded photos for local previews and kits.
 const gallery = gallerySources();
 for (const img of all('[data-asset]')) {
   img.srcset=gallery[img.dataset.asset]+' 1x';
@@ -925,9 +950,6 @@ for (const img of all('[data-reuse]')) {
   const chapters = all('[data-chapter]');
   const shots = all('[data-shot]');
   const desktop = matchMedia('(min-width:840px)');
-  const flight = $('.v2-flight');
-  const windowPhoto = $('img',flight);
-  const aerial = $('svg',flight);
   function layOut() {
     shots.forEach((shot,index) => {
       const picture = $('img',shot) || $('img',chapters[index]);
@@ -944,26 +966,10 @@ for (const img of all('[data-reuse]')) {
       const active = chapters.findIndex(c => c.getBoundingClientRect().bottom > mid);
       shots.forEach((shot,i) => shot.toggleAttribute('data-current',i === (active<0 ? shots.length-1 : active)));
     }
-    const bounds = flight.getBoundingClientRect();
-    if (motionOff.matches) {
-      windowPhoto.style.transform = windowPhoto.style.opacity = aerial.style.transform = '';
-    } else if(bounds.top <= innerHeight && bounds.bottom >= 0) {
-      const unit=n=>Math.max(0,Math.min(1,n));
-      const progress = unit((innerHeight*.58-bounds.top)/(innerHeight*.58+bounds.height*.3));
-      const fly = unit(progress/.64);
-      const rise = unit((progress-.43)/.57);
-      const center = windowPhoto.clientWidth * .5;
-      const glass = center*.2 + Math.max(windowPhoto.clientWidth,windowPhoto.clientHeight*16/9)*.123;
-      windowPhoto.style.transformOrigin=glass+'px 53%';
-      windowPhoto.style.transform='translate3d('+((center-glass)*fly*fly)+'px,0,0) scale('+(1+7*fly**3)+')';
-      windowPhoto.style.opacity=1-unit((progress-.42)/.2);
-      aerial.style.transform='scale('+(1+4*(1-rise)**2)+')';
-    }
   }
   function requestPaint(){ if(!frame) frame = requestAnimationFrame(paint); }
   layOut();
   desktop.addEventListener('change',layOut);
-  motionOff.addEventListener('change',requestPaint);
   window.addEventListener('scroll', requestPaint, { passive:true });
   window.addEventListener('resize', requestPaint);
 }
@@ -1320,8 +1326,10 @@ function saveDraft() {
     phone.setCustomValidity('');
     restorePlan(draft.plan ?? null);
   }
-  loadDraft();
-  window.addEventListener('pageshow', e => { if (e.persisted) loadDraft(); });
+  // The board in coast.js reads the city from the form; a restored draft sets it without a change event.
+  const restored = () => { loadDraft(); document.dispatchEvent(new CustomEvent('v2draft')); };
+  restored();
+  window.addEventListener('pageshow', e => { if (e.persisted) restored(); });
   phone.addEventListener('input', () => phone.setCustomValidity(''));
   for (const event of ['change', 'input']) {
     form.addEventListener(event, () => {
@@ -1514,53 +1522,6 @@ function saveDraft() {
     display(true);
   });
 }
-
-  // The map and the quote form share a single city selection.
-  {
-    const map = document.querySelector('.v2-chart');
-    const city = document.querySelector('#qform select[name="city"]');
-    const points = [...map.querySelectorAll('[data-city]')].reverse();
-    const markCity = () => {
-      for (const point of points) {
-        if (point.dataset.city === city.value) point.setAttribute('aria-current', 'location');
-        else point.removeAttribute('aria-current');
-      }
-    };
-    markCity();
-    city.addEventListener('change', markCity);
-    map.addEventListener('click', event => {
-      const point = event.target.closest('[data-city]');
-      if (!point || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      city.value = point.dataset.city;
-      city.dispatchEvent(new Event('change', { bubbles: true }));
-    });
-    const still = matchMedia('(prefers-reduced-motion: reduce)');
-    let pending = false;
-    const lightCoast = () => {
-      pending = false;
-      const { top, height } = map.getBoundingClientRect();
-      const start = Math.min(innerHeight * .45, height * .6);
-      const progress = still.matches ? 1 : (innerHeight - top - start) / (innerHeight - start);
-      points.forEach((point, index) => point.toggleAttribute('data-lit', progress >= index / points.length));
-    };
-    const scheduleCoast = () => {
-      if (!pending) {
-        pending = true;
-        requestAnimationFrame(lightCoast);
-      }
-    };
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(([entry]) => {
-        if (entry.isIntersecting) {
-          lightCoast();
-          window.addEventListener('scroll', scheduleCoast, { passive: true });
-        } else window.removeEventListener('scroll', scheduleCoast);
-      }, { rootMargin: '80px' }).observe(map);
-    } else window.addEventListener('scroll', scheduleCoast, { passive: true });
-    window.addEventListener('resize', scheduleCoast);
-    still.addEventListener?.('change', scheduleCoast);
-    lightCoast();
-  }
 
 // The first frame and all non-WebGL paths use the intact photograph.
 {

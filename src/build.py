@@ -46,6 +46,9 @@ SITE = {
     # Scroll film of the DD-01 console on the home page. Frames live on the ddc-film Worker (film/), never in docs/.
     # "on": False builds the page without it, which is also the rollback. "version" is the package folder, e.g. "dd01-1a2b3c4d".
     "film": {"on": True, "version": "dd01-35e2e4b4", "set": "home", "room": "stage", "screens": 7, "told": "4,5,7"},
+    # The coast board, section "Where we work" on the home page. "on": False builds a plain list of the cities instead (the rollback).
+    # "version" names a package of scroll frames; empty means there are none and the board stands still on its last picture.
+    "coast": {"on": True, "version": ""},
     "turnstile_sitekey": "0x4AAAAAAG5aL__Bjr9G7gDF",   # public site key; empty keeps the form on the text-message path
     "ga4_id": "G-NLW1N5JJJ5",  # e.g. "G-XXXXXXXXXX"
     "meta_pixel_id": "1816630559408556",  # Meta Pixel id; the Worker sends the same Lead server-side (worker/README.md)
@@ -949,6 +952,95 @@ var a=t.querySelector(".v2-film-ask");if(a)a.addEventListener("click",function()
 """
 
 
+# The cities on the coast board, by county, north to south: its pins, its labels and the list beside it are all this table.
+COAST_CITIES = [
+    ("Palm Beach", [
+        "Jupiter", "West Palm Beach", "Palm Beach", "Boynton Beach", "Delray Beach", "Highland Beach",
+        "Boca Raton",
+    ]),
+    ("Broward", [
+        "Deerfield Beach", "Pompano Beach", "Lauderdale-by-the-Sea", "Fort Lauderdale", "Dania Beach",
+        "Hollywood", "Hallandale Beach",
+    ]),
+    ("Miami-Dade", [
+        "Golden Beach", "Aventura", "Sunny Isles Beach", "North Miami Beach", "Bal Harbour",
+        "Bay Harbor Islands", "Surfside", "Miami Beach", "Miami", "Homestead",
+    ]),
+]
+COAST_ALL = [c for _, cs in COAST_CITIES for c in cs]
+assert set(COAST_ALL) <= set(ALL_CITIES) and len(COAST_ALL) == len(set(COAST_ALL)), "a city on the board is missing from the quote form"
+for _county, _cs in COAST_CITIES:
+    assert set(_cs) <= set(dict(COUNTIES)[_county]), _county
+_COAST_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "coast")
+COAST_PICS = ("rest-wide.webp", "rest-wide@2x.webp", "rest-tall.webp", "rest-tall@2x.webp")
+COAST_V = _h.sha1(b"".join(open(p, "rb").read() for p in [os.path.join(_STATIC, f) for f in ("coast.css", "coast.js")]
+                           + [os.path.join(_COAST_DIR, f) for f in ("pins.json",) + COAST_PICS])).hexdigest()[:8]
+# English for the lines that are filled in here or in coast.js; their translations stand with the others in v2.js.
+COAST_EN = {
+    "coast.alt": "A walnut board with the coast of Southeast Florida, from Homestead to Jupiter. Brass pins mark the cities in the list.",
+    "coast.picked": "{city} is in your request",
+    "coast.more": "Don’t see your city? The request form lists all {n}.",
+}
+
+
+def coast_pins():
+    """Where the pins stand in the two rest pictures, as fractions of the picture. Written by whoever renders the board."""
+    with open(os.path.join(_COAST_DIR, "pins.json"), encoding="utf-8") as f:
+        pins = json.load(f)
+    for shape in ("wide", "tall"):
+        assert set(pins[shape]["end"]) == set(COAST_ALL), f"pins.json, {shape}: its cities are not the board's"
+    return {s: {"w": pins[s]["w"], "h": pins[s]["h"], "board": pins[s]["board"], "end": [pins[s]["end"][c] for c in COAST_ALL]} for s in ("wide", "tall")}
+
+
+def coast_block(lang):
+    """Where we work: the board and the list of its cities. Without its script it is a picture and a list of links.
+    Texts are in English here: home_v2 translates every data-i18n and prefixes the links to the city pages."""
+    def say(key):
+        return escape(v2_text(lang, key, COAST_EN[key]))
+
+    base = SITE["base_city"]
+
+    def row(c):
+        guide = c in AREA_SLUG
+        href, ev = (f"/areas/{AREA_SLUG[c]}/", "area_page") if guide else ("#quote", "map_city")
+        mark = ' class="v2-coast-base" aria-describedby="v2-coast-base"' if c == base else ""
+        return f'<li><a href="{href}" data-city="{escape(c)}" data-ev="{ev}"{" data-guide" if guide else ""}{mark}>{escape(c)}</a></li>'
+
+    groups = "".join(f'<div class="v2-coast-county" data-county="{county}"><h3>{county}</h3><ul>{"".join(map(row, cs))}</ul></div>\n' for county, cs in COAST_CITIES)
+    title = '<p class="v2-eyebrow" data-i18n="coast.region">Southeast Florida</p><h2 id="v2-coast-title" data-i18n="coast.title">Where we work</h2>'
+    note = '<p class="v2-coast-note" id="v2-coast-base"><span data-i18n="coast.base">Based in Hallandale Beach</span></p>'
+    more = f'<p class="v2-coast-more"><a href="#quote">{say("coast.more").replace("{n}", str(len(ALL_CITIES)))}</a></p>'
+    if not SITE["coast"]["on"]:
+        return f"""<section id="areas" class="v2-coast-plain" aria-labelledby="v2-coast-title"><div class="v2-wrap">{title}{note}
+<div class="v2-coast-list">{groups}</div>{more}</div></section>
+"""
+    pic, v = "/coast/", f"?v={COAST_V}"
+    return f"""<link rel="stylesheet" href="/coast.css{v}">
+<section id="areas" class="v2-coast" aria-labelledby="v2-coast-title" data-pics="{pic}" data-v="{v}" data-frames="{SITE["coast"]["version"]}">
+ <div class="v2-coast-track">
+  <div class="v2-coast-side">
+   <div class="v2-coast-head">{title}</div>
+   <p class="v2-coast-help" data-i18n="coast.help">Pick a city on the board or in the list. We add it to your request.</p>
+   <div class="v2-coast-bar"><p data-line="{say("coast.picked")}"></p><a class="v2-coast-go" href="#quote" data-ev="coast_request" data-i18n="coast.request">To the request</a><a class="v2-coast-guide" href="#areas" data-ev="area_page" data-i18n="coast.guide" hidden>City guide</a></div>
+   <p class="v2-sr" role="status"></p>
+   <div class="v2-coast-panel">
+    <div class="v2-coast-list">{groups}</div>
+    <div class="v2-coast-foot">{note}{more}</div>
+   </div>
+  </div>
+  <div class="v2-coast-hold"><div class="v2-coast-stage">
+   <picture class="v2-coast-pic"><source media="(min-width:840px)" srcset="{pic}rest-wide.webp{v} 1920w, {pic}rest-wide@2x.webp{v} 3840w" sizes="max(100vw, 178vh)"><img src="{pic}rest-tall.webp{v}" alt="{say("coast.alt")}" loading="lazy" decoding="async"></picture>
+   <p class="v2-coast-phrase" data-beat="a" data-i18n="coast.beatA" hidden>Our base: Hallandale Beach</p>
+   <p class="v2-coast-phrase" data-beat="b" data-i18n="coast.beatB" hidden>Three counties. One coast.</p>
+   <button class="v2-coast-whole" type="button" data-i18n="coast.whole" hidden>Whole coast</button>
+  </div></div>
+ </div>
+ <script type="application/json" class="v2-coast-pins">{json.dumps(coast_pins(), separators=(",", ":"))}</script>
+</section>
+<script defer src="/coast.js{v}"></script>
+"""
+
+
 def home_v2(lang):
     t = T[lang]
     path, alt = t["home"], {l: T[l]["home"] for l in LANGS}
@@ -959,6 +1051,8 @@ def home_v2(lang):
         nonlocal body
         assert body.count(a) == 1, a[:60]
         body = body.replace(a, b)
+
+    once("<!-- areas: written by coast_block() in build.py -->\n", coast_block(lang))
 
     # Prices live in the template as numbers; they must be the menu's. A menu change fails the build here.
     fp = dict(FURN_P)
@@ -1747,9 +1841,12 @@ def main(out):
                 write(out, cs_url(lang, a["slug"], sv), city_service_page(lang, a, sv)); urls.append(cs_url(lang, a["slug"], sv))
     for lang in LANGS:
         write(out, PREFIX[lang] + "/review/", review_page(lang))
-    for f in ("styles.css", "app.js", "track.js", "v2.css", "v2.js", "film.css", "film.js", "favicon.svg", "og.png", "apple-touch-icon.png"):
+    for f in ("styles.css", "app.js", "track.js", "v2.css", "v2.js", "film.css", "film.js", "coast.css", "coast.js", "favicon.svg", "og.png", "apple-touch-icon.png"):
         shutil.copy(os.path.join(here, "static", f), os.path.join(out, f))
     shutil.copytree(os.path.join(here, "static", "work"), os.path.join(out, "work"), dirs_exist_ok=True)
+    os.makedirs(os.path.join(out, "coast"))
+    for f in COAST_PICS:
+        shutil.copy(os.path.join(_COAST_DIR, f), os.path.join(out, "coast", f))
     shutil.copytree(os.path.join(here, "static", "fonts"), os.path.join(out, "fonts"), dirs_exist_ok=True)
     write(out, "/llms.txt", llms_txt())
     write(out, "/robots.txt", "User-agent: *\nAllow: /\nDisallow: /review/\nDisallow: /ru/review/\nDisallow: /uk/review/\nDisallow: /j/\nDisallow: /pay/\n\n"
