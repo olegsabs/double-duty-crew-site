@@ -28,7 +28,21 @@
    It adds the one name ddcFilm to the page, writes no text of its own, and tells the page what happens with
    the event "ddc:track" on document: detail.ev = film_start, film_b04, film_b08, film_b13, film_skip,
    film_room, film_lite. Which cards are reported is the page's to say: data-told="4,5,7" on the track (a cut of the
-   film has fewer cards than the film). */
+   film has fewer cards than the film).
+
+   Words that move with the film (review/text-motion.md). A card with data-motion gets its progress as numbers in
+   its style, and player.css turns them into motion: --u through the card, --in and --in2 as it comes (the big line and
+   the small one after it), --out as it goes. All of it, the counters too, is worked out from the film time and nothing
+   else, so it runs back when the scroll does. A card without data-motion fades as it always did; for who asked for less
+   motion they all do. What the markup may say, all of it optional:
+     on the card     data-side="left|right|centre|screen", data-height="low", data-veil (player.css);
+                     data-rect="l,t,r,b" with data-side="screen": the part of the PICTURE it stands in, in shares of it
+     on a number     data-count-to="186" data-mark="fittings" data-span="36": counts up to its value, there at the mark;
+                     or data-count-steps="0,¼,½" in place of data-count-to, for what is no whole number: evenly, the last at the mark
+     on a line       data-mark-show="punch": comes at the mark
+     on the glyph    data-mark="body": is in its place at this mark, not after the card's first 18 %;
+                     data-click="two": a small beat at this one
+   Marks are film frames with a name: meta.marks, or data-marks='{"panels": 500}' on the track (the set's own win). */
 (function () {
 
 const TAU = 0.085;            // s: how softly the playhead follows the scroll
@@ -44,11 +58,14 @@ const AHEAD = 2.5, BEHIND = 1;       // screens of scroll around the playhead wh
 const LITE = 4, FULL = 6;     // Mbit/s: a line slower than the first carries no frames, one faster than the second does after all
 const STALL = 30000;          // ms after which a request that does not come is asked again
 const FADE = 8;               // film frames in which a card comes and goes
+const IN = 0.18, LATER = 0.04, OUT = 0.12;      // shares of a card with data-motion: it comes, its small line follows, it goes
+const COUNT = 36, SHOW = 8, CLICK = 8;          // film frames: a number counts, a line comes at its mark, the glyph's beat dies away
 const LEAP = 3;               // screens: a scroll position further off than this in one step is a jump (a link, the End key), not a scroll
 const NEAR = "100% 0px";      // nothing is fetched or decoded while the film is further than this from the window
 const TOLD = [4, 8, 13];      // the cards that are reported when they are first reached, unless the track names its own (data-told)
 
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const easeOut = (x) => 1 - (1 - clamp(x, 0, 1)) ** 3;      // comes fast, settles softly, like the parts
 const pad = (i, n) => String(i).padStart(n, "0");
 /* of so many pictures a second a screen can show every 1st, 2nd, 4th or 8th; and how far off one may be that stands in for another */
 const strideAt = (speed) => { let s = 1; while (s < 8 && speed / s >= 120) s *= 2; return s; };
@@ -81,6 +98,53 @@ function jump(y) {
   h.style.scrollBehavior = was;
 }
 
+/* what moves in a card with data-motion, and what was last written to it. The words and numbers are the page's: they
+   are read once, here, and put back as they were when the film is taken down */
+function parts(el) {
+  const all = (q) => Array.from(el.querySelectorAll(q));
+  const nums = all("[data-count-to], [data-count-steps]").map((e) => ({ el: e, own: e.textContent, was: e.textContent, name: e.dataset.mark,
+    span: +e.dataset.span || COUNT, to: +e.dataset.countTo, steps: e.dataset.countSteps ? e.dataset.countSteps.split(",") : null, at: NaN }));
+  const lines = all("[data-mark-show]").map((e) => ({ el: e, name: e.dataset.markShow, at: NaN }));
+  const glyphs = all(".v2-film-glyph").map((e) => ({ el: e, name: e.dataset.mark, click: e.dataset.click, at: NaN, beat: NaN }));
+  const rect = (el.dataset.rect || "").split(",").map(Number), written = new Map();
+  const m = {
+    there: -1,
+    rect: el.dataset.side === "screen" && rect.length === 4 && rect.every(Number.isFinite) ? rect : null,
+    put(e, name, v) {
+      let was = written.get(e);
+      if (!was) written.set(e, was = {});
+      v = Math.round(v * 1000) / 1000;
+      if (was[name] !== v) { was[name] = v; e.style.setProperty(name, v); }
+    },
+    bind(marks, lost) {
+      const at = (name) => { if (name && !Number.isFinite(marks[name])) lost.push(name); return name ? +marks[name] : NaN; };
+      for (const x of nums) x.at = at(x.name);
+      for (const x of lines) x.at = at(x.name);
+      for (const x of glyphs) { x.at = at(x.name); x.beat = at(x.click); }
+    },
+    /* a mark that is not in the set: the number stands at its value, the line is there, the glyph comes with the card */
+    run(film, from, opens) {
+      for (const x of nums) {
+        const q = x.at === x.at ? easeOut((film - x.at + x.span) / x.span) : 1;
+        const text = q >= 1 ? x.own : x.steps ? x.steps[Math.floor(clamp((film - x.at + x.span) / x.span, 0, 1) * (x.steps.length - 1))] : String(Math.round(x.to * q));
+        if (text !== x.was) { x.was = text; x.el.textContent = text; }
+      }
+      for (const x of lines) m.put(x.el, "--show", x.at === x.at ? easeOut((film - x.at) / SHOW) : 1);
+      for (const x of glyphs) {
+        if (x.at === x.at) m.put(x.el, "--in", opens ? 1 : easeOut((film - from) / Math.max(1, x.at - from)));
+        if (x.beat === x.beat) m.put(x.el, "--click", film < x.beat ? clamp((film - x.beat + 2) / 2, 0, 1) : 1 - easeOut((film - x.beat) / CLICK));
+      }
+    },
+    rest() {
+      for (const x of nums) { x.was = x.own; x.el.textContent = x.own; }
+      for (const [e, was] of written) for (const name in was) e.style.removeProperty(name);
+      for (const n of "ltwh") el.style.removeProperty("--film-rect-" + n);
+      written.clear(); m.there = -1;
+    },
+  };
+  return m;
+}
+
 /* options, all of them for the film's own page: onset(set) when another set of pictures is on screen, onframe(frame),
    onrest(smooth) when everything has come to rest */
 function mount(track, { onset, onframe, onrest } = {}) {
@@ -94,9 +158,10 @@ function mount(track, { onset, onframe, onrest } = {}) {
   const root = track.closest("[data-room]") || track;
   const BASE = track.dataset.film || "";
   const pills = Array.from(track.querySelectorAll(".v2-film-rooms button[data-room]"));
-  const cards = Array.from(track.querySelectorAll(".v2-film-beats > li"), (el) => ({ el, from: NaN, to: NaN, shown: -1, close: false, told: false }));
+  const cards = Array.from(track.querySelectorAll(".v2-film-beats > li"), (el) => ({ el, from: NaN, to: NaN, shown: -1, close: false, told: false, moves: "motion" in el.dataset ? parts(el) : null }));
   const named = (track.dataset.told || "").split(",").map(Number).filter((k) => k >= 1 && k <= cards.length);
   const told = named.length ? named : TOLD;
+  const calm = matchMedia("(prefers-reduced-motion: reduce)");
   const upright = matchMedia("(orientation: portrait)");      // the same question the poster and player.css ask
   const net = navigator.connection || {};
   const thrifty = !!net.saveData || /^(slow-2g|2g|3g)$/.test(net.effectiveType || "");
@@ -442,6 +507,7 @@ function mount(track, { onset, onframe, onrest } = {}) {
     root.dataset.room = store.room;
     ranges(store.meta);
     counts(track);
+    frameRects();
     read();
     film = old ? clamp(film, store.t[0], store.t[store.n - 1]) : target;      // opened in the middle (a reload, Back): be there, do not run there
     p = store.place(film); lastPlace = store.place(target);
@@ -474,7 +540,12 @@ function mount(track, { onset, onframe, onrest } = {}) {
       c.from = own.from ? +own.from : r.from; c.to = own.to ? +own.to : r.to; c.shown = -1;
       if (!(c.to > c.from)) lost.push(own.card || "?");
     }
-    if (lost.length) console.warn("no frames for the cards " + lost.join(", ") + " in " + store.base + "meta.json: python3 tools/scroll_frames.py --meta <set dir>");
+    const marks = Object.assign(typedMarks(), meta.marks);
+    for (const c of cards) if (c.moves) c.moves.bind(marks, lost);
+    if (lost.length) console.warn("no frames for the cards or marks " + lost.join(", ") + " in " + store.base + "meta.json: python3 tools/scroll_frames.py --meta <set dir>");
+  }
+  function typedMarks() {
+    try { return JSON.parse(track.dataset.marks || "{}"); } catch (e) { console.warn("data-marks is no JSON: " + track.dataset.marks); return {}; }
   }
   /* numbers in the text that belong to the piece, not to the page: <span data-count="fittings" data-one="…" data-few="…"
      data-many="…">; the word follows the number by the rules of the page's language */
@@ -509,7 +580,22 @@ function mount(track, { onset, onframe, onrest } = {}) {
     }
     const s = coming || store;
     if (s && s.kind !== kindNow()) use(s.room, kindNow());
+    frameRects();
     read(); dirty = true; wake();
+  }
+  /* the cards that stand in a part of the picture (data-side="screen"): that part in px of the stage, by the fit the
+     picture has (object-fit: cover). Asked for when a set or a size changes, never while the film runs */
+  function frameRects() {
+    if (!store) return;
+    let box = null, on = null;
+    for (const c of cards) {
+      if (!c.moves || !c.moves.rect) continue;
+      if (!box) { box = pic.getBoundingClientRect(); on = stage.getBoundingClientRect(); }
+      const [W, H] = store.set.size, k = Math.max(box.width / W, box.height / H);
+      const x = box.left - on.left + (box.width - W * k) / 2, y = box.top - on.top + (box.height - H * k) / 2, [l, t, r, b] = c.moves.rect;
+      const put = { l: x + l * W * k, t: y + t * H * k, w: (r - l) * W * k, h: (b - t) * H * k };
+      for (const n in put) c.el.style.setProperty("--film-rect-" + n, put[n].toFixed(1) + "px");
+    }
   }
   /* bring the scroll to a film time */
   function go(time) {
@@ -671,6 +757,7 @@ function mount(track, { onset, onframe, onrest } = {}) {
   function says() {
     const t0 = store.t[0], t1 = store.t[store.n - 1], h = FADE / 2;
     cards.forEach((c, k) => {
+      if (c.moves && !calm.matches) { stir(c, k, t0, t1); return; }
       const a = !(c.to > c.from) ? 0
         : (c.from <= t0 ? 1 : clamp((film - c.from + h) / FADE, 0, 1)) * (c.to >= t1 ? 1 : clamp((c.to - film + h) / FADE, 0, 1));
       const o = Math.round(a * 100) / 100;
@@ -678,9 +765,29 @@ function mount(track, { onset, onframe, onrest } = {}) {
       if (close !== c.close) { c.close = close; c.el.classList.toggle("v2-film-close", close); }
       if (o === c.shown) return;
       c.shown = o; c.el.style.opacity = o;
-      c.el.classList.toggle("v2-film-now", o >= 0.5);
-      if (o >= 0.5 && begun && !c.told && told.includes(k + 1)) { c.told = true; tell("b" + pad(k + 1, 2)); }
+      stands(c, k, o);
     });
+  }
+  function stands(c, k, o) {
+    c.el.classList.toggle("v2-film-now", o >= 0.5);
+    if (o >= 0.5 && begun && !c.told && told.includes(k + 1)) { c.told = true; tell("b" + pad(k + 1, 2)); }
+  }
+  /* A card with data-motion. The li itself is only there or not there; its lines come and go by the numbers set here.
+     Away from the playhead nothing is worked out, and nothing is ever written that has not changed */
+  function stir(c, k, t0, t1) {
+    const close = film > c.from - 3 * FADE && film < c.to + 3 * FADE;
+    if (!close && !c.close && c.shown >= 0) return;      // one last time as the playhead leaves: a leap must not strand it half shown
+    if (close !== c.close) { c.close = close; c.el.classList.toggle("v2-film-close", close); }
+    const m = c.moves, has = c.to > c.from, u = has ? clamp((film - c.from) / (c.to - c.from), 0, 1) : 0, opens = c.from <= t0;
+    const come = !has ? 0 : opens ? 1 : easeOut(u / IN), go = !has ? 0 : c.to >= t1 ? 1 : easeOut((1 - u) / OUT);
+    m.put(c.el, "--u", Math.round(u * 100) / 100);
+    m.put(c.el, "--in", come);
+    m.put(c.el, "--in2", !has ? 0 : opens ? 1 : easeOut((u - LATER) / IN));
+    m.put(c.el, "--out", go);
+    m.run(film, c.from, opens);
+    const o = Math.round(come * go * 100) / 100, there = come * go > 0 ? 1 : 0;
+    if (there !== m.there) { m.there = there; c.el.style.opacity = there; }
+    if (o !== c.shown) { c.shown = o; stands(c, k, o); }
   }
   /* a link in a card reached with the keyboard or a screen reader: the film goes to that card */
   on(track, "focusin", (e) => {
@@ -732,7 +839,7 @@ function mount(track, { onset, onframe, onrest } = {}) {
     if (sharpStop) sharpStop.abort();
     for (const s of Object.values(stores)) { s.halt(); s.drop(); for (const url of s.sharpUrl.values()) URL.revokeObjectURL(url); }
     sharpEl.remove(); stage.classList.remove("v2-film-live");
-    for (const c of cards) { c.el.style.opacity = ""; c.el.classList.remove("v2-film-now", "v2-film-close"); }
+    for (const c of cards) { if (c.moves) c.moves.rest(); c.el.style.opacity = ""; c.el.classList.remove("v2-film-now", "v2-film-close"); }
   }
 
   async function start() {
@@ -752,14 +859,15 @@ function mount(track, { onset, onframe, onrest } = {}) {
     else for (const s of [store, coming]) if (s) { s.halt(); s.drop(); }
   }, { rootMargin: NEAR });
   eye.observe(track);
-  const size = typeof ResizeObserver === "function" ? new ResizeObserver(measure) : null;
-  if (size) size.observe(track);
+  const size = typeof ResizeObserver === "function" ? new ResizeObserver(() => { measure(); frameRects(); }) : null;
+  if (size) { size.observe(track); size.observe(pic); }      // the picture grows with a tablet's folding toolbar, the track does not
 
   /* back on the page, back on the line, a canvas the browser had emptied: draw, and ask at once for what is missing */
   function again() { lineRest = lineFails = 0; dirty = true; wake(); }
   for (const [who, what] of [[window, "online"], [window, "pageshow"], [document, "visibilitychange"], [canvas, "contextrestored"]]) on(who, what, again);
   on(window, "scroll", () => { read(); if (seen && store) begin(); if (near) wake(); }, { passive: true });
   on(window, "resize", measure);
+  on(calm, "change", () => { for (const c of cards) if (c.moves) { c.moves.rest(); c.shown = -1; } frameRects(); if (near) wake(); });
   for (const b of pills) on(b, "click", () => choose(b.dataset.room));
 
   return {
