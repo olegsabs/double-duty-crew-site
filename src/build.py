@@ -452,13 +452,10 @@ for _l in LANGS:
         T[_l].setdefault(_k, _v)
     T[_l]["faq"] = list(T[_l]["faq"]) + X[_l]["faq_extra"]
 OG_LOCALE = {"en": "en_US", "ru": "ru_RU", "uk": "uk_UA", "es": "es_US"}
-FONTS = {
-    "en": "family=Archivo:wdth,wght@118,700..900&family=Fraunces:opsz,wght@9..144,400..600&family=Inter:wght@400;500;600;700",
-    # Fraunces has no Cyrillic, so RU and UK headings use Playfair Display.
-    "ru": "family=Archivo:wdth,wght@118,700..900&family=Playfair+Display:wght@400..600&family=Inter:wght@400;500;600;700",
-}
-FONTS["uk"] = FONTS["ru"]
-FONTS["es"] = FONTS["en"]
+# Inner pages use the same two faces the home page embeds, served from /fonts/ (no third-party request).
+def font_preloads(lang):
+    files = ["inter-var-latin"] + (["inter-var-cyrillic"] if lang in ("ru", "uk") else ["fraunces-500-latin"])
+    return "".join(f'<link rel="preload" href="/fonts/{f}.woff2" as="font" type="font/woff2" crossorigin>\n' for f in files)
 
 
 def messengers():
@@ -498,17 +495,22 @@ def tracking():
         out += f'<script src="/track.js?v={ASSET_V}" defer></script>\n'
     return out
 
+# One hand for every icon: 24 px grid, 1.65 px stroke, round caps, no fills (the stroke is set in CSS).
 ICONS = {
-    "box": '<path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/>',
-    "tv": '<rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>',
-    "lift": '<path d="M4 20h16"/><rect x="6" y="9" width="12" height="8" rx="1"/><path d="M9 9V6a3 3 0 016 0v3"/>',
-    "wrench": '<path d="M14.7 6.3a4 4 0 01-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 005.4-5.4l-2.5 2.5-2.4-.6-.6-2.4 2.5-2.5z"/>',
-    "home": '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',
+    "box": '<rect x="4" y="4" width="16" height="13" rx="1.5"/><path d="M4 10.5h16M10.5 7.3h3M10.5 13.8h3M6.5 17v3M17.5 17v3"/>',
+    "tv": '<rect x="3" y="5" width="18" height="11.5" rx="1.5"/><path d="M12 16.5V20M8 20h8"/>',
+    "lift": '<rect x="5" y="10" width="14" height="10" rx="1.5"/><path d="M5 14.5h14M12 7V2.8M9.5 5.2 12 2.7l2.5 2.5"/>',
+    "wrench": '<path d="M14.7 6.3a4 4 0 0 1-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4 2.5-2.5Z"/>',
+    "home": '<path d="M3.5 11 12 4l8.5 7M5.5 9.5V20h13V9.5M10 20v-5.5h4V20"/>',
+    "phone": '<path d="M6 3H4a1.5 1.5 0 0 0-1.5 1.6C3 13 11 21 19.4 21.5A1.5 1.5 0 0 0 21 20v-3a1.5 1.5 0 0 0-1.1-1.5l-3.8-1a1.5 1.5 0 0 0-1.5.45L13 16.45a16.6 16.6 0 0 1-5.45-5.5L9 9.5A1.5 1.5 0 0 0 9.45 8L8.5 4A1.5 1.5 0 0 0 7 3Z"/>',
+    "star": '<path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9L3.5 9.7l5.9-.8Z"/>',
+    "right": '<path d="M4 12h16m-6-6 6 6-6 6"/>',
+    "msg": '<path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.4-4A8 8 0 1 1 20 11.5Z"/>',
 }
 
 
-def icon(name):
-    return f'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">{ICONS[name]}</svg>'
+def icon(name, cls="ic"):
+    return f'<svg class="{cls}" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">{ICONS[name]}</svg>'
 
 
 def price_label(s, t):
@@ -611,9 +613,7 @@ def head(t, title, desc, path, paths, extra_ld=()):
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="{SITE['domain']}/og.png">
 <meta name="theme-color" content="#14201f">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?{FONTS[lang]}&display=swap" rel="stylesheet">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+{font_preloads(lang)}<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script>document.documentElement.className='js'</script>
 <link rel="stylesheet" href="/styles.css?v={ASSET_V}">
@@ -621,25 +621,25 @@ def head(t, title, desc, path, paths, extra_ld=()):
 </head>
 <body>
 <a class="skip" href="#main">{escape(t['skip'])}</a>
-<div class="rvbar"><div class="wrap"><a href="{t['home']}#reviews">★ {escape(t['rv_read'])}</a><a class="rvbar-go" href="{PREFIX[t['lang']]}/review/">{escape(t['rv_leave'])} →</a></div></div>
+<div class="rvbar"><div class="wrap"><a href="{t['home']}#reviews">{icon("star", "ic star")}{escape(t['rv_read'])}</a><a class="rvbar-go" href="{PREFIX[t['lang']]}/review/">{escape(t['rv_leave'])}{icon("right")}</a></div></div>
 <header class="top">
   <div class="wrap top-in">
     <a class="logo" href="{t['home']}" aria-label="Double Duty Crew">{logo()}</a>
     <nav class="top-nav" aria-label="Main">
       <span class="langs">{switch}</span>
-      <a class="btn btn-sm btn-ghost top-tel" href="tel:{SITE['phone_e164']}" data-ev="call">{SITE['phone_display']}</a>
-      <a class="btn btn-sm btn-accent top-cta" href="{t['home']}#quote">{t['quote_btn']}</a>
+      <a class="top-tel" href="tel:{SITE['phone_e164']}" data-ev="call" aria-label="{SITE['phone_display']}">{icon("phone")}<span>{SITE['phone_display']}</span></a>
+      <a class="btn btn-sm btn-dark top-cta" href="#quote">{t['quote_btn']}{icon("right")}</a>
     </nav>
   </div>
 </header>
 """
 
 
-MARK = '<svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><polygon points="3,35 16,5 25,5 12,35" fill="var(--coral)"/><polygon points="16,35 29,5 38,5 25,35" fill="currentColor"/></svg>'
+MARK = '<svg class="mark" width="40" height="36" viewBox="0 0 40 36" aria-hidden="true"><path fill="var(--coral)" d="M1 34 9 2H21L13 34Z"/><path fill="currentColor" d="M18 34 26 2H38L30 34Z"/></svg>'
 
 
 def logo():
-    return MARK + '<span class="word"><span class="w1">Double Duty</span><span class="w2">Crew</span></span>'
+    return MARK + '<span class="word">Double Duty</span>'
 
 
 HERO_ART = """<svg class="art" viewBox="0 0 520 600" role="img" aria-label="Illustration: an oceanfront condo living room with a mounted TV and a leveled shelf">
@@ -675,26 +675,27 @@ HERO_ART = """<svg class="art" viewBox="0 0 520 600" role="img" aria-label="Illu
 
 
 def sticky(t):
-    return f"""<div class="sticky">
+    return f"""<div class="sticky" data-sticky>
   <a class="btn btn-accent" href="{sms_href()}" data-ev="sms">{t['text_btn']}</a>
-  <a class="btn btn-dark" href="tel:{SITE['phone_e164']}" data-ev="call">{t.get('sticky_call', t['call_btn'])}</a>
+  <a class="btn btn-light" href="tel:{SITE['phone_e164']}" data-ev="call">{t.get('sticky_call', t['call_btn'])}</a>
 </div>"""
 
 
-def footer(t):
-    links = " · ".join(f'<a href="{u}" rel="noopener"' + (f' data-ev="{e}"' if e else "") + f'>{n}</a>'
-                       for n, u, e in [(n, u, e) for n, u, e in messengers()] + [(n, u, "") for n, u in profiles()])
+def footer(t, bar=True):
+    """The home footer, plus what the old one carried: hours, profiles and what we do not do."""
+    lang = t["lang"]
+    links = "".join(f'<a href="{u}" rel="noopener"' + (f' data-ev="{e}"' if e else "") + f'>{n}</a>'
+                    for n, u, e in [(n, u, e) for n, u, e in messengers()] + [(n, u, "") for n, u in profiles()])
+    svcs = "".join(f'<a href="{svc_url(lang, s["slug"])}" data-ev="service_page">{escape(s[lang]["name"])}</a>' for s in SERVICES)
     return f"""<footer class="foot">
   <div class="wrap">
-    <p class="foot-logo">{logo()}</p>
-    <p class="foot-name">{escape(t['tagline'])}</p>
-    <p>{escape(t['footer_area'])}<br><a href="tel:{SITE['phone_e164']}" data-ev="call">{SITE['phone_display']}</a> · <a href="mailto:{SITE['email']}" data-ev="email">{SITE['email']}</a></p>
-    <p>{escape(SITE['hours_' + t['lang']])}</p>
-    <p class="foot-links">{links}</p>
-    <p class="fine">{escape(t['fine'])} · <a href="/privacy/">{escape(t['pp'])}</a> · <a href="/terms/">{escape(t['terms'])}</a></p>
+    <div class="row"><a class="logo" href="{t['home']}" aria-label="Double Duty Crew">{logo()}</a><span class="place">{escape(t['footer_area'])}</span><a href="tel:{SITE['phone_e164']}" data-ev="call">{SITE['phone_display']}</a><a href="mailto:{SITE['email']}" data-ev="email">{SITE['email']}</a></div>
+    <div class="row"><span>{escape(SITE['hours_' + lang])}</span>{links}<a class="push" href="/privacy/">{escape(t['pp'])}</a><a href="/terms/">{escape(t['terms'])}</a></div>
+    <div class="row">{svcs}<a href="{answer_url(lang)}">{escape(G.ANSWER_T[lang]['hub_h'])}</a></div>
+    <p class="fine">{escape(t['fine'])}</p>
   </div>
 </footer>
-{sticky(t)}
+{sticky(t) if bar else ""}
 <script src="/app.js?v={ASSET_V}" defer></script>
 </body>
 </html>
@@ -709,6 +710,13 @@ def form_data(t):
             f'data-sent-copied="{escape(t["sent_copied"])}" data-sent-or="{escape(t["sent_or"])}" data-optin="{escape(t["optin_msg"])}" '
             f'data-api="{SITE["lead_api"] if SITE["turnstile_sitekey"] else ""}" data-sitekey="{SITE["turnstile_sitekey"]}" data-lang="{t["lang"]}" '
             f'data-sending="{escape(t["sending"])}" data-phone-err="{escape(t["phone_err"])}" data-ok-h="{escape(t["ok_h"])}" data-ok-p="{escape(t["ok_p"])}"')
+
+
+def sec(title, body, sub="", cls="", sid=""):
+    """A page section: title on the left edge, content in the shared second column."""
+    sub = f'<p class="sub">{sub}</p>' if sub else ""
+    return (f'<section class="sec{" " + cls if cls else ""}"{f" id={chr(34)}{sid}{chr(34)}" if sid else ""}><div class="wrap split">'
+            f'<header><h2>{title}</h2>{sub}</header><div>{body}</div></div></section>')
 
 
 def form(t, city=None, service=None):
@@ -731,31 +739,26 @@ def form(t, city=None, service=None):
     # The visit minimum sits next to the button; the photo note only where the form cannot carry one.
     f_min = escape(t["f_min"].replace("[VM]", str(VM)))
     f_photo = f'<small class="fnote">{escape(t["f_photo"].replace("[PH]", SITE["phone_display"]))}</small>' if api else ""
-    return f"""<section class="sec quote" id="quote">
-  <div class="wrap narrow">
-    <h2>{t['form_h']}</h2>
-    <p>{form_p}</p>
-    <form id="qform" data-clarity-mask="True" {form_data(t)}>
+    body = f"""<form id="qform" data-clarity-mask="True" {form_data(t)}>
       <label>{t['f_service']}<select name="service" required>{svc_opts}</select></label>
-      <label>{t['f_city']}<select name="city" required>{city_opts}</select></label>
-      <label>{t['f_when']}<select name="when" required>{when_opts}</select></label>
+      <label class="half">{t['f_city']}<select name="city" required>{city_opts}</select></label>
+      <label class="half">{t['f_when']}<select name="when" required>{when_opts}</select></label>
       <label>{t['f_details']}<textarea name="details" rows="3" maxlength="600"></textarea>{f_photo}</label>
       <label>{escape(t['f_building'])}<input name="building" maxlength="80"></label>
-      <label>{t['f_name']}<input name="name" maxlength="60" autocomplete="given-name"></label>
-      <label>{escape(t['f_phone'])}<input name="phone" type="tel" inputmode="tel" maxlength="20" autocomplete="tel"{' required' if api else ''}></label>
+      <label class="half">{t['f_name']}<input name="name" maxlength="60" autocomplete="given-name"></label>
+      <label class="half">{escape(t['f_phone'])}<input name="phone" type="tel" inputmode="tel" maxlength="20" autocomplete="tel"{' required' if api else ''}></label>
       <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
       <label class="optin"><input type="checkbox" name="optin" value="yes"><span>{escape(t['optin'])} <a href="/privacy/">{escape(t['pp'])}</a> · <a href="/terms/">{escape(t['terms'])}</a></span></label>
       <div class="ts" data-ts></div>
       <button class="btn btn-accent btn-wide" type="submit">{f_send}</button>
       <p class="hint"><b>{f_min}</b> {f_hint}</p>
-    </form>
-  </div>
-</section>"""
+    </form>"""
+    return sec(t["form_h"], body, form_p, "quote", "quote")
 
 
 def faq_html(t, pairs):
     items = "".join(f"<details><summary>{escape(q)}</summary><p>{escape(a)}</p></details>" for q, a in pairs)
-    return f'<section class="sec"><div class="wrap narrow"><h2>{t["faq_h"]}</h2><div class="faq">{items}</div></div></section>'
+    return sec(t["faq_h"], f'<div class="faq">{items}</div>')
 
 
 WORK = ("end-tables", "art", "bedroom-curtains", "french-door-curtains")
@@ -1161,9 +1164,18 @@ LANDINGS = {
 }
 
 
-def reviews_html():
-    return "".join(f'<figure class="rv"><blockquote>{escape(q)}</blockquote><figcaption>{escape(n)} · {escape(src)}</figcaption></figure>'
-                   for q, n, src in REVIEWS)
+def reviews_html(revs=REVIEWS):
+    return "".join(f'<figure class="rv"><blockquote>{escape(q)}</blockquote><figcaption><b>{escape(n)}</b> · {escape(src)}</figcaption></figure>'
+                   for q, n, src in revs)
+
+
+def price_tag(s, t):
+    """The price as words around one number, for the tag pinned to the job photo."""
+    return price_label(s, t).replace(f'${s["price_from"]}', f'<b>${s["price_from"]}</b>', 1)
+
+
+# Where the price tag points on each landing's first photo (percent of the cropped frame), and how the photo is cropped.
+SHOT = {"tv-mounting": ("38%", "52%", "center top"), "furniture-assembly": ("62%", "60%", "center bottom")}
 
 
 def landing(t, s, c, L):
@@ -1174,14 +1186,17 @@ def landing(t, s, c, L):
                 f'{" checked" if checked else ""}><span>{escape(label)}</span><b>{tag}</b></label>')
     def check(label, price):
         return f'<label class="opt"><input type="checkbox" data-p="{price}" data-label="{escape(label)}"><span>{escape(label)}</span><b>+${price}</b></label>'
+    photos = list(zip(LANDINGS[s["slug"]]["photos"], L["caps"]))
+    # The first photo is the hero; the section below shows the others, so no picture is used twice.
     figs = "".join(
-        f'<figure><img src="/work/{n}-640.jpg" srcset="/work/{n}-640.jpg 640w, /work/{n}-1200.jpg 1200w" sizes="(min-width:700px) 540px, 92vw" '
+        f'<figure><img src="/work/{n}-640.jpg" srcset="/work/{n}-640.jpg 640w, /work/{n}-1200.jpg 1200w" sizes="(min-width:960px) 56vw, 92vw" '
         f'width="1200" height="900" loading="lazy" decoding="async" alt="{escape(cap)}"><figcaption>{escape(cap)}</figcaption></figure>'
-        for n, cap in zip(LANDINGS[s["slug"]]["photos"], L["caps"]))
+        for n, cap in photos[1:])
     steps = "".join(f"<li><b>{escape(a)}</b><span>{escape(b)}</span></li>" for a, b in L["steps"])
     do = "".join(f"<li>{escape(x)}</li>" for x in c["do"])
     dont = "".join(f"<li>{escape(x)}</li>" for x in c.get("dont", []))
-    hero = LANDINGS[s["slug"]]["photos"][0]
+    hero, hero_cap = photos[0]
+    x, y, pos = SHOT[s["slug"]]
     if s["slug"] == "tv-mounting":
         fields = (f"<fieldset><legend>{escape(L['size'])}</legend>{radio('size', L['size_a'], P['base'], True, False)}{radio('size', L['size_b'], P['big'], False, False)}</fieldset>"
                   f"<fieldset><legend>{escape(L['wall'])}</legend>{radio('wall', L['wall_a'], 0, True)}{radio('wall', L['wall_b'], P['hard'])}</fieldset>"
@@ -1196,35 +1211,36 @@ def landing(t, s, c, L):
             for k, pr in FURN_P)
         fields = f"<fieldset><legend>{escape(L['items_h'])}</legend>{rows}</fieldset>"
         start, floor = FVM, FVM
-    return f"""<main id="main">
-<section class="hero hero-sm land"><div class="wrap land-grid">
-  <div>
-    <p class="eyebrow"><a href="{t['home']}#services">← {t['back']}</a></p>
-    <h1>{escape(L['h1'])}</h1>
-    <p class="lead">{escape(c['answer'])}</p>
-    <p class="price big">{price_label(s, t)}</p>
-    <div class="cta"><a class="btn btn-accent" href="#calc">{escape(L['calc_h'])}</a><a class="btn btn-light" href="{sms_href()}" data-ev="sms">{t['text_btn']}</a></div>
-  </div>
-  <img class="land-img" src="/work/{hero}-640.jpg" srcset="/work/{hero}-640.jpg 640w, /work/{hero}-1200.jpg 1200w" sizes="(min-width:900px) 520px, 92vw" width="1200" height="900" alt="{escape(L['caps'][0])}" fetchpriority="high">
-</div></section>
-<section class="sec" id="calc"><div class="wrap narrow">
-  <h2>{escape(L['calc_h'])}</h2><p>{escape(L['calc_p'])}</p>
-  <form class="calc" data-calc data-off="{P['second_off']}" data-msg="{escape(L['msg'])}" data-total-label="{escape(L['total'])}" data-service="{escape(c['name'])}" data-min="{floor}"{f' data-volume="{escape(L["volume"])}"' if L.get("volume") else ""}>
+    calc = f"""<form class="calc" data-calc data-off="{P['second_off']}" data-msg="{escape(L['msg'])}" data-total-label="{escape(L['total'])}" data-service="{escape(c['name'])}" data-min="{floor}"{f' data-volume="{escape(L["volume"])}"' if L.get("volume") else ""}>
     {fields}
     {'<p class="hint" data-volume hidden></p>' if L.get("volume") else ""}
     <div class="calc-total"><span>{escape(L['total'])}</span><output data-total>${start}</output></div>
-    <button class="btn btn-accent btn-wide" type="submit">{escape(L['send'])}</button>
+    <button class="btn btn-accent btn-wide" type="submit">{escape(L['send'])}{icon("right")}</button>
     <p class="hint">{escape(L['note'])}</p>
   </form>
+  <div class="proof">{reviews_html(REVIEWS[:1])}</div>"""
+    included = f'<ul class="ticks">{do}</ul>' + (f'<h2>{t["excludes"]}</h2><ul class="crosses">{dont}</ul>' if dont else "")
+    return f"""<main id="main">
+<section class="hero land"><div class="wrap">
+  <a class="back" href="{t['home']}#services">{t['back']}</a>
+  <div class="land-grid">
+  <div>
+    <h1>{escape(L['h1'])}</h1>
+    <p class="lead">{escape(c['answer'])}</p>
+    <div class="cta"><a class="btn btn-accent" href="#calc">{escape(L['calc_h'])}{icon("right")}</a><a class="btn btn-light" href="{sms_href()}" data-ev="sms">{t['text_btn']}</a></div>
+  </div>
+  <figure class="shot" style="--x:{x};--y:{y};--pos:{pos}">
+    <img src="/work/{hero}-640.jpg" srcset="/work/{hero}-640.jpg 640w, /work/{hero}-1200.jpg 1200w" sizes="(min-width:900px) 46vw, 92vw" width="1200" height="900" alt="{escape(hero_cap)}" fetchpriority="high">
+    <figcaption class="tag"><i aria-hidden="true"></i><span>{price_tag(s, t)}</span></figcaption>
+  </figure>
+  </div>
 </div></section>
-<section class="sec work"><div class="wrap"><h2>{escape(L['photos_h'])}</h2><div class="work-grid">{figs}</div></div></section>
-<section class="sec"><div class="wrap"><h2>{escape(L['steps_h'])}</h2><ol class="how">{steps}</ol></div></section>
-<section class="sec guarantee"><div class="wrap narrow g-in">{MARK}<div><h2>{escape(L['g_h'])}</h2><p>{escape(L['g_p'])}</p></div></div></section>
-<section class="sec"><div class="wrap narrow"><h2>{escape(L['rev_h'])}</h2><div class="rv-grid">{reviews_html()}</div></div></section>
-<section class="sec"><div class="wrap narrow">
-  <h2>{t['includes']}</h2><ul class="ticks">{do}</ul>
-  {f'<h2>{t["excludes"]}</h2><ul class="crosses">{dont}</ul>' if dont else ''}
-</div></section>
+{sec(escape(L['calc_h']), calc, escape(L['calc_p']), sid="calc")}
+{sec(escape(L['photos_h']), f'<div class="work-grid">{figs}</div>', cls="work") if figs else ""}
+{sec(escape(L['steps_h']), f'<ol class="how">{steps}</ol>')}
+<section class="sec alt guarantee"><div class="wrap g-in">{MARK}<div><h2>{escape(L['g_h'])}</h2><p>{escape(L['g_p'])}</p></div></div></section>
+{sec(t['includes'], included)}
+{sec(escape(L['rev_h']), f'<div class="rv-grid">{reviews_html(REVIEWS[1:])}</div>')}
 {faq_html(t, c['faq'])}
 {form(t, service=c['name'])}
 </main>
@@ -1249,17 +1265,14 @@ def service_page(lang, s):
     if land:
         return html + landing(t, s, c, land[lang]) + footer(t)
     html += f"""<main id="main">
-<section class="hero hero-sm"><div class="wrap">
-  <p class="eyebrow"><a href="{t['home']}#services">← {t['back']}</a></p>
+<section class="hero hero-text"><div class="wrap">
+  <a class="back" href="{t['home']}#services">{t['back']}</a>
   <h1>{escape(c['name'])} · {escape(city)}</h1>
   <p class="lead">{escape(c['answer'])}</p>
   <p class="price big">{price_label(s, t)}</p>
-  <div class="cta"><a class="btn btn-accent" href="{sms_href()}" data-ev="sms">{t['text_btn']}</a><a class="btn btn-light" href="#quote">{t['quote_btn']}</a></div>
+  <div class="cta"><a class="btn btn-accent" href="#quote">{t['quote_btn']}{icon("right")}</a><a class="btn btn-light" href="{sms_href()}" data-ev="sms">{t['text_btn']}</a></div>
 </div></section>
-<section class="sec"><div class="wrap narrow">
-  <h2>{t['includes']}</h2><ul class="ticks">{do}</ul>
-  {dont_block}
-</div></section>
+{sec(t['includes'], f'<ul class="ticks">{do}</ul>' + dont_block)}
 {faq_html(t, c['faq'])}
 {form(t, service=c['name'])}
 </main>
@@ -1281,15 +1294,15 @@ def review_page(lang):
     ]
     links = [(u, label) for u, label in links if u]
     btns = "".join(
-        f'<a class="btn {"btn-accent" if i == 0 else "btn-light"} btn-wide" href="{escape(u)}" rel="noopener">{label}</a>'
+        f'<a class="btn {"btn-accent" if i == 0 else "btn-light"} btn-wide" href="{escape(u)}" rel="noopener">{label}{icon("right")}</a>'
         for i, (u, label) in enumerate(links))
     if btns:
         btns = f'<p>{escape(t["review_pick"])}</p>' + btns
     else:
         btns = f'<p>{escape(t["review_none"])}</p><a class="btn btn-accent" href="{sms_href()}">{t["text_btn"]}</a>'
     html = head(t, f'{t["review_h"]} | {SITE["name"]}', t["review_p"], path, alt).replace("</head>", '<meta name="robots" content="noindex">\n</head>')
-    html += f'<main id="main"><section class="hero"><div class="wrap narrow"><h1>{t["review_h"]}</h1><p class="lead">{t["review_p"]}</p><div class="stack">{btns}</div></div></section></main>'
-    return html + footer(t)
+    html += f'<main id="main"><section class="hero hero-text"><div class="wrap"><h1>{t["review_h"]}</h1><p class="lead">{t["review_p"]}</p><div class="stack">{btns}</div></div></section></main>'
+    return html + footer(t, bar=False)
 
 
 # City landing pages. Facts only: what kind of housing is there and what we usually do in it.
@@ -1365,10 +1378,13 @@ def area_url(lang, slug):
 
 def area_extra(lang, a):
     """Links from a city page to its city x service pages (GEO). Defined late: uses geo helpers."""
-    items = [(G.CS_T[sv][lang]["h1"].format(c=a["city"]), cs_url(lang, a["slug"], sv)) for sv in G.CITY_SERVICES]
-    others = [(AREA_T[lang]["h1"].format(c=o["city"]), area_url(lang, o["slug"])) for o in AREAS if o is not a]
-    return (f'<section class="sec"><div class="wrap narrow">{link_list(items)}'
-            f'<h2>{escape(AREA_T[lang]["all"])}</h2>{link_list(others)}</div></section>')
+    return link_list([(G.CS_T[sv][lang]["h1"].format(c=a["city"]), cs_url(lang, a["slug"], sv)) for sv in G.CITY_SERVICES])
+
+
+def area_others(lang, a):
+    """Other cities sit below the form: they are a way on, not a way out before the request."""
+    others = [(o["city"], area_url(lang, o["slug"])) for o in AREAS if o is not a]
+    return sec(escape(AREA_T[lang]["all"]), link_list(others, cols=True))
 
 
 def area_page(lang, a):
@@ -1377,24 +1393,24 @@ def area_page(lang, a):
     a2 = at["a2_far"].format(c=city) if a["slug"] in FAR_AREAS else at["a2"]
     faq = [(at["q1"].format(c=city), T[lang]["faq"][0][1]), (at["q2"].format(c=city), a2)]
     pts = "".join(f"<li>{escape(x)}</li>" for x in c["pts"])
-    cards = "".join(f'<a class="card" href="{svc_url(lang, s["slug"])}">{icon(s["icon"])}<h3>{escape(s[lang]["name"])}</h3><p>{escape(s[lang]["short"])}</p><p class="price">{price_label(s, t)}</p></a>' for s in SERVICES)
+    cards = "".join(f'<a class="card" href="{svc_url(lang, s["slug"])}">{icon(s["icon"])}<h3>{escape(s[lang]["name"])}</h3><p>{escape(s[lang]["short"])}</p><span class="price">{price_label(s, t)}</span></a>' for s in SERVICES)
     svc_ld = {"@context": "https://schema.org", "@type": "Service", "name": at["h1"].format(c=city), "description": c["lead"],
               "serviceType": "Handyman", "provider": {"@id": SITE["domain"] + "/#business"},
               "areaServed": {"@type": "City", "name": f"{city}, FL"}}
     html = head(t, f"{at['title'].format(c=city)} | {SITE['name']}", c["lead"], path, paths, [svc_ld, faq_ld(faq)])
     html += f"""<main id="main">
-<section class="hero hero-sm"><div class="wrap">
-  <p class="eyebrow"><a href="{t['home']}#areas">← {at['all']}</a></p>
+<section class="hero hero-text"><div class="wrap">
+  <a class="back" href="{t['home']}#areas">{at['all']}</a>
   <h1>{escape(at['h1'].format(c=city))}</h1>
   <p class="lead">{escape(c['lead'])}</p>
   <p class="from">{escape(t['from_line'])}</p>
-  <div class="cta"><a class="btn btn-accent" href="{sms_href()}" data-ev="sms">{t['text_btn']}</a><a class="btn btn-light" href="#quote">{t['quote_btn']}</a></div>
+  <div class="cta"><a class="btn btn-accent" href="#quote">{t['quote_btn']}{icon("right")}</a><a class="btn btn-light" href="{sms_href()}" data-ev="sms">{t['text_btn']}</a></div>
 </div></section>
-<section class="sec"><div class="wrap narrow"><h2>{escape(at['why'].format(c=city))}</h2><ul class="ticks">{pts}</ul></div></section>
-<section class="sec alt"><div class="wrap"><h2>{escape(at['svc'].format(c=city))}</h2><div class="cards">{cards}</div></div></section>
-{area_extra(lang, a)}
+{sec(escape(at['svc'].format(c=city)), f'<div class="cards">{cards}</div>{area_extra(lang, a)}')}
+{sec(escape(at['why'].format(c=city)), f'<ul class="ticks">{pts}</ul>')}
 {faq_html(t, faq)}
 {form(t, city)}
+{area_others(lang, a)}
 </main>
 """
     return html + footer(t)
@@ -1414,8 +1430,8 @@ def cs_url(lang, city_slug, svc_slug):
     return PREFIX[lang] + f"/areas/{city_slug}/{svc_slug}/"
 
 
-def link_list(items):
-    return '<ul class="ticks">' + "".join(f'<li><a href="{u}">{escape(n)}</a></li>' for n, u in items) + "</ul>"
+def link_list(items, cols=False):
+    return f'<ul class="links{" cols" if cols else ""}">' + "".join(f'<li><a href="{u}">{escape(n)}</a></li>' for n, u in items) + "</ul>"
 
 
 def answer_page(lang, a):
@@ -1435,17 +1451,18 @@ def answer_page(lang, a):
     html = head(t, f'{c["q"]} | {SITE["name"]}', c["a"][:155], path, paths, [qa_ld, howto])
     html += f"""<main id="main">
 <article>
-<section class="hero hero-sm"><div class="wrap narrow">
-  <p class="eyebrow"><a href="{answer_url(lang)}">← {escape(at['hub_h'])}</a></p>
+<section class="hero hero-text"><div class="wrap">
+  <a class="back" href="{answer_url(lang)}">{escape(at['hub_h'])}</a>
   <h1>{escape(c['q'])}</h1>
   <p class="lead">{escape(c['a'])}</p>
   <p class="from">{escape(at['updated'])}: <time datetime="{a['updated']}">{a['updated']}</time> · {SITE['name']} · <a href="tel:{SITE['phone_e164']}">{SITE['phone_display']}</a></p>
-  <div class="cta"><a class="btn btn-accent" href="{sms_href()}" data-ev="sms">{t['text_btn']}</a><a class="btn btn-light" href="#quote">{t['quote_btn']}</a></div>
+  <div class="cta"><a class="btn btn-accent" href="#quote">{t['quote_btn']}{icon("right")}</a><a class="btn btn-light" href="{sms_href()}" data-ev="sms">{t['text_btn']}</a></div>
 </div></section>
-<section class="sec"><div class="wrap narrow"><h2>{escape(at['steps'])}</h2><ol class="ticks">{steps}</ol>{note}
-<h2>{escape(at['related'])}</h2>{rel}<h2>{escape(at['more'])}</h2>{more}</div></section>
+{sec(escape(at['steps']), f'<ol class="steps">{steps}</ol>{note}')}
+{sec(escape(at['related']), rel)}
 </article>
 {form(t)}
+{sec(escape(at['more']), more)}
 </main>
 """
     return html + footer(t)
@@ -1454,12 +1471,18 @@ def answer_page(lang, a):
 def answers_hub(lang):
     t, at = T[lang], G.ANSWER_T[lang]
     path, paths = answer_url(lang), {l: answer_url(l) for l in LANGS}
-    items = "".join(f'<details><summary>{escape(a[lang]["q"])}</summary><p>{escape(a[lang]["a"])} <a href="{answer_url(lang, a["slug"])}">→</a></p></details>' for a in G.ANSWERS)
+    def group(slug):
+        items = "".join(f'<details><summary>{escape(a[lang]["q"])}</summary><p>{escape(a[lang]["a"])} <a href="{answer_url(lang, a["slug"])}">{escape(at["steps"])}</a></p></details>'
+                        for a in G.ANSWERS if a["services"][0] == slug)
+        sv = SVC_BY_SLUG[slug]
+        price = f'<a class="price" href="{svc_url(lang, slug)}">{price_label(sv, t)}</a>'
+        return sec(escape(sv[lang]["name"]), f'<div class="faq">{items}</div>', price) if items else ""
+    groups = "".join(group(sv["slug"]) for sv in SERVICES)
     html = head(t, f'{at["hub_title"]} | {SITE["name"]}', at["hub_p"], path, paths,
                 [faq_ld([(a[lang]["q"], a[lang]["a"]) for a in G.ANSWERS])])
     html += f"""<main id="main">
-<section class="hero hero-sm"><div class="wrap narrow"><h1>{escape(at['hub_h'])}</h1><p class="lead">{escape(at['hub_p'])}</p></div></section>
-<section class="sec"><div class="wrap narrow"><div class="faq">{items}</div></div></section>
+<section class="hero hero-text"><div class="wrap"><h1>{escape(at['hub_h'])}</h1><p class="lead">{escape(at['hub_p'])}</p></div></section>
+{groups}
 {form(t)}
 </main>
 """
@@ -1482,18 +1505,18 @@ def city_service_page(lang, area, svc_slug):
               "offers": {"@type": "Offer", "price": s["price_from"], "priceCurrency": "USD"}}
     html = head(t, ct["title"].format(c=city), lead[:155], path, paths, [svc_ld, faq_ld(faq)])
     html += f"""<main id="main">
-<section class="hero hero-sm"><div class="wrap">
-  <p class="eyebrow"><a href="{area_url(lang, area['slug'])}">← {escape(AREA_T[lang]['h1'].format(c=city))}</a></p>
+<section class="hero hero-text"><div class="wrap">
+  <a class="back" href="{area_url(lang, area['slug'])}">{escape(AREA_T[lang]['h1'].format(c=city))}</a>
   <h1>{escape(ct['h1'].format(c=city))}</h1>
   <p class="lead">{escape(lead)}</p>
   <p class="price big">{price_label(s, t)}</p>
-  <div class="cta"><a class="btn btn-accent" href="{sms_href()}" data-ev="sms">{t['text_btn']}</a><a class="btn btn-light" href="#quote">{t['quote_btn']}</a></div>
+  <div class="cta"><a class="btn btn-accent" href="#quote">{t['quote_btn']}{icon("right")}</a><a class="btn btn-light" href="{sms_href()}" data-ev="sms">{t['text_btn']}</a></div>
 </div></section>
-<section class="sec"><div class="wrap narrow"><h2>{t['includes']}</h2><ul class="ticks">{do}</ul>
-<h2>{escape(AREA_T[lang]['why'].format(c=city))}</h2><ul class="ticks">{pts}</ul>
-<h2>{escape(G.ANSWER_T[lang]['more'])}</h2>{answers}</div></section>
+{sec(t['includes'], f'<ul class="ticks">{do}</ul>')}
+{sec(escape(AREA_T[lang]['why'].format(c=city)), f'<ul class="ticks">{pts}</ul>')}
 {faq_html(t, faq)}
 {form(t, city, s[lang]['name'])}
+{sec(escape(G.ANSWER_T[lang]['more']), answers)}
 </main>
 """
     return html + footer(t)
@@ -1506,12 +1529,12 @@ def simple_page(lang, path, title, body, paths=None, index=False):
     html = head(t, f"{title} | {SITE['name']}", title, path, paths)
     if not index:
         html = html.replace("</head>", '<meta name="robots" content="noindex">\n</head>')
-    return html + f'<main id="main"><section class="hero hero-sm"><div class="wrap narrow">{body}</div></section></main>' + footer(t)
+    return html + f'<main id="main"><section class="hero"><div class="wrap prose">{body}</div></section></main>' + footer(t, bar=False)
 
 
 def not_found():
-    body = "".join(f'<h2 lang="{l}">{escape(T[l]["nf_h"])}</h2><p lang="{l}">{escape(T[l]["nf_p"])} <a href="{T[l]["home"]}">{SITE["domain"].split("//")[1]}{T[l]["home"]}</a></p>' for l in LANGS)
-    return simple_page("en", "/404.html", "Page not found", "<h1>404</h1>" + body, {l: T[l]["home"] for l in LANGS})
+    homes = link_list([(f'{T[l]["nf_h"]}. {T[l]["nf_p"]} {SITE["domain"].split("//")[1]}{T[l]["home"]}', T[l]["home"]) for l in LANGS])
+    return simple_page("en", "/404.html", "Page not found", f'<h1>{escape(T["en"]["nf_h"])}</h1>{homes}', {l: T[l]["home"] for l in LANGS})
 
 
 def privacy_page():
@@ -1557,7 +1580,7 @@ def privacy_page():
 <h2>Keeping and deleting</h2>
 <p>We keep job records for as long as we need them for the job, the receipt and our own bookkeeping. Ask us to delete your details at any time and we will, unless the law requires us to keep a record.</p>
 <h2>Visits to this site</h2>
-<p>{track} Fonts are loaded from Google Fonts and the site is hosted on GitHub Pages; both see your IP address, as any web host does.</p>
+<p>{track} The site is hosted on GitHub Pages, and the card payment page loads its fonts from Google Fonts; both see your IP address, as any web host does.</p>
 <h2>Contact</h2>
 <p>{SITE['name']} · <a href="mailto:{SITE['email']}">{SITE['email']}</a> · <a href="tel:{SITE['phone_e164']}">{SITE['phone_display']}</a></p>"""
     return simple_page("en", "/privacy/", "Privacy Policy", body, index=True)
@@ -1636,6 +1659,7 @@ def main(out):
     for f in ("styles.css", "app.js", "track.js", "v2.css", "v2.js", "film.css", "film.js", "favicon.svg", "og.png", "apple-touch-icon.png"):
         shutil.copy(os.path.join(here, "static", f), os.path.join(out, f))
     shutil.copytree(os.path.join(here, "static", "work"), os.path.join(out, "work"), dirs_exist_ok=True)
+    shutil.copytree(os.path.join(here, "static", "fonts"), os.path.join(out, "fonts"), dirs_exist_ok=True)
     write(out, "/llms.txt", llms_txt())
     write(out, "/robots.txt", "User-agent: *\nAllow: /\nDisallow: /review/\nDisallow: /ru/review/\nDisallow: /uk/review/\nDisallow: /j/\nDisallow: /pay/\n\n"
           + "".join(f"User-agent: {b}\nAllow: /\nDisallow: /j/\n\n" for b in ("GPTBot", "OAI-SearchBot", "ChatGPT-User", "PerplexityBot", "ClaudeBot", "Claude-SearchBot", "Google-Extended", "Applebot-Extended"))
