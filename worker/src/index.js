@@ -1,6 +1,7 @@
 // Lead intake for doubledutycrew.com.
 // POST /api/lead   the site form: Turnstile check, limits, raw save to KV, then a notice to the crew.
 // /api/pay*        card payment with a tip, see pay.js.
+// /api/money       the crew's sealed money snapshot, see money.js.
 // GET  /api/leads  the crew's own machine pulls saved leads (Bearer LEADS_PULL_KEY).
 // When META_PIXEL_ID and META_CAPI_TOKEN are set, a saved lead is also reported to Meta's
 // Conversions API as a Lead (phone hashed), with the lead id as the event id the browser Pixel uses.
@@ -8,6 +9,7 @@
 // Order matters: a lead is acknowledged to the visitor only after it is written to KV.
 // The notice is best effort; a lead that was saved is never lost because a notice failed.
 
+import { handleMoney } from './money.js';
 import { handlePay } from './pay.js';
 
 const VERIFY_URL = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
@@ -216,6 +218,8 @@ export async function handle(request, env, ctx, fetcher = fetch, now = new Date(
   if (path === '/api/leads' && request.method === 'GET') return listLeads(request, env, now);
   const pay = await handlePay(request, env, fetcher);
   if (pay) return pay;
+  const money = await handleMoney(request, env);
+  if (money) return money;
   return json(404, { ok: false, error: 'not_found' });
 }
 
