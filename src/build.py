@@ -1178,6 +1178,20 @@ def price_tag(s, t):
 SHOT = {"tv-mounting": ("38%", "52%", "center top"), "furniture-assembly": ("62%", "60%", "center bottom")}
 
 
+# Scroll scene of a service page: slug -> take name. Empty until that service's frames are deployed.
+# The slot sits between the first screen and the price builder, full width, no padding; nothing above it clips overflow,
+# so a sticky stage inside works. The scene's own markup and player come from the service-scenes work (same film.js as home).
+SERVICE_FILM = {}
+
+# The share image (static/og.png, drawn from src/og/og.html) shows this price: redraw it when the price changes.
+assert TV_P["base"] == 149, "redraw src/static/og.png from src/og/og.html with the new TV price"
+
+
+def service_film(s):
+    take = SERVICE_FILM.get(s["slug"])
+    return f'<section class="film" id="film" data-take="{take}"></section>\n' if take else ""
+
+
 def landing(t, s, c, L):
     P = TV_P
     def radio(group, label, price, checked=False, plus=True):
@@ -1236,7 +1250,7 @@ def landing(t, s, c, L):
   </figure>
   </div>
 </div></section>
-{sec(escape(L['calc_h']), calc, escape(L['calc_p']), sid="calc")}
+{service_film(s)}{sec(escape(L['calc_h']), calc, escape(L['calc_p']), sid="calc")}
 {sec(escape(L['photos_h']), f'<div class="work-grid">{figs}</div>', cls="work") if figs else ""}
 {sec(escape(L['steps_h']), f'<ol class="how">{steps}</ol>')}
 <section class="sec alt guarantee"><div class="wrap g-in">{MARK}<div><h2>{escape(L['g_h'])}</h2><p>{escape(L['g_p'])}</p></div></div></section>
@@ -1583,8 +1597,13 @@ def simple_page(lang, path, title, body, paths=None, index=False):
 
 
 def not_found():
-    homes = link_list([(f'{T[l]["nf_h"]}. {T[l]["nf_p"]} {SITE["domain"].split("//")[1]}{T[l]["home"]}', T[l]["home"]) for l in LANGS])
-    return simple_page("en", "/404.html", "Page not found", f'<h1>{escape(T["en"]["nf_h"])}</h1>{homes}', {l: T[l]["home"] for l in LANGS})
+    """One page for every language: GitHub Pages serves the same 404.html everywhere, so each language gets its own way home."""
+    go = {"en": "Home page", "ru": "На главную", "uk": "На головну", "es": "Página principal"}
+    homes = "".join(f'<a class="btn btn-light" href="{T[l]["home"]}" lang="{l}" hreflang="{l}">{go[l]}{icon("right")}</a>' for l in LANGS)
+    lines = "".join(f'<p lang="{l}">{escape(T[l]["nf_h"])}. {escape(T[l]["nf_p"].rstrip(":") + ".")}</p>' for l in LANGS if l != "en")
+    body = (f'<p class="nf-num" aria-hidden="true">404</p><h1>{escape(T["en"]["nf_h"])}</h1>'
+            f'<p class="lead">{escape(T["en"]["nf_p"].rstrip(":") + ".")}</p><div class="nf-more">{lines}</div><div class="cta nf-go">{homes}</div>')
+    return simple_page("en", "/404.html", "Page not found", body, {l: T[l]["home"] for l in LANGS})
 
 
 def privacy_page():
