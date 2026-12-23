@@ -1334,7 +1334,7 @@ def service_film(s, lang):
     for i, c in enumerate(text["cards"], 1):
         more = f'<a href="#calc" data-ev="film_cta">{escape(text["cta"])}</a>' if i == n else ""
         cards += (f'<li data-card="{escape(c["id"])}" data-side="{escape(c["side"])}"><span class="v2-film-step">{i:02d}</span>'
-                  f'<h3>{escape(c["h"])}</h3><p>{escape(c["p"])}</p>{more}</li>')
+                  f'<h3>{escape(c["h"])}</h3>' + (f'<p>{escape(c["p"])}</p>' if c.get("p") else "") + f'{more}</li>')
     label = f'{FILM_WORD[lang]}: {s[lang]["name"]}'
     return (f'<link rel="stylesheet" href="/film.css?v={FILM_V}">\n' + FILM_HEAD
             + film_markup(base=f'/film/{f["version"]}/{f["take"]}/', room=f.get("room", "stage"), told=f.get("told", ""), screens=f["screens"],
