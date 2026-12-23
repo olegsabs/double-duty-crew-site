@@ -325,3 +325,6 @@ p{text-wrap:pretty}
 .prose .nf-more{margin-top:18px;display:grid;gap:4px;font-size:14px;line-height:1.5;color:var(--muted)}
 .prose .nf-more p{margin:0}
 .prose .nf-go{margin-top:26px}
+
+/* review hub: one-line hint under a button */
+.stack .hint{margin-top:-4px;font-size:13px;line-height:1.45;text-align:left}

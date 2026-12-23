@@ -1464,22 +1464,37 @@ def service_page(lang, s):
     return html + footer(t)
 
 
+# Nextdoor and Facebook have no link that opens the recommendation form itself, and their apps can land on a search screen.
+REVIEW_HINT = {
+    "en": {"fb": "Search Double Duty Crew, open Reviews, tap Yes to recommend.",
+           "nd": "If Nextdoor opens its search, type Double Duty Crew, open our page and tap Recommend."},
+    "ru": {"fb": "Найдите Double Duty Crew, откройте Reviews и нажмите Yes, чтобы рекомендовать.",
+           "nd": "Если Nextdoor откроет поиск, введите Double Duty Crew, откройте нашу страницу и нажмите Recommend."},
+    "uk": {"fb": "Знайдіть Double Duty Crew, відкрийте Reviews і натисніть Yes, щоб рекомендувати.",
+           "nd": "Якщо Nextdoor відкриє пошук, введіть Double Duty Crew, відкрийте нашу сторінку і натисніть Recommend."},
+    "es": {"fb": "Busque Double Duty Crew, abra Reviews y toque Yes para recomendar.",
+           "nd": "Si Nextdoor abre su buscador, escriba Double Duty Crew, abra nuestra página y toque Recommend."},
+}
+
+
 def review_page(lang):
     t = T[lang]
+    hint = REVIEW_HINT[lang]
     path = PREFIX[lang] + "/review/"
     alt = {l: PREFIX[l] + "/review/" for l in LANGS}
     # Hub: every place a client can review us, one tap each. No redirect, the client picks.
     fb = SITE["facebook_url"]
     links = [
-        (SITE["google_review_url"], t["review_google"]),
-        (SITE["thumbtack_review_url"], t["review_tt"]),
-        (fb + ("&" if "?" in fb else "?") + "sk=reviews" if fb else "", t["review_fb"]),
-        (SITE["nextdoor_url"], t["review_nd"]),
+        (SITE["google_review_url"], t["review_google"], ""),
+        (SITE["thumbtack_review_url"], t["review_tt"], ""),
+        (fb + ("&" if "?" in fb else "?") + "sk=reviews" if fb else "", t["review_fb"], hint["fb"]),
+        (SITE["nextdoor_url"], t["review_nd"], hint["nd"]),
     ]
-    links = [(u, label) for u, label in links if u]
+    links = [x for x in links if x[0]]
     btns = "".join(
         f'<a class="btn {"btn-accent" if i == 0 else "btn-light"} btn-wide" href="{escape(u)}" rel="noopener">{label}{icon("right")}</a>'
-        for i, (u, label) in enumerate(links))
+        + (f'<p class="hint">{escape(h)}</p>' if h else "")
+        for i, (u, label, h) in enumerate(links))
     if btns:
         btns = f'<p>{escape(t["review_pick"])}</p>' + btns
     else:
