@@ -44,10 +44,10 @@ SITE = {
     "telegram_username": "",   # without @
     "lead_api": "/api/lead",   # served by the Worker in worker/
     "turnstile_sitekey": "0x4AAAAAAG5aL__Bjr9G7gDF",   # public site key; empty keeps the form on the text-message path
-    "ga4_id": "",              # e.g. "G-XXXXXXXXXX"
+    "ga4_id": "G-NLW1N5JJJ5",  # e.g. "G-XXXXXXXXXX"
     "meta_pixel_id": "",       # Meta Pixel id; the Worker sends the same Lead server-side (worker/README.md)
     "cf_web_analytics": True,  # Cloudflare Web Analytics, switched on in the Cloudflare dashboard (beacon injected by the proxy)
-    "clarity_id": "",          # Microsoft Clarity project id: session recordings + heatmaps, form fields masked
+    "clarity_id": "zxmw9qgtay",  # Microsoft Clarity project id: session recordings + heatmaps, form fields masked
     "gads_id": "",             # Google Ads tag, e.g. "AW-123456789"
     "gads_lead_label": "",     # conversion label for a lead the Worker saved
     "gads_call_label": "",     # conversion label for a tap on the phone number
