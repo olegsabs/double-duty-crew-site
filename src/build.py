@@ -59,7 +59,7 @@ SITE = {
     "visit_min": 129,  # price menu v2: charged when the order adds up to less
     # Friend gift (/gift/?from=Kim&c=KIM-7Q): the friend gets money off a first job; the client
     # who shares it gets nothing. Change the amounts here only; the page is built from them.
-    "gift": {"small_usd": 30, "small_min_usd": 129, "big_usd": 50, "big_min_usd": 249, "valid_days": 90},
+    "gift": {"small_usd": 50, "small_min_usd": 249, "big_usd": 100, "big_min_usd": 599, "valid_days": 90},
 }
 
 # The core condo cities: chips on the home page and the short lists in structured data.
