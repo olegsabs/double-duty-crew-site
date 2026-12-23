@@ -57,7 +57,7 @@ ANSWERS2 = [
         "services": ["tv-mounting"],
         "en": {
             "q": "Can you mount a TV over a fireplace or on a tile or stone wall?",
-            "a": "Yes, but it is priced by photo: at Double Duty Crew a TV over a fireplace or on tile, stone or brick starts at $299, and so does any TV of 86 inches or more. For comparison, a 66-85 inch TV on a plain wall is $199, and a concrete or block wall adds $50. Tile and stone need special bits and careful drilling, so we look at the wall before naming a firm price.",
+            "a": "Yes, but it is priced by photo: at Double Duty Crew a TV over a fireplace or on tile, stone or brick starts at $299, and so does any TV of 86 inches or more. For comparison, a 66-85 inch TV on a plain wall is $249, and a concrete or block wall adds $50. Tile and stone need special bits and careful drilling, so we look at the wall before naming a firm price.",
             "steps": ["Send a photo of the whole wall, a close-up of the tile or stone, the TV size and the bracket model.",
                       "We check where the drill holes land: in grout lines where possible, and into solid backing behind the tile or stone.",
                       "We drill tile and stone with the right bits at low speed to avoid cracks, then set anchors rated for the TV and bracket.",
@@ -67,7 +67,7 @@ ANSWERS2 = [
         },
         "ru": {
             "q": "Можно ли повесить телевизор над камином или на стену из плитки или камня?",
-            "a": "Да, но цена считается по фото: в Double Duty Crew телевизор над камином или на плитку, камень или кирпич — от $299, столько же стоит любой ТВ от 86 дюймов. Для сравнения: ТВ 66–85 дюймов на обычную стену — $199, бетон или блок +$50. Плитка и камень требуют специальных свёрл и аккуратного сверления, поэтому точную цену называем после фото стены.",
+            "a": "Да, но цена считается по фото: в Double Duty Crew телевизор над камином или на плитку, камень или кирпич — от $299, столько же стоит любой ТВ от 86 дюймов. Для сравнения: ТВ 66–85 дюймов на обычную стену — $249, бетон или блок +$50. Плитка и камень требуют специальных свёрл и аккуратного сверления, поэтому точную цену называем после фото стены.",
             "steps": ["Пришлите фото всей стены, крупный план плитки или камня, размер ТВ и модель кронштейна.",
                       "Смотрим, куда попадут отверстия: по возможности в швы, и в прочное основание за плиткой или камнем.",
                       "Сверлим плитку и камень подходящими свёрлами на низких оборотах, чтобы не было трещин, и ставим анкеры под вес ТВ и кронштейна.",
@@ -77,7 +77,7 @@ ANSWERS2 = [
         },
         "uk": {
             "q": "Чи можна повісити телевізор над каміном або на стіну з плитки чи каменю?",
-            "a": "Так, але ціна рахується за фото: у Double Duty Crew телевізор над каміном або на плитку, камінь чи цеглу — від $299, стільки ж коштує будь-який ТВ від 86 дюймів. Для порівняння: ТВ 66–85 дюймів на звичайну стіну — $199, бетон або блок +$50. Плитка і камінь потребують спеціальних свердел і акуратного свердління, тому точну ціну називаємо після фото стіни.",
+            "a": "Так, але ціна рахується за фото: у Double Duty Crew телевізор над каміном або на плитку, камінь чи цеглу — від $299, стільки ж коштує будь-який ТВ від 86 дюймів. Для порівняння: ТВ 66–85 дюймів на звичайну стіну — $249, бетон або блок +$50. Плитка і камінь потребують спеціальних свердел і акуратного свердління, тому точну ціну називаємо після фото стіни.",
             "steps": ["Надішліть фото всієї стіни, великий план плитки чи каменю, розмір ТВ і модель кронштейна.",
                       "Дивимося, куди потраплять отвори: по можливості у шви, і в міцну основу за плиткою чи каменем.",
                       "Свердлимо плитку і камінь відповідними свердлами на низьких обертах, щоб не було тріщин, і ставимо анкери під вагу ТВ і кронштейна.",
@@ -87,7 +87,7 @@ ANSWERS2 = [
         },
         "es": {
             "q": "¿Pueden montar un TV sobre una chimenea o en una pared de cerámica o piedra?",
-            "a": "Sí, pero se cotiza por foto: en Double Duty Crew un TV sobre una chimenea o en cerámica, piedra o ladrillo cuesta desde $299, igual que cualquier TV de 86 pulgadas o más. Como referencia, un TV de 66 a 85 pulgadas en una pared común cuesta $199, y en concreto o bloque se suman $50. La cerámica y la piedra requieren brocas especiales y una perforación cuidadosa, así que damos el precio final después de ver la pared.",
+            "a": "Sí, pero se cotiza por foto: en Double Duty Crew un TV sobre una chimenea o en cerámica, piedra o ladrillo cuesta desde $299, igual que cualquier TV de 86 pulgadas o más. Como referencia, un TV de 66 a 85 pulgadas en una pared común cuesta $249, y en concreto o bloque se suman $50. La cerámica y la piedra requieren brocas especiales y una perforación cuidadosa, así que damos el precio final después de ver la pared.",
             "steps": ["Envíe una foto de toda la pared, un acercamiento de la cerámica o piedra, el tamaño del TV y el modelo del soporte.",
                       "Revisamos dónde caen las perforaciones: en las juntas cuando es posible y en una base firme detrás de la cerámica o la piedra.",
                       "Perforamos cerámica y piedra con las brocas adecuadas a baja velocidad para evitar grietas y colocamos anclajes según el peso del TV y del soporte.",
