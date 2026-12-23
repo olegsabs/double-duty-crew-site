@@ -48,9 +48,9 @@ SITE = {
     "meta_pixel_id": "1816630559408556",  # Meta Pixel id; the Worker sends the same Lead server-side (worker/README.md)
     "cf_web_analytics": True,  # Cloudflare Web Analytics, switched on in the Cloudflare dashboard (beacon injected by the proxy)
     "clarity_id": "zxmw9qgtay",  # Microsoft Clarity project id: session recordings + heatmaps, form fields masked
-    "gads_id": "",             # Google Ads tag, e.g. "AW-123456789"
-    "gads_lead_label": "",     # conversion label for a lead the Worker saved
-    "gads_call_label": "",     # conversion label for a tap on the phone number
+    "gads_id": "AW-18647650214",             # Google Ads tag, e.g. "AW-123456789"
+    "gads_lead_label": "QGcBCNOejdMdEKaf8rtF",     # conversion label for a lead the Worker saved
+    "gads_call_label": "aVT0CNaejdMdEKaf8rtF",     # conversion label for a tap on the phone number
     "gsc_verification": "",    # Google Search Console meta tag content
     "bing_verification": "",
     "geo": (25.9812, -80.1484),
