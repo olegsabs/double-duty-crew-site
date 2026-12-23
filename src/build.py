@@ -1321,12 +1321,22 @@ SHOT = {"tv-mounting": ("38%", "52%", "center top"), "furniture-assembly": ("62%
 # so a sticky stage inside works. The scene's own markup and player come from the service-scenes work (same film.js as home).
 # slug -> {"take": name in service_films.json and folder inside the version, "version": deployed package under /film/,
 #          "told": cards read aloud, optional "screens" (the scene's own count otherwise) and "room"}. Empty until a package is deployed.
-SERVICE_FILM = {}
+SERVICE_FILM = {
+    # the whole first film, 16 screens; cards from film_furniture.json
+    "furniture-assembly": {"page": "furniture", "take": "film", "version": "dd01-f13ee44a", "after": True},
+}
 SERVICE_FILM_CARDS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "service_films.json"), encoding="utf-8"))
 FILM_WORD = {"en": "Film", "ru": "Фильм", "uk": "Фільм", "es": "Película"}
 
 # The share image (static/og.png, drawn from src/og/og.html) shows this price: redraw it when the price changes.
 assert TV_P["base"] == 199, "redraw src/static/og.png from src/og/og.html with the new TV price"
+
+
+# While a service film fills the window the page's bottom bar steps aside: on a phone it lay over the film's own button.
+SERVICE_FILM_BAR = ('<script>(function(){var t=document.getElementById("film"),h=document.documentElement;if(!t||!("IntersectionObserver" in window))return;'
+                    'new IntersectionObserver(function(e){h.classList.toggle("film-in",e[0].isIntersecting)},{rootMargin:"-50% 0px -50% 0px"}).observe(t)})()</script>\n')
+# Whole films handed over as pages, by name: cards in four languages, marks, told, screens.
+FILM_PAGES = {"furniture": json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "film_furniture.json"), encoding="utf-8"))}
 
 
 def service_film(s, lang):
@@ -1336,6 +1346,12 @@ def service_film(s, lang):
     if not f:
         return ""
     assert re.fullmatch(r"[a-z0-9]+-[0-9a-f]{8}", f["version"]), "SERVICE_FILM version must name a deployed package"
+    if f.get("page"):      # a whole film handed over as pages (film/take_player.py): its cards carry their own frames
+        h, tp, t = FILM_PAGES[f["page"]], FILM_PAGES[f["page"]][lang], FILM_T[lang]
+        return (f'<link rel="stylesheet" href="/film.css?v={FILM_V}">\n' + FILM_HEAD
+                + film_markup(base=f'/film/{f["version"]}/{f["take"]}/', room=f.get("room", "stage"), told=h["told"], screens=h["screens"], label=tp["label"],
+                              skip=tp["skip"], skip_href="#film-end", ask=tp["ask"], done_alt=tp["done_alt"], cards=tp["cards"], marks=h["marks"])
+                + SERVICE_FILM_BAR + '<div id="film-end"></div>\n')
     scene, t = SERVICE_FILM_CARDS[f["take"]], FILM_T[lang]
     assert scene["slug"] == s["slug"], (f["take"], s["slug"])
     text = scene["text"][lang]
@@ -1351,9 +1367,7 @@ def service_film(s, lang):
     return (f'<link rel="stylesheet" href="/film.css?v={FILM_V}">\n<link rel="stylesheet" href="/film-service.css?v={FILM_V}">\n' + FILM_HEAD
             + film_markup(base=f'/film/{f["version"]}/{f["take"]}/', room=f.get("room", "stage"), told=f.get("told", ""), screens=f.get("screens", scene["screens"]),
                           label=label, skip=t["skip"], skip_href="#calc", ask=t["ask"], done_alt=text["cards"][-1]["h"], cards=cards)
-            # while the film fills the window the page's bottom bar steps aside: on a phone it lay over the film's own button
-            + '<script>(function(){var t=document.getElementById("film"),h=document.documentElement;if(!t||!("IntersectionObserver" in window))return;'
-              'new IntersectionObserver(function(e){h.classList.toggle("film-in",e[0].isIntersecting)},{rootMargin:"-50% 0px -50% 0px"}).observe(t)})()</script>\n')
+            + SERVICE_FILM_BAR)
 
 
 def landing(t, s, c, L):
@@ -1364,6 +1378,8 @@ def landing(t, s, c, L):
                 f'{" checked" if checked else ""}><span>{escape(label)}</span><b>{tag}</b></label>')
     def check(label, price):
         return f'<label class="opt"><input type="checkbox" data-p="{price}" data-label="{escape(label)}"><span>{escape(label)}</span><b>+${price}</b></label>'
+    # a long film stands after the price builder, so nobody who came for a price has to pass it
+    film, after = service_film(s, t["lang"]), SERVICE_FILM.get(s["slug"], {}).get("after")
     photos = list(zip(LANDINGS[s["slug"]]["photos"], L["caps"]))
     # The first photo is the hero; the section below shows the others, so no picture is used twice.
     figs = "".join(
@@ -1414,8 +1430,8 @@ def landing(t, s, c, L):
   </figure>
   </div>
 </div></section>
-{service_film(s, t["lang"])}{sec(escape(L['calc_h']), calc, escape(L['calc_p']), sid="calc")}
-{sec(escape(L['photos_h']), f'<div class="work-grid">{figs}</div>', cls="work") if figs else ""}
+{"" if after else film}{sec(escape(L['calc_h']), calc, escape(L['calc_p']), sid="calc")}
+{film if after else ""}{sec(escape(L['photos_h']), f'<div class="work-grid">{figs}</div>', cls="work") if figs else ""}
 {sec(escape(L['steps_h']), f'<ol class="how">{steps}</ol>')}
 <section class="sec alt guarantee"><div class="wrap g-in">{MARK}<div><h2>{escape(L['g_h'])}</h2><p>{escape(L['g_p'])}</p></div></div></section>
 {sec(t['includes'], included)}
