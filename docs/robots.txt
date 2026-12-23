@@ -4,6 +4,7 @@ Disallow: /review/
 Disallow: /ru/review/
 Disallow: /uk/review/
 Disallow: /j/
+Disallow: /pay/
 
 User-agent: GPTBot
 Allow: /
