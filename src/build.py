@@ -45,7 +45,7 @@ SITE = {
     "lead_api": "/api/lead",   # served by the Worker in worker/
     "turnstile_sitekey": "0x4AAAAAAG5aL__Bjr9G7gDF",   # public site key; empty keeps the form on the text-message path
     "ga4_id": "",              # e.g. "G-XXXXXXXXXX"
-    "meta_pixel_id": "",       # Meta Pixel id; the Worker sends the same Lead server-side (worker/README.md)
+    "meta_pixel_id": "1816630559408556",       # Meta Pixel id; the Worker sends the same Lead server-side (worker/README.md)
     "cf_web_analytics": True,  # Cloudflare Web Analytics, switched on in the Cloudflare dashboard (beacon injected by the proxy)
     "clarity_id": "",          # Microsoft Clarity project id: session recordings + heatmaps, form fields masked
     "gads_id": "",             # Google Ads tag, e.g. "AW-123456789"
