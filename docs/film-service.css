@@ -1,0 +1,16 @@
+/* Service scenes only, after film.css. An upright tablet leaves a fifth of the window under the picture: three rows of
+   numbers with a small line do not fit there, so they run on as a sentence and the type is one step smaller. */
+@media (max-aspect-ratio: 5/4) and (min-width: 761px) {
+  .film-on .v2-film-beats li[data-motion], .film-on .v2-film-beats li[data-motion][data-side] { --big: 36px; --small: 22px; gap: 6px; width: min(100%, 86vw); }
+  .film-on .v2-film-beats li[data-motion] .v2-film-row { display: inline; white-space: normal; }
+}
+
+/* The service rooms have a light wall, steel and pale studs where the words stand, so every card carries data-veil. Here
+   it is no spot round the words but the side of the room going dark, full height, as if the light were turned down there:
+   a spot on a plain wall reads as a stain. The other half of the picture keeps its light. */
+@media (min-aspect-ratio: 5/4) {
+  .film-on .v2-film-beats li[data-motion][data-veil]::before { inset: -20% auto -20% -20%; width: 78%;
+    background: linear-gradient(to right, rgba(var(--film-scrim), .86) 0, rgba(var(--film-scrim), .8) 45%, rgba(var(--film-scrim), .62) 65%, rgba(var(--film-scrim), .25) 85%, rgba(var(--film-scrim), 0) 100%); }
+  .film-on .v2-film-beats li[data-motion][data-veil][data-side="right"]::before { inset: -20% -20% -20% auto;
+    background: linear-gradient(to left, rgba(var(--film-scrim), .86) 0, rgba(var(--film-scrim), .8) 45%, rgba(var(--film-scrim), .62) 65%, rgba(var(--film-scrim), .25) 85%, rgba(var(--film-scrim), 0) 100%); }
+}

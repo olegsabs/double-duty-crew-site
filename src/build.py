@@ -876,7 +876,7 @@ def v2_text(lang, key, en):
     return en if lang == "en" or not row else row[("ru", "uk", "es").index(lang)]
 
 
-FILM_V = _h.sha1(b"".join(open(os.path.join(_STATIC, f), "rb").read() for f in ("film.css", "film.js"))).hexdigest()[:8]
+FILM_V = _h.sha1(b"".join(open(os.path.join(_STATIC, f), "rb").read() for f in ("film.css", "film.js", "film-service.css"))).hexdigest()[:8]
 FILM_T = {
     "en": {"label": "Film: the DD-01 walnut console is assembled from the first bolt to the finished piece on brass legs.",
            "skip": "Skip the film", "ask": "Show the film", "done_alt": "The assembled DD-01 console: walnut, brass handles and legs", "cta": "Get my price",
@@ -1320,7 +1320,7 @@ SHOT = {"tv-mounting": ("38%", "52%", "center top"), "furniture-assembly": ("62%
 # The slot sits between the first screen and the price builder, full width, no padding; nothing above it clips overflow,
 # so a sticky stage inside works. The scene's own markup and player come from the service-scenes work (same film.js as home).
 # slug -> {"take": name in service_films.json and folder inside the version, "version": deployed package under /film/,
-#          "screens": scroll length in screens, "told": cards read aloud, "room": "stage"}. Empty until a package is deployed.
+#          "told": cards read aloud, optional "screens" (the scene's own count otherwise) and "room"}. Empty until a package is deployed.
 SERVICE_FILM = {}
 SERVICE_FILM_CARDS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "service_films.json"), encoding="utf-8"))
 FILM_WORD = {"en": "Film", "ru": "Фильм", "uk": "Фільм", "es": "Película"}
@@ -1341,13 +1341,19 @@ def service_film(s, lang):
     text = scene["text"][lang]
     cards, n = "", len(text["cards"])
     for i, c in enumerate(text["cards"], 1):
-        more = f'<a href="#calc" data-ev="film_cta">{escape(text["cta"])}</a>' if i == n else ""
-        cards += (f'<li data-card="{escape(c["id"])}" data-side="{escape(c["side"])}"><span class="v2-film-step">{i:02d}</span>'
-                  f'<h3>{escape(c["h"])}</h3>' + (f'<p>{escape(c["p"])}</p>' if c.get("p") else "") + f'{more}</li>')
+        # `big` is the large line as ready markup from the scenes work: only its two span kinds may be in it
+        assert not re.sub(r'</span>|<span class="v2-film-(?:whole|row)">', "", c["big"]).count("<"), c["big"]
+        small = f'<p class="v2-film-small">{escape(c["p"])}</p>' if c.get("p") else ""
+        more = f'<p><a class="v2-film-cta" href="#calc" data-ev="film_cta">{escape(text["cta"])}</a></p>' if i == n else ""
+        cards += (f'<li data-card="{escape(c["id"])}" data-motion="rise" data-side="{escape(c["side"])}" data-veil>'
+                  f'<h3 class="v2-film-big">{c["big"]}</h3>{small}{more}</li>')
     label = f'{FILM_WORD[lang]}: {s[lang]["name"]}'
-    return (f'<link rel="stylesheet" href="/film.css?v={FILM_V}">\n' + FILM_HEAD
-            + film_markup(base=f'/film/{f["version"]}/{f["take"]}/', room=f.get("room", "stage"), told=f.get("told", ""), screens=f["screens"],
-                          label=label, skip=t["skip"], skip_href="#calc", ask=t["ask"], done_alt=text["cards"][-1]["h"], cards=cards))
+    return (f'<link rel="stylesheet" href="/film.css?v={FILM_V}">\n<link rel="stylesheet" href="/film-service.css?v={FILM_V}">\n' + FILM_HEAD
+            + film_markup(base=f'/film/{f["version"]}/{f["take"]}/', room=f.get("room", "stage"), told=f.get("told", ""), screens=f.get("screens", scene["screens"]),
+                          label=label, skip=t["skip"], skip_href="#calc", ask=t["ask"], done_alt=text["cards"][-1]["h"], cards=cards)
+            # while the film fills the window the page's bottom bar steps aside: on a phone it lay over the film's own button
+            + '<script>(function(){var t=document.getElementById("film"),h=document.documentElement;if(!t||!("IntersectionObserver" in window))return;'
+              'new IntersectionObserver(function(e){h.classList.toggle("film-in",e[0].isIntersecting)},{rootMargin:"-50% 0px -50% 0px"}).observe(t)})()</script>\n')
 
 
 def landing(t, s, c, L):
@@ -1920,7 +1926,7 @@ def main(out):
                 write(out, cs_url(lang, a["slug"], sv), city_service_page(lang, a, sv)); urls.append(cs_url(lang, a["slug"], sv))
     for lang in LANGS:
         write(out, PREFIX[lang] + "/review/", review_page(lang))
-    for f in ("styles.css", "app.js", "track.js", "v2.css", "v2.js", "film.css", "film.js", "film-fraunces.woff2", "film-fraunces-OFL.txt", "coast.css", "coast.js", "favicon.svg", "og.png", "apple-touch-icon.png"):
+    for f in ("styles.css", "app.js", "track.js", "v2.css", "v2.js", "film.css", "film.js", "film-service.css", "film-fraunces.woff2", "film-fraunces-OFL.txt", "coast.css", "coast.js", "favicon.svg", "og.png", "apple-touch-icon.png"):
         shutil.copy(os.path.join(here, "static", f), os.path.join(out, f))
     shutil.copytree(os.path.join(here, "static", "work"), os.path.join(out, "work"), dirs_exist_ok=True)
     os.makedirs(os.path.join(out, "coast"))

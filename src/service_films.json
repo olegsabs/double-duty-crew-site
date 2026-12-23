@@ -2,6 +2,7 @@
  "tvwall": {
   "slug": "tv-mounting",
   "last": 432,
+  "screens": 8,
   "text": {
    "en": {
     "cta": "Get my price",
@@ -10,36 +11,42 @@
       "id": "look",
       "side": "left",
       "h": "We look before we drill.",
+      "big": "We look before we drill.",
       "p": ""
      },
      {
       "id": "level",
       "side": "right",
       "h": "Level. To the bubble.",
+      "big": "<span class=\"v2-film-whole\">Level.</span> <span class=\"v2-film-whole\">To the bubble.</span>",
       "p": ""
      },
      {
       "id": "framing",
       "side": "right",
       "h": "Into the framing. Not just drywall.",
+      "big": "<span class=\"v2-film-whole\">Into the framing.</span> <span class=\"v2-film-whole\">Not just drywall.</span>",
       "p": ""
      },
      {
       "id": "two",
       "side": "left",
       "h": "2 pairs of hands. One screen.",
+      "big": "<span class=\"v2-film-whole\">2 pairs of hands.</span> <span class=\"v2-film-whole\">One screen.</span>",
       "p": ""
      },
      {
       "id": "numbers",
       "side": "right",
       "h": "2 studs. 4 bolts. 2 brackets.",
+      "big": "<span class=\"v2-film-row\">2 studs.</span> <span class=\"v2-film-row\">4 bolts.</span> <span class=\"v2-film-row\">2 brackets.</span>",
       "p": "12 months on the mounting."
      },
      {
       "id": "done",
       "side": "left",
       "h": "Hung right.",
+      "big": "Hung right.",
       "p": "From $199 on your mount."
      }
     ]
@@ -51,36 +58,42 @@
       "id": "look",
       "side": "left",
       "h": "Смотрим. Потом сверлим.",
+      "big": "<span class=\"v2-film-whole\">Смотрим.</span> <span class=\"v2-film-whole\">Потом сверлим.</span>",
       "p": ""
      },
      {
       "id": "level",
       "side": "right",
       "h": "Ровно. По пузырьку.",
+      "big": "<span class=\"v2-film-whole\">Ровно.</span> <span class=\"v2-film-whole\">По пузырьку.</span>",
       "p": ""
      },
      {
       "id": "framing",
       "side": "right",
       "h": "В каркас. Не в гипсокартон.",
+      "big": "<span class=\"v2-film-whole\">В каркас.</span> <span class=\"v2-film-whole\">Не в гипсокартон.</span>",
       "p": ""
      },
      {
       "id": "two",
       "side": "left",
       "h": "2 пары рук. Один экран.",
+      "big": "<span class=\"v2-film-whole\">2 пары рук.</span> <span class=\"v2-film-whole\">Один экран.</span>",
       "p": ""
      },
      {
       "id": "numbers",
       "side": "right",
       "h": "2 стойки. 4 болта. 2 планки.",
+      "big": "<span class=\"v2-film-row\">2 стойки.</span> <span class=\"v2-film-row\">4 болта.</span> <span class=\"v2-film-row\">2 планки.</span>",
       "p": "Гарантия на монтаж: 12 месяцев."
      },
      {
       "id": "done",
       "side": "left",
       "h": "Висит как надо.",
+      "big": "Висит как надо.",
       "p": "От $199 на вашем кронштейне."
      }
     ]
@@ -92,36 +105,42 @@
       "id": "look",
       "side": "left",
       "h": "Дивимось. Потім свердлимо.",
+      "big": "<span class=\"v2-film-whole\">Дивимось.</span> <span class=\"v2-film-whole\">Потім свердлимо.</span>",
       "p": ""
      },
      {
       "id": "level",
       "side": "right",
       "h": "Рівно. По бульбашці.",
+      "big": "<span class=\"v2-film-whole\">Рівно.</span> <span class=\"v2-film-whole\">По бульбашці.</span>",
       "p": ""
      },
      {
       "id": "framing",
       "side": "right",
       "h": "У каркас. Не в гіпсокартон.",
+      "big": "<span class=\"v2-film-whole\">У каркас.</span> <span class=\"v2-film-whole\">Не в гіпсокартон.</span>",
       "p": ""
      },
      {
       "id": "two",
       "side": "left",
       "h": "2 пари рук. Один екран.",
+      "big": "<span class=\"v2-film-whole\">2 пари рук.</span> <span class=\"v2-film-whole\">Один екран.</span>",
       "p": ""
      },
      {
       "id": "numbers",
       "side": "right",
       "h": "2 стійки. 4 болти. 2 планки.",
+      "big": "<span class=\"v2-film-row\">2 стійки.</span> <span class=\"v2-film-row\">4 болти.</span> <span class=\"v2-film-row\">2 планки.</span>",
       "p": "Гарантія на монтаж: 12 місяців."
      },
      {
       "id": "done",
       "side": "left",
       "h": "Висить як слід.",
+      "big": "Висить як слід.",
       "p": "Від $199 на вашому кронштейні."
      }
     ]
@@ -133,36 +152,42 @@
       "id": "look",
       "side": "left",
       "h": "Miramos antes de perforar.",
+      "big": "Miramos antes de perforar.",
       "p": ""
      },
      {
       "id": "level",
       "side": "right",
       "h": "A nivel. Hasta la burbuja.",
+      "big": "<span class=\"v2-film-whole\">A nivel.</span> <span class=\"v2-film-whole\">Hasta la burbuja.</span>",
       "p": ""
      },
      {
       "id": "framing",
       "side": "right",
       "h": "Al montante. No al yeso.",
+      "big": "<span class=\"v2-film-whole\">Al montante.</span> <span class=\"v2-film-whole\">No al yeso.</span>",
       "p": ""
      },
      {
       "id": "two",
       "side": "left",
       "h": "2 pares de manos. Una pantalla.",
+      "big": "<span class=\"v2-film-whole\">2 pares de manos.</span> <span class=\"v2-film-whole\">Una pantalla.</span>",
       "p": ""
      },
      {
       "id": "numbers",
       "side": "right",
       "h": "2 montantes. 4 pernos. 2 brazos.",
+      "big": "<span class=\"v2-film-row\">2 montantes.</span> <span class=\"v2-film-row\">4 pernos.</span> <span class=\"v2-film-row\">2 brazos.</span>",
       "p": "12 meses de garantía en la instalación."
      },
      {
       "id": "done",
       "side": "left",
       "h": "Bien colgado.",
+      "big": "Bien colgado.",
       "p": "Desde $199 con su soporte."
      }
     ]
@@ -172,6 +197,7 @@
  "home": {
   "slug": "setup-day",
   "last": 600,
+  "screens": 8,
   "text": {
    "en": {
     "cta": "Plan my Setup Day",
@@ -180,42 +206,49 @@
       "id": "care",
       "side": "left",
       "h": "First, we protect the floor.",
+      "big": "First, we protect the floor.",
       "p": ""
      },
      {
       "id": "living",
       "side": "left",
       "h": "Built. Hung. Leveled.",
+      "big": "<span class=\"v2-film-row\">Built.</span> <span class=\"v2-film-row\">Hung.</span> <span class=\"v2-film-row\">Leveled.</span>",
       "p": ""
      },
      {
       "id": "bed",
       "side": "left",
       "h": "Tight where you'll never look.",
+      "big": "Tight where you&#x27;ll never look.",
       "p": ""
      },
      {
       "id": "dining",
       "side": "left",
       "h": "2 of us. One day.",
+      "big": "<span class=\"v2-film-whole\">2 of us.</span> <span class=\"v2-film-whole\">One day.</span>",
       "p": ""
      },
      {
       "id": "numbers",
       "side": "left",
       "h": "3 rooms. 1 day. 0 boxes left.",
+      "big": "<span class=\"v2-film-row\">3 rooms.</span> <span class=\"v2-film-row\">1 day.</span> <span class=\"v2-film-row\">0 boxes left.</span>",
       "p": "What fits, we confirm first."
      },
      {
       "id": "price",
       "side": "left",
       "h": "One day. One price.",
+      "big": "<span class=\"v2-film-whole\">One day.</span> <span class=\"v2-film-whole\">One price.</span>",
       "p": "Half day $790. Full day $1,490."
      },
      {
       "id": "done",
       "side": "left",
       "h": "Your home. Ready to live in.",
+      "big": "<span class=\"v2-film-whole\">Your home.</span> <span class=\"v2-film-whole\">Ready to live in.</span>",
       "p": ""
      }
     ]
@@ -227,42 +260,49 @@
       "id": "care",
       "side": "left",
       "h": "Сначала защищаем пол.",
+      "big": "Сначала защищаем пол.",
       "p": ""
      },
      {
       "id": "living",
       "side": "left",
       "h": "Собрано. Висит. Ровно.",
+      "big": "<span class=\"v2-film-row\">Собрано.</span> <span class=\"v2-film-row\">Висит.</span> <span class=\"v2-film-row\">Ровно.</span>",
       "p": ""
      },
      {
       "id": "bed",
       "side": "left",
       "h": "Затянуто и там, где не видно.",
+      "big": "Затянуто и там, где не видно.",
       "p": ""
      },
      {
       "id": "dining",
       "side": "left",
       "h": "2 человека. Один день.",
+      "big": "<span class=\"v2-film-whole\">2 человека.</span> <span class=\"v2-film-whole\">Один день.</span>",
       "p": ""
      },
      {
       "id": "numbers",
       "side": "left",
       "h": "3 комнаты. 1 день. 0 коробок.",
+      "big": "<span class=\"v2-film-row\">3 комнаты.</span> <span class=\"v2-film-row\">1 день.</span> <span class=\"v2-film-row\">0 коробок.</span>",
       "p": "Объём согласуем заранее."
      },
      {
       "id": "price",
       "side": "left",
       "h": "Один день. Одна цена.",
+      "big": "<span class=\"v2-film-whole\">Один день.</span> <span class=\"v2-film-whole\">Одна цена.</span>",
       "p": "Полдня $790. День $1,490."
      },
      {
       "id": "done",
       "side": "left",
       "h": "Дом готов. Живите.",
+      "big": "<span class=\"v2-film-whole\">Дом готов.</span> <span class=\"v2-film-whole\">Живите.</span>",
       "p": ""
      }
     ]
@@ -274,42 +314,49 @@
       "id": "care",
       "side": "left",
       "h": "Спершу захист підлоги.",
+      "big": "Спершу захист підлоги.",
       "p": ""
      },
      {
       "id": "living",
       "side": "left",
       "h": "Зібрано. Висить. Рівно.",
+      "big": "<span class=\"v2-film-row\">Зібрано.</span> <span class=\"v2-film-row\">Висить.</span> <span class=\"v2-film-row\">Рівно.</span>",
       "p": ""
      },
      {
       "id": "bed",
       "side": "left",
       "h": "Затягнуто й там, де не видно.",
+      "big": "Затягнуто й там, де не видно.",
       "p": ""
      },
      {
       "id": "dining",
       "side": "left",
       "h": "2 людини. Один день.",
+      "big": "<span class=\"v2-film-whole\">2 людини.</span> <span class=\"v2-film-whole\">Один день.</span>",
       "p": ""
      },
      {
       "id": "numbers",
       "side": "left",
       "h": "3 кімнати. 1 день. 0 коробок.",
+      "big": "<span class=\"v2-film-row\">3 кімнати.</span> <span class=\"v2-film-row\">1 день.</span> <span class=\"v2-film-row\">0 коробок.</span>",
       "p": "Обсяг погодимо заздалегідь."
      },
      {
       "id": "price",
       "side": "left",
       "h": "Один день. Одна ціна.",
+      "big": "<span class=\"v2-film-whole\">Один день.</span> <span class=\"v2-film-whole\">Одна ціна.</span>",
       "p": "Пів дня $790. День $1,490."
      },
      {
       "id": "done",
       "side": "left",
       "h": "Дім готовий. Живіть.",
+      "big": "<span class=\"v2-film-whole\">Дім готовий.</span> <span class=\"v2-film-whole\">Живіть.</span>",
       "p": ""
      }
     ]
@@ -321,42 +368,49 @@
       "id": "care",
       "side": "left",
       "h": "Antes, cubrimos el piso.",
+      "big": "Antes, cubrimos el piso.",
       "p": ""
      },
      {
       "id": "living",
       "side": "left",
       "h": "Armado. Colgado. Nivelado.",
+      "big": "<span class=\"v2-film-row\">Armado.</span> <span class=\"v2-film-row\">Colgado.</span> <span class=\"v2-film-row\">Nivelado.</span>",
       "p": ""
      },
      {
       "id": "bed",
       "side": "left",
       "h": "Firme donde nadie mira.",
+      "big": "Firme donde nadie mira.",
       "p": ""
      },
      {
       "id": "dining",
       "side": "left",
       "h": "2 personas. Un día.",
+      "big": "<span class=\"v2-film-whole\">2 personas.</span> <span class=\"v2-film-whole\">Un día.</span>",
       "p": ""
      },
      {
       "id": "numbers",
       "side": "left",
       "h": "3 ambientes. 1 día. 0 cajas.",
+      "big": "<span class=\"v2-film-row\">3 ambientes.</span> <span class=\"v2-film-row\">1 día.</span> <span class=\"v2-film-row\">0 cajas.</span>",
       "p": "Lo que cabe se confirma antes."
      },
      {
       "id": "price",
       "side": "left",
       "h": "Un día. Un precio.",
+      "big": "<span class=\"v2-film-whole\">Un día.</span> <span class=\"v2-film-whole\">Un precio.</span>",
       "p": "Medio día $790. Completo $1,490."
      },
      {
       "id": "done",
       "side": "left",
       "h": "Su casa, lista para vivir.",
+      "big": "Su casa, lista para vivir.",
       "p": ""
      }
     ]
@@ -366,6 +420,7 @@
  "closet": {
   "slug": "closets",
   "last": 560,
+  "screens": 8,
   "text": {
    "en": {
     "cta": "Check my plan",
@@ -374,42 +429,49 @@
       "id": "measure",
       "side": "left",
       "h": "Measure first. Buy second.",
+      "big": "<span class=\"v2-film-whole\">Measure first.</span> <span class=\"v2-film-whole\">Buy second.</span>",
       "p": ""
      },
      {
       "id": "rail",
       "side": "left",
       "h": "It all hangs from one track.",
+      "big": "It all hangs from one track.",
       "p": ""
      },
      {
       "id": "b500",
       "side": "left",
       "h": "About $500. Goods only.",
+      "big": "<span class=\"v2-film-whole\">About $500.</span> <span class=\"v2-film-whole\">Goods only.</span>",
       "p": ""
      },
      {
       "id": "b1500",
       "side": "left",
       "h": "About $1,500. Goods only.",
+      "big": "<span class=\"v2-film-whole\">About $1,500.</span> <span class=\"v2-film-whole\">Goods only.</span>",
       "p": ""
      },
      {
       "id": "b4000",
       "side": "left",
       "h": "About $4,000. Goods only.",
+      "big": "<span class=\"v2-film-whole\">About $4,000.</span> <span class=\"v2-film-whole\">Goods only.</span>",
       "p": ""
      },
      {
       "id": "b10000",
       "side": "left",
       "h": "$10,000+. Custom territory.",
+      "big": "<span class=\"v2-film-whole\">$10,000+.</span> <span class=\"v2-film-whole\">Custom territory.</span>",
       "p": "Custom companies build this. Not us."
      },
      {
       "id": "done",
       "side": "left",
       "h": "Your budget. Your closet.",
+      "big": "<span class=\"v2-film-whole\">Your budget.</span> <span class=\"v2-film-whole\">Your closet.</span>",
       "p": ""
      }
     ]
@@ -421,42 +483,49 @@
       "id": "measure",
       "side": "left",
       "h": "Сначала замер. Потом покупка.",
+      "big": "<span class=\"v2-film-whole\">Сначала замер.</span> <span class=\"v2-film-whole\">Потом покупка.</span>",
       "p": ""
      },
      {
       "id": "rail",
       "side": "left",
       "h": "Всё висит на одной рейке.",
+      "big": "Всё висит на одной рейке.",
       "p": ""
      },
      {
       "id": "b500",
       "side": "left",
       "h": "Около $500. Только товар.",
+      "big": "<span class=\"v2-film-whole\">Около $500.</span> <span class=\"v2-film-whole\">Только товар.</span>",
       "p": ""
      },
      {
       "id": "b1500",
       "side": "left",
       "h": "Около $1,500. Только товар.",
+      "big": "<span class=\"v2-film-whole\">Около $1,500.</span> <span class=\"v2-film-whole\">Только товар.</span>",
       "p": ""
      },
      {
       "id": "b4000",
       "side": "left",
       "h": "Около $4,000. Только товар.",
+      "big": "<span class=\"v2-film-whole\">Около $4,000.</span> <span class=\"v2-film-whole\">Только товар.</span>",
       "p": ""
      },
      {
       "id": "b10000",
       "side": "left",
       "h": "От $10,000. Уже на заказ.",
+      "big": "<span class=\"v2-film-whole\">От $10,000.</span> <span class=\"v2-film-whole\">Уже на заказ.</span>",
       "p": "Это делают фирмы на заказ, не мы."
      },
      {
       "id": "done",
       "side": "left",
       "h": "Гардеробная под ваш бюджет.",
+      "big": "Гардеробная под ваш бюджет.",
       "p": ""
      }
     ]
@@ -468,42 +537,49 @@
       "id": "measure",
       "side": "left",
       "h": "Спершу замір. Потім покупка.",
+      "big": "<span class=\"v2-film-whole\">Спершу замір.</span> <span class=\"v2-film-whole\">Потім покупка.</span>",
       "p": ""
      },
      {
       "id": "rail",
       "side": "left",
       "h": "Усе висить на одній рейці.",
+      "big": "Усе висить на одній рейці.",
       "p": ""
      },
      {
       "id": "b500",
       "side": "left",
       "h": "Близько $500. Лише товар.",
+      "big": "<span class=\"v2-film-whole\">Близько $500.</span> <span class=\"v2-film-whole\">Лише товар.</span>",
       "p": ""
      },
      {
       "id": "b1500",
       "side": "left",
       "h": "Близько $1,500. Лише товар.",
+      "big": "<span class=\"v2-film-whole\">Близько $1,500.</span> <span class=\"v2-film-whole\">Лише товар.</span>",
       "p": ""
      },
      {
       "id": "b4000",
       "side": "left",
       "h": "Близько $4,000. Лише товар.",
+      "big": "<span class=\"v2-film-whole\">Близько $4,000.</span> <span class=\"v2-film-whole\">Лише товар.</span>",
       "p": ""
      },
      {
       "id": "b10000",
       "side": "left",
       "h": "Від $10,000. Вже на замовлення.",
+      "big": "<span class=\"v2-film-whole\">Від $10,000.</span> Вже на замовлення.",
       "p": "Це роблять фірми на замовлення, не ми."
      },
      {
       "id": "done",
       "side": "left",
       "h": "Гардеробна під ваш бюджет.",
+      "big": "Гардеробна під ваш бюджет.",
       "p": ""
      }
     ]
@@ -515,42 +591,49 @@
       "id": "measure",
       "side": "left",
       "h": "Primero medir. Luego comprar.",
+      "big": "<span class=\"v2-film-whole\">Primero medir.</span> <span class=\"v2-film-whole\">Luego comprar.</span>",
       "p": ""
      },
      {
       "id": "rail",
       "side": "left",
       "h": "Todo cuelga de un riel.",
+      "big": "Todo cuelga de un riel.",
       "p": ""
      },
      {
       "id": "b500",
       "side": "left",
       "h": "Unos $500. Solo productos.",
+      "big": "<span class=\"v2-film-whole\">Unos $500.</span> <span class=\"v2-film-whole\">Solo productos.</span>",
       "p": ""
      },
      {
       "id": "b1500",
       "side": "left",
       "h": "Unos $1,500. Solo productos.",
+      "big": "<span class=\"v2-film-whole\">Unos $1,500.</span> <span class=\"v2-film-whole\">Solo productos.</span>",
       "p": ""
      },
      {
       "id": "b4000",
       "side": "left",
       "h": "Unos $4,000. Solo productos.",
+      "big": "<span class=\"v2-film-whole\">Unos $4,000.</span> <span class=\"v2-film-whole\">Solo productos.</span>",
       "p": ""
      },
      {
       "id": "b10000",
       "side": "left",
       "h": "Desde $10,000. Ya es a medida.",
+      "big": "<span class=\"v2-film-whole\">Desde $10,000.</span> <span class=\"v2-film-whole\">Ya es a medida.</span>",
       "p": "Lo hacen empresas a medida, no nosotros."
      },
      {
       "id": "done",
       "side": "left",
       "h": "Su presupuesto. Su clóset.",
+      "big": "<span class=\"v2-film-whole\">Su presupuesto.</span> <span class=\"v2-film-whole\">Su clóset.</span>",
       "p": ""
      }
     ]
@@ -560,6 +643,7 @@
  "heavy": {
   "slug": "heavy-lifting",
   "last": 570,
+  "screens": 8,
   "text": {
    "en": {
     "cta": "Get my price",
@@ -568,42 +652,49 @@
       "id": "detail",
       "side": "left",
       "h": "Measured first. Lifted once.",
+      "big": "<span class=\"v2-film-whole\">Measured first.</span> <span class=\"v2-film-whole\">Lifted once.</span>",
       "p": ""
      },
      {
       "id": "precise",
       "side": "left",
       "h": "Lifted. Not dragged.",
+      "big": "<span class=\"v2-film-whole\">Lifted.</span> <span class=\"v2-film-whole\">Not dragged.</span>",
       "p": ""
      },
      {
       "id": "honest",
       "side": "left",
       "h": "We're the hands. Not the truck.",
+      "big": "<span class=\"v2-film-whole\">We&#x27;re the hands.</span> <span class=\"v2-film-whole\">Not the truck.</span>",
       "p": ""
      },
      {
       "id": "two",
       "side": "left",
       "h": "2 pairs of hands. In step.",
+      "big": "<span class=\"v2-film-whole\">2 pairs of hands.</span> <span class=\"v2-film-whole\">In step.</span>",
       "p": ""
      },
      {
       "id": "numbers",
       "side": "left",
       "h": "2 people. Up to 2 hours. $300.",
+      "big": "<span class=\"v2-film-row\">2 people.</span> <span class=\"v2-film-row\">Up to 2 hours.</span> <span class=\"v2-film-row\">$300.</span>",
       "p": ""
      },
      {
       "id": "more",
       "side": "left",
       "h": "Old one out. New one in.",
+      "big": "<span class=\"v2-film-whole\">Old one out.</span> <span class=\"v2-film-whole\">New one in.</span>",
       "p": ""
      },
      {
       "id": "done",
       "side": "left",
       "h": "Everything in place.",
+      "big": "Everything in place.",
       "p": "Flat price before we come."
      }
     ]
@@ -615,42 +706,49 @@
       "id": "detail",
       "side": "left",
       "h": "Меряем. Потом несём.",
+      "big": "<span class=\"v2-film-whole\">Меряем.</span> <span class=\"v2-film-whole\">Потом несём.</span>",
       "p": ""
      },
      {
       "id": "precise",
       "side": "left",
       "h": "Несём. Не тащим.",
+      "big": "<span class=\"v2-film-whole\">Несём.</span> <span class=\"v2-film-whole\">Не тащим.</span>",
       "p": ""
      },
      {
       "id": "honest",
       "side": "left",
       "h": "Мы руки. Не грузовик.",
+      "big": "<span class=\"v2-film-whole\">Мы руки.</span> <span class=\"v2-film-whole\">Не грузовик.</span>",
       "p": ""
      },
      {
       "id": "two",
       "side": "left",
       "h": "2 пары рук. В один шаг.",
+      "big": "<span class=\"v2-film-whole\">2 пары рук.</span> <span class=\"v2-film-whole\">В один шаг.</span>",
       "p": ""
      },
      {
       "id": "numbers",
       "side": "left",
       "h": "2 человека. До 2 часов. $300.",
+      "big": "<span class=\"v2-film-row\">2 человека.</span> <span class=\"v2-film-row\">До 2 часов.</span> <span class=\"v2-film-row\">$300.</span>",
       "p": ""
      },
      {
       "id": "more",
       "side": "left",
       "h": "Старое вынесем. Новое занесём.",
+      "big": "<span class=\"v2-film-whole\">Старое вынесем.</span> <span class=\"v2-film-whole\">Новое занесём.</span>",
       "p": ""
      },
      {
       "id": "done",
       "side": "left",
       "h": "Всё на местах.",
+      "big": "Всё на местах.",
       "p": "Твёрдая цена до приезда."
      }
     ]
@@ -662,42 +760,49 @@
       "id": "detail",
       "side": "left",
       "h": "Спершу міряємо. Потім несемо.",
+      "big": "<span class=\"v2-film-whole\">Спершу міряємо.</span> <span class=\"v2-film-whole\">Потім несемо.</span>",
       "p": ""
      },
      {
       "id": "precise",
       "side": "left",
       "h": "Несемо. Не тягнемо.",
+      "big": "<span class=\"v2-film-whole\">Несемо.</span> <span class=\"v2-film-whole\">Не тягнемо.</span>",
       "p": ""
      },
      {
       "id": "honest",
       "side": "left",
       "h": "Ми руки. Не вантажівка.",
+      "big": "<span class=\"v2-film-whole\">Ми руки.</span> <span class=\"v2-film-whole\">Не вантажівка.</span>",
       "p": ""
      },
      {
       "id": "two",
       "side": "left",
       "h": "2 пари рук. В один крок.",
+      "big": "<span class=\"v2-film-whole\">2 пари рук.</span> <span class=\"v2-film-whole\">В один крок.</span>",
       "p": ""
      },
      {
       "id": "numbers",
       "side": "left",
       "h": "2 людини. До 2 годин. $300.",
+      "big": "<span class=\"v2-film-row\">2 людини.</span> <span class=\"v2-film-row\">До 2 годин.</span> <span class=\"v2-film-row\">$300.</span>",
       "p": ""
      },
      {
       "id": "more",
       "side": "left",
       "h": "Старе винесемо. Нове занесемо.",
+      "big": "<span class=\"v2-film-whole\">Старе винесемо.</span> <span class=\"v2-film-whole\">Нове занесемо.</span>",
       "p": ""
      },
      {
       "id": "done",
       "side": "left",
       "h": "Усе на місцях.",
+      "big": "Усе на місцях.",
       "p": "Тверда ціна до приїзду."
      }
     ]
@@ -709,42 +814,49 @@
       "id": "detail",
       "side": "left",
       "h": "Medimos. Luego cargamos.",
+      "big": "<span class=\"v2-film-whole\">Medimos.</span> <span class=\"v2-film-whole\">Luego cargamos.</span>",
       "p": ""
      },
      {
       "id": "precise",
       "side": "left",
       "h": "Se levanta. No se arrastra.",
+      "big": "<span class=\"v2-film-whole\">Se levanta.</span> <span class=\"v2-film-whole\">No se arrastra.</span>",
       "p": ""
      },
      {
       "id": "honest",
       "side": "left",
       "h": "Somos las manos. No el camión.",
+      "big": "<span class=\"v2-film-whole\">Somos las manos.</span> <span class=\"v2-film-whole\">No el camión.</span>",
       "p": ""
      },
      {
       "id": "two",
       "side": "left",
       "h": "2 pares de manos. Al mismo paso.",
+      "big": "<span class=\"v2-film-whole\">2 pares de manos.</span> <span class=\"v2-film-whole\">Al mismo paso.</span>",
       "p": ""
      },
      {
       "id": "numbers",
       "side": "left",
       "h": "2 personas. Hasta 2 horas. $300.",
+      "big": "<span class=\"v2-film-row\">2 personas.</span> <span class=\"v2-film-row\">Hasta 2 horas.</span> <span class=\"v2-film-row\">$300.</span>",
       "p": ""
      },
      {
       "id": "more",
       "side": "left",
       "h": "Sale lo viejo. Entra lo nuevo.",
+      "big": "<span class=\"v2-film-whole\">Sale lo viejo.</span> <span class=\"v2-film-whole\">Entra lo nuevo.</span>",
       "p": ""
      },
      {
       "id": "done",
       "side": "left",
       "h": "Todo en su lugar.",
+      "big": "Todo en su lugar.",
       "p": "Precio fijo antes de llegar."
      }
     ]
@@ -754,6 +866,7 @@
  "repair": {
   "slug": "small-repairs",
   "last": 540,
+  "screens": 8,
   "text": {
    "en": {
     "cta": "Get my price",
@@ -762,42 +875,49 @@
       "id": "detail",
       "side": "left",
       "h": "Small job. Full attention.",
+      "big": "<span class=\"v2-film-whole\">Small job.</span> <span class=\"v2-film-whole\">Full attention.</span>",
       "p": ""
      },
      {
       "id": "precise",
       "side": "left",
       "h": "Layer by layer. Sanded flush.",
+      "big": "<span class=\"v2-film-whole\">Layer by layer.</span> <span class=\"v2-film-whole\">Sanded flush.</span>",
       "p": ""
      },
      {
       "id": "hidden",
       "side": "left",
       "h": "Good work disappears.",
+      "big": "Good work disappears.",
       "p": ""
      },
      {
       "id": "two",
       "side": "left",
       "h": "2 pros. One call.",
+      "big": "<span class=\"v2-film-whole\">2 pros.</span> <span class=\"v2-film-whole\">One call.</span>",
       "p": ""
      },
      {
       "id": "numbers",
       "side": "left",
       "h": "3 fixes. 1 visit. 1 total.",
+      "big": "<span class=\"v2-film-row\">3 fixes.</span> <span class=\"v2-film-row\">1 visit.</span> <span class=\"v2-film-row\">1 total.</span>",
       "p": ""
      },
      {
       "id": "price",
       "side": "left",
       "h": "By the task. Not by the hour.",
+      "big": "<span class=\"v2-film-whole\">By the task.</span> <span class=\"v2-film-whole\">Not by the hour.</span>",
       "p": "Small fix $79, each extra $39."
      },
      {
       "id": "done",
       "side": "left",
       "h": "Small things. Done right.",
+      "big": "<span class=\"v2-film-whole\">Small things.</span> <span class=\"v2-film-whole\">Done right.</span>",
       "p": "No electrical or plumbing."
      }
     ]
@@ -809,42 +929,49 @@
       "id": "detail",
       "side": "left",
       "h": "Мелочь? Делаем всерьёз.",
+      "big": "Мелочь? Делаем всерьёз.",
       "p": ""
      },
      {
       "id": "precise",
       "side": "left",
       "h": "Слой за слоем. Потом вровень.",
+      "big": "<span class=\"v2-film-whole\">Слой за слоем.</span> <span class=\"v2-film-whole\">Потом вровень.</span>",
       "p": ""
      },
      {
       "id": "hidden",
       "side": "left",
       "h": "Хорошую работу не видно.",
+      "big": "Хорошую работу не видно.",
       "p": ""
      },
      {
       "id": "two",
       "side": "left",
       "h": "2 мастера. Один звонок.",
+      "big": "<span class=\"v2-film-whole\">2 мастера.</span> <span class=\"v2-film-whole\">Один звонок.</span>",
       "p": ""
      },
      {
       "id": "numbers",
       "side": "left",
       "h": "3 задачи. 1 визит. 1 сумма.",
+      "big": "<span class=\"v2-film-row\">3 задачи.</span> <span class=\"v2-film-row\">1 визит.</span> <span class=\"v2-film-row\">1 сумма.</span>",
       "p": ""
      },
      {
       "id": "price",
       "side": "left",
       "h": "Цена за задачу. Не за час.",
+      "big": "<span class=\"v2-film-whole\">Цена за задачу.</span> <span class=\"v2-film-whole\">Не за час.</span>",
       "p": "Мелкая починка $79, следующая $39."
      },
      {
       "id": "done",
       "side": "left",
       "h": "Мелочи. Как надо.",
+      "big": "<span class=\"v2-film-whole\">Мелочи.</span> <span class=\"v2-film-whole\">Как надо.</span>",
       "p": "Без электрики и сантехники."
      }
     ]
@@ -856,42 +983,49 @@
       "id": "detail",
       "side": "left",
       "h": "Дрібне. Але всерйоз.",
+      "big": "<span class=\"v2-film-whole\">Дрібне.</span> <span class=\"v2-film-whole\">Але всерйоз.</span>",
       "p": ""
      },
      {
       "id": "precise",
       "side": "left",
       "h": "Шар за шаром. Потім урівень.",
+      "big": "<span class=\"v2-film-whole\">Шар за шаром.</span> <span class=\"v2-film-whole\">Потім урівень.</span>",
       "p": ""
      },
      {
       "id": "hidden",
       "side": "left",
       "h": "Добру роботу не видно.",
+      "big": "Добру роботу не видно.",
       "p": ""
      },
      {
       "id": "two",
       "side": "left",
       "h": "2 майстри. Один дзвінок.",
+      "big": "<span class=\"v2-film-whole\">2 майстри.</span> <span class=\"v2-film-whole\">Один дзвінок.</span>",
       "p": ""
      },
      {
       "id": "numbers",
       "side": "left",
       "h": "3 задачі. 1 візит. 1 сума.",
+      "big": "<span class=\"v2-film-row\">3 задачі.</span> <span class=\"v2-film-row\">1 візит.</span> <span class=\"v2-film-row\">1 сума.</span>",
       "p": ""
      },
      {
       "id": "price",
       "side": "left",
       "h": "Ціна за задачу. Не за годину.",
+      "big": "<span class=\"v2-film-whole\">Ціна за задачу.</span> <span class=\"v2-film-whole\">Не за годину.</span>",
       "p": "Дрібна лагодка $79, наступна $39."
      },
      {
       "id": "done",
       "side": "left",
       "h": "Дрібниці. Як слід.",
+      "big": "<span class=\"v2-film-whole\">Дрібниці.</span> <span class=\"v2-film-whole\">Як слід.</span>",
       "p": "Без електрики й сантехніки."
      }
     ]
@@ -903,42 +1037,49 @@
       "id": "detail",
       "side": "left",
       "h": "Trabajo chico. Atención total.",
+      "big": "<span class=\"v2-film-whole\">Trabajo chico.</span> <span class=\"v2-film-whole\">Atención total.</span>",
       "p": ""
      },
      {
       "id": "precise",
       "side": "left",
       "h": "Capa por capa. Luego, al ras.",
+      "big": "<span class=\"v2-film-whole\">Capa por capa.</span> <span class=\"v2-film-whole\">Luego, al ras.</span>",
       "p": ""
      },
      {
       "id": "hidden",
       "side": "left",
       "h": "El buen trabajo no se nota.",
+      "big": "El buen trabajo no se nota.",
       "p": ""
      },
      {
       "id": "two",
       "side": "left",
       "h": "2 personas. Una llamada.",
+      "big": "<span class=\"v2-film-whole\">2 personas.</span> <span class=\"v2-film-whole\">Una llamada.</span>",
       "p": ""
      },
      {
       "id": "numbers",
       "side": "left",
       "h": "3 arreglos. 1 visita. 1 total.",
+      "big": "<span class=\"v2-film-row\">3 arreglos.</span> <span class=\"v2-film-row\">1 visita.</span> <span class=\"v2-film-row\">1 total.</span>",
       "p": ""
      },
      {
       "id": "price",
       "side": "left",
       "h": "Precio por tarea. No por hora.",
+      "big": "<span class=\"v2-film-whole\">Precio por tarea.</span> <span class=\"v2-film-whole\">No por hora.</span>",
       "p": "Arreglo pequeño $79, cada extra $39."
      },
      {
       "id": "done",
       "side": "left",
       "h": "Lo pequeño, bien hecho.",
+      "big": "Lo pequeño, bien hecho.",
       "p": "Sin electricidad ni plomería."
      }
     ]
@@ -948,6 +1089,7 @@
  "storm": {
   "slug": "home-setup",
   "last": 590,
+  "screens": 8,
   "text": {
    "en": {
     "cta": "Get my price",
@@ -956,42 +1098,49 @@
       "id": "detail",
       "side": "left",
       "h": "You fly out. We close up.",
+      "big": "<span class=\"v2-film-whole\">You fly out.</span> <span class=\"v2-film-whole\">We close up.</span>",
       "p": ""
      },
      {
       "id": "precise",
       "side": "left",
       "h": "By the list. Line by line.",
+      "big": "<span class=\"v2-film-whole\">By the list.</span> <span class=\"v2-film-whole\">Line by line.</span>",
       "p": ""
      },
      {
       "id": "storm",
       "side": "left",
       "h": "Inside before the storm.",
+      "big": "Inside before the storm.",
       "p": ""
      },
      {
       "id": "two",
       "side": "left",
       "h": "2 pairs of hands. Every panel.",
+      "big": "<span class=\"v2-film-whole\">2 pairs of hands.</span> <span class=\"v2-film-whole\">Every panel.</span>",
       "p": "Your panels and tracks. From $249."
      },
      {
       "id": "numbers",
       "side": "left",
       "h": "2 people. 1.5 hours. $295.",
+      "big": "<span class=\"v2-film-row\">2 people.</span> <span class=\"v2-film-row\">1.5 hours.</span> <span class=\"v2-film-row\">$295.</span>",
       "p": "Opening or closing your home."
      },
      {
       "id": "report",
       "side": "left",
       "h": "You're away. You see it all.",
+      "big": "<span class=\"v2-film-whole\">You&#x27;re away.</span> <span class=\"v2-film-whole\">You see it all.</span>",
       "p": ""
      },
      {
       "id": "done",
       "side": "left",
       "h": "Back in season. Home's ready.",
+      "big": "<span class=\"v2-film-whole\">Back in season.</span> <span class=\"v2-film-whole\">Home&#x27;s ready.</span>",
       "p": ""
      }
     ]
@@ -1003,42 +1152,49 @@
       "id": "detail",
       "side": "left",
       "h": "Вы улетаете. Мы закрываем.",
+      "big": "<span class=\"v2-film-whole\">Вы улетаете.</span> <span class=\"v2-film-whole\">Мы закрываем.</span>",
       "p": ""
      },
      {
       "id": "precise",
       "side": "left",
       "h": "По списку. До конца.",
+      "big": "<span class=\"v2-film-whole\">По списку.</span> <span class=\"v2-film-whole\">До конца.</span>",
       "p": ""
      },
      {
       "id": "storm",
       "side": "left",
       "h": "В дом до шторма.",
+      "big": "В дом до шторма.",
       "p": ""
      },
      {
       "id": "two",
       "side": "left",
       "h": "2 пары рук. Каждая панель.",
+      "big": "<span class=\"v2-film-whole\">2 пары рук.</span> <span class=\"v2-film-whole\">Каждая панель.</span>",
       "p": "Ваши панели и рельсы. От $249."
      },
      {
       "id": "numbers",
       "side": "left",
       "h": "2 человека. 1,5 часа. $295.",
+      "big": "<span class=\"v2-film-row\">2 человека.</span> <span class=\"v2-film-row\">1,5 часа.</span> <span class=\"v2-film-row\">$295.</span>",
       "p": "Открытие или закрытие дома."
      },
      {
       "id": "report",
       "side": "left",
       "h": "Вы далеко. Но всё видите.",
+      "big": "<span class=\"v2-film-whole\">Вы далеко.</span> <span class=\"v2-film-whole\">Но всё видите.</span>",
       "p": ""
      },
      {
       "id": "done",
       "side": "left",
       "h": "Вы вернулись. Дом готов.",
+      "big": "<span class=\"v2-film-whole\">Вы вернулись.</span> <span class=\"v2-film-whole\">Дом готов.</span>",
       "p": ""
      }
     ]
@@ -1050,42 +1206,49 @@
       "id": "detail",
       "side": "left",
       "h": "Ви відлітаєте. Ми закриваємо.",
+      "big": "<span class=\"v2-film-whole\">Ви відлітаєте.</span> <span class=\"v2-film-whole\">Ми закриваємо.</span>",
       "p": ""
      },
      {
       "id": "precise",
       "side": "left",
       "h": "За списком. До кінця.",
+      "big": "<span class=\"v2-film-whole\">За списком.</span> <span class=\"v2-film-whole\">До кінця.</span>",
       "p": ""
      },
      {
       "id": "storm",
       "side": "left",
       "h": "У дім до шторму.",
+      "big": "У дім до шторму.",
       "p": ""
      },
      {
       "id": "two",
       "side": "left",
       "h": "2 пари рук. Кожна панель.",
+      "big": "<span class=\"v2-film-whole\">2 пари рук.</span> <span class=\"v2-film-whole\">Кожна панель.</span>",
       "p": "Ваші панелі й рейки. Від $249."
      },
      {
       "id": "numbers",
       "side": "left",
       "h": "2 людини. 1,5 години. $295.",
+      "big": "<span class=\"v2-film-row\">2 людини.</span> <span class=\"v2-film-row\">1,5 години.</span> <span class=\"v2-film-row\">$295.</span>",
       "p": "Відкриття або закриття дому."
      },
      {
       "id": "report",
       "side": "left",
       "h": "Ви далеко. Але все бачите.",
+      "big": "<span class=\"v2-film-whole\">Ви далеко.</span> <span class=\"v2-film-whole\">Але все бачите.</span>",
       "p": ""
      },
      {
       "id": "done",
       "side": "left",
       "h": "Ви повернулись. Дім готовий.",
+      "big": "<span class=\"v2-film-whole\">Ви повернулись.</span> <span class=\"v2-film-whole\">Дім готовий.</span>",
       "p": ""
      }
     ]
@@ -1097,42 +1260,49 @@
       "id": "detail",
       "side": "left",
       "h": "Usted se va. Cerramos la casa.",
+      "big": "<span class=\"v2-film-whole\">Usted se va.</span> <span class=\"v2-film-whole\">Cerramos la casa.</span>",
       "p": ""
      },
      {
       "id": "precise",
       "side": "left",
       "h": "Con lista. Punto por punto.",
+      "big": "<span class=\"v2-film-whole\">Con lista.</span> <span class=\"v2-film-whole\">Punto por punto.</span>",
       "p": ""
      },
      {
       "id": "storm",
       "side": "left",
       "h": "Adentro antes de la tormenta.",
+      "big": "Adentro antes de la tormenta.",
       "p": ""
      },
      {
       "id": "two",
       "side": "left",
       "h": "2 pares de manos. Cada panel.",
+      "big": "<span class=\"v2-film-whole\">2 pares de manos.</span> <span class=\"v2-film-whole\">Cada panel.</span>",
       "p": "Sus paneles y rieles. Desde $249."
      },
      {
       "id": "numbers",
       "side": "left",
       "h": "2 personas. 1.5 horas. $295.",
+      "big": "<span class=\"v2-film-row\">2 personas.</span> <span class=\"v2-film-row\">1.5 horas.</span> <span class=\"v2-film-row\">$295.</span>",
       "p": "Apertura o cierre de su casa."
      },
      {
       "id": "report",
       "side": "left",
       "h": "Está lejos. Lo ve todo.",
+      "big": "<span class=\"v2-film-whole\">Está lejos.</span> <span class=\"v2-film-whole\">Lo ve todo.</span>",
       "p": ""
      },
      {
       "id": "done",
       "side": "left",
       "h": "Vuelve. Su casa está lista.",
+      "big": "<span class=\"v2-film-whole\">Vuelve.</span> Su casa está lista.",
       "p": ""
      }
     ]
