@@ -234,7 +234,7 @@ T = {
         "hero_h": f"Handyman crew in {SITE['base_city']} that shows up and finishes",
         "hero_p": f"Furniture assembly, TV mounting, heavy lifting and small repairs across Southeast Florida: Miami-Dade, Broward and Palm Beach. Flat prices per task. Text us a photo, get a price.",
         "text_btn": "Text us a photo", "call_btn": "Call", "quote_btn": "Get a price",
-        "from": "from", "per_hour": "/hour", "per_job": "per TV", "per_package": "package", "per_visit": "per visit", "per_block": "up to 2 hours",
+        "from": "from", "per_hour": "/hour", "per_job": "per TV", "per_package": "for 1.5 hours", "per_visit": "per visit", "per_block": "up to 2 hours",
         "min": f"{MH}-hour minimum",
         "services_h": "What we do", "more": "Details",
         "how_h": "How it works",
@@ -294,7 +294,7 @@ T = {
         "hero_h": "Мастер на час в Hallandale и Aventura, который приезжает и доделывает",
         "hero_p": f"Сборка мебели, монтаж ТВ, тяжёлое и мелкий ремонт по всей юго-восточной Флориде: Miami-Dade, Broward и Palm Beach. Понятные цены. Пришлите фото — назовём цену. Говорим по-русски.",
         "text_btn": "Прислать фото", "call_btn": "Позвонить", "quote_btn": "Узнать цену",
-        "from": "от", "per_hour": "/час", "per_job": "за ТВ", "per_package": "пакет", "per_visit": "за выезд", "per_block": "до 2 часов",
+        "from": "от", "per_hour": "/час", "per_job": "за ТВ", "per_package": "за 1,5 часа", "per_visit": "за выезд", "per_block": "до 2 часов",
         "min": f"минимум {MH} часа",
         "services_h": "Что делаем", "more": "Подробнее",
         "how_h": "Как это работает",
@@ -1100,7 +1100,7 @@ LANDINGS = {
             "h1": "Your TV on the wall, flat price",
             "calc_h": "Build your price", "calc_p": "Pick what fits. This is the price you pay, set before we come.",
             "size": "TV size", "size_a": "Up to 65 in", "size_b": "66 to 85 in",
-            "wall": "Wall", "wall_a": "Drywall on wood studs", "wall_b": "Concrete, block or metal studs",
+            "wall_tip": ("In a condo?", "Most towers here have concrete or block walls. Pick the second line, it adds ${p}."), "wall": "Wall", "wall_a": "Drywall on wood studs", "wall_b": "Concrete, block or metal studs",
             "mount": "Mount", "mount_a": "Fixed or tilting", "mount_b": "Full-motion arm",
             "extras": "Add to the visit", "soundbar": "Mount a soundbar", "cord": "Cord cover on the wall", "takedown": "Take down the old TV",
             "second": "Second TV in the same visit", "second_note": "$20 off the second one",
@@ -1116,7 +1116,7 @@ LANDINGS = {
             "h1": "Телевизор на стене, цена известна заранее",
             "calc_h": "Соберите свою цену", "calc_p": "Отметьте, что подходит. Это цена, которую вы платите. Она известна до нашего приезда.",
             "size": "Диагональ", "size_a": "До 65 дюймов", "size_b": "От 66 до 85 дюймов",
-            "wall": "Стена", "wall_a": "Гипсокартон на деревянных стойках", "wall_b": "Бетон, блок или металлические стойки",
+            "wall_tip": ("Живёте в кондо?", "В большинстве здешних башен стены из бетона или блока. Выберите вторую строку, это +${p}."), "wall": "Стена", "wall_a": "Гипсокартон на деревянных стойках", "wall_b": "Бетон, блок или металлические стойки",
             "mount": "Кронштейн", "mount_a": "Фиксированный или наклонный", "mount_b": "Поворотный на рычаге",
             "extras": "Добавить к визиту", "soundbar": "Повесить саундбар", "cord": "Кабель-канал по стене", "takedown": "Снять старый телевизор",
             "second": "Второй телевизор в тот же визит", "second_note": "на второй скидка $20",
@@ -1132,7 +1132,7 @@ LANDINGS = {
             "h1": "Телевізор на стіні, ціна відома заздалегідь",
             "calc_h": "Складіть свою ціну", "calc_p": "Позначте, що підходить. Це ціна, яку ви платите. Вона відома до нашого приїзду.",
             "size": "Діагональ", "size_a": "До 65 дюймів", "size_b": "Від 66 до 85 дюймів",
-            "wall": "Стіна", "wall_a": "Гіпсокартон на дерев'яних стійках", "wall_b": "Бетон, блок або металеві стійки",
+            "wall_tip": ("Живете в кондо?", "У більшості тутешніх веж стіни з бетону або блоку. Оберіть другий рядок, це +${p}."), "wall": "Стіна", "wall_a": "Гіпсокартон на дерев'яних стійках", "wall_b": "Бетон, блок або металеві стійки",
             "mount": "Кронштейн", "mount_a": "Фіксований або нахильний", "mount_b": "Поворотний на важелі",
             "extras": "Додати до візиту", "soundbar": "Повісити саундбар", "cord": "Кабель-канал по стіні", "takedown": "Зняти старий телевізор",
             "second": "Другий телевізор у той самий візит", "second_note": "на другий знижка $20",
@@ -1148,7 +1148,7 @@ LANDINGS = {
             "h1": "Su TV en la pared, a precio fijo",
             "calc_h": "Arme su precio", "calc_p": "Marque lo que aplica. Este es el precio que paga, definido antes de que lleguemos.",
             "size": "Tamaño del TV", "size_a": "Hasta 65 pulgadas", "size_b": "De 66 a 85 pulgadas",
-            "wall": "Pared", "wall_a": "Drywall con montantes de madera", "wall_b": "Concreto, bloque o montantes de metal",
+            "wall_tip": ("¿Vive en un condominio?", "La mayoría de las torres de la zona tienen paredes de concreto o bloque. Elija la segunda línea, suma ${p}."), "wall": "Pared", "wall_a": "Drywall con montantes de madera", "wall_b": "Concreto, bloque o montantes de metal",
             "mount": "Soporte", "mount_a": "Fijo o inclinable", "mount_b": "Brazo articulado",
             "extras": "Agregar a la visita", "soundbar": "Montar una barra de sonido", "cord": "Canaleta para cables en la pared", "takedown": "Bajar el TV anterior",
             "second": "Segundo TV en la misma visita", "second_note": "$20 menos en el segundo",
@@ -1199,7 +1199,8 @@ def landing(t, s, c, L):
     x, y, pos = SHOT[s["slug"]]
     if s["slug"] == "tv-mounting":
         fields = (f"<fieldset><legend>{escape(L['size'])}</legend>{radio('size', L['size_a'], P['base'], True, False)}{radio('size', L['size_b'], P['big'], False, False)}</fieldset>"
-                  f"<fieldset><legend>{escape(L['wall'])}</legend>{radio('wall', L['wall_a'], 0, True)}{radio('wall', L['wall_b'], P['hard'])}</fieldset>"
+                  f"<fieldset><legend>{escape(L['wall'])}</legend>{radio('wall', L['wall_a'], 0, True)}{radio('wall', L['wall_b'], P['hard'])}"
+                  f'<p class="hint tip">{icon("home")}<span><b>{escape(L["wall_tip"][0])}</b> {escape(L["wall_tip"][1].replace("{p}", str(P["hard"])))}</span></p></fieldset>'
                   f"<fieldset><legend>{escape(L['mount'])}</legend>{radio('mount', L['mount_a'], 0, True)}{radio('mount', L['mount_b'], P['motion'])}</fieldset>"
                   f"<fieldset><legend>{escape(L['extras'])}</legend>{check(L['soundbar'], P['soundbar'])}{check(L['cord'], P['cord'])}{check(L['takedown'], P['takedown'])}"
                   f'<label class="opt"><input type="checkbox" data-second data-label="{escape(L["second"])}"><span>{escape(L["second"])}</span><b>{escape(L["second_note"])}</b></label></fieldset>')
@@ -1247,6 +1248,53 @@ def landing(t, s, c, L):
 """
 
 
+# Price card on the first screen of a service page that has no price builder. Every number is also in that service's "answer".
+RATE_T = {"en": ("Flat prices", "included", "from "), "ru": ("Цены", "входит", "от "), "uk": ("Ціни", "входить", "від "), "es": ("Precios fijos", "incluido", "desde ")}
+RATES = {
+    "heavy-lifting": {
+        "rows": [(300, {"en": "Two of us, up to 2 hours", "ru": "Вдвоём, до 2 часов", "uk": "Удвох, до 2 годин", "es": "Los dos, hasta 2 horas"}),
+                 (450, {"en": "Up to 3 hours", "ru": "До 3 часов", "uk": "До 3 годин", "es": "Hasta 3 horas"}),
+                 (600, {"en": "Up to 4 hours", "ru": "До 4 часов", "uk": "До 4 годин", "es": "Hasta 4 horas"})],
+        "note": {"en": "You book the truck or container. We load and carry.", "ru": "Трак или контейнер арендуете вы. Мы грузим и носим.",
+                 "uk": "Трак або контейнер орендуєте ви. Ми вантажимо й носимо.", "es": "Usted alquila el camión o el contenedor. Nosotros cargamos y llevamos."},
+    },
+    "small-repairs": {
+        "rows": [(79, {"en": "First small fix", "ru": "Первая мелкая починка", "uk": "Перший дрібний ремонт", "es": "Primer arreglo pequeño"}),
+                 (39, {"en": "Each extra fix", "ru": "Каждая следующая", "uk": "Кожен наступний", "es": "Cada arreglo adicional"}),
+                 (149, {"en": "Drywall patch", "ru": "Заделка гипсокартона", "uk": "Латка гіпсокартону", "es": "Parche de drywall"}),
+                 (149, {"en": "Tub re-caulked", "ru": "Новый герметик у ванны", "uk": "Новий герметик біля ванни", "es": "Sellado nuevo de la tina"})],
+        "note": {"en": f"Visit minimum ${VM}.", "ru": f"Минимальный выезд ${VM}.", "uk": f"Мінімальний виїзд ${VM}.", "es": f"Visita mínima ${VM}."},
+    },
+    "home-setup": {
+        "rows": [("from295", {"en": "Open or close, two of us, 1.5 hours", "ru": "Открыть или закрыть квартиру, вдвоём, 1,5 часа", "uk": "Відкрити або закрити квартиру, удвох, 1,5 години", "es": "Abrir o cerrar la unidad, los dos, 1.5 horas"}),
+                 (None, {"en": "AC filter and smoke-detector batteries changed", "ru": "Замена фильтра кондиционера и батареек датчиков дыма", "uk": "Заміна фільтра кондиціонера та батарейок датчиків диму", "es": "Cambio del filtro del aire y de las pilas de los detectores"}),
+                 (None, {"en": "Photo report", "ru": "Фотоотчёт", "uk": "Фотозвіт", "es": "Informe con fotos"})],
+        "note": {"en": "Extra time is hourly, and we tell you before going over.", "ru": "Дальше почасово, предупредим заранее.",
+                 "uk": "Далі погодинно, попередимо заздалегідь.", "es": "El tiempo extra es por hora y avisamos antes."},
+    },
+}
+
+
+def rate_card(lang, s):
+    r = RATES.get(s["slug"])
+    if not r:
+        return ""
+    title, incl, frm = RATE_T[lang]
+    def val(v):
+        if v is None:
+            return f"<i>{incl}</i>"
+        if isinstance(v, str):
+            return f"<b><small>{frm}</small>${v[4:]}</b>"
+        return f"<b>${v}</b>"
+    for v, _ in r["rows"]:
+        if v is not None:
+            n = v[4:] if isinstance(v, str) else str(v)
+            assert f"${n}" in s[lang]["answer"], (s["slug"], lang, n)
+    rows = "".join(f"<li><span>{escape(lab[lang])}</span>{val(v)}</li>" for v, lab in r["rows"])
+    return (f'<aside class="rate"><h2>{icon(s["icon"])}{escape(title)}</h2><ul>{rows}</ul>'
+            f'<p>{escape(r["note"][lang])}</p></aside>')
+
+
 def service_page(lang, s):
     t = T[lang]
     c = s[lang]
@@ -1267,10 +1315,12 @@ def service_page(lang, s):
     html += f"""<main id="main">
 <section class="hero hero-text"><div class="wrap">
   <a class="back" href="{t['home']}#services">{t['back']}</a>
+  <div class="rate-grid"><div>
   <h1>{escape(c['name'])} · {escape(city)}</h1>
   <p class="lead">{escape(c['answer'])}</p>
   <p class="price big">{price_label(s, t)}</p>
   <div class="cta"><a class="btn btn-accent" href="#quote">{t['quote_btn']}{icon("right")}</a><a class="btn btn-light" href="{sms_href()}" data-ev="sms">{t['text_btn']}</a></div>
+  </div>{rate_card(lang, s)}</div>
 </div></section>
 {sec(t['includes'], f'<ul class="ticks">{do}</ul>' + dont_block)}
 {faq_html(t, c['faq'])}
