@@ -25,7 +25,7 @@
 <meta name="theme-color" content="#f6f2ea">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/v2.css?v=0ea1fc8f">
+<link rel="stylesheet" href="/v2.css?v=8d0c87d0">
 <link rel="stylesheet" href="/film.css?v=df8e9917">
 <script>(function(h){var c=navigator.connection||{},t="deviceMemory" in navigator;var s=c.saveData||/2g$/.test(c.effectiveType||"")||(t&&(navigator.deviceMemory<=2||navigator.hardwareConcurrency<=2));h.classList.add(matchMedia("(prefers-reduced-motion: reduce)").matches?"film-calm":s?"film-ask":"film-on")})(document.documentElement)</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-NLW1N5JJJ5"></script>
@@ -357,116 +357,32 @@ var a=t.querySelector(".v2-film-ask");if(a)a.addEventListener("click",function()
   </div>
 </section>
 
-<div class="v2-flight" aria-hidden="true"><div class="v2-window"><svg class="v2-flyover" viewBox="0 0 500 800" preserveAspectRatio="xMidYMid slice"><use href="#v2-aerial"/></svg><img alt="" width="2720" height="1530" data-reuse="room-clean"></div></div><section id="areas" aria-labelledby="v2-atlas-title">
-  <div class="v2-wrap v2-atlas">
-    <div class="v2-atlas-copy">
-      <div class="v2-atlas-lead">
-        <p class="v2-eyebrow" data-i18n="coast.region">Sureste de Florida</p>
-        <h2 id="v2-atlas-title" data-i18n="coast.title">Dónde trabajamos</h2>
-        <p data-i18n="coast.help">Elige una ciudad en el mapa para añadirla a tu solicitud.</p>
-        <p class="v2-base-key"><i aria-hidden="true"></i><span data-i18n="coast.base">Nuestra base en Hallandale Beach</span></p>
-      </div>
-      <div class="v2-local">
-        <p class="v2-eyebrow" data-i18n="coast.guides">Servicios por ciudad</p>
-        <a href="/es/areas/sunny-isles-beach/" data-ev="area_page" data-i18n="city.sunny-isles-beach">Sunny Isles Beach</a>
-        <a href="/es/areas/bal-harbour/" data-ev="area_page" data-i18n="city.bal-harbour">Bal Harbour</a>
-        <a href="/es/areas/aventura/" data-ev="area_page" data-i18n="city.aventura">Aventura</a>
-        <a href="/es/areas/golden-beach/" data-ev="area_page" data-i18n="city.golden-beach">Golden Beach</a>
-        <a href="/es/areas/hallandale-beach/" data-ev="area_page" data-i18n="city.hallandale-beach">Hallandale Beach</a>
-      </div>
-    </div>
-    <div class="v2-chart">
-      <svg id="v2-aerial" class="v2-atlas-art" viewBox="0 0 500 800" aria-hidden="true" preserveAspectRatio="none">
-        <defs>
-          <linearGradient id="v2-water" x1=".42" y1=".58" x2="1" y2=".72">
-            <stop stop-color="#d2e7db"/><stop offset=".35" stop-color="#a5d6cd"/><stop offset="1" stop-color="#72b2b2"/>
-          </linearGradient>
-          <linearGradient id="v2-marsh">
-            <stop stop-color="#d5dab4" stop-opacity=".54"/><stop offset=".58" stop-color="#f6f2ea" stop-opacity="0"/>
-          </linearGradient>
-          <linearGradient id="v2-land" x1="0" y1=".42" x2="1" y2=".4">
-            <stop stop-color="#dfdbbf"/><stop offset=".4" stop-color="#ece5d9"/><stop offset="1" stop-color="#f6f2ea"/>
-          </linearGradient>
-          <pattern id="v2-roads" width="43" height="54" patternUnits="userSpaceOnUse">
-            <path d="M0 0H43V54H0ZM10 0V54M23 0V54M34 0V32H0M0 17H43M23 43H43M10 40H23" fill="none" stroke="#fffdf3" stroke-width="1.2"/>
-          </pattern>
-          <path id="v2-mainland" d="M-5 -5H294L304 29L300 35L313 60L324 64L320 70L338 89L341 105L348 109L345 124L355 139L351 152L353 169L347 170L351 182L343 191L347 200L338 228L337 239L324 249L325 269L317 276L318 283L312 285L310 295L298 306L303 317L307 318L300 327L301 336L294 340L292 356L289 359L290 372L286 376L288 386L273 391L287 395L284 402L282 413L275 418L282 421L279 428L273 433L271 444L262 442L265 451L253 452L254 467L243 467L258 474L249 483L254 488L243 494L252 506L249 514L240 516L243 529L251 541L246 548L237 549L237 559L227 558L229 566L220 572L223 586L216 589L214 601L207 607L214 615L207 620L211 631L200 639L190 640L186 654L172 658L164 670L153 671L151 682L141 689L146 698L131 710L127 726L111 730L104 747L115 759L108 763L108 776L101 792L79 810H-5Z"/>
-          <clipPath id="v2-shore"><use href="#v2-mainland"/></clipPath>
-          <path id="v2-reef" d="M305 -8Q312 31 330 57M332 64Q379 103 362 177L355 202M354 206Q349 251 329 274L310 316M308 320Q299 387 287 451L283 476M280 483L271 514M269 519Q261 556 258 579L250 606M248 611Q247 629 241 632M226 645L218 681M206 692L184 724M178 733Q164 764 146 773L133 801"/>
-          <path id="v2-islands" d="M301 -5L312 34L325 53L324 56L309 39L296 -5ZM338 73Q375 115 359 181L354 180L359 143L353 113L345 91ZM357 185L342 232L349 218L359 185ZM334 253L318 280L305 312L308 315L337 252ZM304 325L288 414L293 411L309 327ZM286 420L282 451L275 471L281 475L292 420ZM278 484L264 505L266 514L271 513L281 483ZM267 522L260 535L255 559L251 587L247 599L252 604L260 574L264 550L270 520ZM245 611L233 632L239 628L251 613ZM223 650L210 657L215 667L207 678L214 681L220 672L220 663L228 655ZM199 695L189 698L192 703L185 710L191 713L203 699ZM178 724L168 739L170 750L164 752L157 766L164 761L180 735ZM150 769L138 776L127 803L142 792Z"/>
-          <path id="v2-current" d="M310 -36Q362 72 379 124T350 264Q316 333 308 436T279 600Q268 665 211 734T147 849"/>
-          <g id="v2-bathymetry" fill="none" stroke="#fff" stroke-width=".85">
-            <use href="#v2-current"/>
-            <use href="#v2-current" x="7" y="2"/>
-            <use href="#v2-current" x="16" y="-4"/>
-            <use href="#v2-current" x="30" y="-7"/>
-            <use href="#v2-current" x="57" y="-2"/>
-            <use href="#v2-current" x="109" y="10"/>
-            <use href="#v2-current" x="178" y="4"/>
-            <use href="#v2-current" x="264" y="26"/>
-          </g>
-          <g id="v2-ripple" fill="none" stroke="white" stroke-linecap="round" stroke-width="1.5">
-            <path d="M0 0q7 2 15 -1t10 0m7 -2l5 -1M-10 6l9 -1m12 0l5 -1m30 -9l21 -2"/>
-          </g>
-        </defs>
-        <rect width="500" height="800" fill="url(#v2-water)"/>
-        <use href="#v2-bathymetry" opacity=".42"/>
-        <use href="#v2-bathymetry" x="3" y="-3" opacity=".17"/>
-        <g class="v2-tide">
-          <use href="#v2-ripple" x="399" y="156"/><use href="#v2-ripple" x="441" y="183"/>
-          <use href="#v2-ripple" x="361" y="250"/><use href="#v2-ripple" x="466" y="329"/>
-          <use href="#v2-ripple" x="315" y="367"/><use href="#v2-ripple" x="386" y="378"/>
-          <use href="#v2-ripple" x="351" y="535"/><use href="#v2-ripple" x="424" y="557"/>
-          <use href="#v2-ripple" x="255" y="688"/><use href="#v2-ripple" x="334" y="703"/>
-          <use href="#v2-ripple" x="395" y="757"/><use href="#v2-ripple" x="299" y="771"/>
-        </g>
-        <use href="#v2-mainland" fill="url(#v2-land)" stroke="#fffbed" stroke-width="2"/>
-        <g clip-path="url(#v2-shore)">
-          <path fill="#c2c99c" opacity=".23" d="M-10 120Q81 118 79 182L139 211L142 265L119 271L118 295L126 302L121 480L71 484L71 595L33 602L34 710L7 726V800H0Z"/>
-          <path fill="url(#v2-roads)" opacity=".55" d="M185 -10H410V820H21L38 750V696H79L95 622V565H113L114 480H159V451H134V313H165V251H202V185H240V62H200Z"/>
-          <path d="M2 -8H118L138 31L134 49L146 56L135 72L107 82L101 95L85 102L83 114L59 125L48 119L38 125L23 109L32 99L16 103L9 93L17 83L5 68L-5 65Z" fill="#c6dacc" stroke="#f6f2ea" stroke-width="2"/>
-          <g fill="none" stroke="#accfc6" stroke-linejoin="round">
-            <path stroke-width="3" d="M372 140L332 142L320 129H131L102 88M70 210H354M335 227L285 232L248 253L200 252L180 271H31M300 391L257 383H53M285 444H175L165 415H101M258 540L234 527H185L110 457L78 399H-4M252 595L203 585L172 556L143 550L95 517H-4M217 606L165 593L103 587H-2M154 690L72 663L-8 659"/>
-            <path stroke-width="6" d="M322 61L299 58L281 44L275 47L262 39M281 44L282 28M321 300L287 298L265 316H167L140 302H78M314 333L270 335V349L253 364H182M284 409L235 421V435H219M279 485L242 477L208 481L164 493V515H117M229 618L196 612L182 594H148"/>
-          </g>
-        </g>
-        <use href="#v2-reef" stroke="#fffbe8" stroke-width="3" fill="none"/>
-        <use href="#v2-islands" fill="#ede9d7" stroke="#fffbe8" stroke-width="1.8"/>
-        <g stroke="#fffcf2" stroke-width="2.4" stroke-linecap="round" fill="none">
-          <path d="M108 67L255 66L328 60M238 154H321L361 143M157 202H350M139 250H332M135 283L318 285M138 324H304M245 348L298 350M132 356H208L234 367L284 361M161 403L294 404M237 432L282 431M167 474L277 476M222 502L273 494M156 524L267 522M142 539L237 540L264 549M116 596H188L224 586L256 585M214 601L250 597M197 634L218 664M37 693H139M49 733L103 743"/>
-          <path d="M290 -2Q294 33 311 52L330 138V175L315 221L313 248L296 293L278 325L262 450L245 463L238 515L215 555L202 585L203 619L165 634L130 678L96 696L68 747L71 794"/>
-          <path d="M198 -8L257 42L272 80L283 154V203L254 265L254 298L223 331L212 414L233 442L212 467L183 473L179 494L159 518H103L100 623L86 655L41 699L43 823" stroke-width="4"/>
-          <path d="M-7 343H144L153 334H228L259 319H289M-2 619H165L184 601H210M-5 480H96L110 468L170 468" stroke-width="4"/>
-          <path d="M275 -10L289 58L312 107L317 154L299 227L272 281L272 310L242 366L240 425L216 455L218 502L188 559L186 607L133 645L112 682L61 728L64 784L45 819" stroke="#ded1bb" stroke-width="6"/>
-          <path d="M275 -10L289 58L312 107L317 154L299 227L272 281L272 310L242 366L240 425L216 455L218 502L188 559L186 607L133 645L112 682L61 728L64 784L45 819" stroke-width="3.6"/>
-        </g>
-        <use href="#v2-mainland" fill="url(#v2-marsh)"/>
-      </svg>
-      <div class="v2-compass" aria-hidden="true">
-        <span data-i18n="coast.north">N</span>
-        <svg viewBox="0 0 48 54" fill="none" stroke="currentColor">
-          <circle cx="24" cy="27" r="17" stroke-opacity=".6"/>
-          <path d="M1 27H47M24 52V2M24 2L18 34L24 29L30 34Z" stroke-width="1.2"/>
-          <path d="M24 2L18 34L24 29Z" fill="currentColor"/>
-        </svg>
-      </div>
-      <span class="v2-ocean" aria-hidden="true" data-i18n="coast.ocean">Océano Atlántico</span>
-      <a style="--x:63%;--y:6.5%" data-city="Jupiter" href="#quote" data-ev="map_city" data-i18n="city.jupiter">Jupiter</a>
-      <a style="--x:72.8%;--y:17.5%" data-city="Palm Beach" href="#quote" data-ev="map_city" data-i18n="city.palm-beach">Palm Beach</a>
-      <a style="--x:68%;--y:27.5%" data-city="Boca Raton" href="#quote" data-ev="map_city" data-i18n="city.boca-raton">Boca Raton</a>
-      <a style="--x:61%;--y:35.6%" data-city="Fort Lauderdale" href="#quote" data-ev="map_city" data-i18n="city.fort-lauderdale">Fort Lauderdale</a>
-      <a style="--x:55.2%;--y:43.5%" data-city="Hollywood" href="#quote" data-ev="map_city" data-i18n="city.hollywood">Hollywood</a>
-      <a style="--x:53.4%;--y:50.3%" class="v2-crew-base" data-city="Hallandale Beach" href="#quote" data-ev="map_city" data-i18n="city.hallandale-beach">Hallandale Beach</a>
-      <a style="--x:58%;--y:53.7%" class="v2-city-east" data-city="Golden Beach" href="#quote" data-ev="map_city" data-i18n="city.golden-beach">Golden Beach</a>
-      <a style="--x:49%;--y:57.2%" data-city="Aventura" href="#quote" data-ev="map_city" data-i18n="city.aventura">Aventura</a>
-      <a style="--x:55.8%;--y:61.5%" class="v2-city-east" data-city="Sunny Isles Beach" href="#quote" data-ev="map_city" data-i18n="city.sunny-isles-beach">Sunny Isles Beach</a>
-      <a style="--x:51.2%;--y:65.6%" data-city="Bal Harbour" href="#quote" data-ev="map_city" data-i18n="city.bal-harbour">Bal Harbour</a>
-      <a style="--x:51%;--y:73.5%" class="v2-city-east" data-city="Miami Beach" href="#quote" data-ev="map_city" data-i18n="city.miami-beach">Miami Beach</a>
-      <a style="--x:40.6%;--y:78%" data-city="Miami" href="#quote" data-ev="map_city" data-i18n="city.miami">Miami</a>
-      <a style="--x:13%;--y:92%" class="v2-city-east" data-city="Homestead" href="#quote" data-ev="map_city" data-i18n="city.homestead">Homestead</a>
-    </div>
+<link rel="stylesheet" href="/coast.css?v=2d5ea193">
+<section id="areas" class="v2-coast" aria-labelledby="v2-coast-title" data-pics="/coast/" data-v="?v=2d5ea193" data-frames="">
+ <div class="v2-coast-track">
+  <div class="v2-coast-side">
+   <div class="v2-coast-head"><p class="v2-eyebrow" data-i18n="coast.region">Sureste de Florida</p><h2 id="v2-coast-title" data-i18n="coast.title">Dónde trabajamos</h2></div>
+   <p class="v2-coast-help" data-i18n="coast.help">Elija una ciudad en el tablero o en la lista. La añadimos a su solicitud.</p>
+   <div class="v2-coast-bar"><p data-line="{city} ya está en su solicitud"></p><a class="v2-coast-go" href="#quote" data-ev="coast_request" data-i18n="coast.request">Ir a la solicitud</a><a class="v2-coast-guide" href="#areas" data-ev="area_page" data-i18n="coast.guide" hidden>Servicios en la ciudad</a></div>
+   <p class="v2-sr" role="status"></p>
+   <div class="v2-coast-panel">
+    <div class="v2-coast-list"><div class="v2-coast-county" data-county="Palm Beach"><h3>Palm Beach</h3><ul><li><a href="#quote" data-city="Jupiter" data-ev="map_city">Jupiter</a></li><li><a href="#quote" data-city="West Palm Beach" data-ev="map_city">West Palm Beach</a></li><li><a href="#quote" data-city="Palm Beach" data-ev="map_city">Palm Beach</a></li><li><a href="/es/areas/boynton-beach/" data-city="Boynton Beach" data-ev="area_page" data-guide>Boynton Beach</a></li><li><a href="/es/areas/delray-beach/" data-city="Delray Beach" data-ev="area_page" data-guide>Delray Beach</a></li><li><a href="/es/areas/highland-beach/" data-city="Highland Beach" data-ev="area_page" data-guide>Highland Beach</a></li><li><a href="/es/areas/boca-raton/" data-city="Boca Raton" data-ev="area_page" data-guide>Boca Raton</a></li></ul></div>
+<div class="v2-coast-county" data-county="Broward"><h3>Broward</h3><ul><li><a href="/es/areas/deerfield-beach/" data-city="Deerfield Beach" data-ev="area_page" data-guide>Deerfield Beach</a></li><li><a href="/es/areas/pompano-beach/" data-city="Pompano Beach" data-ev="area_page" data-guide>Pompano Beach</a></li><li><a href="/es/areas/lauderdale-by-the-sea/" data-city="Lauderdale-by-the-Sea" data-ev="area_page" data-guide>Lauderdale-by-the-Sea</a></li><li><a href="/es/areas/fort-lauderdale/" data-city="Fort Lauderdale" data-ev="area_page" data-guide>Fort Lauderdale</a></li><li><a href="/es/areas/dania-beach/" data-city="Dania Beach" data-ev="area_page" data-guide>Dania Beach</a></li><li><a href="/es/areas/hollywood/" data-city="Hollywood" data-ev="area_page" data-guide>Hollywood</a></li><li><a href="/es/areas/hallandale-beach/" data-city="Hallandale Beach" data-ev="area_page" data-guide class="v2-coast-base" aria-describedby="v2-coast-base">Hallandale Beach</a></li></ul></div>
+<div class="v2-coast-county" data-county="Miami-Dade"><h3>Miami-Dade</h3><ul><li><a href="/es/areas/golden-beach/" data-city="Golden Beach" data-ev="area_page" data-guide>Golden Beach</a></li><li><a href="/es/areas/aventura/" data-city="Aventura" data-ev="area_page" data-guide>Aventura</a></li><li><a href="/es/areas/sunny-isles-beach/" data-city="Sunny Isles Beach" data-ev="area_page" data-guide>Sunny Isles Beach</a></li><li><a href="/es/areas/north-miami-beach/" data-city="North Miami Beach" data-ev="area_page" data-guide>North Miami Beach</a></li><li><a href="/es/areas/bal-harbour/" data-city="Bal Harbour" data-ev="area_page" data-guide>Bal Harbour</a></li><li><a href="/es/areas/bay-harbor-islands/" data-city="Bay Harbor Islands" data-ev="area_page" data-guide>Bay Harbor Islands</a></li><li><a href="/es/areas/surfside/" data-city="Surfside" data-ev="area_page" data-guide>Surfside</a></li><li><a href="/es/areas/miami-beach/" data-city="Miami Beach" data-ev="area_page" data-guide>Miami Beach</a></li><li><a href="/es/areas/miami/" data-city="Miami" data-ev="area_page" data-guide>Miami</a></li><li><a href="#quote" data-city="Homestead" data-ev="map_city">Homestead</a></li></ul></div>
+</div>
+    <div class="v2-coast-foot"><p class="v2-coast-note" id="v2-coast-base"><span data-i18n="coast.base">Nuestra base en Hallandale Beach</span></p><p class="v2-coast-more"><a href="#quote">¿No ve su ciudad? En el formulario están las 57.</a></p></div>
+   </div>
   </div>
+  <div class="v2-coast-hold"><div class="v2-coast-stage">
+   <picture class="v2-coast-pic"><source media="(min-width:840px)" srcset="/coast/rest-wide.webp?v=2d5ea193 1920w, /coast/rest-wide@2x.webp?v=2d5ea193 3840w" sizes="max(100vw, 178vh)"><img src="/coast/rest-tall.webp?v=2d5ea193" alt="Tablero de nogal con la costa del sureste de Florida, de Homestead a Jupiter. Los pines de latón marcan las ciudades de la lista." loading="lazy" decoding="async"></picture>
+   <p class="v2-coast-phrase" data-beat="a" data-i18n="coast.beatA" hidden>Nuestra base: Hallandale Beach</p>
+   <p class="v2-coast-phrase" data-beat="b" data-i18n="coast.beatB" hidden>Tres condados. Una costa.</p>
+   <button class="v2-coast-whole" type="button" data-i18n="coast.whole" hidden>Toda la costa</button>
+  </div></div>
+ </div>
+ <script type="application/json" class="v2-coast-pins">{"wide":{"w":1920,"h":1080,"board":[0.55453,0.05,0.76547,0.95],"end":[[0.71205,0.0947],[0.70924,0.18987],[0.73294,0.21747],[0.72213,0.30884],[0.71943,0.34859],[0.72631,0.37284],[0.71573,0.39426],[0.7097,0.42772],[0.70734,0.46618],[0.71691,0.49377],[0.70375,0.52128],[0.69879,0.56739],[0.69878,0.58179],[0.70541,0.60759],[0.71106,0.61789],[0.70803,0.62165],[0.71021,0.63236],[0.69862,0.63719],[0.71021,0.65703],[0.70711,0.66058],[0.7098,0.66528],[0.70511,0.70205],[0.68634,0.72297],[0.62129,0.89165]]},"tall":{"w":1080,"h":1920,"board":[0.17407,0.06,0.82593,0.94],"end":[[0.66084,0.10371],[0.65216,0.19677],[0.72541,0.22374],[0.69199,0.31309],[0.68364,0.35196],[0.70493,0.37566],[0.67222,0.39661],[0.65358,0.42932],[0.64629,0.46694],[0.67587,0.49391],[0.63521,0.52081],[0.61986,0.56589],[0.61984,0.57997],[0.64034,0.6052],[0.65778,0.61527],[0.64843,0.61895],[0.65517,0.62942],[0.61935,0.63414],[0.65517,0.65354],[0.64559,0.65702],[0.6539,0.66161],[0.6394,0.69756],[0.5814,0.71801],[0.38037,0.88295]]}}</script>
 </section>
+<script defer src="/coast.js?v=2d5ea193"></script>
 
 <section id="plan">
  <div class="v2-wrap">
@@ -534,7 +450,7 @@ var a=t.querySelector(".v2-film-ask");if(a)a.addEventListener("click",function()
 {
   const boot=document.createElement('script');
   if(location.protocol!=='file:')boot.type='module';
-  boot.fetchPriority='low';boot.src='/v2.js?v=0ea1fc8f';
+  boot.fetchPriority='low';boot.src='/v2.js?v=8d0c87d0';
   document.body.append(boot);
 }
 </script>
