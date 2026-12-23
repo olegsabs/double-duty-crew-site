@@ -224,6 +224,44 @@
   .film-on .v2-film-beats li[data-motion], .film-on .v2-film-beats li[data-motion][data-side="screen"] { --big: 28px; --small: 18px; gap: 6px; }
 }
 
+/* a card above the furniture (data-side="centre" with data-height="high"): at the top of the stage, by the window and
+   not by the picture, so a window of any shape shows it whole, where a part of the picture (data-side="screen") would
+   be cut off by a low wide one. The words stand in one line; the button and the small line stand side by side under
+   them, the pair centred as one. A grid, so that the box of every part is no wider than what it holds and none of
+   them reaches a corner of the stage, where the rooms' switch is. The type goes by the window's height as well as its
+   width: a low wide window leaves little above the furniture. */
+@media (min-aspect-ratio: 5/4) {
+  .film-on .v2-film-beats li[data-motion][data-side="centre"][data-height="high"] {
+    display: grid; grid-template-columns: 1fr auto auto 1fr; justify-items: center; align-items: center; gap: 10px 0;
+    align-self: start; width: auto; max-width: 100%; margin: -10px 0 0;
+    --big: clamp(26px, min(3vw, 5.6vh), 46px); --small: clamp(20px, min(1.6vw, 3vh), 26px); }
+  .film-on .v2-film-beats li[data-motion][data-side="centre"][data-height="high"] > .v2-film-big { grid-column: 1 / -1; }
+  .film-on .v2-film-beats li[data-motion][data-side="centre"][data-height="high"] > :not(.v2-film-big, .v2-film-small) { grid-column: 2; margin-right: 22px; }   /* the button; where a low window hides it, its margin goes with it */
+  .film-on .v2-film-beats li[data-motion][data-side="centre"][data-height="high"] > .v2-film-small { grid-column: 3; }
+  .film-on .v2-film-beats li[data-motion][data-side="centre"][data-height="high"] > .v2-film-big + .v2-film-small { grid-column: 1 / -1; }   /* no button */
+}
+/* a phone on its side: some 78 px of the stage are left above the furniture, and the button is not shown there */
+@media (max-height: 480px) and (min-aspect-ratio: 5/4) {
+  .film-on .v2-film-beats li[data-motion][data-side="centre"][data-height="high"] { gap: 4px 0; margin-top: -20px; }
+}
+/* In an upright window it stands under the picture with every other card, and is the tallest of them: two short
+   sentences, a button and a line. A phone with its bars showing (393x659) leaves 207 px there and an upright tablet
+   (810x1080) 211, so it is set a little closer and takes the window's width, which lets a tablet keep the words in
+   one line. */
+@media (max-aspect-ratio: 5/4) {
+  .film-on .v2-film-beats li[data-motion][data-side="centre"][data-height="high"] { width: 100%; margin-top: -8px; gap: 8px; }
+  .film-on .v2-film-beats li[data-motion][data-side="centre"][data-height="high"] .v2-film-small { line-height: 1.2; }
+}
+
+/* a caption under the furniture (data-side="centre" alone): in one line where the stage is wide enough for it, close to
+   the stage's foot, and no taller than a low window has room for under the furniture */
+@media (min-aspect-ratio: 5/4) {
+  .film-on .v2-film-beats li[data-motion][data-side="centre"]:not([data-height]) { width: auto; max-width: 100%; margin-bottom: calc(var(--film-h) * .04 - var(--pad)); }
+}
+@media (min-aspect-ratio: 5/4) and (min-width: 1000px) {
+  .film-on .v2-film-beats li[data-motion][data-side="centre"]:not([data-height]) { --big: min(calc(var(--col) * .1167), 6vh); }
+}
+
 /* ---------------------------------------------------------------- the site's own additions (not from the film team's player.css) */
 html.film-on { scroll-behavior: auto; }      /* a smooth jump across the track would fetch pictures all the way */
 .v2-film-step { font: 500 12px/1.4 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: .08em; text-transform: uppercase; font-variant-numeric: tabular-nums; }
