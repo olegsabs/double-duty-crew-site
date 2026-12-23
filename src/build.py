@@ -1536,7 +1536,7 @@ def main(out):
         shutil.copy(os.path.join(here, "static", f), os.path.join(out, f))
     shutil.copytree(os.path.join(here, "static", "work"), os.path.join(out, "work"), dirs_exist_ok=True)
     write(out, "/llms.txt", llms_txt())
-    write(out, "/robots.txt", "User-agent: *\nAllow: /\nDisallow: /review/\nDisallow: /ru/review/\nDisallow: /uk/review/\nDisallow: /j/\n\n"
+    write(out, "/robots.txt", "User-agent: *\nAllow: /\nDisallow: /review/\nDisallow: /ru/review/\nDisallow: /uk/review/\nDisallow: /j/\nDisallow: /pay/\n\n"
           + "".join(f"User-agent: {b}\nAllow: /\nDisallow: /j/\n\n" for b in ("GPTBot", "OAI-SearchBot", "ChatGPT-User", "PerplexityBot", "ClaudeBot", "Claude-SearchBot", "Google-Extended", "Applebot-Extended"))
           + f"Sitemap: {SITE['domain']}/sitemap.xml\n")
     today = datetime.date.today().isoformat()
@@ -1558,6 +1558,8 @@ def main(out):
     jobs = os.path.join(here, "jobs")  # sealed crew job cards (src/seal_job.py), unlisted
     if os.path.isdir(jobs):
         shutil.copytree(jobs, os.path.join(out, "j"))
+    os.makedirs(os.path.join(out, "pay"))  # card payment with a tip; talks to worker/src/pay.js
+    shutil.copy(os.path.join(here, "static", "pay.html"), os.path.join(out, "pay", "index.html"))
     write(out, "/404.html", not_found())
     write(out, "/CNAME", "doubledutycrew.com\n")
     write(out, "/.nojekyll", "")
