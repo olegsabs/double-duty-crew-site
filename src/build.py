@@ -1438,7 +1438,7 @@ def privacy_page():
         third.append("the Google Ads tag, to measure our Google ads")
     if SITE["meta_pixel_id"]:
         third.append("the Meta Pixel, to measure our Facebook and Instagram ads")
-    track = ("We use " + " and ".join(third) + ". These services set cookies and receive your IP address and device details."
+    track = ("We use " + ("; ".join(third[:-1]) + "; and " + third[-1] if len(third) > 1 else third[0]) + ". These services set cookies and receive your IP address and device details."
              if third else "This site sets no cookies and runs no advertising trackers.")
     if SITE["cf_web_analytics"]:
         track += (" Cloudflare Web Analytics counts page views and measures how fast pages load for visitors;"
