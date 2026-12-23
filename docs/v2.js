@@ -209,9 +209,9 @@ const locales = {
     "Dormitorio"
   ],
   "kits.nursery": [
-    "Детская",
-    "Дитяча",
-    "Cuarto del bebé"
+    "Детская: сборка",
+    "Дитяча: збирання",
+    "Cuarto del bebé: armado"
   ],
   "kits.use": [
     "В план визита",

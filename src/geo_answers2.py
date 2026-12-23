@@ -333,7 +333,7 @@ ANSWERS2 = [
         "services": ["furniture-assembly", "small-repairs"],
         "en": {
             "q": "Can you anchor furniture and a TV against tip-over and baby-proof a condo?",
-            "a": "Yes. Double Duty Crew anchors furniture or a TV against tip-over for $25 each or 5 for $99, installs a hardware-mounted baby gate for $59 plus $39 for each extra gate, and fits a set of up to 10 cabinet and drawer locks for $79. A nursery package of crib assembly, a dresser with its anchor, one gate and curtains on one window is $349.",
+            "a": "Yes. Double Duty Crew anchors furniture or a TV against tip-over for $25 each or 5 for $99, installs a hardware-mounted baby gate for $59 plus $39 for each extra gate, and fits a set of up to 10 cabinet and drawer locks for $79. The full nursery package (crib assembly, a dresser up to 4 drawers with its anchor, one gate and curtains on one window) is $419.",
             "steps": ["Walk through the rooms and list every dresser, bookcase, wardrobe and TV a child could pull on.",
                       "Send photos of the furniture and of the walls behind it, and the spots where you want gates.",
                       "In concrete condo walls we drill with a hammer drill and set concrete anchors; the straps go to a solid part of the furniture.",
@@ -343,7 +343,7 @@ ANSWERS2 = [
         },
         "ru": {
             "q": "Можете закрепить мебель и телевизор от опрокидывания и обезопасить кондо для ребёнка?",
-            "a": "Да. Double Duty Crew крепит мебель или телевизор от опрокидывания за $25 за предмет или 5 за $99, ставит детские ворота на креплениях за $59 плюс $39 за каждые следующие и устанавливает набор до 10 замков на шкафчики и ящики за $79. Пакет «детская»: сборка кроватки, комод с креплением к стене, одни ворота и шторы на одно окно — $349.",
+            "a": "Да. Double Duty Crew крепит мебель или телевизор от опрокидывания за $25 за предмет или 5 за $99, ставит детские ворота на креплениях за $59 плюс $39 за каждые следующие и устанавливает набор до 10 замков на шкафчики и ящики за $79. Полный пакет для детской: сборка кроватки, комод до 4 ящиков с креплением к стене, одни ворота и шторы на одно окно — $419.",
             "steps": ["Пройдите по комнатам и запишите все комоды, стеллажи, шкафы и телевизоры, за которые может потянуть ребёнок.",
                       "Пришлите фото мебели и стен за ней, а также места, где нужны ворота.",
                       "В бетонных стенах кондо сверлим перфоратором и ставим анкеры по бетону; ремни крепим к прочной части мебели.",
@@ -353,7 +353,7 @@ ANSWERS2 = [
         },
         "uk": {
             "q": "Чи можете закріпити меблі й телевізор від перекидання та убезпечити кондо для дитини?",
-            "a": "Так. Double Duty Crew кріпить меблі чи телевізор від перекидання за $25 за предмет або 5 за $99, ставить дитячі ворота на кріпленнях за $59 плюс $39 за кожні наступні і встановлює набір до 10 замків на шафки й шухляди за $79. Пакет «дитяча»: збирання ліжечка, комод із кріпленням до стіни, одні ворота і штори на одне вікно — $349.",
+            "a": "Так. Double Duty Crew кріпить меблі чи телевізор від перекидання за $25 за предмет або 5 за $99, ставить дитячі ворота на кріпленнях за $59 плюс $39 за кожні наступні і встановлює набір до 10 замків на шафки й шухляди за $79. Повний пакет для дитячої: збирання ліжечка, комод до 4 шухляд із кріпленням до стіни, одні ворота і штори на одне вікно — $419.",
             "steps": ["Пройдіть кімнатами і запишіть усі комоди, стелажі, шафи та телевізори, за які може потягнути дитина.",
                       "Надішліть фото меблів і стін за ними, а також місця, де потрібні ворота.",
                       "У бетонних стінах кондо свердлимо перфоратором і ставимо анкери по бетону; ремені кріпимо до міцної частини меблів.",
@@ -363,7 +363,7 @@ ANSWERS2 = [
         },
         "es": {
             "q": "¿Pueden anclar muebles y un TV contra vuelcos y hacer un condominio seguro para bebés?",
-            "a": "Sí. Double Duty Crew ancla muebles o un TV contra vuelcos por $25 cada uno o 5 por $99, instala una reja de seguridad para bebés atornillada por $59 más $39 por cada reja adicional, y coloca un juego de hasta 10 seguros para gabinetes y cajones por $79. El paquete de cuarto de bebé (armado de cuna, cómoda con su anclaje, una reja y cortinas en una ventana) cuesta $349.",
+            "a": "Sí. Double Duty Crew ancla muebles o un TV contra vuelcos por $25 cada uno o 5 por $99, instala una reja de seguridad para bebés atornillada por $59 más $39 por cada reja adicional, y coloca un juego de hasta 10 seguros para gabinetes y cajones por $79. El paquete completo de cuarto de bebé (armado de cuna, cómoda de hasta 4 cajones con su anclaje, una reja y cortinas en una ventana) cuesta $419.",
             "steps": ["Recorra los cuartos y anote cada cómoda, librero, ropero y TV del que un niño podría jalar.",
                       "Envíe fotos de los muebles y de las paredes detrás, y de los lugares donde quiere las rejas.",
                       "En las paredes de concreto del condominio perforamos con rotomartillo y usamos anclajes para concreto; las correas van a una parte firme del mueble.",
