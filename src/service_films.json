@@ -1,0 +1,1142 @@
+{
+ "tvwall": {
+  "slug": "tv-mounting",
+  "last": 432,
+  "text": {
+   "en": {
+    "cta": "Get my price",
+    "cards": [
+     {
+      "id": "look",
+      "side": "left",
+      "h": "We look before we drill.",
+      "p": "Wood studs here. Concrete or metal studs: different anchors, same care."
+     },
+     {
+      "id": "level",
+      "side": "right",
+      "h": "Level. To the bubble.",
+      "p": "The plate spans two studs. Checked before the first bolt."
+     },
+     {
+      "id": "framing",
+      "side": "right",
+      "h": "Into the framing. Not just drywall.",
+      "p": "Four lag bolts, each one in solid wood."
+     },
+     {
+      "id": "two",
+      "side": "left",
+      "h": "2 pairs of hands. One screen.",
+      "p": "One holds, one levels. Most TVs take under an hour."
+     },
+     {
+      "id": "numbers",
+      "side": "right",
+      "h": "2 studs. 4 bolts. 2 brackets.",
+      "p": "12 months on the mounting."
+     },
+     {
+      "id": "done",
+      "side": "left",
+      "h": "Hung right.",
+      "p": "From $149 on your mount. Cords in a paintable cover on the wall."
+     }
+    ]
+   },
+   "ru": {
+    "cta": "Узнать мою цену",
+    "cards": [
+     {
+      "id": "look",
+      "side": "left",
+      "h": "Смотрим. Потом сверлим.",
+      "p": "Здесь дерево. В бетоне и металле: другой крепёж, та же точность."
+     },
+     {
+      "id": "level",
+      "side": "right",
+      "h": "Ровно. По пузырьку.",
+      "p": "Пластина на двух стойках. Уровень до первого болта."
+     },
+     {
+      "id": "framing",
+      "side": "right",
+      "h": "В каркас. Не в гипсокартон.",
+      "p": "Четыре болта, каждый в сплошное дерево."
+     },
+     {
+      "id": "two",
+      "side": "left",
+      "h": "2 пары рук. Один экран.",
+      "p": "Один держит, второй выставляет. Обычно меньше часа."
+     },
+     {
+      "id": "numbers",
+      "side": "right",
+      "h": "2 стойки. 4 болта. 2 планки.",
+      "p": "Гарантия на монтаж: 12 месяцев."
+     },
+     {
+      "id": "done",
+      "side": "left",
+      "h": "Висит как надо.",
+      "p": "От $149 на вашем кронштейне. Провода в коробе под покраску."
+     }
+    ]
+   },
+   "uk": {
+    "cta": "Дізнатися мою ціну",
+    "cards": [
+     {
+      "id": "look",
+      "side": "left",
+      "h": "Дивимось. Потім свердлимо.",
+      "p": "Тут дерево. У бетоні й металі: інше кріплення, та сама точність."
+     },
+     {
+      "id": "level",
+      "side": "right",
+      "h": "Рівно. По бульбашці.",
+      "p": "Пластина на двох стійках. Рівень до першого болта."
+     },
+     {
+      "id": "framing",
+      "side": "right",
+      "h": "У каркас. Не в гіпсокартон.",
+      "p": "Чотири болти, кожен у суцільне дерево."
+     },
+     {
+      "id": "two",
+      "side": "left",
+      "h": "2 пари рук. Один екран.",
+      "p": "Один тримає, другий вирівнює. Зазвичай менше години."
+     },
+     {
+      "id": "numbers",
+      "side": "right",
+      "h": "2 стійки. 4 болти. 2 планки.",
+      "p": "Гарантія на монтаж: 12 місяців."
+     },
+     {
+      "id": "done",
+      "side": "left",
+      "h": "Висить як слід.",
+      "p": "Від $149 на вашому кронштейні. Дроти в коробі під фарбування."
+     }
+    ]
+   },
+   "es": {
+    "cta": "Ver mi precio",
+    "cards": [
+     {
+      "id": "look",
+      "side": "left",
+      "h": "Miramos antes de perforar.",
+      "p": "Aquí, montantes de madera. En concreto o metal: otro anclaje, mismo cuidado."
+     },
+     {
+      "id": "level",
+      "side": "right",
+      "h": "A nivel. Hasta la burbuja.",
+      "p": "La placa toma dos montantes. Se revisa antes del primer perno."
+     },
+     {
+      "id": "framing",
+      "side": "right",
+      "h": "Al montante. No al yeso.",
+      "p": "Cuatro pernos, cada uno en madera maciza."
+     },
+     {
+      "id": "two",
+      "side": "left",
+      "h": "2 pares de manos. Una pantalla.",
+      "p": "Uno sostiene, el otro nivela. Casi siempre en menos de una hora."
+     },
+     {
+      "id": "numbers",
+      "side": "right",
+      "h": "2 montantes. 4 pernos. 2 brazos.",
+      "p": "12 meses de garantía en la instalación."
+     },
+     {
+      "id": "done",
+      "side": "left",
+      "h": "Bien colgado.",
+      "p": "Desde $149 con su soporte. Cables en canaleta pintable."
+     }
+    ]
+   }
+  }
+ },
+ "home": {
+  "slug": "setup-day",
+  "last": 600,
+  "text": {
+   "en": {
+    "cta": "Plan my Setup Day",
+    "cards": [
+     {
+      "id": "care",
+      "side": "left",
+      "h": "First, we protect the floor.",
+      "p": "Then the first box. Setup Day by Double Duty Crew."
+     },
+     {
+      "id": "living",
+      "side": "left",
+      "h": "Built. Hung. Leveled.",
+      "p": "Living room: the console goes together, the TV goes on the wall."
+     },
+     {
+      "id": "bed",
+      "side": "left",
+      "h": "Tight where you'll never look.",
+      "p": "Bedroom: the bed built, the curtains up."
+     },
+     {
+      "id": "dining",
+      "side": "left",
+      "h": "2 of us. One day.",
+      "p": "One builds while the other hangs. Up to 8 hours on site."
+     },
+     {
+      "id": "numbers",
+      "side": "left",
+      "h": "3 rooms. 1 day. 0 boxes left.",
+      "p": "Packaging goes out, we vacuum. What fits the day, we confirm before it."
+     },
+     {
+      "id": "price",
+      "side": "left",
+      "h": "One day. One price.",
+      "p": "Half day $790. Full day $1,490. You know it before we start."
+     },
+     {
+      "id": "done",
+      "side": "left",
+      "h": "Your home. Ready to live in.",
+      "p": "We set it up for the first evening of your new life."
+     }
+    ]
+   },
+   "ru": {
+    "cta": "Спланировать Setup Day",
+    "cards": [
+     {
+      "id": "care",
+      "side": "left",
+      "h": "Сначала защищаем пол.",
+      "p": "Потом первая коробка. Setup Day от Double Duty Crew."
+     },
+     {
+      "id": "living",
+      "side": "left",
+      "h": "Собрано. Висит. Ровно.",
+      "p": "Гостиная: консоль собрана, телевизор на стене."
+     },
+     {
+      "id": "bed",
+      "side": "left",
+      "h": "Затянуто и там, где не видно.",
+      "p": "Спальня: кровать собрана, шторы висят."
+     },
+     {
+      "id": "dining",
+      "side": "left",
+      "h": "2 человека. Один день.",
+      "p": "Один собирает, второй вешает. До 8 часов у вас дома."
+     },
+     {
+      "id": "numbers",
+      "side": "left",
+      "h": "3 комнаты. 1 день. 0 коробок.",
+      "p": "Упаковку выносим, пол пылесосим. Объём согласуем заранее."
+     },
+     {
+      "id": "price",
+      "side": "left",
+      "h": "Один день. Одна цена.",
+      "p": "Полдня $790. День $1,490. Сумма известна до начала."
+     },
+     {
+      "id": "done",
+      "side": "left",
+      "h": "Дом готов. Живите.",
+      "p": "Готовим дом к первому вечеру вашей новой жизни."
+     }
+    ]
+   },
+   "uk": {
+    "cta": "Спланувати Setup Day",
+    "cards": [
+     {
+      "id": "care",
+      "side": "left",
+      "h": "Спершу захист підлоги.",
+      "p": "Потім перша коробка. Setup Day від Double Duty Crew."
+     },
+     {
+      "id": "living",
+      "side": "left",
+      "h": "Зібрано. Висить. Рівно.",
+      "p": "Вітальня: консоль зібрано, телевізор на стіні."
+     },
+     {
+      "id": "bed",
+      "side": "left",
+      "h": "Затягнуто й там, де не видно.",
+      "p": "Спальня: ліжко зібране, штори висять."
+     },
+     {
+      "id": "dining",
+      "side": "left",
+      "h": "2 людини. Один день.",
+      "p": "Один збирає, другий вішає. До 8 годин у вас удома."
+     },
+     {
+      "id": "numbers",
+      "side": "left",
+      "h": "3 кімнати. 1 день. 0 коробок.",
+      "p": "Пакування виносимо, пилососимо. Обсяг узгоджуємо заздалегідь."
+     },
+     {
+      "id": "price",
+      "side": "left",
+      "h": "Один день. Одна ціна.",
+      "p": "Пів дня $790. День $1,490. Суму знаєте до початку."
+     },
+     {
+      "id": "done",
+      "side": "left",
+      "h": "Дім готовий. Живіть.",
+      "p": "Готуємо дім до першого вечора вашого нового життя."
+     }
+    ]
+   },
+   "es": {
+    "cta": "Planear mi Setup Day",
+    "cards": [
+     {
+      "id": "care",
+      "side": "left",
+      "h": "Antes, cubrimos el piso.",
+      "p": "Luego, la primera caja. Setup Day de Double Duty Crew."
+     },
+     {
+      "id": "living",
+      "side": "left",
+      "h": "Armado. Colgado. Nivelado.",
+      "p": "Sala: la consola armada, la tele en la pared."
+     },
+     {
+      "id": "bed",
+      "side": "left",
+      "h": "Firme donde nadie mira.",
+      "p": "Dormitorio: la cama armada, las cortinas puestas."
+     },
+     {
+      "id": "dining",
+      "side": "left",
+      "h": "2 personas. Un día.",
+      "p": "Uno arma, el otro cuelga. Hasta 8 horas en su casa."
+     },
+     {
+      "id": "numbers",
+      "side": "left",
+      "h": "3 ambientes. 1 día. 0 cajas.",
+      "p": "Sacamos el empaque y aspiramos. Lo que cabe en el día se confirma antes."
+     },
+     {
+      "id": "price",
+      "side": "left",
+      "h": "Un día. Un precio.",
+      "p": "Medio día $790. Día completo $1,490. Lo sabe antes de empezar."
+     },
+     {
+      "id": "done",
+      "side": "left",
+      "h": "Su casa, lista para vivir.",
+      "p": "La dejamos lista para la primera noche de su nueva vida."
+     }
+    ]
+   }
+  }
+ },
+ "closet": {
+  "slug": "closets",
+  "last": 560,
+  "text": {
+   "en": {
+    "cta": "Check my plan",
+    "cards": [
+     {
+      "id": "measure",
+      "side": "left",
+      "h": "Measure first. Buy second.",
+      "p": "The width of each wall, at three heights. We can measure and check your plan."
+     },
+     {
+      "id": "rail",
+      "side": "left",
+      "h": "It all hangs from one track.",
+      "p": "The track is screwed into the studs. We check your kit before install day."
+     },
+     {
+      "id": "b500",
+      "side": "left",
+      "h": "About $500. Goods only.",
+      "p": "One wall on a rail system: two rods, four shelves."
+     },
+     {
+      "id": "b1500",
+      "side": "left",
+      "h": "About $1,500. Goods only.",
+      "p": "The second wall fills: double hang, drawers, shoe shelves."
+     },
+     {
+      "id": "b4000",
+      "side": "left",
+      "h": "About $4,000. Goods only.",
+      "p": "Three walls: wood-finish fronts, drawers, a shoe wall, accessories."
+     },
+     {
+      "id": "b10000",
+      "side": "left",
+      "h": "$10,000+. Custom territory.",
+      "p": "Island, built-in look, lighting. Custom companies build this. Not our work."
+     },
+     {
+      "id": "done",
+      "side": "left",
+      "h": "Your budget. Your closet.",
+      "p": "Send photos and your plan. We check it, then install, planned as one visit."
+     }
+    ]
+   },
+   "ru": {
+    "cta": "Проверить мой план",
+    "cards": [
+     {
+      "id": "measure",
+      "side": "left",
+      "h": "Сначала замер. Потом покупка.",
+      "p": "Каждая стена на трёх высотах. Можем замерить и проверить ваш план."
+     },
+     {
+      "id": "rail",
+      "side": "left",
+      "h": "Всё висит на одной рейке.",
+      "p": "Рейка прикручена в стойки стены. Комплект проверяем до дня монтажа."
+     },
+     {
+      "id": "b500",
+      "side": "left",
+      "h": "Около $500. Только товар.",
+      "p": "Одна стена на рейках: две штанги, четыре полки."
+     },
+     {
+      "id": "b1500",
+      "side": "left",
+      "h": "Около $1,500. Только товар.",
+      "p": "Вторая стена: штанги в два яруса, ящики, полки для обуви."
+     },
+     {
+      "id": "b4000",
+      "side": "left",
+      "h": "Около $4,000. Только товар.",
+      "p": "Три стены: фасады под дерево, ящики, стена для обуви, аксессуары."
+     },
+     {
+      "id": "b10000",
+      "side": "left",
+      "h": "От $10,000. Уже на заказ.",
+      "p": "Остров, встроенный вид, свет. Это делают фирмы на заказ, не мы."
+     },
+     {
+      "id": "done",
+      "side": "left",
+      "h": "Гардеробная под ваш бюджет.",
+      "p": "Пришлите фото и план. Проверим и смонтируем, планируем один визит."
+     }
+    ]
+   },
+   "uk": {
+    "cta": "Перевірити мій план",
+    "cards": [
+     {
+      "id": "measure",
+      "side": "left",
+      "h": "Спершу замір. Потім покупка.",
+      "p": "Кожна стіна на трьох висотах. Можемо заміряти й перевірити ваш план."
+     },
+     {
+      "id": "rail",
+      "side": "left",
+      "h": "Усе висить на одній рейці.",
+      "p": "Рейку прикручено в стійки стіни. Комплект перевіряємо до дня монтажу."
+     },
+     {
+      "id": "b500",
+      "side": "left",
+      "h": "Близько $500. Лише товар.",
+      "p": "Одна стіна на рейках: дві штанги, чотири полиці."
+     },
+     {
+      "id": "b1500",
+      "side": "left",
+      "h": "Близько $1,500. Лише товар.",
+      "p": "Друга стіна: штанги у два яруси, шухляди, полиці для взуття."
+     },
+     {
+      "id": "b4000",
+      "side": "left",
+      "h": "Близько $4,000. Лише товар.",
+      "p": "Три стіни: фасади під дерево, шухляди, стіна для взуття, аксесуари."
+     },
+     {
+      "id": "b10000",
+      "side": "left",
+      "h": "Від $10,000. Вже на замовлення.",
+      "p": "Острів, вбудований вигляд, світло. Це роблять фірми на замовлення, не ми."
+     },
+     {
+      "id": "done",
+      "side": "left",
+      "h": "Гардеробна під ваш бюджет.",
+      "p": "Надішліть фото і план. Перевіримо й змонтуємо, плануємо один візит."
+     }
+    ]
+   },
+   "es": {
+    "cta": "Revisar mi plan",
+    "cards": [
+     {
+      "id": "measure",
+      "side": "left",
+      "h": "Primero medir. Luego comprar.",
+      "p": "El ancho de cada pared, a tres alturas. Podemos medir y revisar su plan."
+     },
+     {
+      "id": "rail",
+      "side": "left",
+      "h": "Todo cuelga de un riel.",
+      "p": "El riel va atornillado a los montantes. Revisamos su kit antes de instalar."
+     },
+     {
+      "id": "b500",
+      "side": "left",
+      "h": "Unos $500. Solo productos.",
+      "p": "Una pared con sistema de riel: dos barras, cuatro repisas."
+     },
+     {
+      "id": "b1500",
+      "side": "left",
+      "h": "Unos $1,500. Solo productos.",
+      "p": "La segunda pared: doble barra, cajones, repisas para zapatos."
+     },
+     {
+      "id": "b4000",
+      "side": "left",
+      "h": "Unos $4,000. Solo productos.",
+      "p": "Tres paredes: frentes tipo madera, cajones, pared de zapatos, accesorios."
+     },
+     {
+      "id": "b10000",
+      "side": "left",
+      "h": "Desde $10,000. Ya es a medida.",
+      "p": "Isla, aspecto empotrado, luz. Lo hacen empresas a medida, no nosotros."
+     },
+     {
+      "id": "done",
+      "side": "left",
+      "h": "Su presupuesto. Su clóset.",
+      "p": "Envíe fotos y su plan. Lo revisamos e instalamos, pensado para una visita."
+     }
+    ]
+   }
+  }
+ },
+ "heavy": {
+  "slug": "heavy-lifting",
+  "last": 570,
+  "text": {
+   "en": {
+    "cta": "Get my price",
+    "cards": [
+     {
+      "id": "detail",
+      "side": "left",
+      "h": "Measured first. Lifted once.",
+      "p": "Double Duty Crew. Heavy lifting help in South Florida."
+     },
+     {
+      "id": "precise",
+      "side": "left",
+      "h": "Lifted. Not dragged.",
+      "p": "Both ends at once. Easy on floors and corners."
+     },
+     {
+      "id": "honest",
+      "side": "left",
+      "h": "We're the hands. Not the truck.",
+      "p": "We carry, rearrange and load. The truck is yours to book."
+     },
+     {
+      "id": "two",
+      "side": "left",
+      "h": "2 pairs of hands. In step.",
+      "p": "Sofa and wardrobe trade places. You lift nothing."
+     },
+     {
+      "id": "numbers",
+      "side": "left",
+      "h": "2 people. Up to 2 hours. $300.",
+      "p": "Up to 3 hours $450. Up to 4 hours $600."
+     },
+     {
+      "id": "more",
+      "side": "left",
+      "h": "Old one out. New one in.",
+      "p": "Down to the trash room or the curb. The new one, right into place."
+     },
+     {
+      "id": "done",
+      "side": "left",
+      "h": "Everything in place.",
+      "p": "Send a photo of what goes where. Flat price before we come."
+     }
+    ]
+   },
+   "ru": {
+    "cta": "Узнать мою цену",
+    "cards": [
+     {
+      "id": "detail",
+      "side": "left",
+      "h": "Меряем. Потом несём.",
+      "p": "Double Duty Crew. Тяжёлое поднимем и перенесём. Южная Флорида."
+     },
+     {
+      "id": "precise",
+      "side": "left",
+      "h": "Несём. Не тащим.",
+      "p": "Берём с двух сторон сразу. Бережём пол и углы."
+     },
+     {
+      "id": "honest",
+      "side": "left",
+      "h": "Мы руки. Не грузовик.",
+      "p": "Носим, переставляем, грузим. Машину заказываете вы."
+     },
+     {
+      "id": "two",
+      "side": "left",
+      "h": "2 пары рук. В один шаг.",
+      "p": "Диван и шкаф меняются местами. Вы ничего не поднимаете."
+     },
+     {
+      "id": "numbers",
+      "side": "left",
+      "h": "2 человека. До 2 часов. $300.",
+      "p": "До 3 часов $450. До 4 часов $600."
+     },
+     {
+      "id": "more",
+      "side": "left",
+      "h": "Старое вынесем. Новое занесём.",
+      "p": "К мусорной комнате или к обочине. Новое ставим сразу на место."
+     },
+     {
+      "id": "done",
+      "side": "left",
+      "h": "Всё на местах.",
+      "p": "Пришлите фото: что и куда. Твёрдая цена до приезда."
+     }
+    ]
+   },
+   "uk": {
+    "cta": "Дізнатися мою ціну",
+    "cards": [
+     {
+      "id": "detail",
+      "side": "left",
+      "h": "Спершу міряємо. Потім несемо.",
+      "p": "Double Duty Crew. Важке піднімемо й перенесемо. Південна Флорида."
+     },
+     {
+      "id": "precise",
+      "side": "left",
+      "h": "Несемо. Не тягнемо.",
+      "p": "Беремо з двох боків одразу. Бережемо підлогу й кути."
+     },
+     {
+      "id": "honest",
+      "side": "left",
+      "h": "Ми руки. Не вантажівка.",
+      "p": "Носимо, переставляємо, вантажимо. Машину замовляєте ви."
+     },
+     {
+      "id": "two",
+      "side": "left",
+      "h": "2 пари рук. В один крок.",
+      "p": "Диван і шафа міняються місцями. Ви нічого не піднімаєте."
+     },
+     {
+      "id": "numbers",
+      "side": "left",
+      "h": "2 людини. До 2 годин. $300.",
+      "p": "До 3 годин $450. До 4 годин $600."
+     },
+     {
+      "id": "more",
+      "side": "left",
+      "h": "Старе винесемо. Нове занесемо.",
+      "p": "До сміттєвої кімнати чи узбіччя. Нове ставимо одразу на місце."
+     },
+     {
+      "id": "done",
+      "side": "left",
+      "h": "Усе на місцях.",
+      "p": "Надішліть фото: що й куди. Тверда ціна до приїзду."
+     }
+    ]
+   },
+   "es": {
+    "cta": "Ver mi precio",
+    "cards": [
+     {
+      "id": "detail",
+      "side": "left",
+      "h": "Primero medimos. Luego cargamos.",
+      "p": "Double Duty Crew. Ayuda con lo pesado en el sur de Florida."
+     },
+     {
+      "id": "precise",
+      "side": "left",
+      "h": "Se levanta. No se arrastra.",
+      "p": "De los dos lados a la vez. Cuidamos pisos y esquinas."
+     },
+     {
+      "id": "honest",
+      "side": "left",
+      "h": "Somos las manos. No el camión.",
+      "p": "Cargamos, reacomodamos y subimos al camión. El camión lo renta usted."
+     },
+     {
+      "id": "two",
+      "side": "left",
+      "h": "2 pares de manos. Al mismo paso.",
+      "p": "Sofá y armario cambian de lugar. Usted no levanta nada."
+     },
+     {
+      "id": "numbers",
+      "side": "left",
+      "h": "2 personas. Hasta 2 horas. $300.",
+      "p": "Hasta 3 horas $450. Hasta 4 horas $600."
+     },
+     {
+      "id": "more",
+      "side": "left",
+      "h": "Sale lo viejo. Entra lo nuevo.",
+      "p": "Al cuarto de basura o a la acera. Lo nuevo, directo a su lugar."
+     },
+     {
+      "id": "done",
+      "side": "left",
+      "h": "Todo en su lugar.",
+      "p": "Envíe una foto de qué va dónde. Precio fijo antes de llegar."
+     }
+    ]
+   }
+  }
+ },
+ "repair": {
+  "slug": "small-repairs",
+  "last": 540,
+  "text": {
+   "en": {
+    "cta": "Get my price",
+    "cards": [
+     {
+      "id": "detail",
+      "side": "left",
+      "h": "Small job. Full attention.",
+      "p": "Double Duty Crew. Small home repairs in South Florida."
+     },
+     {
+      "id": "precise",
+      "side": "left",
+      "h": "Layer by layer. Sanded flush.",
+      "p": "A patch has to sit level with the wall around it."
+     },
+     {
+      "id": "hidden",
+      "side": "left",
+      "h": "Good work disappears.",
+      "p": "Touch-up with your paint, over our own patch."
+     },
+     {
+      "id": "two",
+      "side": "left",
+      "h": "2 pros. One call.",
+      "p": "One lifts the door, one sets the hinge."
+     },
+     {
+      "id": "numbers",
+      "side": "left",
+      "h": "3 fixes. 1 visit. 1 total.",
+      "p": "Text the list with photos. One flat total before we come."
+     },
+     {
+      "id": "price",
+      "side": "left",
+      "h": "By the task. Not by the hour.",
+      "p": "Small fix $79, each extra $39. Patch or re-caulk $149."
+     },
+     {
+      "id": "done",
+      "side": "left",
+      "h": "Small things. Done right.",
+      "p": "Send a photo of your list. No electrical or plumbing."
+     }
+    ]
+   },
+   "ru": {
+    "cta": "Узнать мою цену",
+    "cards": [
+     {
+      "id": "detail",
+      "side": "left",
+      "h": "Мелочь? Делаем всерьёз.",
+      "p": "Double Duty Crew. Мелкий ремонт дома в Южной Флориде."
+     },
+     {
+      "id": "precise",
+      "side": "left",
+      "h": "Слой за слоем. Потом вровень.",
+      "p": "Заплатка должна стать одной плоскостью со стеной."
+     },
+     {
+      "id": "hidden",
+      "side": "left",
+      "h": "Хорошую работу не видно.",
+      "p": "Подкрасим вашей краской, по своей же заплатке."
+     },
+     {
+      "id": "two",
+      "side": "left",
+      "h": "2 мастера. Один звонок.",
+      "p": "Один приподнимает дверь, второй ставит петлю."
+     },
+     {
+      "id": "numbers",
+      "side": "left",
+      "h": "3 задачи. 1 визит. 1 сумма.",
+      "p": "Пришлите список и фото. Одна сумма до приезда."
+     },
+     {
+      "id": "price",
+      "side": "left",
+      "h": "Цена за задачу. Не за час.",
+      "p": "Мелкая починка $79, следующая $39. Заплатка или герметик $149."
+     },
+     {
+      "id": "done",
+      "side": "left",
+      "h": "Мелочи. Как надо.",
+      "p": "Пришлите фото списка. Электрику и сантехнику не берём."
+     }
+    ]
+   },
+   "uk": {
+    "cta": "Дізнатися мою ціну",
+    "cards": [
+     {
+      "id": "detail",
+      "side": "left",
+      "h": "Дрібне. Але всерйоз.",
+      "p": "Double Duty Crew. Дрібний ремонт оселі в Південній Флориді."
+     },
+     {
+      "id": "precise",
+      "side": "left",
+      "h": "Шар за шаром. Потім урівень.",
+      "p": "Латка має стати однією площиною зі стіною."
+     },
+     {
+      "id": "hidden",
+      "side": "left",
+      "h": "Добру роботу не видно.",
+      "p": "Підфарбуємо вашою фарбою, по власній латці."
+     },
+     {
+      "id": "two",
+      "side": "left",
+      "h": "2 майстри. Один дзвінок.",
+      "p": "Один піднімає двері, другий ставить завісу."
+     },
+     {
+      "id": "numbers",
+      "side": "left",
+      "h": "3 задачі. 1 візит. 1 сума.",
+      "p": "Надішліть список і фото. Одна сума до приїзду."
+     },
+     {
+      "id": "price",
+      "side": "left",
+      "h": "Ціна за задачу. Не за годину.",
+      "p": "Дрібна лагодка $79, кожна наступна $39. Латка чи герметик $149."
+     },
+     {
+      "id": "done",
+      "side": "left",
+      "h": "Дрібниці. Як слід.",
+      "p": "Надішліть фото списку. Електрику й сантехніку не беремо."
+     }
+    ]
+   },
+   "es": {
+    "cta": "Ver mi precio",
+    "cards": [
+     {
+      "id": "detail",
+      "side": "left",
+      "h": "Trabajo chico. Atención total.",
+      "p": "Double Duty Crew. Reparaciones pequeñas en el sur de Florida."
+     },
+     {
+      "id": "precise",
+      "side": "left",
+      "h": "Capa por capa. Luego, al ras.",
+      "p": "El parche debe quedar parejo con la pared."
+     },
+     {
+      "id": "hidden",
+      "side": "left",
+      "h": "El buen trabajo no se nota.",
+      "p": "Retocamos con su pintura, sobre nuestro propio parche."
+     },
+     {
+      "id": "two",
+      "side": "left",
+      "h": "2 personas. Una llamada.",
+      "p": "Uno levanta la puerta, el otro ajusta la bisagra."
+     },
+     {
+      "id": "numbers",
+      "side": "left",
+      "h": "3 arreglos. 1 visita. 1 total.",
+      "p": "Envíe la lista con fotos. Un solo total antes de llegar."
+     },
+     {
+      "id": "price",
+      "side": "left",
+      "h": "Precio por tarea. No por hora.",
+      "p": "Arreglo pequeño $79, cada extra $39. Parche o sellado $149."
+     },
+     {
+      "id": "done",
+      "side": "left",
+      "h": "Lo pequeño, bien hecho.",
+      "p": "Envíe una foto de su lista. No hacemos electricidad ni plomería."
+     }
+    ]
+   }
+  }
+ },
+ "storm": {
+  "slug": "home-setup",
+  "last": 590,
+  "text": {
+   "en": {
+    "cta": "Get my price",
+    "cards": [
+     {
+      "id": "detail",
+      "side": "left",
+      "h": "You fly out. We close up.",
+      "p": "Double Duty Crew. Snowbird open, close and storm prep."
+     },
+     {
+      "id": "precise",
+      "side": "left",
+      "h": "By the list. Line by line.",
+      "p": "Water off, AC set, fridge and balcony handled."
+     },
+     {
+      "id": "storm",
+      "side": "left",
+      "h": "Inside before the storm.",
+      "p": "Balcony furniture comes in. Windows and doors get checked."
+     },
+     {
+      "id": "two",
+      "side": "left",
+      "h": "2 pairs of hands. Every panel.",
+      "p": "Your storm panels, your existing tracks. From $249."
+     },
+     {
+      "id": "numbers",
+      "side": "left",
+      "h": "2 people. 1.5 hours. $295.",
+      "p": "Opening or closing your home. More time? We tell you first."
+     },
+     {
+      "id": "report",
+      "side": "left",
+      "h": "You're away. You see it all.",
+      "p": "Photos of every step. Anything that needs a specialist, we flag."
+     },
+     {
+      "id": "done",
+      "side": "left",
+      "h": "Back in season. Home's ready.",
+      "p": "Opening: new AC filter, fresh smoke-detector batteries."
+     }
+    ]
+   },
+   "ru": {
+    "cta": "Узнать мою цену",
+    "cards": [
+     {
+      "id": "detail",
+      "side": "left",
+      "h": "Вы улетаете. Мы закрываем.",
+      "p": "Double Duty Crew. Открытие, закрытие и подготовка к шторму."
+     },
+     {
+      "id": "precise",
+      "side": "left",
+      "h": "По списку. До конца.",
+      "p": "Вода, кондиционер, холодильник, балкон: всё по пунктам."
+     },
+     {
+      "id": "storm",
+      "side": "left",
+      "h": "В дом до шторма.",
+      "p": "Мебель с балкона заносим. Окна и двери проверяем."
+     },
+     {
+      "id": "two",
+      "side": "left",
+      "h": "2 пары рук. Каждая панель.",
+      "p": "Ваши штормовые панели, ваши направляющие. От $249."
+     },
+     {
+      "id": "numbers",
+      "side": "left",
+      "h": "2 человека. 1,5 часа. $295.",
+      "p": "Открытие или закрытие дома. Нужно больше? Скажем заранее."
+     },
+     {
+      "id": "report",
+      "side": "left",
+      "h": "Вы далеко. Но всё видите.",
+      "p": "Фото каждого шага. Что нужно показать специалисту, отметим."
+     },
+     {
+      "id": "done",
+      "side": "left",
+      "h": "Вы вернулись. Дом готов.",
+      "p": "Открытие: новый фильтр кондиционера, свежие батарейки в датчиках дыма."
+     }
+    ]
+   },
+   "uk": {
+    "cta": "Дізнатися мою ціну",
+    "cards": [
+     {
+      "id": "detail",
+      "side": "left",
+      "h": "Ви відлітаєте. Ми закриваємо.",
+      "p": "Double Duty Crew. Відкриття, закриття й підготовка до шторму."
+     },
+     {
+      "id": "precise",
+      "side": "left",
+      "h": "За списком. До кінця.",
+      "p": "Вода, кондиціонер, холодильник, балкон: усе за пунктами."
+     },
+     {
+      "id": "storm",
+      "side": "left",
+      "h": "У дім до шторму.",
+      "p": "Меблі з балкона заносимо. Вікна й двері перевіряємо."
+     },
+     {
+      "id": "two",
+      "side": "left",
+      "h": "2 пари рук. Кожна панель.",
+      "p": "Ваші штормові панелі, ваші напрямні. Від $249."
+     },
+     {
+      "id": "numbers",
+      "side": "left",
+      "h": "2 людини. 1,5 години. $295.",
+      "p": "Відкриття або закриття дому. Треба більше? Скажемо заздалегідь."
+     },
+     {
+      "id": "report",
+      "side": "left",
+      "h": "Ви далеко. Але все бачите.",
+      "p": "Фото кожного кроку. Що треба показати фахівцю, позначимо."
+     },
+     {
+      "id": "done",
+      "side": "left",
+      "h": "Ви повернулись. Дім готовий.",
+      "p": "Відкриття: новий фільтр кондиціонера, свіжі батарейки в датчиках диму."
+     }
+    ]
+   },
+   "es": {
+    "cta": "Ver mi precio",
+    "cards": [
+     {
+      "id": "detail",
+      "side": "left",
+      "h": "Usted se va. Cerramos la casa.",
+      "p": "Double Duty Crew. Apertura, cierre y preparación para tormentas."
+     },
+     {
+      "id": "precise",
+      "side": "left",
+      "h": "Con lista. Punto por punto.",
+      "p": "Agua cerrada, aire ajustado, nevera y balcón resueltos."
+     },
+     {
+      "id": "storm",
+      "side": "left",
+      "h": "Adentro antes de la tormenta.",
+      "p": "Los muebles del balcón entran. Revisamos ventanas y puertas."
+     },
+     {
+      "id": "two",
+      "side": "left",
+      "h": "2 pares de manos. Cada panel.",
+      "p": "Sus paneles, en los rieles que ya tiene. Desde $249."
+     },
+     {
+      "id": "numbers",
+      "side": "left",
+      "h": "2 personas. 1.5 horas. $295.",
+      "p": "Apertura o cierre de su casa. ¿Más tiempo? Le avisamos antes."
+     },
+     {
+      "id": "report",
+      "side": "left",
+      "h": "Está lejos. Lo ve todo.",
+      "p": "Fotos de cada paso. Lo que requiere un especialista, lo señalamos."
+     },
+     {
+      "id": "done",
+      "side": "left",
+      "h": "Vuelve. Su casa está lista.",
+      "p": "Apertura: filtro de aire nuevo y pilas nuevas en los detectores de humo."
+     }
+    ]
+   }
+  }
+ }
+}

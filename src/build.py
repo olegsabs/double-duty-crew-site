@@ -919,30 +919,22 @@ FILM_HEAD = """<script>(function(h){var c=navigator.connection||{},t="deviceMemo
 """
 
 
-def film_block(lang):
-    """The scroll film as its own section. Without its script it is a still and a list of seven cards."""
-    f, t = SITE["film"], FILM_T[lang]
-    assert re.fullmatch(r"dd01-[0-9a-f]{8}", f["version"]), "SITE['film']['version'] must name a deployed package"
-    base = f'/film/{f["version"]}/{f["set"]}/'
-    room = base + f["room"] + "/"
-    cards = ""
-    names = ("bolt", "dock", "cam", "cap", "carcass", "legs", "done")      # the home cut's cards, as its meta.json names them
-    assert len(t["cards"]) == len(names)
-    for i, (step, h, p) in enumerate(t["cards"], 1):
-        more = f'<a href="#plan" data-ev="film_cta">{escape(t["cta"])}</a>' if i == len(t["cards"]) else ""
-        cards += f'<li data-card="{names[i - 1]}"><span class="v2-film-step">{i:02d} · {escape(step)}</span><h3>{escape(h)}</h3><p>{escape(p)}</p>{more}</li>'
-    return f"""<section class="v2-film-track" id="film" data-film="{base}" data-room="{f['room']}" data-told="{f['told']}" style="--screens:{f['screens']}" aria-label="{escape(t['label'])}">
-  <a class="v2-film-skip" href="#kits" data-ev="film_skip">{escape(t['skip'])}</a>
+def film_markup(*, base, room, told, screens, label, skip, skip_href, ask, done_alt, cards):
+    """The scroll film as its own section: a still and a list of cards until its script mounts the player.
+    `cards` is the ready <li data-card> list; the player takes each card's frames from the package's meta.json."""
+    r = base + room + "/"
+    return f"""<section class="v2-film-track" id="film" data-film="{base}" data-room="{room}" data-told="{told}" style="--screens:{screens}" aria-label="{escape(label)}">
+  <a class="v2-film-skip" href="{skip_href}" data-ev="film_skip">{escape(skip)}</a>
   <div class="v2-film-stage">
     <div class="v2-film-load"></div>
     <div class="v2-film-pic">
-      <picture class="v2-film-poster"><source media="(orientation: portrait)" srcset="{room}poster-s.webp"><img src="{room}poster-w.webp" alt="" loading="lazy" decoding="async"></picture>
-      <canvas width="1280" height="720" role="img" aria-label="{escape(t['label'])}"></canvas>
+      <picture class="v2-film-poster"><source media="(orientation: portrait)" srcset="{r}poster-s.webp"><img src="{r}poster-w.webp" alt="" loading="lazy" decoding="async"></picture>
+      <canvas width="1280" height="720" role="img" aria-label="{escape(label)}"></canvas>
       <div class="v2-film-melt top"></div><div class="v2-film-melt bottom"></div>
     </div>
-    <picture class="v2-film-done"><source media="(orientation: portrait)" srcset="{room}done-s.webp"><img src="{room}done-w.webp" alt="{escape(t['done_alt'])}" loading="lazy" decoding="async"></picture>
+    <picture class="v2-film-done"><source media="(orientation: portrait)" srcset="{r}done-s.webp"><img src="{r}done-w.webp" alt="{escape(done_alt)}" loading="lazy" decoding="async"></picture>
     <ol class="v2-film-beats">{cards}</ol>
-    <button class="v2-film-ask" type="button">{escape(t['ask'])}</button>
+    <button class="v2-film-ask" type="button">{escape(ask)}</button>
   </div>
 </section>
 <script>(function(){{var t=document.getElementById("film"),h=document.documentElement,done=false;if(!t)return;
@@ -950,6 +942,20 @@ function go(){{if(done)return;done=true;var s=document.createElement("script");s
 if(h.classList.contains("film-on")){{if("IntersectionObserver" in window)new IntersectionObserver(function(e,o){{if(e[0].isIntersecting){{o.disconnect();go()}}}},{{rootMargin:"150% 0px"}}).observe(t);else go()}}
 var a=t.querySelector(".v2-film-ask");if(a)a.addEventListener("click",function(){{h.classList.remove("film-ask");h.classList.add("film-on");go();t.scrollIntoView()}})}})()</script>
 """
+
+
+def film_block(lang):
+    """The home page's film: the DD-01 console, seven cards."""
+    f, t = SITE["film"], FILM_T[lang]
+    assert re.fullmatch(r"dd01-[0-9a-f]{8}", f["version"]), "SITE['film']['version'] must name a deployed package"
+    cards = ""
+    names = ("bolt", "dock", "cam", "cap", "carcass", "legs", "done")      # the home cut's cards, as its meta.json names them
+    assert len(t["cards"]) == len(names)
+    for i, (step, h, p) in enumerate(t["cards"], 1):
+        more = f'<a href="#plan" data-ev="film_cta">{escape(t["cta"])}</a>' if i == len(t["cards"]) else ""
+        cards += f'<li data-card="{names[i - 1]}"><span class="v2-film-step">{i:02d} · {escape(step)}</span><h3>{escape(h)}</h3><p>{escape(p)}</p>{more}</li>'
+    return film_markup(base=f'/film/{f["version"]}/{f["set"]}/', room=f["room"], told=f["told"], screens=f["screens"], label=t["label"],
+                       skip=t["skip"], skip_href="#kits", ask=t["ask"], done_alt=t["done_alt"], cards=cards)
 
 
 # The cities on the coast board, by county, north to south: its pins, its labels and the list beside it are all this table.
@@ -1275,15 +1281,35 @@ SHOT = {"tv-mounting": ("38%", "52%", "center top"), "furniture-assembly": ("62%
 # Scroll scene of a service page: slug -> take name. Empty until that service's frames are deployed.
 # The slot sits between the first screen and the price builder, full width, no padding; nothing above it clips overflow,
 # so a sticky stage inside works. The scene's own markup and player come from the service-scenes work (same film.js as home).
+# slug -> {"take": name in service_films.json and folder inside the version, "version": deployed package under /film/,
+#          "screens": scroll length in screens, "told": cards read aloud, "room": "stage"}. Empty until a package is deployed.
 SERVICE_FILM = {}
+SERVICE_FILM_CARDS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "service_films.json"), encoding="utf-8"))
+FILM_WORD = {"en": "Film", "ru": "Фильм", "uk": "Фільм", "es": "Película"}
 
 # The share image (static/og.png, drawn from src/og/og.html) shows this price: redraw it when the price changes.
 assert TV_P["base"] == 149, "redraw src/static/og.png from src/og/og.html with the new TV price"
 
 
-def service_film(s):
-    take = SERVICE_FILM.get(s["slug"])
-    return f'<section class="film" id="film" data-take="{take}"></section>\n' if take else ""
+def service_film(s, lang):
+    """A service page's own scroll film. The page has no film styles in its head, so they come with the block,
+    and the class that picks film, still or ask-first is set before the section is painted."""
+    f = SERVICE_FILM.get(s["slug"])
+    if not f:
+        return ""
+    assert re.fullmatch(r"[a-z0-9]+-[0-9a-f]{8}", f["version"]), "SERVICE_FILM version must name a deployed package"
+    scene, t = SERVICE_FILM_CARDS[f["take"]], FILM_T[lang]
+    assert scene["slug"] == s["slug"], (f["take"], s["slug"])
+    text = scene["text"][lang]
+    cards, n = "", len(text["cards"])
+    for i, c in enumerate(text["cards"], 1):
+        more = f'<a href="#calc" data-ev="film_cta">{escape(text["cta"])}</a>' if i == n else ""
+        cards += (f'<li data-card="{escape(c["id"])}" data-side="{escape(c["side"])}"><span class="v2-film-step">{i:02d}</span>'
+                  f'<h3>{escape(c["h"])}</h3><p>{escape(c["p"])}</p>{more}</li>')
+    label = f'{FILM_WORD[lang]}: {s[lang]["name"]}'
+    return (f'<link rel="stylesheet" href="/film.css?v={FILM_V}">\n' + FILM_HEAD
+            + film_markup(base=f'/film/{f["version"]}/{f["take"]}/', room=f.get("room", "stage"), told=f.get("told", ""), screens=f["screens"],
+                          label=label, skip=t["skip"], skip_href="#calc", ask=t["ask"], done_alt=text["cards"][-1]["h"], cards=cards))
 
 
 def landing(t, s, c, L):
@@ -1344,7 +1370,7 @@ def landing(t, s, c, L):
   </figure>
   </div>
 </div></section>
-{service_film(s)}{sec(escape(L['calc_h']), calc, escape(L['calc_p']), sid="calc")}
+{service_film(s, t["lang"])}{sec(escape(L['calc_h']), calc, escape(L['calc_p']), sid="calc")}
 {sec(escape(L['photos_h']), f'<div class="work-grid">{figs}</div>', cls="work") if figs else ""}
 {sec(escape(L['steps_h']), f'<ol class="how">{steps}</ol>')}
 <section class="sec alt guarantee"><div class="wrap g-in">{MARK}<div><h2>{escape(L['g_h'])}</h2><p>{escape(L['g_p'])}</p></div></div></section>
