@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Учёт | Double Duty Crew</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f6f2ea">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<!-- No analytics, no outside fonts: the address holds the crew's private key. -->
+<style>
+:root{--ink:#14201f;--sand:#f6f2ea;--line:#d8d0c0;--coral:#b54731;--teal:#2f6f6a;--muted:#465652;color-scheme:light}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--sand);color:var(--ink);font:400 16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:720px;margin:0 auto;padding:16px 16px 56px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+header b{font-size:17px}
+button{font:inherit;color:inherit;background:none;border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 14px;cursor:pointer}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+#lang button{border:0;padding:0 10px;color:var(--muted)}#lang [aria-pressed=true]{color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:5px}
+#state{color:var(--muted);font-size:14px;margin:4px 0 20px}
+#state.bad{background:var(--coral);color:#fff;padding:12px 14px;border-radius:12px;font-size:16px}
+h1{font-size:18px;font-weight:600;margin:0}
+.big{font-size:46px;line-height:1.1;font-weight:650;letter-spacing:-.035em;margin:4px 0 6px;font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}p{margin:0 0 8px}
+h2{font-size:20px;margin:36px 0 10px;letter-spacing:-.015em}
+.row{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-top:1px solid var(--line)}
+.row>:last-child{white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}
+.row.sum{font-weight:700;border-top-color:var(--ink)}
+.row small{display:block;color:var(--muted);font-size:14px;overflow-wrap:anywhere}
+.row>:first-child{min-width:0}
+.off{color:var(--muted)}.off>*{text-decoration:line-through}
+.plus{color:var(--teal);font-weight:600}
+.ask{border-top:1px solid var(--line);padding:10px 0;white-space:pre-line;overflow-wrap:anywhere}
+details{border-top:1px solid var(--line)}summary{cursor:pointer;display:flex;justify-content:space-between;gap:16px;padding:12px 0;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary>:last-child{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600;text-align:right}
+summary>:first-child::before{content:"+";display:inline-block;width:20px;color:var(--muted)}
+details[open]>summary>:first-child::before{content:"−"}
+summary small{font-weight:400;color:var(--muted);display:block}
+details .row{margin-left:20px}
+.two{display:grid;gap:0 32px}@media(min-width:620px){.two{grid-template-columns:1fr 1fr}}
+.two h3{font-size:16px;margin:12px 0 6px}
+</style>
+</head>
+<body>
+<main>
+<header><b>Double Duty Crew</b><div id="lang"><button data-l="ru">RU</button><button data-l="uk">UK</button></div></header>
+<p id="state" role="status">…</p>
+<div id="page"></div>
+</main>
+<script>
+const T = {
+ru: { title: "Учёт бригады", load: "Открываю учёт…", nokey: "Ссылка неполная. Открой её кнопкой из темы «💰 Финансы».", none: "Не открылось. Возьми свежую ссылку в теме «💰 Финансы».", net: "Нет связи. Показываю последнее, что загрузилось.",
+ upd: "Обновлено", stale: "HQ молчит с {t}. Цифры могли устареть.", oleg: "Олег", vova: "Вова", even: "Вы в расчёте",
+ owe: { oleg: "Вова должен Олегу", vova: "Олег должен Вове" }, cash: "Касса бригады", at: "У кого",
+ how: "Откуда эта сумма", share: "Доля прибыли", spent: "Потратил на бригаду", paid_out: "Отдал партнёру", received: "Получил от клиентов", paid_in: "Получил от партнёра", due: "Ему причитается", owes: "Он должен отдать", draw: "Взял на личное, уже внутри расчёта",
+ since: "С {d}: вся работа бригады", income: "От клиентов", tip: "Чаевые", fee: "Лиды", expense: "Расходы", draw1: "На личное", payout: "Расчёт партнёров", profit: "Прибыль",
+ asks: "Без ответа", asksn: "Ответить можно кнопкой в теме «💰 Финансы».", bankq: "Ещё вопросов Олегу по банку: {n}", clear: "Открытых вопросов нет. Каждый доллар объяснён.", from: "ждёт с {d}",
+ unpaid: "Работа сделана, оплаты в учёте нет", ahead: "Впереди", days: "По дням", today: "сегодня, ещё открыт", closed: "закрыт {t}", open: "не закрыт", was: "при закрытии было {m}", nomoney: "Денег не было",
+ off: "Показать отменённые записи", offh: "Скрыть отменённые записи", bank_ok: "Банк Олега прочитан {t}", bank_bad: "Банк Олега не читается с {t}. Сверка идёт только по записям.", bank_no: "Банк ещё не читался.", noprice: "цены нет", week: "Расчёт недели {a}–{b}", keep: "Резерв кассы на лиды", wempty: "Распределять нечего, всё перешло дальше",
+ w: { open: "ждём подтверждения", sent: "отправлено, ждём получателя", partial: "получена часть", disputed: "перевод не дошёл", confirmed: "закрыто", short: "закрыто, остаток перенесён", rolled: "перенесено дальше" },
+ m: { cash: "кэш", zelle: "Zelle", card: "карта", thumbtack: "Thumbtack", apple_cash: "Apple Cash" } },
+uk: { title: "Облік бригади", load: "Відкриваю облік…", nokey: "Посилання неповне. Відкрий його кнопкою з теми «💰 Финансы».", none: "Не відкрилося. Візьми свіже посилання в темі «💰 Финансы».", net: "Немає зв'язку. Показую останнє, що завантажилося.",
+ upd: "Оновлено", stale: "HQ мовчить з {t}. Цифри могли застаріти.", oleg: "Олег", vova: "Вова", even: "Ви в розрахунку",
+ owe: { oleg: "Вова винен Олегу", vova: "Олег винен Вові" }, cash: "Каса бригади", at: "У кого",
+ how: "Звідки ця сума", share: "Частка прибутку", spent: "Витратив на бригаду", paid_out: "Віддав партнеру", received: "Отримав від клієнтів", paid_in: "Отримав від партнера", due: "Йому належить", owes: "Він має віддати", draw: "Взяв на особисте, вже всередині розрахунку",
+ since: "З {d}: уся робота бригади", income: "Від клієнтів", tip: "Чайові", fee: "Ліди", expense: "Витрати", draw1: "На особисте", payout: "Розрахунок партнерів", profit: "Прибуток",
+ asks: "Без відповіді", asksn: "Відповісти можна кнопкою в темі «💰 Финансы».", bankq: "Ще питань Олегу щодо банку: {n}", clear: "Відкритих питань немає. Кожен долар пояснено.", from: "чекає з {d}",
+ unpaid: "Роботу зроблено, оплати в обліку немає", ahead: "Попереду", days: "По днях", today: "сьогодні, ще відкритий", closed: "закрито {t}", open: "не закрито", was: "при закритті було {m}", nomoney: "Грошей не було",
+ off: "Показати скасовані записи", offh: "Сховати скасовані записи", bank_ok: "Банк Олега прочитано {t}", bank_bad: "Банк Олега не читається з {t}. Звірка йде лише за записами.", bank_no: "Банк ще не читався.", noprice: "ціни немає", week: "Розрахунок тижня {a}–{b}", keep: "Резерв каси на ліди", wempty: "Розподіляти нічого, все перейшло далі",
+ w: { open: "чекаємо підтвердження", sent: "відправлено, чекаємо отримувача", partial: "отримано частину", disputed: "переказ не дійшов", confirmed: "закрито", short: "закрито, решту перенесено", rolled: "перенесено далі" },
+ m: { cash: "готівка", zelle: "Zelle", card: "картка", thumbtack: "Thumbtack", apple_cash: "Apple Cash" } } };
+const $ = (id) => document.getElementById(id);
+const [ID, KEY, WHO] = location.hash.slice(1).split(".");
+let lang = WHO === "v" ? "uk" : "ru", data = null, problem = "", showOff = false, box = "";
+const opened = new Set();
+try { lang = localStorage.getItem("ddc-money-lang") || lang; } catch (e) {}
+const t = (k, v = {}) => T[lang][k].replace(/\{(\w)\}/g, (s, n) => v[n]);
+const money = (n) => (n < -0.004 ? "−" : "") + "$" + Math.abs(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const day = (s) => s ? s.slice(8, 10) + "." + s.slice(5, 7) : "";
+const time = (s) => new Date(s).toLocaleString(lang, { timeZone: "America/New_York", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+// every text of the book goes in as text, never as markup
+function el(tag, cls, ...kids) { const e = document.createElement(tag); if (cls) e.className = cls; e.append(...kids.filter((k) => k !== null && k !== undefined && k !== "")); return e; }
+function row(a, b, cls = "", note = "") { return el("div", "row " + cls, el("span", "", a, note ? el("small", "", note) : null), el("span", "", b)); }
+
+function status() {
+  const s = $("state");
+  const old = data && Date.now() - Date.parse(data.updated) > 2 * 3600e3;
+  s.className = old || (problem && !data) ? "bad" : "";
+  s.textContent = !data ? (problem ? t(problem) : t("load")) : old ? t("stale", { t: time(data.updated) }) : t("upd") + " " + time(data.updated) + (problem ? ". " + t(problem) : "");
+}
+function person(p) {
+  const x = data.partners[p], b = el("section", "", el("h3", "", t(p)));
+  for (const [k, sign] of [["share", 1], ["spent", 1], ["paid_out", 1], ["received", -1], ["paid_in", -1]]) if (Math.abs(x[k]) >= 0.005) b.append(row(t(k), (sign < 0 ? "− " : "+ ") + money(x[k])));
+  b.append(row(t(x.owed < -0.004 ? "owes" : "due"), money(Math.abs(x.owed)), "sum"));
+  if (x.draw) b.append(row(t("draw"), money(x.draw), "muted"));
+  return b;
+}
+function op(o) {
+  const out = ["expense", "fee", "draw"].includes(o.kind);
+  const to = o.to || (o.who === "oleg" ? "vova" : "oleg");
+  const who = o.kind === "payout" ? t(o.who) + " → " + (T[lang][to] || to) : t(o.who);
+  const name = t(o.kind === "draw" ? "draw1" : o.kind) + (o.client ? ", " + o.client : "");
+  const sum = o.kind === "payout" ? money(o.amount) : money(out ? -o.amount : o.amount);
+  return row(name, sum, (o.off ? "off" : "") + (["income", "tip"].includes(o.kind) && o.amount > 0 ? " plus-row" : ""), [who, T[lang].m[o.method], o.note].filter(Boolean).join(" · "));
+}
+function draw() {
+  document.documentElement.lang = lang; document.title = t("title") + " | Double Duty Crew";
+  for (const b of $("lang").children) b.setAttribute("aria-pressed", b.dataset.l === lang);
+  status();
+  if (!data) return;
+  const page = el("div"), d = data, up = d.partners.vova.owed - (d.kept || 0), first = WHO === "v" ? ["vova", "oleg"] : ["oleg", "vova"];
+  if (Math.abs(up) < 0.005) page.append(el("p", "big", t("even")));
+  else page.append(el("h1", "", T[lang].owe[up > 0 ? "vova" : "oleg"]), el("p", "big", money(Math.abs(up))));
+  page.append(row(t("cash"), money(d.cash_total), "sum", first.map((p) => t(p) + " " + money(d.cash[p])).join(", ")));
+  if (d.week) {
+    page.append(el("h2", "", t("week", { a: day(d.week.since), b: day(d.week.end) })));
+    if (!d.week.pays.length) page.append(el("p", "", t("wempty")));
+    for (const p of d.week.pays) page.append(row(t(p.who), money(p.take || p.due), "", T[lang].w[p.state]));
+    if (d.week.keep) page.append(row(t("keep"), money(d.week.keep), "muted"));
+  }
+  page.append(el("h2", "", t("asks")));
+  if (!d.questions.length && !d.bank_questions) page.append(el("p", "", t("clear")));
+  for (const q of d.questions) page.append(el("div", "ask", q.text, el("small", "muted", "\n" + t("from", { d: day(q.since) }))));
+  if (d.bank_questions) page.append(el("p", "muted", t("bankq", { n: d.bank_questions })));
+  if (d.questions.length) page.append(el("p", "muted", t("asksn")));
+  if (d.unpaid.length) { page.append(el("h2", "", t("unpaid"))); for (const j of d.unpaid) page.append(row(j.client + ", " + j.service, j.left === null ? t("noprice") : money(j.left), "", day(j.day))); }
+  page.append(el("h2", "", t("how")), el("div", "two", ...first.map(person)));
+  page.append(el("h2", "", t("since", { d: day(d.from) })));
+  for (const [k, s] of [["income", 1], ["tip", 1], ["fee", -1], ["expense", -1]]) page.append(row(t(k), (s < 0 ? "− " : "") + money(d.totals[k])));
+  page.append(row(t("profit"), money(d.totals.net), "sum"));
+  page.append(el("h2", "", t("days")));
+  for (const x of d.days) {
+    const ops = d.ops.filter((o) => o.day === x.day && (showOff || !o.off));
+    const note = [x.closed ? t("closed", { t: time(x.closed) }) : x.day === d.today ? t("today") : t("open"), x.was !== null ? t("was", { m: money(x.was) }) : ""].filter(Boolean).join(", ");
+    const box = el("details", "", el("summary", "", el("span", "", day(x.day), el("small", "", note)), el("span", "", money(x.net))));
+    box.open = opened.has(x.day);
+    box.addEventListener("toggle", () => box.open ? opened.add(x.day) : opened.delete(x.day));
+    if (ops.length) box.append(...ops.map(op)); else box.append(el("p", "muted", t("nomoney")));
+    page.append(box);
+  }
+  if (d.ops.some((o) => o.off)) { const b = el("button", "", t(showOff ? "offh" : "off")); b.style.marginTop = "14px"; b.onclick = () => { showOff = !showOff; draw(); }; page.append(b); }
+  if (d.ahead.length) { page.append(el("h2", "", t("ahead"))); for (const j of d.ahead) page.append(row(j.client + ", " + j.service, j.price === null ? t("noprice") : money(j.price), "", day(j.day))); }
+  const h = d.health;
+  page.append(el("p", "muted", h.bank_at ? t(h.bank_ok ? "bank_ok" : "bank_bad", { t: time(h.bank_at) }) : t("bank_no")));
+  page.lastChild.style.marginTop = "36px";
+  $("page").replaceChildren(page);
+}
+const raw = (s) => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
+async function load() {
+  if (!ID || !KEY) { problem = "nokey"; return draw(); }
+  try {
+    const r = await fetch("/api/money?id=" + encodeURIComponent(ID), { cache: "no-store" });
+    if (r.status === 404) { problem = "none"; return status(); }
+    if (!r.ok) throw new Error("http");
+    const got = (await r.json()).box;
+    problem = "";
+    if (got === box) return status();
+    const b = raw(got);
+    try {
+      const key = await crypto.subtle.importKey("raw", raw(KEY), "AES-GCM", false, ["decrypt"]);
+      data = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: b.slice(0, 12) }, key, b.slice(12))));
+    } catch (e) { problem = "none"; return status(); }
+    box = got;
+    if (!opened.size) opened.add(data.today);
+    draw();
+  } catch (e) { problem = "net"; status(); }
+}
+$("lang").onclick = (e) => { const l = e.target.dataset.l; if (!l) return; lang = l; try { localStorage.setItem("ddc-money-lang", l); } catch (x) {} draw(); };
+draw(); load();
+setInterval(() => { if (!document.hidden) load(); }, 60000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
+</script>
+</body>
+</html>

@@ -214,14 +214,14 @@ const locales = {
     "Cualquier caja, cualquier tienda"
   ],
   "brands.title": [
-    "Собираем то, что вы купили",
-    "Збираємо те, що ви купили",
-    "Armamos lo que usted compró"
+    "От IKEA до Crate & Barrel",
+    "Від IKEA до Crate & Barrel",
+    "De IKEA a Crate & Barrel"
   ],
   "brands.lead": [
-    "Плоская коробка или дизайнерская вещь, с инструкцией или без. Цена зависит от предмета, а не от марки.",
-    "Пласка коробка чи дизайнерська річ, з інструкцією або без. Ціна залежить від предмета, а не від марки.",
-    "Caja plana o pieza de diseño, con manual o sin él. El precio depende del mueble, no de la marca."
+    "Собираем то, что вы заказали: плоская коробка или дизайнерская вещь, с инструкцией или без. Цена зависит от предмета, а не от марки.",
+    "Збираємо те, що ви замовили: пласка коробка чи дизайнерська річ, з інструкцією або без. Ціна залежить від предмета, а не від марки.",
+    "Armamos lo que usted pidió: caja plana o pieza de diseño, con manual o sin él. El precio depende del mueble, no de la marca."
   ],
   "brands.g1": [
     "Дизайнерские магазины",

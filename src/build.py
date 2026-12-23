@@ -1493,22 +1493,37 @@ def service_page(lang, s):
     return html + footer(t)
 
 
+# Nextdoor and Facebook have no link that opens the recommendation form itself, and their apps can land on a search screen.
+REVIEW_HINT = {
+    "en": {"fb": "On Facebook: open our page, tap More, then Reviews, answer \"Do you recommend Double Duty Crew?\" with Yes and write a few words. A regular post on our page does not count as a review.",
+           "nd": "If Nextdoor opens its search, type Double Duty Crew, open our page and tap Recommend."},
+    "ru": {"fb": "В Facebook: откройте нашу страницу, нажмите «Ещё» (More), затем «Отзывы» (Reviews), на вопрос «Do you recommend Double Duty Crew?» ответьте «Да» (Yes) и напишите пару слов. Обычный пост на нашей странице отзывом не считается.",
+           "nd": "Если Nextdoor откроет поиск, введите Double Duty Crew, откройте нашу страницу и нажмите «Рекомендовать» (Recommend)."},
+    "uk": {"fb": "У Facebook: відкрийте нашу сторінку, натисніть «Більше» (More), потім «Відгуки» (Reviews), на запитання «Do you recommend Double Duty Crew?» дайте відповідь «Так» (Yes) і напишіть кілька слів. Звичайний допис на нашій сторінці відгуком не вважається.",
+           "nd": "Якщо Nextdoor відкриє пошук, введіть Double Duty Crew, відкрийте нашу сторінку і натисніть «Рекомендувати» (Recommend)."},
+    "es": {"fb": "En Facebook: abra nuestra página, toque «Más» (More) y luego «Reseñas» (Reviews), responda «Sí» (Yes) a «Do you recommend Double Duty Crew?» y escriba unas palabras. Una publicación normal en nuestra página no cuenta como opinión.",
+           "nd": "Si Nextdoor abre su buscador, escriba Double Duty Crew, abra nuestra página y toque «Recomendar» (Recommend)."},
+}
+
+
 def review_page(lang):
     t = T[lang]
+    hint = REVIEW_HINT[lang]
     path = PREFIX[lang] + "/review/"
     alt = {l: PREFIX[l] + "/review/" for l in LANGS}
     # Hub: every place a client can review us, one tap each. No redirect, the client picks.
     fb = SITE["facebook_url"]
     links = [
-        (SITE["google_review_url"], t["review_google"]),
-        (SITE["thumbtack_review_url"], t["review_tt"]),
-        (fb + ("&" if "?" in fb else "?") + "sk=reviews" if fb else "", t["review_fb"]),
-        (SITE["nextdoor_url"], t["review_nd"]),
+        (SITE["google_review_url"], t["review_google"], ""),
+        (SITE["thumbtack_review_url"], t["review_tt"], ""),
+        (fb + ("&" if "?" in fb else "?") + "sk=reviews" if fb else "", t["review_fb"], hint["fb"]),
+        (SITE["nextdoor_url"], t["review_nd"], hint["nd"]),
     ]
-    links = [(u, label) for u, label in links if u]
+    links = [x for x in links if x[0]]
     btns = "".join(
         f'<a class="btn {"btn-accent" if i == 0 else "btn-light"} btn-wide" href="{escape(u)}" rel="noopener">{label}{icon("right")}</a>'
-        for i, (u, label) in enumerate(links))
+        + (f'<p class="hint">{escape(h)}</p>' if h else "")
+        for i, (u, label, h) in enumerate(links))
     if btns:
         btns = f'<p>{escape(t["review_pick"])}</p>' + btns
     else:
@@ -1904,7 +1919,7 @@ def main(out):
         shutil.copy(os.path.join(_COAST_DIR, f), os.path.join(out, "coast", f))
     shutil.copytree(os.path.join(here, "static", "fonts"), os.path.join(out, "fonts"), dirs_exist_ok=True)
     write(out, "/llms.txt", llms_txt())
-    write(out, "/robots.txt", "User-agent: *\nAllow: /\nDisallow: /review/\nDisallow: /ru/review/\nDisallow: /uk/review/\nDisallow: /j/\nDisallow: /pay/\n\n"
+    write(out, "/robots.txt", "User-agent: *\nAllow: /\nDisallow: /review/\nDisallow: /ru/review/\nDisallow: /uk/review/\nDisallow: /j/\nDisallow: /pay/\nDisallow: /money/\n\n"
           + "".join(f"User-agent: {b}\nAllow: /\nDisallow: /j/\n\n" for b in ("GPTBot", "OAI-SearchBot", "ChatGPT-User", "PerplexityBot", "ClaudeBot", "Claude-SearchBot", "Google-Extended", "Applebot-Extended"))
           + f"Sitemap: {SITE['domain']}/sitemap.xml\n")
     today = datetime.date.today().isoformat()
@@ -1930,6 +1945,8 @@ def main(out):
         shutil.copytree(jobs, os.path.join(out, "j"))
     os.makedirs(os.path.join(out, "pay"))  # card payment with a tip; talks to worker/src/pay.js
     shutil.copy(os.path.join(here, "static", "pay.html"), os.path.join(out, "pay", "index.html"))
+    os.makedirs(os.path.join(out, "money"))  # the crew's sealed money page; worker/src/money.js
+    shutil.copy(os.path.join(here, "static", "money.html"), os.path.join(out, "money", "index.html"))
     write(out, "/404.html", not_found())
     write(out, "/CNAME", "doubledutycrew.com\n")
     write(out, "/.nojekyll", "")
