@@ -1,0 +1,222 @@
+{
+ "wide": {
+  "w": 1920,
+  "h": 1080,
+  "count": 192,
+  "board": [
+   0.55453,
+   0.05,
+   0.76547,
+   0.95
+  ],
+  "end": {
+   "Jupiter": [
+    0.71205,
+    0.0947
+   ],
+   "West Palm Beach": [
+    0.70924,
+    0.18987
+   ],
+   "Palm Beach": [
+    0.73294,
+    0.21747
+   ],
+   "Boynton Beach": [
+    0.72213,
+    0.30884
+   ],
+   "Delray Beach": [
+    0.71943,
+    0.34859
+   ],
+   "Highland Beach": [
+    0.72631,
+    0.37284
+   ],
+   "Boca Raton": [
+    0.71573,
+    0.39426
+   ],
+   "Deerfield Beach": [
+    0.7097,
+    0.42772
+   ],
+   "Pompano Beach": [
+    0.70734,
+    0.46618
+   ],
+   "Lauderdale-by-the-Sea": [
+    0.71691,
+    0.49377
+   ],
+   "Fort Lauderdale": [
+    0.70375,
+    0.52128
+   ],
+   "Dania Beach": [
+    0.69879,
+    0.56739
+   ],
+   "Hollywood": [
+    0.69878,
+    0.58179
+   ],
+   "Hallandale Beach": [
+    0.70541,
+    0.60759
+   ],
+   "Golden Beach": [
+    0.71106,
+    0.61789
+   ],
+   "Aventura": [
+    0.70803,
+    0.62165
+   ],
+   "Sunny Isles Beach": [
+    0.71021,
+    0.63236
+   ],
+   "North Miami Beach": [
+    0.69862,
+    0.63719
+   ],
+   "Bal Harbour": [
+    0.71021,
+    0.65703
+   ],
+   "Bay Harbor Islands": [
+    0.70711,
+    0.66058
+   ],
+   "Surfside": [
+    0.7098,
+    0.66528
+   ],
+   "Miami Beach": [
+    0.70511,
+    0.70205
+   ],
+   "Miami": [
+    0.68634,
+    0.72297
+   ],
+   "Homestead": [
+    0.62129,
+    0.89165
+   ]
+  },
+  "track": {}
+ },
+ "tall": {
+  "w": 1080,
+  "h": 1920,
+  "count": 192,
+  "board": [
+   0.17407,
+   0.06,
+   0.82593,
+   0.94
+  ],
+  "end": {
+   "Jupiter": [
+    0.66084,
+    0.10371
+   ],
+   "West Palm Beach": [
+    0.65216,
+    0.19677
+   ],
+   "Palm Beach": [
+    0.72541,
+    0.22374
+   ],
+   "Boynton Beach": [
+    0.69199,
+    0.31309
+   ],
+   "Delray Beach": [
+    0.68364,
+    0.35196
+   ],
+   "Highland Beach": [
+    0.70493,
+    0.37566
+   ],
+   "Boca Raton": [
+    0.67222,
+    0.39661
+   ],
+   "Deerfield Beach": [
+    0.65358,
+    0.42932
+   ],
+   "Pompano Beach": [
+    0.64629,
+    0.46694
+   ],
+   "Lauderdale-by-the-Sea": [
+    0.67587,
+    0.49391
+   ],
+   "Fort Lauderdale": [
+    0.63521,
+    0.52081
+   ],
+   "Dania Beach": [
+    0.61986,
+    0.56589
+   ],
+   "Hollywood": [
+    0.61984,
+    0.57997
+   ],
+   "Hallandale Beach": [
+    0.64034,
+    0.6052
+   ],
+   "Golden Beach": [
+    0.65778,
+    0.61527
+   ],
+   "Aventura": [
+    0.64843,
+    0.61895
+   ],
+   "Sunny Isles Beach": [
+    0.65517,
+    0.62942
+   ],
+   "North Miami Beach": [
+    0.61935,
+    0.63414
+   ],
+   "Bal Harbour": [
+    0.65517,
+    0.65354
+   ],
+   "Bay Harbor Islands": [
+    0.64559,
+    0.65702
+   ],
+   "Surfside": [
+    0.6539,
+    0.66161
+   ],
+   "Miami Beach": [
+    0.6394,
+    0.69756
+   ],
+   "Miami": [
+    0.5814,
+    0.71801
+   ],
+   "Homestead": [
+    0.38037,
+    0.88295
+   ]
+  },
+  "track": {}
+ }
+}
