@@ -47,7 +47,8 @@ SITE = {
     # "on": False builds the page without it, which is also the rollback. "version" is the package folder, e.g. "dd01-1a2b3c4d".
     "film": {"on": True, "version": "dd01-35e2e4b4", "set": "home", "room": "stage", "screens": 7, "told": "4,5,7"},
     # The coast board, section "Where we work" on the home page. "on": False builds a plain list of the cities instead (the rollback).
-    # "version" names a package of scroll frames; empty means there are none and the board stands still on its last picture.
+    # "version" names the package of scroll frames on the ddc-shore Worker, e.g. "shore-1a2b3c4d" (never in docs/); empty means
+    # there is none: the board stands still on its last picture and takes no scroll of its own.
     "coast": {"on": True, "version": ""},
     "turnstile_sitekey": "0x4AAAAAAG5aL__Bjr9G7gDF",   # public site key; empty keeps the form on the text-message path
     "ga4_id": "G-NLW1N5JJJ5",  # e.g. "G-XXXXXXXXXX"
@@ -1000,6 +1001,31 @@ def coast_pins():
     return {s: {"w": pins[s]["w"], "h": pins[s]["h"], "board": pins[s]["board"], "end": [pins[s]["end"][c] for c in COAST_ALL]} for s in ("wide", "tall")}
 
 
+# Before the first paint, like FILM_HEAD: data-scene gives the section its scroll length, so nothing jumps later. Only for the two
+# windows that have frames of their shape; the same question is asked in coast.js (FITS). Everybody else gets the board at rest.
+COAST_FITS = "(min-width:840px) and (min-height:500px) and (orientation:landscape),(max-width:839px) and (orientation:portrait)"
+COAST_HEAD = """<script>(function(s){var c=navigator.connection||{},m=navigator.deviceMemory;if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&!c.saveData&&!/2g$/.test(c.effectiveType||"")&&!(m&&(m<=2||navigator.hardwareConcurrency<=2))&&matchMedia("%s").matches)s.setAttribute("data-scene","")})(document.getElementById("areas"))</script>
+""" % COAST_FITS
+
+
+def coast_scene():
+    """What the page needs for the scroll scene, or nothing at all while no package is deployed: (attributes of the stage's holder,
+    the script before the first paint, the skip link, the layer the frames are drawn in, the title over the last beat on a phone).
+    The player is the furniture film's (film.js), mounted a second time: the holder is its track, the stage its stage."""
+    version = SITE["coast"]["version"]
+    if not version:
+        return ("",) * 5
+    assert re.fullmatch(r"shore-[0-9a-f]{8}", version), "SITE['coast']['version'] must name a deployed package"
+    base = f"/shore/{version}/"
+    with open(os.path.join(_COAST_DIR, "pins.json"), encoding="utf-8") as f:
+        count = json.load(f)["wide"]["count"]
+    return (f' data-film="/shore/" data-room="{version}" data-count="{count}" data-player="/film.js?v={FILM_V}" data-fits="{COAST_FITS}"', COAST_HEAD,
+            ' <a class="v2-coast-skip" href="#areas" data-i18n="coast.skip">To the list of cities</a>\n',
+            f"""   <div class="v2-coast-film" aria-hidden="true"><picture><source media="(orientation: portrait)" srcset="{base}poster-s.webp"><img src="{base}poster-w.webp" alt="" loading="lazy" decoding="async"></picture><canvas width="16" height="9"></canvas></div>
+""",
+            '   <p class="v2-coast-phrase" data-beat="c" data-i18n="coast.title" aria-hidden="true" hidden>Where we work</p>\n')
+
+
 def coast_block(lang):
     """Where we work: the board and the list of its cities. Without its script it is a picture and a list of links.
     Texts are in English here: home_v2 translates every data-i18n and prefixes the links to the city pages."""
@@ -1023,9 +1049,10 @@ def coast_block(lang):
 <div class="v2-coast-list">{groups}</div>{more}</div></section>
 """
     pic, v = "/coast/", f"?v={COAST_V}"
+    at_hold, head, skip, layer, third = coast_scene()
     return f"""<link rel="stylesheet" href="/coast.css{v}">
-<section id="areas" class="v2-coast" aria-labelledby="v2-coast-title" data-pics="{pic}" data-v="{v}" data-here="{say("coast.here")}" data-show="{say("coast.show")}" data-frames="{SITE["coast"]["version"]}">
- <div class="v2-coast-track">
+<section id="areas" class="v2-coast" aria-labelledby="v2-coast-title" data-pics="{pic}" data-v="{v}" data-here="{say("coast.here")}" data-show="{say("coast.show")}">
+{head}{skip} <div class="v2-coast-track">
   <div class="v2-coast-side">
    <div class="v2-coast-head">{title}</div>
    <p class="v2-coast-help" data-i18n="coast.help">Pick a city on the board or in the list. We add it to your request.</p>
@@ -1036,11 +1063,11 @@ def coast_block(lang):
     <div class="v2-coast-foot">{note}{more}</div>
    </div>
   </div>
-  <div class="v2-coast-hold"><div class="v2-coast-stage">
-   <picture class="v2-coast-pic"><source media="(min-width:840px)" srcset="{pic}rest-wide.webp{v} 1920w, {pic}rest-wide@2x.webp{v} 3840w" sizes="max(100vw, 177.7vh)"><img src="{pic}rest-tall.webp{v}" srcset="{pic}rest-tall.webp{v}, {pic}rest-tall@2x.webp{v} 2x" alt="{say("coast.alt")}" loading="lazy" decoding="async"></picture>
+  <div class="v2-coast-hold"{at_hold}><div class="v2-coast-stage">
+{layer}   <picture class="v2-coast-pic"><source media="(min-width:840px)" srcset="{pic}rest-wide.webp{v} 1920w, {pic}rest-wide@2x.webp{v} 3840w" sizes="max(100vw, 177.7vh)"><img src="{pic}rest-tall.webp{v}" srcset="{pic}rest-tall.webp{v}, {pic}rest-tall@2x.webp{v} 2x" alt="{say("coast.alt")}" loading="lazy" decoding="async"></picture>
    <p class="v2-coast-phrase" data-beat="a" data-i18n="coast.beatA" hidden>Our base: Hallandale Beach</p>
    <p class="v2-coast-phrase" data-beat="b" data-i18n="coast.beatB" hidden>Three counties. One coast.</p>
-   <button class="v2-coast-whole" type="button" data-i18n="coast.whole" hidden>Whole coast</button>
+{third}   <button class="v2-coast-whole" type="button" data-i18n="coast.whole" hidden>Whole coast</button>
   </div></div>
  </div>
  <script type="application/json" class="v2-coast-pins">{json.dumps(coast_pins(), separators=(",", ":"))}</script>

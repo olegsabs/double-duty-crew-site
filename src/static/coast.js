@@ -8,8 +8,8 @@
    plain spans inside an aria-hidden layer and no tab stops: twice 24 more stops would help nobody. On a phone those spans
    are the touch targets; whoever cannot use them has the same 24 cities, 44 px tall, right below the board.
 
-   Later, scroll frames: a player draws into .v2-coast-pic, shows the phrases (.v2-coast-phrase, already in the page) and
-   calls progress(0..1). Below 1 the names and the list are away; at 1 the board is what it is today. */
+   With a package of frames (data-scene on the section, coast_scene in build.py) the way to the board is a scroll scene: the
+   last part of this file. Until its last frame the names and the list are away; there the board is what it is without it. */
 (() => {
 'use strict';
 const root = document.querySelector('.v2-coast');
@@ -56,7 +56,7 @@ stage.insertBefore(over, whole);
 const CLOSER = 2.4;          // the double-size picture has no more to show than this
 const COLUMN = .5;           // right edge of the names, as a share of the board's width
 const BEND = [.53, .612];    // a leader leaves its name level, turns between these two, and comes to its pin level
-let P, B, box, W = 0, H = 0, left = 0;          // left: where the words end and the board may begin
+let P, B, box, full, W = 0, H = 0, left = 0;          // left: where the words end and the board may begin
 
 /* The picture covers the stage. Where that would cut the board, or push it under the list, the picture gives way instead. */
 function base() {
@@ -68,6 +68,8 @@ function base() {
   const w = P.w * k, h = P.h * k;
   const x = clamp((W - w) / 2, left + room - x0 * w, W - room - x1 * w);
   box = { x, y: (H - h) / 2, w, h };
+  const c = Math.max(W / P.w, H / P.h);                     // the moving pictures fill the stage to its edges
+  full = { x: (W - P.w * c) / 2, y: (H - P.h * c) / 2, w: P.w * c, h: P.h * c };
   B = { x: x + x0 * w, y: box.y + y0 * h, w: (x1 - x0) * w, h: (y1 - y0) * h };     // the board in the stage, in px
   cities.forEach((c, i) => { c.bx = (P.end[i][0] - x0) / (x1 - x0); c.by = (P.end[i][1] - y0) / (y1 - y0); });
   if (wide.matches) {      // the words take the room up to the board, and its height
@@ -243,13 +245,207 @@ whole.addEventListener('click', () => {
   if (back) back.focus({ preventScroll: true });
 });
 
+/* ---- the scroll scene ----
+   The player is the furniture film's, film.js, mounted a second time and not changed: it fetches, decodes and draws the frames
+   and eases the playhead. Here: when it starts, the phrases and the travelling names, and the change to the board at rest. */
+const scene = (() => {
+  const hold = $('.v2-coast-hold'), pack = hold.dataset.room;
+  if (!pack || !root.hasAttribute('data-scene')) return null;
+  const LAST = hold.dataset.count - 1, FITS = matchMedia(hold.dataset.fits), from = hold.dataset.film + pack + '/';
+  const REST = [136, 176];                 // the frames over which the picture goes from filling the stage to standing as at rest
+  const BEATS = { a: [-9, 0, 34, 42], b: [50, 58, 124, 134], c: [138, 145, 151, 158] };       // comes, stands, goes, is gone
+  const NAMES = 4, FADE = 4, TRAVEL = 140; // names at once, frames in which one comes and goes, the frame after which none is left
+  const layer = $('.v2-coast-film'), phrases = all('.v2-coast-phrase'), panel = $('.v2-coast-panel'), bar = $('.v2-coast-bar');
+  const reel = make('div', 'v2-coast-names');
+  reel.setAttribute('aria-hidden', 'true');
+  const tags = new Map(cities.map(c => { const el = reel.appendChild(make('span')); el.textContent = c.name; return [c.name, el]; }));
+  stage.insertBefore(reel, phrases[0]);
+  for (const p of phrases) p.hidden = false;
+  const smooth = t => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
+
+  let film = null, asked = false, off = false, resting = null, near = false, ways = null, plan = new Map(), lastY = scrollY;
+  const share = () => { const r = hold.getBoundingClientRect(), rule = getComputedStyle(hold);
+    const screens = +rule.getPropertyValue('--screens'), all = 1 + screens + +rule.getPropertyValue('--hold');
+    return { r, travel: r.height / all * screens }; };
+  /* where the scroll is, as a frame; the player's own eased playhead once it draws */
+  const asks = () => { const { r, travel } = share(); return clamp(-r.top / travel, 0, 1) * LAST; };
+  const drawing = () => stage.classList.contains('v2-film-live');
+  const frame = () => film && drawing() ? film.probe().film : asks();
+
+  function put() {
+    if (off) return;
+    const f = frame(), rest = f > LAST - .5;
+    if (rest !== resting) {
+      resting = rest;
+      root.toggleAttribute('data-moving', !rest);
+      if (!rest && county) { county = ''; closerOff(); }
+      hush();
+    }
+    root.toggleAttribute('data-late', f > LAST / 2);          // before the first frame is here: which of the two stills stands in
+    const t = smooth((f - REST[0]) / (REST[1] - REST[0]));
+    layer.style.cssText = `left:${mix(full.x, box.x, t)}px;top:${mix(full.y, box.y, t)}px;width:${mix(full.w, box.w, t)}px;height:${mix(full.h, box.h, t)}px;--soft:${1 - t}`;
+    layer.toggleAttribute('data-soft', t > 0);
+    for (const p of phrases) {
+      const [a, b, c, d] = BEATS[p.dataset.beat], o = Math.min(clamp((f - a) / (b - a), 0, 1), clamp((d - f) / (d - c), 0, 1));
+      p.style.opacity = o; p.style.visibility = o ? '' : 'hidden';
+    }
+    for (const [name, el] of tags) {
+      const run = plan.get(name)?.find(r => f >= r.a && f <= r.b);
+      const o = run ? Math.min(run.a ? (f - run.a) / FADE : 1, (run.b - f) / FADE, 1) : 0;
+      el.style.opacity = o;
+      const q = o && spot(name, f);
+      if (q) { const g = gap(name, f); el.style.transform = `translate(${run.left ? q.x - g : q.x + g}px,${q.y}px) translate(${run.left ? -100 : 0}%,-50%)`; }
+    }
+  }
+  /* what is away is out of reach too; on a phone the list is not away, it stands below the stage */
+  function hush() { panel.inert = !off && !resting && wide.matches; bar.inert = whole.inert = !off && !resting; }
+
+  /* ---- the names that travel with their pins. track.json: runs [first, last, x, y, x, y ...], every third frame ---- */
+  function way(name, f) {
+    const run = ways[wide.matches ? 'wide' : 'tall'][name]?.find(r => f >= r[0] && f <= r[1]);
+    if (!run) return null;
+    const i = Math.floor((f - run[0]) / 3), a = run[0] + i * 3, b = Math.min(a + 3, run[1]), t = b > a ? (f - a) / (b - a) : 0;
+    const x = run[2 + i * 2], y = run[3 + i * 2];
+    return b > a ? [mix(x, run[4 + i * 2], t), mix(y, run[5 + i * 2], t)] : [x, y];
+  }
+  function spot(name, f) {
+    const q = way(name, f), t = smooth((f - REST[0]) / (REST[1] - REST[0]));
+    return q && { x: mix(full.x, box.x, t) + q[0] / 1e4 * mix(full.w, box.w, t), y: mix(full.y, box.y, t) + q[1] / 1e4 * mix(full.h, box.h, t) };
+  }
+  /* from the middle of a pin to its name: a head is large in the macro and small once the camera has risen; the base's is larger */
+  const gap = (name, f) => { const t = smooth((f - 32) / 54), k = full.w * (wide.matches ? 1 : 1.5);
+    return 7 + k * (name === base0 ? mix(wide.matches ? .054 : .064, .017, t) : mix(.021, .005, t)); };
+  const head = (name, f) => (gap(name, f) - 7) * .9 + 2;
+  const base0 = cities.find(c => c.base).name;
+  /* Who is named when, worked out for all frames at once: so a name does not depend on which way one scrolls, and does not
+     flicker. A name once shown stays while it fits, or until a pin far nearer the middle wants its place; a free place goes to the
+     pin nearest the middle. It fits when it lies in the
+     stage, clear of the phrase, of the other names and of every pin. */
+  function cast() {
+    plan = new Map();
+    if (!ways) return;
+    const room = 12, size = new Map([...tags].map(([n, el]) => [n, [el.offsetWidth, el.offsetHeight]]));
+    const s0 = stage.getBoundingClientRect(), words = phrases.map(p => { const r = document.createRange(); r.selectNodeContents(p); const q = r.getBoundingClientRect();
+      return { x0: q.left - s0.left - 20, y0: q.top - s0.top - 14, x1: q.right - s0.left + 20, y1: q.bottom - s0.top + 14, beat: BEATS[p.dataset.beat] }; });
+    const hits = (a, b) => a.x0 < b.x1 && a.x1 > b.x0 && a.y0 < b.y1 && a.y1 > b.y0;
+    let on = new Map();                      // name -> { a, left }
+    const shut = (name, f) => { const r = on.get(name); on.delete(name); if (f - r.a >= 10) plan.set(name, [...plan.get(name) || [], { ...r, b: f }]); };      // f: the last frame it fits in
+    for (let f = 0; f <= TRAVEL; f++) {
+      const pins = [...tags.keys()].map(n => [n, spot(n, f)]).filter(p => p[1]);
+      const rect = (n, q, left) => { const [w, h] = size.get(n), g = gap(n, f), x0 = left ? q.x - g - w : q.x + g; return { x0, x1: x0 + w, y0: q.y - h / 2, y1: q.y + h / 2 }; };
+      const fits = (n, q, left, taken) => { const r = rect(n, q, left);
+        return r.x0 > room && r.x1 < W - room && r.y0 > room && r.y1 < H - room
+          && !words.some(w => f > w.beat[0] - 2 && f < w.beat[3] + 2 && hits(r, w))
+          && !taken.some(o => hits(r, { x0: o.x0 - 8, x1: o.x1 + 8, y0: o.y0 - 3, y1: o.y1 + 3 }))
+          && !pins.some(([o, p]) => o !== n && p.x > r.x0 - head(o, f) && p.x < r.x1 + head(o, f) && p.y > r.y0 - head(o, f) * .3 && p.y < r.y1 + head(o, f) * .3) && r; };
+      const taken = [];
+      for (const [n, was] of [...on]) { const q = pins.find(p => p[0] === n)?.[1], r = q && fits(n, q, was.left, taken); if (r) taken.push(r); else shut(n, f - 1); }
+      const far = q => Math.hypot(q.x - W / 2, q.y - H / 2);
+      const queue = pins.filter(([n]) => !on.has(n)).map(([n, q]) => [n, q, n === base0 ? -1 : far(q)]).sort((a, b) => a[2] - b[2]);
+      if (on.size === NAMES) {              // full: one that has been read and drifts off makes way for one far nearer the middle
+        const old = pins.filter(([n]) => n !== base0 && on.has(n) && f - on.get(n).a >= 16).map(([n, q]) => [n, far(q)]).sort((a, b) => b[1] - a[1])[0];
+        const next = old && queue.find(([n, q, d]) => d >= 0 && d * 1.6 < old[1] && [false, true].some(left => fits(n, q, left, taken)));
+        if (next) shut(old[0], f);
+      }
+      for (const [n, q] of queue) {
+        if (on.size >= NAMES) break;
+        for (const left of [false, true]) { const r = fits(n, q, left, taken); if (r) { on.set(n, { a: f, left }); taken.push(r); break; } }
+      }
+    }
+    for (const n of [...on.keys()]) shut(n, TRAVEL);
+  }
+
+  /* ---- start and end ---- */
+  const json = async (name, tries = 2) => {
+    for (;;) try { const r = await fetch(from + name); if (!r.ok) throw Error(r.status); return await r.json(); }
+      catch (e) { if (!--tries) throw e; await new Promise(ok => setTimeout(ok, 1200)); }
+  };
+  /* The player finds its parts by these names, and film.css, which dresses its own film by them, must not touch a board that stands still */
+  const dress = on => { stage.classList.toggle('v2-film-stage', on); layer.classList.toggle('v2-film-pic', on); };
+  const player = () => window.ddcFilm || new Promise((ok, no) => { const s = make('script'); s.src = hold.dataset.player; s.onload = ok; s.onerror = no; document.head.append(s); });
+  /* The index is asked for here first: where the player finds none it folds up the page's other film as well (plain() there). */
+  async function start() {
+    if (asked || off) return;
+    asked = true;
+    try {
+      const [, track] = await Promise.all([json('meta.json'), json('track.json').catch(() => null), player()]);
+      if (off) return;
+      ways = track; cast();
+      dress(true);
+      film = window.ddcFilm.mount(hold, { onframe: put, onset: put, onrest: put });
+      put();
+    } catch { quit(); }
+  }
+  const eye = new IntersectionObserver(e => { near = e[e.length - 1].isIntersecting; if (near) turn(); }, { rootMargin: '100% 0px' });
+  /* Frames are fetched for whoever comes from above, or goes back up into the scene. Not for who was brought to the list by a link. */
+  function turn() {
+    if (off) return;
+    const up = scrollY < lastY; lastY = scrollY;
+    if (near && !asked && (asks() < LAST || up)) start();
+    if (film) { const s = film.probe(); if (s.begun && s.store && !s.drawn && s.store.sheetState.every(x => x === 3) && s.sharpOn < 0) { quit(); return; } }
+    if (near) put();
+  }
+  /* No frames, or a window they were not made for: the board stands still. The scroll length goes when nobody is inside it. */
+  function quit(turned) {
+    if (off) return;
+    off = true; asked = false;
+    film?.destroy(); film = null;
+    dress(false);
+    root.removeAttribute('data-moving'); root.removeAttribute('data-late');
+    hush();
+    const fold = () => {
+      if (!off) return;
+      const r = root.getBoundingClientRect(), inside = r.top < -1 && r.bottom > 0;
+      if (inside && !turned) { addEventListener('scroll', fold, { once: true, passive: true }); return; }
+      root.removeAttribute('data-scene');
+      lay();
+      if (inside) hop(stage.getBoundingClientRect().top); else if (r.bottom <= 0) hop(root.getBoundingClientRect().bottom - r.bottom);
+    };
+    fold();
+  }
+  function hop(by) { scrollBy({ top: by, behavior: 'instant' }); }
+  function toRest() { const { r, travel } = share(); hop(r.top + travel + stage.clientHeight * .05); }
+  FITS.addEventListener('change', () => {
+    if (!FITS.matches) { quit(true); return; }
+    if (!off || calm.matches) return;
+    const r = root.getBoundingClientRect(), inside = r.top < innerHeight && r.bottom > 0;
+    off = false; resting = null; root.setAttribute('data-scene', '');
+    lay();
+    if (inside) toRest(); else if (r.bottom <= 0) hop(root.getBoundingClientRect().bottom - r.bottom);
+    turn();
+  });
+  calm.addEventListener('change', () => { if (calm.matches) quit(); });
+  $('.v2-coast-skip').addEventListener('click', e => { e.preventDefault(); if (!off) { toRest(); resting = true; root.removeAttribute('data-moving'); hush(); } all('.v2-coast h3 button, .v2-coast-list h3 button')[0].focus(); });
+
+  /* film_start, film_lite and film_skip are the furniture film's in the statistics. What the player says of this one stays here. */
+  const heard = {};
+  let skipped = 0;
+  addEventListener('ddc:track', e => {
+    const ev = e.detail?.ev, s = film?.probe();
+    if (!s) return;
+    const own = ev === 'film_start' ? s.begun && !heard[ev] : ev === 'film_lite' ? s.lite && !heard[ev] : ev === 'film_skip' && performance.now() - skipped < 50;
+    if (ev === 'film_skip') skipped = performance.now();
+    if (own) { heard[ev] = true; e.stopImmediatePropagation(); }
+  }, true);
+
+  addEventListener('scroll', turn, { passive: true });
+  eye.observe(hold);
+  /* #areas leads to the board at rest (scroll-margin in coast.css). What loads above it later must not push it away again. */
+  let hands = false;
+  for (const type of ['wheel', 'touchstart', 'keydown', 'pointerdown']) addEventListener(type, () => { hands = true; }, { once: true, passive: true });
+  const land = () => { if (!hands && !off && location.hash === '#areas') toRest(); };
+  land(); addEventListener('load', () => setTimeout(land, 60));
+  return { put, lay: () => { cast(); resting = null; put(); }, rest: toRest, get on() { return !off; }, probe: () => ({ film, frame: frame(), resting, plan, near, asked, off }) };
+})();
+/* the scene leaves its last frame: the board goes back to standing whole, at once */
+function closerOff() { root.removeAttribute('data-near'); whole.hidden = true; for (const b of all('h3 button')) b.setAttribute('aria-pressed', 'false'); show(false); }
+
 /* ---- start ---- */
-function lay() { base(); show(false); }
-function progress(p) { root.toggleAttribute('data-moving', p < 1); }
+function lay() { base(); show(false); if (scene?.on) scene.lay(); }
 lay();
 sync();
 if ('ResizeObserver' in window) new ResizeObserver(lay).observe(stage); else addEventListener('resize', lay);
 wide.addEventListener('change', () => { lay(); if (county) sharpen(); });
 document.fonts?.ready.then(() => { for (const c of cities) c.em = 0; lay(); });
-window.ddcCoast = { progress, closer, pins: () => cities.map(c => ({ name: c.name, pin: c.pin, label: c.label })) };
+window.ddcCoast = { closer, scene, pins: () => cities.map(c => ({ name: c.name, pin: c.pin, label: c.label })) };
 })();

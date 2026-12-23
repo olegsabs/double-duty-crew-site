@@ -838,6 +838,11 @@ const locales = {
     "Весь берег",
     "Toda la costa"
   ],
+  "coast.skip": [
+    "К списку городов",
+    "До списку міст",
+    "Ir a la lista de ciudades"
+  ],
   "coast.here": [
     "база",
     "база",
