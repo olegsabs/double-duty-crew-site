@@ -98,11 +98,14 @@ function tip(){
   if(!/^(\d+\.?\d{0,2}|\.\d{1,2})$/.test(s))return null;
   var c=Math.round(parseFloat(s)*100);return c<=data.cap?c:null;
 }
+// Above this price the buttons show percents only (Oleg, 2026-12-23). The chosen tip and the
+// total are always shown in dollars before the client pays.
+var DOLLARS_UP_TO=40000;
 function options(){
   var box=$('opts'),keep=picked();box.textContent='';
-  data.percents.map(function(p,i){return [String(i),p.percent+'%',usd(p.cents)]}).concat([['none',t('none')],['own',t('own')]]).forEach(function(o){
+  data.percents.map(function(p,i){return [String(i),p.percent+'%',data.amount<=DOLLARS_UP_TO?usd(p.cents):'']}).concat([['none',t('none')],['own',t('own')]]).forEach(function(o){
     var l=document.createElement('label'),r=document.createElement('input'),b=document.createElement('b');
-    l.className='opt'+(o[2]?'':' row');r.type='radio';r.name='tip';r.value=o[0];r.checked=o[0]===keep;b.textContent=o[1];
+    l.className='opt'+(/^\d$/.test(o[0])?'':' row');r.type='radio';r.name='tip';r.value=o[0];r.checked=o[0]===keep;b.textContent=o[1];
     l.append(r,b);if(o[2]){var s=document.createElement('span');s.textContent=o[2];l.append(s)}box.append(l);
   });
 }
