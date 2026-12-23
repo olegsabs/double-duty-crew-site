@@ -920,11 +920,12 @@ FILM_HEAD = """<script>(function(h){var c=navigator.connection||{},t="deviceMemo
 """
 
 
-def film_markup(*, base, room, told, screens, label, skip, skip_href, ask, done_alt, cards):
+def film_markup(*, base, room, told, screens, label, skip, skip_href, ask, done_alt, cards, marks=None):
     """The scroll film as its own section: a still and a list of cards until its script mounts the player.
     `cards` is the ready <li data-card> list; the player takes each card's frames from the package's meta.json."""
     r = base + room + "/"
-    return f"""<section class="v2-film-track" id="film" data-film="{base}" data-room="{room}" data-told="{told}" style="--screens:{screens}" aria-label="{escape(label)}">
+    marks = f' data-marks="{escape(json.dumps(marks))}"' if marks else ""      # film frames with a name, for the words that move with it
+    return f"""<section class="v2-film-track" id="film" data-film="{base}" data-room="{room}" data-told="{told}"{marks} style="--screens:{screens}" aria-label="{escape(label)}">
   <a class="v2-film-skip" href="{skip_href}" data-ev="film_skip">{escape(skip)}</a>
   <div class="v2-film-stage">
     <div class="v2-film-load"></div>
@@ -939,16 +940,24 @@ def film_markup(*, base, room, told, screens, label, skip, skip_href, ask, done_
   </div>
 </section>
 <script>(function(){{var t=document.getElementById("film"),h=document.documentElement,done=false;if(!t)return;
-function go(){{if(done)return;done=true;var s=document.createElement("script");s.src="/film.js?v={FILM_V}";s.onload=function(){{window.ddcHomeFilm=ddcFilm.mount(t)}};document.head.appendChild(s)}}
+function go(){{if(done)return;done=true;var s=document.createElement("script");s.src="/film.js?v={FILM_V}";s.onload=function(){{window.ddcHomeFilm=ddcFilm.mount(t)}};s.onerror=function(){{h.classList.remove("film-on")}};document.head.appendChild(s)}}
 if(h.classList.contains("film-on")){{if("IntersectionObserver" in window)new IntersectionObserver(function(e,o){{if(e[0].isIntersecting){{o.disconnect();go()}}}},{{rootMargin:"150% 0px"}}).observe(t);else go()}}
 var a=t.querySelector(".v2-film-ask");if(a)a.addEventListener("click",function(){{h.classList.remove("film-ask");h.classList.add("film-on");go();t.scrollIntoView()}})}})()</script>
 """
+
+
+FILM_HOME = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "film_home.json"), encoding="utf-8"))
+assert all(FILM_HOME[l]["cards"].count('href="#plan" data-ev="film_cta"') == 1 for l in ("en", "ru", "uk", "es"))
 
 
 def film_block(lang):
     """The home page's film: the DD-01 console, seven cards."""
     f, t = SITE["film"], FILM_T[lang]
     assert re.fullmatch(r"dd01-[0-9a-f]{8}", f["version"]), "SITE['film']['version'] must name a deployed package"
+    if f.get("cut") == "home2":      # version two, the console and the TV: cards and marks as the film team handed them over (film/take_player.py)
+        h, t = FILM_HOME, FILM_HOME[lang]
+        return film_markup(base=f'/film/{f["version"]}/{f["set"]}/', room=f["room"], told=h["told"], screens=h["screens"], label=t["label"],
+                           skip=t["skip"], skip_href="#kits", ask=t["ask"], done_alt=t["done_alt"], cards=t["cards"], marks=h["marks"])
     cards = ""
     names = ("bolt", "dock", "cam", "cap", "carcass", "legs", "done")      # the home cut's cards, as its meta.json names them
     assert len(t["cards"]) == len(names)
@@ -1911,7 +1920,7 @@ def main(out):
                 write(out, cs_url(lang, a["slug"], sv), city_service_page(lang, a, sv)); urls.append(cs_url(lang, a["slug"], sv))
     for lang in LANGS:
         write(out, PREFIX[lang] + "/review/", review_page(lang))
-    for f in ("styles.css", "app.js", "track.js", "v2.css", "v2.js", "film.css", "film.js", "coast.css", "coast.js", "favicon.svg", "og.png", "apple-touch-icon.png"):
+    for f in ("styles.css", "app.js", "track.js", "v2.css", "v2.js", "film.css", "film.js", "film-fraunces.woff2", "film-fraunces-OFL.txt", "coast.css", "coast.js", "favicon.svg", "og.png", "apple-touch-icon.png"):
         shutil.copy(os.path.join(here, "static", f), os.path.join(out, f))
     shutil.copytree(os.path.join(here, "static", "work"), os.path.join(out, "work"), dirs_exist_ok=True)
     os.makedirs(os.path.join(out, "coast"))
