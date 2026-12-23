@@ -985,6 +985,8 @@ COAST_V = _h.sha1(b"".join(open(p, "rb").read() for p in [os.path.join(_STATIC, 
 COAST_EN = {
     "coast.alt": "A walnut board with the coast of Southeast Florida, from Homestead to Jupiter. Brass pins mark the cities in the list.",
     "coast.picked": "{city} is in your request",
+    "coast.here": "base",
+    "coast.show": "Show {county} on the board",
     "coast.more": "Don’t see your city? The request form lists all {n}.",
 }
 
@@ -1022,7 +1024,7 @@ def coast_block(lang):
 """
     pic, v = "/coast/", f"?v={COAST_V}"
     return f"""<link rel="stylesheet" href="/coast.css{v}">
-<section id="areas" class="v2-coast" aria-labelledby="v2-coast-title" data-pics="{pic}" data-v="{v}" data-frames="{SITE["coast"]["version"]}">
+<section id="areas" class="v2-coast" aria-labelledby="v2-coast-title" data-pics="{pic}" data-v="{v}" data-here="{say("coast.here")}" data-show="{say("coast.show")}" data-frames="{SITE["coast"]["version"]}">
  <div class="v2-coast-track">
   <div class="v2-coast-side">
    <div class="v2-coast-head">{title}</div>
@@ -1035,7 +1037,7 @@ def coast_block(lang):
    </div>
   </div>
   <div class="v2-coast-hold"><div class="v2-coast-stage">
-   <picture class="v2-coast-pic"><source media="(min-width:840px)" srcset="{pic}rest-wide.webp{v} 1920w, {pic}rest-wide@2x.webp{v} 3840w" sizes="max(100vw, 178vh)"><img src="{pic}rest-tall.webp{v}" alt="{say("coast.alt")}" loading="lazy" decoding="async"></picture>
+   <picture class="v2-coast-pic"><source media="(min-width:840px)" srcset="{pic}rest-wide.webp{v} 1920w, {pic}rest-wide@2x.webp{v} 3840w" sizes="max(100vw, 177.7vh)"><img src="{pic}rest-tall.webp{v}" srcset="{pic}rest-tall.webp{v}, {pic}rest-tall@2x.webp{v} 2x" alt="{say("coast.alt")}" loading="lazy" decoding="async"></picture>
    <p class="v2-coast-phrase" data-beat="a" data-i18n="coast.beatA" hidden>Our base: Hallandale Beach</p>
    <p class="v2-coast-phrase" data-beat="b" data-i18n="coast.beatB" hidden>Three counties. One coast.</p>
    <button class="v2-coast-whole" type="button" data-i18n="coast.whole" hidden>Whole coast</button>

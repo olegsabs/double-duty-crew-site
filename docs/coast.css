@@ -22,19 +22,24 @@
 .v2-coast-pic img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
 .v2-coast-over, .v2-coast-over svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; }
 .v2-coast-over svg { pointer-events: none; }
-.v2-coast-over polyline { fill: none; stroke-linejoin: round; stroke: var(--cream); stroke-opacity: .3; stroke-width: 1; transition: stroke .2s, stroke-opacity .2s; }
-.v2-coast-over polyline[data-hot] { stroke-opacity: .75; }
-.v2-coast-over polyline[aria-current] { stroke: var(--brass); stroke-opacity: 1; }
+.v2-coast-over polyline { fill: none; stroke-linejoin: round; stroke: var(--cream); stroke-opacity: .17; stroke-width: 1; transition: stroke .2s, stroke-opacity .2s; }
+/* one leader is lit at a time to be followed from the name to the pin: the chosen one, and the one under the hand */
+.v2-coast-over polyline[data-hot] { stroke: #fffaf0; stroke-opacity: .95; stroke-width: 1.5; }
+.v2-coast-over polyline[aria-current] { stroke: #e9c47c; stroke-opacity: 1; stroke-width: 1.75; }
 .v2-coast-over span { position: absolute; left: 0; top: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 .v2-coast-label { display: flex; align-items: center; justify-content: flex-end; padding: 0 5px; white-space: nowrap; font-size: var(--size); font-weight: 500; font-variant-caps: small-caps; letter-spacing: .03em; color: var(--cream); opacity: .82; text-shadow: 0 1px 2px #000b; }
 .v2-coast-label[data-hot], .v2-coast-label[aria-current] { opacity: 1; color: #fffaf0; }
 .v2-coast-label[aria-current] { -webkit-text-stroke: .35px currentColor; }     /* a stroke is heavier without being wider */
+.v2-coast-label small { margin-right: .5em; color: #e9c47c; font: 600 max(8.5px, .62em)/1 Inter, sans-serif; letter-spacing: .06em; text-transform: uppercase; }
 .v2-coast-over .v2-coast-pin { border-radius: 50%; display: grid; place-items: center; }
 .v2-coast-pin::after { content: ""; flex: none; width: var(--ring); height: var(--ring); border-radius: 50%; border: 1.5px solid var(--brass); box-shadow: 0 0 0 1px #0b0a0999, 0 0 14px #d0a96180; opacity: 0; transform: scale(.7); transition: opacity .25s, transform .25s; }
-.v2-coast-pin::before { content: ""; grid-area: 1 / 1; width: 5px; height: 5px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #f6e2ad, #c79a4c 60%, #7d5a22); box-shadow: 0 0 6px #e7c27a66, 0 .5px 1px #000a; }
+.v2-coast-pin::before { content: ""; grid-area: 1 / 1; width: 5px; height: 5px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #f6e2ad, #c79a4c 60%, #7d5a22); box-shadow: 0 .5px 1px #000a; opacity: .75; transition: opacity .2s, transform .2s; }
+.v2-coast-pin:is([data-hot], [aria-current])::before { opacity: 1; transform: scale(1.5); box-shadow: 0 0 9px #f2cf87b3, 0 .5px 1px #000a; }
+/* our base: a turned cap with a groove, the one large mark on the board */
+.v2-coast-over .v2-coast-pin.is-base::before { width: var(--cap); height: var(--cap); opacity: 1; transform: none; background: radial-gradient(circle at 38% 32%, #fff3cf, #dcb268 34%, #b88738 50%, #5d4014 53%, #5d4014 58%, #e2bb72 62%, #a5782f 100%); box-shadow: 0 0 14px #f2cf8773, 0 1px 3px #000c; }
 .v2-coast-pin::after { grid-area: 1 / 1; }
-.v2-coast-pin[data-hot]::after { opacity: .6; transform: none; }
-.v2-coast-pin[aria-current]::after { opacity: 1; transform: none; border-width: 2px; }
+.v2-coast-pin[data-hot]::after { opacity: 1; transform: none; border-color: #fffaf0; }
+.v2-coast-pin[aria-current]::after { opacity: 1; transform: none; border-width: 2px; border-color: #e9c47c; }
 .v2-coast-over [data-away] { opacity: 0 !important; pointer-events: none; }
 .v2-coast-whole { position: absolute; z-index: 3; top: 10px; left: var(--edge); min-height: 44px; padding: 0 18px; border: 1px solid var(--rule); border-radius: 99px; background: #0b0a09d9; color: var(--cream); font-size: 14px; font-weight: 600; }
 /* A frame player (coast.js, progress) sets this while the camera moves: only the picture and the phrases are there then. */
@@ -46,14 +51,17 @@
 .v2-coast-list { display: grid; gap: 30px; }
 .v2-coast h3, .v2-coast h3 button { font: 600 12px/1.4 Inter, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); }
 .v2-coast h3 { border-bottom: 1px solid var(--rule); }
-.v2-coast h3 button { width: 100%; min-height: 44px; display: flex; align-items: center; justify-content: space-between; text-align: left; }
-.v2-coast h3 button::after { content: ""; width: 9px; height: 9px; margin-right: 3px; border: 1.5px solid; border-radius: 50%; opacity: .7; }
-.v2-coast h3 button[aria-pressed="true"] { color: var(--brass); }
-.v2-coast h3 button[aria-pressed="true"]::after { background: var(--brass); opacity: 1; }
-.v2-coast ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 10px; }
-.v2-coast li a { display: flex; align-items: center; min-height: 44px; font-size: 14px; line-height: 1.2; color: var(--cream); white-space: nowrap; }
+/* the whole heading is the button that brings its county closer; the glass says so, and turns to "back out" */
+.v2-coast h3 button { --glass: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='10' cy='10' r='6.5'/%3E%3Cpath d='m15 15 5.5 5.5M7 10h6M10 7v6'/%3E%3C/svg%3E"); width: 100%; min-height: 44px; display: flex; align-items: center; gap: 9px; text-align: left; }
+.v2-coast h3 button::after { content: ""; flex: none; width: 17px; height: 17px; background: var(--brass); -webkit-mask: var(--glass) center / contain no-repeat; mask: var(--glass) center / contain no-repeat; }
+.v2-coast h3 button[aria-pressed="true"] { --glass: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='10' cy='10' r='6.5'/%3E%3Cpath d='m15 15 5.5 5.5M7 10h6'/%3E%3C/svg%3E"); color: #e9c47c; }
+.v2-coast h3:has([aria-pressed="true"]) { border-color: var(--brass); }
+.v2-coast ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); column-gap: 16px; }
+.v2-coast li a { display: flex; align-items: center; min-height: 44px; font-size: 14px; line-height: 1.2; color: var(--cream); text-wrap: balance; }
 .v2-coast li a::before, .v2-coast-note::before { content: ""; flex: none; width: 5px; height: 5px; margin-right: 9px; border-radius: 50%; background: var(--brass); opacity: .55; }
 .v2-coast li a.v2-coast-base::before, .v2-coast-note::before { width: 9px; height: 9px; margin: 0 7px 0 -2px; opacity: 1; }
+.v2-coast li a[data-hot] { color: #fffaf0; }
+.v2-coast li a[data-hot]::before { opacity: 1; }
 .v2-coast li a[aria-current] { color: #fffaf0; -webkit-text-stroke: .4px currentColor; }
 .v2-coast li a[aria-current]::before { opacity: 1; box-shadow: 0 0 0 3px var(--night), 0 0 0 4.5px var(--brass); }
 .v2-coast-foot { margin-top: 26px; font-size: 14px; line-height: 1.45; color: var(--dim); }
@@ -80,25 +88,28 @@
   #areas.v2-coast { --stage: clamp(640px, 100vh, 1400px); }
   @supports (height: 100svh) { #areas.v2-coast { --stage: clamp(640px, 100svh, 1400px); } }
   .v2-coast-hold, .v2-coast-side { grid-area: 1 / 1; }
-  .v2-coast-side { z-index: 2; position: sticky; top: 0; width: 40%; min-height: var(--stage); padding: 18px 0 18px var(--edge); display: grid; align-content: center; grid-template-columns: minmax(0, 1fr); }
+  /* the words stand beside the board: from its top edge to its lower one, and as far as it lets them (coast.js knows where it is) */
+  .v2-coast-side { z-index: 2; position: sticky; top: 0; align-self: start; width: var(--right, 50%); height: var(--stage); padding: var(--bt, 5vh) 0 var(--bt, 5vh) var(--edge); display: grid; align-content: stretch; grid-template: auto auto minmax(0, 1fr) / minmax(0, 1fr);
+    --h: var(--bh, calc(var(--stage) * .9)); }
   .v2-coast-side > * { margin-inline: 0; }
   .v2-coast-head { padding: 0; }
-  .v2-coast h2 { font-size: clamp(36px, 3.9vw, 56px); margin-top: 10px; }
-  .v2-coast-stage::after { content: ""; position: absolute; inset: 0 56% 0 0; pointer-events: none; background: linear-gradient(90deg, #0b0a09f0 90%, #0b0a0900); opacity: 0; transition: opacity .6s; }
+  .v2-coast h2 { font-size: clamp(36px, min(var(--h) * .078, 4.5vw), 76px); margin-top: 8px; }
+  .v2-coast-stage::after { content: ""; position: absolute; inset: 0 auto 0 0; width: calc(var(--left) + 40px); pointer-events: none; background: linear-gradient(90deg, #0b0a09f5 calc(100% - 34px), #0b0a0900); opacity: 0; transition: opacity .6s; }
   .v2-coast[data-near] .v2-coast-stage::after { opacity: 1; }
   /* the hint and the choice share one place, so the list never moves */
   .v2-coast-help, .v2-coast-bar { grid-area: 2 / 1; margin-top: 12px; }
+  .v2-coast-help { max-width: 52ch; }
   .v2-coast-bar { visibility: hidden; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; align-content: start; }
-  .v2-coast-bar p { flex: 1 0 100%; font-size: 15px; min-height: 2.5em; }      /* room for two lines, so a long name moves nothing */
+  .v2-coast-bar p { flex: 1 0 100%; font-size: 15px; min-height: 1.25em; }
   .v2-coast-go, .v2-coast-guide { min-height: 40px; }
   .v2-coast[data-picked] .v2-coast-bar { visibility: visible; }
   .v2-coast[data-picked] .v2-coast-help { visibility: hidden; }
-  .v2-coast-panel, .v2-coast[data-picked] .v2-coast-panel { grid-area: 3 / 1; padding: 14px 0 0; }
-  .v2-coast-list { grid-template-columns: repeat(2, auto); justify-content: space-between; gap: 10px 14px; }
+  .v2-coast-panel, .v2-coast[data-picked] .v2-coast-panel { grid-area: 3 / 1; padding: 12px 0 0; display: flex; flex-direction: column; justify-content: space-between; }
+  .v2-coast-list { margin-block: auto; grid-template-columns: repeat(2, auto); justify-content: space-between; gap: 10px 14px; }
   .v2-coast-county:nth-child(3) { grid-area: 1 / 2 / 3 / 3; }
   .v2-coast h3 button, .v2-coast h3 { min-height: 32px; }
   .v2-coast ul { grid-template-columns: auto; padding-top: 4px; }
-  .v2-coast li a { min-height: 24px; }
+  .v2-coast li a { min-height: 24px; white-space: nowrap; }
   .v2-coast-foot { margin-top: 8px; font-size: 13px; }
   .v2-coast-more a { min-height: 28px; }
   .v2-coast-whole { top: 24px; left: auto; right: 28px; }
@@ -107,11 +118,12 @@
 @media (min-width: 1200px) {
   .v2-coast-list { grid-template-columns: repeat(3, auto); gap: 14px; }
   .v2-coast-county:nth-child(3) { grid-area: auto; }
-  .v2-coast li a { min-height: 32px; }
-  .v2-coast-panel, .v2-coast[data-picked] .v2-coast-panel { padding-top: 22px; }
-  .v2-coast-bar p { font-size: 16px; min-height: 1.25em; }
-  .v2-coast-foot { margin-top: 16px; font-size: 14px; }
+  .v2-coast h3 button { font-size: clamp(12px, var(--h) * .015, 15px); }
+  .v2-coast li a { min-height: clamp(28px, var(--h) * .046, 54px); font-size: clamp(14px, var(--h) * .0188, 19px); }
+  .v2-coast-bar p { font-size: 16px; }
+  .v2-coast-foot { font-size: clamp(14px, var(--h) * .0175, 17px); }
 }
+@media (min-width: 840px) and (pointer: coarse) { .v2-coast h3 button { min-height: 44px; } }
 @media (hover: hover) {
   .v2-coast li a:hover, .v2-coast h3 button:hover, .v2-coast-guide:hover, .v2-coast-more a:hover { color: #fffaf0; }
   .v2-coast-go:hover { background: #dcb873; }

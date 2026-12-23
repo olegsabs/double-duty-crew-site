@@ -838,6 +838,16 @@ const locales = {
     "Весь берег",
     "Toda la costa"
   ],
+  "coast.here": [
+    "база",
+    "база",
+    "base"
+  ],
+  "coast.show": [
+    "Показать {county} на доске",
+    "Показати {county} на дошці",
+    "Mostrar {county} en el tablero"
+  ],
   "coast.more": [
     "Нет вашего города? В форме заявки есть все {n}.",
     "Немає вашого міста? У формі заявки є всі {n}.",

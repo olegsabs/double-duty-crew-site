@@ -36,6 +36,12 @@ const cities = all('.v2-coast-list [data-city]').map(row => {
   c.pin = make('span', 'v2-coast-pin');
   c.label = make('span', 'v2-coast-label');
   c.label.textContent = name;
+  if (c.base) {
+    const here = make('small');
+    here.textContent = root.dataset.here;
+    c.label.prepend(here);
+    for (const el of [c.pin, c.label]) el.classList.add('is-base');
+  }
   for (const el of [c.pin, c.label]) { el.dataset.city = name; el.dataset.ev = 'map_city'; }
   // A row is a link to the city's page until this script runs; from here on it chooses. Its address stays for "open in a new tab".
   row.dataset.ev = 'map_city';
@@ -50,13 +56,13 @@ stage.insertBefore(over, whole);
 const CLOSER = 2.4;          // the double-size picture has no more to show than this
 const COLUMN = .5;           // right edge of the names, as a share of the board's width
 const BEND = [.53, .612];    // a leader leaves its name level, turns between these two, and comes to its pin level
-let P, B, box, W = 0, H = 0, left = 0;
+let P, B, box, W = 0, H = 0, left = 0;          // left: where the words end and the board may begin
 
 /* The picture covers the stage. Where that would cut the board, or push it under the list, the picture gives way instead. */
 function base() {
   P = PINS[wide.matches ? 'wide' : 'tall'];
   W = stage.clientWidth; H = stage.clientHeight;
-  left = wide.matches ? side.getBoundingClientRect().right - stage.getBoundingClientRect().left : 0;
+  left = wide.matches ? W * .4 : 0;
   const [x0, y0, x1, y1] = P.board, room = wide.matches ? 24 : 8;
   const k = Math.min(Math.max(W / P.w, H / P.h), H * .95 / ((y1 - y0) * P.h), (W - left - 2 * room) / ((x1 - x0) * P.w));
   const w = P.w * k, h = P.h * k;
@@ -64,6 +70,11 @@ function base() {
   box = { x, y: (H - h) / 2, w, h };
   B = { x: x + x0 * w, y: box.y + y0 * h, w: (x1 - x0) * w, h: (y1 - y0) * h };     // the board in the stage, in px
   cities.forEach((c, i) => { c.bx = (P.end[i][0] - x0) / (x1 - x0); c.by = (P.end[i][1] - y0) / (y1 - y0); });
+  if (wide.matches) {      // the words take the room up to the board, and its height
+    left = B.x - Math.max(36, W * .045);
+    side.style.cssText = `--right:${left}px;--bt:${B.y}px;--bh:${B.h}px`;
+  } else side.style.cssText = '';
+  stage.style.setProperty('--left', left + 'px');
   pic.style.cssText = `inset:auto;left:0;top:0;width:${w}px;height:${h}px`;
 }
 /* How far east a name may reach at this height: the column, or, where the coast falls back to the west, short of the
@@ -129,7 +140,8 @@ function settle(to) {
   for (const c of cities) {
     const near = Math.min(...cities.map(o => o === c ? 99 : Math.hypot((o.bx - c.bx) * B.w, (o.by - c.by) * B.h) * to.z));
     c.pin.style.width = c.pin.style.height = clamp(near, 6, 32) + 'px';
-    c.ring = c.base ? Math.max(15, 8.5 * mm + 7) : Math.max(10, 3.4 * mm + 6);
+    c.ring = c.base ? Math.max(20, 8.5 * mm + 10) : Math.max(10, 3.4 * mm + 6);
+    if (c.base) c.pin.style.setProperty('--cap', Math.max(12, 8.5 * mm + 2) + 'px');
     c.pin.style.setProperty('--ring', c.ring + 'px');
     c.label.style.height = Math.min(row, 48) + 'px';
     for (const el of [c.label, c.line]) el.toggleAttribute('data-away', !to.list.includes(c));
@@ -155,7 +167,7 @@ function show(eased) {
 let sharp = '';
 function sharpen() {
   const shape = wide.matches ? 'wide' : 'tall';
-  if (sharp === shape || navigator.connection?.saveData) return;
+  if (sharp === shape || navigator.connection?.saveData || /@2x/.test(pic.querySelector('img').currentSrc)) return;
   sharp = shape;
   const img = new Image();
   img.alt = '';
@@ -167,7 +179,7 @@ function closer(name) {
   county = name;
   root.toggleAttribute('data-near', !!name);
   whole.hidden = !name;
-  for (const b of all('h3 button')) b.setAttribute('aria-pressed', String(b.textContent === name));
+  for (const b of all('h3 button')) b.setAttribute('aria-pressed', String(b.dataset.show === name));
   if (name) sharpen();
   show(true);
 }
@@ -178,6 +190,7 @@ function sync() {
   const c = cities.find(c => c.name === select.value);
   for (const o of cities) for (const el of o.parts) o === c ? el.setAttribute('aria-current', 'location') : el.removeAttribute('aria-current');
   root.toggleAttribute('data-picked', !!c);
+  if (c) svg.append(c.line);          // the lit leader lies over the others
   if (c === shown) return;
   const first = shown === null;
   shown = c;
@@ -205,23 +218,27 @@ select.form.addEventListener('reset', () => setTimeout(sync));      // the form 
 document.addEventListener('v2draft', sync);                         // v2.js has put the saved draft back
 const hot = e => {
   const name = e.type === 'pointerout' || e.type === 'focusout' ? '' : e.target.closest('[data-city]')?.dataset.city;
-  for (const c of cities) for (const el of c.parts) el.toggleAttribute('data-hot', c.name === name);
+  for (const c of cities) {
+    for (const el of c.parts) el.toggleAttribute('data-hot', c.name === name);
+    if (c.name === name) svg.append(c.line);
+  }
 };
 for (const type of ['pointerover', 'pointerout', 'focusin', 'focusout']) root.addEventListener(type, hot);
 
 for (const h of all('h3')) {
   const b = make('button');
   b.type = 'button';
-  b.textContent = h.textContent;
+  const name = b.dataset.show = b.textContent = h.textContent;
+  b.setAttribute('aria-label', root.dataset.show.replace('{county}', name));
   b.setAttribute('aria-pressed', 'false');
   b.addEventListener('click', () => {
-    closer(county === b.textContent ? '' : b.textContent);
+    closer(county === name ? '' : name);
     if (!wide.matches && county) stage.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' });
   });
   h.replaceChildren(b);
 }
 whole.addEventListener('click', () => {
-  const back = wide.matches && all('h3 button').find(b => b.textContent === county);
+  const back = wide.matches && all('h3 button').find(b => b.dataset.show === county);
   closer('');
   if (back) back.focus({ preventScroll: true });
 });
