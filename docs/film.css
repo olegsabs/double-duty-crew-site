@@ -134,7 +134,7 @@
 .v2-film-big .v2-film-num { font-family: var(--film-display, inherit); }
 
 .film-on .v2-film-beats li[data-motion] {
-  --big: 56px; --small: 20px; --tall: .28;          /* --tall: the glyph's height, a share of the window's */
+  --big: 56px; --small: 28px; --glyph: calc(var(--film-h) * .28);          /* --glyph: the height of the great numeral */
   --edge: calc(clamp(28px, 6vw, 96px) - var(--pad));
   align-self: center; width: min(480px, 100%); margin: 0 var(--edge); padding: 0; gap: 14px; border: 0; border-radius: 0;
   background: none; -webkit-backdrop-filter: none; backdrop-filter: none; isolation: isolate; font-family: var(--film-text, inherit); }
@@ -142,12 +142,13 @@
 .film-on .v2-film-beats li[data-motion][data-side="centre"] { justify-self: center; align-self: end; align-items: center; text-align: center; }
 .film-on .v2-film-beats li[data-motion][data-height="low"] { align-self: end; margin-bottom: calc(var(--film-h) * .12 - var(--pad)); }
 .film-on .v2-film-beats li[data-motion] .v2-film-big { font-size: var(--big); font-weight: var(--film-heavy, 700); line-height: 1.1; letter-spacing: -.02em; }
-.film-on .v2-film-beats li[data-motion] .v2-film-small { font-size: var(--small); line-height: 1.4; color: var(--film-ink); text-wrap: balance; }
+.film-on .v2-film-beats li[data-motion] .v2-film-small { font-size: var(--small); font-weight: 500; line-height: 1.3; color: var(--film-ink); text-wrap: balance; }
+/* words over a bright part of the picture: the room's own shade close round the letters. It stands still in the layer that moves, so it costs nothing in a scroll */
+.film-on .v2-film-beats li[data-motion] :is(.v2-film-big, .v2-film-small) { text-shadow: 0 0 .12em rgba(var(--film-scrim), .55), 0 0 .7em rgba(var(--film-scrim), .75); }
 .film-on .v2-film-beats li[data-motion] .v2-film-row { white-space: nowrap; }
 
 /* a hair wider than the column ("На каждой работе."), it runs into the margin rather than leave a stray word on a line of its own */
 @media (min-aspect-ratio: 5/4) and (min-width: 1000px) { .film-on .v2-film-beats li[data-motion] .v2-film-whole { white-space: nowrap; } }
-
 /* The words beside the furniture: the picture grows with the window and the column did not, so on a laptop its first
    letters lay on the console's end and on the rear leg. While a card stands on the right no part reaches past .65 of
    the picture's width (tools/dev/planb_sides.py), so the column begins at .665 of the picture at the earliest: --room
@@ -160,13 +161,13 @@
     --pic: max(100vw, calc(var(--film-h) * 16 / 9));
     --room: calc(50vw - var(--pic) * .165 - var(--pad) - var(--edge));
     --col: clamp(280px, var(--room), 480px);
-    --big: calc(var(--col) * .1167); --small: clamp(15px, calc(var(--col) * .0417), 20px);
+    --big: calc(var(--col) * .1167); --small: clamp(22px, calc(var(--col) * .0583), 28px);
     width: min(var(--col), 100%); }
 }
 
 /* inside a part of the picture: player.js gives the rectangle in px; the type goes by its width */
 .film-on .v2-film-beats li[data-motion][data-side="screen"] {
-  --wide: var(--film-rect-w, 440px); --big: clamp(22px, calc(var(--wide) * .094), 44px); --small: clamp(13px, calc(var(--wide) * .0405), 18px);
+  --wide: var(--film-rect-w, 440px); --big: clamp(22px, calc(var(--wide) * .094), 44px); --small: clamp(14px, calc(var(--wide) * .0515), 24px);
   grid-area: auto; position: absolute; margin: 0; padding: 0 3%; gap: 12px; align-items: center; justify-content: center; text-align: center;
   left: calc(var(--film-rect-l, 0px) - var(--pad)); top: calc(var(--film-rect-t, 0px) - var(--pad)); width: var(--wide); height: var(--film-rect-h, auto); }
 
@@ -187,36 +188,40 @@
 
 /* the one great numeral, and the same number in the line, which is then only for a screen reader */
 .film-on .v2-film-beats li[data-motion] > .v2-film-glyph { --come: var(--in, 1); --from: -1; --dim: 1;
-  display: block; align-self: flex-start; font-size: calc(var(--film-h) * var(--tall) / .7); line-height: .74; font-weight: var(--film-heavy, 700); font-variant-numeric: lining-nums; color: var(--film-brass);
+  display: block; align-self: flex-start; font-size: calc(var(--glyph) / .7); line-height: .74; font-weight: var(--film-heavy, 700); font-variant-numeric: lining-nums; color: var(--film-brass);
   opacity: calc(var(--come) * var(--out, 1) * var(--dim)); transform-origin: 50% 60%;
   transform: translate(calc((1 - var(--come)) * var(--from) * 30vw), calc((1 - var(--out, 1)) * -16px)) scale(calc(1 + var(--click, 0) * .04)); }
 .film-on .v2-film-beats li[data-motion][data-side="right"] > .v2-film-glyph { --from: 1; }
 .film-on .v2-film-beats li[data-motion] .v2-film-said { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-/* light type over bright wood: a soft shade of the room under the column, once and a half its size */
-.film-on .v2-film-beats li[data-motion][data-veil]::before { content: ""; position: absolute; z-index: -1; inset: -25%; pointer-events: none;
-  background: radial-gradient(closest-side ellipse, rgba(var(--film-scrim), .76), rgba(var(--film-scrim), 0) 85%); opacity: calc(var(--in, 1) * var(--out, 1)); }
+/* data-veil: a soft shade of the room under the words of a card that lies on bright wood. Only there, and close to the words:
+   under every card, or wider, it took the shine off the steel beside them */
+.film-on .v2-film-beats li[data-motion][data-veil]::before { content: ""; position: absolute; z-index: -1; inset: -18% 12% -30% -25%; pointer-events: none;
+  background: radial-gradient(closest-side ellipse, rgba(var(--film-scrim), .76), rgba(var(--film-scrim), 0) 90%); opacity: calc(var(--in, 1) * var(--out, 1)); }
 
-@media (max-width: 760px) { .film-on .v2-film-beats li[data-motion] { --big: 32px; --small: 16px; gap: 10px; } }
+@media (max-width: 760px) { .film-on .v2-film-beats li[data-motion] { --big: 36px; --small: 20px; gap: 10px; } }
 /* under the picture, as every other card, and the glyph behind the lines */
 @media (max-aspect-ratio: 5/4) {
   .film-on .v2-film-beats li[data-motion], .film-on .v2-film-beats li[data-motion][data-side], .film-on .v2-film-beats li[data-motion][data-height] {
     grid-area: 1 / 1; position: relative; left: auto; top: auto; height: auto; align-self: start; justify-self: start; align-items: flex-start; justify-content: flex-start; text-align: left; margin: 0; padding: 0;
     width: min(100%, max(320px, 60vw)); }
-  .film-on .v2-film-beats li[data-motion], .film-on .v2-film-beats li[data-motion][data-side="screen"] { --big: 40px; --small: 18px; gap: 10px; }      /* an upright tablet: a fifth of the window is left under the picture */
+  .film-on .v2-film-beats li[data-motion], .film-on .v2-film-beats li[data-motion][data-side="screen"] { --big: 48px; --small: 26px; gap: 10px; }      /* an upright tablet: a fifth of the window is left under the picture */
   .film-on .v2-film-beats li[data-motion][data-veil]::before { display: none; }
-  .film-on .v2-film-beats li[data-motion] > .v2-film-glyph { --tall: .16; --dim: .34; position: absolute; z-index: -1; right: 0; top: 0; }
+  /* the glyph beside its words, never behind them */
+  .film-on .v2-film-beats li[data-motion] > .v2-film-glyph, .film-on .v2-film-beats li[data-motion][data-side="right"] > .v2-film-glyph { --from: -1; position: absolute; left: 0; top: 0; }
+  .film-on .v2-film-beats li[data-motion] { --glyph: calc(var(--film-h) * .16); }
+  .film-on .v2-film-beats li[data-motion] > .v2-film-glyph ~ * { margin-left: calc(var(--glyph) * .9); }
+  .film-on .v2-film-beats li[data-motion] > .v2-film-glyph + .v2-film-big { margin-top: calc(var(--glyph) * .1); }
 }
-@media (max-aspect-ratio: 5/4) and (max-width: 760px) { .film-on .v2-film-beats li[data-motion], .film-on .v2-film-beats li[data-motion][data-side="screen"] { --big: 32px; --small: 16px; width: 100%; }
-  .film-on .v2-film-beats li[data-motion] > .v2-film-glyph { --tall: .22; } }
+@media (max-aspect-ratio: 5/4) and (max-width: 760px) { .film-on .v2-film-beats li[data-motion], .film-on .v2-film-beats li[data-motion][data-side="screen"] { --big: clamp(30px, 9.2vw, 46px); --small: clamp(20px, 5.6vw, 26px); --glyph: min(calc(var(--film-h) * .2), 34vw); width: 100%; } }
 /* a phone on its side */
 @media (max-height: 480px) and (min-aspect-ratio: 5/4) {
-  .film-on .v2-film-beats li[data-motion]:not([data-side="screen"]) { --big: 28px; --small: 14px; max-width: none; width: min(300px, 100%); gap: 8px; }
+  .film-on .v2-film-beats li[data-motion]:not([data-side="screen"]) { --big: 32px; --small: 20px; max-width: none; width: min(320px, 100%); gap: 8px; }
   .film-on .v2-film-beats li[data-motion] .v2-film-small { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; }
 }
 /* a small upright phone */
 @media (max-height: 580px) and (max-aspect-ratio: 1/1) {
-  .film-on .v2-film-beats li[data-motion], .film-on .v2-film-beats li[data-motion][data-side="screen"] { --big: 22px; --small: 14px; gap: 4px; }
+  .film-on .v2-film-beats li[data-motion], .film-on .v2-film-beats li[data-motion][data-side="screen"] { --big: 28px; --small: 18px; gap: 6px; }
 }
 
 /* ---------------------------------------------------------------- the site's own additions (not from the film team's player.css) */
