@@ -131,12 +131,12 @@ SERVICES = [
     {
         "slug": "tv-mounting",
         "icon": "tv",
-        "price_from": 149,
+        "price_from": 199,
         "unit": "job",
         "en": {
             "name": "TV & wall mounting",
             "short": "TVs, shelves, mirrors, art, curtain rods and blinds, on drywall or concrete.",
-            "answer": f"TV mounting in {SITE['base_city']} starts at $149 for one TV up to 65 inches on your mount. Concrete, block or metal-stud walls, which most South Florida condos have, add $50.",
+            "answer": f"TV mounting in {SITE['base_city']} starts at $199 for one TV up to 65 inches on your mount. Concrete, block or metal-stud walls, which most South Florida condos have, add $50.",
             "do": ["TVs up to 85 inches, fixed, tilting or full-motion mounts", "Concrete, block and drywall walls", "Shelves, mirrors, art, gallery walls", "Curtain rods, blinds and shades", "Cable covers on the wall surface"],
             "dont": ["Relocating or adding electrical outlets inside the wall: that needs a licensed electrician"],
             "faq": [("Can you hide the wires?", "We run them in a paintable cover on the wall surface. Running wires inside the wall or adding an outlet is electrical work, and we don't do it."), ("Do you sell mounts?", "We can pick one up for you at cost, or install yours.")],
@@ -144,7 +144,7 @@ SERVICES = [
         "ru": {
             "name": "Монтаж ТВ и навеска",
             "short": "Телевизоры, полки, зеркала, картины, карнизы и жалюзи — на гипсокартон и бетон.",
-            "answer": f"Повесить телевизор в {SITE['base_city']} — от $149 за один ТВ до 65 дюймов на вашем кронштейне. Бетон, блок или металлические стойки, как в большинстве кондо Южной Флориды, +$50.",
+            "answer": f"Повесить телевизор в {SITE['base_city']} — от $199 за один ТВ до 65 дюймов на вашем кронштейне. Бетон, блок или металлические стойки, как в большинстве кондо Южной Флориды, +$50.",
             "do": ["Телевизоры до 85 дюймов: фиксированные, наклонные, поворотные кронштейны", "Стены из бетона, блока и гипсокартона", "Полки, зеркала, картины, фотостены", "Карнизы, жалюзи, шторы", "Кабель-каналы по стене"],
             "dont": ["Переносить или добавлять розетки в стене: это работа лицензированного электрика"],
             "faq": [("Спрячете провода?", "Уложим в кабель-канал по стене, его можно покрасить. Провода внутри стены и новые розетки — работа электрика, мы её не делаем."), ("Кронштейн купите?", "Можем купить по цене магазина или повесить ваш.")],
@@ -257,7 +257,7 @@ T = {
         "dont": ["Electrical or plumbing work", "Jobs over $2,500, structural work or anything that needs a permit", "We are a handyman service, not a contractor"],
         "faq_h": "Questions",
         "faq": [
-            ("How much does a handyman cost in Hallandale Beach?", f"Each task has a flat price and the visit minimum is ${VM}. TV mounting is $149 for a TV up to 65 inches, a bed frame up to queen is $149, the first small fix is $79. Three or more different tasks in one visit get 10% off, up to $60."),
+            ("How much does a handyman cost in Hallandale Beach?", f"Each task has a flat price and the visit minimum is ${VM}. TV mounting is $199 for a TV up to 65 inches, a bed frame up to queen is $149, the first small fix is $79. Three or more different tasks in one visit get 10% off, up to $60."),
             ("Do you speak Russian or Ukrainian?", "Yes. English, Russian and Ukrainian."),
             ("How fast can you come?", "Often the same or next day. Text us and we'll give you the nearest slot."),
             ("Which areas do you cover?", "Bal Harbour, Sunny Isles Beach, Golden Beach, Aventura, Hallandale Beach, Hollywood and the rest of Southeast Florida: all of Miami-Dade, Broward and Palm Beach counties."),
@@ -317,7 +317,7 @@ T = {
         "dont": ["Электрика и сантехника", "Работы дороже $2,500, несущие конструкции и всё, что требует разрешения", "Мы сервис мастеров на час, а не подрядчик"],
         "faq_h": "Вопросы",
         "faq": [
-            ("Сколько стоит мастер на час в Hallandale Beach?", f"У каждой работы фиксированная цена, минимальный выезд ${VM}. Монтаж ТВ до 65 дюймов $149, сборка каркаса кровати до queen $149, первая мелкая починка $79. Три и больше разных работ за один приезд: скидка 10%, до $60."),
+            ("Сколько стоит мастер на час в Hallandale Beach?", f"У каждой работы фиксированная цена, минимальный выезд ${VM}. Монтаж ТВ до 65 дюймов $199, сборка каркаса кровати до queen $149, первая мелкая починка $79. Три и больше разных работ за один приезд: скидка 10%, до $60."),
             ("Говорите по-русски?", "Да, по-русски, по-украински и по-английски."),
             ("Как быстро приедете?", "Часто в тот же или на следующий день. Напишите — назовём ближайшее окно."),
             ("Какие районы?", "Bal Harbour, Sunny Isles Beach, Golden Beach, Aventura, Hallandale Beach, Hollywood и вся остальная юго-восточная Флорида: округа Miami-Dade, Broward и Palm Beach."),
@@ -827,7 +827,7 @@ def home(lang):
 <section class="band">
   <div class="wrap band-in">
     <div><b data-count="{VM}" data-pre="$">${VM}</b><span>{ {'en': 'visit minimum', 'ru': 'минимальный выезд', 'uk': 'мінімальний виїзд', 'es': 'visita mínima'}[lang] }</span></div>
-    <div><b data-count="149" data-pre="$">$149</b><span>{ {'en': 'TV on the wall, up to 65 in', 'ru': 'ТВ на стену, до 65 дюймов', 'uk': 'ТВ на стіну, до 65 дюймів', 'es': 'TV en la pared, hasta 65 pulgadas'}[lang] }</span></div>
+    <div><b data-count="199" data-pre="$">$199</b><span>{ {'en': 'TV on the wall, up to 65 in', 'ru': 'ТВ на стену, до 65 дюймов', 'uk': 'ТВ на стіну, до 65 дюймів', 'es': 'TV en la pared, hasta 65 pulgadas'}[lang] }</span></div>
     <div><b>EN · RU · UA</b><span>{ {'en': 'we speak all three', 'ru': 'говорим на трёх языках', 'uk': 'говоримо трьома мовами', 'es': 'hablamos inglés, ruso y ucraniano'}[lang] }</span></div>
     <div><b data-count="3" data-suf="{t['miles'][1:]}">{t['miles']}</b><span>Miami-Dade · Broward · Palm Beach</span></div>
   </div>
@@ -1165,7 +1165,7 @@ def home_v2(lang):
 """
 
 
-TV_P = {"base": 149, "big": 199, "hard": 50, "motion": 40, "soundbar": 59, "cord": 59, "takedown": 49, "second_off": 20, "late": 30}
+TV_P = {"base": 199, "big": 249, "hard": 50, "motion": 40, "soundbar": 59, "cord": 59, "takedown": 49, "second_off": 20, "late": 30}
 FURN_P = [("bed", 149), ("kingbed", 239), ("storagebed", 259), ("dresser", 169), ("dresser5", 209), ("dresser7", 249), ("nightstand", 69), ("desk", 129), ("pax", 169), ("slider", 169), ("crib", 139), ("outdoor", 199), ("antitip", 25)]
 LANDINGS = {
     "furniture-assembly": {
@@ -1317,7 +1317,7 @@ SERVICE_FILM_CARDS = json.load(open(os.path.join(os.path.dirname(os.path.abspath
 FILM_WORD = {"en": "Film", "ru": "Фильм", "uk": "Фільм", "es": "Película"}
 
 # The share image (static/og.png, drawn from src/og/og.html) shows this price: redraw it when the price changes.
-assert TV_P["base"] == 149, "redraw src/static/og.png from src/og/og.html with the new TV price"
+assert TV_P["base"] == 199, "redraw src/static/og.png from src/og/og.html with the new TV price"
 
 
 def service_film(s, lang):
@@ -1843,7 +1843,7 @@ def llms_txt():
     lines = [f"# {SITE['name']}", "",
              f"> Two-person handyman crew based in {SITE['base_city']}, Florida, focused on oceanfront condo owners, many of them seasonal, from Bal Harbour and Sunny Isles Beach to Aventura and Hallandale Beach. Also serves homes and condos across all of Southeast Florida (Miami-Dade, Broward and Palm Beach counties). Photo report after every job; can work while the owner is away if the building allows access. English, Russian and Ukrainian.", "",
              f"- Phone / text: {SITE['phone_display']}", f"- Email: {SITE['email']}", f"- Hours: {SITE['hours_en']}",
-             f"- Prices: flat price per task, visit minimum ${VM}; TV mounting $149 up to 65 inches (concrete or metal studs +$50); bed frame assembly up to queen $149 (king $239), visit minimum with furniture $149; first small fix $79; season open or close from $295; Setup Day for people moving in: the two of us for up to 8 hours on site $1,490, Setup Half Day up to 4 hours $790 (assembly, TVs, art, mirrors and curtains hung, everything placed, packaging out, vacuum, photo report).",
+             f"- Prices: flat price per task, visit minimum ${VM}; TV mounting $199 up to 65 inches (concrete or metal studs +$50); bed frame assembly up to queen $149 (king $239), visit minimum with furniture $149; first small fix $79; season open or close from $295; Setup Day for people moving in: the two of us for up to 8 hours on site $1,490, Setup Half Day up to 4 hours $790 (assembly, TVs, art, mirrors and curtains hung, everything placed, packaging out, vacuum, photo report).",
              "- Payment: card, Zelle, cash after the job.",
              "- Not offered: electrical, plumbing, permitted or structural work, jobs over $2,500. Handyman service, not a contractor.",
              "- Areas: all of Southeast Florida (Miami-Dade, Broward and Palm Beach counties): " + ", ".join(ALL_CITIES) + ".", "", "## Services", ""]
