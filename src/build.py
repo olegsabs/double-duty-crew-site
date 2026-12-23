@@ -44,10 +44,10 @@ SITE = {
     "telegram_username": "",   # without @
     "lead_api": "/api/lead",   # served by the Worker in worker/
     "turnstile_sitekey": "0x4AAAAAAG5aL__Bjr9G7gDF",   # public site key; empty keeps the form on the text-message path
-    "ga4_id": "",              # e.g. "G-XXXXXXXXXX"
-    "meta_pixel_id": "1816630559408556",       # Meta Pixel id; the Worker sends the same Lead server-side (worker/README.md)
+    "ga4_id": "G-NLW1N5JJJ5",  # e.g. "G-XXXXXXXXXX"
+    "meta_pixel_id": "1816630559408556",  # Meta Pixel id; the Worker sends the same Lead server-side (worker/README.md)
     "cf_web_analytics": True,  # Cloudflare Web Analytics, switched on in the Cloudflare dashboard (beacon injected by the proxy)
-    "clarity_id": "",          # Microsoft Clarity project id: session recordings + heatmaps, form fields masked
+    "clarity_id": "zxmw9qgtay",  # Microsoft Clarity project id: session recordings + heatmaps, form fields masked
     "gads_id": "",             # Google Ads tag, e.g. "AW-123456789"
     "gads_lead_label": "",     # conversion label for a lead the Worker saved
     "gads_call_label": "",     # conversion label for a tap on the phone number
@@ -1435,13 +1435,13 @@ def privacy_page():
     if SITE["ga4_id"]:
         third.append("Google Analytics, to count visits and see which pages and parts of a page are read")
     if SITE["clarity_id"]:
-        third.append("Microsoft Clarity, which records how the site is used (clicks, scrolling, pages) so we can see where it is hard to use;"
-                     " what you type into the form is hidden from these recordings")
+        third.append("Microsoft Clarity, which records how the site is used (clicks, scrolling, pages) so we can see where it is hard to use"
+                     " (what you type into the form is hidden from these recordings)")
     if SITE["gads_id"]:
         third.append("the Google Ads tag, to measure our Google ads")
     if SITE["meta_pixel_id"]:
         third.append("the Meta Pixel, to measure our Facebook and Instagram ads")
-    track = ("We use " + " and ".join(third) + ". These services set cookies and receive your IP address and device details."
+    track = ("We use " + ("; ".join(third[:-1]) + "; and " + third[-1] if len(third) > 1 else third[0]) + ". These services set cookies and receive your IP address and device details."
              if third else "This site sets no cookies and runs no advertising trackers.")
     if SITE["cf_web_analytics"]:
         track += (" Cloudflare Web Analytics counts page views and measures how fast pages load for visitors;"
