@@ -1468,12 +1468,12 @@ def service_page(lang, s):
 REVIEW_HINT = {
     "en": {"fb": "On Facebook: open our page, tap More, then Reviews, answer \"Do you recommend Double Duty Crew?\" with Yes and write a few words. A regular post on our page does not count as a review.",
            "nd": "If Nextdoor opens its search, type Double Duty Crew, open our page and tap Recommend."},
-    "ru": {"fb": "В Facebook: откройте нашу страницу, нажмите More, затем Reviews, на вопрос «Do you recommend Double Duty Crew?» ответьте Yes и напишите пару слов. Обычный пост на нашей странице отзывом не считается.",
-           "nd": "Если Nextdoor откроет поиск, введите Double Duty Crew, откройте нашу страницу и нажмите Recommend."},
-    "uk": {"fb": "У Facebook: відкрийте нашу сторінку, натисніть More, потім Reviews, на запитання «Do you recommend Double Duty Crew?» дайте відповідь Yes і напишіть кілька слів. Звичайний допис на нашій сторінці відгуком не вважається.",
-           "nd": "Якщо Nextdoor відкриє пошук, введіть Double Duty Crew, відкрийте нашу сторінку і натисніть Recommend."},
-    "es": {"fb": "En Facebook: abra nuestra página, toque More y luego Reviews, responda Yes a «Do you recommend Double Duty Crew?» y escriba unas palabras. Una publicación normal en nuestra página no cuenta como opinión.",
-           "nd": "Si Nextdoor abre su buscador, escriba Double Duty Crew, abra nuestra página y toque Recommend."},
+    "ru": {"fb": "В Facebook: откройте нашу страницу, нажмите «Ещё» (More), затем «Отзывы» (Reviews), на вопрос «Do you recommend Double Duty Crew?» ответьте «Да» (Yes) и напишите пару слов. Обычный пост на нашей странице отзывом не считается.",
+           "nd": "Если Nextdoor откроет поиск, введите Double Duty Crew, откройте нашу страницу и нажмите «Рекомендовать» (Recommend)."},
+    "uk": {"fb": "У Facebook: відкрийте нашу сторінку, натисніть «Більше» (More), потім «Відгуки» (Reviews), на запитання «Do you recommend Double Duty Crew?» дайте відповідь «Так» (Yes) і напишіть кілька слів. Звичайний допис на нашій сторінці відгуком не вважається.",
+           "nd": "Якщо Nextdoor відкриє пошук, введіть Double Duty Crew, відкрийте нашу сторінку і натисніть «Рекомендувати» (Recommend)."},
+    "es": {"fb": "En Facebook: abra nuestra página, toque «Más» (More) y luego «Reseñas» (Reviews), responda «Sí» (Yes) a «Do you recommend Double Duty Crew?» y escriba unas palabras. Una publicación normal en nuestra página no cuenta como opinión.",
+           "nd": "Si Nextdoor abre su buscador, escriba Double Duty Crew, abra nuestra página y toque «Recomendar» (Recommend)."},
 }
 
 
