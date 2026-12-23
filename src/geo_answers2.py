@@ -11,7 +11,7 @@ ANSWERS2 = [
         "services": ["furniture-assembly"],
         "en": {
             "q": "How much does furniture assembly cost in Miami and Fort Lauderdale?",
-            "a": "Double Duty Crew charges a flat price per piece: a bed frame up to queen is $109, a king bed frame $189, a storage, bunk or loft bed $199, a nightstand $59, a dresser $129 (up to 4 drawers), $159 (5-6 drawers) or $189 (7 or more), an IKEA PAX or large wardrobe $169 per section, a desk, table or TV stand $99, a crib or changing table $109 and an outdoor table with 4 chairs $159. Three or four pieces in one visit are 5% off and five or more are 10% off. The visit minimum is $129, and the firm price comes from the model, so these are starting prices until we see the box label.",
+            "a": "Double Duty Crew charges a flat price per piece: a bed frame up to queen is $149, a king bed frame $239, a storage, bunk or loft bed $259, a nightstand $69, a dresser $169 (up to 4 drawers), $209 (5-6 drawers) or $249 (7 or more), an IKEA PAX or large wardrobe $169 per section, a desk, table or TV stand $129, a crib or changing table $139 and an outdoor table with 4 chairs $199. Three or four pieces in one visit are 5% off and five or more are 10% off. The visit minimum with furniture is $149, and the firm price comes from the model, so these are starting prices until we see the box label.",
             "steps": ["Send the brand and model, a photo of the label on every box, and the number of drawers and doors.",
                       "We reply with a fixed total: each piece at its menu price, then the 5% or 10% volume discount as its own line.",
                       "Two people assemble tall and heavy pieces, which is faster and safer for wardrobes and big dressers.",
@@ -21,7 +21,7 @@ ANSWERS2 = [
         },
         "ru": {
             "q": "Сколько стоит сборка мебели в Майами и Форт-Лодердейле?",
-            "a": "Double Duty Crew берёт фиксированную цену за предмет: каркас кровати до queen $109, king $189, кровать с ящиками, двухъярусная или чердак $199, тумбочка $59, комод $129 (до 4 ящиков), $159 (5–6 ящиков) или $189 (7 и больше), шкаф IKEA PAX или большой шкаф $169 за секцию, стол, письменный стол или тумба под ТВ $99, детская кроватка или пеленальный столик $109, уличный стол с 4 стульями $159. За 3–4 предмета за один приезд скидка 5%, за 5 и больше — 10%. Минимальный выезд $129, а точная цена зависит от модели, поэтому до фото этикетки на коробке это цены «от».",
+            "a": "Double Duty Crew берёт фиксированную цену за предмет: каркас кровати до queen $149, king $239, кровать с ящиками, двухъярусная или чердак $259, тумбочка $69, комод $169 (до 4 ящиков), $209 (5–6 ящиков) или $249 (7 и больше), шкаф IKEA PAX или большой шкаф $169 за секцию, стол, письменный стол или тумба под ТВ $129, детская кроватка или пеленальный столик $139, уличный стол с 4 стульями $199. За 3–4 предмета за один приезд скидка 5%, за 5 и больше — 10%. Минимальный выезд с мебелью $149, а точная цена зависит от модели, поэтому до фото этикетки на коробке это цены «от».",
             "steps": ["Пришлите бренд и модель, фото этикетки на каждой коробке и количество ящиков и дверей.",
                       "Отвечаем фиксированной суммой: каждый предмет по цене из меню, затем скидка 5% или 10% отдельной строкой.",
                       "Высокую и тяжёлую мебель собираем вдвоём: шкафы и большие комоды так быстрее и безопаснее.",
@@ -31,7 +31,7 @@ ANSWERS2 = [
         },
         "uk": {
             "q": "Скільки коштує збирання меблів у Маямі та Форт-Лодердейлі?",
-            "a": "Double Duty Crew бере фіксовану ціну за предмет: каркас ліжка до queen $109, king $189, ліжко з шухлядами, двоярусне або горище $199, тумбочка $59, комод $129 (до 4 шухляд), $159 (5–6 шухляд) або $189 (7 і більше), шафа IKEA PAX чи велика шафа $169 за секцію, стіл, письмовий стіл або тумба під ТВ $99, дитяче ліжечко чи сповивальний столик $109, вуличний стіл із 4 стільцями $159. За 3–4 предмети за один приїзд знижка 5%, за 5 і більше — 10%. Мінімальний виїзд $129, а точна ціна залежить від моделі, тож до фото етикетки на коробці це ціни «від».",
+            "a": "Double Duty Crew бере фіксовану ціну за предмет: каркас ліжка до queen $149, king $239, ліжко з шухлядами, двоярусне або горище $259, тумбочка $69, комод $169 (до 4 шухляд), $209 (5–6 шухляд) або $249 (7 і більше), шафа IKEA PAX чи велика шафа $169 за секцію, стіл, письмовий стіл або тумба під ТВ $129, дитяче ліжечко чи сповивальний столик $139, вуличний стіл із 4 стільцями $199. За 3–4 предмети за один приїзд знижка 5%, за 5 і більше — 10%. Мінімальний виїзд із меблями $149, а точна ціна залежить від моделі, тож до фото етикетки на коробці це ціни «від».",
             "steps": ["Надішліть бренд і модель, фото етикетки на кожній коробці та кількість шухляд і дверей.",
                       "Відповідаємо фіксованою сумою: кожен предмет за ціною з меню, потім знижка 5% або 10% окремим рядком.",
                       "Високі й важкі меблі збираємо удвох: шафи та великі комоди так швидше і безпечніше.",
@@ -41,7 +41,7 @@ ANSWERS2 = [
         },
         "es": {
             "q": "¿Cuánto cuesta armar muebles en Miami y Fort Lauderdale?",
-            "a": "Double Duty Crew cobra un precio fijo por pieza: estructura de cama hasta queen $109, cama king $189, cama con cajones, litera o cama alta $199, mesita de noche $59, cómoda $129 (hasta 4 cajones), $159 (5-6 cajones) o $189 (7 o más), clóset IKEA PAX o ropero grande $169 por sección, escritorio, mesa o mueble de TV $99, cuna o cambiador $109 y juego de exterior (mesa y 4 sillas) $159. Con 3 o 4 piezas en una visita hay 5% de descuento, y con 5 o más, 10%. La visita mínima es $129 y el precio final depende del modelo, así que son precios desde hasta ver la etiqueta de la caja.",
+            "a": "Double Duty Crew cobra un precio fijo por pieza: estructura de cama hasta queen $149, cama king $239, cama con cajones, litera o cama alta $259, mesita de noche $69, cómoda $169 (hasta 4 cajones), $209 (5-6 cajones) o $249 (7 o más), clóset IKEA PAX o ropero grande $169 por sección, escritorio, mesa o mueble de TV $129, cuna o cambiador $139 y juego de exterior (mesa y 4 sillas) $199. Con 3 o 4 piezas en una visita hay 5% de descuento, y con 5 o más, 10%. La visita mínima con muebles es $149 y el precio final depende del modelo, así que son precios desde hasta ver la etiqueta de la caja.",
             "steps": ["Envíe la marca y el modelo, una foto de la etiqueta de cada caja y el número de cajones y puertas.",
                       "Le respondemos con un total fijo: cada pieza a su precio del menú y luego el descuento de 5% o 10% en una línea aparte.",
                       "Las piezas altas y pesadas las arman dos personas, lo que es más rápido y seguro para roperos y cómodas grandes.",
