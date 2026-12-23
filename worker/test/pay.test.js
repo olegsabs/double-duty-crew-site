@@ -21,6 +21,8 @@ function setup() {
     const path = String(url).replace('https://api.stripe.com/v1/checkout/sessions', '');
     if (init.method === 'POST' && path === '') {
       const f = Object.fromEntries(new URLSearchParams(init.body));
+      // Stripe's live answer of 2026-12-23: the old parameter is refused.
+      if (Object.keys(f).some((k) => k.startsWith('payment_method_types'))) return Response.json({ error: { type: 'invalid_request_error' } }, { status: 400 });
       forms.push(f);
       const n = sessions.size + 1;
       const s = { id: 'cs_live_0000000000' + n, url: 'https://checkout.stripe.com/' + n, status: 'open', payment_status: 'unpaid', payment_intent: 'pi_' + n,
@@ -78,6 +80,7 @@ test('the tip is its own Checkout line and the price comes from the server', asy
   assert.equal(f['line_items[1][price_data][unit_amount]'], '2580');
   assert.equal(f['line_items[1][price_data][product_data][name]'], 'Tip');
   assert.equal(f['payment_intent_data[metadata][tip_cents]'], '2580');
+  assert.deepEqual([f['allowed_payment_method_types[0]'], f['allowed_payment_method_types[1]']], ['card', 'link']);
 });
 
 test('no tip: one line only', async () => {
