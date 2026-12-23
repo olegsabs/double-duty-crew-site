@@ -1503,7 +1503,7 @@ def llms_txt():
     lines = [f"# {SITE['name']}", "",
              f"> Two-person handyman crew based in {SITE['base_city']}, Florida, focused on oceanfront condo owners, many of them seasonal, from Bal Harbour and Sunny Isles Beach to Aventura and Hallandale Beach. Also serves homes and condos across all of Southeast Florida (Miami-Dade, Broward and Palm Beach counties). Photo report after every job; can work while the owner is away if the building allows access. English, Russian and Ukrainian.", "",
              f"- Phone / text: {SITE['phone_display']}", f"- Email: {SITE['email']}", f"- Hours: {SITE['hours_en']}",
-             f"- Prices: flat price per task, visit minimum ${VM}; TV mounting $149 up to 65 inches (concrete or metal studs +$50); bed frame assembly up to queen $149 (king $239), visit minimum with furniture $149; first small fix $79; season open or close from $295.",
+             f"- Prices: flat price per task, visit minimum ${VM}; TV mounting $149 up to 65 inches (concrete or metal studs +$50); bed frame assembly up to queen $149 (king $239), visit minimum with furniture $149; first small fix $79; season open or close from $295; Setup Day for people moving in: the two of us for up to 8 hours on site $1,490, Setup Half Day up to 4 hours $790 (assembly, TVs, art, mirrors and curtains hung, everything placed, packaging out, vacuum, photo report).",
              "- Payment: card, Zelle, cash after the job.",
              "- Not offered: electrical, plumbing, permitted or structural work, jobs over $2,500. Handyman service, not a contractor.",
              "- Areas: all of Southeast Florida (Miami-Dade, Broward and Palm Beach counties): " + ", ".join(ALL_CITIES) + ".", "", "## Services", ""]

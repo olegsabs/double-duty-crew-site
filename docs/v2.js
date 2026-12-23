@@ -208,6 +208,86 @@ const locales = {
     "Спальня",
     "Dormitorio"
   ],
+  "setup.kicker": [
+    "Только переехали",
+    "Щойно переїхали",
+    "Recién mudados"
+  ],
+  "setup.title": [
+    "Setup Day: дом готов к вечеру",
+    "Setup Day: дім готовий до вечора",
+    "Setup Day: su casa lista esta noche"
+  ],
+  "setup.lead": [
+    "Нас двое, один день, одна фиксированная цена. Точную цену вы знаете до начала, а в конце получаете фото каждой вещи.",
+    "Нас двоє, один день, одна фіксована ціна. Точну ціну ви знаєте до початку, а наприкінці отримуєте фото кожної речі.",
+    "Somos dos, un día, un precio fijo. Usted sabe el precio exacto antes de empezar y recibe fotos de cada pieza al terminar."
+  ],
+  "setup.inc1": [
+    "Собираем мебель и крепим её к стене",
+    "Збираємо меблі та кріпимо їх до стіни",
+    "Armamos los muebles y los anclamos a la pared"
+  ],
+  "setup.inc2": [
+    "Вешаем телевизоры, картины, зеркала, полки, карнизы и жалюзи",
+    "Вішаємо телевізори, картини, дзеркала, полиці, карнизи та жалюзі",
+    "Colgamos televisores, cuadros, espejos, repisas, barras de cortina y persianas"
+  ],
+  "setup.inc3": [
+    "Расставляем всё так, как вам нужно",
+    "Розставляємо все так, як вам потрібно",
+    "Colocamos todo donde usted lo quiere"
+  ],
+  "setup.inc4": [
+    "Защищаем пол и стены, пока работаем",
+    "Захищаємо підлогу і стіни, поки працюємо",
+    "Protegemos pisos y paredes mientras trabajamos"
+  ],
+  "setup.inc5": [
+    "Выносим упаковку и пылесосим перед уходом",
+    "Виносимо упаковку і пилососимо перед виходом",
+    "Sacamos los empaques y aspiramos antes de irnos"
+  ],
+  "setup.not": [
+    "Не входит: электрика, сантехника, проводка в стене, кронштейны и другие материалы, перевозка между адресами.",
+    "Не входить: електрика, сантехніка, проводка в стіні, кронштейни та інші матеріали, перевезення між адресами.",
+    "No incluye: electricidad, plomería, cableado dentro de la pared, soportes y otros materiales, transporte entre direcciones."
+  ],
+  "setup.half": [
+    "Setup Half Day, полдня",
+    "Setup Half Day, пів дня",
+    "Setup Half Day, medio día"
+  ],
+  "setup.halfNote": [
+    "Двое, до 4 часов на месте",
+    "Двоє, до 4 годин на місці",
+    "Dos personas, hasta 4 horas en el lugar"
+  ],
+  "setup.day": [
+    "Setup Day, день",
+    "Setup Day, день",
+    "Setup Day, día completo"
+  ],
+  "setup.dayNote": [
+    "Двое, до 8 часов на месте",
+    "Двоє, до 8 годин на місці",
+    "Dos personas, hasta 8 horas en el lugar"
+  ],
+  "setup.cta": [
+    "Прислать фото комнат",
+    "Надіслати фото кімнат",
+    "Enviar fotos de los cuartos"
+  ],
+  "setup.cta2": [
+    "Спросить через форму",
+    "Запитати через форму",
+    "Preguntar en el formulario"
+  ],
+  "setup.note": [
+    "Пришлите фото комнат и коробок. Мы подтвердим, что успеем за день, до бронирования. Короткий понятный список считаем по ценам за каждую работу, если так дешевле.",
+    "Надішліть фото кімнат і коробок. Ми підтвердимо, що встигнемо за день, до бронювання. Короткий зрозумілий список рахуємо за цінами за кожну роботу, якщо так дешевше.",
+    "Envíe fotos de los cuartos y las cajas. Confirmamos qué cabe en el día antes de reservar. Una lista corta y clara se cobra por tarea cuando sale más barato."
+  ],
   "kits.nursery": [
     "Детская: сборка",
     "Дитяча: збирання",
