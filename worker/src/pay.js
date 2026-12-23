@@ -10,6 +10,7 @@
 // page and goes to Checkout as its own line, which keeps it apart from the work in the books.
 
 const API = 'https://api.stripe.com/v1';
+const API_VERSION = '2026-12-16.endive'; // pinned: the account default can change under us
 const SITE_URL = 'https://doubledutycrew.com';
 export const PERCENTS = [10, 20, 30];
 const MIN_CENTS = 100;
@@ -47,7 +48,7 @@ export function tipCents(amount, tip) {
 }
 
 async function stripe(env, fetcher, method, path, form, idem) {
-  const headers = { authorization: 'Bearer ' + env.STRIPE_KEY };
+  const headers = { authorization: 'Bearer ' + env.STRIPE_KEY, 'stripe-version': API_VERSION };
   if (form) headers['content-type'] = 'application/x-www-form-urlencoded';
   if (idem) headers['idempotency-key'] = idem;
   const r = await fetcher(API + path, { method, headers, body: form ? new URLSearchParams(form).toString() : undefined });
@@ -146,7 +147,7 @@ async function choose(request, env, fetcher) {
   const meta = { pay_id: rec.id, work_cents: rec.amount, tip_cents: tip, ref: rec.ref };
   const form = {
     mode: 'payment', locale: LOCALE[lang], client_reference_id: rec.id,
-    'payment_method_types[0]': 'card', 'payment_method_types[1]': 'link',
+    'allowed_payment_method_types[0]': 'card', 'allowed_payment_method_types[1]': 'link',
     success_url: SITE_URL + '/pay/?s={CHECKOUT_SESSION_ID}#' + rec.id,
     cancel_url: SITE_URL + '/pay/#' + rec.id,
     expires_at: Math.floor(Date.now() / 1000) + SESSION_LIFE,

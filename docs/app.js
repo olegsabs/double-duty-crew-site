@@ -7,6 +7,7 @@
   // Ad tags load only when their ids are set in build.py. A lead counts once, when the Worker saved it;
   // its id is the event id, so the Pixel and the Worker's server-side Lead are counted as one.
   function track(name, id) {
+    try { document.dispatchEvent(new CustomEvent('ddc:track', { detail: { name: name, id: id } })); } catch (e) {}
     try {
       var ads = window.ddcAds || {};
       if (window.gtag) {
@@ -331,4 +332,28 @@
     });
   }, { threshold: 0.5 });
   nums.forEach(function (n) { io2.observe(n); });
+})();
+
+// Phone bar: shown only between the page's first buttons and the request form, so it never
+// covers the content it repeats or the footer.
+(function () {
+  var bar = document.querySelector('[data-sticky]');
+  if (!bar || !('IntersectionObserver' in window)) { if (bar) bar.classList.add('on'); return; }
+  var seen = {}, marks = [].slice.call(document.querySelectorAll('.hero .cta, #calc .calc, #quote, .foot'));
+  var passedHero = false;
+  function paint() {
+    var busy = marks.some(function (m, i) { return seen[i]; });
+    bar.classList.toggle('on', passedHero && !busy);
+  }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (en) {
+      var i = marks.indexOf(en.target);
+      seen[i] = en.isIntersecting;
+      if (i === 0 && !en.isIntersecting && en.boundingClientRect.top < 0) passedHero = true;
+      if (i === 0 && en.isIntersecting) passedHero = false;
+    });
+    paint();
+  });
+  marks.forEach(function (m) { io.observe(m); });
+  if (!document.querySelector('.hero .cta')) passedHero = true;
 })();

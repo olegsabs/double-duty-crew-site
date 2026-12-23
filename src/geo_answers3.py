@@ -241,7 +241,7 @@ ANSWERS3 = [
         "services": ["furniture-assembly"],
         "en": {
             "q": "How much does it cost to assemble a grill, a patio umbrella or an outdoor furniture set?",
-            "a": "Double Duty Crew assembles a grill or a patio umbrella for $119 to $229, depending on the model, and an outdoor set of a table and 4 chairs for $159. We do not build gazebos or pergolas. Connecting a grill to a gas line is not our work; a natural-gas hookup is for a licensed gas pro.",
+            "a": "Double Duty Crew assembles a grill or a patio umbrella for $119 to $229, depending on the model, and an outdoor set of a table and 4 chairs for $199. We do not build gazebos or pergolas. Connecting a grill to a gas line is not our work; a natural-gas hookup is for a licensed gas pro.",
             "steps": ["Send the brand and model and a photo of the box label, so we can name the firm price.",
                       "We assemble on the balcony, patio or terrace, or in a spot you choose, and keep the packaging out of the way.",
                       "For an umbrella we set it in your base and check it opens, tilts and locks.",
@@ -250,7 +250,7 @@ ANSWERS3 = [
         },
         "ru": {
             "q": "Сколько стоит собрать гриль, уличный зонт или комплект садовой мебели?",
-            "a": "Double Duty Crew собирает гриль или уличный зонт за $119–229 в зависимости от модели, а уличный комплект из стола и 4 стульев — за $159. Беседки и перголы мы не собираем. Подключение гриля к газовой линии — не наша работа; это для лицензированного газовщика.",
+            "a": "Double Duty Crew собирает гриль или уличный зонт за $119–229 в зависимости от модели, а уличный комплект из стола и 4 стульев — за $199. Беседки и перголы мы не собираем. Подключение гриля к газовой линии — не наша работа; это для лицензированного газовщика.",
             "steps": ["Пришлите бренд и модель и фото этикетки на коробке, чтобы назвать точную цену.",
                       "Собираем на балконе, патио или террасе либо там, где скажете, упаковку убираем из-под ног.",
                       "Зонт ставим в вашу подставку и проверяем, что он открывается, наклоняется и фиксируется.",
@@ -259,7 +259,7 @@ ANSWERS3 = [
         },
         "uk": {
             "q": "Скільки коштує зібрати гриль, вуличну парасолю або комплект садових меблів?",
-            "a": "Double Duty Crew збирає гриль або вуличну парасолю за $119–229 залежно від моделі, а вуличний комплект зі столу та 4 стільців — за $159. Альтанки та перголи ми не збираємо. Під'єднання гриля до газової лінії — не наша робота; це для ліцензованого газовика.",
+            "a": "Double Duty Crew збирає гриль або вуличну парасолю за $119–229 залежно від моделі, а вуличний комплект зі столу та 4 стільців — за $199. Альтанки та перголи ми не збираємо. Під'єднання гриля до газової лінії — не наша робота; це для ліцензованого газовика.",
             "steps": ["Надішліть бренд і модель та фото етикетки на коробці, щоб назвати точну ціну.",
                       "Збираємо на балконі, патіо чи терасі або там, де скажете, пакування прибираємо з-під ніг.",
                       "Парасолю ставимо у вашу підставку й перевіряємо, що вона відкривається, нахиляється та фіксується.",
@@ -268,7 +268,7 @@ ANSWERS3 = [
         },
         "es": {
             "q": "¿Cuánto cuesta armar una parrilla, una sombrilla de patio o un juego de muebles de exterior?",
-            "a": "Double Duty Crew arma una parrilla o una sombrilla de patio por $119 a $229, según el modelo, y un juego de exterior de mesa y 4 sillas por $159. No armamos gazebos ni pérgolas. Conectar una parrilla a una línea de gas no es nuestro trabajo; eso le corresponde a un profesional de gas con licencia.",
+            "a": "Double Duty Crew arma una parrilla o una sombrilla de patio por $119 a $229, según el modelo, y un juego de exterior de mesa y 4 sillas por $199. No armamos gazebos ni pérgolas. Conectar una parrilla a una línea de gas no es nuestro trabajo; eso le corresponde a un profesional de gas con licencia.",
             "steps": ["Envíe la marca y el modelo y una foto de la etiqueta de la caja para darle el precio final.",
                       "Armamos en el balcón, el patio o la terraza, o donde usted indique, y dejamos el empaque fuera del paso.",
                       "La sombrilla la colocamos en su base y verificamos que abra, se incline y quede trabada.",

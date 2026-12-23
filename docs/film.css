@@ -1,0 +1,245 @@
+/* Two parts. First the film (v2-film-*, all a site needs), then the film's own page (.film-page: intro, counter, facts;
+   a site leaves that part out).
+
+   The film without its script is a plain list: a still of the finished piece and the cards one under another. The class
+   film-on on <html>, set in the page's head before the first paint, turns the list into a tall track with a stage that
+   stays in the window. So nobody without a script, with reduced motion or with a dead line ever meets empty screens.
+
+   Everything about size is here and in small-window units (svh), none of it in the script: the poster stands exactly
+   where the pictures will, and a phone's toolbar that folds away moves nothing. */
+[data-room].v2-film-track {
+  color-scheme: dark;
+  --film-bg: #060606;
+  --film-ink: #ecebe5;
+  --film-muted: #96958e;
+  --film-line: #2a2b2f;
+  --film-brass: #d0a961;
+  --film-scrim: 6, 6, 6;
+}
+[data-room="studio"].v2-film-track {
+  color-scheme: light;
+  --film-bg: #f6f2ea;
+  --film-ink: #1b1a17;
+  --film-muted: #6a665d;
+  --film-line: #d9d3c5;
+  --film-brass: #84642a;
+  --film-scrim: 246, 242, 234;
+}
+.v2-film-track {
+  --screens: 5;              /* windows of scroll the pictures take; a page sets its own on the track */
+  --hold: 1;                 /* and how many more the last picture stands before the stage lets go */
+  --film-h: min(100vh, 1400px);      /* a search engine looks through a very tall window */
+  --film-share: .75;         /* of the window's height, at most, for the picture in an upright window */
+  --film-full: 56.25vw;      /* the picture's height when it is as wide as the window */
+  background: var(--film-bg); color: var(--film-ink); transition: background-color .5s ease, color .5s ease;
+}
+@supports (height: 100svh) { .v2-film-track { --film-h: min(100svh, 1400px); } }
+@media (orientation: portrait) { .v2-film-track { --film-full: 100vw; } }
+@media (max-width: 599px) { .v2-film-track { --film-share: .6; } }
+.v2-film-track, .v2-film-stage, .v2-film-pic, .v2-film-pic *, .v2-film-beats, .v2-film-beats li { box-sizing: border-box; }
+
+/* ---------------------------------------------------------------- the list */
+.v2-film-pic, .v2-film-rooms, .v2-film-load { display: none; }
+.v2-film-done { display: block; }
+.v2-film-done img { display: block; width: 100%; height: auto; max-height: 80vh; object-fit: contain; }
+.v2-film-beats { list-style: none; margin: 0 auto; max-width: 1200px; padding: 28px 20px; display: grid; gap: 26px; }
+.v2-film-beats li { max-width: 34em; display: flex; flex-direction: column; gap: 6px; }
+.v2-film-beats :is(h2, h3) { margin: 0; font-size: clamp(22px, 2.4vw, 32px); line-height: 1.1; text-wrap: balance; }
+.v2-film-beats p { margin: 0; color: var(--film-muted); font-size: 16px; line-height: 1.5; }
+.v2-film-beats .v2-film-step { color: var(--film-brass); }
+.v2-film-ask { display: none; }
+.film-ask .v2-film-ask { display: block; margin: 0 auto 28px; font: inherit; font-weight: 500; padding: 14px 22px; min-height: 48px; border: 0; border-radius: 999px;
+                         background: var(--film-ink); color: var(--film-bg); cursor: pointer; }
+
+/* the way past the film: for the keyboard here, always in sight with .v2-film-skip-shown */
+.v2-film-skip { position: absolute; z-index: 4; left: 12px; top: 12px; padding: 12px 16px; border-radius: 999px; background: var(--film-ink); color: var(--film-bg); text-decoration: none; }
+.v2-film-skip:not(:focus, .v2-film-skip-shown) { width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------------------------------------------------------------- the film */
+.film-on .v2-film-track { position: relative; height: calc(var(--film-h) * (1 + var(--screens) + var(--hold))); }
+/* the stage grows with a phone's window when the toolbar folds; the track does not, and the last picture's hold takes the difference */
+.film-on .v2-film-stage { position: sticky; top: 0; height: var(--film-h); min-height: min(100dvh, 1400px); overflow: hidden; display: flex; flex-direction: column; }
+.film-on .v2-film-done, .film-on .v2-film-ask { display: none; }
+
+/* the picture: full window when the window is wider than tall, a band above the words when it is upright or nearly square */
+.film-on .v2-film-pic { display: block; position: absolute; inset: 0; }
+.v2-film-pic canvas, .v2-film-pic .v2-film-sharp, .v2-film-poster img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; display: block; }
+/* the canvas lies over the poster, and shows itself when the film first moves: until then the poster is the sharper of the two */
+.v2-film-pic canvas { opacity: 0; }
+.v2-film-live .v2-film-pic canvas { opacity: 1; }
+/* the sharp picture lies exactly over the moving one; it comes in like a lens finding focus and goes at once */
+.v2-film-pic .v2-film-sharp { opacity: 0; pointer-events: none; }
+.v2-film-pic .v2-film-sharp.on { opacity: 1; transition: opacity .22s ease-out; }
+/* where the picture ends on an upright phone it melts into the page; an eased ramp, so no line shows where it starts */
+.v2-film-melt { display: none; position: absolute; left: 0; right: 0; height: 20%; pointer-events: none;
+  --ramp: rgba(var(--film-scrim), 1) 0%, rgba(var(--film-scrim), 0.738) 19%, rgba(var(--film-scrim), 0.541) 34%, rgba(var(--film-scrim), 0.382) 47%, rgba(var(--film-scrim), 0.278) 56.5%, rgba(var(--film-scrim), 0.194) 65%, rgba(var(--film-scrim), 0.126) 73%, rgba(var(--film-scrim), 0.075) 80.2%, rgba(var(--film-scrim), 0.042) 86.1%, rgba(var(--film-scrim), 0.021) 91%, rgba(var(--film-scrim), 0.008) 95.2%, rgba(var(--film-scrim), 0.002) 98.2%, rgba(var(--film-scrim), 0) 100%; }
+.v2-film-melt.top { top: -1px; background: linear-gradient(to bottom, var(--ramp)); }
+.v2-film-melt.bottom { bottom: -1px; background: linear-gradient(to top, var(--ramp)); }
+
+.film-on .v2-film-rooms { position: absolute; z-index: 3; top: 12px; right: 12px; display: flex; gap: 0; padding: 3px; border-radius: 999px;
+         background: rgba(var(--film-scrim), .72); border: 1px solid var(--film-line); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.v2-film-rooms button { font: inherit; font-size: 13px; font-weight: 500; line-height: 1; color: var(--film-muted); background: none; border: 0; padding: 9px 14px; border-radius: 999px; cursor: pointer; }
+.v2-film-rooms button[aria-pressed="true"] { background: var(--film-ink); color: var(--film-bg); }
+.v2-film-rooms button:focus-visible, .v2-film-beats a:focus-visible { outline: 2px solid var(--film-brass); outline-offset: 2px; }
+
+/* a thin line at the top while a stand-in is on screen and the picture itself is on its way */
+.film-on .v2-film-load { display: block; position: absolute; z-index: 3; top: 0; left: 0; height: 2px; width: 100%; background: var(--film-brass); opacity: 0; transform: scaleX(.3); transform-origin: 0 50%; transition: opacity .6s ease .6s, transform 3s ease-out; }
+.film-on .v2-film-load.v2-film-busy { opacity: .8; transform: scaleX(1); }
+
+/* words that ride with the film: the cards in one place, like the title block of a drawing; two of them stand on the
+   right (data-side), because the work is at the lower left there. Only the card that stands takes the pointer */
+.film-on .v2-film-beats { --pad: 28px; position: absolute; z-index: 2; top: 28px; left: 28px; right: 28px; bottom: 28px; grid-template-rows: minmax(0, 1fr); max-width: none; margin: 0; padding: 0; gap: 0; pointer-events: none; }
+.film-on .v2-film-beats li { grid-area: 1 / 1; align-self: end; justify-self: start; opacity: 0; max-width: none;
+            width: min(26em, calc(100vw - 56px)); padding: 18px 20px 20px; border: 1px solid var(--film-line); border-radius: 4px;
+            background: rgba(var(--film-scrim), .84); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.film-on .v2-film-beats li.v2-film-close { will-change: opacity; }
+.film-on .v2-film-beats li:not(.v2-film-close) { -webkit-backdrop-filter: none; backdrop-filter: none; }
+.film-on .v2-film-beats li.v2-film-now :is(a, button) { pointer-events: auto; }
+.film-on .v2-film-beats li[data-side="right"] { justify-self: end; }
+[data-room="studio"] .v2-film-stage, [data-room="studio"].v2-film-track .v2-film-stage { --film-muted: #55514a; --film-brass: #6b4f1c; }    /* on a card over walnut the page's own two are too pale */
+
+@media (max-aspect-ratio: 5/4) {
+  .film-on .v2-film-pic { position: relative; inset: auto; width: 100%; flex: none;
+    --film-size: min(var(--film-full), calc(var(--film-h) * var(--film-share)));
+    height: var(--film-size); margin-top: max(52px, calc((var(--film-h) - var(--film-size)) * .22)); }
+  .film-on .v2-film-melt { display: block; }
+  .film-on .v2-film-beats { position: relative; grid-template-rows: auto; top: auto; left: auto; right: auto; bottom: auto; padding: 18px 20px 0; flex: 1 1 auto; align-content: start; }
+  .film-on .v2-film-beats li, .film-on .v2-film-beats li[data-side] { align-self: start; justify-self: start; width: auto; padding: 0; border: 0; border-radius: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+/* a phone on its side: the picture is some 340 px tall, so a card is one line; the rest of it stays for a screen reader */
+@media (max-height: 480px) and (min-aspect-ratio: 5/4) {
+  .film-on .v2-film-beats { --pad: 16px; left: 16px; right: 16px; bottom: 12px; }
+  .film-on .v2-film-beats li { width: auto; max-width: 62vw; padding: 8px 12px; }
+  .film-on .v2-film-beats :is(h2, h3) { font-size: 16px; }
+  .film-on .v2-film-beats p, .film-on .v2-film-beats .v2-film-step { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+/* a small upright phone */
+@media (max-height: 580px) and (max-aspect-ratio: 1/1) {
+  .film-on .v2-film-beats { padding-top: 10px; }
+  .film-on .v2-film-beats :is(h2, h3) { font-size: 20px; }
+  .film-on .v2-film-beats p { font-size: 14px; line-height: 1.4; }
+}
+
+/* ---------------------------------------------------------------- words that move with the film
+   A card with data-motion is no box but type on the picture. player.js sets --in, --in2, --out (0..1) on it, --show on a
+   line that waits for its mark, --click on the glyph; here they become motion, and only in transform, opacity and, where
+   there is a mouse and a large window, blur. Without the numbers (less motion asked for, no player) everything is in place.
+   A page may set --film-display (headlines and numerals), --film-text and --film-heavy (the big line's weight). */
+.v2-film-glyph { display: none; }
+.v2-film-row { display: block; }
+.v2-film-whole { display: inline-block; }      /* a sentence of the big line that stays in one piece */
+.v2-film-num { font-variant-numeric: lining-nums tabular-nums; }
+.v2-film-big, .v2-film-num, .v2-film-glyph { font-family: var(--film-display, inherit); }
+.v2-film-big:lang(ru), .v2-film-big:lang(uk) { font-family: var(--film-text, inherit); }      /* the display face has no Cyrillic; its numerals serve every language */
+.v2-film-big .v2-film-num { font-family: var(--film-display, inherit); }
+
+.film-on .v2-film-beats li[data-motion] {
+  --big: 56px; --small: 28px; --glyph: calc(var(--film-h) * .28);          /* --glyph: the height of the great numeral */
+  --edge: calc(clamp(28px, 6vw, 96px) - var(--pad));
+  align-self: center; width: min(480px, 100%); margin: 0 var(--edge); padding: 0; gap: 14px; border: 0; border-radius: 0;
+  background: none; -webkit-backdrop-filter: none; backdrop-filter: none; isolation: isolate; font-family: var(--film-text, inherit); }
+.film-on .v2-film-beats li[data-motion][data-side="right"] { justify-self: end; }
+.film-on .v2-film-beats li[data-motion][data-side="centre"] { justify-self: center; align-self: end; align-items: center; text-align: center; }
+.film-on .v2-film-beats li[data-motion][data-height="low"] { align-self: end; margin-bottom: calc(var(--film-h) * .12 - var(--pad)); }
+.film-on .v2-film-beats li[data-motion] .v2-film-big { font-size: var(--big); font-weight: var(--film-heavy, 700); line-height: 1.1; letter-spacing: -.02em; }
+.film-on .v2-film-beats li[data-motion] .v2-film-small { font-size: var(--small); font-weight: 500; line-height: 1.3; color: var(--film-ink); text-wrap: balance; }
+/* words over a bright part of the picture: the room's own shade close round the letters. It stands still in the layer that moves, so it costs nothing in a scroll */
+.film-on .v2-film-beats li[data-motion] :is(.v2-film-big, .v2-film-small) { text-shadow: 0 0 .12em rgba(var(--film-scrim), .55), 0 0 .7em rgba(var(--film-scrim), .75); }
+.film-on .v2-film-beats li[data-motion] .v2-film-row { white-space: nowrap; }
+
+/* a hair wider than the column ("На каждой работе."), it runs into the margin rather than leave a stray word on a line of its own */
+@media (min-aspect-ratio: 5/4) and (min-width: 1000px) { .film-on .v2-film-beats li[data-motion] .v2-film-whole { white-space: nowrap; } }
+/* The words beside the furniture: the picture grows with the window and the column did not, so on a laptop its first
+   letters lay on the console's end and on the rear leg. While a card stands on the right no part reaches past .65 of
+   the picture's width (tools/dev/planb_sides.py), so the column begins at .665 of the picture at the earliest: --room
+   is what the window leaves from there to the margin, and the type goes by the column, up to the size of a large
+   screen. The picture covers the stage: a window wider than 16:9 cuts it above and below, a narrower one at the sides.
+   Every card but the one on the TV glass takes the same type, so the sizes do not jump from beat to beat. The stage is
+   taken to be as wide as the window, as it is on the site; in a narrower one the column still never leaves its box. */
+@media (min-aspect-ratio: 5/4) and (min-width: 1000px) {
+  .film-on .v2-film-beats li[data-motion]:not([data-side="screen"]) {
+    --pic: max(100vw, calc(var(--film-h) * 16 / 9));
+    --room: calc(50vw - var(--pic) * .165 - var(--pad) - var(--edge));
+    --col: clamp(280px, var(--room), 480px);
+    --big: calc(var(--col) * .1167); --small: clamp(22px, calc(var(--col) * .0583), 28px);
+    width: min(var(--col), 100%); }
+}
+
+/* inside a part of the picture: player.js gives the rectangle in px; the type goes by its width */
+.film-on .v2-film-beats li[data-motion][data-side="screen"] {
+  --wide: var(--film-rect-w, 440px); --big: clamp(22px, calc(var(--wide) * .094), 44px); --small: clamp(14px, calc(var(--wide) * .0515), 24px);
+  grid-area: auto; position: absolute; margin: 0; padding: 0 3%; gap: 12px; align-items: center; justify-content: center; text-align: center;
+  left: calc(var(--film-rect-l, 0px) - var(--pad)); top: calc(var(--film-rect-t, 0px) - var(--pad)); width: var(--wide); height: var(--film-rect-h, auto); }
+
+/* the motion: in, up 24 px out of a blur; out, 16 px further up. The small line, the button and whatever else follow the big line */
+.film-on .v2-film-beats li[data-motion] > * { --come: var(--in2, 1);
+  opacity: calc(var(--come) * var(--out, 1)); transform: translateY(calc((1 - var(--come)) * 24px - (1 - var(--out, 1)) * 16px)); }
+.film-on .v2-film-beats li[data-motion] > .v2-film-big { --come: var(--in, 1); }
+.film-on .v2-film-beats li[data-motion].v2-film-close > * { will-change: transform, opacity; }
+.film-on .v2-film-beats li[data-motion] [data-mark-show] { opacity: var(--show, 1); transform: translateY(calc((1 - var(--show, 1)) * 12px)); }
+@media (hover: hover) and (pointer: fine) and (min-width: 900px) {
+  .film-on .v2-film-beats li[data-motion].v2-film-close > :not(.v2-film-glyph) { filter: blur(calc((1 - var(--come)) * 8px)); }
+}
+
+/* a counting number keeps the room of its last value, so the words beside it stand still; the copy that keeps it is not seen, nor read out */
+.film-on .v2-film-beats li[data-motion] .v2-film-num[data-count-to] { display: inline-grid; justify-items: end; }
+.film-on .v2-film-beats li[data-motion] .v2-film-num[data-count-to]::after { content: attr(data-count-to); height: 0; overflow: hidden; visibility: hidden; }
+.film-on .v2-film-beats li[data-motion] .v2-film-num[data-count-steps] { display: inline-block; min-width: .82em; }
+
+/* the one great numeral, and the same number in the line, which is then only for a screen reader */
+.film-on .v2-film-beats li[data-motion] > .v2-film-glyph { --come: var(--in, 1); --from: -1; --dim: 1;
+  display: block; align-self: flex-start; font-size: calc(var(--glyph) / .7); line-height: .74; font-weight: var(--film-heavy, 700); font-variant-numeric: lining-nums; color: var(--film-brass);
+  opacity: calc(var(--come) * var(--out, 1) * var(--dim)); transform-origin: 50% 60%;
+  transform: translate(calc((1 - var(--come)) * var(--from) * 30vw), calc((1 - var(--out, 1)) * -16px)) scale(calc(1 + var(--click, 0) * .04)); }
+.film-on .v2-film-beats li[data-motion][data-side="right"] > .v2-film-glyph { --from: 1; }
+.film-on .v2-film-beats li[data-motion] .v2-film-said { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* data-veil: a soft shade of the room under the words of a card that lies on bright wood. Only there, and close to the words:
+   under every card, or wider, it took the shine off the steel beside them */
+.film-on .v2-film-beats li[data-motion][data-veil]::before { content: ""; position: absolute; z-index: -1; inset: -18% 12% -30% -25%; pointer-events: none;
+  background: radial-gradient(closest-side ellipse, rgba(var(--film-scrim), .76), rgba(var(--film-scrim), 0) 90%); opacity: calc(var(--in, 1) * var(--out, 1)); }
+
+@media (max-width: 760px) { .film-on .v2-film-beats li[data-motion] { --big: 36px; --small: 20px; gap: 10px; } }
+/* under the picture, as every other card, and the glyph behind the lines */
+@media (max-aspect-ratio: 5/4) {
+  .film-on .v2-film-beats li[data-motion], .film-on .v2-film-beats li[data-motion][data-side], .film-on .v2-film-beats li[data-motion][data-height] {
+    grid-area: 1 / 1; position: relative; left: auto; top: auto; height: auto; align-self: start; justify-self: start; align-items: flex-start; justify-content: flex-start; text-align: left; margin: 0; padding: 0;
+    width: min(100%, max(320px, 60vw)); }
+  .film-on .v2-film-beats li[data-motion], .film-on .v2-film-beats li[data-motion][data-side="screen"] { --big: 48px; --small: 26px; gap: 10px; }      /* an upright tablet: a fifth of the window is left under the picture */
+  .film-on .v2-film-beats li[data-motion][data-veil]::before { display: none; }
+  /* the glyph beside its words, never behind them */
+  .film-on .v2-film-beats li[data-motion] > .v2-film-glyph, .film-on .v2-film-beats li[data-motion][data-side="right"] > .v2-film-glyph { --from: -1; position: absolute; left: 0; top: 0; }
+  .film-on .v2-film-beats li[data-motion] { --glyph: calc(var(--film-h) * .16); }
+  .film-on .v2-film-beats li[data-motion] > .v2-film-glyph ~ * { margin-left: calc(var(--glyph) * .9); }
+  .film-on .v2-film-beats li[data-motion] > .v2-film-glyph + .v2-film-big { margin-top: calc(var(--glyph) * .1); }
+}
+@media (max-aspect-ratio: 5/4) and (max-width: 760px) { .film-on .v2-film-beats li[data-motion], .film-on .v2-film-beats li[data-motion][data-side="screen"] { --big: clamp(30px, 9.2vw, 46px); --small: clamp(20px, 5.6vw, 26px); --glyph: min(calc(var(--film-h) * .2), 34vw); width: 100%; } }
+/* a phone on its side */
+@media (max-height: 480px) and (min-aspect-ratio: 5/4) {
+  .film-on .v2-film-beats li[data-motion]:not([data-side="screen"]) { --big: 32px; --small: 20px; max-width: none; width: min(320px, 100%); gap: 8px; }
+  .film-on .v2-film-beats li[data-motion] .v2-film-small { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; }
+}
+/* a small upright phone */
+@media (max-height: 580px) and (max-aspect-ratio: 1/1) {
+  .film-on .v2-film-beats li[data-motion], .film-on .v2-film-beats li[data-motion][data-side="screen"] { --big: 28px; --small: 18px; gap: 6px; }
+}
+
+/* ---------------------------------------------------------------- the site's own additions (not from the film team's player.css) */
+html.film-on { scroll-behavior: auto; }      /* a smooth jump across the track would fetch pictures all the way */
+.v2-film-step { font: 500 12px/1.4 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: .08em; text-transform: uppercase; font-variant-numeric: tabular-nums; }
+.v2-film-beats li:not([data-motion]) :is(h2, h3) { font-family: var(--headline); font-weight: 500; letter-spacing: -.015em; color: var(--film-ink); }
+.v2-film-beats a:not(.v2-film-cta) { align-self: flex-start; margin-top: 8px; color: var(--film-ink); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--film-brass); }
+.v2-film-done { max-width: 1200px; margin: 0 auto; padding: 28px 20px 0; }
+@media (prefers-reduced-motion: reduce) { .v2-film-track { transition: none; } }
+/* the cards that move with the film (data-motion): the display face at the weight the film was set in, the site's text face, the one button */
+@font-face { font-family: "Fraunces Film"; src: url(/film-fraunces.woff2) format("woff2"); font-weight: 100 900; font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+.v2-film-track { --film-display: "Fraunces Film", Fraunces, Georgia, serif; --film-text: Inter, system-ui, sans-serif; --film-heavy: 700; }
+.v2-film-beats li[data-motion] { letter-spacing: 0; }
+.v2-film-beats li[data-motion] .v2-film-big { letter-spacing: -.02em; }
+.v2-film-beats li[data-motion] p { margin: 0; }
+.v2-film-cta { display: inline-block; padding: 13px 24px; border-radius: 999px; background: var(--film-ink); color: var(--film-bg); font-size: 16px; font-weight: 600; line-height: 1.25; text-decoration: none; }
+.v2-film-cta:focus-visible { outline: 2px solid var(--film-brass); outline-offset: 3px; }
+@media (max-height: 580px) { .v2-film-cta { padding: 8px 18px; font-size: 14px; } }
+/* a service page's bottom bar steps aside while its film fills the window (the class is set beside the film, in build.py) */
+html.film-on.film-in .sticky { transform: translateY(110%); visibility: hidden; }

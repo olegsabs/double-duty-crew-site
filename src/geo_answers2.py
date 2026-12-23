@@ -11,7 +11,7 @@ ANSWERS2 = [
         "services": ["furniture-assembly"],
         "en": {
             "q": "How much does furniture assembly cost in Miami and Fort Lauderdale?",
-            "a": "Double Duty Crew charges a flat price per piece: a bed frame up to queen is $109, a king bed frame $189, a storage, bunk or loft bed $199, a nightstand $59, a dresser $129 (up to 4 drawers), $159 (5-6 drawers) or $189 (7 or more), an IKEA PAX or large wardrobe $169 per section, a desk, table or TV stand $99, a crib or changing table $109 and an outdoor table with 4 chairs $159. Three or four pieces in one visit are 5% off and five or more are 10% off. The visit minimum is $129, and the firm price comes from the model, so these are starting prices until we see the box label.",
+            "a": "Double Duty Crew charges a flat price per piece: a bed frame up to queen is $149, a king bed frame $239, a storage, bunk or loft bed $259, a nightstand $69, a dresser $169 (up to 4 drawers), $209 (5-6 drawers) or $249 (7 or more), an IKEA PAX or large wardrobe $169 per section, a desk, table or TV stand $129, a crib or changing table $139 and an outdoor table with 4 chairs $199. Three or four pieces in one visit are 5% off and five or more are 10% off. The visit minimum with furniture is $149, and the firm price comes from the model, so these are starting prices until we see the box label.",
             "steps": ["Send the brand and model, a photo of the label on every box, and the number of drawers and doors.",
                       "We reply with a fixed total: each piece at its menu price, then the 5% or 10% volume discount as its own line.",
                       "Two people assemble tall and heavy pieces, which is faster and safer for wardrobes and big dressers.",
@@ -21,7 +21,7 @@ ANSWERS2 = [
         },
         "ru": {
             "q": "Сколько стоит сборка мебели в Майами и Форт-Лодердейле?",
-            "a": "Double Duty Crew берёт фиксированную цену за предмет: каркас кровати до queen $109, king $189, кровать с ящиками, двухъярусная или чердак $199, тумбочка $59, комод $129 (до 4 ящиков), $159 (5–6 ящиков) или $189 (7 и больше), шкаф IKEA PAX или большой шкаф $169 за секцию, стол, письменный стол или тумба под ТВ $99, детская кроватка или пеленальный столик $109, уличный стол с 4 стульями $159. За 3–4 предмета за один приезд скидка 5%, за 5 и больше — 10%. Минимальный выезд $129, а точная цена зависит от модели, поэтому до фото этикетки на коробке это цены «от».",
+            "a": "Double Duty Crew берёт фиксированную цену за предмет: каркас кровати до queen $149, king $239, кровать с ящиками, двухъярусная или чердак $259, тумбочка $69, комод $169 (до 4 ящиков), $209 (5–6 ящиков) или $249 (7 и больше), шкаф IKEA PAX или большой шкаф $169 за секцию, стол, письменный стол или тумба под ТВ $129, детская кроватка или пеленальный столик $139, уличный стол с 4 стульями $199. За 3–4 предмета за один приезд скидка 5%, за 5 и больше — 10%. Минимальный выезд с мебелью $149, а точная цена зависит от модели, поэтому до фото этикетки на коробке это цены «от».",
             "steps": ["Пришлите бренд и модель, фото этикетки на каждой коробке и количество ящиков и дверей.",
                       "Отвечаем фиксированной суммой: каждый предмет по цене из меню, затем скидка 5% или 10% отдельной строкой.",
                       "Высокую и тяжёлую мебель собираем вдвоём: шкафы и большие комоды так быстрее и безопаснее.",
@@ -31,7 +31,7 @@ ANSWERS2 = [
         },
         "uk": {
             "q": "Скільки коштує збирання меблів у Маямі та Форт-Лодердейлі?",
-            "a": "Double Duty Crew бере фіксовану ціну за предмет: каркас ліжка до queen $109, king $189, ліжко з шухлядами, двоярусне або горище $199, тумбочка $59, комод $129 (до 4 шухляд), $159 (5–6 шухляд) або $189 (7 і більше), шафа IKEA PAX чи велика шафа $169 за секцію, стіл, письмовий стіл або тумба під ТВ $99, дитяче ліжечко чи сповивальний столик $109, вуличний стіл із 4 стільцями $159. За 3–4 предмети за один приїзд знижка 5%, за 5 і більше — 10%. Мінімальний виїзд $129, а точна ціна залежить від моделі, тож до фото етикетки на коробці це ціни «від».",
+            "a": "Double Duty Crew бере фіксовану ціну за предмет: каркас ліжка до queen $149, king $239, ліжко з шухлядами, двоярусне або горище $259, тумбочка $69, комод $169 (до 4 шухляд), $209 (5–6 шухляд) або $249 (7 і більше), шафа IKEA PAX чи велика шафа $169 за секцію, стіл, письмовий стіл або тумба під ТВ $129, дитяче ліжечко чи сповивальний столик $139, вуличний стіл із 4 стільцями $199. За 3–4 предмети за один приїзд знижка 5%, за 5 і більше — 10%. Мінімальний виїзд із меблями $149, а точна ціна залежить від моделі, тож до фото етикетки на коробці це ціни «від».",
             "steps": ["Надішліть бренд і модель, фото етикетки на кожній коробці та кількість шухляд і дверей.",
                       "Відповідаємо фіксованою сумою: кожен предмет за ціною з меню, потім знижка 5% або 10% окремим рядком.",
                       "Високі й важкі меблі збираємо удвох: шафи та великі комоди так швидше і безпечніше.",
@@ -41,7 +41,7 @@ ANSWERS2 = [
         },
         "es": {
             "q": "¿Cuánto cuesta armar muebles en Miami y Fort Lauderdale?",
-            "a": "Double Duty Crew cobra un precio fijo por pieza: estructura de cama hasta queen $109, cama king $189, cama con cajones, litera o cama alta $199, mesita de noche $59, cómoda $129 (hasta 4 cajones), $159 (5-6 cajones) o $189 (7 o más), clóset IKEA PAX o ropero grande $169 por sección, escritorio, mesa o mueble de TV $99, cuna o cambiador $109 y juego de exterior (mesa y 4 sillas) $159. Con 3 o 4 piezas en una visita hay 5% de descuento, y con 5 o más, 10%. La visita mínima es $129 y el precio final depende del modelo, así que son precios desde hasta ver la etiqueta de la caja.",
+            "a": "Double Duty Crew cobra un precio fijo por pieza: estructura de cama hasta queen $149, cama king $239, cama con cajones, litera o cama alta $259, mesita de noche $69, cómoda $169 (hasta 4 cajones), $209 (5-6 cajones) o $249 (7 o más), clóset IKEA PAX o ropero grande $169 por sección, escritorio, mesa o mueble de TV $129, cuna o cambiador $139 y juego de exterior (mesa y 4 sillas) $199. Con 3 o 4 piezas en una visita hay 5% de descuento, y con 5 o más, 10%. La visita mínima con muebles es $149 y el precio final depende del modelo, así que son precios desde hasta ver la etiqueta de la caja.",
             "steps": ["Envíe la marca y el modelo, una foto de la etiqueta de cada caja y el número de cajones y puertas.",
                       "Le respondemos con un total fijo: cada pieza a su precio del menú y luego el descuento de 5% o 10% en una línea aparte.",
                       "Las piezas altas y pesadas las arman dos personas, lo que es más rápido y seguro para roperos y cómodas grandes.",
@@ -57,7 +57,7 @@ ANSWERS2 = [
         "services": ["tv-mounting"],
         "en": {
             "q": "Can you mount a TV over a fireplace or on a tile or stone wall?",
-            "a": "Yes, but it is priced by photo: at Double Duty Crew a TV over a fireplace or on tile, stone or brick starts at $299, and so does any TV of 86 inches or more. For comparison, a 66-85 inch TV on a plain wall is $199, and a concrete or block wall adds $50. Tile and stone need special bits and careful drilling, so we look at the wall before naming a firm price.",
+            "a": "Yes, but it is priced by photo: at Double Duty Crew a TV over a fireplace or on tile, stone or brick starts at $299, and so does any TV of 86 inches or more. For comparison, a 66-85 inch TV on a plain wall is $249, and a concrete or block wall adds $50. Tile and stone need special bits and careful drilling, so we look at the wall before naming a firm price.",
             "steps": ["Send a photo of the whole wall, a close-up of the tile or stone, the TV size and the bracket model.",
                       "We check where the drill holes land: in grout lines where possible, and into solid backing behind the tile or stone.",
                       "We drill tile and stone with the right bits at low speed to avoid cracks, then set anchors rated for the TV and bracket.",
@@ -67,7 +67,7 @@ ANSWERS2 = [
         },
         "ru": {
             "q": "Можно ли повесить телевизор над камином или на стену из плитки или камня?",
-            "a": "Да, но цена считается по фото: в Double Duty Crew телевизор над камином или на плитку, камень или кирпич — от $299, столько же стоит любой ТВ от 86 дюймов. Для сравнения: ТВ 66–85 дюймов на обычную стену — $199, бетон или блок +$50. Плитка и камень требуют специальных свёрл и аккуратного сверления, поэтому точную цену называем после фото стены.",
+            "a": "Да, но цена считается по фото: в Double Duty Crew телевизор над камином или на плитку, камень или кирпич — от $299, столько же стоит любой ТВ от 86 дюймов. Для сравнения: ТВ 66–85 дюймов на обычную стену — $249, бетон или блок +$50. Плитка и камень требуют специальных свёрл и аккуратного сверления, поэтому точную цену называем после фото стены.",
             "steps": ["Пришлите фото всей стены, крупный план плитки или камня, размер ТВ и модель кронштейна.",
                       "Смотрим, куда попадут отверстия: по возможности в швы, и в прочное основание за плиткой или камнем.",
                       "Сверлим плитку и камень подходящими свёрлами на низких оборотах, чтобы не было трещин, и ставим анкеры под вес ТВ и кронштейна.",
@@ -77,7 +77,7 @@ ANSWERS2 = [
         },
         "uk": {
             "q": "Чи можна повісити телевізор над каміном або на стіну з плитки чи каменю?",
-            "a": "Так, але ціна рахується за фото: у Double Duty Crew телевізор над каміном або на плитку, камінь чи цеглу — від $299, стільки ж коштує будь-який ТВ від 86 дюймів. Для порівняння: ТВ 66–85 дюймів на звичайну стіну — $199, бетон або блок +$50. Плитка і камінь потребують спеціальних свердел і акуратного свердління, тому точну ціну називаємо після фото стіни.",
+            "a": "Так, але ціна рахується за фото: у Double Duty Crew телевізор над каміном або на плитку, камінь чи цеглу — від $299, стільки ж коштує будь-який ТВ від 86 дюймів. Для порівняння: ТВ 66–85 дюймів на звичайну стіну — $249, бетон або блок +$50. Плитка і камінь потребують спеціальних свердел і акуратного свердління, тому точну ціну називаємо після фото стіни.",
             "steps": ["Надішліть фото всієї стіни, великий план плитки чи каменю, розмір ТВ і модель кронштейна.",
                       "Дивимося, куди потраплять отвори: по можливості у шви, і в міцну основу за плиткою чи каменем.",
                       "Свердлимо плитку і камінь відповідними свердлами на низьких обертах, щоб не було тріщин, і ставимо анкери під вагу ТВ і кронштейна.",
@@ -87,7 +87,7 @@ ANSWERS2 = [
         },
         "es": {
             "q": "¿Pueden montar un TV sobre una chimenea o en una pared de cerámica o piedra?",
-            "a": "Sí, pero se cotiza por foto: en Double Duty Crew un TV sobre una chimenea o en cerámica, piedra o ladrillo cuesta desde $299, igual que cualquier TV de 86 pulgadas o más. Como referencia, un TV de 66 a 85 pulgadas en una pared común cuesta $199, y en concreto o bloque se suman $50. La cerámica y la piedra requieren brocas especiales y una perforación cuidadosa, así que damos el precio final después de ver la pared.",
+            "a": "Sí, pero se cotiza por foto: en Double Duty Crew un TV sobre una chimenea o en cerámica, piedra o ladrillo cuesta desde $299, igual que cualquier TV de 86 pulgadas o más. Como referencia, un TV de 66 a 85 pulgadas en una pared común cuesta $249, y en concreto o bloque se suman $50. La cerámica y la piedra requieren brocas especiales y una perforación cuidadosa, así que damos el precio final después de ver la pared.",
             "steps": ["Envíe una foto de toda la pared, un acercamiento de la cerámica o piedra, el tamaño del TV y el modelo del soporte.",
                       "Revisamos dónde caen las perforaciones: en las juntas cuando es posible y en una base firme detrás de la cerámica o la piedra.",
                       "Perforamos cerámica y piedra con las brocas adecuadas a baja velocidad para evitar grietas y colocamos anclajes según el peso del TV y del soporte.",
@@ -333,7 +333,7 @@ ANSWERS2 = [
         "services": ["furniture-assembly", "small-repairs"],
         "en": {
             "q": "Can you anchor furniture and a TV against tip-over and baby-proof a condo?",
-            "a": "Yes. Double Duty Crew anchors furniture or a TV against tip-over for $25 each or 5 for $99, installs a hardware-mounted baby gate for $59 plus $39 for each extra gate, and fits a set of up to 10 cabinet and drawer locks for $79. A nursery package of crib assembly, a dresser with its anchor, one gate and curtains on one window is $349.",
+            "a": "Yes. Double Duty Crew anchors furniture or a TV against tip-over for $25 each or 5 for $99, installs a hardware-mounted baby gate for $59 plus $39 for each extra gate, and fits a set of up to 10 cabinet and drawer locks for $79. The full nursery package (crib assembly, a dresser up to 4 drawers with its anchor, one gate and curtains on one window) is $419.",
             "steps": ["Walk through the rooms and list every dresser, bookcase, wardrobe and TV a child could pull on.",
                       "Send photos of the furniture and of the walls behind it, and the spots where you want gates.",
                       "In concrete condo walls we drill with a hammer drill and set concrete anchors; the straps go to a solid part of the furniture.",
@@ -343,7 +343,7 @@ ANSWERS2 = [
         },
         "ru": {
             "q": "Можете закрепить мебель и телевизор от опрокидывания и обезопасить кондо для ребёнка?",
-            "a": "Да. Double Duty Crew крепит мебель или телевизор от опрокидывания за $25 за предмет или 5 за $99, ставит детские ворота на креплениях за $59 плюс $39 за каждые следующие и устанавливает набор до 10 замков на шкафчики и ящики за $79. Пакет «детская»: сборка кроватки, комод с креплением к стене, одни ворота и шторы на одно окно — $349.",
+            "a": "Да. Double Duty Crew крепит мебель или телевизор от опрокидывания за $25 за предмет или 5 за $99, ставит детские ворота на креплениях за $59 плюс $39 за каждые следующие и устанавливает набор до 10 замков на шкафчики и ящики за $79. Полный пакет для детской: сборка кроватки, комод до 4 ящиков с креплением к стене, одни ворота и шторы на одно окно — $419.",
             "steps": ["Пройдите по комнатам и запишите все комоды, стеллажи, шкафы и телевизоры, за которые может потянуть ребёнок.",
                       "Пришлите фото мебели и стен за ней, а также места, где нужны ворота.",
                       "В бетонных стенах кондо сверлим перфоратором и ставим анкеры по бетону; ремни крепим к прочной части мебели.",
@@ -353,7 +353,7 @@ ANSWERS2 = [
         },
         "uk": {
             "q": "Чи можете закріпити меблі й телевізор від перекидання та убезпечити кондо для дитини?",
-            "a": "Так. Double Duty Crew кріпить меблі чи телевізор від перекидання за $25 за предмет або 5 за $99, ставить дитячі ворота на кріпленнях за $59 плюс $39 за кожні наступні і встановлює набір до 10 замків на шафки й шухляди за $79. Пакет «дитяча»: збирання ліжечка, комод із кріпленням до стіни, одні ворота і штори на одне вікно — $349.",
+            "a": "Так. Double Duty Crew кріпить меблі чи телевізор від перекидання за $25 за предмет або 5 за $99, ставить дитячі ворота на кріпленнях за $59 плюс $39 за кожні наступні і встановлює набір до 10 замків на шафки й шухляди за $79. Повний пакет для дитячої: збирання ліжечка, комод до 4 шухляд із кріпленням до стіни, одні ворота і штори на одне вікно — $419.",
             "steps": ["Пройдіть кімнатами і запишіть усі комоди, стелажі, шафи та телевізори, за які може потягнути дитина.",
                       "Надішліть фото меблів і стін за ними, а також місця, де потрібні ворота.",
                       "У бетонних стінах кондо свердлимо перфоратором і ставимо анкери по бетону; ремені кріпимо до міцної частини меблів.",
@@ -363,7 +363,7 @@ ANSWERS2 = [
         },
         "es": {
             "q": "¿Pueden anclar muebles y un TV contra vuelcos y hacer un condominio seguro para bebés?",
-            "a": "Sí. Double Duty Crew ancla muebles o un TV contra vuelcos por $25 cada uno o 5 por $99, instala una reja de seguridad para bebés atornillada por $59 más $39 por cada reja adicional, y coloca un juego de hasta 10 seguros para gabinetes y cajones por $79. El paquete de cuarto de bebé (armado de cuna, cómoda con su anclaje, una reja y cortinas en una ventana) cuesta $349.",
+            "a": "Sí. Double Duty Crew ancla muebles o un TV contra vuelcos por $25 cada uno o 5 por $99, instala una reja de seguridad para bebés atornillada por $59 más $39 por cada reja adicional, y coloca un juego de hasta 10 seguros para gabinetes y cajones por $79. El paquete completo de cuarto de bebé (armado de cuna, cómoda de hasta 4 cajones con su anclaje, una reja y cortinas en una ventana) cuesta $419.",
             "steps": ["Recorra los cuartos y anote cada cómoda, librero, ropero y TV del que un niño podría jalar.",
                       "Envíe fotos de los muebles y de las paredes detrás, y de los lugares donde quiere las rejas.",
                       "En las paredes de concreto del condominio perforamos con rotomartillo y usamos anclajes para concreto; las correas van a una parte firme del mueble.",

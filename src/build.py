@@ -11,7 +11,7 @@ import shutil
 import sys
 
 _STATIC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "static")
-ASSET_V = _h.sha1(b"".join(open(os.path.join(_STATIC, f), "rb").read() for f in ("styles.css", "app.js"))).hexdigest()[:8]
+ASSET_V = _h.sha1(b"".join(open(os.path.join(_STATIC, f), "rb").read() for f in ("styles.css", "app.js", "track.js"))).hexdigest()[:8]
 from html import escape, unescape
 from urllib.parse import quote
 import datetime
@@ -43,12 +43,21 @@ SITE = {
     "whatsapp_e164": "",       # digits only with country code, e.g. "17542310767"
     "telegram_username": "",   # without @
     "lead_api": "/api/lead",   # served by the Worker in worker/
+    # Scroll film of the DD-01 console on the home page. Frames live on the ddc-film Worker (film/), never in docs/.
+    # "on": False builds the page without it, which is also the rollback. "version" is the package folder, e.g. "dd01-1a2b3c4d".
+    "film": {"on": True, "version": "dd01-35e2e4b4", "set": "home", "room": "stage", "screens": 7, "told": "4,5,7"},
+    # The coast board, section "Where we work" on the home page. "on": False builds a plain list of the cities instead (the rollback).
+    # "version" names the package of scroll frames on the ddc-shore Worker, e.g. "shore-1a2b3c4d" (never in docs/); empty means
+    # there is none: the board stands still on its last picture and takes no scroll of its own.
+    "coast": {"on": True, "version": ""},
     "turnstile_sitekey": "0x4AAAAAAG5aL__Bjr9G7gDF",   # public site key; empty keeps the form on the text-message path
-    "ga4_id": "",              # e.g. "G-XXXXXXXXXX"
-    "meta_pixel_id": "",       # Meta Pixel id; the Worker sends the same Lead server-side (worker/README.md)
-    "gads_id": "",             # Google Ads tag, e.g. "AW-123456789"
-    "gads_lead_label": "",     # conversion label for a lead the Worker saved
-    "gads_call_label": "",     # conversion label for a tap on the phone number
+    "ga4_id": "G-NLW1N5JJJ5",  # e.g. "G-XXXXXXXXXX"
+    "meta_pixel_id": "1816630559408556",  # Meta Pixel id; the Worker sends the same Lead server-side (worker/README.md)
+    "cf_web_analytics": True,  # Cloudflare Web Analytics, switched on in the Cloudflare dashboard (beacon injected by the proxy)
+    "clarity_id": "zxmw9qgtay",  # Microsoft Clarity project id: session recordings + heatmaps, form fields masked
+    "gads_id": "AW-18647650214",             # Google Ads tag, e.g. "AW-123456789"
+    "gads_lead_label": "QGcBCNOejdMdEKaf8rtF",     # conversion label for a lead the Worker saved
+    "gads_call_label": "aVT0CNaejdMdEKaf8rtF",     # conversion label for a tap on the phone number
     "gsc_verification": "",    # Google Search Console meta tag content
     "bing_verification": "",
     "geo": (25.9812, -80.1484),
@@ -98,24 +107,26 @@ REVIEWS = [
 ]
 R1, R2, MH = SITE["rate_one"], SITE["rate_two"], SITE["min_hours"]
 VM = SITE["visit_min"]
+# Furniture visit minimum: with assembly in the order the floor is this, not the general one.
+FVM = 149
 
 SERVICES = [
     {
         "slug": "furniture-assembly",
         "icon": "box",
-        "price_from": VM,
+        "price_from": FVM,
         "unit": "visit",
         "en": {
             "name": "Furniture assembly",
             "short": "IKEA, Wayfair, Amazon: beds, wardrobes, desks, cribs, patio sets.",
-            "answer": f"Furniture assembly in {SITE['base_city']} and nearby has a flat price per piece: bed frame up to queen $109 (king $189), dresser from $129, desk or table $99, nightstand $59, IKEA PAX $169 per section. Three or four pieces in one visit: 5% off the assembly; five or more: 10% off. The visit minimum is ${VM}, and you get the total before we come.",
+            "answer": f"Furniture assembly in {SITE['base_city']} and nearby has a flat price per piece: bed frame up to queen $149 (king $239), dresser from $169, desk, table or TV stand $129, nightstand $69, IKEA PAX $169 per section. Three or four pieces in one visit: 5% off the assembly; five or more: 10% off. The visit minimum with furniture is ${FVM}, and you get the total before we come.",
             "do": ["IKEA, Wayfair, Amazon, West Elm and similar flat-pack furniture", "Beds, wardrobes, dressers, desks, bookcases, cribs", "Wall anchoring of tall furniture (tip-over safety)", "Patio and balcony furniture", "Packaging broken down and taken to your building's trash room"],
             "faq": [("Do I need to be home?", "Someone has to let us in and check the result. You don't need to watch us work."), ("Do you bring tools?", "Yes. Drills, bits, anchors and levels come with us. You only provide the furniture.")],
         },
         "ru": {
             "name": "Сборка мебели",
             "short": "IKEA, Wayfair, Amazon: кровати, шкафы, столы, детские кроватки, мебель для балкона.",
-            "answer": f"Сборка мебели в {SITE['base_city']} и рядом — фиксированная цена за предмет: каркас кровати до queen $109 (king $189), комод от $129, стол $99, тумбочка $59, шкаф IKEA PAX $169 за секцию. Три-четыре предмета за один выезд: скидка 5% на сборку, от пяти предметов 10%. Минимальный выезд ${VM}, итог называем до приезда.",
+            "answer": f"Сборка мебели в {SITE['base_city']} и рядом — фиксированная цена за предмет: каркас кровати до queen $149 (king $239), комод от $169, стол или тумба под ТВ $129, тумбочка $69, шкаф IKEA PAX $169 за секцию. Три-четыре предмета за один выезд: скидка 5% на сборку, от пяти предметов 10%. Минимальный выезд с мебелью ${FVM}, итог называем до приезда.",
             "do": ["Мебель IKEA, Wayfair, Amazon, West Elm и похожая", "Кровати, шкафы, комоды, столы, стеллажи, кроватки", "Крепление высокой мебели к стене от опрокидывания", "Мебель для патио и балкона", "Упаковку разбираем и относим в мусорную комнату здания"],
             "faq": [("Нужно ли быть дома?", "Кто-то должен открыть дверь и принять работу. Стоять рядом не нужно."), ("Инструмент ваш?", "Да, всё привозим с собой. От вас только мебель.")],
         },
@@ -123,12 +134,12 @@ SERVICES = [
     {
         "slug": "tv-mounting",
         "icon": "tv",
-        "price_from": 149,
+        "price_from": 199,
         "unit": "job",
         "en": {
             "name": "TV & wall mounting",
             "short": "TVs, shelves, mirrors, art, curtain rods and blinds, on drywall or concrete.",
-            "answer": f"TV mounting in {SITE['base_city']} starts at $149 for one TV up to 65 inches on your mount. Concrete, block or metal-stud walls, which most South Florida condos have, add $50.",
+            "answer": f"TV mounting in {SITE['base_city']} starts at $199 for one TV up to 65 inches on your mount. Concrete, block or metal-stud walls, which most South Florida condos have, add $50.",
             "do": ["TVs up to 85 inches, fixed, tilting or full-motion mounts", "Concrete, block and drywall walls", "Shelves, mirrors, art, gallery walls", "Curtain rods, blinds and shades", "Cable covers on the wall surface"],
             "dont": ["Relocating or adding electrical outlets inside the wall: that needs a licensed electrician"],
             "faq": [("Can you hide the wires?", "We run them in a paintable cover on the wall surface. Running wires inside the wall or adding an outlet is electrical work, and we don't do it."), ("Do you sell mounts?", "We can pick one up for you at cost, or install yours.")],
@@ -136,7 +147,7 @@ SERVICES = [
         "ru": {
             "name": "Монтаж ТВ и навеска",
             "short": "Телевизоры, полки, зеркала, картины, карнизы и жалюзи — на гипсокартон и бетон.",
-            "answer": f"Повесить телевизор в {SITE['base_city']} — от $149 за один ТВ до 65 дюймов на вашем кронштейне. Бетон, блок или металлические стойки, как в большинстве кондо Южной Флориды, +$50.",
+            "answer": f"Повесить телевизор в {SITE['base_city']} — от $199 за один ТВ до 65 дюймов на вашем кронштейне. Бетон, блок или металлические стойки, как в большинстве кондо Южной Флориды, +$50.",
             "do": ["Телевизоры до 85 дюймов: фиксированные, наклонные, поворотные кронштейны", "Стены из бетона, блока и гипсокартона", "Полки, зеркала, картины, фотостены", "Карнизы, жалюзи, шторы", "Кабель-каналы по стене"],
             "dont": ["Переносить или добавлять розетки в стене: это работа лицензированного электрика"],
             "faq": [("Спрячете провода?", "Уложим в кабель-канал по стене, его можно покрасить. Провода внутри стены и новые розетки — работа электрика, мы её не делаем."), ("Кронштейн купите?", "Можем купить по цене магазина или повесить ваш.")],
@@ -173,7 +184,7 @@ SERVICES = [
             "name": "Small home repairs",
             "short": "Drywall patches, re-caulking, sticky doors, cabinet hinges, weatherstripping, hardware.",
             "answer": f"Small repairs have flat prices: the first small fix is $79 and each extra one is $39; a drywall patch or a re-caulked tub is $149. The visit minimum is ${VM}. Send a photo of the list and we'll send one total before we come.",
-            "do": ["Drywall holes and dents patched and sanded", "Bathtub, shower and kitchen re-caulking", "Doors that stick or don't latch, cabinet hinges, drawer slides", "Weatherstripping, door sweeps, peepholes, door stops", "Grab bars, towel bars, hooks and other hardware"],
+            "do": ["Drywall holes and dents patched and sanded", "Bathtub, shower and kitchen re-caulking", "Doors that stick or don't latch, cabinet hinges, drawer slides", "Weatherstripping, door sweeps, peepholes, door stops", "Towel bars, hooks and other hardware"],
             "dont": ["Electrical work of any kind beyond changing a light bulb", "Plumbing work: leaks, pipes, toilets, water heaters", "Any job over $2,500, structural work or work that needs a permit"],
             "faq": [("Can you do a whole punch list in one visit?", "Yes. Text us the list with photos and we'll send one flat total."), ("Do you paint?", "Touch-ups after our own patches, yes. Whole rooms, not yet.")],
         },
@@ -181,7 +192,7 @@ SERVICES = [
             "name": "Мелкий ремонт",
             "short": "Дыры в гипсокартоне, замена герметика, заедающие двери, петли шкафов, уплотнители, фурнитура.",
             "answer": f"Мелкий ремонт по фиксированным ценам: первая мелкая починка $79, каждая следующая $39; заделка гипсокартона или новый герметик у ванны $149. Минимальный выезд ${VM}. Пришлите фото списка, и мы назовём общую сумму до приезда.",
-            "do": ["Заделать дыры и вмятины в гипсокартоне", "Заменить герметик у ванны, душа, на кухне", "Заедающие двери, петли шкафов, направляющие ящиков", "Уплотнители, пороги, глазки, стопоры", "Поручни, полотенцесушители, крючки и фурнитура"],
+            "do": ["Заделать дыры и вмятины в гипсокартоне", "Заменить герметик у ванны, душа, на кухне", "Заедающие двери, петли шкафов, направляющие ящиков", "Уплотнители, пороги, глазки, стопоры", "Полотенцесушители, крючки и фурнитура"],
             "dont": ["Электрика, кроме замены лампочки", "Сантехника: протечки, трубы, унитазы, бойлеры", "Работы дороже $2,500, несущие конструкции и всё, что требует разрешения"],
             "faq": [("Можно весь список за один приезд?", "Да. Пришлите список с фото, назовём одну сумму."), ("Красите?", "Подкрашиваем свои заделки. Целые комнаты пока нет.")],
         },
@@ -230,7 +241,7 @@ T = {
         "hero_h": f"Handyman crew in {SITE['base_city']} that shows up and finishes",
         "hero_p": f"Furniture assembly, TV mounting, heavy lifting and small repairs across Southeast Florida: Miami-Dade, Broward and Palm Beach. Flat prices per task. Text us a photo, get a price.",
         "text_btn": "Text us a photo", "call_btn": "Call", "quote_btn": "Get a price",
-        "from": "from", "per_hour": "/hour", "per_job": "per TV", "per_package": "package", "per_visit": "per visit", "per_block": "up to 2 hours",
+        "from": "from", "per_hour": "/hour", "per_job": "per TV", "per_package": "for 1.5 hours", "per_visit": "per visit", "per_block": "up to 2 hours",
         "min": f"{MH}-hour minimum",
         "services_h": "What we do", "more": "Details",
         "how_h": "How it works",
@@ -249,7 +260,7 @@ T = {
         "dont": ["Electrical or plumbing work", "Jobs over $2,500, structural work or anything that needs a permit", "We are a handyman service, not a contractor"],
         "faq_h": "Questions",
         "faq": [
-            ("How much does a handyman cost in Hallandale Beach?", f"Each task has a flat price and the visit minimum is ${VM}. TV mounting is $149 for a TV up to 65 inches, a bed frame up to queen is $109, the first small fix is $79. Three or more different tasks in one visit get 10% off, up to $60."),
+            ("How much does a handyman cost in Hallandale Beach?", f"Each task has a flat price and the visit minimum is ${VM}. TV mounting is $199 for a TV up to 65 inches, a bed frame up to queen is $149, the first small fix is $79. Three or more different tasks in one visit get 10% off, up to $60."),
             ("Do you speak Russian or Ukrainian?", "Yes. English, Russian and Ukrainian."),
             ("How fast can you come?", "Often the same or next day. Text us and we'll give you the nearest slot."),
             ("Which areas do you cover?", "Bal Harbour, Sunny Isles Beach, Golden Beach, Aventura, Hallandale Beach, Hollywood and the rest of Southeast Florida: all of Miami-Dade, Broward and Palm Beach counties."),
@@ -290,7 +301,7 @@ T = {
         "hero_h": "Мастер на час в Hallandale и Aventura, который приезжает и доделывает",
         "hero_p": f"Сборка мебели, монтаж ТВ, тяжёлое и мелкий ремонт по всей юго-восточной Флориде: Miami-Dade, Broward и Palm Beach. Понятные цены. Пришлите фото — назовём цену. Говорим по-русски.",
         "text_btn": "Прислать фото", "call_btn": "Позвонить", "quote_btn": "Узнать цену",
-        "from": "от", "per_hour": "/час", "per_job": "за ТВ", "per_package": "пакет", "per_visit": "за выезд", "per_block": "до 2 часов",
+        "from": "от", "per_hour": "/час", "per_job": "за ТВ", "per_package": "за 1,5 часа", "per_visit": "за выезд", "per_block": "до 2 часов",
         "min": f"минимум {MH} часа",
         "services_h": "Что делаем", "more": "Подробнее",
         "how_h": "Как это работает",
@@ -309,7 +320,7 @@ T = {
         "dont": ["Электрика и сантехника", "Работы дороже $2,500, несущие конструкции и всё, что требует разрешения", "Мы сервис мастеров на час, а не подрядчик"],
         "faq_h": "Вопросы",
         "faq": [
-            ("Сколько стоит мастер на час в Hallandale Beach?", f"У каждой работы фиксированная цена, минимальный выезд ${VM}. Монтаж ТВ до 65 дюймов $149, сборка каркаса кровати до queen $109, первая мелкая починка $79. Три и больше разных работ за один приезд: скидка 10%, до $60."),
+            ("Сколько стоит мастер на час в Hallandale Beach?", f"У каждой работы фиксированная цена, минимальный выезд ${VM}. Монтаж ТВ до 65 дюймов $199, сборка каркаса кровати до queen $149, первая мелкая починка $79. Три и больше разных работ за один приезд: скидка 10%, до $60."),
             ("Говорите по-русски?", "Да, по-русски, по-украински и по-английски."),
             ("Как быстро приедете?", "Часто в тот же или на следующий день. Напишите — назовём ближайшее окно."),
             ("Какие районы?", "Bal Harbour, Sunny Isles Beach, Golden Beach, Aventura, Hallandale Beach, Hollywood и вся остальная юго-восточная Флорида: округа Miami-Dade, Broward и Palm Beach."),
@@ -448,13 +459,10 @@ for _l in LANGS:
         T[_l].setdefault(_k, _v)
     T[_l]["faq"] = list(T[_l]["faq"]) + X[_l]["faq_extra"]
 OG_LOCALE = {"en": "en_US", "ru": "ru_RU", "uk": "uk_UA", "es": "es_US"}
-FONTS = {
-    "en": "family=Archivo:wdth,wght@118,700..900&family=Fraunces:opsz,wght@9..144,400..600&family=Inter:wght@400;500;600;700",
-    # Fraunces has no Cyrillic, so RU and UK headings use Playfair Display.
-    "ru": "family=Archivo:wdth,wght@118,700..900&family=Playfair+Display:wght@400..600&family=Inter:wght@400;500;600;700",
-}
-FONTS["uk"] = FONTS["ru"]
-FONTS["es"] = FONTS["en"]
+# Inner pages use the same two faces the home page embeds, served from /fonts/ (no third-party request).
+def font_preloads(lang):
+    files = ["inter-var-latin"] + (["inter-var-cyrillic"] if lang in ("ru", "uk") else ["fraunces-500-latin"])
+    return "".join(f'<link rel="preload" href="/fonts/{f}.woff2" as="font" type="font/woff2" crossorigin>\n' for f in files)
 
 
 def messengers():
@@ -486,19 +494,30 @@ def tracking():
                 "if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];"
                 "s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');"
                 f"fbq('init','{SITE['meta_pixel_id']}');fbq('track','PageView');</script>\n")
+    if SITE["clarity_id"]:
+        out += ('<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};'
+                't=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];'
+                f'y.parentNode.insertBefore(t,y)}})(window,document,"clarity","script","{SITE["clarity_id"]}");</script>\n')
+    if SITE["ga4_id"] or SITE["clarity_id"] or SITE["meta_pixel_id"]:
+        out += f'<script src="/track.js?v={ASSET_V}" defer></script>\n'
     return out
 
+# One hand for every icon: 24 px grid, 1.65 px stroke, round caps, no fills (the stroke is set in CSS).
 ICONS = {
-    "box": '<path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/>',
-    "tv": '<rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>',
-    "lift": '<path d="M4 20h16"/><rect x="6" y="9" width="12" height="8" rx="1"/><path d="M9 9V6a3 3 0 016 0v3"/>',
-    "wrench": '<path d="M14.7 6.3a4 4 0 01-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 005.4-5.4l-2.5 2.5-2.4-.6-.6-2.4 2.5-2.5z"/>',
-    "home": '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',
+    "box": '<rect x="4" y="4" width="16" height="13" rx="1.5"/><path d="M4 10.5h16M10.5 7.3h3M10.5 13.8h3M6.5 17v3M17.5 17v3"/>',
+    "tv": '<rect x="3" y="5" width="18" height="11.5" rx="1.5"/><path d="M12 16.5V20M8 20h8"/>',
+    "lift": '<rect x="5" y="10" width="14" height="10" rx="1.5"/><path d="M5 14.5h14M12 7V2.8M9.5 5.2 12 2.7l2.5 2.5"/>',
+    "wrench": '<path d="M14.7 6.3a4 4 0 0 1-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4 2.5-2.5Z"/>',
+    "home": '<path d="M3.5 11 12 4l8.5 7M5.5 9.5V20h13V9.5M10 20v-5.5h4V20"/>',
+    "phone": '<path d="M6 3H4a1.5 1.5 0 0 0-1.5 1.6C3 13 11 21 19.4 21.5A1.5 1.5 0 0 0 21 20v-3a1.5 1.5 0 0 0-1.1-1.5l-3.8-1a1.5 1.5 0 0 0-1.5.45L13 16.45a16.6 16.6 0 0 1-5.45-5.5L9 9.5A1.5 1.5 0 0 0 9.45 8L8.5 4A1.5 1.5 0 0 0 7 3Z"/>',
+    "star": '<path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9L3.5 9.7l5.9-.8Z"/>',
+    "right": '<path d="M4 12h16m-6-6 6 6-6 6"/>',
+    "msg": '<path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.4-4A8 8 0 1 1 20 11.5Z"/>',
 }
 
 
-def icon(name):
-    return f'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">{ICONS[name]}</svg>'
+def icon(name, cls="ic"):
+    return f'<svg class="{cls}" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">{ICONS[name]}</svg>'
 
 
 def price_label(s, t):
@@ -601,9 +620,7 @@ def head(t, title, desc, path, paths, extra_ld=()):
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="{SITE['domain']}/og.png">
 <meta name="theme-color" content="#14201f">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?{FONTS[lang]}&display=swap" rel="stylesheet">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+{font_preloads(lang)}<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script>document.documentElement.className='js'</script>
 <link rel="stylesheet" href="/styles.css?v={ASSET_V}">
@@ -611,25 +628,25 @@ def head(t, title, desc, path, paths, extra_ld=()):
 </head>
 <body>
 <a class="skip" href="#main">{escape(t['skip'])}</a>
-<div class="rvbar"><div class="wrap"><a href="{t['home']}#reviews">★ {escape(t['rv_read'])}</a><a class="rvbar-go" href="{PREFIX[t['lang']]}/review/">{escape(t['rv_leave'])} →</a></div></div>
+<div class="rvbar"><div class="wrap"><a href="{t['home']}#reviews">{icon("star", "ic star")}{escape(t['rv_read'])}</a><a class="rvbar-go" href="{PREFIX[t['lang']]}/review/">{escape(t['rv_leave'])}{icon("right")}</a></div></div>
 <header class="top">
   <div class="wrap top-in">
     <a class="logo" href="{t['home']}" aria-label="Double Duty Crew">{logo()}</a>
     <nav class="top-nav" aria-label="Main">
       <span class="langs">{switch}</span>
-      <a class="btn btn-sm btn-ghost top-tel" href="tel:{SITE['phone_e164']}" data-ev="call">{SITE['phone_display']}</a>
-      <a class="btn btn-sm btn-accent top-cta" href="{t['home']}#quote">{t['quote_btn']}</a>
+      <a class="top-tel" href="tel:{SITE['phone_e164']}" data-ev="call" aria-label="{SITE['phone_display']}">{icon("phone")}<span>{SITE['phone_display']}</span></a>
+      <a class="btn btn-sm btn-dark top-cta" href="#quote">{t['quote_btn']}{icon("right")}</a>
     </nav>
   </div>
 </header>
 """
 
 
-MARK = '<svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><polygon points="3,35 16,5 25,5 12,35" fill="var(--coral)"/><polygon points="16,35 29,5 38,5 25,35" fill="currentColor"/></svg>'
+MARK = '<svg class="mark" width="40" height="36" viewBox="0 0 40 36" aria-hidden="true"><path fill="var(--coral)" d="M1 34 9 2H21L13 34Z"/><path fill="currentColor" d="M18 34 26 2H38L30 34Z"/></svg>'
 
 
 def logo():
-    return MARK + '<span class="word"><span class="w1">Double Duty</span><span class="w2">Crew</span></span>'
+    return MARK + '<span class="word">Double Duty</span>'
 
 
 HERO_ART = """<svg class="art" viewBox="0 0 520 600" role="img" aria-label="Illustration: an oceanfront condo living room with a mounted TV and a leveled shelf">
@@ -665,26 +682,27 @@ HERO_ART = """<svg class="art" viewBox="0 0 520 600" role="img" aria-label="Illu
 
 
 def sticky(t):
-    return f"""<div class="sticky">
+    return f"""<div class="sticky" data-sticky>
   <a class="btn btn-accent" href="{sms_href()}" data-ev="sms">{t['text_btn']}</a>
-  <a class="btn btn-dark" href="tel:{SITE['phone_e164']}" data-ev="call">{t.get('sticky_call', t['call_btn'])}</a>
+  <a class="btn btn-light" href="tel:{SITE['phone_e164']}" data-ev="call">{t.get('sticky_call', t['call_btn'])}</a>
 </div>"""
 
 
-def footer(t):
-    links = " · ".join(f'<a href="{u}" rel="noopener"' + (f' data-ev="{e}"' if e else "") + f'>{n}</a>'
-                       for n, u, e in [(n, u, e) for n, u, e in messengers()] + [(n, u, "") for n, u in profiles()])
+def footer(t, bar=True):
+    """The home footer, plus what the old one carried: hours, profiles and what we do not do."""
+    lang = t["lang"]
+    links = "".join(f'<a href="{u}" rel="noopener"' + (f' data-ev="{e}"' if e else "") + f'>{n}</a>'
+                    for n, u, e in [(n, u, e) for n, u, e in messengers()] + [(n, u, "") for n, u in profiles()])
+    svcs = "".join(f'<a href="{svc_url(lang, s["slug"])}" data-ev="service_page">{escape(s[lang]["name"])}</a>' for s in SERVICES)
     return f"""<footer class="foot">
   <div class="wrap">
-    <p class="foot-logo">{logo()}</p>
-    <p class="foot-name">{escape(t['tagline'])}</p>
-    <p>{escape(t['footer_area'])}<br><a href="tel:{SITE['phone_e164']}" data-ev="call">{SITE['phone_display']}</a> · <a href="mailto:{SITE['email']}" data-ev="email">{SITE['email']}</a></p>
-    <p>{escape(SITE['hours_' + t['lang']])}</p>
-    <p class="foot-links">{links}</p>
-    <p class="fine">{escape(t['fine'])} · <a href="/privacy/">{escape(t['pp'])}</a> · <a href="/terms/">{escape(t['terms'])}</a></p>
+    <div class="row"><a class="logo" href="{t['home']}" aria-label="Double Duty Crew">{logo()}</a><span class="place">{escape(t['footer_area'])}</span><a href="tel:{SITE['phone_e164']}" data-ev="call">{SITE['phone_display']}</a><a href="mailto:{SITE['email']}" data-ev="email">{SITE['email']}</a></div>
+    <div class="row"><span>{escape(SITE['hours_' + lang])}</span>{links}<a class="push" href="/privacy/">{escape(t['pp'])}</a><a href="/terms/">{escape(t['terms'])}</a></div>
+    <div class="row">{svcs}<a href="{answer_url(lang)}">{escape(G.ANSWER_T[lang]['hub_h'])}</a></div>
+    <p class="fine">{escape(t['fine'])}</p>
   </div>
 </footer>
-{sticky(t)}
+{sticky(t) if bar else ""}
 <script src="/app.js?v={ASSET_V}" defer></script>
 </body>
 </html>
@@ -699,6 +717,13 @@ def form_data(t):
             f'data-sent-copied="{escape(t["sent_copied"])}" data-sent-or="{escape(t["sent_or"])}" data-optin="{escape(t["optin_msg"])}" '
             f'data-api="{SITE["lead_api"] if SITE["turnstile_sitekey"] else ""}" data-sitekey="{SITE["turnstile_sitekey"]}" data-lang="{t["lang"]}" '
             f'data-sending="{escape(t["sending"])}" data-phone-err="{escape(t["phone_err"])}" data-ok-h="{escape(t["ok_h"])}" data-ok-p="{escape(t["ok_p"])}"')
+
+
+def sec(title, body, sub="", cls="", sid=""):
+    """A page section: title on the left edge, content in the shared second column."""
+    sub = f'<p class="sub">{sub}</p>' if sub else ""
+    return (f'<section class="sec{" " + cls if cls else ""}"{f" id={chr(34)}{sid}{chr(34)}" if sid else ""}><div class="wrap split">'
+            f'<header><h2>{title}</h2>{sub}</header><div>{body}</div></div></section>')
 
 
 def form(t, city=None, service=None):
@@ -721,31 +746,26 @@ def form(t, city=None, service=None):
     # The visit minimum sits next to the button; the photo note only where the form cannot carry one.
     f_min = escape(t["f_min"].replace("[VM]", str(VM)))
     f_photo = f'<small class="fnote">{escape(t["f_photo"].replace("[PH]", SITE["phone_display"]))}</small>' if api else ""
-    return f"""<section class="sec quote" id="quote">
-  <div class="wrap narrow">
-    <h2>{t['form_h']}</h2>
-    <p>{form_p}</p>
-    <form id="qform" {form_data(t)}>
+    body = f"""<form id="qform" data-clarity-mask="True" {form_data(t)}>
       <label>{t['f_service']}<select name="service" required>{svc_opts}</select></label>
-      <label>{t['f_city']}<select name="city" required>{city_opts}</select></label>
-      <label>{t['f_when']}<select name="when" required>{when_opts}</select></label>
+      <label class="half">{t['f_city']}<select name="city" required>{city_opts}</select></label>
+      <label class="half">{t['f_when']}<select name="when" required>{when_opts}</select></label>
       <label>{t['f_details']}<textarea name="details" rows="3" maxlength="600"></textarea>{f_photo}</label>
       <label>{escape(t['f_building'])}<input name="building" maxlength="80"></label>
-      <label>{t['f_name']}<input name="name" maxlength="60" autocomplete="given-name"></label>
-      <label>{escape(t['f_phone'])}<input name="phone" type="tel" inputmode="tel" maxlength="20" autocomplete="tel"{' required' if api else ''}></label>
+      <label class="half">{t['f_name']}<input name="name" maxlength="60" autocomplete="given-name"></label>
+      <label class="half">{escape(t['f_phone'])}<input name="phone" type="tel" inputmode="tel" maxlength="20" autocomplete="tel"{' required' if api else ''}></label>
       <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
       <label class="optin"><input type="checkbox" name="optin" value="yes"><span>{escape(t['optin'])} <a href="/privacy/">{escape(t['pp'])}</a> · <a href="/terms/">{escape(t['terms'])}</a></span></label>
       <div class="ts" data-ts></div>
       <button class="btn btn-accent btn-wide" type="submit">{f_send}</button>
       <p class="hint"><b>{f_min}</b> {f_hint}</p>
-    </form>
-  </div>
-</section>"""
+    </form>"""
+    return sec(t["form_h"], body, form_p, "quote", "quote")
 
 
 def faq_html(t, pairs):
     items = "".join(f"<details><summary>{escape(q)}</summary><p>{escape(a)}</p></details>" for q, a in pairs)
-    return f'<section class="sec"><div class="wrap narrow"><h2>{t["faq_h"]}</h2><div class="faq">{items}</div></div></section>'
+    return sec(t["faq_h"], f'<div class="faq">{items}</div>')
 
 
 WORK = ("end-tables", "art", "bedroom-curtains", "french-door-curtains")
@@ -810,7 +830,7 @@ def home(lang):
 <section class="band">
   <div class="wrap band-in">
     <div><b data-count="{VM}" data-pre="$">${VM}</b><span>{ {'en': 'visit minimum', 'ru': 'минимальный выезд', 'uk': 'мінімальний виїзд', 'es': 'visita mínima'}[lang] }</span></div>
-    <div><b data-count="149" data-pre="$">$149</b><span>{ {'en': 'TV on the wall, up to 65 in', 'ru': 'ТВ на стену, до 65 дюймов', 'uk': 'ТВ на стіну, до 65 дюймів', 'es': 'TV en la pared, hasta 65 pulgadas'}[lang] }</span></div>
+    <div><b data-count="199" data-pre="$">$199</b><span>{ {'en': 'TV on the wall, up to 65 in', 'ru': 'ТВ на стену, до 65 дюймов', 'uk': 'ТВ на стіну, до 65 дюймів', 'es': 'TV en la pared, hasta 65 pulgadas'}[lang] }</span></div>
     <div><b>EN · RU · UA</b><span>{ {'en': 'we speak all three', 'ru': 'говорим на трёх языках', 'uk': 'говоримо трьома мовами', 'es': 'hablamos inglés, ruso y ucraniano'}[lang] }</span></div>
     <div><b data-count="3" data-suf="{t['miles'][1:]}">{t['miles']}</b><span>Miami-Dade · Broward · Palm Beach</span></div>
   </div>
@@ -859,6 +879,215 @@ def v2_text(lang, key, en):
     return en if lang == "en" or not row else row[("ru", "uk", "es").index(lang)]
 
 
+FILM_V = _h.sha1(b"".join(open(os.path.join(_STATIC, f), "rb").read() for f in ("film.css", "film.js", "film-service.css"))).hexdigest()[:8]
+FILM_T = {
+    "en": {"label": "Film: the DD-01 walnut console is assembled from the first bolt to the finished piece on brass legs.",
+           "skip": "Skip the film", "ask": "Show the film", "done_alt": "The assembled DD-01 console: walnut, brass handles and legs", "cta": "Get my price",
+           "cards": [("Bolt", "The bolt goes into the side panel", "Four turns, 3 mm thread pitch."),
+                     ("Docking", "The side panel meets the base", "The dowel finds its hole and the bolt head slides into the channel."),
+                     ("Cam lock", "Half a turn and the gap is closed", "The cam takes the bolt by its head and pulls the panels together."),
+                     ("Cap", "Brass covers the fitting", "No hardware left in sight."),
+                     ("Carcass", "The side and the back panel close the carcass", "Each fitting locks with half a turn."),
+                     ("Legs", "The legs meet the floor", "Four legs, each on its own plate."),
+                     ("Done", "This is how we assemble yours", "Every fitting seated, every gap closed, nothing left on the floor.")]},
+    "ru": {"label": "Фильм: ореховая тумба DD-01 собирается от первого болта до готового изделия на латунных ножках.",
+           "skip": "Пропустить фильм", "ask": "Показать фильм", "done_alt": "Собранная тумба DD-01: орех, латунные ручки и ножки", "cta": "Узнать цену",
+           "cards": [("Болт", "Болт входит в боковину", "Четыре оборота, шаг резьбы 3 мм."),
+                     ("Стыковка", "Боковина идёт к основанию", "Шкант находит гнездо, головка болта уходит в канал."),
+                     ("Эксцентрик", "Пол-оборота, и щель закрыта", "Эксцентрик берёт болт за головку и тянет панели друг к другу."),
+                     ("Заглушка", "Латунь закрывает гнездо", "Крепежа больше не видно."),
+                     ("Корпус", "Боковина и задняя стенка закрывают корпус", "Стяжки запираются на пол-оборота."),
+                     ("Ножки", "Ножки встают на пол", "Четыре ножки, каждая на своей пластине."),
+                     ("Готово", "Так мы собираем и вашу мебель", "Каждая стяжка на месте, каждая щель закрыта, на полу ничего не осталось.")]},
+    "uk": {"label": "Фільм: горіхова тумба DD-01 збирається від першого болта до готового виробу на латунних ніжках.",
+           "skip": "Пропустити фільм", "ask": "Показати фільм", "done_alt": "Зібрана тумба DD-01: горіх, латунні ручки та ніжки", "cta": "Дізнатися ціну",
+           "cards": [("Болт", "Болт входить у боковину", "Чотири оберти, крок різьби 3 мм."),
+                     ("Стикування", "Боковина йде до основи", "Шкант знаходить гніздо, головка болта заходить у канал."),
+                     ("Ексцентрик", "Пів оберта, і щілина закрита", "Ексцентрик бере болт за головку і стягує панелі одну до одної."),
+                     ("Заглушка", "Латунь закриває гніздо", "Кріплення більше не видно."),
+                     ("Корпус", "Боковина і задня стінка закривають корпус", "Стяжки замикаються на пів оберта."),
+                     ("Ніжки", "Ніжки стають на підлогу", "Чотири ніжки, кожна на своїй пластині."),
+                     ("Готово", "Так ми збираємо і ваші меблі", "Кожна стяжка на місці, кожна щілина закрита, на підлозі нічого не лишилося.")]},
+    "es": {"label": "Película: la consola de nogal DD-01 se arma desde el primer perno hasta la pieza terminada sobre patas de latón.",
+           "skip": "Saltar la película", "ask": "Ver la película", "done_alt": "La consola DD-01 armada: nogal, tiradores y patas de latón", "cta": "Ver mi precio",
+           "cards": [("Perno", "El perno entra en el panel lateral", "Cuatro vueltas, paso de rosca de 3 mm."),
+                     ("Unión", "El lateral se une a la base", "La espiga encuentra su orificio y la cabeza del perno entra en el canal."),
+                     ("Excéntrica", "Media vuelta y la junta se cierra", "La excéntrica toma el perno por la cabeza y junta los paneles."),
+                     ("Tapa", "El latón cubre el herraje", "Ya no se ve ningún herraje."),
+                     ("Cuerpo", "El lateral y el panel trasero cierran el cuerpo", "Cada herraje se bloquea con media vuelta."),
+                     ("Patas", "Las patas tocan el piso", "Cuatro patas, cada una en su placa."),
+                     ("Listo", "Así armamos también sus muebles", "Cada herraje en su lugar, cada junta cerrada, nada en el piso.")]},
+}
+# Before the first paint: film-on turns the list of cards into the film, so the page has its full length at once.
+FILM_HEAD = """<script>(function(h){var c=navigator.connection||{},t="deviceMemory" in navigator;var s=c.saveData||/2g$/.test(c.effectiveType||"")||(t&&(navigator.deviceMemory<=2||navigator.hardwareConcurrency<=2));h.classList.add(matchMedia("(prefers-reduced-motion: reduce)").matches?"film-calm":s?"film-ask":"film-on")})(document.documentElement)</script>
+"""
+
+
+def film_markup(*, base, room, told, screens, label, skip, skip_href, ask, done_alt, cards, marks=None):
+    """The scroll film as its own section: a still and a list of cards until its script mounts the player.
+    `cards` is the ready <li data-card> list; the player takes each card's frames from the package's meta.json."""
+    r = base + room + "/"
+    marks = f' data-marks="{escape(json.dumps(marks))}"' if marks else ""      # film frames with a name, for the words that move with it
+    return f"""<section class="v2-film-track" id="film" data-film="{base}" data-room="{room}" data-told="{told}"{marks} style="--screens:{screens}" aria-label="{escape(label)}">
+  <a class="v2-film-skip" href="{skip_href}" data-ev="film_skip">{escape(skip)}</a>
+  <div class="v2-film-stage">
+    <div class="v2-film-load"></div>
+    <div class="v2-film-pic">
+      <picture class="v2-film-poster"><source media="(orientation: portrait)" srcset="{r}poster-s.webp"><img src="{r}poster-w.webp" alt="" loading="lazy" decoding="async"></picture>
+      <canvas width="1280" height="720" role="img" aria-label="{escape(label)}"></canvas>
+      <div class="v2-film-melt top"></div><div class="v2-film-melt bottom"></div>
+    </div>
+    <picture class="v2-film-done"><source media="(orientation: portrait)" srcset="{r}done-s.webp"><img src="{r}done-w.webp" alt="{escape(done_alt)}" loading="lazy" decoding="async"></picture>
+    <ol class="v2-film-beats">{cards}</ol>
+    <button class="v2-film-ask" type="button">{escape(ask)}</button>
+  </div>
+</section>
+<script>(function(){{var t=document.getElementById("film"),h=document.documentElement,done=false;if(!t)return;
+function go(){{if(done)return;done=true;var s=document.createElement("script");s.src="/film.js?v={FILM_V}";s.onload=function(){{window.ddcHomeFilm=ddcFilm.mount(t)}};s.onerror=function(){{h.classList.remove("film-on")}};document.head.appendChild(s)}}
+if(h.classList.contains("film-on")){{if("IntersectionObserver" in window)new IntersectionObserver(function(e,o){{if(e[0].isIntersecting){{o.disconnect();go()}}}},{{rootMargin:"150% 0px"}}).observe(t);else go()}}
+var a=t.querySelector(".v2-film-ask");if(a)a.addEventListener("click",function(){{h.classList.remove("film-ask");h.classList.add("film-on");go();t.scrollIntoView()}})}})()</script>
+"""
+
+
+FILM_HOME = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "film_home.json"), encoding="utf-8"))
+assert all(FILM_HOME[l]["cards"].count('href="#plan" data-ev="film_cta"') == 1 for l in ("en", "ru", "uk", "es"))
+
+
+def film_block(lang):
+    """The home page's film: the DD-01 console, seven cards."""
+    f, t = SITE["film"], FILM_T[lang]
+    assert re.fullmatch(r"dd01-[0-9a-f]{8}", f["version"]), "SITE['film']['version'] must name a deployed package"
+    if f.get("cut") == "home2":      # version two, the console and the TV: cards and marks as the film team handed them over (film/take_player.py)
+        h, t = FILM_HOME, FILM_HOME[lang]
+        return film_markup(base=f'/film/{f["version"]}/{f["set"]}/', room=f["room"], told=h["told"], screens=h["screens"], label=t["label"],
+                           skip=t["skip"], skip_href="#kits", ask=t["ask"], done_alt=t["done_alt"], cards=t["cards"], marks=h["marks"])
+    cards = ""
+    names = ("bolt", "dock", "cam", "cap", "carcass", "legs", "done")      # the home cut's cards, as its meta.json names them
+    assert len(t["cards"]) == len(names)
+    for i, (step, h, p) in enumerate(t["cards"], 1):
+        more = f'<a href="#plan" data-ev="film_cta">{escape(t["cta"])}</a>' if i == len(t["cards"]) else ""
+        cards += f'<li data-card="{names[i - 1]}"><span class="v2-film-step">{i:02d} · {escape(step)}</span><h3>{escape(h)}</h3><p>{escape(p)}</p>{more}</li>'
+    return film_markup(base=f'/film/{f["version"]}/{f["set"]}/', room=f["room"], told=f["told"], screens=f["screens"], label=t["label"],
+                       skip=t["skip"], skip_href="#kits", ask=t["ask"], done_alt=t["done_alt"], cards=cards)
+
+
+# The cities on the coast board, by county, north to south: its pins, its labels and the list beside it are all this table.
+COAST_CITIES = [
+    ("Palm Beach", [
+        "Jupiter", "West Palm Beach", "Palm Beach", "Boynton Beach", "Delray Beach", "Highland Beach",
+        "Boca Raton",
+    ]),
+    ("Broward", [
+        "Deerfield Beach", "Pompano Beach", "Lauderdale-by-the-Sea", "Fort Lauderdale", "Dania Beach",
+        "Hollywood", "Hallandale Beach",
+    ]),
+    ("Miami-Dade", [
+        "Golden Beach", "Aventura", "Sunny Isles Beach", "North Miami Beach", "Bal Harbour",
+        "Bay Harbor Islands", "Surfside", "Miami Beach", "Miami", "Homestead",
+    ]),
+]
+COAST_ALL = [c for _, cs in COAST_CITIES for c in cs]
+assert set(COAST_ALL) <= set(ALL_CITIES) and len(COAST_ALL) == len(set(COAST_ALL)), "a city on the board is missing from the quote form"
+for _county, _cs in COAST_CITIES:
+    assert set(_cs) <= set(dict(COUNTIES)[_county]), _county
+_COAST_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "coast")
+COAST_PICS = ("rest-wide.webp", "rest-wide@2x.webp", "rest-tall.webp", "rest-tall@2x.webp")
+COAST_V = _h.sha1(b"".join(open(p, "rb").read() for p in [os.path.join(_STATIC, f) for f in ("coast.css", "coast.js")]
+                           + [os.path.join(_COAST_DIR, f) for f in ("pins.json",) + COAST_PICS])).hexdigest()[:8]
+# English for the lines that are filled in here or in coast.js; their translations stand with the others in v2.js.
+COAST_EN = {
+    "coast.alt": "A walnut board with the coast of Southeast Florida, from Homestead to Jupiter. Brass pins mark the cities in the list.",
+    "coast.picked": "{city} is in your request",
+    "coast.here": "base",
+    "coast.show": "Show {county} on the board",
+    "coast.more": "Don’t see your city? The request form lists all {n}.",
+}
+
+
+def coast_pins():
+    """Where the pins stand in the two rest pictures, as fractions of the picture. Written by whoever renders the board."""
+    with open(os.path.join(_COAST_DIR, "pins.json"), encoding="utf-8") as f:
+        pins = json.load(f)
+    for shape in ("wide", "tall"):
+        assert set(pins[shape]["end"]) == set(COAST_ALL), f"pins.json, {shape}: its cities are not the board's"
+    return {s: {"w": pins[s]["w"], "h": pins[s]["h"], "board": pins[s]["board"], "end": [pins[s]["end"][c] for c in COAST_ALL]} for s in ("wide", "tall")}
+
+
+# Before the first paint, like FILM_HEAD: data-scene gives the section its scroll length, so nothing jumps later. Only for the two
+# windows that have frames of their shape; the same question is asked in coast.js (FITS). Everybody else gets the board at rest.
+COAST_FITS = "(min-width:840px) and (min-height:500px) and (orientation:landscape),(max-width:839px) and (orientation:portrait)"
+COAST_HEAD = """<script>(function(s){var c=navigator.connection||{},m=navigator.deviceMemory;if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&!c.saveData&&!/2g$/.test(c.effectiveType||"")&&!(m&&(m<=2||navigator.hardwareConcurrency<=2))&&matchMedia("%s").matches)s.setAttribute("data-scene","")})(document.getElementById("areas"))</script>
+""" % COAST_FITS
+
+
+def coast_scene():
+    """What the page needs for the scroll scene, or nothing at all while no package is deployed: (attributes of the stage's holder,
+    the script before the first paint, the skip link, the layer the frames are drawn in, the title over the last beat on a phone).
+    The player is the furniture film's (film.js), mounted a second time: the holder is its track, the stage its stage."""
+    version = SITE["coast"]["version"]
+    if not version:
+        return ("",) * 5
+    assert re.fullmatch(r"shore-[0-9a-f]{8}", version), "SITE['coast']['version'] must name a deployed package"
+    base = f"/shore/{version}/"
+    with open(os.path.join(_COAST_DIR, "pins.json"), encoding="utf-8") as f:
+        count = json.load(f)["wide"]["count"]
+    return (f' data-film="/shore/" data-room="{version}" data-count="{count}" data-player="/film.js?v={FILM_V}" data-fits="{COAST_FITS}"', COAST_HEAD,
+            ' <a class="v2-coast-skip" href="#areas" data-i18n="coast.skip">To the list of cities</a>\n',
+            f"""   <div class="v2-coast-film" aria-hidden="true"><picture><source media="(orientation: portrait)" srcset="{base}poster-s.webp"><img src="{base}poster-w.webp" alt="" loading="lazy" decoding="async"></picture><canvas width="16" height="9"></canvas></div>
+""",
+            '   <p class="v2-coast-phrase" data-beat="c" data-i18n="coast.title" aria-hidden="true" hidden>Where we work</p>\n')
+
+
+def coast_block(lang):
+    """Where we work: the board and the list of its cities. Without its script it is a picture and a list of links.
+    Texts are in English here: home_v2 translates every data-i18n and prefixes the links to the city pages."""
+    def say(key):
+        return escape(v2_text(lang, key, COAST_EN[key]))
+
+    base = SITE["base_city"]
+
+    def row(c):
+        guide = c in AREA_SLUG
+        href, ev = (f"/areas/{AREA_SLUG[c]}/", "area_page") if guide else ("#quote", "map_city")
+        mark = ' class="v2-coast-base" aria-describedby="v2-coast-base"' if c == base else ""
+        return f'<li><a href="{href}" data-city="{escape(c)}" data-ev="{ev}"{" data-guide" if guide else ""}{mark}>{escape(c)}</a></li>'
+
+    groups = "".join(f'<div class="v2-coast-county" data-county="{county}"><h3>{county}</h3><ul>{"".join(map(row, cs))}</ul></div>\n' for county, cs in COAST_CITIES)
+    title = '<p class="v2-eyebrow" data-i18n="coast.region">Southeast Florida</p><h2 id="v2-coast-title" data-i18n="coast.title">Where we work</h2>'
+    note = '<p class="v2-coast-note" id="v2-coast-base"><span data-i18n="coast.base">Based in Hallandale Beach</span></p>'
+    more = f'<p class="v2-coast-more"><a href="#quote">{say("coast.more").replace("{n}", str(len(ALL_CITIES)))}</a></p>'
+    if not SITE["coast"]["on"]:
+        return f"""<section id="areas" class="v2-coast-plain" aria-labelledby="v2-coast-title"><div class="v2-wrap">{title}{note}
+<div class="v2-coast-list">{groups}</div>{more}</div></section>
+"""
+    pic, v = "/coast/", f"?v={COAST_V}"
+    at_hold, head, skip, layer, third = coast_scene()
+    return f"""<link rel="stylesheet" href="/coast.css{v}">
+<section id="areas" class="v2-coast" aria-labelledby="v2-coast-title" data-pics="{pic}" data-v="{v}" data-here="{say("coast.here")}" data-show="{say("coast.show")}">
+{head}{skip} <div class="v2-coast-track">
+  <div class="v2-coast-side">
+   <div class="v2-coast-head">{title}</div>
+   <p class="v2-coast-help" data-i18n="coast.help">Pick a city on the board or in the list. We add it to your request.</p>
+   <div class="v2-coast-bar"><p data-line="{say("coast.picked")}"></p><a class="v2-coast-go" href="#quote" data-ev="coast_request" data-i18n="coast.request">To the request</a><a class="v2-coast-guide" href="#areas" data-ev="area_page" data-i18n="coast.guide" hidden>City guide</a></div>
+   <p class="v2-sr" role="status"></p>
+   <div class="v2-coast-panel">
+    <div class="v2-coast-list">{groups}</div>
+    <div class="v2-coast-foot">{note}{more}</div>
+   </div>
+  </div>
+  <div class="v2-coast-hold"{at_hold}><div class="v2-coast-stage">
+{layer}   <picture class="v2-coast-pic"><source media="(min-width:840px)" srcset="{pic}rest-wide.webp{v} 1920w, {pic}rest-wide@2x.webp{v} 3840w" sizes="max(100vw, 177.7vh)"><img src="{pic}rest-tall.webp{v}" srcset="{pic}rest-tall.webp{v}, {pic}rest-tall@2x.webp{v} 2x" alt="{say("coast.alt")}" loading="lazy" decoding="async"></picture>
+   <p class="v2-coast-phrase" data-beat="a" data-i18n="coast.beatA" hidden>Our base: Hallandale Beach</p>
+   <p class="v2-coast-phrase" data-beat="b" data-i18n="coast.beatB" hidden>Three counties. One coast.</p>
+{third}   <button class="v2-coast-whole" type="button" data-i18n="coast.whole" hidden>Whole coast</button>
+  </div></div>
+ </div>
+ <script type="application/json" class="v2-coast-pins">{json.dumps(coast_pins(), separators=(",", ":"))}</script>
+</section>
+<script defer src="/coast.js{v}"></script>
+"""
+
+
 def home_v2(lang):
     t = T[lang]
     path, alt = t["home"], {l: T[l]["home"] for l in LANGS}
@@ -870,14 +1099,17 @@ def home_v2(lang):
         assert body.count(a) == 1, a[:60]
         body = body.replace(a, b)
 
+    once("<!-- areas: written by coast_block() in build.py -->\n", coast_block(lang))
+
     # Prices live in the template as numbers; they must be the menu's. A menu change fails the build here.
     fp = dict(FURN_P)
-    menu = {"tv": TV_P["base"], "cover": TV_P["cord"], "sound": TV_P["soundbar"], "bed": fp["kingbed"], "night": fp["nightstand"],
+    menu = {"tv": TV_P["base"], "cover": TV_P["cord"], "sound": TV_P["soundbar"], "bed": fp["kingbed"], "night": fp["nightstand"], "console": fp["desk"],
             "dresser": fp["dresser"], "crib": fp["crib"], "anchor": fp["antitip"]}
     for key, price in menu.items():
         found = set(re.findall(rf'data-(?:key|task)="{key}" data-[pu]="(\d+)"', body))
         assert found == {str(price)}, (key, found, price)
-    assert f'data-calc data-min="{VM}" data-off="{TV_P["second_off"]}"' in body
+    assert f'data-calc data-min="{VM}" data-min-furniture="{FVM}" data-off="{TV_P["second_off"]}"' in body
+    assert body.count(f'data-min="{VM}" data-min-furniture="{FVM}"') == 4
     assert set(re.findall(r'name="wall" value="(?:metal|concrete)" data-core data-p="(\d+)"', body)) == {str(TV_P["hard"])}
 
     # Texts. An element with data-i18n holds text only, so everything up to the next tag is its text.
@@ -908,6 +1140,10 @@ def home_v2(lang):
     svc = "".join(f'<a href="{svc_url(lang, s["slug"])}" data-ev="service_page" class="v2-link">{escape(s[lang]["name"])}</a>' for s in SERVICES)
     once("</div></footer>", f' <div class="v2-foot-services">{svc}</div>\n</div></footer>')
     once("boot.src='./v2.js'", f"boot.src='/v2.js?v={V2_V}'")
+    film_head = ""
+    if SITE["film"]["on"]:
+        once('<section id="brands"', film_block(lang) + '<section id="brands"')
+        film_head = f'<link rel="stylesheet" href="/film.css?v={FILM_V}">\n' + FILM_HEAD
 
     alts = "".join(f'<link rel="alternate" hreflang="{l}" href="{SITE["domain"]}{alt[l]}">\n' for l in LANGS)
     desc = t["desc"]
@@ -935,14 +1171,14 @@ def home_v2(lang):
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/v2.css?v={V2_V}">
-{tracking()}{ld(business_ld())}
+{film_head}{tracking()}{ld(business_ld())}
 </head>
 {body}</html>
 """
 
 
-TV_P = {"base": 149, "big": 199, "hard": 50, "motion": 40, "soundbar": 59, "cord": 59, "takedown": 49, "second_off": 20, "late": 30}
-FURN_P = [("bed", 109), ("kingbed", 189), ("dresser", 129), ("dresser5", 159), ("dresser7", 189), ("nightstand", 59), ("desk", 99), ("pax", 169), ("crib", 109), ("outdoor", 159), ("antitip", 25)]
+TV_P = {"base": 199, "big": 249, "hard": 50, "motion": 40, "soundbar": 59, "cord": 59, "takedown": 49, "second_off": 20, "late": 30}
+FURN_P = [("bed", 149), ("kingbed", 239), ("storagebed", 259), ("dresser", 169), ("dresser5", 209), ("dresser7", 249), ("nightstand", 69), ("desk", 129), ("pax", 169), ("slider", 169), ("crib", 139), ("outdoor", 199), ("antitip", 25)]
 LANDINGS = {
     "furniture-assembly": {
         "photos": ("end-tables", "nightstand"),
@@ -950,9 +1186,9 @@ LANDINGS = {
             "h1": "Furniture assembled, flat price per piece",
             "calc_h": "Build your price", "calc_p": "Set how many of each. This is the price you pay, set before we come.",
             "items_h": "What needs assembling",
-            "items": {"bed": "Bed frame, up to queen", "kingbed": "King bed frame", "dresser": "Dresser, up to 4 drawers", "dresser5": "Dresser, 5-6 drawers", "dresser7": "Dresser, 7 or more drawers", "nightstand": "Nightstand", "desk": "Desk or table", "pax": "IKEA PAX wardrobe, per section", "crib": "Crib", "outdoor": "Outdoor set", "antitip": "Anchor a tall piece to the wall"},
+            "items": {"bed": "Bed frame, up to queen", "kingbed": "King bed frame", "dresser": "Dresser, up to 4 drawers", "dresser5": "Dresser, 5-6 drawers", "storagebed": "Bed with storage, bunk or loft bed", "dresser7": "Dresser, 7 or more drawers", "nightstand": "Nightstand", "desk": "Desk, table or TV stand", "pax": "IKEA PAX wardrobe, per section", "slider": "Big wardrobe with sliding doors, per section", "crib": "Crib", "outdoor": "Outdoor set", "antitip": "Anchor a tall piece to the wall"},
             "total": "Your price", "send": "Send me this price", "msg": "Furniture assembly from the price builder:", "volume": "Assembly {sum}, volume discount {pct}%: −{off}",
-            "note": "Three or four pieces in one visit: 5% off the assembly; five or more: 10% off. The visit minimum is $129. Evenings and Sundays add $30. Something not on the list? Send a photo or a link and we text a flat price.",
+            "note": "Three or four pieces in one visit: 5% off the assembly; five or more: 10% off. The visit minimum with furniture is $149. Evenings and Sundays add $30. Something not on the list? Send a photo or a link and we text a flat price.",
             "photos_h": "A real job, not a stock photo",
             "caps": ("Glass end tables assembled in a Delray Beach rental, December 2026.", "One of two nightstands from the same visit, drawers aligned."),
             "steps_h": "How it goes", "steps": [("Send the list", "Builder above, or photos and links by text. We confirm the price and a time window."), ("We come as two", "Tools, bits and anchors come with us. Boxes are broken down and taken to the trash room."), ("You check, then pay", "Zelle, card or cash after you have opened every drawer and door.")],
@@ -963,9 +1199,9 @@ LANDINGS = {
             "h1": "Сборка мебели, цена за предмет известна заранее",
             "calc_h": "Соберите свою цену", "calc_p": "Укажите, сколько чего. Это цена, которую вы платите. Она известна до нашего приезда.",
             "items_h": "Что собрать",
-            "items": {"bed": "Каркас кровати до queen", "kingbed": "Каркас кровати king", "dresser": "Комод до 4 ящиков", "dresser5": "Комод, 5–6 ящиков", "dresser7": "Комод от 7 ящиков", "nightstand": "Тумбочка", "desk": "Стол", "pax": "Шкаф IKEA PAX, за секцию", "crib": "Детская кроватка", "outdoor": "Комплект уличной мебели", "antitip": "Закрепить высокий предмет к стене"},
+            "items": {"bed": "Каркас кровати до queen", "kingbed": "Каркас кровати king", "dresser": "Комод до 4 ящиков", "dresser5": "Комод, 5–6 ящиков", "storagebed": "Кровать с ящиками, двухъярусная или чердак", "dresser7": "Комод от 7 ящиков", "nightstand": "Тумбочка", "desk": "Стол или тумба под ТВ", "pax": "Шкаф IKEA PAX, за секцию", "slider": "Большой шкаф-купе, за секцию", "crib": "Детская кроватка", "outdoor": "Комплект уличной мебели", "antitip": "Закрепить высокий предмет к стене"},
             "total": "Ваша цена", "send": "Отправить эту цену", "msg": "Сборка мебели, расчёт с сайта:", "volume": "Сборка {sum}, скидка за объём {pct}%: −{off}",
-            "note": "Три-четыре предмета за один выезд: скидка 5% на сборку, от пяти предметов 10%. Минимальный выезд $129. Вечером и в воскресенье +$30. Чего-то нет в списке? Пришлите фото или ссылку, назовём фиксированную цену.",
+            "note": "Три-четыре предмета за один выезд: скидка 5% на сборку, от пяти предметов 10%. Минимальный выезд с мебелью $149. Вечером и в воскресенье +$30. Чего-то нет в списке? Пришлите фото или ссылку, назовём фиксированную цену.",
             "photos_h": "Наша работа, а не картинка из интернета",
             "caps": ("Стеклянные столики, собранные в доме под аренду в Делрей-Бич, декабрь 2026.", "Одна из двух тумбочек с того же визита, ящики выставлены ровно."),
             "steps_h": "Как это проходит", "steps": [("Пришлите список", "Расчёт выше или фото и ссылки в сообщении. Подтвердим цену и окно времени."), ("Приезжаем вдвоём", "Инструмент и крепёж привозим с собой. Коробки разбираем и относим в мусорную комнату."), ("Проверили и оплатили", "Zelle, карта или наличные, когда вы открыли каждый ящик и дверцу.")],
@@ -976,9 +1212,9 @@ LANDINGS = {
             "h1": "Збирання меблів, ціна за предмет відома заздалегідь",
             "calc_h": "Складіть свою ціну", "calc_p": "Вкажіть, скільки чого. Це ціна, яку ви платите. Вона відома до нашого приїзду.",
             "items_h": "Що зібрати",
-            "items": {"bed": "Каркас ліжка до queen", "kingbed": "Каркас ліжка king", "dresser": "Комод до 4 шухляд", "dresser5": "Комод, 5–6 шухляд", "dresser7": "Комод від 7 шухляд", "nightstand": "Тумбочка", "desk": "Стіл", "pax": "Шафа IKEA PAX, за секцію", "crib": "Дитяче ліжечко", "outdoor": "Комплект вуличних меблів", "antitip": "Закріпити високий предмет до стіни"},
+            "items": {"bed": "Каркас ліжка до queen", "kingbed": "Каркас ліжка king", "dresser": "Комод до 4 шухляд", "dresser5": "Комод, 5–6 шухляд", "storagebed": "Ліжко з шухлядами, двоярусне або горище", "dresser7": "Комод від 7 шухляд", "nightstand": "Тумбочка", "desk": "Стіл або тумба під ТВ", "pax": "Шафа IKEA PAX, за секцію", "slider": "Велика шафа-купе, за секцію", "crib": "Дитяче ліжечко", "outdoor": "Комплект вуличних меблів", "antitip": "Закріпити високий предмет до стіни"},
             "total": "Ваша ціна", "send": "Надіслати цю ціну", "msg": "Збирання меблів, розрахунок із сайту:", "volume": "Збирання {sum}, знижка за обсяг {pct}%: −{off}",
-            "note": "Три-чотири предмети за один виїзд: знижка 5% на збирання, від п’яти предметів 10%. Мінімальний виїзд $129. Увечері та в неділю +$30. Чогось немає у списку? Надішліть фото або посилання, назвемо фіксовану ціну.",
+            "note": "Три-чотири предмети за один виїзд: знижка 5% на збирання, від п’яти предметів 10%. Мінімальний виїзд із меблями $149. Увечері та в неділю +$30. Чогось немає у списку? Надішліть фото або посилання, назвемо фіксовану ціну.",
             "photos_h": "Наша робота, а не картинка з інтернету",
             "caps": ("Скляні столики, зібрані в орендному будинку в Делрей-Біч, грудень 2026.", "Одна з двох тумбочок із того самого візиту, шухляди виставлені рівно."),
             "steps_h": "Як це відбувається", "steps": [("Надішліть список", "Розрахунок вище або фото й посилання в повідомленні. Підтвердимо ціну й вікно часу."), ("Приїжджаємо вдвох", "Інструмент і кріплення привозимо з собою. Коробки розбираємо й відносимо до сміттєвої кімнати."), ("Перевірили й оплатили", "Zelle, картка або готівка, коли ви відкрили кожну шухляду й дверцята.")],
@@ -989,9 +1225,9 @@ LANDINGS = {
             "h1": "Muebles armados, precio fijo por pieza",
             "calc_h": "Arme su precio", "calc_p": "Indique cuántos de cada uno. Este es el precio que paga, definido antes de que lleguemos.",
             "items_h": "Qué hay que armar",
-            "items": {"bed": "Base de cama, hasta queen", "kingbed": "Base de cama king", "dresser": "Cómoda de hasta 4 cajones", "dresser5": "Cómoda de 5 a 6 cajones", "dresser7": "Cómoda de 7 cajones o más", "nightstand": "Mesa de noche", "desk": "Escritorio o mesa", "pax": "Clóset IKEA PAX, por sección", "crib": "Cuna", "outdoor": "Juego de exterior", "antitip": "Anclar un mueble alto a la pared"},
+            "items": {"bed": "Base de cama, hasta queen", "kingbed": "Base de cama king", "dresser": "Cómoda de hasta 4 cajones", "dresser5": "Cómoda de 5 a 6 cajones", "storagebed": "Cama con cajones, litera o cama alta", "dresser7": "Cómoda de 7 cajones o más", "nightstand": "Mesa de noche", "desk": "Escritorio, mesa o mueble de TV", "pax": "Clóset IKEA PAX, por sección", "slider": "Clóset grande de puertas corredizas, por sección", "crib": "Cuna", "outdoor": "Juego de exterior", "antitip": "Anclar un mueble alto a la pared"},
             "total": "Su precio", "send": "Enviarme este precio", "msg": "Armado de muebles, cálculo del sitio:", "volume": "Armado {sum}, descuento por volumen {pct}%: −{off}",
-            "note": "Tres o cuatro piezas en una visita: 5% de descuento en el armado; cinco o más: 10%. La visita mínima es de $129. Noches y domingos, $30 más. ¿Algo que no está en la lista? Envíe una foto o un enlace y le damos un precio fijo.",
+            "note": "Tres o cuatro piezas en una visita: 5% de descuento en el armado; cinco o más: 10%. La visita mínima con muebles es de $149. Noches y domingos, $30 más. ¿Algo que no está en la lista? Envíe una foto o un enlace y le damos un precio fijo.",
             "photos_h": "Un trabajo real, no una foto de catálogo",
             "caps": ("Mesas de vidrio armadas en una casa de alquiler en Delray Beach, diciembre de 2026.", "Una de dos mesas de noche de la misma visita, con los cajones alineados."),
             "steps_h": "Cómo funciona", "steps": [("Envíe la lista", "El cálculo de arriba, o fotos y enlaces por mensaje. Confirmamos el precio y el horario."), ("Vamos los dos", "Llevamos herramientas y anclajes. Desarmamos las cajas y las llevamos al cuarto de basura."), ("Revisa y luego paga", "Zelle, tarjeta o efectivo cuando ya abrió cada cajón y puerta.")],
@@ -1005,7 +1241,7 @@ LANDINGS = {
             "h1": "Your TV on the wall, flat price",
             "calc_h": "Build your price", "calc_p": "Pick what fits. This is the price you pay, set before we come.",
             "size": "TV size", "size_a": "Up to 65 in", "size_b": "66 to 85 in",
-            "wall": "Wall", "wall_a": "Drywall on wood studs", "wall_b": "Concrete, block or metal studs",
+            "wall_tip": ("In a condo?", "Most towers here have concrete or block walls. Pick the second line, it adds ${p}."), "wall": "Wall", "wall_a": "Drywall on wood studs", "wall_b": "Concrete, block or metal studs",
             "mount": "Mount", "mount_a": "Fixed or tilting", "mount_b": "Full-motion arm",
             "extras": "Add to the visit", "soundbar": "Mount a soundbar", "cord": "Cord cover on the wall", "takedown": "Take down the old TV",
             "second": "Second TV in the same visit", "second_note": "$20 off the second one",
@@ -1021,7 +1257,7 @@ LANDINGS = {
             "h1": "Телевизор на стене, цена известна заранее",
             "calc_h": "Соберите свою цену", "calc_p": "Отметьте, что подходит. Это цена, которую вы платите. Она известна до нашего приезда.",
             "size": "Диагональ", "size_a": "До 65 дюймов", "size_b": "От 66 до 85 дюймов",
-            "wall": "Стена", "wall_a": "Гипсокартон на деревянных стойках", "wall_b": "Бетон, блок или металлические стойки",
+            "wall_tip": ("Живёте в кондо?", "В большинстве здешних башен стены из бетона или блока. Выберите вторую строку, это +${p}."), "wall": "Стена", "wall_a": "Гипсокартон на деревянных стойках", "wall_b": "Бетон, блок или металлические стойки",
             "mount": "Кронштейн", "mount_a": "Фиксированный или наклонный", "mount_b": "Поворотный на рычаге",
             "extras": "Добавить к визиту", "soundbar": "Повесить саундбар", "cord": "Кабель-канал по стене", "takedown": "Снять старый телевизор",
             "second": "Второй телевизор в тот же визит", "second_note": "на второй скидка $20",
@@ -1037,7 +1273,7 @@ LANDINGS = {
             "h1": "Телевізор на стіні, ціна відома заздалегідь",
             "calc_h": "Складіть свою ціну", "calc_p": "Позначте, що підходить. Це ціна, яку ви платите. Вона відома до нашого приїзду.",
             "size": "Діагональ", "size_a": "До 65 дюймів", "size_b": "Від 66 до 85 дюймів",
-            "wall": "Стіна", "wall_a": "Гіпсокартон на дерев'яних стійках", "wall_b": "Бетон, блок або металеві стійки",
+            "wall_tip": ("Живете в кондо?", "У більшості тутешніх веж стіни з бетону або блоку. Оберіть другий рядок, це +${p}."), "wall": "Стіна", "wall_a": "Гіпсокартон на дерев'яних стійках", "wall_b": "Бетон, блок або металеві стійки",
             "mount": "Кронштейн", "mount_a": "Фіксований або нахильний", "mount_b": "Поворотний на важелі",
             "extras": "Додати до візиту", "soundbar": "Повісити саундбар", "cord": "Кабель-канал по стіні", "takedown": "Зняти старий телевізор",
             "second": "Другий телевізор у той самий візит", "second_note": "на другий знижка $20",
@@ -1053,7 +1289,7 @@ LANDINGS = {
             "h1": "Su TV en la pared, a precio fijo",
             "calc_h": "Arme su precio", "calc_p": "Marque lo que aplica. Este es el precio que paga, definido antes de que lleguemos.",
             "size": "Tamaño del TV", "size_a": "Hasta 65 pulgadas", "size_b": "De 66 a 85 pulgadas",
-            "wall": "Pared", "wall_a": "Drywall con montantes de madera", "wall_b": "Concreto, bloque o montantes de metal",
+            "wall_tip": ("¿Vive en un condominio?", "La mayoría de las torres de la zona tienen paredes de concreto o bloque. Elija la segunda línea, suma ${p}."), "wall": "Pared", "wall_a": "Drywall con montantes de madera", "wall_b": "Concreto, bloque o montantes de metal",
             "mount": "Soporte", "mount_a": "Fijo o inclinable", "mount_b": "Brazo articulado",
             "extras": "Agregar a la visita", "soundbar": "Montar una barra de sonido", "cord": "Canaleta para cables en la pared", "takedown": "Bajar el TV anterior",
             "second": "Segundo TV en la misma visita", "second_note": "$20 menos en el segundo",
@@ -1069,9 +1305,58 @@ LANDINGS = {
 }
 
 
-def reviews_html():
-    return "".join(f'<figure class="rv"><blockquote>{escape(q)}</blockquote><figcaption>{escape(n)} · {escape(src)}</figcaption></figure>'
-                   for q, n, src in REVIEWS)
+def reviews_html(revs=REVIEWS):
+    return "".join(f'<figure class="rv"><blockquote>{escape(q)}</blockquote><figcaption><b>{escape(n)}</b> · {escape(src)}</figcaption></figure>'
+                   for q, n, src in revs)
+
+
+def price_tag(s, t):
+    """The price as words around one number, for the tag pinned to the job photo."""
+    return price_label(s, t).replace(f'${s["price_from"]}', f'<b>${s["price_from"]}</b>', 1)
+
+
+# Where the price tag points on each landing's first photo (percent of the cropped frame), and how the photo is cropped.
+SHOT = {"tv-mounting": ("38%", "52%", "center top"), "furniture-assembly": ("62%", "60%", "center bottom")}
+
+
+# Scroll scene of a service page: slug -> take name. Empty until that service's frames are deployed.
+# The slot sits between the first screen and the price builder, full width, no padding; nothing above it clips overflow,
+# so a sticky stage inside works. The scene's own markup and player come from the service-scenes work (same film.js as home).
+# slug -> {"take": name in service_films.json and folder inside the version, "version": deployed package under /film/,
+#          "told": cards read aloud, optional "screens" (the scene's own count otherwise) and "room"}. Empty until a package is deployed.
+SERVICE_FILM = {}
+SERVICE_FILM_CARDS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "service_films.json"), encoding="utf-8"))
+FILM_WORD = {"en": "Film", "ru": "Фильм", "uk": "Фільм", "es": "Película"}
+
+# The share image (static/og.png, drawn from src/og/og.html) shows this price: redraw it when the price changes.
+assert TV_P["base"] == 199, "redraw src/static/og.png from src/og/og.html with the new TV price"
+
+
+def service_film(s, lang):
+    """A service page's own scroll film. The page has no film styles in its head, so they come with the block,
+    and the class that picks film, still or ask-first is set before the section is painted."""
+    f = SERVICE_FILM.get(s["slug"])
+    if not f:
+        return ""
+    assert re.fullmatch(r"[a-z0-9]+-[0-9a-f]{8}", f["version"]), "SERVICE_FILM version must name a deployed package"
+    scene, t = SERVICE_FILM_CARDS[f["take"]], FILM_T[lang]
+    assert scene["slug"] == s["slug"], (f["take"], s["slug"])
+    text = scene["text"][lang]
+    cards, n = "", len(text["cards"])
+    for i, c in enumerate(text["cards"], 1):
+        # `big` is the large line as ready markup from the scenes work: only its two span kinds may be in it
+        assert not re.sub(r'</span>|<span class="v2-film-(?:whole|row)">', "", c["big"]).count("<"), c["big"]
+        small = f'<p class="v2-film-small">{escape(c["p"])}</p>' if c.get("p") else ""
+        more = f'<p><a class="v2-film-cta" href="#calc" data-ev="film_cta">{escape(text["cta"])}</a></p>' if i == n else ""
+        cards += (f'<li data-card="{escape(c["id"])}" data-motion="rise" data-side="{escape(c["side"])}" data-veil>'
+                  f'<h3 class="v2-film-big">{c["big"]}</h3>{small}{more}</li>')
+    label = f'{FILM_WORD[lang]}: {s[lang]["name"]}'
+    return (f'<link rel="stylesheet" href="/film.css?v={FILM_V}">\n<link rel="stylesheet" href="/film-service.css?v={FILM_V}">\n' + FILM_HEAD
+            + film_markup(base=f'/film/{f["version"]}/{f["take"]}/', room=f.get("room", "stage"), told=f.get("told", ""), screens=f.get("screens", scene["screens"]),
+                          label=label, skip=t["skip"], skip_href="#calc", ask=t["ask"], done_alt=text["cards"][-1]["h"], cards=cards)
+            # while the film fills the window the page's bottom bar steps aside: on a phone it lay over the film's own button
+            + '<script>(function(){var t=document.getElementById("film"),h=document.documentElement;if(!t||!("IntersectionObserver" in window))return;'
+              'new IntersectionObserver(function(e){h.classList.toggle("film-in",e[0].isIntersecting)},{rootMargin:"-50% 0px -50% 0px"}).observe(t)})()</script>\n')
 
 
 def landing(t, s, c, L):
@@ -1082,17 +1367,21 @@ def landing(t, s, c, L):
                 f'{" checked" if checked else ""}><span>{escape(label)}</span><b>{tag}</b></label>')
     def check(label, price):
         return f'<label class="opt"><input type="checkbox" data-p="{price}" data-label="{escape(label)}"><span>{escape(label)}</span><b>+${price}</b></label>'
+    photos = list(zip(LANDINGS[s["slug"]]["photos"], L["caps"]))
+    # The first photo is the hero; the section below shows the others, so no picture is used twice.
     figs = "".join(
-        f'<figure><img src="/work/{n}-640.jpg" srcset="/work/{n}-640.jpg 640w, /work/{n}-1200.jpg 1200w" sizes="(min-width:700px) 540px, 92vw" '
+        f'<figure><img src="/work/{n}-640.jpg" srcset="/work/{n}-640.jpg 640w, /work/{n}-1200.jpg 1200w" sizes="(min-width:960px) 56vw, 92vw" '
         f'width="1200" height="900" loading="lazy" decoding="async" alt="{escape(cap)}"><figcaption>{escape(cap)}</figcaption></figure>'
-        for n, cap in zip(LANDINGS[s["slug"]]["photos"], L["caps"]))
+        for n, cap in photos[1:])
     steps = "".join(f"<li><b>{escape(a)}</b><span>{escape(b)}</span></li>" for a, b in L["steps"])
     do = "".join(f"<li>{escape(x)}</li>" for x in c["do"])
     dont = "".join(f"<li>{escape(x)}</li>" for x in c.get("dont", []))
-    hero = LANDINGS[s["slug"]]["photos"][0]
+    hero, hero_cap = photos[0]
+    x, y, pos = SHOT[s["slug"]]
     if s["slug"] == "tv-mounting":
         fields = (f"<fieldset><legend>{escape(L['size'])}</legend>{radio('size', L['size_a'], P['base'], True, False)}{radio('size', L['size_b'], P['big'], False, False)}</fieldset>"
-                  f"<fieldset><legend>{escape(L['wall'])}</legend>{radio('wall', L['wall_a'], 0, True)}{radio('wall', L['wall_b'], P['hard'])}</fieldset>"
+                  f"<fieldset><legend>{escape(L['wall'])}</legend>{radio('wall', L['wall_a'], 0, True)}{radio('wall', L['wall_b'], P['hard'])}"
+                  f'<p class="hint tip">{icon("home")}<span><b>{escape(L["wall_tip"][0])}</b> {escape(L["wall_tip"][1].replace("{p}", str(P["hard"])))}</span></p></fieldset>'
                   f"<fieldset><legend>{escape(L['mount'])}</legend>{radio('mount', L['mount_a'], 0, True)}{radio('mount', L['mount_b'], P['motion'])}</fieldset>"
                   f"<fieldset><legend>{escape(L['extras'])}</legend>{check(L['soundbar'], P['soundbar'])}{check(L['cord'], P['cord'])}{check(L['takedown'], P['takedown'])}"
                   f'<label class="opt"><input type="checkbox" data-second data-label="{escape(L["second"])}"><span>{escape(L["second"])}</span><b>{escape(L["second_note"])}</b></label></fieldset>')
@@ -1100,43 +1389,91 @@ def landing(t, s, c, L):
     else:
         rows = "".join(
             f'<label class="opt qty"><span>{escape(L["items"][k])}</span><b>${pr}</b>'
-            f'<input type="number" inputmode="numeric" min="0" max="20" value="{1 if k == "bed" else 0}" data-u="{pr}"{"" if k == "antitip" else ' data-piece="one"' if k == "pax" else ' data-piece="n"'} data-label="{escape(L["items"][k])}" aria-label="{escape(L["items"][k])}"></label>'
+            f'<input type="number" inputmode="numeric" min="0" max="20" value="{1 if k == "bed" else 0}" data-u="{pr}"{"" if k == "antitip" else ' data-piece="one"' if k in ("pax", "slider") else ' data-piece="n"'} data-label="{escape(L["items"][k])}" aria-label="{escape(L["items"][k])}"></label>'
             for k, pr in FURN_P)
         fields = f"<fieldset><legend>{escape(L['items_h'])}</legend>{rows}</fieldset>"
-        start, floor = VM, VM
-    return f"""<main id="main">
-<section class="hero hero-sm land"><div class="wrap land-grid">
-  <div>
-    <p class="eyebrow"><a href="{t['home']}#services">← {t['back']}</a></p>
-    <h1>{escape(L['h1'])}</h1>
-    <p class="lead">{escape(c['answer'])}</p>
-    <p class="price big">{price_label(s, t)}</p>
-    <div class="cta"><a class="btn btn-accent" href="#calc">{escape(L['calc_h'])}</a><a class="btn btn-light" href="{sms_href()}" data-ev="sms">{t['text_btn']}</a></div>
-  </div>
-  <img class="land-img" src="/work/{hero}-640.jpg" srcset="/work/{hero}-640.jpg 640w, /work/{hero}-1200.jpg 1200w" sizes="(min-width:900px) 520px, 92vw" width="1200" height="900" alt="{escape(L['caps'][0])}" fetchpriority="high">
-</div></section>
-<section class="sec" id="calc"><div class="wrap narrow">
-  <h2>{escape(L['calc_h'])}</h2><p>{escape(L['calc_p'])}</p>
-  <form class="calc" data-calc data-off="{P['second_off']}" data-msg="{escape(L['msg'])}" data-total-label="{escape(L['total'])}" data-service="{escape(c['name'])}" data-min="{floor}"{f' data-volume="{escape(L["volume"])}"' if L.get("volume") else ""}>
+        start, floor = FVM, FVM
+    calc = f"""<form class="calc" data-calc data-off="{P['second_off']}" data-msg="{escape(L['msg'])}" data-total-label="{escape(L['total'])}" data-service="{escape(c['name'])}" data-min="{floor}"{f' data-volume="{escape(L["volume"])}"' if L.get("volume") else ""}>
     {fields}
     {'<p class="hint" data-volume hidden></p>' if L.get("volume") else ""}
     <div class="calc-total"><span>{escape(L['total'])}</span><output data-total>${start}</output></div>
-    <button class="btn btn-accent btn-wide" type="submit">{escape(L['send'])}</button>
+    <button class="btn btn-accent btn-wide" type="submit">{escape(L['send'])}{icon("right")}</button>
     <p class="hint">{escape(L['note'])}</p>
   </form>
+  <div class="proof">{reviews_html(REVIEWS[:1])}</div>"""
+    included = f'<ul class="ticks">{do}</ul>' + (f'<h2>{t["excludes"]}</h2><ul class="crosses">{dont}</ul>' if dont else "")
+    return f"""<main id="main">
+<section class="hero land"><div class="wrap">
+  <a class="back" href="{t['home']}#services">{t['back']}</a>
+  <div class="land-grid">
+  <div>
+    <h1>{escape(L['h1'])}</h1>
+    <p class="lead">{escape(c['answer'])}</p>
+    <div class="cta"><a class="btn btn-accent" href="#calc">{escape(L['calc_h'])}{icon("right")}</a><a class="btn btn-light" href="{sms_href()}" data-ev="sms">{t['text_btn']}</a></div>
+  </div>
+  <figure class="shot" style="--x:{x};--y:{y};--pos:{pos}">
+    <img src="/work/{hero}-640.jpg" srcset="/work/{hero}-640.jpg 640w, /work/{hero}-1200.jpg 1200w" sizes="(min-width:900px) 46vw, 92vw" width="1200" height="900" alt="{escape(hero_cap)}" fetchpriority="high">
+    <figcaption class="tag"><i aria-hidden="true"></i><span>{price_tag(s, t)}</span></figcaption>
+  </figure>
+  </div>
 </div></section>
-<section class="sec work"><div class="wrap"><h2>{escape(L['photos_h'])}</h2><div class="work-grid">{figs}</div></div></section>
-<section class="sec"><div class="wrap"><h2>{escape(L['steps_h'])}</h2><ol class="how">{steps}</ol></div></section>
-<section class="sec guarantee"><div class="wrap narrow g-in">{MARK}<div><h2>{escape(L['g_h'])}</h2><p>{escape(L['g_p'])}</p></div></div></section>
-<section class="sec"><div class="wrap narrow"><h2>{escape(L['rev_h'])}</h2><div class="rv-grid">{reviews_html()}</div></div></section>
-<section class="sec"><div class="wrap narrow">
-  <h2>{t['includes']}</h2><ul class="ticks">{do}</ul>
-  {f'<h2>{t["excludes"]}</h2><ul class="crosses">{dont}</ul>' if dont else ''}
-</div></section>
+{service_film(s, t["lang"])}{sec(escape(L['calc_h']), calc, escape(L['calc_p']), sid="calc")}
+{sec(escape(L['photos_h']), f'<div class="work-grid">{figs}</div>', cls="work") if figs else ""}
+{sec(escape(L['steps_h']), f'<ol class="how">{steps}</ol>')}
+<section class="sec alt guarantee"><div class="wrap g-in">{MARK}<div><h2>{escape(L['g_h'])}</h2><p>{escape(L['g_p'])}</p></div></div></section>
+{sec(t['includes'], included)}
+{sec(escape(L['rev_h']), f'<div class="rv-grid">{reviews_html(REVIEWS[1:])}</div>')}
 {faq_html(t, c['faq'])}
 {form(t, service=c['name'])}
 </main>
 """
+
+
+# Price card on the first screen of a service page that has no price builder. Every number is also in that service's "answer".
+RATE_T = {"en": ("Flat prices", "included", "from "), "ru": ("Цены", "входит", "от "), "uk": ("Ціни", "входить", "від "), "es": ("Precios fijos", "incluido", "desde ")}
+RATES = {
+    "heavy-lifting": {
+        "rows": [(300, {"en": "Two of us, up to 2 hours", "ru": "Вдвоём, до 2 часов", "uk": "Удвох, до 2 годин", "es": "Los dos, hasta 2 horas"}),
+                 (450, {"en": "Up to 3 hours", "ru": "До 3 часов", "uk": "До 3 годин", "es": "Hasta 3 horas"}),
+                 (600, {"en": "Up to 4 hours", "ru": "До 4 часов", "uk": "До 4 годин", "es": "Hasta 4 horas"})],
+        "note": {"en": "You book the truck or container. We load and carry.", "ru": "Трак или контейнер арендуете вы. Мы грузим и носим.",
+                 "uk": "Трак або контейнер орендуєте ви. Ми вантажимо й носимо.", "es": "Usted alquila el camión o el contenedor. Nosotros cargamos y llevamos."},
+    },
+    "small-repairs": {
+        "rows": [(79, {"en": "First small fix", "ru": "Первая мелкая починка", "uk": "Перший дрібний ремонт", "es": "Primer arreglo pequeño"}),
+                 (39, {"en": "Each extra fix", "ru": "Каждая следующая", "uk": "Кожен наступний", "es": "Cada arreglo adicional"}),
+                 (149, {"en": "Drywall patch", "ru": "Заделка гипсокартона", "uk": "Латка гіпсокартону", "es": "Parche de drywall"}),
+                 (149, {"en": "Tub re-caulked", "ru": "Новый герметик у ванны", "uk": "Новий герметик біля ванни", "es": "Sellado nuevo de la tina"})],
+        "note": {"en": f"Visit minimum ${VM}.", "ru": f"Минимальный выезд ${VM}.", "uk": f"Мінімальний виїзд ${VM}.", "es": f"Visita mínima ${VM}."},
+    },
+    "home-setup": {
+        "rows": [("from295", {"en": "Open or close, two of us, 1.5 hours", "ru": "Открыть или закрыть квартиру, вдвоём, 1,5 часа", "uk": "Відкрити або закрити квартиру, удвох, 1,5 години", "es": "Abrir o cerrar la unidad, los dos, 1.5 horas"}),
+                 (None, {"en": "AC filter and smoke-detector batteries changed", "ru": "Замена фильтра кондиционера и батареек датчиков дыма", "uk": "Заміна фільтра кондиціонера та батарейок датчиків диму", "es": "Cambio del filtro del aire y de las pilas de los detectores"}),
+                 (None, {"en": "Photo report", "ru": "Фотоотчёт", "uk": "Фотозвіт", "es": "Informe con fotos"})],
+        "note": {"en": "Extra time is hourly, and we tell you before going over.", "ru": "Дальше почасово, предупредим заранее.",
+                 "uk": "Далі погодинно, попередимо заздалегідь.", "es": "El tiempo extra es por hora y avisamos antes."},
+    },
+}
+
+
+def rate_card(lang, s):
+    r = RATES.get(s["slug"])
+    if not r:
+        return ""
+    title, incl, frm = RATE_T[lang]
+    def val(v):
+        if v is None:
+            return f"<i>{incl}</i>"
+        if isinstance(v, str):
+            return f"<b><small>{frm}</small>${v[4:]}</b>"
+        return f"<b>${v}</b>"
+    for v, _ in r["rows"]:
+        if v is not None:
+            n = v[4:] if isinstance(v, str) else str(v)
+            assert f"${n}" in s[lang]["answer"], (s["slug"], lang, n)
+    rows = "".join(f"<li><span>{escape(lab[lang])}</span>{val(v)}</li>" for v, lab in r["rows"])
+    return (f'<aside class="rate"><h2>{icon(s["icon"])}{escape(title)}</h2><ul>{rows}</ul>'
+            f'<p>{escape(r["note"][lang])}</p></aside>')
 
 
 def service_page(lang, s):
@@ -1157,17 +1494,16 @@ def service_page(lang, s):
     if land:
         return html + landing(t, s, c, land[lang]) + footer(t)
     html += f"""<main id="main">
-<section class="hero hero-sm"><div class="wrap">
-  <p class="eyebrow"><a href="{t['home']}#services">← {t['back']}</a></p>
+<section class="hero hero-text"><div class="wrap">
+  <a class="back" href="{t['home']}#services">{t['back']}</a>
+  <div class="rate-grid"><div>
   <h1>{escape(c['name'])} · {escape(city)}</h1>
   <p class="lead">{escape(c['answer'])}</p>
   <p class="price big">{price_label(s, t)}</p>
-  <div class="cta"><a class="btn btn-accent" href="{sms_href()}" data-ev="sms">{t['text_btn']}</a><a class="btn btn-light" href="#quote">{t['quote_btn']}</a></div>
+  <div class="cta"><a class="btn btn-accent" href="#quote">{t['quote_btn']}{icon("right")}</a><a class="btn btn-light" href="{sms_href()}" data-ev="sms">{t['text_btn']}</a></div>
+  </div>{rate_card(lang, s)}</div>
 </div></section>
-<section class="sec"><div class="wrap narrow">
-  <h2>{t['includes']}</h2><ul class="ticks">{do}</ul>
-  {dont_block}
-</div></section>
+{sec(t['includes'], f'<ul class="ticks">{do}</ul>' + dont_block)}
 {faq_html(t, c['faq'])}
 {form(t, service=c['name'])}
 </main>
@@ -1175,29 +1511,44 @@ def service_page(lang, s):
     return html + footer(t)
 
 
+# Nextdoor and Facebook have no link that opens the recommendation form itself, and their apps can land on a search screen.
+REVIEW_HINT = {
+    "en": {"fb": "On Facebook: open our page, tap More, then Reviews, answer \"Do you recommend Double Duty Crew?\" with Yes and write a few words. A regular post on our page does not count as a review.",
+           "nd": "If Nextdoor opens its search, type Double Duty Crew, open our page and tap Recommend."},
+    "ru": {"fb": "В Facebook: откройте нашу страницу, нажмите «Ещё» (More), затем «Отзывы» (Reviews), на вопрос «Do you recommend Double Duty Crew?» ответьте «Да» (Yes) и напишите пару слов. Обычный пост на нашей странице отзывом не считается.",
+           "nd": "Если Nextdoor откроет поиск, введите Double Duty Crew, откройте нашу страницу и нажмите «Рекомендовать» (Recommend)."},
+    "uk": {"fb": "У Facebook: відкрийте нашу сторінку, натисніть «Більше» (More), потім «Відгуки» (Reviews), на запитання «Do you recommend Double Duty Crew?» дайте відповідь «Так» (Yes) і напишіть кілька слів. Звичайний допис на нашій сторінці відгуком не вважається.",
+           "nd": "Якщо Nextdoor відкриє пошук, введіть Double Duty Crew, відкрийте нашу сторінку і натисніть «Рекомендувати» (Recommend)."},
+    "es": {"fb": "En Facebook: abra nuestra página, toque «Más» (More) y luego «Reseñas» (Reviews), responda «Sí» (Yes) a «Do you recommend Double Duty Crew?» y escriba unas palabras. Una publicación normal en nuestra página no cuenta como opinión.",
+           "nd": "Si Nextdoor abre su buscador, escriba Double Duty Crew, abra nuestra página y toque «Recomendar» (Recommend)."},
+}
+
+
 def review_page(lang):
     t = T[lang]
+    hint = REVIEW_HINT[lang]
     path = PREFIX[lang] + "/review/"
     alt = {l: PREFIX[l] + "/review/" for l in LANGS}
     # Hub: every place a client can review us, one tap each. No redirect, the client picks.
     fb = SITE["facebook_url"]
     links = [
-        (SITE["google_review_url"], t["review_google"]),
-        (SITE["thumbtack_review_url"], t["review_tt"]),
-        (fb + ("&" if "?" in fb else "?") + "sk=reviews" if fb else "", t["review_fb"]),
-        (SITE["nextdoor_url"], t["review_nd"]),
+        (SITE["google_review_url"], t["review_google"], ""),
+        (SITE["thumbtack_review_url"], t["review_tt"], ""),
+        (fb + ("&" if "?" in fb else "?") + "sk=reviews" if fb else "", t["review_fb"], hint["fb"]),
+        (SITE["nextdoor_url"], t["review_nd"], hint["nd"]),
     ]
-    links = [(u, label) for u, label in links if u]
+    links = [x for x in links if x[0]]
     btns = "".join(
-        f'<a class="btn {"btn-accent" if i == 0 else "btn-light"} btn-wide" href="{escape(u)}" rel="noopener">{label}</a>'
-        for i, (u, label) in enumerate(links))
+        f'<a class="btn {"btn-accent" if i == 0 else "btn-light"} btn-wide" href="{escape(u)}" rel="noopener">{label}{icon("right")}</a>'
+        + (f'<p class="hint">{escape(h)}</p>' if h else "")
+        for i, (u, label, h) in enumerate(links))
     if btns:
         btns = f'<p>{escape(t["review_pick"])}</p>' + btns
     else:
         btns = f'<p>{escape(t["review_none"])}</p><a class="btn btn-accent" href="{sms_href()}">{t["text_btn"]}</a>'
     html = head(t, f'{t["review_h"]} | {SITE["name"]}', t["review_p"], path, alt).replace("</head>", '<meta name="robots" content="noindex">\n</head>')
-    html += f'<main id="main"><section class="hero"><div class="wrap narrow"><h1>{t["review_h"]}</h1><p class="lead">{t["review_p"]}</p><div class="stack">{btns}</div></div></section></main>'
-    return html + footer(t)
+    html += f'<main id="main"><section class="hero hero-text"><div class="wrap"><h1>{t["review_h"]}</h1><p class="lead">{t["review_p"]}</p><div class="stack">{btns}</div></div></section></main>'
+    return html + footer(t, bar=False)
 
 
 # City landing pages. Facts only: what kind of housing is there and what we usually do in it.
@@ -1273,10 +1624,13 @@ def area_url(lang, slug):
 
 def area_extra(lang, a):
     """Links from a city page to its city x service pages (GEO). Defined late: uses geo helpers."""
-    items = [(G.CS_T[sv][lang]["h1"].format(c=a["city"]), cs_url(lang, a["slug"], sv)) for sv in G.CITY_SERVICES]
-    others = [(AREA_T[lang]["h1"].format(c=o["city"]), area_url(lang, o["slug"])) for o in AREAS if o is not a]
-    return (f'<section class="sec"><div class="wrap narrow">{link_list(items)}'
-            f'<h2>{escape(AREA_T[lang]["all"])}</h2>{link_list(others)}</div></section>')
+    return link_list([(G.CS_T[sv][lang]["h1"].format(c=a["city"]), cs_url(lang, a["slug"], sv)) for sv in G.CITY_SERVICES])
+
+
+def area_others(lang, a):
+    """Other cities sit below the form: they are a way on, not a way out before the request."""
+    others = [(o["city"], area_url(lang, o["slug"])) for o in AREAS if o is not a]
+    return sec(escape(AREA_T[lang]["all"]), link_list(others, cols=True))
 
 
 def area_page(lang, a):
@@ -1285,24 +1639,24 @@ def area_page(lang, a):
     a2 = at["a2_far"].format(c=city) if a["slug"] in FAR_AREAS else at["a2"]
     faq = [(at["q1"].format(c=city), T[lang]["faq"][0][1]), (at["q2"].format(c=city), a2)]
     pts = "".join(f"<li>{escape(x)}</li>" for x in c["pts"])
-    cards = "".join(f'<a class="card" href="{svc_url(lang, s["slug"])}">{icon(s["icon"])}<h3>{escape(s[lang]["name"])}</h3><p>{escape(s[lang]["short"])}</p><p class="price">{price_label(s, t)}</p></a>' for s in SERVICES)
+    cards = "".join(f'<a class="card" href="{svc_url(lang, s["slug"])}">{icon(s["icon"])}<h3>{escape(s[lang]["name"])}</h3><p>{escape(s[lang]["short"])}</p><span class="price">{price_label(s, t)}</span></a>' for s in SERVICES)
     svc_ld = {"@context": "https://schema.org", "@type": "Service", "name": at["h1"].format(c=city), "description": c["lead"],
               "serviceType": "Handyman", "provider": {"@id": SITE["domain"] + "/#business"},
               "areaServed": {"@type": "City", "name": f"{city}, FL"}}
     html = head(t, f"{at['title'].format(c=city)} | {SITE['name']}", c["lead"], path, paths, [svc_ld, faq_ld(faq)])
     html += f"""<main id="main">
-<section class="hero hero-sm"><div class="wrap">
-  <p class="eyebrow"><a href="{t['home']}#areas">← {at['all']}</a></p>
+<section class="hero hero-text"><div class="wrap">
+  <a class="back" href="{t['home']}#areas">{at['all']}</a>
   <h1>{escape(at['h1'].format(c=city))}</h1>
   <p class="lead">{escape(c['lead'])}</p>
   <p class="from">{escape(t['from_line'])}</p>
-  <div class="cta"><a class="btn btn-accent" href="{sms_href()}" data-ev="sms">{t['text_btn']}</a><a class="btn btn-light" href="#quote">{t['quote_btn']}</a></div>
+  <div class="cta"><a class="btn btn-accent" href="#quote">{t['quote_btn']}{icon("right")}</a><a class="btn btn-light" href="{sms_href()}" data-ev="sms">{t['text_btn']}</a></div>
 </div></section>
-<section class="sec"><div class="wrap narrow"><h2>{escape(at['why'].format(c=city))}</h2><ul class="ticks">{pts}</ul></div></section>
-<section class="sec alt"><div class="wrap"><h2>{escape(at['svc'].format(c=city))}</h2><div class="cards">{cards}</div></div></section>
-{area_extra(lang, a)}
+{sec(escape(at['svc'].format(c=city)), f'<div class="cards">{cards}</div>{area_extra(lang, a)}')}
+{sec(escape(at['why'].format(c=city)), f'<ul class="ticks">{pts}</ul>')}
 {faq_html(t, faq)}
 {form(t, city)}
+{area_others(lang, a)}
 </main>
 """
     return html + footer(t)
@@ -1322,8 +1676,8 @@ def cs_url(lang, city_slug, svc_slug):
     return PREFIX[lang] + f"/areas/{city_slug}/{svc_slug}/"
 
 
-def link_list(items):
-    return '<ul class="ticks">' + "".join(f'<li><a href="{u}">{escape(n)}</a></li>' for n, u in items) + "</ul>"
+def link_list(items, cols=False):
+    return f'<ul class="links{" cols" if cols else ""}">' + "".join(f'<li><a href="{u}">{escape(n)}</a></li>' for n, u in items) + "</ul>"
 
 
 def answer_page(lang, a):
@@ -1343,17 +1697,18 @@ def answer_page(lang, a):
     html = head(t, f'{c["q"]} | {SITE["name"]}', c["a"][:155], path, paths, [qa_ld, howto])
     html += f"""<main id="main">
 <article>
-<section class="hero hero-sm"><div class="wrap narrow">
-  <p class="eyebrow"><a href="{answer_url(lang)}">← {escape(at['hub_h'])}</a></p>
+<section class="hero hero-text"><div class="wrap">
+  <a class="back" href="{answer_url(lang)}">{escape(at['hub_h'])}</a>
   <h1>{escape(c['q'])}</h1>
   <p class="lead">{escape(c['a'])}</p>
   <p class="from">{escape(at['updated'])}: <time datetime="{a['updated']}">{a['updated']}</time> · {SITE['name']} · <a href="tel:{SITE['phone_e164']}">{SITE['phone_display']}</a></p>
-  <div class="cta"><a class="btn btn-accent" href="{sms_href()}" data-ev="sms">{t['text_btn']}</a><a class="btn btn-light" href="#quote">{t['quote_btn']}</a></div>
+  <div class="cta"><a class="btn btn-accent" href="#quote">{t['quote_btn']}{icon("right")}</a><a class="btn btn-light" href="{sms_href()}" data-ev="sms">{t['text_btn']}</a></div>
 </div></section>
-<section class="sec"><div class="wrap narrow"><h2>{escape(at['steps'])}</h2><ol class="ticks">{steps}</ol>{note}
-<h2>{escape(at['related'])}</h2>{rel}<h2>{escape(at['more'])}</h2>{more}</div></section>
+{sec(escape(at['steps']), f'<ol class="steps">{steps}</ol>{note}')}
+{sec(escape(at['related']), rel)}
 </article>
 {form(t)}
+{sec(escape(at['more']), more)}
 </main>
 """
     return html + footer(t)
@@ -1362,12 +1717,18 @@ def answer_page(lang, a):
 def answers_hub(lang):
     t, at = T[lang], G.ANSWER_T[lang]
     path, paths = answer_url(lang), {l: answer_url(l) for l in LANGS}
-    items = "".join(f'<details><summary>{escape(a[lang]["q"])}</summary><p>{escape(a[lang]["a"])} <a href="{answer_url(lang, a["slug"])}">→</a></p></details>' for a in G.ANSWERS)
+    def group(slug):
+        items = "".join(f'<details><summary>{escape(a[lang]["q"])}</summary><p>{escape(a[lang]["a"])} <a href="{answer_url(lang, a["slug"])}">{escape(at["steps"])}</a></p></details>'
+                        for a in G.ANSWERS if a["services"][0] == slug)
+        sv = SVC_BY_SLUG[slug]
+        price = f'<a class="price" href="{svc_url(lang, slug)}">{price_label(sv, t)}</a>'
+        return sec(escape(sv[lang]["name"]), f'<div class="faq">{items}</div>', price) if items else ""
+    groups = "".join(group(sv["slug"]) for sv in SERVICES)
     html = head(t, f'{at["hub_title"]} | {SITE["name"]}', at["hub_p"], path, paths,
                 [faq_ld([(a[lang]["q"], a[lang]["a"]) for a in G.ANSWERS])])
     html += f"""<main id="main">
-<section class="hero hero-sm"><div class="wrap narrow"><h1>{escape(at['hub_h'])}</h1><p class="lead">{escape(at['hub_p'])}</p></div></section>
-<section class="sec"><div class="wrap narrow"><div class="faq">{items}</div></div></section>
+<section class="hero hero-text"><div class="wrap"><h1>{escape(at['hub_h'])}</h1><p class="lead">{escape(at['hub_p'])}</p></div></section>
+{groups}
 {form(t)}
 </main>
 """
@@ -1390,18 +1751,18 @@ def city_service_page(lang, area, svc_slug):
               "offers": {"@type": "Offer", "price": s["price_from"], "priceCurrency": "USD"}}
     html = head(t, ct["title"].format(c=city), lead[:155], path, paths, [svc_ld, faq_ld(faq)])
     html += f"""<main id="main">
-<section class="hero hero-sm"><div class="wrap">
-  <p class="eyebrow"><a href="{area_url(lang, area['slug'])}">← {escape(AREA_T[lang]['h1'].format(c=city))}</a></p>
+<section class="hero hero-text"><div class="wrap">
+  <a class="back" href="{area_url(lang, area['slug'])}">{escape(AREA_T[lang]['h1'].format(c=city))}</a>
   <h1>{escape(ct['h1'].format(c=city))}</h1>
   <p class="lead">{escape(lead)}</p>
   <p class="price big">{price_label(s, t)}</p>
-  <div class="cta"><a class="btn btn-accent" href="{sms_href()}" data-ev="sms">{t['text_btn']}</a><a class="btn btn-light" href="#quote">{t['quote_btn']}</a></div>
+  <div class="cta"><a class="btn btn-accent" href="#quote">{t['quote_btn']}{icon("right")}</a><a class="btn btn-light" href="{sms_href()}" data-ev="sms">{t['text_btn']}</a></div>
 </div></section>
-<section class="sec"><div class="wrap narrow"><h2>{t['includes']}</h2><ul class="ticks">{do}</ul>
-<h2>{escape(AREA_T[lang]['why'].format(c=city))}</h2><ul class="ticks">{pts}</ul>
-<h2>{escape(G.ANSWER_T[lang]['more'])}</h2>{answers}</div></section>
+{sec(t['includes'], f'<ul class="ticks">{do}</ul>')}
+{sec(escape(AREA_T[lang]['why'].format(c=city)), f'<ul class="ticks">{pts}</ul>')}
 {faq_html(t, faq)}
 {form(t, city, s[lang]['name'])}
+{sec(escape(G.ANSWER_T[lang]['more']), answers)}
 </main>
 """
     return html + footer(t)
@@ -1414,24 +1775,35 @@ def simple_page(lang, path, title, body, paths=None, index=False):
     html = head(t, f"{title} | {SITE['name']}", title, path, paths)
     if not index:
         html = html.replace("</head>", '<meta name="robots" content="noindex">\n</head>')
-    return html + f'<main id="main"><section class="hero hero-sm"><div class="wrap narrow">{body}</div></section></main>' + footer(t)
+    return html + f'<main id="main"><section class="hero"><div class="wrap prose">{body}</div></section></main>' + footer(t, bar=False)
 
 
 def not_found():
-    body = "".join(f'<h2 lang="{l}">{escape(T[l]["nf_h"])}</h2><p lang="{l}">{escape(T[l]["nf_p"])} <a href="{T[l]["home"]}">{SITE["domain"].split("//")[1]}{T[l]["home"]}</a></p>' for l in LANGS)
-    return simple_page("en", "/404.html", "Page not found", "<h1>404</h1>" + body, {l: T[l]["home"] for l in LANGS})
+    """One page for every language: GitHub Pages serves the same 404.html everywhere, so each language gets its own way home."""
+    go = {"en": "Home page", "ru": "На главную", "uk": "На головну", "es": "Página principal"}
+    homes = "".join(f'<a class="btn btn-light" href="{T[l]["home"]}" lang="{l}" hreflang="{l}">{go[l]}{icon("right")}</a>' for l in LANGS)
+    lines = "".join(f'<p lang="{l}">{escape(T[l]["nf_h"])}. {escape(T[l]["nf_p"].rstrip(":") + ".")}</p>' for l in LANGS if l != "en")
+    body = (f'<p class="nf-num" aria-hidden="true">404</p><h1>{escape(T["en"]["nf_h"])}</h1>'
+            f'<p class="lead">{escape(T["en"]["nf_p"].rstrip(":") + ".")}</p><div class="nf-more">{lines}</div><div class="cta nf-go">{homes}</div>')
+    return simple_page("en", "/404.html", "Page not found", body, {l: T[l]["home"] for l in LANGS})
 
 
 def privacy_page():
     third = []
     if SITE["ga4_id"]:
-        third.append("Google Analytics, to count visits and see which pages are read")
+        third.append("Google Analytics, to count visits and see which pages and parts of a page are read")
+    if SITE["clarity_id"]:
+        third.append("Microsoft Clarity, which records how the site is used (clicks, scrolling, pages) so we can see where it is hard to use"
+                     " (what you type into the form is hidden from these recordings)")
     if SITE["gads_id"]:
         third.append("the Google Ads tag, to measure our Google ads")
     if SITE["meta_pixel_id"]:
         third.append("the Meta Pixel, to measure our Facebook and Instagram ads")
-    track = ("We use " + " and ".join(third) + ". These services set cookies and receive your IP address and device details."
-             if third else "This site sets no cookies and runs no analytics or advertising trackers.")
+    track = ("We use " + ("; ".join(third[:-1]) + "; and " + third[-1] if len(third) > 1 else third[0]) + ". These services set cookies and receive your IP address and device details."
+             if third else "This site sets no cookies and runs no advertising trackers.")
+    if SITE["cf_web_analytics"]:
+        track += (" Cloudflare Web Analytics counts page views and measures how fast pages load for visitors;"
+                  " it sets no cookies and does not follow you across sites.")
     if SITE["meta_pixel_id"]:
         track += (" When you send the quote form, we also tell Meta that a request came from an ad, with your phone number"
                   " scrambled (hashed) so Meta can match it to the ad without reading it.")
@@ -1459,7 +1831,7 @@ def privacy_page():
 <h2>Keeping and deleting</h2>
 <p>We keep job records for as long as we need them for the job, the receipt and our own bookkeeping. Ask us to delete your details at any time and we will, unless the law requires us to keep a record.</p>
 <h2>Visits to this site</h2>
-<p>{track} Fonts are loaded from Google Fonts and the site is hosted on GitHub Pages; both see your IP address, as any web host does.</p>
+<p>{track} The site is hosted on GitHub Pages, and the card payment page loads its fonts from Google Fonts; both see your IP address, as any web host does.</p>
 <h2>Contact</h2>
 <p>{SITE['name']} · <a href="mailto:{SITE['email']}">{SITE['email']}</a> · <a href="tel:{SITE['phone_e164']}">{SITE['phone_display']}</a></p>"""
     return simple_page("en", "/privacy/", "Privacy Policy", body, index=True)
@@ -1489,7 +1861,7 @@ def llms_txt():
     lines = [f"# {SITE['name']}", "",
              f"> Two-person handyman crew based in {SITE['base_city']}, Florida, focused on oceanfront condo owners, many of them seasonal, from Bal Harbour and Sunny Isles Beach to Aventura and Hallandale Beach. Also serves homes and condos across all of Southeast Florida (Miami-Dade, Broward and Palm Beach counties). Photo report after every job; can work while the owner is away if the building allows access. English, Russian and Ukrainian.", "",
              f"- Phone / text: {SITE['phone_display']}", f"- Email: {SITE['email']}", f"- Hours: {SITE['hours_en']}",
-             f"- Prices: flat price per task, visit minimum ${VM}; TV mounting $149 up to 65 inches (concrete or metal studs +$50); bed frame assembly up to queen $109 (king $189); first small fix $79; season open or close from $295.",
+             f"- Prices: flat price per task, visit minimum ${VM}; TV mounting $199 up to 65 inches (concrete or metal studs +$50); bed frame assembly up to queen $149 (king $239), visit minimum with furniture $149; first small fix $79; season open or close from $295; Setup Day for people moving in: the two of us for up to 8 hours on site $1,490, Setup Half Day up to 4 hours $790 (assembly, TVs, art, mirrors and curtains hung, everything placed, packaging out, vacuum, photo report).",
              "- Payment: card, Zelle, cash after the job.",
              "- Not offered: electrical, plumbing, permitted or structural work, jobs over $2,500. Handyman service, not a contractor.",
              "- Areas: all of Southeast Florida (Miami-Dade, Broward and Palm Beach counties): " + ", ".join(ALL_CITIES) + ".", "", "## Services", ""]
@@ -1525,6 +1897,28 @@ def write(out, rel, content):
         f.write(content)
 
 
+OAUTH_CALLBACKS = ("/oauth/thumbtack/callback/", "/oauth/thumbtack/staging/callback/")
+
+
+def oauth_callback_page():
+    """Neutral landing for an OAuth redirect. The address carries a one-time code, so the page loads
+    nothing from other hosts, sends no referrer, and drops the query from the address bar at once.
+    The code exchange itself is not built yet."""
+    return (
+        '<!doctype html><html lang="en"><head><meta charset="utf-8">'
+        '<meta name="robots" content="noindex, nofollow, noarchive">'
+        '<meta name="referrer" content="no-referrer">'
+        '<meta name="viewport" content="width=device-width, initial-scale=1">'
+        '<script>if(location.search||location.hash){history.replaceState(null,"",location.pathname)}</script>'
+        '<title>Connection | Double Duty Crew</title>'
+        '<style>html{background:#f6f2ea;color:#14201f;font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}'
+        'body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px}'
+        'main{max-width:34ch;text-align:center}h1{font-size:22px;font-weight:600;margin:0 0 8px}p{margin:0;color:#465652}</style>'
+        '</head><body><main><h1>Double Duty Crew</h1>'
+        '<p>The connection request was received. You can close this window.</p></main></body></html>\n'
+    )
+
+
 def main(out):
     here = os.path.dirname(os.path.abspath(__file__))
     if os.path.exists(out):
@@ -1547,11 +1941,15 @@ def main(out):
                 write(out, cs_url(lang, a["slug"], sv), city_service_page(lang, a, sv)); urls.append(cs_url(lang, a["slug"], sv))
     for lang in LANGS:
         write(out, PREFIX[lang] + "/review/", review_page(lang))
-    for f in ("styles.css", "app.js", "v2.css", "v2.js", "favicon.svg", "og.png", "apple-touch-icon.png"):
+    for f in ("styles.css", "app.js", "track.js", "v2.css", "v2.js", "film.css", "film.js", "film-service.css", "film-fraunces.woff2", "film-fraunces-OFL.txt", "coast.css", "coast.js", "favicon.svg", "og.png", "apple-touch-icon.png"):
         shutil.copy(os.path.join(here, "static", f), os.path.join(out, f))
     shutil.copytree(os.path.join(here, "static", "work"), os.path.join(out, "work"), dirs_exist_ok=True)
+    os.makedirs(os.path.join(out, "coast"))
+    for f in COAST_PICS:
+        shutil.copy(os.path.join(_COAST_DIR, f), os.path.join(out, "coast", f))
+    shutil.copytree(os.path.join(here, "static", "fonts"), os.path.join(out, "fonts"), dirs_exist_ok=True)
     write(out, "/llms.txt", llms_txt())
-    write(out, "/robots.txt", "User-agent: *\nAllow: /\nDisallow: /review/\nDisallow: /ru/review/\nDisallow: /uk/review/\nDisallow: /j/\nDisallow: /pay/\nDisallow: /gift/\n\n"
+    write(out, "/robots.txt", "User-agent: *\nAllow: /\nDisallow: /review/\nDisallow: /ru/review/\nDisallow: /uk/review/\nDisallow: /j/\nDisallow: /pay/\nDisallow: /money/\nDisallow: /gift/\n\n"
           + "".join(f"User-agent: {b}\nAllow: /\nDisallow: /j/\n\n" for b in ("GPTBot", "OAI-SearchBot", "ChatGPT-User", "PerplexityBot", "ClaudeBot", "Claude-SearchBot", "Google-Extended", "Applebot-Extended"))
           + f"Sitemap: {SITE['domain']}/sitemap.xml\n")
     today = datetime.date.today().isoformat()
@@ -1566,6 +1964,8 @@ def main(out):
             sm += f'<url><loc>{SITE["domain"]}{g[l]}</loc><lastmod>{today}</lastmod>{alts}</url>'
     assert len(groups) * len(LANGS) == len(urls)
     write(out, "/sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">{sm}</urlset>\n')
+    for u in OAUTH_CALLBACKS:
+        write(out, u, oauth_callback_page())
     write(out, "/privacy/", privacy_page())
     write(out, "/terms/", terms_page())
     for f in sorted(os.listdir(os.path.join(here, "verify"))):  # search-engine ownership files, served from the site root
@@ -1576,6 +1976,8 @@ def main(out):
     write(out, "/gift/", gift_page())  # friend gift, unlisted
     os.makedirs(os.path.join(out, "pay"))  # card payment with a tip; talks to worker/src/pay.js
     shutil.copy(os.path.join(here, "static", "pay.html"), os.path.join(out, "pay", "index.html"))
+    os.makedirs(os.path.join(out, "money"))  # the crew's sealed money page; worker/src/money.js
+    shutil.copy(os.path.join(here, "static", "money.html"), os.path.join(out, "money", "index.html"))
     write(out, "/404.html", not_found())
     write(out, "/CNAME", "doubledutycrew.com\n")
     write(out, "/.nojekyll", "")

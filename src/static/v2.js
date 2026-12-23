@@ -79,9 +79,9 @@ const locales = {
     "Enviar foto"
   ],
   "min": [
-    "Минимум за выезд $129",
-    "Мінімум за виїзд $129",
-    "Mínimo por visita $129"
+    "Минимум за выезд $129, с мебелью $149",
+    "Мінімум за виїзд $129, з меблями $149",
+    "Mínimo por visita $129, con muebles $149"
   ],
   "hero.tv": [
     "ТВ на стене",
@@ -93,10 +93,10 @@ const locales = {
     "Збирання меблів",
     "Armado de muebles"
   ],
-  "from59": [
-    "от $59",
-    "від $59",
-    "desde $59"
+  "from69": [
+    "от $69",
+    "від $69",
+    "desde $69"
   ],
   "hero.alt": [
     "Квартира у океана с телевизором на стене и тумбой из ореха.",
@@ -184,9 +184,9 @@ const locales = {
     "desde $295"
   ],
   "services.pick": [
-    "Добавить в план",
-    "Додати до плану",
-    "Planificar servicio"
+    "В план",
+    "До плану",
+    "Añadir al plan"
   ],
   "kits.title": [
     "Выберите комнату",
@@ -208,20 +208,135 @@ const locales = {
     "Спальня",
     "Dormitorio"
   ],
+  "brands.kicker": [
+    "Любая коробка, любой магазин",
+    "Будь-яка коробка, будь-який магазин",
+    "Cualquier caja, cualquier tienda"
+  ],
+  "brands.title": [
+    "От IKEA до Crate & Barrel",
+    "Від IKEA до Crate & Barrel",
+    "De IKEA a Crate & Barrel"
+  ],
+  "brands.lead": [
+    "Собираем то, что вы заказали: плоская коробка или дизайнерская вещь, с инструкцией или без. Цена зависит от предмета, а не от марки.",
+    "Збираємо те, що ви замовили: пласка коробка чи дизайнерська річ, з інструкцією або без. Ціна залежить від предмета, а не від марки.",
+    "Armamos lo que usted pidió: caja plana o pieza de diseño, con manual o sin él. El precio depende del mueble, no de la marca."
+  ],
+  "brands.g1": [
+    "Дизайнерские магазины",
+    "Дизайнерські магазини",
+    "Tiendas de diseño"
+  ],
+  "brands.g2": [
+    "На каждый день",
+    "На щодень",
+    "Para todos los días"
+  ],
+  "brands.g3": [
+    "Гардеробные и полки",
+    "Гардеробні та полиці",
+    "Clósets y repisas"
+  ],
+  "brands.note": [
+    "Double Duty Crew работает независимо. Мы не связаны с этими марками, не уполномочены и не рекомендованы ими. Все названия принадлежат их владельцам.",
+    "Double Duty Crew працює незалежно. Ми не пов’язані з цими марками, не уповноважені й не рекомендовані ними. Усі назви належать їхнім власникам.",
+    "Double Duty Crew es un servicio independiente. No estamos afiliados a estas marcas ni autorizados o avalados por ellas. Todos los nombres pertenecen a sus dueños."
+  ],
+  "setup.kicker": [
+    "Только переехали",
+    "Щойно переїхали",
+    "Recién mudados"
+  ],
+  "setup.title": [
+    "Setup Day: дом готов к вечеру",
+    "Setup Day: дім готовий до вечора",
+    "Setup Day: su casa lista esta noche"
+  ],
+  "setup.lead": [
+    "Нас двое, один день, одна фиксированная цена. Точную цену вы знаете до начала, а в конце получаете фото каждой вещи.",
+    "Нас двоє, один день, одна фіксована ціна. Точну ціну ви знаєте до початку, а наприкінці отримуєте фото кожної речі.",
+    "Somos dos, un día, un precio fijo. Usted sabe el precio exacto antes de empezar y recibe fotos de cada pieza al terminar."
+  ],
+  "setup.inc1": [
+    "Собираем мебель и крепим её к стене",
+    "Збираємо меблі та кріпимо їх до стіни",
+    "Armamos los muebles y los anclamos a la pared"
+  ],
+  "setup.inc2": [
+    "Вешаем телевизоры, картины, зеркала, полки, карнизы и жалюзи",
+    "Вішаємо телевізори, картини, дзеркала, полиці, карнизи та жалюзі",
+    "Colgamos televisores, cuadros, espejos, repisas, barras de cortina y persianas"
+  ],
+  "setup.inc3": [
+    "Расставляем всё так, как вам нужно",
+    "Розставляємо все так, як вам потрібно",
+    "Colocamos todo donde usted lo quiere"
+  ],
+  "setup.inc4": [
+    "Защищаем пол и стены, пока работаем",
+    "Захищаємо підлогу і стіни, поки працюємо",
+    "Protegemos pisos y paredes mientras trabajamos"
+  ],
+  "setup.inc5": [
+    "Выносим упаковку и пылесосим перед уходом",
+    "Виносимо упаковку і пилососимо перед виходом",
+    "Sacamos los empaques y aspiramos antes de irnos"
+  ],
+  "setup.not": [
+    "Не входит: электрика, сантехника, проводка в стене, кронштейны и другие материалы, перевозка между адресами.",
+    "Не входить: електрика, сантехніка, проводка в стіні, кронштейни та інші матеріали, перевезення між адресами.",
+    "No incluye: electricidad, plomería, cableado dentro de la pared, soportes y otros materiales, transporte entre direcciones."
+  ],
+  "setup.half": [
+    "Setup Half Day, полдня",
+    "Setup Half Day, пів дня",
+    "Setup Half Day, medio día"
+  ],
+  "setup.halfNote": [
+    "Двое, до 4 часов на месте",
+    "Двоє, до 4 годин на місці",
+    "Dos personas, hasta 4 horas en el lugar"
+  ],
+  "setup.day": [
+    "Setup Day, день",
+    "Setup Day, день",
+    "Setup Day, día completo"
+  ],
+  "setup.dayNote": [
+    "Двое, до 8 часов на месте",
+    "Двоє, до 8 годин на місці",
+    "Dos personas, hasta 8 horas en el lugar"
+  ],
+  "setup.cta": [
+    "Прислать фото комнат",
+    "Надіслати фото кімнат",
+    "Enviar fotos de los cuartos"
+  ],
+  "setup.cta2": [
+    "Узнать цену",
+    "Дізнатися ціну",
+    "Ver mi precio"
+  ],
+  "setup.note": [
+    "Пришлите фото комнат и коробок. Мы подтвердим, что успеем за день, до бронирования. Короткий понятный список считаем по ценам за каждую работу, если так дешевле.",
+    "Надішліть фото кімнат і коробок. Ми підтвердимо, що встигнемо за день, до бронювання. Короткий зрозумілий список рахуємо за цінами за кожну роботу, якщо так дешевше.",
+    "Envíe fotos de los cuartos y las cajas. Confirmamos qué cabe en el día antes de reservar. Una lista corta y clara se cobra por tarea cuando sale más barato."
+  ],
   "kits.nursery": [
-    "Детская",
-    "Дитяча",
-    "Cuarto del bebé"
+    "Детская: сборка",
+    "Дитяча: збирання",
+    "Cuarto del bebé: armado"
   ],
   "kits.use": [
-    "В план визита",
-    "До плану візиту",
+    "В план",
+    "До плану",
     "Añadir al plan"
   ],
   "kits.edit": [
-    "Посмотреть в плане",
-    "Переглянути в плані",
-    "Ver en el plan"
+    "Открыть план",
+    "Відкрити план",
+    "Ver el plan"
   ],
   "kits.total": [
     "Итого за выезд",
@@ -678,30 +793,70 @@ const locales = {
     "Де ми працюємо",
     "Dónde trabajamos"
   ],
-  "coast.help": [
-    "Выберите город на карте, и мы добавим его в заявку.",
-    "Виберіть місто на карті, і ми додамо його до заявки.",
-    "Elige una ciudad en el mapa para añadirla a tu solicitud."
-  ],
   "coast.base": [
     "Наша база в Hallandale Beach",
     "Наша база в Hallandale Beach",
     "Nuestra base en Hallandale Beach"
   ],
-  "coast.guides": [
-    "Услуги по городам",
-    "Послуги за містами",
-    "Servicios por ciudad"
+  "coast.help": [
+    "Выберите город на доске или в списке. Мы добавим его в заявку.",
+    "Оберіть місто на дошці або у списку. Ми додамо його до заявки.",
+    "Elija una ciudad en el tablero o en la lista. La añadimos a su solicitud."
   ],
-  "coast.north": [
-    "С",
-    "Пн",
-    "N"
+  "coast.beatA": [
+    "Наша база: Hallandale Beach",
+    "Наша база: Hallandale Beach",
+    "Nuestra base: Hallandale Beach"
   ],
-  "coast.ocean": [
-    "Атлантический океан",
-    "Атлантичний океан",
-    "Océano Atlántico"
+  "coast.beatB": [
+    "Три округа. Один берег.",
+    "Три округи. Один берег.",
+    "Tres condados. Una costa."
+  ],
+  "coast.alt": [
+    "Ореховая доска с береговой линией юго-востока Флориды от Homestead до Jupiter. Латунными штифтами отмечены города из списка.",
+    "Горіхова дошка з береговою лінією південного сходу Флориди від Homestead до Jupiter. Латунними штифтами позначені міста зі списку.",
+    "Tablero de nogal con la costa del sureste de Florida, de Homestead a Jupiter. Los pines de latón marcan las ciudades de la lista."
+  ],
+  "coast.picked": [
+    "{city} уже в вашей заявке",
+    "{city} уже у вашій заявці",
+    "{city} ya está en su solicitud"
+  ],
+  "coast.request": [
+    "К заявке",
+    "До заявки",
+    "Ir a la solicitud"
+  ],
+  "coast.guide": [
+    "Услуги в городе",
+    "Послуги в місті",
+    "Servicios en la ciudad"
+  ],
+  "coast.whole": [
+    "Весь берег",
+    "Весь берег",
+    "Toda la costa"
+  ],
+  "coast.skip": [
+    "К списку городов",
+    "До списку міст",
+    "Ir a la lista de ciudades"
+  ],
+  "coast.here": [
+    "база",
+    "база",
+    "base"
+  ],
+  "coast.show": [
+    "Показать {county} на доске",
+    "Показати {county} на дошці",
+    "Mostrar {county} en el tablero"
+  ],
+  "coast.more": [
+    "Нет вашего города? В форме заявки есть все {n}.",
+    "Немає вашого міста? У формі заявки є всі {n}.",
+    "¿No ve su ciudad? En el formulario están las {n}."
   ],
   "choose": [
     "Выберите…",
@@ -795,7 +950,7 @@ for (const b of all('[data-lang-switch]')) b.addEventListener('click', () => {
   location.href = b.dataset.href + (low ? '#plan' : '');
 });
 
-// Reuse the small encoded photos for local previews, kits and the balcony transition.
+// Reuse the small encoded photos for local previews and kits.
 const gallery = gallerySources();
 for (const img of all('[data-asset]')) {
   img.srcset=gallery[img.dataset.asset]+' 1x';
@@ -810,9 +965,6 @@ for (const img of all('[data-reuse]')) {
   const chapters = all('[data-chapter]');
   const shots = all('[data-shot]');
   const desktop = matchMedia('(min-width:840px)');
-  const flight = $('.v2-flight');
-  const windowPhoto = $('img',flight);
-  const aerial = $('svg',flight);
   function layOut() {
     shots.forEach((shot,index) => {
       const picture = $('img',shot) || $('img',chapters[index]);
@@ -829,26 +981,10 @@ for (const img of all('[data-reuse]')) {
       const active = chapters.findIndex(c => c.getBoundingClientRect().bottom > mid);
       shots.forEach((shot,i) => shot.toggleAttribute('data-current',i === (active<0 ? shots.length-1 : active)));
     }
-    const bounds = flight.getBoundingClientRect();
-    if (motionOff.matches) {
-      windowPhoto.style.transform = windowPhoto.style.opacity = aerial.style.transform = '';
-    } else if(bounds.top <= innerHeight && bounds.bottom >= 0) {
-      const unit=n=>Math.max(0,Math.min(1,n));
-      const progress = unit((innerHeight*.58-bounds.top)/(innerHeight*.58+bounds.height*.3));
-      const fly = unit(progress/.64);
-      const rise = unit((progress-.43)/.57);
-      const center = windowPhoto.clientWidth * .5;
-      const glass = center*.2 + Math.max(windowPhoto.clientWidth,windowPhoto.clientHeight*16/9)*.123;
-      windowPhoto.style.transformOrigin=glass+'px 53%';
-      windowPhoto.style.transform='translate3d('+((center-glass)*fly*fly)+'px,0,0) scale('+(1+7*fly**3)+')';
-      windowPhoto.style.opacity=1-unit((progress-.42)/.2);
-      aerial.style.transform='scale('+(1+4*(1-rise)**2)+')';
-    }
   }
   function requestPaint(){ if(!frame) frame = requestAnimationFrame(paint); }
   layOut();
   desktop.addEventListener('change',layOut);
-  motionOff.addEventListener('change',requestPaint);
   window.addEventListener('scroll', requestPaint, { passive:true });
   window.addEventListener('resize', requestPaint);
 }
@@ -1050,7 +1186,8 @@ function updatePlan(sync=false) {
   const saved=volume(pieces,assembly);
   if(saved.off) lines.push(volumeLine(assembly,saved));
   const subtotal=costs.reduce((a,b)=>a+b,0)-saved.off;
-  const floor=Number(builder.dataset.min);
+  // With furniture assembly in the visit the minimum is the furniture one.
+  const floor=Number(pieces ? builder.dataset.minFurniture : builder.dataset.min);
   const total=subtotal ? Math.max(floor,subtotal) : 0;
   const hasTasks=!!activeServices.length;
   const summary=$('.v2-summary');
@@ -1088,7 +1225,7 @@ function updateKit(kit) {
   const saved=volume(built.length,assembly);
   const raw=all('input:checked',kit).reduce((sum,input)=>sum+Number(input.dataset.p),0)-saved.off;
   showVolume(kit,assembly,saved);
-  const floor=Number(kit.dataset.min);
+  const floor=Number(built.length ? kit.dataset.minFurniture : kit.dataset.min);
   const included=raw && allocations[kit.dataset.kit];
   if(kit.dataset.kit==='media')show(kit,'kits.surcharge',Number(getWall().dataset.p)&&kitLines(kit).tv);
   $('[data-total]',kit).value=usd(raw ? Math.max(floor,raw) : 0);
@@ -1204,8 +1341,10 @@ function saveDraft() {
     phone.setCustomValidity('');
     restorePlan(draft.plan ?? null);
   }
-  loadDraft();
-  window.addEventListener('pageshow', e => { if (e.persisted) loadDraft(); });
+  // The board in coast.js reads the city from the form; a restored draft sets it without a change event.
+  const restored = () => { loadDraft(); document.dispatchEvent(new CustomEvent('v2draft')); };
+  restored();
+  window.addEventListener('pageshow', e => { if (e.persisted) restored(); });
   phone.addEventListener('input', () => phone.setCustomValidity(''));
   for (const event of ['change', 'input']) {
     form.addEventListener(event, () => {
@@ -1398,53 +1537,6 @@ function saveDraft() {
     display(true);
   });
 }
-
-  // The map and the quote form share a single city selection.
-  {
-    const map = document.querySelector('.v2-chart');
-    const city = document.querySelector('#qform select[name="city"]');
-    const points = [...map.querySelectorAll('[data-city]')].reverse();
-    const markCity = () => {
-      for (const point of points) {
-        if (point.dataset.city === city.value) point.setAttribute('aria-current', 'location');
-        else point.removeAttribute('aria-current');
-      }
-    };
-    markCity();
-    city.addEventListener('change', markCity);
-    map.addEventListener('click', event => {
-      const point = event.target.closest('[data-city]');
-      if (!point || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      city.value = point.dataset.city;
-      city.dispatchEvent(new Event('change', { bubbles: true }));
-    });
-    const still = matchMedia('(prefers-reduced-motion: reduce)');
-    let pending = false;
-    const lightCoast = () => {
-      pending = false;
-      const { top, height } = map.getBoundingClientRect();
-      const start = Math.min(innerHeight * .45, height * .6);
-      const progress = still.matches ? 1 : (innerHeight - top - start) / (innerHeight - start);
-      points.forEach((point, index) => point.toggleAttribute('data-lit', progress >= index / points.length));
-    };
-    const scheduleCoast = () => {
-      if (!pending) {
-        pending = true;
-        requestAnimationFrame(lightCoast);
-      }
-    };
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(([entry]) => {
-        if (entry.isIntersecting) {
-          lightCoast();
-          window.addEventListener('scroll', scheduleCoast, { passive: true });
-        } else window.removeEventListener('scroll', scheduleCoast);
-      }, { rootMargin: '80px' }).observe(map);
-    } else window.addEventListener('scroll', scheduleCoast, { passive: true });
-    window.addEventListener('resize', scheduleCoast);
-    still.addEventListener?.('change', scheduleCoast);
-    lightCoast();
-  }
 
 // The first frame and all non-WebGL paths use the intact photograph.
 {
