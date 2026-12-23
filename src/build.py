@@ -43,6 +43,9 @@ SITE = {
     "whatsapp_e164": "",       # digits only with country code, e.g. "17542310767"
     "telegram_username": "",   # without @
     "lead_api": "/api/lead",   # served by the Worker in worker/
+    # Scroll film of the DD-01 console on the home page. Frames live on the ddc-film Worker (film/), never in docs/.
+    # "on": False builds the page without it, which is also the rollback. "version" is the package folder, e.g. "dd01-1a2b3c4d".
+    "film": {"on": True, "version": "dd01-35e2e4b4", "set": "home", "room": "stage", "screens": 7, "told": "4,5,7"},
     "turnstile_sitekey": "0x4AAAAAAG5aL__Bjr9G7gDF",   # public site key; empty keeps the form on the text-message path
     "ga4_id": "G-NLW1N5JJJ5",  # e.g. "G-XXXXXXXXXX"
     "meta_pixel_id": "1816630559408556",  # Meta Pixel id; the Worker sends the same Lead server-side (worker/README.md)
@@ -866,6 +869,83 @@ def v2_text(lang, key, en):
     return en if lang == "en" or not row else row[("ru", "uk", "es").index(lang)]
 
 
+FILM_V = _h.sha1(b"".join(open(os.path.join(_STATIC, f), "rb").read() for f in ("film.css", "film.js"))).hexdigest()[:8]
+FILM_T = {
+    "en": {"label": "Film: the DD-01 walnut console is assembled from the first bolt to the finished piece on brass legs.",
+           "skip": "Skip the film", "ask": "Show the film", "done_alt": "The assembled DD-01 console: walnut, brass handles and legs", "cta": "Get my price",
+           "cards": [("Bolt", "The bolt goes into the side panel", "Four turns, 3 mm thread pitch."),
+                     ("Docking", "The side panel meets the base", "The dowel finds its hole and the bolt head slides into the channel."),
+                     ("Cam lock", "Half a turn and the gap is closed", "The cam takes the bolt by its head and pulls the panels together."),
+                     ("Cap", "Brass covers the fitting", "No hardware left in sight."),
+                     ("Carcass", "The side and the back panel close the carcass", "Each fitting locks with half a turn."),
+                     ("Legs", "The legs meet the floor", "Four legs, each on its own plate."),
+                     ("Done", "This is how we assemble yours", "Every fitting seated, every gap closed, nothing left on the floor.")]},
+    "ru": {"label": "Фильм: ореховая тумба DD-01 собирается от первого болта до готового изделия на латунных ножках.",
+           "skip": "Пропустить фильм", "ask": "Показать фильм", "done_alt": "Собранная тумба DD-01: орех, латунные ручки и ножки", "cta": "Узнать цену",
+           "cards": [("Болт", "Болт входит в боковину", "Четыре оборота, шаг резьбы 3 мм."),
+                     ("Стыковка", "Боковина идёт к основанию", "Шкант находит гнездо, головка болта уходит в канал."),
+                     ("Эксцентрик", "Пол-оборота, и щель закрыта", "Эксцентрик берёт болт за головку и тянет панели друг к другу."),
+                     ("Заглушка", "Латунь закрывает гнездо", "Крепежа больше не видно."),
+                     ("Корпус", "Боковина и задняя стенка закрывают корпус", "Стяжки запираются на пол-оборота."),
+                     ("Ножки", "Ножки встают на пол", "Четыре ножки, каждая на своей пластине."),
+                     ("Готово", "Так мы собираем и вашу мебель", "Каждая стяжка на месте, каждая щель закрыта, на полу ничего не осталось.")]},
+    "uk": {"label": "Фільм: горіхова тумба DD-01 збирається від першого болта до готового виробу на латунних ніжках.",
+           "skip": "Пропустити фільм", "ask": "Показати фільм", "done_alt": "Зібрана тумба DD-01: горіх, латунні ручки та ніжки", "cta": "Дізнатися ціну",
+           "cards": [("Болт", "Болт входить у боковину", "Чотири оберти, крок різьби 3 мм."),
+                     ("Стикування", "Боковина йде до основи", "Шкант знаходить гніздо, головка болта заходить у канал."),
+                     ("Ексцентрик", "Пів оберта, і щілина закрита", "Ексцентрик бере болт за головку і стягує панелі одну до одної."),
+                     ("Заглушка", "Латунь закриває гніздо", "Кріплення більше не видно."),
+                     ("Корпус", "Боковина і задня стінка закривають корпус", "Стяжки замикаються на пів оберта."),
+                     ("Ніжки", "Ніжки стають на підлогу", "Чотири ніжки, кожна на своїй пластині."),
+                     ("Готово", "Так ми збираємо і ваші меблі", "Кожна стяжка на місці, кожна щілина закрита, на підлозі нічого не лишилося.")]},
+    "es": {"label": "Película: la consola de nogal DD-01 se arma desde el primer perno hasta la pieza terminada sobre patas de latón.",
+           "skip": "Saltar la película", "ask": "Ver la película", "done_alt": "La consola DD-01 armada: nogal, tiradores y patas de latón", "cta": "Ver mi precio",
+           "cards": [("Perno", "El perno entra en el panel lateral", "Cuatro vueltas, paso de rosca de 3 mm."),
+                     ("Unión", "El lateral se une a la base", "La espiga encuentra su orificio y la cabeza del perno entra en el canal."),
+                     ("Excéntrica", "Media vuelta y la junta se cierra", "La excéntrica toma el perno por la cabeza y junta los paneles."),
+                     ("Tapa", "El latón cubre el herraje", "Ya no se ve ningún herraje."),
+                     ("Cuerpo", "El lateral y el panel trasero cierran el cuerpo", "Cada herraje se bloquea con media vuelta."),
+                     ("Patas", "Las patas tocan el piso", "Cuatro patas, cada una en su placa."),
+                     ("Listo", "Así armamos también sus muebles", "Cada herraje en su lugar, cada junta cerrada, nada en el piso.")]},
+}
+# Before the first paint: film-on turns the list of cards into the film, so the page has its full length at once.
+FILM_HEAD = """<script>(function(h){var c=navigator.connection||{},t="deviceMemory" in navigator;var s=c.saveData||/2g$/.test(c.effectiveType||"")||(t&&(navigator.deviceMemory<=2||navigator.hardwareConcurrency<=2));h.classList.add(matchMedia("(prefers-reduced-motion: reduce)").matches?"film-calm":s?"film-ask":"film-on")})(document.documentElement)</script>
+"""
+
+
+def film_block(lang):
+    """The scroll film as its own section. Without its script it is a still and a list of seven cards."""
+    f, t = SITE["film"], FILM_T[lang]
+    assert re.fullmatch(r"dd01-[0-9a-f]{8}", f["version"]), "SITE['film']['version'] must name a deployed package"
+    base = f'/film/{f["version"]}/{f["set"]}/'
+    room = base + f["room"] + "/"
+    cards = ""
+    names = ("bolt", "dock", "cam", "cap", "carcass", "legs", "done")      # the home cut's cards, as its meta.json names them
+    assert len(t["cards"]) == len(names)
+    for i, (step, h, p) in enumerate(t["cards"], 1):
+        more = f'<a href="#plan" data-ev="film_cta">{escape(t["cta"])}</a>' if i == len(t["cards"]) else ""
+        cards += f'<li data-card="{names[i - 1]}"><span class="v2-film-step">{i:02d} · {escape(step)}</span><h3>{escape(h)}</h3><p>{escape(p)}</p>{more}</li>'
+    return f"""<section class="v2-film-track" id="film" data-film="{base}" data-room="{f['room']}" data-told="{f['told']}" style="--screens:{f['screens']}" aria-label="{escape(t['label'])}">
+  <a class="v2-film-skip" href="#kits" data-ev="film_skip">{escape(t['skip'])}</a>
+  <div class="v2-film-stage">
+    <div class="v2-film-load"></div>
+    <div class="v2-film-pic">
+      <picture class="v2-film-poster"><source media="(orientation: portrait)" srcset="{room}poster-s.webp"><img src="{room}poster-w.webp" alt="" loading="lazy" decoding="async"></picture>
+      <canvas width="1280" height="720" role="img" aria-label="{escape(t['label'])}"></canvas>
+      <div class="v2-film-melt top"></div><div class="v2-film-melt bottom"></div>
+    </div>
+    <picture class="v2-film-done"><source media="(orientation: portrait)" srcset="{room}done-s.webp"><img src="{room}done-w.webp" alt="{escape(t['done_alt'])}" loading="lazy" decoding="async"></picture>
+    <ol class="v2-film-beats">{cards}</ol>
+    <button class="v2-film-ask" type="button">{escape(t['ask'])}</button>
+  </div>
+</section>
+<script>(function(){{var t=document.getElementById("film"),h=document.documentElement,done=false;if(!t)return;
+function go(){{if(done)return;done=true;var s=document.createElement("script");s.src="/film.js?v={FILM_V}";s.onload=function(){{window.ddcHomeFilm=ddcFilm.mount(t)}};document.head.appendChild(s)}}
+if(h.classList.contains("film-on")){{if("IntersectionObserver" in window)new IntersectionObserver(function(e,o){{if(e[0].isIntersecting){{o.disconnect();go()}}}},{{rootMargin:"150% 0px"}}).observe(t);else go()}}
+var a=t.querySelector(".v2-film-ask");if(a)a.addEventListener("click",function(){{h.classList.remove("film-ask");h.classList.add("film-on");go();t.scrollIntoView()}})}})()</script>
+"""
+
+
 def home_v2(lang):
     t = T[lang]
     path, alt = t["home"], {l: T[l]["home"] for l in LANGS}
@@ -916,6 +996,10 @@ def home_v2(lang):
     svc = "".join(f'<a href="{svc_url(lang, s["slug"])}" data-ev="service_page" class="v2-link">{escape(s[lang]["name"])}</a>' for s in SERVICES)
     once("</div></footer>", f' <div class="v2-foot-services">{svc}</div>\n</div></footer>')
     once("boot.src='./v2.js'", f"boot.src='/v2.js?v={V2_V}'")
+    film_head = ""
+    if SITE["film"]["on"]:
+        once('<section id="kits">', film_block(lang) + '<section id="kits">')
+        film_head = f'<link rel="stylesheet" href="/film.css?v={FILM_V}">\n' + FILM_HEAD
 
     alts = "".join(f'<link rel="alternate" hreflang="{l}" href="{SITE["domain"]}{alt[l]}">\n' for l in LANGS)
     desc = t["desc"]
@@ -943,7 +1027,7 @@ def home_v2(lang):
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/v2.css?v={V2_V}">
-{tracking()}{ld(business_ld())}
+{film_head}{tracking()}{ld(business_ld())}
 </head>
 {body}</html>
 """
@@ -1549,7 +1633,7 @@ def main(out):
                 write(out, cs_url(lang, a["slug"], sv), city_service_page(lang, a, sv)); urls.append(cs_url(lang, a["slug"], sv))
     for lang in LANGS:
         write(out, PREFIX[lang] + "/review/", review_page(lang))
-    for f in ("styles.css", "app.js", "track.js", "v2.css", "v2.js", "favicon.svg", "og.png", "apple-touch-icon.png"):
+    for f in ("styles.css", "app.js", "track.js", "v2.css", "v2.js", "film.css", "film.js", "favicon.svg", "og.png", "apple-touch-icon.png"):
         shutil.copy(os.path.join(here, "static", f), os.path.join(out, f))
     shutil.copytree(os.path.join(here, "static", "work"), os.path.join(out, "work"), dirs_exist_ok=True)
     write(out, "/llms.txt", llms_txt())

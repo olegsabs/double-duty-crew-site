@@ -1,0 +1,12 @@
+# Frames of the scroll film, served as static assets. Separate from worker/ (ddc-lead) on purpose:
+# a film deploy must never be able to break lead intake. Plan: handyman/hero-film/review/site-integration.md, section 2.5.
+# The frames are NOT in git (film/assets/film/ is ignored): they are copied here from the film team's package on the
+# machine that deploys, then `npx wrangler deploy` from this folder.
+name = "ddc-film"
+compatibility_date = "2026-12-01"
+workers_dev = false
+account_id = "7a043521b64797d8e62231e5f0988329"
+routes = [{ pattern = "doubledutycrew.com/film/*", zone_name = "doubledutycrew.com" }]
+
+[assets]
+directory = "./assets"      # holds film/<version>/<set>/<room>/..., because the route keeps the path

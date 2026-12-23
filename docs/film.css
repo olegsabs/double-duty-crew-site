@@ -1,0 +1,129 @@
+/* Two parts. First the film (v2-film-*, all a site needs), then the film's own page (left out here: intro, counter, facts;
+   a site leaves that part out).
+
+   The film without its script is a plain list: a still of the finished piece and the cards one under another. The class
+   film-on on <html>, set in the page's head before the first paint, turns the list into a tall track with a stage that
+   stays in the window. So nobody without a script, with reduced motion or with a dead line ever meets empty screens.
+
+   Everything about size is here and in small-window units (svh), none of it in the script: the poster stands exactly
+   where the pictures will, and a phone's toolbar that folds away moves nothing. */
+[data-room].v2-film-track {
+  color-scheme: dark;
+  --film-bg: #060606;
+  --film-ink: #ecebe5;
+  --film-muted: #96958e;
+  --film-line: #2a2b2f;
+  --film-brass: #d0a961;
+  --film-scrim: 6, 6, 6;
+}
+[data-room="studio"].v2-film-track {
+  color-scheme: light;
+  --film-bg: #f6f2ea;
+  --film-ink: #1b1a17;
+  --film-muted: #6a665d;
+  --film-line: #d9d3c5;
+  --film-brass: #84642a;
+  --film-scrim: 246, 242, 234;
+}
+.v2-film-track {
+  --screens: 5;              /* windows of scroll the pictures take; a page sets its own on the track */
+  --hold: 1;                 /* and how many more the last picture stands before the stage lets go */
+  --film-h: min(100vh, 1400px);      /* a search engine looks through a very tall window */
+  --film-share: .75;         /* of the window's height, at most, for the picture in an upright window */
+  --film-full: 56.25vw;      /* the picture's height when it is as wide as the window */
+  background: var(--film-bg); color: var(--film-ink); transition: background-color .5s ease, color .5s ease;
+}
+@supports (height: 100svh) { .v2-film-track { --film-h: min(100svh, 1400px); } }
+@media (orientation: portrait) { .v2-film-track { --film-full: 100vw; } }
+@media (max-width: 599px) { .v2-film-track { --film-share: .6; } }
+.v2-film-track, .v2-film-stage, .v2-film-pic, .v2-film-pic *, .v2-film-beats, .v2-film-beats li { box-sizing: border-box; }
+
+/* ---------------------------------------------------------------- the list */
+.v2-film-pic, .v2-film-rooms, .v2-film-load { display: none; }
+.v2-film-done { display: block; }
+.v2-film-done img { display: block; width: 100%; height: auto; max-height: 80vh; object-fit: contain; }
+.v2-film-beats { list-style: none; margin: 0 auto; max-width: 1200px; padding: 28px 20px; display: grid; gap: 26px; }
+.v2-film-beats li { max-width: 34em; display: flex; flex-direction: column; gap: 6px; }
+.v2-film-beats :is(h2, h3) { margin: 0; font-size: clamp(22px, 2.4vw, 32px); line-height: 1.1; text-wrap: balance; }
+.v2-film-beats p { margin: 0; color: var(--film-muted); font-size: 16px; line-height: 1.5; }
+.v2-film-beats .v2-film-step { color: var(--film-brass); }
+.v2-film-ask { display: none; }
+.film-ask .v2-film-ask { display: block; margin: 0 auto 28px; font: inherit; font-weight: 500; padding: 14px 22px; min-height: 48px; border: 0; border-radius: 999px;
+                         background: var(--film-ink); color: var(--film-bg); cursor: pointer; }
+
+/* the way past the film: for the keyboard here, always in sight with .v2-film-skip-shown */
+.v2-film-skip { position: absolute; z-index: 4; left: 12px; top: 12px; padding: 12px 16px; border-radius: 999px; background: var(--film-ink); color: var(--film-bg); text-decoration: none; }
+.v2-film-skip:not(:focus, .v2-film-skip-shown) { width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------------------------------------------------------------- the film */
+.film-on .v2-film-track { position: relative; height: calc(var(--film-h) * (1 + var(--screens) + var(--hold))); }
+/* the stage grows with a phone's window when the toolbar folds; the track does not, and the last picture's hold takes the difference */
+.film-on .v2-film-stage { position: sticky; top: 0; height: var(--film-h); min-height: min(100dvh, 1400px); overflow: hidden; display: flex; flex-direction: column; }
+.film-on .v2-film-done, .film-on .v2-film-ask { display: none; }
+
+/* the picture: full window when the window is wider than tall, a band above the words when it is upright or nearly square */
+.film-on .v2-film-pic { display: block; position: absolute; inset: 0; }
+.v2-film-pic canvas, .v2-film-pic .v2-film-sharp, .v2-film-poster img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; display: block; }
+/* the canvas lies over the poster, and shows itself when the film first moves: until then the poster is the sharper of the two */
+.v2-film-pic canvas { opacity: 0; }
+.v2-film-live .v2-film-pic canvas { opacity: 1; }
+/* the sharp picture lies exactly over the moving one; it comes in like a lens finding focus and goes at once */
+.v2-film-pic .v2-film-sharp { opacity: 0; pointer-events: none; }
+.v2-film-pic .v2-film-sharp.on { opacity: 1; transition: opacity .22s ease-out; }
+/* where the picture ends on an upright phone it melts into the page; an eased ramp, so no line shows where it starts */
+.v2-film-melt { display: none; position: absolute; left: 0; right: 0; height: 20%; pointer-events: none;
+  --ramp: rgba(var(--film-scrim), 1) 0%, rgba(var(--film-scrim), 0.738) 19%, rgba(var(--film-scrim), 0.541) 34%, rgba(var(--film-scrim), 0.382) 47%, rgba(var(--film-scrim), 0.278) 56.5%, rgba(var(--film-scrim), 0.194) 65%, rgba(var(--film-scrim), 0.126) 73%, rgba(var(--film-scrim), 0.075) 80.2%, rgba(var(--film-scrim), 0.042) 86.1%, rgba(var(--film-scrim), 0.021) 91%, rgba(var(--film-scrim), 0.008) 95.2%, rgba(var(--film-scrim), 0.002) 98.2%, rgba(var(--film-scrim), 0) 100%; }
+.v2-film-melt.top { top: -1px; background: linear-gradient(to bottom, var(--ramp)); }
+.v2-film-melt.bottom { bottom: -1px; background: linear-gradient(to top, var(--ramp)); }
+
+.film-on .v2-film-rooms { position: absolute; z-index: 3; top: 12px; right: 12px; display: flex; gap: 0; padding: 3px; border-radius: 999px;
+         background: rgba(var(--film-scrim), .72); border: 1px solid var(--film-line); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.v2-film-rooms button { font: inherit; font-size: 13px; font-weight: 500; line-height: 1; color: var(--film-muted); background: none; border: 0; padding: 9px 14px; border-radius: 999px; cursor: pointer; }
+.v2-film-rooms button[aria-pressed="true"] { background: var(--film-ink); color: var(--film-bg); }
+.v2-film-rooms button:focus-visible, .v2-film-beats a:focus-visible { outline: 2px solid var(--film-brass); outline-offset: 2px; }
+
+/* a thin line at the top while a stand-in is on screen and the picture itself is on its way */
+.film-on .v2-film-load { display: block; position: absolute; z-index: 3; top: 0; left: 0; height: 2px; width: 100%; background: var(--film-brass); opacity: 0; transform: scaleX(.3); transform-origin: 0 50%; transition: opacity .6s ease .6s, transform 3s ease-out; }
+.film-on .v2-film-load.v2-film-busy { opacity: .8; transform: scaleX(1); }
+
+/* words that ride with the film: the cards in one place, like the title block of a drawing; two of them stand on the
+   right (data-side), because the work is at the lower left there. Only the card that stands takes the pointer */
+.film-on .v2-film-beats { position: absolute; z-index: 2; left: 28px; right: 28px; bottom: 28px; max-width: none; margin: 0; padding: 0; gap: 0; pointer-events: none; }
+.film-on .v2-film-beats li { grid-area: 1 / 1; align-self: end; justify-self: start; opacity: 0; max-width: none;
+            width: min(26em, calc(100vw - 56px)); padding: 18px 20px 20px; border: 1px solid var(--film-line); border-radius: 4px;
+            background: rgba(var(--film-scrim), .84); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.film-on .v2-film-beats li.v2-film-close { will-change: opacity; }
+.film-on .v2-film-beats li:not(.v2-film-close) { -webkit-backdrop-filter: none; backdrop-filter: none; }
+.film-on .v2-film-beats li.v2-film-now :is(a, button) { pointer-events: auto; }
+.film-on .v2-film-beats li[data-side="right"] { justify-self: end; }
+[data-room="studio"] .v2-film-stage, [data-room="studio"].v2-film-track .v2-film-stage { --film-muted: #55514a; --film-brass: #6b4f1c; }    /* on a card over walnut the page's own two are too pale */
+
+@media (max-aspect-ratio: 5/4) {
+  .film-on .v2-film-pic { position: relative; inset: auto; width: 100%; flex: none;
+    --film-size: min(var(--film-full), calc(var(--film-h) * var(--film-share)));
+    height: var(--film-size); margin-top: max(52px, calc((var(--film-h) - var(--film-size)) * .22)); }
+  .film-on .v2-film-melt { display: block; }
+  .film-on .v2-film-beats { position: relative; left: auto; right: auto; bottom: auto; padding: 18px 20px 0; flex: 1 1 auto; align-content: start; }
+  .film-on .v2-film-beats li, .film-on .v2-film-beats li[data-side] { align-self: start; justify-self: start; width: auto; padding: 0; border: 0; border-radius: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+/* a phone on its side: the picture is some 340 px tall, so a card is one line; the rest of it stays for a screen reader */
+@media (max-height: 480px) and (min-aspect-ratio: 5/4) {
+  .film-on .v2-film-beats { left: 16px; right: 16px; bottom: 12px; }
+  .film-on .v2-film-beats li { width: auto; max-width: 62vw; padding: 8px 12px; }
+  .film-on .v2-film-beats :is(h2, h3) { font-size: 16px; }
+  .film-on .v2-film-beats p, .film-on .v2-film-beats .v2-film-step { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+/* a small upright phone */
+@media (max-height: 580px) and (max-aspect-ratio: 1/1) {
+  .film-on .v2-film-beats { padding-top: 10px; }
+  .film-on .v2-film-beats :is(h2, h3) { font-size: 20px; }
+  .film-on .v2-film-beats p { font-size: 14px; line-height: 1.4; }
+}
+
+/* ---------------------------------------------------------------- the site's own additions (not from the film team's player.css) */
+html.film-on { scroll-behavior: auto; }      /* a smooth jump across the track would fetch pictures all the way */
+.v2-film-step { font: 500 12px/1.4 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: .08em; text-transform: uppercase; font-variant-numeric: tabular-nums; }
+.v2-film-beats :is(h2, h3) { font-family: var(--headline); font-weight: 500; letter-spacing: -.015em; color: var(--film-ink); }
+.v2-film-beats a { align-self: flex-start; margin-top: 8px; color: var(--film-ink); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--film-brass); }
+.v2-film-done { max-width: 1200px; margin: 0 auto; padding: 28px 20px 0; }
+@media (prefers-reduced-motion: reduce) { .v2-film-track { transition: none; } }
