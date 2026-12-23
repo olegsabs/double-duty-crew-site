@@ -40,7 +40,7 @@
      on a number     data-count-to="186" data-mark="fittings" data-span="36": counts up to its value, there at the mark;
                      or data-count-steps="0,¼,½" in place of data-count-to, for what is no whole number: evenly, the last at the mark
      on a line       data-mark-show="punch": comes at the mark
-     on the glyph    data-mark="body": is in its place at this mark, not after the card's first 18 %;
+     on the glyph    data-mark="body": is in its place at this mark, not after the card's first 12 %;
                      data-click="two": a small beat at this one
    Marks are film frames with a name: meta.marks, or data-marks='{"panels": 500}' on the track (the set's own win). */
 (function () {
@@ -58,7 +58,7 @@ const AHEAD = 2.5, BEHIND = 1;       // screens of scroll around the playhead wh
 const LITE = 4, FULL = 6;     // Mbit/s: a line slower than the first carries no frames, one faster than the second does after all
 const STALL = 30000;          // ms after which a request that does not come is asked again
 const FADE = 8;               // film frames in which a card comes and goes
-const IN = 0.18, LATER = 0.04, OUT = 0.12;      // shares of a card with data-motion: it comes, its small line follows, it goes
+const IN = 0.12, LATER = 0.03, OUT = 0.08;      // shares of a card with data-motion: it comes, its small line follows, it goes
 const COUNT = 36, SHOW = 8, CLICK = 8;          // film frames: a number counts, a line comes at its mark, the glyph's beat dies away
 const LEAP = 3;               // screens: a scroll position further off than this in one step is a jump (a link, the End key), not a scroll
 const NEAR = "100% 0px";      // nothing is fetched or decoded while the film is further than this from the window
