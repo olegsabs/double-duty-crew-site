@@ -31,6 +31,8 @@
 .v2-coast-label[aria-current] { -webkit-text-stroke: .35px currentColor; }     /* a stroke is heavier without being wider */
 .v2-coast-over .v2-coast-pin { border-radius: 50%; display: grid; place-items: center; }
 .v2-coast-pin::after { content: ""; flex: none; width: var(--ring); height: var(--ring); border-radius: 50%; border: 1.5px solid var(--brass); box-shadow: 0 0 0 1px #0b0a0999, 0 0 14px #d0a96180; opacity: 0; transform: scale(.7); transition: opacity .25s, transform .25s; }
+.v2-coast-pin::before { content: ""; grid-area: 1 / 1; width: 5px; height: 5px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #f6e2ad, #c79a4c 60%, #7d5a22); box-shadow: 0 0 6px #e7c27a66, 0 .5px 1px #000a; }
+.v2-coast-pin::after { grid-area: 1 / 1; }
 .v2-coast-pin[data-hot]::after { opacity: .6; transform: none; }
 .v2-coast-pin[aria-current]::after { opacity: 1; transform: none; border-width: 2px; }
 .v2-coast-over [data-away] { opacity: 0 !important; pointer-events: none; }
