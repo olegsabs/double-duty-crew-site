@@ -210,6 +210,7 @@ export default {
     try {
       return await handle(request, env, ctx);
     } catch (e) {
+      console.error(new URL(request.url).pathname, String(e && e.message));
       // The visitor's browser falls back to the text-message path on any non-200.
       return json(500, { ok: false, error: 'server' });
     }
