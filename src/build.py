@@ -1703,6 +1703,28 @@ def write(out, rel, content):
         f.write(content)
 
 
+OAUTH_CALLBACKS = ("/oauth/thumbtack/callback/", "/oauth/thumbtack/staging/callback/")
+
+
+def oauth_callback_page():
+    """Neutral landing for an OAuth redirect. The address carries a one-time code, so the page loads
+    nothing from other hosts, sends no referrer, and drops the query from the address bar at once.
+    The code exchange itself is not built yet."""
+    return (
+        '<!doctype html><html lang="en"><head><meta charset="utf-8">'
+        '<meta name="robots" content="noindex, nofollow, noarchive">'
+        '<meta name="referrer" content="no-referrer">'
+        '<meta name="viewport" content="width=device-width, initial-scale=1">'
+        '<script>if(location.search||location.hash){history.replaceState(null,"",location.pathname)}</script>'
+        '<title>Connection | Double Duty Crew</title>'
+        '<style>html{background:#f6f2ea;color:#14201f;font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}'
+        'body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px}'
+        'main{max-width:34ch;text-align:center}h1{font-size:22px;font-weight:600;margin:0 0 8px}p{margin:0;color:#465652}</style>'
+        '</head><body><main><h1>Double Duty Crew</h1>'
+        '<p>The connection request was received. You can close this window.</p></main></body></html>\n'
+    )
+
+
 def main(out):
     here = os.path.dirname(os.path.abspath(__file__))
     if os.path.exists(out):
@@ -1745,6 +1767,8 @@ def main(out):
             sm += f'<url><loc>{SITE["domain"]}{g[l]}</loc><lastmod>{today}</lastmod>{alts}</url>'
     assert len(groups) * len(LANGS) == len(urls)
     write(out, "/sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">{sm}</urlset>\n')
+    for u in OAUTH_CALLBACKS:
+        write(out, u, oauth_callback_page())
     write(out, "/privacy/", privacy_page())
     write(out, "/terms/", terms_page())
     for f in sorted(os.listdir(os.path.join(here, "verify"))):  # search-engine ownership files, served from the site root
