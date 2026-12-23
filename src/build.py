@@ -998,7 +998,7 @@ def home_v2(lang):
     once("boot.src='./v2.js'", f"boot.src='/v2.js?v={V2_V}'")
     film_head = ""
     if SITE["film"]["on"]:
-        once('<section id="kits">', film_block(lang) + '<section id="kits">')
+        once('<section id="brands"', film_block(lang) + '<section id="brands"')
         film_head = f'<link rel="stylesheet" href="/film.css?v={FILM_V}">\n' + FILM_HEAD
 
     alts = "".join(f'<link rel="alternate" hreflang="{l}" href="{SITE["domain"]}{alt[l]}">\n' for l in LANGS)
