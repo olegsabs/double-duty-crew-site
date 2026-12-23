@@ -1435,8 +1435,8 @@ def privacy_page():
     if SITE["ga4_id"]:
         third.append("Google Analytics, to count visits and see which pages and parts of a page are read")
     if SITE["clarity_id"]:
-        third.append("Microsoft Clarity, which records how the site is used (clicks, scrolling, pages) so we can see where it is hard to use;"
-                     " what you type into the form is hidden from these recordings")
+        third.append("Microsoft Clarity, which records how the site is used (clicks, scrolling, pages) so we can see where it is hard to use"
+                     " (what you type into the form is hidden from these recordings)")
     if SITE["gads_id"]:
         third.append("the Google Ads tag, to measure our Google ads")
     if SITE["meta_pixel_id"]:
