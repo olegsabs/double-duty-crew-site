@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Штаб | Double Duty Crew</title>
+<title>Double Duty HQ</title>
+<meta name="apple-mobile-web-app-title" content="Double Duty HQ">
+<meta name="application-name" content="Double Duty HQ">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#f6f2ea">
@@ -60,9 +62,9 @@ dialog{border:0;border-radius:18px;padding:18px;width:min(560px,calc(100vw - 24p
 <script>
 "use strict";
 const T = {
-ru: { hq: "Штаб бригады", oleg: "Олег", vova: "Вова", both: "Оба", claude: "Claude", you: "Ты",
+ru: { hq: "Double Duty HQ", oleg: "Олег", vova: "Вова", both: "Оба", claude: "Claude", you: "Ты",
  load: "Открываю штаб…", net: "Нет связи. Показываю последнее, что загрузилось. Твои нажатия не пропадут.", upd: "Обновлено {t}", stale: "Штаб молчит с {t}. Данные могли устареть.", empty: "Штаб ещё не прислал данные. Загляни через пару минут.", sending: "Отправляю: {n}",
- who: "Кто ты?", pass: "Пароль", enter: "Войти", make: "Придумай пароль, {n}", makep: "Не короче 8 знаков. Его знаешь только ты: восстановить его нельзя, можно только получить новую ссылку.", again: "Ещё раз", save: "Сохранить и войти", short: "Пароль короче 8 знаков", differ: "Пароли не совпали", wrong: "Не подошло. Проверь пароль. Если забыл, попроси новую ссылку.", used: "Ссылка не открылась: ею уже воспользовались, вышел срок или она ещё не дошла. Подожди минуту и попробуй снова.", retry: "Попробовать снова", wait: "Слишком много попыток. Подожди 15 минут.", offline: "Нет связи. Попробуй ещё раз.", out: "Выйти", outall: "Выйти на всех телефонах", account: "Твой вход", close: "Закрыть",
+ who: "Кто ты?", pass: "Пароль", enter: "Войти", make: "Придумай пароль, {n}", makep: "Не короче 8 знаков. Его знаешь только ты: восстановить его нельзя, можно только получить новую ссылку.", again: "Ещё раз", save: "Сохранить и войти", short: "Пароль короче 8 знаков", differ: "Пароли не совпали", wrong: "Не подошло. Проверь пароль. Если забыл, попроси новую ссылку.", used: "Пароль уже придуман? Введи его. Если ещё нет, ссылка устарела или не успела дойти: подожди минуту и открой её снова.", knock: "Открыть ссылку снова", wait: "Слишком много попыток. Подожди 15 минут.", offline: "Нет связи. Попробуй ещё раз.", out: "Выйти", outall: "Выйти на всех телефонах", account: "Твой вход", close: "Закрыть",
  t_tasks: "Задачи", t_dec: "Решения", t_money: "Деньги", t_work: "Claude",
  add: "Новая задача", all: "Все", mine: "Мои", nothing: "Пусто", s_doing: "В работе", s_open: "Ждут", s_done: "Сделано за две недели",
  what: "Что сделать", why: "Зачем", lead: "Кто ведёт", due: "Срок", nodue: "без срока", late: "просрочено, было {d}", till: "до {d}", cost: "Стоимость, $", costh: "Пусто, если цена не известна. 0, если бесплатно.", per: "Как платим", once: "один раз", month: "в месяц", year: "в год", unknown: "цена не известна", free0: "бесплатно",
@@ -72,9 +74,9 @@ ru: { hq: "Штаб бригады", oleg: "Олег", vova: "Вова", both: "
  free: "Свободно в кассе", cash: "Касса бригады", reserve: "Резерв", agreed: "Решили потратить", ahead: "Что впереди", asked: "На решении у вас", intasks: "Цена открытых задач без решения", unk: "Ещё без цены: {n}", since: "С {d}", earned: "Заработали", spent: "Расходы и лиды", profit: "Прибыль", book: "Открыть весь учёт", moneyh: "Числа из учёта бригады, второго учёта нет.",
  w_doing: "Делает сейчас", w_next: "Дальше", w_waiting: "Ждёт вас", w_done: "Сделал", wh: "Что Claude делает для бригады. Видно до результата, можно остановить или поправить.",
  r: { gone: "Этого уже нет", changed: "Пока ты отвечал, сумма или текст изменились. Посмотри и ответь ещё раз.", closed: "Решение уже закрыто", price: "Без цены решить нельзя", two: "Нужно «да» от обоих", more: "Это больше, чем вы решили. Сначала измените сумму.", sum: "Сумма не читается", date: "Дата не читается", number: "Звонок без номера не ставлю. Добавь номер в текст задачи.", empty: "Не хватает текста", author: "Убрать может только тот, кто предложил", unknown: "Страница устарела, обнови её" }, not: "Не записал: {w}", ok: "Понял" },
-uk: { hq: "Штаб бригади", oleg: "Олег", vova: "Вова", both: "Обидва", claude: "Claude", you: "Ти",
+uk: { hq: "Double Duty HQ", oleg: "Олег", vova: "Вова", both: "Обидва", claude: "Claude", you: "Ти",
  load: "Відкриваю штаб…", net: "Немає зв'язку. Показую останнє, що завантажилося. Твої натискання не зникнуть.", upd: "Оновлено {t}", stale: "Штаб мовчить з {t}. Дані могли застаріти.", empty: "Штаб ще не надіслав дані. Зазирни за кілька хвилин.", sending: "Надсилаю: {n}",
- who: "Хто ти?", pass: "Пароль", enter: "Увійти", make: "Придумай пароль, {n}", makep: "Не коротше 8 знаків. Його знаєш тільки ти: відновити його не можна, можна лише отримати нове посилання.", again: "Ще раз", save: "Зберегти й увійти", short: "Пароль коротший за 8 знаків", differ: "Паролі не збіглися", wrong: "Не підійшло. Перевір пароль. Якщо забув, попроси нове посилання.", used: "Посилання не відкрилося: ним уже скористалися, вийшов термін або воно ще не дійшло. Зачекай хвилину і спробуй знову.", retry: "Спробувати знову", wait: "Забагато спроб. Зачекай 15 хвилин.", offline: "Немає зв'язку. Спробуй ще раз.", out: "Вийти", outall: "Вийти на всіх телефонах", account: "Твій вхід", close: "Закрити",
+ who: "Хто ти?", pass: "Пароль", enter: "Увійти", make: "Придумай пароль, {n}", makep: "Не коротше 8 знаків. Його знаєш тільки ти: відновити його не можна, можна лише отримати нове посилання.", again: "Ще раз", save: "Зберегти й увійти", short: "Пароль коротший за 8 знаків", differ: "Паролі не збіглися", wrong: "Не підійшло. Перевір пароль. Якщо забув, попроси нове посилання.", used: "Пароль уже придумано? Введи його. Якщо ще ні, посилання застаріло або не встигло дійти: зачекай хвилину і відкрий його знову.", knock: "Відкрити посилання знову", wait: "Забагато спроб. Зачекай 15 хвилин.", offline: "Немає зв'язку. Спробуй ще раз.", out: "Вийти", outall: "Вийти на всіх телефонах", account: "Твій вхід", close: "Закрити",
  t_tasks: "Задачі", t_dec: "Рішення", t_money: "Гроші", t_work: "Claude",
  add: "Нова задача", all: "Усі", mine: "Мої", nothing: "Порожньо", s_doing: "У роботі", s_open: "Чекають", s_done: "Зроблено за два тижні",
  what: "Що зробити", why: "Навіщо", lead: "Хто веде", due: "Термін", nodue: "без терміну", late: "прострочено, було {d}", till: "до {d}", cost: "Вартість, $", costh: "Порожньо, якщо ціна не відома. 0, якщо безкоштовно.", per: "Як платимо", once: "один раз", month: "на місяць", year: "на рік", unknown: "ціна не відома", free0: "безкоштовно",
@@ -139,11 +141,20 @@ async function inside(w, bytes) {
   if (!store.get("lang")) lang = w === "vova" ? "uk" : "ru";
   await restore(); await push(); await load(); soon();
 }
+// The bot's button keeps its one-time link for good. Only a link that still works asks for a new
+// password; a used one leads inside, or to the login.
+let fresh = false;
+async function knock() {
+  if (!invited[1]) return "";
+  let status = 0;
+  try { const r = await call("POST", "/open", { who: invited[0], code: b64(await part(invited[1], "auth")) }); fresh = !!r.ok; status = r.status; } catch (e) {}
+  return fresh ? "" : t(status === 429 ? "wait" : status === 403 ? "used" : "offline");
+}
 function door(message = "") {
   head(); $("nav").hidden = true; $("refused").replaceChildren(); $("state").textContent = ""; $("state").className = "";
   const form = el("form"), err = el("p", "err", message); err.setAttribute("role", "alert"); form.id = "door"; form.noValidate = true;
   const code = invited[1], w0 = invited[0];
-  if (code && T.ru[w0]) {
+  if (fresh) {
     const [l1, p1] = field(t("pass"), "input", { type: "password", autocomplete: "new-password" }), [l2, p2] = field(t("again"), "input", { type: "password", autocomplete: "new-password" });
     const user = el("input"); Object.assign(user, { type: "text", autocomplete: "username", value: w0, hidden: true });
     const go = el("button", "main", t("save"));
@@ -159,20 +170,22 @@ function door(message = "") {
         const bytes = await open(await aes(await part(code, "wrap"), ["decrypt"]), got.wrapped), s = await stretch(w0, p1.value);
         const r = await call("POST", "/join", { who: w0, code: auth, auth: s.auth, wrapped: await seal(await aes(s.wrap, ["encrypt"]), bytes) });
         if (!r.ok) throw r.status;
-        invited.length = 0; await inside(w0, bytes);
-      } catch (e2) { err.textContent = t(e2 === 429 ? "wait" : e2 === 403 ? "used" : "offline"); go.disabled = false; go.textContent = t("retry"); }
+        fresh = false; invited.length = 0; await inside(w0, bytes);
+      } catch (e2) { err.textContent = t(e2 === 429 ? "wait" : "offline"); go.disabled = false; if (e2 === 403) { fresh = false; door(t("used")); } }
     };
   } else {
-    let w = store.get("who") || "oleg";
+    const w = code ? w0 : store.get("who") || "oleg";
     const [l1, sel] = field(t("who"), "select"), [l2, p] = field(t("pass"), "input", { type: "password", autocomplete: "current-password" }), go = el("button", "main", t("enter"));
     for (const x of ["oleg", "vova"]) { const o = el("option", "", t(x)); o.value = x; sel.append(o); } sel.value = w;
     form.append(el("h2", "", t("hq")), l1, l2, err, go);
+    if (code) form.append(btn(t("knock"), async () => door(await knock()), "quiet"));
     form.onsubmit = async (e) => {
       e.preventDefault(); if (!p.value) return p.focus();
       go.disabled = true; err.textContent = "";
       try {
         const s = await stretch(sel.value, p.value), r = await call("POST", "/login", { who: sel.value, auth: s.auth });
         if (!r.ok) throw r.status;
+        invited.length = 0;
         await inside(sel.value, await open(await aes(s.wrap, ["decrypt"]), r.wrapped));
       } catch (e2) { err.textContent = t(e2 === 429 ? "wait" : e2 === 403 ? "wrong" : "offline"); go.disabled = false; }
     };
@@ -331,7 +344,7 @@ function workPage(d, page) {
   if (!d.work.length) page.append(el("p", "muted", t("nothing")));
 }
 function head() {
-  document.documentElement.lang = lang; document.title = t("hq") + " | Double Duty Crew"; $("name").textContent = t("hq");
+  document.documentElement.lang = lang; document.title = t("hq"); $("name").textContent = t("hq");
   for (const b of $("lang").querySelectorAll("[data-l]")) b.setAttribute("aria-pressed", b.dataset.l === lang);
   $("me").hidden = !who; if (who) $("me").textContent = t(who);
 }
@@ -370,9 +383,14 @@ function soon() { clearTimeout(timer); timer = setTimeout(async () => { if (!doc
 document.addEventListener("visibilitychange", () => { if (!document.hidden && key) { push(); load(); } });
 $("lang").onclick = (e) => { const l = e.target.dataset.l; if (!l) return; lang = l; store.set("lang", l); key ? draw() : door(); };
 $("me").onclick = () => { const d = $("dlg"); d.replaceChildren(el("h2", "", t("account") + ": " + t(who)), el("div", "acts", btn(t("out"), () => { d.close(); leave(false); }), btn(t("outall"), () => { d.close(); leave(true); }), btn(t("close"), () => d.close(), "quiet"))); d.showModal(); };
+addEventListener("hashchange", () => { if (location.hash.length > 1) location.reload(); });  // the link opened over this page
 (async () => {
   let me = null; try { me = await base((s) => s.get("me")); } catch (e) {}
-  if (invited[1] || !me) return door();
+  if (!T.ru[invited[0]]) invited.length = 0;
+  head(); status();
+  const why = await knock();
+  if (fresh || !me) return door(why);
+  invited.length = 0;
   who = me.who; key = me.key; await restore(); await push(); await load(); soon();
 })();
 </script>
