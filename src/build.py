@@ -1626,7 +1626,7 @@ def service_page(lang, s):
 <section class="hero hero-text"><div class="wrap">
   <a class="back" href="{t['home']}#services">{t['back']}</a>
   <div class="rate-grid"><div>
-  <h1>{escape(c['name'])} · {escape(city)}</h1>
+  <h1>{escape(c['name'])} <span class="h1-city">{escape(city)}</span></h1>
   <p class="lead">{escape(c['answer'])}</p>
   <p class="price big">{price_label(s, t)}</p>
   <div class="cta"><a class="btn btn-accent" href="#quote">{t['quote_btn']}{icon("right")}</a><a class="btn btn-light" href="{sms_href()}" data-ev="sms">{t['text_btn']}</a></div>
