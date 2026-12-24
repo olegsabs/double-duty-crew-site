@@ -272,7 +272,7 @@
       if (total && total < floor) total = floor;
       var second = calc.querySelector('[data-second]');
       if (second && second.checked) { total += core - (+calc.dataset.off); parts.push(second.dataset.label); }
-      outEl.textContent = '$' + total;
+      outEl.textContent = '$' + total.toLocaleString('en-US');
       return { total: total, parts: parts };
     }
     calc.addEventListener('change', sum);
@@ -283,7 +283,7 @@
       var r = sum();
       var qf = document.getElementById('qform');
       if (!qf) return;
-      qf.elements.details.value = calc.dataset.msg + '\n' + r.parts.join('\n') + '\n' + calc.dataset.totalLabel + ': $' + r.total;
+      qf.elements.details.value = calc.dataset.msg + '\n' + r.parts.join('\n') + '\n' + calc.dataset.totalLabel + ': $' + r.total.toLocaleString('en-US');
       [].forEach.call(qf.elements.service.options, function (o) { if (o.textContent === calc.dataset.service) o.selected = true; });
       draftSave(qf);
       track('calc');

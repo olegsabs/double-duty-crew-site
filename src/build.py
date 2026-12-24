@@ -221,6 +221,28 @@ SERVICES = [
             "faq": [("Я ещё не во Флориде. Можно до приезда?", "Да, если здание нас пустит. Фото каждого шага пришлём."), ("Цена фиксированная?", "$[H3] — это 1,5 часа работы вдвоём. Дальше почасово, и предупредим заранее.")],
         },
     },
+    {
+        "slug": "setup-day",
+        "icon": "home",
+        "price_from": P["B4h"],
+        "unit": "half_day",
+        "en": {
+            "name": "Setup Day: your home in one day",
+            "short": "New address, everything still in boxes? Two of us assemble, hang and place it all in one visit.",
+            "answer": "Setup Day is the two of us in your home for up to 8 hours for $[B4], or up to 4 hours for $[B4h]. We assemble the furniture, hang the TVs, art, mirrors and curtains, place everything and take the packaging out.",
+            "do": ["Furniture assembled and anchored to the wall", "TVs, art, mirrors, shelves, curtain rods and blinds on the wall", "Everything placed where you want it", "Floors and walls protected while we work", "Packaging taken to your building's trash or recycling area, vacuum before we leave", "Photos of the finished rooms the same day"],
+            "dont": ["Electrical, plumbing, AC and wiring inside the wall", "Mounts, special anchors and other materials: yours, or at store cost", "Transport of furniture between addresses"],
+            "faq": [("Will everything fit in one day?", "Send photos of the rooms and the boxes with a list. We tell you what fits before you book. If the list needs more time, you hear it and the price before the day, not on site."), ("What if my list is short?", "Then we price it per task, when that costs you less than the package."), ("Do I need to be home?", "Someone has to let us in, show where things go and check the result. You don't need to watch us work.")],
+        },
+        "ru": {
+            "name": "Setup Day: дом за один день",
+            "short": "Новый адрес, а всё ещё в коробках? Вдвоём соберём, повесим и расставим за один приезд.",
+            "answer": "Setup Day: мы вдвоём работаем у вас до 8 часов за $[B4] или до 4 часов за $[B4h]. Собираем мебель, вешаем телевизоры, картины, зеркала и шторы, всё расставляем и выносим упаковку.",
+            "do": ["Собираем мебель и крепим её к стене", "Вешаем телевизоры, картины, зеркала, полки, карнизы и жалюзи", "Расставляем всё так, как вам нужно", "Защищаем пол и стены, пока работаем", "Выносим упаковку туда, где в вашем здании мусор или переработка, и пылесосим перед уходом", "В тот же день присылаем фото готовых комнат"],
+            "dont": ["Электрика, сантехника, кондиционеры и проводка в стене", "Кронштейны, особый крепёж и другие материалы: ваши или по цене магазина", "Перевозка мебели между адресами"],
+            "faq": [("Всё успеете за один день?", "Пришлите фото комнат и коробок и список. До бронирования скажем, что помещается в день. Если нужно больше времени, вы узнаете об этом и о цене заранее, а не на месте."), ("А если список короткий?", "Тогда посчитаем по ценам за каждую работу, если так дешевле пакета."), ("Нужно ли быть дома?", "Кто-то должен открыть дверь, показать, что куда, и принять работу. Стоять рядом не нужно.")],
+        },
+    },
 ]
 
 T = {
@@ -522,9 +544,12 @@ def icon(name, cls="ic"):
     return f'<svg class="{cls}" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">{ICONS[name]}</svg>'
 
 
+HALF_DAY = {"en": " for half a day", "ru": " за полдня", "uk": " за пів дня", "es": " por medio día"}
+
+
 def price_label(s, t):
     unit = {"hour": t["per_hour"], "job": " " + t["per_job"], "package": " " + t["per_package"],
-            "visit": " " + t["per_visit"], "block": " " + t["per_block"]}[s["unit"]]
+            "visit": " " + t["per_visit"], "block": " " + t["per_block"], "half_day": HALF_DAY[t["lang"]]}[s["unit"]]
     return f'{t["from"]} ${s["price_from"]}{unit}'
 
 
@@ -1149,6 +1174,7 @@ def home_v2(lang):
 
     # Footer: the service pages stay one click from the home page.
     svc = "".join(f'<a href="{svc_url(lang, s["slug"])}" data-ev="service_page" class="v2-link">{escape(s[lang]["name"])}</a>' for s in SERVICES)
+    once('href="/services/setup-day/" data-ev="setup_page"', f'href="{svc_url(lang, "setup-day")}" data-ev="setup_page"')
     once("</div></footer>", f' <div class="v2-foot-services">{svc}</div>\n</div></footer>')
     once("boot.src='./v2.js'", f"boot.src='/v2.js?v={V2_V}'")
     film_head = ""
@@ -1191,6 +1217,7 @@ def home_v2(lang):
 """
 
 
+SETUP_P = {"day": P["B4"], "half": P["B4h"]}
 TV_P = {"base": P["W1"], "big": P["W2"], "hard": P["W1a"], "motion": P["W1b"], "soundbar": P["W1c"], "cord": P["W1d"], "takedown": P["W1f"], "second_off": P["W1g"], "late": P["EVENING"]}
 FURN_P = [("bed", P["A1"]), ("kingbed", P["A1k"]), ("storagebed", P["A2"]), ("dresser", P["A3"]), ("dresser5", P["A3m"]), ("dresser7", P["A3l"]), ("nightstand", P["A3n"]), ("desk", P["A5"]),
           ("pax", P["A4"]), ("slider", P["A4s"]), ("crib", P["A6"]), ("outdoor", P["A7"]), ("antitip", P["S1"])]
@@ -1317,6 +1344,57 @@ LANDINGS = {
             "rev_h": "Lo que dicen los clientes",
         },
     },
+    "setup-day": {
+        "photos": ("end-tables", "art", "nightstand", "bedroom-curtains", "french-door-curtains"),
+        "en": {
+            "h1": "Boxes in the morning. A home by evening.",
+            "calc_h": "Pick your day", "calc_p": "One fixed price for the two of us. You know it before we start.",
+            "size": "How long", "half": "Setup Half Day, up to 4 hours", "day": "Setup Day, up to 8 hours",
+            "total": "Your price", "send": "Send me this price", "msg": "Setup Day from the price builder:",
+            "note": "Send photos of the rooms and the boxes. We confirm what fits before you book. A short, clear list is priced per task when that costs less.",
+            "photos_h": "One home, one day, our photos",
+            "caps": ("Glass end tables assembled, TV on the wall. Delray Beach, December 2026.", "Same home: canvas art hung in line with the window shade.", "Same home: one of two nightstands, drawers aligned.", "Same home: brass rod and floor-length curtains in the bedroom.", "Same home: curtain rod and panels over the French doors."),
+            "steps_h": "How it goes", "steps": [("Send photos and a list", "The rooms, the boxes, what goes where. We confirm what fits and the price."), ("We come as two", "Floors and walls get covered first. Then we assemble, hang and place."), ("You check, then pay", "Zelle, card or cash after you have walked through the rooms.")],
+            "g_h": "12 months on the mounting, 90 days on the assembly", "g_p": "If something we mounted or assembled comes loose in that time, we come back and fix it at no charge.",
+            "rev_h": "What clients say",
+        },
+        "ru": {
+            "h1": "Утром коробки. Вечером дом.",
+            "calc_h": "Выберите день", "calc_p": "Одна фиксированная цена за нас двоих. Вы знаете её до начала работы.",
+            "size": "Сколько времени", "half": "Setup Half Day, до 4 часов", "day": "Setup Day, до 8 часов",
+            "total": "Ваша цена", "send": "Отправить эту цену", "msg": "Setup Day, расчёт с сайта:",
+            "note": "Пришлите фото комнат и коробок. До бронирования подтвердим, что успеем. Короткий понятный список считаем по ценам за каждую работу, если так дешевле.",
+            "photos_h": "Один дом, один день, наши фото",
+            "caps": ("Собрали стеклянные столики, повесили телевизор. Делрей-Бич, декабрь 2026.", "Тот же дом: картина на одной линии с жалюзи.", "Тот же дом: одна из двух тумбочек, ящики выставлены ровно.", "Тот же дом: латунный карниз и шторы в пол в спальне.", "Тот же дом: карниз и шторы над французской дверью."),
+            "steps_h": "Как это проходит", "steps": [("Пришлите фото и список", "Комнаты, коробки, что куда. Подтвердим, что успеем, и цену."), ("Приезжаем вдвоём", "Сначала закрываем пол и стены. Потом собираем, вешаем, расставляем."), ("Проверили и оплатили", "Zelle, карта или наличные, когда прошли по комнатам.")],
+            "g_h": "12 месяцев на навеску, 90 дней на сборку", "g_p": "Если за это время что-то из повешенного или собранного нами ослабнет, приедем и исправим бесплатно.",
+            "rev_h": "Что говорят клиенты",
+        },
+        "uk": {
+            "h1": "Вранці коробки. Увечері дім.",
+            "calc_h": "Оберіть день", "calc_p": "Одна фіксована ціна за нас двох. Ви знаєте її до початку роботи.",
+            "size": "Скільки часу", "half": "Setup Half Day, до 4 годин", "day": "Setup Day, до 8 годин",
+            "total": "Ваша ціна", "send": "Надіслати цю ціну", "msg": "Setup Day, розрахунок із сайту:",
+            "note": "Надішліть фото кімнат і коробок. До бронювання підтвердимо, що встигнемо. Короткий зрозумілий список рахуємо за цінами за кожну роботу, якщо так дешевше.",
+            "photos_h": "Один дім, один день, наші фото",
+            "caps": ("Зібрали скляні столики, повісили телевізор. Делрей-Біч, грудень 2026.", "Той самий дім: картина на одній лінії з жалюзі.", "Той самий дім: одна з двох тумбочок, шухляди виставлені рівно.", "Той самий дім: латунний карниз і штори до підлоги у спальні.", "Той самий дім: карниз і штори над французькими дверима."),
+            "steps_h": "Як це відбувається", "steps": [("Надішліть фото і список", "Кімнати, коробки, що куди. Підтвердимо, що встигнемо, і ціну."), ("Приїжджаємо вдвох", "Спочатку закриваємо підлогу і стіни. Потім збираємо, вішаємо, розставляємо."), ("Перевірили й оплатили", "Zelle, картка або готівка, коли пройшли кімнатами.")],
+            "g_h": "12 місяців на навішування, 90 днів на збирання", "g_p": "Якщо за цей час щось із повішеного або зібраного нами ослабне, приїдемо й виправимо безкоштовно.",
+            "rev_h": "Що кажуть клієнти",
+        },
+        "es": {
+            "h1": "Por la mañana, cajas. Por la noche, su casa.",
+            "calc_h": "Elija su día", "calc_p": "Un precio fijo por los dos. Lo sabe antes de que empecemos.",
+            "size": "Cuánto tiempo", "half": "Setup Half Day, hasta 4 horas", "day": "Setup Day, hasta 8 horas",
+            "total": "Su precio", "send": "Enviarme este precio", "msg": "Setup Day, cálculo del sitio:",
+            "note": "Envíe fotos de los cuartos y las cajas. Confirmamos qué cabe antes de reservar. Una lista corta y clara se cobra por tarea cuando sale más barato.",
+            "photos_h": "Una casa, un día, nuestras fotos",
+            "caps": ("Mesas de vidrio armadas, TV en la pared. Delray Beach, diciembre de 2026.", "La misma casa: cuadro colgado a la altura de la persiana.", "La misma casa: una de dos mesas de noche, con los cajones alineados.", "La misma casa: barra de latón y cortinas hasta el piso en el dormitorio.", "La misma casa: barra y cortinas sobre las puertas francesas."),
+            "steps_h": "Cómo funciona", "steps": [("Envíe fotos y una lista", "Los cuartos, las cajas, qué va dónde. Confirmamos qué cabe y el precio."), ("Vamos los dos", "Primero cubrimos pisos y paredes. Luego armamos, colgamos y colocamos."), ("Revisa y luego paga", "Zelle, tarjeta o efectivo después de recorrer los cuartos.")],
+            "g_h": "12 meses en el montaje, 90 días en el armado", "g_p": "Si en ese tiempo algo que montamos o armamos se afloja, volvemos y lo arreglamos sin cargo.",
+            "rev_h": "Lo que dicen los clientes",
+        },
+    },
 }
 
 
@@ -1331,7 +1409,7 @@ def price_tag(s, t):
 
 
 # Where the price tag points on each landing's first photo (percent of the cropped frame), and how the photo is cropped.
-SHOT = {"tv-mounting": ("38%", "52%", "center top"), "furniture-assembly": ("62%", "60%", "center bottom")}
+SHOT = {"tv-mounting": ("38%", "52%", "center top"), "furniture-assembly": ("62%", "60%", "center bottom"), "setup-day": ("62%", "60%", "center bottom")}
 
 
 # Scroll scene of a service page: slug -> take name. Empty until that service's frames are deployed.
@@ -1396,7 +1474,7 @@ TALL = ("playhouse", "playhouse-pool")
 def landing(t, s, c, L):
     P = TV_P
     def radio(group, label, price, checked=False, plus=True):
-        tag = (f"+${price}" if price else "$0") if plus else f"${price}"
+        tag = (f"+${price}" if price else "$0") if plus else f"${price:,}"
         return (f'<label class="opt"><input type="radio" name="{group}" data-core data-p="{price}" data-label="{escape(label)}"'
                 f'{" checked" if checked else ""}><span>{escape(label)}</span><b>{tag}</b></label>')
     def check(label, price):
@@ -1424,6 +1502,9 @@ def landing(t, s, c, L):
                   f"<fieldset><legend>{escape(L['extras'])}</legend>{check(L['soundbar'], P['soundbar'])}{check(L['cord'], P['cord'])}{check(L['takedown'], P['takedown'])}"
                   f'<label class="opt"><input type="checkbox" data-second data-label="{escape(L["second"])}"><span>{escape(L["second"])}</span><b>{escape(L["second_note"])}</b></label></fieldset>')
         start, floor = P["base"], 0
+    elif s["slug"] == "setup-day":
+        fields = f"<fieldset><legend>{escape(L['size'])}</legend>{radio('size', L['day'], SETUP_P['day'], True, False)}{radio('size', L['half'], SETUP_P['half'], False, False)}</fieldset>"
+        start, floor = SETUP_P["day"], 0
     else:
         rows = "".join(
             f'<label class="opt qty"><span>{escape(L["items"][k])}</span><b>${pr}</b>'
@@ -1434,7 +1515,7 @@ def landing(t, s, c, L):
     calc = f"""<form class="calc" data-calc data-off="{P['second_off']}" data-msg="{escape(L['msg'])}" data-total-label="{escape(L['total'])}" data-service="{escape(c['name'])}" data-min="{floor}"{f' data-volume="{escape(L["volume"])}"' if L.get("volume") else ""}>
     {fields}
     {'<p class="hint" data-volume hidden></p>' if L.get("volume") else ""}
-    <div class="calc-total"><span>{escape(L['total'])}</span><output data-total>${start}</output></div>
+    <div class="calc-total"><span>{escape(L['total'])}</span><output data-total>${start:,}</output></div>
     <button class="btn btn-accent btn-wide" type="submit">{escape(L['send'])}{icon("right")}</button>
     <p class="hint">{escape(L['note'])}</p>
   </form>

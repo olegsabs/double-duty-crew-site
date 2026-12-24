@@ -285,6 +285,38 @@
      "$[H3] cubre 1.5 horas de los dos. El tiempo extra se cobra por hora y le avisamos antes de pasarnos."
     ]
    ]
+  },
+  "setup-day": {
+   "name": "Setup Day: su casa en un día",
+   "short": "¿Dirección nueva y todo sigue en cajas? Entre los dos armamos, colgamos y colocamos todo en una visita.",
+   "answer": "Setup Day somos los dos en su casa hasta 8 horas por $[B4], o hasta 4 horas por $[B4h]. Armamos los muebles, colgamos televisores, cuadros, espejos y cortinas, colocamos todo y sacamos los empaques.",
+   "do": [
+    "Armamos los muebles y los anclamos a la pared",
+    "Colgamos televisores, cuadros, espejos, repisas, barras de cortina y persianas",
+    "Colocamos todo donde usted lo quiere",
+    "Protegemos pisos y paredes mientras trabajamos",
+    "Llevamos los empaques al área de basura o reciclaje de su edificio y aspiramos antes de irnos",
+    "Fotos de los cuartos terminados el mismo día"
+   ],
+   "dont": [
+    "Electricidad, plomería, aire acondicionado y cableado dentro de la pared",
+    "Soportes, anclajes especiales y otros materiales: los suyos o al precio de la tienda",
+    "Transporte de muebles entre direcciones"
+   ],
+   "faq": [
+    [
+     "¿Cabe todo en un día?",
+     "Envíe fotos de los cuartos y las cajas con una lista. Le decimos qué cabe antes de reservar. Si hace falta más tiempo, lo sabe junto con el precio antes del día, no en el lugar."
+    ],
+    [
+     "¿Y si mi lista es corta?",
+     "Entonces la cobramos por tarea, cuando le sale más barato que el paquete."
+    ],
+    [
+     "¿Tengo que estar en casa?",
+     "Alguien debe abrirnos, mostrar dónde va cada cosa y revisar el resultado. No hace falta que nos mire trabajar."
+    ]
+   ]
   }
  }
 }

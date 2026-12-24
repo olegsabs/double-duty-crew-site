@@ -507,6 +507,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .v2-setup-price b{font-size:clamp(17px,1.3vw,21px);font-weight:600}
 .v2-setup-price small{font-size:14px;color:var(--muted)}
 .v2-setup-price strong{font-family:var(--headline);font-size:clamp(32px,2.8vw,46px);font-weight:500;white-space:nowrap}
+.v2-setup-more{display:flex;align-items:center;min-height:44px;font-size:15px;color:var(--teal);text-decoration:underline;text-underline-offset:4px}
 .v2-setup-note{font-size:14px;line-height:1.5;color:var(--muted)}
 #brands{padding-block:max(56px,var(--space))}
 .v2-brands{display:grid;gap:clamp(28px,3.4vw,54px)}
