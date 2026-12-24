@@ -6,6 +6,7 @@ Disallow: /uk/review/
 Disallow: /j/
 Disallow: /pay/
 Disallow: /money/
+Disallow: /hq/
 Disallow: /gift/
 
 User-agent: GPTBot
