@@ -912,6 +912,11 @@ const locales = {
     "Інше",
     "Otra cosa"
   ],
+  "service7": [
+    "Setup Day: дом за один день",
+    "Setup Day: дім за один день",
+    "Setup Day: su casa en un día"
+  ],
   "city13": [
     "Другое",
     "Інше",
@@ -1317,7 +1322,8 @@ function saveDraft() {
   const f = document.getElementById('qform');
   const draft = { t: Date.now(), plan: planSnapshot() };
   for (const key of ['details', 'building', 'name', 'phone']) draft[key] = f.elements[key].value;
-  for (const key of ['service', 'when']) draft[key] = f.elements[key].selectedIndex;
+  draft.service = f.elements.service.selectedOptions[0]?.dataset.key || 0;
+  draft.when = f.elements.when.selectedIndex;
   const c = f.elements.city;
   if (c.selectedIndex > 0) { if (c.selectedIndex === c.options.length - 1) draft.cityOther = 1; else draft.cityName = c.value; }
   try { localStorage.setItem('ddc_draft', JSON.stringify(draft)); } catch {}
@@ -1350,10 +1356,12 @@ function saveDraft() {
     for (const key of ['details', 'building', 'name', 'phone']) {
       if (typeof draft[key] === 'string') form.elements[key].value = draft[key];
     }
-    for (const key of ['service', 'when']) {
-      const select = form.elements[key];
-      if (Number.isInteger(draft[key]) && select.options[draft[key]]) select.selectedIndex = draft[key];
-    }
+    // The service is saved by its key; a number is a draft from before the keys, and the first six places have not changed here.
+    const options = [...form.elements.service.options];
+    const picked = typeof draft.service === 'string' ? options.findIndex(o => o.dataset.key === draft.service) : draft.service;
+    if (picked > 0 && (typeof draft.service === 'string' || picked < 7)) form.elements.service.selectedIndex = picked;
+    const when = form.elements.when;
+    if (Number.isInteger(draft.when) && when.options[draft.when]) when.selectedIndex = draft.when;
     const c = form.elements.city;
     if (draft.cityOther) c.selectedIndex = c.options.length - 1;
     else if (draft.cityName) [...c.options].forEach((o, i) => { if (i && o.value === draft.cityName) c.selectedIndex = i; });
