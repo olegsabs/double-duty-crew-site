@@ -719,8 +719,8 @@
      {
       "id": "honest",
       "side": "left",
-      "h": "Внутри дома. Не через весь город.",
-      "big": "<span class=\"v2-film-whole\">Внутри дома.</span> <span class=\"v2-film-whole\">Не через весь город.</span>",
+      "h": "Внутри дома. Не через город.",
+      "big": "<span class=\"v2-film-whole\">Внутри дома.</span> <span class=\"v2-film-whole\">Не через город.</span>",
       "p": ""
      },
      {
@@ -773,8 +773,8 @@
      {
       "id": "honest",
       "side": "left",
-      "h": "У вас удома. Не через усе місто.",
-      "big": "<span class=\"v2-film-whole\">У вас удома.</span> <span class=\"v2-film-whole\">Не через усе місто.</span>",
+      "h": "У вас удома. Не через місто.",
+      "big": "<span class=\"v2-film-whole\">У вас удома.</span> <span class=\"v2-film-whole\">Не через місто.</span>",
       "p": ""
      },
      {
@@ -827,8 +827,8 @@
      {
       "id": "honest",
       "side": "left",
-      "h": "Dentro de su casa. No por toda la ciudad.",
-      "big": "<span class=\"v2-film-whole\">Dentro de su casa.</span> <span class=\"v2-film-whole\">No por toda la ciudad.</span>",
+      "h": "Dentro de su casa. No por la ciudad.",
+      "big": "<span class=\"v2-film-whole\">Dentro de su casa.</span> <span class=\"v2-film-whole\">No por la ciudad.</span>",
       "p": ""
      },
      {
