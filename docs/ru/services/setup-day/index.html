@@ -65,6 +65,29 @@
   </figure>
   </div>
 </div></section>
+<link rel="stylesheet" href="/film.css?v=0644ca94">
+<link rel="stylesheet" href="/film-service.css?v=0644ca94">
+<script>(function(h){var c=navigator.connection||{},t="deviceMemory" in navigator;var s=c.saveData||/2g$/.test(c.effectiveType||"")||(t&&(navigator.deviceMemory<=2||navigator.hardwareConcurrency<=2));h.classList.add(matchMedia("(prefers-reduced-motion: reduce)").matches?"film-calm":s?"film-ask":"film-on")})(document.documentElement)</script>
+<section class="v2-film-track" id="film" data-film="/film/dd01-56ec106a/home/" data-room="stage" data-told="4,6,7" style="--screens:8" aria-label="Фильм: Setup Day: дом за один день">
+  <div class="v2-film-stage">
+  <a class="v2-film-skip v2-film-skip-shown" href="#calc" data-ev="film_skip">Пропустить фильм</a>
+    <div class="v2-film-load"></div>
+    <div class="v2-film-pic">
+      <picture class="v2-film-poster"><source media="(orientation: portrait)" srcset="/film/dd01-56ec106a/home/stage/poster-s.webp"><img src="/film/dd01-56ec106a/home/stage/poster-w.webp" alt="" loading="lazy" decoding="async"></picture>
+      <canvas width="1280" height="720" role="img" aria-label="Фильм: Setup Day: дом за один день"></canvas>
+      <div class="v2-film-melt top"></div><div class="v2-film-melt bottom"></div>
+    </div>
+    <picture class="v2-film-done"><source media="(orientation: portrait)" srcset="/film/dd01-56ec106a/home/stage/done-s.webp"><img src="/film/dd01-56ec106a/home/stage/done-w.webp" alt="Дом готов. Живите." loading="lazy" decoding="async"></picture>
+    <ol class="v2-film-beats"><li data-card="care" data-motion="rise" data-side="left" data-veil><h2 class="v2-film-big">Сначала защищаем пол.</h2></li><li data-card="living" data-motion="rise" data-side="left" data-veil><h2 class="v2-film-big"><span class="v2-film-row">Собрано.</span> <span class="v2-film-row">Висит.</span> <span class="v2-film-row">Ровно.</span></h2></li><li data-card="bed" data-motion="rise" data-side="left" data-veil><h2 class="v2-film-big">Затянуто и там, где не видно.</h2></li><li data-card="dining" data-motion="rise" data-side="left" data-veil><h2 class="v2-film-big"><span class="v2-film-whole">Нас двое.</span> <span class="v2-film-whole">От начала до конца.</span></h2></li><li data-card="numbers" data-motion="rise" data-side="left" data-veil><h2 class="v2-film-big"><span class="v2-film-row">3 комнаты.</span> <span class="v2-film-row">1 день.</span> <span class="v2-film-row">0 коробок.</span></h2><p class="v2-film-small">Объём согласуем заранее.</p></li><li data-card="price" data-motion="rise" data-side="left" data-veil><h2 class="v2-film-big"><span class="v2-film-whole">Один день.</span> <span class="v2-film-whole">Одна цена.</span></h2><p class="v2-film-small">Полдня $790. День $1,490.</p></li><li data-card="done" data-motion="rise" data-side="left" data-veil><h2 class="v2-film-big"><span class="v2-film-whole">Дом готов.</span> <span class="v2-film-whole">Живите.</span></h2><p><a class="btn btn-accent v2-film-cta" href="#calc" data-ev="film_cta">Выбрать Setup Day</a></p></li></ol>
+    <button class="v2-film-ask" type="button">Показать фильм</button>
+  </div>
+</section>
+<script>(function(){var t=document.getElementById("film"),h=document.documentElement,done=false;if(!t)return;
+function go(){if(done)return;done=true;var s=document.createElement("script");s.src="/film.js?v=0644ca94";s.onload=function(){window.ddcHomeFilm=ddcFilm.mount(t)};s.onerror=function(){h.classList.remove("film-on")};document.head.appendChild(s)}
+function near(){h.classList.add("film-font");if(h.classList.contains("film-on"))go()}
+if("IntersectionObserver" in window)new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();near()}},{rootMargin:"150% 0px"}).observe(t);else near()
+var a=t.querySelector(".v2-film-ask");if(a)a.addEventListener("click",function(){h.classList.remove("film-ask","film-calm");h.classList.add("film-on","film-font");go();t.scrollIntoView()})})()</script>
+<script>(function(){var t=document.getElementById("film"),h=document.documentElement;if(!t||!("IntersectionObserver" in window))return;new IntersectionObserver(function(e){h.classList.toggle("film-in",e[0].isIntersecting)},{rootMargin:"-50% 0px -50% 0px"}).observe(t)})()</script>
 <section class="sec" id="calc"><div class="wrap split"><header><h2>Выберите день</h2><p class="sub">Одна фиксированная цена за нас двоих. Вы знаете её до начала работы.</p></header><div><form class="calc" data-calc data-off="20" data-msg="Setup Day, расчёт с сайта:" data-total-label="Ваша цена" data-service="Setup Day: дом за один день" data-min="0">
     <fieldset><legend>Сколько времени</legend><label class="opt"><input type="radio" name="size" data-core data-p="1490" data-label="Setup Day, до 8 часов" checked><span>Setup Day, до 8 часов</span><b>$1,490</b></label><label class="opt"><input type="radio" name="size" data-core data-p="790" data-label="Setup Half Day, до 4 часов"><span>Setup Half Day, до 4 часов</span><b>$790</b></label></fieldset>
     
