@@ -2120,7 +2120,7 @@ def main(out):
         shutil.copy(os.path.join(_COAST_DIR, f), os.path.join(out, "coast", f))
     shutil.copytree(os.path.join(here, "static", "fonts"), os.path.join(out, "fonts"), dirs_exist_ok=True)
     write(out, "/llms.txt", llms_txt())
-    write(out, "/robots.txt", "User-agent: *\nAllow: /\nDisallow: /review/\nDisallow: /ru/review/\nDisallow: /uk/review/\nDisallow: /j/\nDisallow: /pay/\nDisallow: /money/\nDisallow: /gift/\n\n"
+    write(out, "/robots.txt", "User-agent: *\nAllow: /\nDisallow: /review/\nDisallow: /ru/review/\nDisallow: /uk/review/\nDisallow: /j/\nDisallow: /pay/\nDisallow: /money/\nDisallow: /hq/\nDisallow: /gift/\n\n"
           + "".join(f"User-agent: {b}\nAllow: /\nDisallow: /j/\n\n" for b in ("GPTBot", "OAI-SearchBot", "ChatGPT-User", "PerplexityBot", "ClaudeBot", "Claude-SearchBot", "Google-Extended", "Applebot-Extended"))
           + f"Sitemap: {SITE['domain']}/sitemap.xml\n")
     today = datetime.date.today().isoformat()
@@ -2151,6 +2151,8 @@ def main(out):
     shutil.copy(os.path.join(here, "static", "pay.html"), os.path.join(out, "pay", "index.html"))
     os.makedirs(os.path.join(out, "money"))  # the crew's sealed money page; worker/src/money.js
     shutil.copy(os.path.join(here, "static", "money.html"), os.path.join(out, "money", "index.html"))
+    os.makedirs(os.path.join(out, "hq"))  # the partners' HQ behind passwords; worker/src/hq.js
+    shutil.copy(os.path.join(here, "static", "hq.html"), os.path.join(out, "hq", "index.html"))
     write(out, "/404.html", not_found())
     write(out, "/CNAME", "doubledutycrew.com\n")
     write(out, "/.nojekyll", "")

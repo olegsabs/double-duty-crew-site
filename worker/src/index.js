@@ -2,6 +2,7 @@
 // POST /api/lead   the site form: Turnstile check, limits, raw save to KV, then a notice to the crew.
 // /api/pay*        card payment with a tip, see pay.js.
 // /api/money       the crew's sealed money snapshot, see money.js.
+// /api/hq*         the partners' shared HQ, sealed, behind their own passwords, see hq.js.
 // GET  /api/leads  the crew's own machine pulls saved leads (Bearer LEADS_PULL_KEY).
 // When META_PIXEL_ID and META_CAPI_TOKEN are set, a saved lead is also reported to Meta's
 // Conversions API as a Lead (phone hashed), with the lead id as the event id the browser Pixel uses.
@@ -9,6 +10,7 @@
 // Order matters: a lead is acknowledged to the visitor only after it is written to KV.
 // The notice is best effort; a lead that was saved is never lost because a notice failed.
 
+import { handleHq } from './hq.js';
 import { handleMoney } from './money.js';
 import { handlePay } from './pay.js';
 
@@ -220,6 +222,8 @@ export async function handle(request, env, ctx, fetcher = fetch, now = new Date(
   if (pay) return pay;
   const money = await handleMoney(request, env);
   if (money) return money;
+  const hq = await handleHq(request, env, now.getTime());
+  if (hq) return hq;
   return json(404, { ok: false, error: 'not_found' });
 }
 

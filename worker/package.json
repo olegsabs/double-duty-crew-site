@@ -2,5 +2,5 @@
   "name": "ddc-lead",
   "private": true,
   "type": "module",
-  "scripts": { "test": "node --test test/lead.test.js test/pay.test.js test/money.test.js" }
+  "scripts": { "test": "node --test test/lead.test.js test/pay.test.js test/money.test.js test/hq.test.js" }
 }
