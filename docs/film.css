@@ -36,6 +36,10 @@
 @supports (height: 100svh) { .v2-film-track { --film-h: min(100svh, 1400px); } }
 @media (orientation: portrait) { .v2-film-track { --film-full: 100vw; } }
 @media (max-width: 599px) { .v2-film-track { --film-share: .6; } }
+/* an upright tablet: the picture also leaves the words this much of the window, or the tallest card runs off its foot
+   when the browser's bars are out. Up to 760 px the type is the phone's, and larger */
+@media (min-width: 600px) { .v2-film-track { --film-words: 340px; } }
+@media (min-width: 761px) { .v2-film-track { --film-words: max(304px, calc(var(--film-h) * .27)); } }
 .v2-film-track, .v2-film-stage, .v2-film-pic, .v2-film-pic *, .v2-film-beats, .v2-film-beats li { box-sizing: border-box; }
 
 /* ---------------------------------------------------------------- the list */
@@ -103,7 +107,7 @@
 
 @media (max-aspect-ratio: 5/4) {
   .film-on .v2-film-pic { position: relative; inset: auto; width: 100%; flex: none;
-    --film-size: min(var(--film-full), calc(var(--film-h) * var(--film-share)));
+    --film-size: min(var(--film-full), calc(var(--film-h) * var(--film-share)), max(calc(var(--film-h) - var(--film-words, 0px)), calc(var(--film-h) * .5)));
     height: var(--film-size); margin-top: max(52px, calc((var(--film-h) - var(--film-size)) * .22)); }
   .film-on .v2-film-melt { display: block; }
   .film-on .v2-film-beats { position: relative; grid-template-rows: auto; top: auto; left: auto; right: auto; bottom: auto; padding: 18px 20px 0; flex: 1 1 auto; align-content: start; }
