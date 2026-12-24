@@ -1455,20 +1455,22 @@ def service_film(s, lang):
     scene, t = SERVICE_FILM_CARDS[f["take"]], FILM_T[lang]
     assert scene["slug"] == s["slug"], (f["take"], s["slug"])
     text = scene["text"][lang]
+    # The button leads to the page's price builder, or to the request form where a page has none.
+    built = s["slug"] in LANDINGS
     cards, n = "", len(text["cards"])
     for i, c in enumerate(text["cards"], 1):
         # `big` is the large line as ready markup from the scenes work: only its two span kinds may be in it
         assert not re.sub(r'</span>|<span class="v2-film-(?:whole|row)">', "", c["big"]).count("<"), c["big"]
         small = f'<p class="v2-film-small">{escape(c["p"])}</p>' if c.get("p") else ""
         # the site's main button (art direction): coral, 48 px or taller; v2-film-cta keeps the film's own link rules off it
-        more = f'<p><a class="btn btn-accent v2-film-cta" href="#calc" data-ev="film_cta">{escape(text["cta"])}</a></p>' if i == n else ""
+        more = f'<p><a class="btn btn-accent v2-film-cta" href="{"#calc" if built else "#quote"}" data-ev="film_cta">{escape(text["cta"])}</a></p>' if i == n else ""
         cards += (f'<li data-card="{escape(c["id"])}" data-motion="rise" data-side="{escape(c["side"])}" data-veil>'
                   f'<h2 class="v2-film-big">{c["big"]}</h2>{small}{more}</li>')
     label = f'{FILM_WORD[lang]}: {s[lang]["name"]}'
     return (f'<link rel="stylesheet" href="/film.css?v={FILM_V}">\n<link rel="stylesheet" href="/film-service.css?v={FILM_V}">\n' + FILM_HEAD
             + film_markup(base=f'/film/{f["version"]}/{f["take"]}/', room=f.get("room", "stage"), told=f.get("told", ""), screens=f.get("screens", scene["screens"]),
-                          label=label, skip=t["skip"], skip_href="#calc", ask=t["ask"], done_alt=text["cards"][-1]["h"], cards=cards, skip_shown=True)
-            + SERVICE_FILM_BAR)
+                          label=label, skip=t["skip"], skip_href="#calc" if built else "#film-end", ask=t["ask"], done_alt=text["cards"][-1]["h"], cards=cards, skip_shown=True)
+            + SERVICE_FILM_BAR + ("" if built else '<div id="film-end"></div>\n'))
 
 
 TALL = ("playhouse", "playhouse-pool")
@@ -1534,7 +1536,7 @@ def landing(t, s, c, L):
     <div class="cta"><a class="btn btn-accent" href="#calc">{escape(L['calc_h'])}{icon("right")}</a><a class="btn btn-light" href="{sms_href()}" data-ev="sms">{t['text_btn']}</a></div>
   </div>
   <figure class="shot" style="--x:{x};--y:{y};--pos:{pos}">
-    <img src="/work/{hero}-640.jpg" srcset="/work/{hero}-640.jpg 640w, /work/{hero}-900.jpg 900w, /work/{hero}-1200.jpg 1200w" sizes="(min-width:900px) 46vw, 92vw" width="1200" height="900" alt="{escape(hero_cap)}" fetchpriority="high">
+    <picture><source type="image/webp" srcset="/work/{hero}-640.webp 640w, /work/{hero}-900.webp 900w, /work/{hero}-1200.webp 1200w" sizes="(min-width:900px) 46vw, 92vw"><img src="/work/{hero}-640.jpg" srcset="/work/{hero}-640.jpg 640w, /work/{hero}-900.jpg 900w, /work/{hero}-1200.jpg 1200w" sizes="(min-width:900px) 46vw, 92vw" width="1200" height="900" alt="{escape(hero_cap)}" fetchpriority="high"></picture>
     <figcaption class="tag"><i aria-hidden="true"></i><span>{price_tag(s, t)}</span></figcaption>
   </figure>
   </div>
@@ -1626,7 +1628,7 @@ def service_page(lang, s):
   <div class="cta"><a class="btn btn-accent" href="#quote">{t['quote_btn']}{icon("right")}</a><a class="btn btn-light" href="{sms_href()}" data-ev="sms">{t['text_btn']}</a></div>
   </div>{rate_card(lang, s)}</div>
 </div></section>
-{sec(t['includes'], f'<ul class="ticks">{do}</ul>' + dont_block)}
+{service_film(s, lang)}{sec(t['includes'], f'<ul class="ticks">{do}</ul>' + dont_block)}
 {faq_html(t, c['faq'])}
 {form(t, service=c['name'])}
 </main>
