@@ -180,8 +180,9 @@ p{text-wrap:pretty}
 /* service cards */
 .tiers{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .tiers li{display:grid;grid-template-columns:minmax(0,1fr);gap:4px clamp(18px,2.4vw,36px);padding:18px 0;border-bottom:1px solid var(--line)}
-.tiers b{font:600 clamp(20px,1.7vw,24px)/1.25 var(--body);letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--text-coral)}
+.tiers b{font:600 clamp(20px,1.7vw,24px)/1.25 var(--body);letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink)}
 .tiers p{margin:4px 0 0;font-size:16px;line-height:1.45;color:var(--muted)}
+.faq .steps li:last-child{border-bottom:0}
 @media(min-width:560px){.tiers li{grid-template-columns:9.5em minmax(0,1fr)}}
 .cards{display:grid;gap:0;border-top:1px solid var(--line)}
 .card{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:6px clamp(14px,1.8vw,24px);padding:clamp(18px,2vw,26px) 0;border-bottom:1px solid var(--line);text-decoration:none;transition:padding .3s var(--ease)}

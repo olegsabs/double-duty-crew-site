@@ -124,7 +124,7 @@ REVIEW_PICKS = {
     "home-setup": ("Skyler V.", "Finn J.", "Jody J."),
     "small-repairs": ("Jody J.", "Skyler V.", "Finn J."),
     "heavy-lifting": ("Yanick R.", "Jody J.", "Finn J."),
-    "closets": ("Jhon N.", "Sabrina E.", "Skyler V."),
+    "closets": ("Jhon N.", "Sabrina E.", "Yanick R."),
     "city": ("Skyler V.", "Jhon N."),
 }
 assert all(len(set(v)) == len(v) and set(v) <= {n for _, n, _ in REVIEWS} for v in REVIEW_PICKS.values())
@@ -275,7 +275,7 @@ SERVICES = [
             "short": "elfa, BOAXEL, ClosetMaid or PAX: you buy the system, two of us install it level and anchored.",
             "answer": "You buy the closet system, we install it. A wall-hung system such as elfa, IKEA BOAXEL or ClosetMaid starts at $[W9], priced from your plan and photos. IKEA PAX and similar large wardrobes are $[A4] per section. You get one total before we come.",
             "do": ["Your store plan compared with the photos and sizes of the room before we name the price", "Parts counted against the order list before we drill", "Top track set level and fixed into studs, or into concrete with the right anchors", "Standards, shelves, rods, drawers and baskets hung to your plan", "PAX frames joined, anchored to the wall, doors aligned", "Shelves and rods load-tested by hand before we leave"],
-            "dont": ["Custom carpentry and built-ins made to order", "Wired lighting: that is a job for a licensed electrician", "Moving walls, or any work that needs a permit"],
+            "dont": ["Custom carpentry and built-ins made to order", "Wired lighting: that is an electrician's job", "Taking walls down, or any work that needs a permit"],
             "faq": [("Do you sell the closet system?", "No. You buy it in your own name, so the store's warranty and returns stay with you. We install what you bought."), ("What if a part is missing?", "We count the parts against the order list first. If something is missing, you know it before the first hole, and you can ask the store for it."), ("Can you hang a closet on a concrete wall?", "Yes. Concrete, block, wood studs and metal studs each take different anchors. Send a photo of the empty wall and tell us what you know about it."), ("Can you take down the old shelves?", "Yes. Taking down old shelving and patching the holes goes into the same total. Send a photo of what is there now.")],
         },
         "ru": {
@@ -283,7 +283,7 @@ SERVICES = [
             "short": "elfa, BOAXEL, ClosetMaid или PAX: систему покупаете вы, мы вдвоём ставим её ровно и надёжно крепим.",
             "answer": "Систему покупаете вы, мы её устанавливаем. Навесная система вроде elfa, IKEA BOAXEL или ClosetMaid стоит от $[W9], считаем по вашему плану и фото. IKEA PAX и похожие большие шкафы: $[A4] за секцию. Общую сумму вы знаете до нашего приезда.",
             "do": ["До цены сверяем план из магазина с фото и размерами комнаты", "До сверления пересчитываем детали по списку заказа", "Верхнюю рейку ставим по уровню и крепим в стойки, а в бетон на подходящие анкеры", "Вешаем стойки, полки, штанги, ящики и корзины по вашему плану", "Секции PAX соединяем, крепим к стене, двери выравниваем", "Перед уходом проверяем полки и штанги нагрузкой руками"],
-            "dont": ["Столярка и встроенная мебель на заказ", "Проводная подсветка: это работа лицензированного электрика", "Перенос стен и всё, что требует разрешения"],
+            "dont": ["Столярка и встроенная мебель на заказ", "Проводная подсветка: это работа электрика", "Снос стен и всё, что требует разрешения"],
             "faq": [("Вы продаёте гардеробные системы?", "Нет. Вы покупаете на своё имя, поэтому гарантия и возврат в магазине остаются за вами. Мы ставим то, что вы купили."), ("А если не хватает детали?", "Сначала пересчитываем детали по списку заказа. Если чего-то нет, вы узнаете об этом до первого отверстия и сможете запросить деталь в магазине."), ("Можно повесить гардеробную на бетонную стену?", "Да. Для бетона, блока, деревянных и металлических стоек нужен разный крепёж. Пришлите фото пустой стены и напишите, что о ней знаете."), ("Снимете старые полки?", "Да. Демонтаж старых полок и заделка отверстий войдут в ту же сумму. Пришлите фото того, что висит сейчас.")],
         },
     },
@@ -1675,13 +1675,14 @@ with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "closets_guid
 
 
 def closets_guide(lang):
+    """Two parts: budgets and systems before "What's included", the measuring steps (folded) before the questions."""
     g = CLOSETS_GUIDE[lang]
     def tiers(rows):
         return '<ul class="tiers">' + "".join(f"<li><b>{escape(a)}</b><div><h3>{escape(h)}</h3><p>{escape(p)}</p></div></li>" for a, h, p in rows) + "</ul>"
     steps = "".join(f"<li>{escape(x)}</li>" for x in g["measure"])
     return (sec(escape(g["budget_h"]), tiers(g["budget"]), escape(g["checked"]))
-            + sec(escape(g["systems_h"]), tiers(g["systems"]) + f'<p class="hint">{escape(g["names"])}</p>', escape(g["systems_p"]))
-            + sec(escape(g["measure_h"]), f'<ol class="steps">{steps}</ol>', escape(g["measure_p"])))
+            + sec(escape(g["systems_h"]), tiers(g["systems"]) + f'<p class="hint">{escape(g["names"])}</p>', escape(g["systems_p"])),
+            sec(escape(g["measure_h"]), f'<div class="faq"><details><summary>{escape(g["measure_open"])}</summary><ol class="steps">{steps}</ol></details></div>', escape(g["measure_p"])))
 
 
 def service_page(lang, s):
@@ -1701,6 +1702,7 @@ def service_page(lang, s):
     land = LANDINGS.get(s["slug"])
     if land:
         return html + landing(t, s, c, land[lang]) + footer(t)
+    guide, measure = closets_guide(lang) if s["slug"] == "closets" else ("", "")
     html += f"""<main id="main">
 <section class="hero hero-text"><div class="wrap">
   <a class="back" href="{t['home']}#services">{t['back']}</a>
@@ -1711,9 +1713,9 @@ def service_page(lang, s):
   <div class="cta"><a class="btn btn-accent" href="#quote">{t['quote_btn']}{icon("right")}</a><a class="btn btn-light" href="{sms_href()}" data-ev="sms">{t['text_btn']}</a></div>
   </div>{rate_card(lang, s)}</div>
 </div></section>
-{service_film(s, lang)}{closets_guide(lang) if s["slug"] == "closets" else ""}{sec(t['includes'], f'<ul class="ticks">{do}</ul>' + dont_block)}
+{service_film(s, lang)}{guide}{sec(t['includes'], f'<ul class="ticks">{do}</ul>' + dont_block)}
 {reviews_sec(lang, s['slug'])}
-{faq_html(t, c['faq'])}
+{measure}{faq_html(t, c['faq'])}
 {form(t, service=c['name'])}
 </main>
 """
