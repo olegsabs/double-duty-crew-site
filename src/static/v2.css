@@ -539,3 +539,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 @media(min-width:880px){.v2-brands-row{grid-template-columns:minmax(270px,.22fr) 1fr;align-items:baseline}.v2-brands-label{white-space:nowrap}}
 .v2-min-services{margin-top:28px;color:var(--muted);font-size:14px}
 @media(min-width:880px){.v2-setup{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(40px,5vw,90px);align-items:start}}
+
+/* The home film on a phone on its side, words on the right: the furniture reaches .62 of the picture, so the column begins at .655 and the type goes by the column */
+@media (max-height: 480px) and (min-aspect-ratio: 5/4) {
+  .film-on .v2-film-beats li[data-motion][data-side="right"]:not([data-side="screen"]) {
+    --room: calc(50vw - max(100vw, var(--film-h) * 16 / 9) * .155 - var(--side) - var(--edge));
+    --big: clamp(22px, calc(var(--room) * .118), 32px); --small: clamp(17px, calc(var(--room) * .078), 20px); width: var(--room); }
+}

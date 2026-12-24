@@ -1240,7 +1240,7 @@ def home_v2(lang):
 <html lang="{lang}" id="top">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{escape(title)}</title>
 <meta name="description" content="{escape(desc)}">
 <link rel="canonical" href="{SITE['domain']}{path}">
@@ -2286,7 +2286,10 @@ def main(out):
     os.makedirs(out)
     urls = []
     for lang in LANGS:
-        write(out, T[lang]["home"], home_v2(lang)); urls.append(T[lang]["home"])
+        home = home_v2(lang)
+        # v2.css counts on safe-area insets, and they are zero without this: PR 182 set it in the template only and the live page never had it.
+        assert re.search(r'<meta name="viewport" content="[^"]*viewport-fit=cover', home), f"home page {lang}: no viewport-fit=cover"
+        write(out, T[lang]["home"], home); urls.append(T[lang]["home"])
         for s in SERVICES:
             write(out, svc_url(lang, s["slug"]), service_page(lang, s)); urls.append(svc_url(lang, s["slug"]))
     for a in AREAS:
