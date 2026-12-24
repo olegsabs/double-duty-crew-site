@@ -1642,7 +1642,10 @@ def area_url(lang, slug):
 
 def area_extra(lang, a):
     """Links from a city page to its city x service pages (GEO). Defined late: uses geo helpers."""
-    return link_list([(G.CS_T[sv][lang]["h1"].format(c=a["city"]), cs_url(lang, a["slug"], sv)) for sv in G.CITY_SERVICES])
+    if a["slug"] not in G.CS_CITIES:
+        return link_list([(G.TV_HUB[lang]["h1"], tv_url(lang))])
+    return link_list([(G.CS_T[sv][lang]["h1"].format(c=a["city"]), cs_url(lang, a["slug"], sv)) for sv in G.CITY_SERVICES]
+                     + [(G.TV_HUB[lang]["h1"], tv_url(lang))])
 
 
 def area_others(lang, a):
@@ -1787,6 +1790,92 @@ def city_service_page(lang, area, svc_slug):
 
 
 
+
+# ---- Double Duty TV section (/tv/, content in geo_tv.py; GEO loop) ----
+CS_AREAS = [a for a in AREAS if a["slug"] in G.CS_CITIES]
+TV_ANSWERS = [a for a in G.ANSWERS if "tv-mounting" in a["services"]]
+
+
+def tv_url(lang, slug=""):
+    return PREFIX[lang] + "/tv/" + (f"{slug}/" if slug else "")
+
+
+def moved_page(to):
+    return (f'<!DOCTYPE html><html><head><meta charset="utf-8"><title>{SITE["name"]}</title>'
+            f'<meta name="robots" content="noindex"><link rel="canonical" href="{SITE["domain"]}{to}">'
+            f'<meta http-equiv="refresh" content="0; url={to}"></head><body><a href="{to}">{SITE["domain"]}{to}</a></body></html>')
+
+
+def tv_hub(lang):
+    t, h = T[lang], G.TV_HUB[lang]
+    path, paths = tv_url(lang), {l: tv_url(l) for l in LANGS}
+    url = SITE["domain"] + path
+    rows = "".join(f"<tr><td>{escape(n)}</td><td>{escape(p)}</td></tr>" for n, p in h["prices"])
+    mounts = "".join(f"<li><strong>{escape(n)}</strong>. {escape(d)}</li>" for n, d in h["mounts"])
+    arts = link_list([(a[lang]["q"], tv_url(lang, a["slug"])) for a in G.TV_ARTICLES])
+    ans = link_list([(a[lang]["q"], answer_url(lang, a["slug"])) for a in TV_ANSWERS])
+    cities = link_list([(G.CS_T["tv-mounting"][lang]["h1"].format(c=a["city"]), cs_url(lang, a["slug"], "tv-mounting")) for a in CS_AREAS], cols=True)
+    svc = SVC_BY_SLUG["tv-mounting"]
+    ld = {"@context": "https://schema.org", "@type": "Service", "@id": url + "#service", "name": h["h1"], "description": h["lead"],
+          "serviceType": "TV mounting", "provider": {"@id": SITE["domain"] + "/#business"}, "inLanguage": lang,
+          "areaServed": [{"@type": "AdministrativeArea", "name": f"{c} County, FL"} for c, _ in COUNTIES],
+          "offers": {"@type": "Offer", "price": svc["price_from"], "priceCurrency": "USD"}}
+    html = head(t, h["title"], h["lead"][:155], path, paths, [ld])
+    html += f"""<main id="main">
+<section class="hero hero-text"><div class="wrap">
+  <h1>{escape(h['h1'])}</h1>
+  <p class="lead">{escape(h['lead'])}</p>
+  <div class="cta"><a class="btn btn-accent" href="#quote">{t['quote_btn']}{icon("right")}</a><a class="btn btn-light" href="{sms_href()}" data-ev="sms">{t['text_btn']}</a></div>
+  <p class="from"><a href="{svc_url(lang, 'tv-mounting')}">{escape(h['service_link'])}</a></p>
+</div></section>
+{sec(escape(h['price_h']), f'<table class="prices">{rows}</table>')}
+{sec(escape(h['mounts_h']), f'<ul class="ticks">{mounts}</ul>')}
+{sec(escape(h['brands_h']), f'<p>{escape(h["brands_p"])}</p>')}
+{sec(escape(h['proj_h']), f'<p>{escape(h["proj_p"])}</p>')}
+{sec(escape(h['big_h']), f'<p>{escape(h["big_p"])}</p>')}
+{sec(escape(h['articles_h']), arts)}
+{sec(escape(h['reviews_h']), f'<p>{escape(h["reviews_empty"])}</p>')}
+{form(t, None, svc[lang]['name'])}
+{sec(escape(h['answers_h']), ans)}
+{sec(escape(h['cities_h']), cities)}
+</main>
+"""
+    return html + footer(t)
+
+
+def tv_article(lang, a):
+    t, h, at, c = T[lang], G.TV_HUB[lang], G.ANSWER_T[lang], a[lang]
+    path, paths = tv_url(lang, a["slug"]), {l: tv_url(l, a["slug"]) for l in LANGS}
+    url = SITE["domain"] + path
+    steps = "".join(f"<li>{escape(x)}</li>" for x in c["steps"])
+    note = f'<p class="from">{escape(c["note"])}</p>' if c["note"] else ""
+    body = "".join(sec(escape(h2), f"<p>{escape(p)}</p>") for h2, p in c["sections"])
+    more = link_list([(o[lang]["q"], tv_url(lang, o["slug"])) for o in G.TV_ARTICLES if o is not a]
+                     + [(o[lang]["q"], answer_url(lang, o["slug"])) for o in TV_ANSWERS][:3])
+    art_ld = {"@context": "https://schema.org", "@type": "Article", "headline": c["q"], "inLanguage": lang, "url": url,
+              "dateModified": a["updated"], "datePublished": a["updated"],
+              "author": {"@id": SITE["domain"] + "/#business"}, "publisher": {"@id": SITE["domain"] + "/#business"}}
+    qa_ld = {"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": lang, "url": url,
+             "mainEntity": [{"@type": "Question", "name": c["q"], "acceptedAnswer": {"@type": "Answer", "text": c["a"]}}]}
+    html = head(t, f'{c["q"]} | {h["h1"]}', c["a"][:155], path, paths, [art_ld, qa_ld])
+    html += f"""<main id="main">
+<article>
+<section class="hero hero-text"><div class="wrap">
+  <a class="back" href="{tv_url(lang)}">{escape(h['h1'])}</a>
+  <h1>{escape(c['q'])}</h1>
+  <p class="lead">{escape(c['a'])}</p>
+  <p class="from">{escape(at['updated'])}: <time datetime="{a['updated']}">{a['updated']}</time> · {SITE['name']} · <a href="tel:{SITE['phone_e164']}">{SITE['phone_display']}</a></p>
+  <div class="cta"><a class="btn btn-accent" href="#quote">{t['quote_btn']}{icon("right")}</a><a class="btn btn-light" href="{sms_href()}" data-ev="sms">{t['text_btn']}</a></div>
+</div></section>
+{body}
+{sec(escape(at['steps']), f'<ol class="steps">{steps}</ol>{note}')}
+</article>
+{form(t, None, SVC_BY_SLUG['tv-mounting'][lang]['name'])}
+{sec(escape(at['more']), more)}
+</main>
+"""
+    return html + footer(t)
+
 def simple_page(lang, path, title, body, paths=None, index=False):
     t = T[lang]
     paths = paths or {l: path for l in LANGS}
@@ -1887,7 +1976,8 @@ def llms_txt():
         lines.append(f"- [{s['en']['name']}]({SITE['domain']}{svc_url('en', s['slug'])}): {s['en']['answer']}")
     lines += ["", "## Areas", ""] + [f"- [{a['city']}]({SITE['domain']}{area_url('en', a['slug'])}): {a['en']['lead']}" for a in AREAS]
     lines += ["", "## Answers", ""] + [f"- [{a['en']['q']}]({SITE['domain']}{answer_url('en', a['slug'])}): {a['en']['a']}" for a in G.ANSWERS]
-    lines += ["", "## City services", ""] + [f"- [{G.CS_T[sv]['en']['h1'].format(c=a['city'])}]({SITE['domain']}{cs_url('en', a['slug'], sv)})" for a in AREAS for sv in G.CITY_SERVICES]
+    lines += ["", "## City services", ""] + [f"- [{G.CS_T[sv]['en']['h1'].format(c=a['city'])}]({SITE['domain']}{cs_url('en', a['slug'], sv)})" for a in CS_AREAS for sv in G.CITY_SERVICES]
+    lines += ["", "## Double Duty TV", "", f"- [{G.TV_HUB['en']['h1']}]({SITE['domain']}{tv_url('en')}): {G.TV_HUB['en']['lead']}"] + [f"- [{a['en']['q']}]({SITE['domain']}{tv_url('en', a['slug'])})" for a in G.TV_ARTICLES]
     lines += ["", "## Reviews (verbatim, from our public profiles)", ""] + [f'- "{txt}" — {who}, {src}' for txt, who, src in REVIEWS]
     lines += ["", "## Profiles", ""] + [f"- {n}: {u}" for n, u in profiles()]
     lines += ["", "## Other languages", "", f"- [Русская версия]({SITE['domain']}/ru/)", f"- [Українська версія]({SITE['domain']}/uk/)", f"- [Versión en español]({SITE['domain']}/es/)"]
@@ -2006,7 +2096,13 @@ def main(out):
             write(out, answer_url(lang, a["slug"]), answer_page(lang, a)); urls.append(answer_url(lang, a["slug"]))
         for a in AREAS:
             for sv in G.CITY_SERVICES:
-                write(out, cs_url(lang, a["slug"], sv), city_service_page(lang, a, sv)); urls.append(cs_url(lang, a["slug"], sv))
+                if a in CS_AREAS:
+                    write(out, cs_url(lang, a["slug"], sv), city_service_page(lang, a, sv)); urls.append(cs_url(lang, a["slug"], sv))
+                else:  # merged into the city page: keep old links working, out of the index
+                    write(out, cs_url(lang, a["slug"], sv), moved_page(area_url(lang, a["slug"])))
+        write(out, tv_url(lang), tv_hub(lang)); urls.append(tv_url(lang))
+        for a in G.TV_ARTICLES:
+            write(out, tv_url(lang, a["slug"]), tv_article(lang, a)); urls.append(tv_url(lang, a["slug"]))
     for lang in LANGS:
         write(out, PREFIX[lang] + "/review/", review_page(lang))
     for f in ("styles.css", "app.js", "track.js", "v2.css", "v2.js", "film.css", "film.js", "film-service.css", "film-fraunces.woff2", "film-fraunces-OFL.txt", "coast.css", "coast.js", "favicon.svg", "og.png", "apple-touch-icon.png"):
@@ -2023,7 +2119,8 @@ def main(out):
     today = datetime.date.today().isoformat()
     groups = [{l: T[l]["home"] for l in LANGS}] + [{l: svc_url(l, sv["slug"]) for l in LANGS} for sv in SERVICES] + [{l: area_url(l, a["slug"]) for l in LANGS} for a in AREAS]
     groups += [{l: answer_url(l) for l in LANGS}] + [{l: answer_url(l, a["slug"]) for l in LANGS} for a in G.ANSWERS]
-    groups += [{l: cs_url(l, a["slug"], sv) for l in LANGS} for a in AREAS for sv in G.CITY_SERVICES]
+    groups += [{l: cs_url(l, a["slug"], sv) for l in LANGS} for a in CS_AREAS for sv in G.CITY_SERVICES]
+    groups += [{l: tv_url(l) for l in LANGS}] + [{l: tv_url(l, a["slug"]) for l in LANGS} for a in G.TV_ARTICLES]
     sm = ""
     for g in groups:
         alts = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{SITE["domain"]}{g[l]}"/>' for l in LANGS)
