@@ -45,7 +45,7 @@ SITE = {
     "lead_api": "/api/lead",   # served by the Worker in worker/
     # Scroll film of the DD-01 console on the home page. Frames live on the ddc-film Worker (film/), never in docs/.
     # "on": False builds the page without it, which is also the rollback. "version" is the package folder, e.g. "dd01-1a2b3c4d".
-    "film": {"on": True, "version": "dd01-35e2e4b4", "set": "home", "room": "stage", "screens": 7, "told": "4,5,7"},
+    "film": {"on": True, "version": "dd01-8b67bf56", "set": "home", "room": "stage", "cut": "home2", "screens": 7, "told": "4,5,7"},
     # The coast board, section "Where we work" on the home page. "on": False builds a plain list of the cities instead (the rollback).
     # "version" names the package of scroll frames on the ddc-shore Worker, e.g. "shore-1a2b3c4d" (never in docs/); empty means
     # there is none: the board stands still on its last picture and takes no scroll of its own.
