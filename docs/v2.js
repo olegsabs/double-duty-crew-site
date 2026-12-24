@@ -137,6 +137,16 @@ const locales = {
     "Відгуки клієнтів",
     "Opiniones de clientes"
   ],
+  "reviews.more": [
+    "Ещё 4 отзыва",
+    "Ще 4 відгуки",
+    "4 opiniones más"
+  ],
+  "reviews.fitness": [
+    "Сборка тренажёров",
+    "Складання тренажерів",
+    "Armado de equipos de gimnasio"
+  ],
   "services.title": [
     "Всё для квартиры",
     "Усе для квартири",
