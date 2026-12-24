@@ -157,3 +157,33 @@ test('guessing an invite writes nothing', async () => {
   for (let i = 0; i < 30; i++) assert.equal((await t.call('POST', '/open', { who: 'oleg', code: C('x') })).status, 403);
   assert.equal(JSON.stringify([...t.kv]), before);
 });
+
+test('a passkey logs in like a password, only its own partner, until sign out everywhere', async () => {
+  const t = setup(), K = 'a'.repeat(64), key = { id: K, auth: C('f'), wrapped: W('k') };
+  const oleg = await t.join('oleg', C('a'), C('p'));
+  await t.join('vova', C('b'), C('v'));
+  assert.equal((await t.call('POST', '/key', key)).status, 401);
+  assert.equal((await t.call('POST', '/key', { ...key, id: 'x' }, { cookie: oleg })).status, 400);
+  assert.equal((await t.call('POST', '/key', { ...key, who: 'vova' }, { cookie: oleg })).status, 200);
+  const r = await t.call('POST', '/login', { who: 'oleg', id: K, auth: C('f') });
+  assert.equal((await r.json()).wrapped, W('k'));
+  assert.equal((await t.call('POST', '/login', { who: 'vova', id: K, auth: C('f') })).status, 403);
+  assert.equal((await t.call('POST', '/login', { who: 'oleg', id: K, auth: C('p') })).status, 403);
+  assert.equal((await t.call('POST', '/login', { who: 'oleg', id: 'b'.repeat(64), auth: C('f') })).status, 403);
+  assert.equal((await t.call('POST', '/login', { who: 'oleg', auth: C('f') })).status, 403);
+  assert.ok(![...t.kv.values()].some((v) => v.includes(C('f'))), 'no secret in the store');
+  const cookie = r.headers.get('set-cookie').split(';')[0];
+  assert.equal((await t.call('GET', '/box', null, { cookie })).status, 200);
+  await t.call('POST', '/out', { all: true }, { cookie });
+  assert.equal((await t.call('POST', '/login', { who: 'oleg', id: K, auth: C('f') })).status, 403);
+  assert.equal((await t.call('POST', '/login', { who: 'oleg', auth: C('p') })).status, 200);
+});
+
+test('a new password forgets the passkeys, and only the newest six are kept', async () => {
+  const t = setup(), cookie = await t.join('oleg', C('a'), C('p'));
+  for (let i = 0; i < 8; i++) await t.call('POST', '/key', { id: String(i).repeat(64), auth: C('f'), wrapped: W('f') }, { cookie });
+  assert.equal((await t.call('POST', '/login', { who: 'oleg', id: '1'.repeat(64), auth: C('f') })).status, 403);
+  assert.equal((await t.call('POST', '/login', { who: 'oleg', id: '7'.repeat(64), auth: C('f') })).status, 200);
+  await t.join('oleg', C('c'), C('q'));
+  assert.equal((await t.call('POST', '/login', { who: 'oleg', id: '7'.repeat(64), auth: C('f') })).status, 403);
+});

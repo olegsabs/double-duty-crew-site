@@ -2153,6 +2153,8 @@ def main(out):
     shutil.copy(os.path.join(here, "static", "money.html"), os.path.join(out, "money", "index.html"))
     os.makedirs(os.path.join(out, "hq"))  # the partners' HQ behind passwords; worker/src/hq.js
     shutil.copy(os.path.join(here, "static", "hq.html"), os.path.join(out, "hq", "index.html"))
+    os.makedirs(os.path.join(out, "hq", "how"))  # how to put it on the phone's home screen
+    shutil.copy(os.path.join(here, "static", "hq-how.html"), os.path.join(out, "hq", "how", "index.html"))
     write(out, "/404.html", not_found())
     write(out, "/CNAME", "doubledutycrew.com\n")
     write(out, "/.nojekyll", "")

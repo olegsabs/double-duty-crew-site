@@ -6,7 +6,10 @@
 // GET  /api/hq/in     the machine: actions of the partners that wait, ?seen=<newest key it has>
 // POST /api/hq/open   {who, code}: an invite gives the wrapped data key, it is not used up yet
 // POST /api/hq/join   {who, code, auth, wrapped}: the partner sets his password, invite used up
-// POST /api/hq/login  {who, auth}
+// POST /api/hq/login  {who, auth}, or {who, id, auth} with a passkey (Face ID)
+// POST /api/hq/key    {id, auth, wrapped}: this partner's new passkey (session). The phone makes a
+//                     secret that only this passkey can repeat (WebAuthn PRF); it is used here just
+//                     like a password: a hash of one half to log in, the other half wraps the key
 // GET  /api/hq/box    the sealed snapshot (session)
 // POST /api/hq/act    {id, data}: one sealed action (session). `who` is taken from the session,
 //                     never from the body: one partner cannot vote for the other.
@@ -17,6 +20,8 @@ const WRAPPED = /^[A-Za-z0-9_-]{80}$/;        // 12 nonce + 32 key + 16 tag
 const BOX = /^[A-Za-z0-9_-]{40,}$/;
 const ACT = /^[A-Za-z0-9_-]{16,40}$/;
 const INKEY = /^hq:in:\d{13}-(oleg|vova)-[A-Za-z0-9_-]{16,40}$/;
+const PASSKEY = /^[0-9a-f]{64}$/;             // sha-256 of the passkey's id
+const MAX_KEYS = 6;
 const NEWEST = 'hq:newest';
 const MAX_BOX = 1_000_000;
 const MAX_ACT = 12_000;
@@ -164,6 +169,15 @@ export async function handleHq(request, env, now = Date.now()) {
     await hint(env, tally, String(n + 1), { expirationTtl: 2 * DAY });
     return reply(200, { ok: true });
   }
+  if (path === '/api/hq/key') {
+    const s = await session(request, env);
+    if (!s) return no(401, 'login');
+    if (!PASSKEY.test(b.id) || !CODE.test(b.auth) || !WRAPPED.test(b.wrapped)) return no(400, 'key');
+    const keys = (await load(env, 'hq:keys:' + s.who) || []).filter((k) => k.id !== b.id);
+    keys.push({ id: b.id, hash: await sha(b.auth), wrapped: b.wrapped });
+    await env.LEADS.put('hq:keys:' + s.who, JSON.stringify(keys.slice(-MAX_KEYS)));
+    return reply(200, { ok: true });
+  }
   if (path === '/api/hq/out') {
     const s = await session(request, env);
     if (!s) return no(401, 'login');
@@ -171,12 +185,18 @@ export async function handleHq(request, env, now = Date.now()) {
       const user = await load(env, 'hq:user:' + s.who);
       await env.LEADS.put('hq:user:' + s.who, JSON.stringify({ ...user, gen: random() }));
     }
+    if (b.all === true) await env.LEADS.delete('hq:keys:' + s.who);  // a stolen phone's passkey too
     await env.LEADS.delete(s.key);
     return reply(200, { ok: true }, { 'set-cookie': cookie('', 0) });
   }
   if (!WHO.test(b.who)) return no(400, 'who');
   if (path === '/api/hq/login') {
-    if (!CODE.test(b.auth)) return no(400, 'auth');
+    if (!CODE.test(b.auth) || (b.id !== undefined && !PASSKEY.test(b.id))) return no(400, 'auth');
+    if (b.id) return guarded(request, env, b.who, now, async () => {  // 32 random bytes: not guessable
+      const k = (await load(env, 'hq:keys:' + b.who) || []).find((x) => x.id === b.id);
+      const user = await load(env, 'hq:user:' + b.who);
+      return k && user && k.hash === await sha(b.auth) ? start(env, b.who, user.gen, k.wrapped) : null;
+    }, false);
     return guarded(request, env, b.who, now, async () => {
       const user = await load(env, 'hq:user:' + b.who);
       return user && user.hash === await sha(b.auth) ? start(env, b.who, user.gen, user.wrapped) : null;
@@ -192,6 +212,7 @@ export async function handleHq(request, env, now = Date.now()) {
       if (!join) return reply(200, { ok: true, wrapped: invite.wrapped });
       const gen = random();  // a new password ends the old sessions: a lost phone is out
       await env.LEADS.put('hq:user:' + b.who, JSON.stringify({ hash: await sha(b.auth), wrapped: b.wrapped, gen }));
+      await env.LEADS.delete('hq:keys:' + b.who);
       await env.LEADS.delete('hq:invite:' + b.who);
       return start(env, b.who, gen, b.wrapped);
     }, false);

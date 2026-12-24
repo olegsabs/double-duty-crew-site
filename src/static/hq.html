@@ -46,7 +46,7 @@ nav [aria-current=page]{color:var(--teal);font-weight:700;background:var(--sand)
 label{display:block;margin:12px 0 0;font-size:15px;color:var(--muted)}
 input,select,textarea{display:block;width:100%;margin-top:4px;padding:10px 12px;min-height:46px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}textarea{min-height:84px;resize:vertical}
 dialog{border:0;border-radius:18px;padding:18px;width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:var(--sand);color:var(--ink)}dialog::backdrop{background:#14201f99}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.err{color:var(--coral);min-height:24px;margin:10px 0 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.err{color:var(--coral);min-height:24px;margin:10px 0 14px}
 #door{max-width:420px;margin:8vh auto 0}
 </style>
 </head>
@@ -64,7 +64,7 @@ dialog{border:0;border-radius:18px;padding:18px;width:min(560px,calc(100vw - 24p
 const T = {
 ru: { hq: "Double Duty HQ", oleg: "Олег", vova: "Вова", both: "Оба", claude: "Claude", you: "Ты",
  load: "Открываю штаб…", net: "Нет связи. Показываю последнее, что загрузилось. Твои нажатия не пропадут.", upd: "Обновлено {t}", stale: "Штаб молчит с {t}. Данные могли устареть.", empty: "Штаб ещё не прислал данные. Загляни через пару минут.", sending: "Отправляю: {n}",
- who: "Кто ты?", pass: "Пароль", enter: "Войти", make: "Придумай пароль, {n}", makep: "Не короче 8 знаков. Его знаешь только ты: восстановить его нельзя, можно только получить новую ссылку.", again: "Ещё раз", save: "Сохранить и войти", short: "Пароль короче 8 знаков", differ: "Пароли не совпали", wrong: "Не подошло. Проверь пароль. Если забыл, попроси новую ссылку.", used: "Пароль уже придуман? Введи его. Если ещё нет, ссылка устарела или не успела дойти: подожди минуту и открой её снова.", knock: "Открыть ссылку снова", wait: "Слишком много попыток. Подожди 15 минут.", offline: "Нет связи. Попробуй ещё раз.", out: "Выйти", outall: "Выйти на всех телефонах", account: "Твой вход", close: "Закрыть",
+ who: "Кто ты?", pass: "Пароль", enter: "Войти", make: "Придумай пароль, {n}", makep: "Не короче 8 знаков. Его знаешь только ты: восстановить его нельзя, можно только получить новую ссылку.", again: "Ещё раз", save: "Сохранить и войти", short: "Пароль короче 8 знаков", differ: "Пароли не совпали", wrong: "Не подошло. Проверь пароль. Если забыл, попроси новую ссылку.", used: "Пароль уже придуман? Введи его. Если ещё нет, ссылка устарела или не успела дойти: подожди минуту и открой её снова.", knock: "Открыть ссылку снова", wait: "Слишком много попыток. Подожди 15 минут.", offline: "Нет связи. Попробуй ещё раз.", face: "Войти по {f}", faceoff: "Не вышло. Введи пароль, потом включи вход по {f} заново.", faceask: "Входить по {f}?", facehelp: "Один раз подтвердишь, и пароль больше не понадобится. Он останется запасным.", faceon: "Включить {f}", facelater: "Не сейчас", facedone: "Готово, дальше вход по {f}.", faceno: "Этот телефон или браузер так не умеет. Пароль работает как раньше.", facepass: "Чтобы включить {f}, введи пароль ещё раз", facehere: "Вход по Face ID здесь не работает. Открой doubledutycrew.com/hq в Chrome или Safari, там он есть.", bio: "отпечатку или лицу", out: "Выйти", outall: "Выйти на всех телефонах", account: "Твой вход", close: "Закрыть",
  t_tasks: "Задачи", t_dec: "Решения", t_money: "Деньги", t_work: "Claude",
  add: "Новая задача", all: "Все", mine: "Мои", nothing: "Пусто", s_doing: "В работе", s_open: "Ждут", s_done: "Сделано за две недели",
  what: "Что сделать", why: "Зачем", lead: "Кто ведёт", due: "Срок", nodue: "без срока", late: "просрочено, было {d}", till: "до {d}", cost: "Стоимость, $", costh: "Пусто, если цена не известна. 0, если бесплатно.", per: "Как платим", once: "один раз", month: "в месяц", year: "в год", unknown: "цена не известна", free0: "бесплатно",
@@ -76,7 +76,7 @@ ru: { hq: "Double Duty HQ", oleg: "Олег", vova: "Вова", both: "Оба", 
  r: { gone: "Этого уже нет", changed: "Пока ты отвечал, сумма или текст изменились. Посмотри и ответь ещё раз.", closed: "Решение уже закрыто", price: "Без цены решить нельзя", two: "Нужно «да» от обоих", more: "Это больше, чем вы решили. Сначала измените сумму.", sum: "Сумма не читается", date: "Дата не читается", number: "Звонок без номера не ставлю. Добавь номер в текст задачи.", empty: "Не хватает текста", author: "Убрать может только тот, кто предложил", unknown: "Страница устарела, обнови её" }, not: "Не записал: {w}", ok: "Понял" },
 uk: { hq: "Double Duty HQ", oleg: "Олег", vova: "Вова", both: "Обидва", claude: "Claude", you: "Ти",
  load: "Відкриваю штаб…", net: "Немає зв'язку. Показую останнє, що завантажилося. Твої натискання не зникнуть.", upd: "Оновлено {t}", stale: "Штаб мовчить з {t}. Дані могли застаріти.", empty: "Штаб ще не надіслав дані. Зазирни за кілька хвилин.", sending: "Надсилаю: {n}",
- who: "Хто ти?", pass: "Пароль", enter: "Увійти", make: "Придумай пароль, {n}", makep: "Не коротше 8 знаків. Його знаєш тільки ти: відновити його не можна, можна лише отримати нове посилання.", again: "Ще раз", save: "Зберегти й увійти", short: "Пароль коротший за 8 знаків", differ: "Паролі не збіглися", wrong: "Не підійшло. Перевір пароль. Якщо забув, попроси нове посилання.", used: "Пароль уже придумано? Введи його. Якщо ще ні, посилання застаріло або не встигло дійти: зачекай хвилину і відкрий його знову.", knock: "Відкрити посилання знову", wait: "Забагато спроб. Зачекай 15 хвилин.", offline: "Немає зв'язку. Спробуй ще раз.", out: "Вийти", outall: "Вийти на всіх телефонах", account: "Твій вхід", close: "Закрити",
+ who: "Хто ти?", pass: "Пароль", enter: "Увійти", make: "Придумай пароль, {n}", makep: "Не коротше 8 знаків. Його знаєш тільки ти: відновити його не можна, можна лише отримати нове посилання.", again: "Ще раз", save: "Зберегти й увійти", short: "Пароль коротший за 8 знаків", differ: "Паролі не збіглися", wrong: "Не підійшло. Перевір пароль. Якщо забув, попроси нове посилання.", used: "Пароль уже придумано? Введи його. Якщо ще ні, посилання застаріло або не встигло дійти: зачекай хвилину і відкрий його знову.", knock: "Відкрити посилання знову", wait: "Забагато спроб. Зачекай 15 хвилин.", offline: "Немає зв'язку. Спробуй ще раз.", face: "Увійти через {f}", faceoff: "Не вийшло. Введи пароль, потім увімкни вхід через {f} знову.", faceask: "Входити через {f}?", facehelp: "Один раз підтвердиш, і пароль більше не знадобиться. Він лишиться запасним.", faceon: "Увімкнути {f}", facelater: "Не зараз", facedone: "Готово, далі вхід через {f}.", faceno: "Цей телефон або браузер так не вміє. Пароль працює як раніше.", facepass: "Щоб увімкнути {f}, введи пароль ще раз", facehere: "Вхід через Face ID тут не працює. Відкрий doubledutycrew.com/hq у Chrome або Safari, там він є.", bio: "відбиток або обличчя", out: "Вийти", outall: "Вийти на всіх телефонах", account: "Твій вхід", close: "Закрити",
  t_tasks: "Задачі", t_dec: "Рішення", t_money: "Гроші", t_work: "Claude",
  add: "Нова задача", all: "Усі", mine: "Мої", nothing: "Порожньо", s_doing: "У роботі", s_open: "Чекають", s_done: "Зроблено за два тижні",
  what: "Що зробити", why: "Навіщо", lead: "Хто веде", due: "Термін", nodue: "без терміну", late: "прострочено, було {d}", till: "до {d}", cost: "Вартість, $", costh: "Порожньо, якщо ціна не відома. 0, якщо безкоштовно.", per: "Як платимо", once: "один раз", month: "на місяць", year: "на рік", unknown: "ціна не відома", free0: "безкоштовно",
@@ -134,6 +134,58 @@ async function call(method, path, body) {
 
 // ---- the door -------------------------------------------------------------------------------
 function field(label, tag = "input", props = {}) { const i = el(tag); Object.assign(i, props); return [el("label", "", label, i), i]; }
+// Face ID: a passkey of this site. With each unlock it repeats one secret (WebAuthn PRF) that no one
+// else can get, and the secret stands in for the password: one half logs in, one unwraps the key.
+const ios = /iPhone|iPad/.test(navigator.userAgent), mac = /Macintosh/.test(navigator.userAgent);
+const bio = () => ios ? "Face ID" : mac ? "Touch ID" : t("bio");
+const SALT = { prf: { eval: { first: enc.encode("ddc-hq|face|1") } } };
+let face = false, spare = null;  // spare: the data key's bytes, only until Face ID is on or refused
+const faceReady = (async () => { try { face = !!navigator.credentials && await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable(); } catch (e) {} })();
+const nonce = () => crypto.getRandomValues(new Uint8Array(32));
+const secretOf = (c) => { const x = c.getClientExtensionResults().prf; return x && x.results && x.results.first ? b64(x.results.first) : null; };
+const idOf = async (c) => [...new Uint8Array(await crypto.subtle.digest("SHA-256", c.rawId))].map((x) => x.toString(16).padStart(2, "0")).join("");
+const unlock = (id) => navigator.credentials.get({ publicKey: { challenge: nonce(), userVerification: "required", allowCredentials: id ? [{ type: "public-key", id }] : [], extensions: SALT } });
+async function faceOn() {
+  const c = await navigator.credentials.create({ publicKey: { challenge: nonce(), rp: { name: "Double Duty HQ" }, user: { id: enc.encode(who), name: t(who), displayName: t(who) }, pubKeyCredParams: [{ type: "public-key", alg: -7 }, { type: "public-key", alg: -257 }], authenticatorSelection: { residentKey: "required", userVerification: "required" }, extensions: SALT } });
+  const secret = secretOf(c) || secretOf(await unlock(c.rawId));
+  if (!secret) throw "faceno";
+  const r = await call("POST", "/key", { id: await idOf(c), auth: b64(await part(secret, "auth")), wrapped: await seal(await aes(await part(secret, "wrap"), ["encrypt"]), spare) });
+  if (!r.ok) throw "offline";
+  store.set("face", who); spare = null;
+}
+async function faceIn() {
+  const c = await unlock(), secret = secretOf(c), w = dec.decode(c.response.userHandle || new Uint8Array());
+  if (!secret || !["oleg", "vova"].includes(w)) throw 403;
+  const r = await call("POST", "/login", { who: w, id: await idOf(c), auth: b64(await part(secret, "auth")) });
+  if (!r.ok) throw r.status;
+  invited.length = 0; store.set("face", w);
+  await inside(w, await open(await aes(await part(secret, "wrap"), ["decrypt"]), r.wrapped));
+}
+function faceAsk() {
+  const d = $("dlg"), err = el("p", "err"); err.setAttribute("role", "alert");
+  const go = btn(t("faceon", { f: bio() }), async () => {
+    go.disabled = true; err.textContent = "";
+    try { await faceOn(); d.replaceChildren(el("p", "", t("facedone", { f: bio() })), el("div", "acts", btn(t("ok"), () => d.close(), "main"))); }
+    catch (e) { err.textContent = t(typeof e === "string" ? e : "faceno"); go.disabled = false; }
+  }, "main");
+  d.replaceChildren(el("h2", "", t("faceask", { f: bio() })), el("p", "muted", t("facehelp")), err, el("div", "acts", go, btn(t("facelater"), () => { spare = null; store.set("face", "later"); d.close(); }, "quiet")));
+  if (!d.open) d.showModal();
+}
+// signed in already: the key in the browser cannot be read out, so the password opens it once more
+function facePass() {
+  const d = $("dlg"), form = el("form"), err = el("p", "err"), [l, p] = field(t("pass"), "input", { type: "password", autocomplete: "current-password" }), go = el("button", "main", t("send"));
+  form.noValidate = true; err.setAttribute("role", "alert"); form.append(el("h2", "", t("facepass", { f: bio() })), l, err, el("div", "acts", go, btn(t("close"), () => d.close(), "quiet")));
+  form.onsubmit = async (e) => {
+    e.preventDefault(); go.disabled = true; err.textContent = "";
+    try {
+      const s = await stretch(who, p.value), r = await call("POST", "/login", { who, auth: s.auth });
+      if (!r.ok) throw r.status;
+      spare = await open(await aes(s.wrap, ["decrypt"]), r.wrapped); faceAsk();
+    } catch (e2) { err.textContent = t(e2 === 429 ? "wait" : e2 === 403 ? "wrong" : "offline"); go.disabled = false; }
+  };
+  d.replaceChildren(form);
+}
+function offer(bytes) { if (face && !store.get("face")) { spare = bytes; faceAsk(); } }
 async function inside(w, bytes) {
   key = await aes(bytes, ["encrypt", "decrypt"]); who = w; entered = Date.now();
   try { await base((s) => s.put({ who: w, key }, "me")); } catch (e) {}
@@ -170,7 +222,7 @@ function door(message = "") {
         const bytes = await open(await aes(await part(code, "wrap"), ["decrypt"]), got.wrapped), s = await stretch(w0, p1.value);
         const r = await call("POST", "/join", { who: w0, code: auth, auth: s.auth, wrapped: await seal(await aes(s.wrap, ["encrypt"]), bytes) });
         if (!r.ok) throw r.status;
-        fresh = false; invited.length = 0; await inside(w0, bytes);
+        fresh = false; invited.length = 0; await inside(w0, bytes); offer(bytes);
       } catch (e2) { err.textContent = t(e2 === 429 ? "wait" : "offline"); go.disabled = false; if (e2 === 403) { fresh = false; door(t("used")); } }
     };
   } else {
@@ -178,6 +230,13 @@ function door(message = "") {
     const [l1, sel] = field(t("who"), "select"), [l2, p] = field(t("pass"), "input", { type: "password", autocomplete: "current-password" }), go = el("button", "main", t("enter"));
     for (const x of ["oleg", "vova"]) { const o = el("option", "", t(x)); o.value = x; sel.append(o); } sel.value = w;
     form.append(el("h2", "", t("hq")), l1, l2, err, go);
+    if (face) {
+      const f = btn(t("face", { f: bio() }), async () => {
+        f.disabled = true; err.textContent = "";
+        try { await faceIn(); } catch (e2) { if (e2 === 403) store.set("face", null); err.textContent = t(e2 === 429 ? "wait" : e2 instanceof TypeError || e2 >= 500 ? "offline" : "faceoff", { f: bio() }); f.disabled = false; }
+      }, store.get("face") === "oleg" || store.get("face") === "vova" ? "main" : "");
+      f.style.width = "100%"; form.firstChild.after(f);
+    } else if (ios) form.append(el("p", "muted small", t("facehere")));
     if (code) form.append(btn(t("knock"), async () => door(await knock()), "quiet"));
     form.onsubmit = async (e) => {
       e.preventDefault(); if (!p.value) return p.focus();
@@ -186,7 +245,8 @@ function door(message = "") {
         const s = await stretch(sel.value, p.value), r = await call("POST", "/login", { who: sel.value, auth: s.auth });
         if (!r.ok) throw r.status;
         invited.length = 0;
-        await inside(sel.value, await open(await aes(s.wrap, ["decrypt"]), r.wrapped));
+        const bytes = await open(await aes(s.wrap, ["decrypt"]), r.wrapped);
+        await inside(sel.value, bytes); offer(bytes);
       } catch (e2) { err.textContent = t(e2 === 429 ? "wait" : e2 === 403 ? "wrong" : "offline"); go.disabled = false; }
     };
   }
@@ -194,9 +254,10 @@ function door(message = "") {
 }
 async function leave(all) {
   try { await call("POST", "/out", { all }); } catch (e) {}
+  if (all) store.set("face", null);
   await forget(); door();
 }
-async function forget() { key = data = who = null; box = ""; queue = []; try { await base((s) => s.delete("me")); } catch (e) {} }
+async function forget() { spare = null; key = data = who = null; box = ""; queue = []; try { await base((s) => s.delete("me")); } catch (e) {} }
 
 // ---- taps: kept sealed on the phone until HQ says they are written ---------------------------
 const keep = () => store.set("queue-" + who, queue.length ? JSON.stringify(queue.map(({ id, data, sent }) => ({ id, data, sent }))) : null);
@@ -382,12 +443,12 @@ let timer = 0;
 function soon() { clearTimeout(timer); timer = setTimeout(async () => { if (!document.hidden && key) { await push(); await load(); } soon(); }, queue.length ? 15000 : 60000); }
 document.addEventListener("visibilitychange", () => { if (!document.hidden && key) { push(); load(); } });
 $("lang").onclick = (e) => { const l = e.target.dataset.l; if (!l) return; lang = l; store.set("lang", l); key ? draw() : door(); };
-$("me").onclick = () => { const d = $("dlg"); d.replaceChildren(el("h2", "", t("account") + ": " + t(who)), el("div", "acts", btn(t("out"), () => { d.close(); leave(false); }), btn(t("outall"), () => { d.close(); leave(true); }), btn(t("close"), () => d.close(), "quiet"))); d.showModal(); };
+$("me").onclick = () => { const d = $("dlg"); d.replaceChildren(el("h2", "", t("account") + ": " + t(who)), el("div", "acts", face && store.get("face") !== who ? btn(t("faceon", { f: bio() }), facePass, "main") : null, btn(t("out"), () => { d.close(); leave(false); }), btn(t("outall"), () => { d.close(); leave(true); }), btn(t("close"), () => d.close(), "quiet"))); d.showModal(); };
 addEventListener("hashchange", () => { if (location.hash.length > 1) location.reload(); });  // the link opened over this page
 (async () => {
   let me = null; try { me = await base((s) => s.get("me")); } catch (e) {}
   if (!T.ru[invited[0]]) invited.length = 0;
-  head(); status();
+  head(); status(); await faceReady;
   const why = await knock();
   if (fresh || !me) return door(why);
   invited.length = 0;
