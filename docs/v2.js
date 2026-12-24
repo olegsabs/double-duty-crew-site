@@ -5,6 +5,20 @@ const $ = (selector, root=document) => root.querySelector(selector);
 const all = (selector, root=document) => [...root.querySelectorAll(selector)];
 const form = $('#qform');
 const motionOff = matchMedia('(prefers-reduced-motion: reduce)');
+// A link that arrives with #section: pictures and the film give the page its full length after the browser has
+// already jumped, so the jump lands short. Go there again once the page has settled, unless the visitor has moved.
+if (location.hash.length > 1) {
+  let moved = false;
+  const stopIt = () => { moved = true; };
+  for (const ev of ['wheel', 'touchstart', 'keydown', 'pointerdown']) addEventListener(ev, stopIt, { once: true, passive: true });
+  const again = () => {
+    if (moved) return;
+    let target = null;
+    try { target = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch { /* not an id */ }
+    if (target && Math.abs(target.getBoundingClientRect().top) > 80) target.scrollIntoView();
+  };
+  addEventListener('load', () => { again(); setTimeout(again, 700); setTimeout(again, 1800); });
+}
 const english = new Map();
 for (const node of all('[data-i18n]')) english.set(node.dataset.i18n, node.textContent);
 const locales = {
