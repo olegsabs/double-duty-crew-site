@@ -983,6 +983,7 @@ var a=t.querySelector(".v2-film-ask");if(a)a.addEventListener("click",function()
 
 FILM_HOME = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "film_home.json"), encoding="utf-8"))
 assert all(FILM_HOME[l]["cards"].count('href="#plan" data-ev="film_cta"') == 1 for l in ("en", "ru", "uk", "es"))
+assert not any('data-count-steps="0' in FILM_HOME[l]["cards"] for l in ("en", "ru", "uk", "es"))      # a card never says "0 turns": it counts from the first quarter
 
 
 def film_block(lang):
