@@ -1936,6 +1936,56 @@ def oauth_callback_page():
     )
 
 
+CHECK_AVIF = "AAAAIGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZk1BMUIAAADrbWV0YQAAAAAAAAAhaGRscgAAAAAAAAAAcGljdAAAAAAAAAAAAAAAAAAAAAAOcGl0bQAAAAAAAQAAAB5pbG9jAAAAAEQAAAEAAQAAAAEAAAETAAAAJQAAAChpaW5mAAAAAAABAAAAGmluZmUCAAAAAAEAAGF2MDFDb2xvcgAAAABqaXBycAAAAEtpcGNvAAAAFGlzcGUAAAAAAAAACAAAAAgAAAAQcGl4aQAAAAADCAgIAAAADGF2MUOBAAwAAAAAE2NvbHJuY2x4AAEADQAGgAAAABdpcG1hAAAAAAAAAAEAAQQBAoMEAAAALW1kYXQSAAoIGAi/aICGg0IyFxrHh4XhzDDDAoAAAJA1jjwuU+uH4Mqw"
+
+
+def check_page():
+    """/check/: what this device answers to every question the home page's two animations ask before they play.
+    For the owners, to find out why a phone shows stills. Sends nothing anywhere; noindex; no tags."""
+    base = f'/film/{SITE["film"]["version"]}/{SITE["film"]["set"]}/{SITE["film"]["room"]}/'
+    return (
+        '<!doctype html><html lang="ru"><head><meta charset="utf-8">'
+        '<meta name="robots" content="noindex, nofollow, noarchive">'
+        '<meta name="viewport" content="width=device-width, initial-scale=1">'
+        '<title>Проверка анимаций | Double Duty Crew</title>'
+        '<style>html{background:#14201f;color:#f6f2ea;font:16px/1.45 system-ui,-apple-system,sans-serif}'
+        'body{margin:0;padding:20px 18px 40px}h1{font-size:20px;margin:0 0 4px}p{margin:0 0 14px;color:#b9c4c0}'
+        'li{list-style:none;padding:9px 0;border-bottom:1px solid #2c3a38;display:flex;gap:10px;justify-content:space-between}'
+        'ul{margin:0;padding:0}b{font-weight:600;text-align:right}.bad b{color:#ff8a70}.ok b{color:#9fe0b0}'
+        '#sum{margin-top:16px;font-size:18px;color:#f6f2ea}</style></head><body>'
+        '<h1>Проверка анимаций</h1><p>Сделай скриншот этого экрана, когда внизу появится итог.</p>'
+        '<ul id="rows"></ul><p id="sum">Проверяю…</p>'
+        '<script>(async function(){var rows=document.getElementById("rows"),bad=[];'
+        'function row(name,val,ok){var li=document.createElement("li");if(ok!==null)li.className=ok?"ok":"bad";'
+        'var s=document.createElement("span");s.textContent=name;var b=document.createElement("b");b.textContent=val;li.append(s,b);rows.append(li);'
+        'if(ok===false)bad.push(name)}'
+        'var ua=navigator.userAgent,m=ua.match(/OS (\\d+[_\\d]*) like Mac/)||ua.match(/Version\\/([\\d.]+)/);'
+        'row("Система",(m?m[1].replace(/_/g,"."):"?")+(/CriOS|FxiOS|EdgiOS/.test(ua)?" (не Safari)":/Telegram|FBAN|Instagram|GSA/.test(ua)?" (встроенный браузер)":""),null);'
+        'row("Экран",innerWidth+"×"+innerHeight+" @"+devicePixelRatio,null);'
+        'var rm=matchMedia("(prefers-reduced-motion: reduce)").matches;row("«Уменьшение движения»",rm?"ВКЛЮЧЕНО":"выключено",!rm);'
+        'var c=navigator.connection||{};var slow=!!c.saveData||/2g|3g/.test(c.effectiveType||"");'
+        'row("Экономия трафика",c.saveData?"включена":(c.effectiveType||"не сообщает"),!slow);'
+        'var mem=navigator.deviceMemory,cpu=navigator.hardwareConcurrency;row("Память / ядра",(mem||"?")+" / "+(cpu||"?"),!((mem&&mem<=2)||(cpu&&cpu<=2)));'
+        'function gl(strict){try{return !!document.createElement("canvas").getContext("webgl2",{failIfMajorPerformanceCaveat:strict})}catch(e){return false}}'
+        'var g1=gl(true),g2=gl(false);row("3D-графика (WebGL2)",g1?"есть":g2?"только медленная":"НЕТ",g1);'
+        'row("Распаковка (DecompressionStream)","DecompressionStream" in window?"есть":"НЕТ","DecompressionStream" in window);'
+        'row("WebAssembly",typeof WebAssembly==="object"?"есть":"нет (похоже на режим блокировки)",typeof WebAssembly==="object");'
+        'function img(src){return new Promise(function(ok){var i=new Image();i.onload=function(){ok(i.naturalWidth>0)};i.onerror=function(){ok(false)};i.src=src})}'
+        'var av=await img("data:image/avif;base64,' + CHECK_AVIF + '");row("Картинки AVIF",av?"открываются":"НЕ открываются",av);'
+        'var fps=await new Promise(function(ok){var n=0,t0=performance.now();function f(t){n++;if(t-t0<1000)requestAnimationFrame(f);else ok(Math.round(n*1000/(t-t0)))}requestAnimationFrame(f)});'
+        'row("Кадров в секунду",String(fps),fps>=45?true:fps>=24?null:false);if(fps<45&&fps>=24)rows.lastChild.lastChild.textContent=fps+" (похоже на режим энергосбережения)";'
+        'var base="' + base + '",webp=false,mbit=0,st="";'
+        'try{var t0=performance.now(),r=await fetch(base+"sp0.webp?x="+Date.now(),{cache:"no-store"});st=r.status;var bl=await r.blob();'
+        'mbit=bl.size*8/1e6/((performance.now()-t0)/1000);'
+        'try{if(typeof createImageBitmap==="function"){var bm=await createImageBitmap(bl);webp=bm.width>0}else webp=await img(URL.createObjectURL(bl))}catch(e){webp=await img(URL.createObjectURL(bl))}}catch(e){st="ошибка: "+e.message}'
+        'row("Кадры фильма с сервера",st===200?"приходят":"НЕ приходят ("+st+")",st===200);'
+        'row("Кадры фильма открываются",webp?"да":"НЕТ",webp);'
+        'row("Скорость на кадрах",mbit?mbit.toFixed(1)+" Мбит/с":"?",mbit>=4);'
+        'document.getElementById("sum").textContent=bad.length?"Мешает: "+bad.join("; "):"Помех не найдено: анимации должны играть."})()</script>'
+        '</body></html>\n'
+    )
+
+
 def main(out):
     here = os.path.dirname(os.path.abspath(__file__))
     if os.path.exists(out):
@@ -1983,6 +2033,7 @@ def main(out):
     write(out, "/sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">{sm}</urlset>\n')
     for u in OAUTH_CALLBACKS:
         write(out, u, oauth_callback_page())
+    write(out, "/check/", check_page())
     write(out, "/privacy/", privacy_page())
     write(out, "/terms/", terms_page())
     for f in sorted(os.listdir(os.path.join(here, "verify"))):  # search-engine ownership files, served from the site root
