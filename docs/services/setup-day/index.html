@@ -65,6 +65,29 @@
   </figure>
   </div>
 </div></section>
+<link rel="stylesheet" href="/film.css?v=0644ca94">
+<link rel="stylesheet" href="/film-service.css?v=0644ca94">
+<script>(function(h){var c=navigator.connection||{},t="deviceMemory" in navigator;var s=c.saveData||/2g$/.test(c.effectiveType||"")||(t&&(navigator.deviceMemory<=2||navigator.hardwareConcurrency<=2));h.classList.add(matchMedia("(prefers-reduced-motion: reduce)").matches?"film-calm":s?"film-ask":"film-on")})(document.documentElement)</script>
+<section class="v2-film-track" id="film" data-film="/film/dd01-56ec106a/home/" data-room="stage" data-told="4,6,7" style="--screens:8" aria-label="Film: Setup Day: your home in one day">
+  <div class="v2-film-stage">
+  <a class="v2-film-skip v2-film-skip-shown" href="#calc" data-ev="film_skip">Skip the film</a>
+    <div class="v2-film-load"></div>
+    <div class="v2-film-pic">
+      <picture class="v2-film-poster"><source media="(orientation: portrait)" srcset="/film/dd01-56ec106a/home/stage/poster-s.webp"><img src="/film/dd01-56ec106a/home/stage/poster-w.webp" alt="" loading="lazy" decoding="async"></picture>
+      <canvas width="1280" height="720" role="img" aria-label="Film: Setup Day: your home in one day"></canvas>
+      <div class="v2-film-melt top"></div><div class="v2-film-melt bottom"></div>
+    </div>
+    <picture class="v2-film-done"><source media="(orientation: portrait)" srcset="/film/dd01-56ec106a/home/stage/done-s.webp"><img src="/film/dd01-56ec106a/home/stage/done-w.webp" alt="Your home. Ready to live in." loading="lazy" decoding="async"></picture>
+    <ol class="v2-film-beats"><li data-card="care" data-motion="rise" data-side="left" data-veil><h2 class="v2-film-big">First, we protect the floor.</h2></li><li data-card="living" data-motion="rise" data-side="left" data-veil><h2 class="v2-film-big"><span class="v2-film-row">Built.</span> <span class="v2-film-row">Hung.</span> <span class="v2-film-row">Leveled.</span></h2></li><li data-card="bed" data-motion="rise" data-side="left" data-veil><h2 class="v2-film-big">Tight where you&#x27;ll never look.</h2></li><li data-card="dining" data-motion="rise" data-side="left" data-veil><h2 class="v2-film-big"><span class="v2-film-whole">2 of us.</span> <span class="v2-film-whole">Start to finish.</span></h2></li><li data-card="numbers" data-motion="rise" data-side="left" data-veil><h2 class="v2-film-big"><span class="v2-film-row">3 rooms.</span> <span class="v2-film-row">1 day.</span> <span class="v2-film-row">0 boxes left.</span></h2><p class="v2-film-small">What fits, we confirm first.</p></li><li data-card="price" data-motion="rise" data-side="left" data-veil><h2 class="v2-film-big"><span class="v2-film-whole">One day.</span> <span class="v2-film-whole">One price.</span></h2><p class="v2-film-small">Half day $790. Full day $1,490.</p></li><li data-card="done" data-motion="rise" data-side="left" data-veil><h2 class="v2-film-big"><span class="v2-film-whole">Your home.</span> <span class="v2-film-whole">Ready to live in.</span></h2><p><a class="btn btn-accent v2-film-cta" href="#calc" data-ev="film_cta">Plan my Setup Day</a></p></li></ol>
+    <button class="v2-film-ask" type="button">Show the film</button>
+  </div>
+</section>
+<script>(function(){var t=document.getElementById("film"),h=document.documentElement,done=false;if(!t)return;
+function go(){if(done)return;done=true;var s=document.createElement("script");s.src="/film.js?v=0644ca94";s.onload=function(){window.ddcHomeFilm=ddcFilm.mount(t)};s.onerror=function(){h.classList.remove("film-on")};document.head.appendChild(s)}
+function near(){h.classList.add("film-font");if(h.classList.contains("film-on"))go()}
+if("IntersectionObserver" in window)new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();near()}},{rootMargin:"150% 0px"}).observe(t);else near()
+var a=t.querySelector(".v2-film-ask");if(a)a.addEventListener("click",function(){h.classList.remove("film-ask","film-calm");h.classList.add("film-on","film-font");go();t.scrollIntoView()})})()</script>
+<script>(function(){var t=document.getElementById("film"),h=document.documentElement;if(!t||!("IntersectionObserver" in window))return;new IntersectionObserver(function(e){h.classList.toggle("film-in",e[0].isIntersecting)},{rootMargin:"-50% 0px -50% 0px"}).observe(t)})()</script>
 <section class="sec" id="calc"><div class="wrap split"><header><h2>Pick your day</h2><p class="sub">One fixed price for the two of us. You know it before we start.</p></header><div><form class="calc" data-calc data-off="20" data-msg="Setup Day from the price builder:" data-total-label="Your price" data-service="Setup Day: your home in one day" data-min="0">
     <fieldset><legend>How long</legend><label class="opt"><input type="radio" name="size" data-core data-p="1490" data-label="Setup Day, up to 8 hours" checked><span>Setup Day, up to 8 hours</span><b>$1,490</b></label><label class="opt"><input type="radio" name="size" data-core data-p="790" data-label="Setup Half Day, up to 4 hours"><span>Setup Half Day, up to 4 hours</span><b>$790</b></label></fieldset>
     
