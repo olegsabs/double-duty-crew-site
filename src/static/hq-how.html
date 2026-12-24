@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Double Duty HQ</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f6f2ea">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';img-src 'self';base-uri 'none';form-action 'none'">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<!-- How to put the partners' HQ on a phone's home screen. Shows the steps for the browser it is
+     opened in; ?l=uk or ?l=ru sets the language. No private data, no analytics, no outside code. -->
+<style>
+:root{--ink:#14201f;--sand:#f6f2ea;--card:#fffdf8;--line:#d8d0c0;--coral:#b54731;--teal:#1f5c57;--muted:#465652;--bar:#e9e3d6;color-scheme:light}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--sand);color:var(--ink);font:400 17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:560px;margin:0 auto;padding:14px 16px calc(48px + env(safe-area-inset-bottom))}
+header{display:flex;justify-content:space-between;align-items:center}header b{font-size:17px}
+button,a.btn{font:inherit;color:inherit;background:none;border:1px solid var(--line);border-radius:10px;min-height:46px;padding:0 16px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.main{background:var(--teal)!important;border-color:var(--teal)!important;color:#fff!important;font-weight:600!important}
+#lang button{border:0;padding:0 8px;color:var(--muted)}[aria-pressed=true]{color:var(--ink)!important;font-weight:700}#lang [aria-pressed=true]{text-decoration:underline;text-underline-offset:5px}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+h1{font-size:28px;line-height:1.15;letter-spacing:-.025em;margin:22px 0 8px}h2{font-size:20px;line-height:1.25;letter-spacing:-.015em;margin:0 0 6px}p{margin:0 0 10px}.muted{color:var(--muted)}
+#pick{display:flex;gap:6px;margin:6px 0 0;flex-wrap:wrap}#pick button{min-height:44px;color:var(--muted)}#pick [aria-pressed=true]{border-color:var(--teal);background:var(--card)}
+ol{list-style:none;margin:24px 0 0;padding:0}li{border-top:1px solid var(--line);padding:20px 0 22px}
+.n{color:var(--teal);font-weight:700;font-size:15px;margin:0 0 2px}.acts{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 0}
+.tip{border-left:3px solid var(--coral);padding-left:12px;margin:12px 0 0}
+/* the pictures: a piece of a phone's screen, the thing to tap is coral */
+.pic{border:1px solid var(--line);border-radius:22px;background:var(--card);margin:14px 0 0;padding:14px;max-width:340px;font-size:15px;line-height:1.3;overflow:hidden}
+.pic.low{border-top:0;border-radius:0 0 22px 22px}.pic.high{border-bottom:0;border-radius:22px 22px 0 0}
+.page{height:58px;display:grid;place-items:center;color:var(--muted);font-weight:600}
+.addr{display:flex;align-items:center;gap:8px}.addr span{flex:1;background:var(--bar);border-radius:22px;min-height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 6px;gap:6px}.addr span em{flex:1;min-width:0;overflow:hidden;text-align:center;font-style:normal;font-size:14px;white-space:nowrap}
+.ic{width:36px;height:36px;display:grid;place-items:center;border-radius:50%;flex:none;color:var(--muted)}.ic svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hit{outline:3px solid var(--coral);outline-offset:1px;color:var(--coral)!important}.ic.no{position:relative;opacity:.55}.ic.no:after{content:"";position:absolute;width:32px;border-top:3px solid var(--coral);transform:rotate(-45deg)}
+.menu{background:var(--bar);border-radius:12px;overflow:hidden}.menu div{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border-top:1px solid var(--line);min-height:44px}.menu div:first-child{border:0}.menu .hit{border-radius:10px;font-weight:650;background:var(--card);outline-offset:-3px}
+.menu small{display:block;font-size:13px;font-weight:400;color:var(--muted)}.dim{color:#7d8784}
+.bubble{background:var(--bar);border-radius:14px 14px 14px 4px;padding:10px 12px;margin:0 0 6px}.kb{border-radius:10px;background:var(--bar);text-align:center;padding:12px;font-weight:650}
+.f{border:1px solid var(--line);border-radius:10px;background:#fff;padding:10px 12px;margin:4px 0 8px;letter-spacing:3px}.l{font-size:13px;color:var(--muted)}
+.go{background:var(--teal);color:#fff;border-radius:10px;padding:11px 14px;font-weight:600;display:inline-block}.go.hit{color:#fff!important}
+.home{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:280px}.home div{aspect-ratio:1;border-radius:14px;background:var(--bar)}.home figure{margin:0;text-align:center;font-size:11px;white-space:nowrap}.home img{width:100%;border-radius:14px;display:block;margin-bottom:4px}
+.title{display:flex;justify-content:space-between;align-items:center;margin:0 0 10px}
+</style>
+</head>
+<body>
+<main>
+<header><b>Double Duty HQ</b><span id="lang"><button data-l="uk">Укр</button><button data-l="ru">Рус</button></span></header>
+<h1 id="h"></h1><p class="muted" id="lead"></p>
+<div id="pick" role="group"></div>
+<ol id="steps"></ol>
+</main>
+<script>
+"use strict";
+const URL_HQ = "doubledutycrew.com/hq";
+const T = {
+ uk: { h: "Штаб на екрані телефона", lead: "П'ять хвилин, і штаб відкривається з іконки, як звичайний застосунок. Кроки нижче під твій браузер. Якщо відкриваєш в іншому, вибери його:",
+  step: "Крок {n}", copy: "Скопіювати адресу", copied: "Скопійовано", open: "Відкрити штаб", bot: "Відкрити бота", tap: "Натисни",
+  s1: "Зайди в нашого бота", p1: "Відкрий особистий чат із ботом і натисни Start. Коли прийде кнопка «Відкрити штаб», натисни її.", b1: "Це твій вхід у штаб.", k1: "Відкрити штаб",
+  s2: "Придумай пароль", p2: "Не коротше 8 знаків, введи двічі. Телефон запропонує зберегти його, погоджуйся. Знаєш його тільки ти.", make: "Придумай пароль, Вова", pass: "Пароль", again: "Ще раз", save: "Зберегти й увійти",
+  s3: "Відкрий штаб у {b}", p3: "Не всередині Telegram, а в самому браузері. Встав адресу повністю: у меню сайту штабу немає.", p3in: "Входити тут не треба, просто відкрий сторінку.", inapp: "Зараз ця сторінка відкрита всередині іншого застосунку. Скопіюй адресу і встав її в {b}.",
+  s4: "Натисни «Поділитися»", icon: "Шукай квадратик зі стрілкою вгору.",
+  chrome: "Він у самому рядку адреси: у когось зліва, у когось справа. У три крапки не лізь, там цього немає.",
+  s27: "Натисни три рисочки зліва від адреси, а в меню вибери Share, «Поширити».", s26: "Натисни три крапки справа від адреси, а в меню вибери Share, «Поширити».", s18: "Він унизу екрана, посередині.", smore: "Не так, як на картинці? У Safari це місце залежить від версії та налаштувань. Квадратик зі стрілкою буде або на самій панелі, або в меню поруч з адресою.",
+  droid: "На Android це три крапки справа вгорі.", s4d: "Відкрий меню Chrome",
+  s5: "Додай на екран", p5: "Прогорни меню вниз і натисни:", p5s: "Прогорни вниз. Якщо пункту не видно, натисни View More, «Більше».", p5b: "Далі Add, «Додати», справа вгорі.", p5d: "Потім підтверди: Install або Add, «Встановити» або «Додати».", other: "Copy", find: "Find in Page",
+  ath: "На початковий екран", athd: "Додати на головний екран",
+  s6: "Відкрий з іконки", p6: "Вибери своє ім'я і введи той самий пароль, що в кроці 2. Новий не придумуй.", who: "Хто ти?", me: "Вова", enter: "Увійти",
+  s7: "Увімкни {f}", p7: "Штаб сам запропонує одразу після входу. Погодься один раз, і пароль більше не вводитимеш.", on: "Увімкнути {f}", bio: "вхід за відбитком",
+  end: "Готово. Задачі, рішення і гроші у вас з Олегом тепер в одному місці." },
+ ru: { h: "Штаб на экране телефона", lead: "Пять минут, и штаб открывается с иконки, как обычное приложение. Шаги ниже под твой браузер. Если открываешь в другом, выбери его:",
+  step: "Шаг {n}", copy: "Скопировать адрес", copied: "Скопировано", open: "Открыть штаб", bot: "Открыть бота", tap: "Нажми",
+  s1: "Зайди в нашего бота", p1: "Открой личный чат с ботом и нажми Start. Когда придёт кнопка «Открыть штаб», нажми её.", b1: "Это твой вход в штаб.", k1: "Открыть штаб",
+  s2: "Придумай пароль", p2: "Не короче 8 знаков, введи дважды. Телефон предложит сохранить его, соглашайся. Знаешь его только ты.", make: "Придумай пароль, Вова", pass: "Пароль", again: "Ещё раз", save: "Сохранить и войти",
+  s3: "Открой штаб в {b}", p3: "Не внутри Телеграма, а в самом браузере. Вставь адрес целиком: в меню сайта штаба нет.", p3in: "Входить тут не нужно, просто открой страницу.", inapp: "Сейчас эта страница открыта внутри другого приложения. Скопируй адрес и вставь его в {b}.",
+  s4: "Нажми «Поделиться»", icon: "Ищи квадратик со стрелкой вверх.",
+  chrome: "Он в самой строке адреса: у кого-то слева, у кого-то справа. В три точки не лезь, там этого нет.",
+  s27: "Нажми три полоски слева от адреса, а в меню выбери Share, «Поделиться».", s26: "Нажми три точки справа от адреса, а в меню выбери Share, «Поделиться».", s18: "Он внизу экрана, посередине.", smore: "Не так, как на картинке? В Safari это место зависит от версии и настроек. Квадратик со стрелкой будет либо на самой панели, либо в меню рядом с адресом.",
+  droid: "На Android это три точки справа вверху.", s4d: "Открой меню Chrome",
+  s5: "Добавь на экран", p5: "Пролистай меню вниз и нажми:", p5s: "Пролистай вниз. Если пункта не видно, нажми View More, «Ещё».", p5b: "Дальше Add, «Добавить», справа вверху.", p5d: "Потом подтверди: Install или Add, «Установить» или «Добавить».", other: "Copy", find: "Find in Page",
+  ath: "На экран «Домой»", athd: "Добавить на главный экран",
+  s6: "Открой с иконки", p6: "Выбери своё имя и введи тот же пароль, что в шаге 2. Новый не придумывай.", who: "Кто ты?", me: "Вова", enter: "Войти",
+  s7: "Включи {f}", p7: "Штаб сам предложит сразу после входа. Согласись один раз, и пароль больше не вводишь.", on: "Включить {f}", bio: "вход по отпечатку",
+  end: "Готово. Задачи, решения и деньги у вас с Олегом теперь в одном месте." } };
+const ua = navigator.userAgent, q = new URLSearchParams(location.search);
+const android = /Android/.test(ua), apple = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+const inapp = /Telegram/i.test(ua) || !!window.TelegramWebviewProxy || (apple && !/(Version|CriOS|FxiOS|EdgiOS)\//.test(ua)) || (android && /; wv\)/.test(ua));
+const version = +((ua.match(/Version\/(\d+)/) || [])[1] || 27);
+let how = android ? "droid" : apple && /Version\//.test(ua) && !/CriOS/.test(ua) && !inapp ? "safari" : "chrome";
+if (["droid", "safari", "chrome"].includes(q.get("b"))) how = q.get("b");
+let lang = ["uk", "ru"].includes(q.get("l")) ? q.get("l") : /^ru/i.test(navigator.language) ? "ru" : "uk";
+const t = (k, v = {}) => T[lang][k].replace(/\{(\w)\}/g, (_, x) => v[x]);
+const $ = (id) => document.getElementById(id);
+const I = { share: '<path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2"/>', dots: '<path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3.4"/>', vdots: '<path d="M12 5v.01M12 12v.01M12 19v.01" stroke-width="3.4"/>', lines: '<path d="M4 7h16M4 12h16M4 17h10"/>', plus: '<path d="M4 4h16v16H4zM12 8v8M8 12h8"/>', back: '<path d="M15 5l-7 7 7 7"/>', tabs: '<path d="M8 8h12v12H8zM4 16V4h12"/>', reload: '<path d="M20 12a8 8 0 1 1-2.5-5.8M20 3v4h-4"/>' };
+const ic = (n, c = "") => `<i class="ic ${c}"><svg viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg></i>`;
+const addr = `<em>${URL_HQ}</em>`, screen = '<div class="page">Double Duty HQ</div>';
+const menu = (rows) => `<div class="menu">${rows.join("")}</div>`;
+const line = (a, b, icon, hit) => `<div class="${hit ? "hit" : "dim"}"><span>${a}${b ? `<small>${b}</small>` : ""}</span>${ic(icon)}</div>`;
+function sharePic() {
+  if (how === "droid") return `<div class="pic high"><div class="addr"><span><em>${URL_HQ}</em></span>${ic("vdots", "hit")}</div>${screen}</div>`;
+  if (how === "chrome") return `<div class="pic high"><div class="addr"><span>${ic("share", "hit")}${addr}${ic("reload")}</span>${ic("dots", "no")}</div>${screen}</div>`;
+  if (version >= 27) return `<div class="pic low">${screen}<div class="addr">${ic("back")}<span>${ic("lines", "hit")}${addr}</span>${ic("tabs")}</div></div>`;
+  if (version >= 26) return `<div class="pic low">${screen}<div class="addr">${ic("back")}<span>${ic("lines")}${addr}</span>${ic("dots", "hit")}</div></div>`;
+  return `<div class="pic low">${screen}<div class="addr"><span>${addr}</span></div><div class="addr" style="justify-content:space-around;margin-top:8px">${ic("back")}${ic("share", "hit")}${ic("tabs")}</div></div>`;
+}
+const chars = "••••••••";
+function steps() {
+  const b = how === "safari" ? "Safari" : "Chrome", f = how === "droid" ? t("bio") : "Face ID", droid = how === "droid";
+  const add = droid ? line("Add to Home screen", t("athd"), "plus", 1) : line("Add to Home Screen", t("ath"), "plus", 1);
+  return [
+    [t("s1"), t("p1"), `<div class="pic"><div class="bubble">${t("b1")}</div><div class="kb hit">${t("k1")}</div></div><div class="acts"><a class="btn" href="https://t.me/dom_ov_bot">${t("bot")}</a></div>`],
+    [t("s2"), t("p2"), `<div class="pic"><p><b>${t("make")}</b></p><div class="l">${t("pass")}</div><div class="f">${chars}</div><div class="l">${t("again")}</div><div class="f">${chars}</div><span class="go hit">${t("save")}</span></div>`],
+    [t("s3", { b }), t("p3"), `<p>${t("p3in")}</p><div class="pic high"><div class="addr"><span class="hit"><em>${URL_HQ}</em></span></div></div>${inapp ? `<p class="tip">${t("inapp", { b })}</p>` : ""}<div class="acts"><button class="main" id="copy">${t("copy")}</button>${inapp ? "" : `<a class="btn" href="/hq/">${t("open")}</a>`}</div>`],
+    droid ? [t("s4d"), t("droid"), sharePic()] : [t("s4"), how === "chrome" ? `${t("icon")} ${t("chrome")}` : t(version >= 27 ? "s27" : version >= 26 ? "s26" : "s18"), sharePic() + (how === "safari" ? `<p class="tip">${t("smore")}</p>` : "")],
+    [t("s5"), t(how === "safari" ? "p5s" : "p5"), `<div class="pic">${menu([line(t("other"), "", "tabs"), line(t("find"), "", "lines"), add])}</div><p style="margin-top:12px">${t(droid ? "p5d" : "p5b")}</p>`],
+    [t("s6"), t("p6"), `<div class="pic"><div class="home"><div></div><figure><img class="hit" src="/apple-touch-icon.png" alt="">Double Duty HQ</figure><div></div><div></div></div><div class="l" style="margin-top:14px">${t("who")}</div><div class="f" style="letter-spacing:0">${t("me")}</div><div class="l">${t("pass")}</div><div class="f">${chars}</div><span class="go">${t("enter")}</span></div>`],
+    [t("s7", { f }), t("p7"), `<div class="pic"><span class="go hit">${t("on", { f })}</span></div>`],
+  ];
+}
+function draw() {
+  document.documentElement.lang = lang;
+  for (const x of $("lang").children) x.setAttribute("aria-pressed", x.dataset.l === lang);
+  $("h").textContent = t("h"); $("lead").textContent = t("lead");
+  $("pick").innerHTML = [["chrome", "Chrome"], ["safari", "Safari"], ["droid", "Android"]].map(([k, n]) => `<button data-b="${k}" aria-pressed="${k === how}">${n}</button>`).join("");
+  $("steps").innerHTML = steps().map(([h, p, more], i) => `<li><p class="n">${t("step", { n: i + 1 })}</p><h2>${h}</h2><p>${p}</p>${more}</li>`).join("") + `<li><p><b>${t("end")}</b></p></li>`;
+}
+document.addEventListener("click", async (e) => {
+  const x = e.target.closest("button"); if (!x) return;
+  if (x.dataset.l) { lang = x.dataset.l; draw(); }
+  if (x.dataset.b) { how = x.dataset.b; draw(); }
+  if (x.id === "copy") { try { await navigator.clipboard.writeText("https://" + URL_HQ + "/"); x.textContent = t("copied"); } catch (err) { x.textContent = URL_HQ; } }
+});
+draw();
+</script>
+</body>
+</html>
