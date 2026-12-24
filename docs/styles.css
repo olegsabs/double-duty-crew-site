@@ -98,6 +98,7 @@ p{text-wrap:pretty}
 .back:hover::before{transform:scaleX(-1) translateX(3px)}
 .back:hover{text-decoration:underline;text-underline-offset:4px}
 .hero h1{max-width:17ch}
+.h1-city{display:block;margin-top:.3em;font-size:.5em;line-height:1.2;letter-spacing:-.02em;color:var(--muted)}
 .hero-text h1{max-width:24ch;font-size:clamp(32px,4vw,54px)}
 :lang(ru).hero-text h1,:lang(uk).hero-text h1{font-size:clamp(28px,3.5vw,48px)}
 .lead{margin-top:clamp(16px,1.8vw,26px);max-width:58ch;font-size:clamp(17px,1.28vw,20px);line-height:1.55;color:var(--muted)}
@@ -332,3 +333,6 @@ p{text-wrap:pretty}
 
 /* review hub: one-line hint under a button */
 .stack .hint{margin-top:-4px;font-size:13px;line-height:1.45;text-align:left}
+/* The pinned film stage wears its track's own colour: Safari takes the tint of its bars from what is pinned at the
+   window's edge, and an unpainted stage left the clock's bar light over the black film. */
+.v2-film-stage{background-color:inherit}
