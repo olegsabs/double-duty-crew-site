@@ -945,7 +945,7 @@ def film_markup(*, base, room, told, screens, label, skip, skip_href, ask, done_
 <script>(function(){{var t=document.getElementById("film"),h=document.documentElement,done=false;if(!t)return;
 function go(){{if(done)return;done=true;var s=document.createElement("script");s.src="/film.js?v={FILM_V}";s.onload=function(){{window.ddcHomeFilm=ddcFilm.mount(t)}};s.onerror=function(){{h.classList.remove("film-on")}};document.head.appendChild(s)}}
 if(h.classList.contains("film-on")){{if("IntersectionObserver" in window)new IntersectionObserver(function(e,o){{if(e[0].isIntersecting){{o.disconnect();go()}}}},{{rootMargin:"150% 0px"}}).observe(t);else go()}}
-var a=t.querySelector(".v2-film-ask");if(a)a.addEventListener("click",function(){{h.classList.remove("film-ask");h.classList.add("film-on");go();t.scrollIntoView()}})}})()</script>
+var a=t.querySelector(".v2-film-ask");if(a)a.addEventListener("click",function(){{h.classList.remove("film-ask","film-calm");h.classList.add("film-on");go();t.scrollIntoView()}})}})()</script>
 """
 
 
