@@ -106,7 +106,28 @@ REVIEWS = [
     ("Very nice responded right away. Price was very affordable, and I got it done before Christmas to have my family over to enjoy. I definitely highly recommend", "Sabrina E.", "Thumbtack"),
     ("They are two nice gentlemen and worked pretty quickly for a fair price.", "Yanick R.", "Thumbtack"),
     ("Excellent work very professional and very friendly.", "Marco B.", "Thumbtack"),
+    ("Amazing! Very kind and thoughtful! Made sure everything was where i wanted it and was able to make time for me ion such short notice. Would recommend and totally appreciate them :) Will be using their services again!", "Skyler V.", "Thumbtack"),
+    ("Double Duty Crew raises the standard of service in Miami. The team assembled a large European wardrobe with precision, efficiency, and excellent attention to detail. Their professionalism, respect for our home, and thoughtful approach throughout the installation were particularly appreciated. They also followed up to ensure everything was functioning properly. Quality workmanship, strong work ethic, and high professional standards. Well worth hiring.", "Jhon N.", "Thumbtack"),
+    ("Great experience from start to finish! They responded to my inquiry promptly and made the scheduling process seamless. They arrived on time, worked efficiently, and completed the job much quicker than I anticipated. I truly appreciated their professionalism and would definitely use their services again. Highly recommend!", "Finn J.", "Thumbtack"),
+    ("Everything was done perfect. The nicest gentleman who were not only knowledgeable but personable and communicative. *****5 Stars!!!!!", "Jody J.", "Thumbtack"),
 ]
+# What the job was, as Thumbtack shows it (Jhon N. names it in the text). No label: the site does not say.
+REVIEW_JOB = {"Sabrina E.": "furniture-assembly", "Yanick R.": "furniture-assembly", "Finn J.": "furniture-assembly",
+              "Jhon N.": "furniture-assembly", "Skyler V.": "tv-mounting", "Marco B.": "fitness"}
+FITNESS = {"en": "Fitness equipment assembly", "ru": "Сборка тренажёра", "uk": "Складання тренажера", "es": "Montaje de equipo de ejercicio"}
+# Which reviews stand on which service page; on a page with a price builder the first one is under the builder.
+# Finn J. is left off the furniture page: the photo of that job is there and must not be tied to a name.
+REVIEW_PICKS = {
+    "tv-mounting": ("Skyler V.", "Finn J.", "Yanick R.", "Jody J."),
+    "furniture-assembly": ("Sabrina E.", "Jhon N.", "Yanick R.", "Marco B."),
+    "setup-day": ("Jody J.", "Jhon N.", "Finn J.", "Skyler V."),
+    "home-setup": ("Skyler V.", "Finn J.", "Jody J."),
+    "small-repairs": ("Jody J.", "Skyler V.", "Finn J."),
+    "heavy-lifting": ("Yanick R.", "Jody J.", "Finn J."),
+    "city": ("Skyler V.", "Jhon N."),
+}
+assert all(len(set(v)) == len(v) and set(v) <= {n for _, n, _ in REVIEWS} for v in REVIEW_PICKS.values())
+assert "Finn J." not in REVIEW_PICKS["furniture-assembly"]
 R1, R2, MH = SITE["rate_one"], SITE["rate_two"], SITE["min_hours"]
 VM = SITE["visit_min"]
 # Furniture visit minimum: with assembly in the order the floor is this, not the general one.
@@ -1402,9 +1423,18 @@ LANDINGS = {
 }
 
 
-def reviews_html(revs=REVIEWS):
-    return "".join(f'<figure class="rv"><blockquote>{escape(q)}</blockquote><figcaption><b>{escape(n)}</b> · {escape(src)}</figcaption></figure>'
-                   for q, n, src in revs)
+def reviews_html(lang, page, part=slice(None)):
+    """Real reviews picked for a page, in English as written, each with the job it is about."""
+    by = {n: (q, src) for q, n, src in REVIEWS}
+    def job(n):
+        k = REVIEW_JOB.get(n)
+        return f" · {escape(FITNESS[lang] if k == 'fitness' else SVC_BY_SLUG[k][lang]['name'])}" if k else ""
+    return "".join(f'<figure class="rv"><blockquote lang="en">{escape(by[n][0])}</blockquote><figcaption><b>{escape(n)}</b> · {escape(by[n][1])}{job(n)}</figcaption></figure>'
+                   for n in REVIEW_PICKS[page][part])
+
+
+def reviews_sec(lang, page, part=slice(None)):
+    return sec(escape(LANDINGS["tv-mounting"][lang]["rev_h"]), f'<div class="rv-grid">{reviews_html(lang, page, part)}</div>', cls="revs")
 
 
 def price_tag(s, t):
@@ -1530,7 +1560,7 @@ def landing(t, s, c, L):
     <button class="btn btn-accent btn-wide" type="submit">{escape(L['send'])}{icon("right")}</button>
     <p class="hint">{escape(L['note'])}</p>
   </form>
-  <div class="proof">{reviews_html(REVIEWS[:1])}</div>"""
+  <div class="proof">{reviews_html(t['lang'], s['slug'], slice(1))}</div>"""
     included = f'<ul class="ticks">{do}</ul>' + (f'<h2>{t["excludes"]}</h2><ul class="crosses">{dont}</ul>' if dont else "")
     return f"""<main id="main">
 <section class="hero land"><div class="wrap">
@@ -1552,7 +1582,7 @@ def landing(t, s, c, L):
 {sec(escape(L['steps_h']), f'<ol class="how">{steps}</ol>')}
 <section class="sec alt guarantee"><div class="wrap g-in">{MARK}<div><h2>{escape(L['g_h'])}</h2><p>{escape(L['g_p'])}</p></div></div></section>
 {sec(t['includes'], included)}
-{sec(escape(L['rev_h']), f'<div class="rv-grid">{reviews_html(REVIEWS[1:])}</div>')}
+{reviews_sec(t['lang'], s['slug'], slice(1, None))}
 {faq_html(t, c['faq'])}
 {tv_guides(t['lang']) if s['slug'] == 'tv-mounting' else ''}
 {form(t, service=c['name'])}
@@ -1635,6 +1665,7 @@ def service_page(lang, s):
   </div>{rate_card(lang, s)}</div>
 </div></section>
 {service_film(s, lang)}{sec(t['includes'], f'<ul class="ticks">{do}</ul>' + dont_block)}
+{reviews_sec(lang, s['slug'])}
 {faq_html(t, c['faq'])}
 {form(t, service=c['name'])}
 </main>
@@ -1788,6 +1819,7 @@ def area_page(lang, a):
 </div></section>
 {sec(escape(at['svc'].format(c=city)), f'<div class="cards">{cards}</div>{area_extra(lang, a)}')}
 {sec(escape(at['why'].format(c=city)), f'<ul class="ticks">{pts}</ul>')}
+{reviews_sec(lang, 'city')}
 {faq_html(t, faq)}
 {form(t, city)}
 {area_others(lang, a)}
@@ -1900,6 +1932,7 @@ def city_service_page(lang, area, svc_slug):
 </div></section>
 {sec(t['includes'], f'<ul class="ticks">{do}</ul>')}
 {sec(escape(AREA_T[lang]['why'].format(c=city)), f'<ul class="ticks">{pts}</ul>')}
+{reviews_sec(lang, svc_slug, slice(3))}
 {faq_html(t, faq)}
 {form(t, city, s[lang]['name'])}
 {sec(escape(G.ANSWER_T[lang]['more']), answers)}
