@@ -49,7 +49,7 @@ SITE = {
     # The coast board, section "Where we work" on the home page. "on": False builds a plain list of the cities instead (the rollback).
     # "version" names the package of scroll frames on the ddc-shore Worker, e.g. "shore-1a2b3c4d" (never in docs/); empty means
     # there is none: the board stands still on its last picture and takes no scroll of its own.
-    "coast": {"on": True, "version": ""},
+    "coast": {"on": True, "version": "shore-4cebbafd", "shapes": ("tall",)},
     "turnstile_sitekey": "0x4AAAAAAG5aL__Bjr9G7gDF",   # public site key; empty keeps the form on the text-message path
     "ga4_id": "G-NLW1N5JJJ5",  # e.g. "G-XXXXXXXXXX"
     "meta_pixel_id": "1816630559408556",  # Meta Pixel id; the Worker sends the same Lead server-side (worker/README.md)
@@ -1015,7 +1015,9 @@ def coast_pins():
 
 # Before the first paint, like FILM_HEAD: data-scene gives the section its scroll length, so nothing jumps later. Only for the two
 # windows that have frames of their shape; the same question is asked in coast.js (FITS). Everybody else gets the board at rest.
-COAST_FITS = "(min-width:840px) and (min-height:500px) and (orientation:landscape),(max-width:839px) and (orientation:portrait)"
+# SITE["coast"]["shapes"] names the shapes the deployed package holds; a window of a shape it lacks keeps the board at rest.
+_COAST_FIT = {"wide": "(min-width:840px) and (min-height:500px) and (orientation:landscape)", "tall": "(max-width:839px) and (orientation:portrait)"}
+COAST_FITS = ",".join(_COAST_FIT[k] for k in ("wide", "tall") if k in SITE["coast"].get("shapes", ("wide", "tall")))
 COAST_HEAD = """<script>(function(s){var c=navigator.connection||{},m=navigator.deviceMemory;if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&!c.saveData&&!/2g$/.test(c.effectiveType||"")&&!(m&&(m<=2||navigator.hardwareConcurrency<=2))&&matchMedia("%s").matches)s.setAttribute("data-scene","")})(document.getElementById("areas"))</script>
 """ % COAST_FITS
 
@@ -1031,9 +1033,14 @@ def coast_scene():
     base = f"/shore/{version}/"
     with open(os.path.join(_COAST_DIR, "pins.json"), encoding="utf-8") as f:
         count = json.load(f)["wide"]["count"]
+    shapes = SITE["coast"].get("shapes", ("wide", "tall"))
+    assert shapes and set(shapes) <= {"wide", "tall"}, "SITE['coast']['shapes'] names wide, tall or both"
+    img = '<img src="{}" alt="" loading="lazy" decoding="async">'
+    poster = (f'<picture><source media="(orientation: portrait)" srcset="{base}poster-s.webp">{img.format(base + "poster-w.webp")}</picture>'
+              if len(shapes) == 2 else img.format(f'{base}poster-{"w" if "wide" in shapes else "s"}.webp'))
     return (f' data-film="/shore/" data-room="{version}" data-count="{count}" data-player="/film.js?v={FILM_V}" data-fits="{COAST_FITS}"', COAST_HEAD,
             ' <a class="v2-coast-skip" href="#areas" data-i18n="coast.skip">To the list of cities</a>\n',
-            f"""   <div class="v2-coast-film" aria-hidden="true"><picture><source media="(orientation: portrait)" srcset="{base}poster-s.webp"><img src="{base}poster-w.webp" alt="" loading="lazy" decoding="async"></picture><canvas width="16" height="9"></canvas></div>
+            f"""   <div class="v2-coast-film" aria-hidden="true">{poster}<canvas width="16" height="9"></canvas></div>
 """,
             '   <p class="v2-coast-phrase" data-beat="c" data-i18n="coast.title" aria-hidden="true" hidden>Where we work</p>\n')
 
