@@ -49,6 +49,8 @@ def main():
         subprocess.run([sys.executable, os.path.join(HERE, "build.py"), a], check=True, stdout=subprocess.DEVNULL)
         subprocess.run([sys.executable, "-c", BUILD, b], check=True, stdout=subprocess.DEVNULL)
         now, moved = amounts(a), amounts(b)
+        with open(os.path.join(a, "v2.js"), encoding="utf-8") as f:  # filling prices must not bring the 3D engine back
+            assert "function packedThree(){return ''}" in f.read(), "v2.js carries three.js again"
     assert now.keys() == moved.keys()
     ours = set(P.values())
     stuck = {f: sorted({n for n in ns if n < 5000 and n not in OK}) for f, ns in moved.items()}
