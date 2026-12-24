@@ -119,6 +119,15 @@
   .v2-coast-bar p { font-size: 16px; }
   .v2-coast-foot { font-size: clamp(14px, var(--h) * .0175, 17px); }
 }
+/* A tall window, such as a large tablet held upright: the column is far longer than its words, so they stand together in the
+   middle of the board's height instead of being spread along it. */
+@media (min-width: 840px) and (orientation: portrait) {
+  .v2-coast-side { grid-template-rows: auto auto auto; align-content: center; }
+  .v2-coast-panel, .v2-coast[data-picked] .v2-coast-panel { display: block; padding-top: 28px; }
+  .v2-coast-list { margin-block: 0; row-gap: 26px; }
+  .v2-coast li a { min-height: clamp(28px, var(--h) * .029, 40px); font-size: clamp(14px, var(--h) * .0135, 17px); }
+  .v2-coast-foot { margin-top: 28px; font-size: 14px; }
+}
 @media (min-width: 840px) and (pointer: coarse) { .v2-coast h3 button { min-height: 44px; } }
 @media (hover: hover) {
   .v2-coast li a:hover, .v2-coast h3 button:hover, .v2-coast-guide:hover, .v2-coast-more a:hover { color: #fffaf0; }
