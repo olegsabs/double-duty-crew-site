@@ -1226,7 +1226,7 @@ FURN_P = [("bed", P["A1"]), ("kingbed", P["A1k"]), ("storagebed", P["A2"]), ("dr
           ("pax", P["A4"]), ("slider", P["A4s"]), ("crib", P["A6"]), ("outdoor", P["A7"]), ("antitip", P["S1"])]
 LANDINGS = {
     "furniture-assembly": {
-        "photos": ("end-tables", "nightstand", "playhouse", "playhouse-pool"),
+        "photos": ("end-tables", "nightstand", "rocking-chair", "playhouse", "playhouse-pool"),
         "en": {
             "h1": "Furniture assembled, flat price per piece",
             "calc_h": "Build your price", "calc_p": "Set how many of each. This is the price you pay, set before we come.",
@@ -1235,7 +1235,7 @@ LANDINGS = {
             "total": "Your price", "send": "Send me this price", "msg": "Furniture assembly from the price builder:", "volume": "Assembly {sum}, volume discount {pct}%: −{off}",
             "note": "Three or four pieces in one visit: 5% off the assembly; five or more: 10% off. The visit minimum with furniture is $[MINF]. Evenings and Sundays add $[EVENING]. Something not on the list? Send a photo or a link and we text a flat price.",
             "photos_h": "A real job, not a stock photo",
-            "caps": ("Glass end tables assembled in a Delray Beach rental, December 2026.", "One of two nightstands from the same visit, drawers aligned.", "Barbie Dreamland playhouse, put together in one evening. December 2026.", "The same playhouse: the tower with the slide, the pool and the bridge."),
+            "caps": ("Glass end tables assembled in a Delray Beach rental, December 2026.", "One of two nightstands from the same visit, drawers aligned.", "Outdoor rocking chair, assembled and set in place.", "Barbie Dreamland playhouse, put together in one evening. December 2026.", "The same playhouse: the tower with the slide, the pool and the bridge."),
             "steps_h": "How it goes", "steps": [("Send the list", "Builder above, or photos and links by text. We confirm the price and a time window."), ("We come as two", "Tools, bits and anchors come with us. Boxes are broken down and taken to the trash room."), ("You check, then pay", "Zelle, card or cash after you have opened every drawer and door.")],
             "g_h": "90 days on the assembly", "g_p": "If something we assembled loosens or sticks within 90 days, we come back and fix it at no charge.",
             "rev_h": "What clients say",
@@ -1248,7 +1248,7 @@ LANDINGS = {
             "total": "Ваша цена", "send": "Отправить эту цену", "msg": "Сборка мебели, расчёт с сайта:", "volume": "Сборка {sum}, скидка за объём {pct}%: −{off}",
             "note": "Три-четыре предмета за один выезд: скидка 5% на сборку, от пяти предметов 10%. Минимальный выезд с мебелью $[MINF]. Вечером и в воскресенье +$[EVENING]. Чего-то нет в списке? Пришлите фото или ссылку, назовём фиксированную цену.",
             "photos_h": "Наша работа, а не картинка из интернета",
-            "caps": ("Стеклянные столики, собранные в доме под аренду в Делрей-Бич, декабрь 2026.", "Одна из двух тумбочек с того же визита, ящики выставлены ровно.", "Домик Barbie Dreamland, собрали за один вечер. Декабрь 2026.", "Тот же домик: башня с горкой, бассейн и мостик."),
+            "caps": ("Стеклянные столики, собранные в доме под аренду в Делрей-Бич, декабрь 2026.", "Одна из двух тумбочек с того же визита, ящики выставлены ровно.", "Уличное кресло-качалка: собрали и поставили на место.", "Домик Barbie Dreamland, собрали за один вечер. Декабрь 2026.", "Тот же домик: башня с горкой, бассейн и мостик."),
             "steps_h": "Как это проходит", "steps": [("Пришлите список", "Расчёт выше или фото и ссылки в сообщении. Подтвердим цену и окно времени."), ("Приезжаем вдвоём", "Инструмент и крепёж привозим с собой. Коробки разбираем и относим в мусорную комнату."), ("Проверили и оплатили", "Zelle, карта или наличные, когда вы открыли каждый ящик и дверцу.")],
             "g_h": "90 дней на сборку", "g_p": "Если в течение 90 дней что-то из собранного нами разболтается или начнёт заедать, приедем и исправим бесплатно.",
             "rev_h": "Что говорят клиенты",
@@ -1261,7 +1261,7 @@ LANDINGS = {
             "total": "Ваша ціна", "send": "Надіслати цю ціну", "msg": "Збирання меблів, розрахунок із сайту:", "volume": "Збирання {sum}, знижка за обсяг {pct}%: −{off}",
             "note": "Три-чотири предмети за один виїзд: знижка 5% на збирання, від п’яти предметів 10%. Мінімальний виїзд із меблями $[MINF]. Увечері та в неділю +$[EVENING]. Чогось немає у списку? Надішліть фото або посилання, назвемо фіксовану ціну.",
             "photos_h": "Наша робота, а не картинка з інтернету",
-            "caps": ("Скляні столики, зібрані в орендному будинку в Делрей-Біч, грудень 2026.", "Одна з двох тумбочок із того самого візиту, шухляди виставлені рівно.", "Будиночок Barbie Dreamland, зібрали за один вечір. Грудень 2026.", "Той самий будиночок: вежа з гіркою, басейн і місток."),
+            "caps": ("Скляні столики, зібрані в орендному будинку в Делрей-Біч, грудень 2026.", "Одна з двох тумбочок із того самого візиту, шухляди виставлені рівно.", "Вуличне крісло-гойдалка: зібрали й поставили на місце.", "Будиночок Barbie Dreamland, зібрали за один вечір. Грудень 2026.", "Той самий будиночок: вежа з гіркою, басейн і місток."),
             "steps_h": "Як це відбувається", "steps": [("Надішліть список", "Розрахунок вище або фото й посилання в повідомленні. Підтвердимо ціну й вікно часу."), ("Приїжджаємо вдвох", "Інструмент і кріплення привозимо з собою. Коробки розбираємо й відносимо до сміттєвої кімнати."), ("Перевірили й оплатили", "Zelle, картка або готівка, коли ви відкрили кожну шухляду й дверцята.")],
             "g_h": "90 днів на збирання", "g_p": "Якщо протягом 90 днів щось із зібраного нами розхитається або почне заїдати, приїдемо й виправимо безкоштовно.",
             "rev_h": "Що кажуть клієнти",
@@ -1274,7 +1274,7 @@ LANDINGS = {
             "total": "Su precio", "send": "Enviarme este precio", "msg": "Armado de muebles, cálculo del sitio:", "volume": "Armado {sum}, descuento por volumen {pct}%: −{off}",
             "note": "Tres o cuatro piezas en una visita: 5% de descuento en el armado; cinco o más: 10%. La visita mínima con muebles es de $[MINF]. Noches y domingos, $[EVENING] más. ¿Algo que no está en la lista? Envíe una foto o un enlace y le damos un precio fijo.",
             "photos_h": "Un trabajo real, no una foto de catálogo",
-            "caps": ("Mesas de vidrio armadas en una casa de alquiler en Delray Beach, diciembre de 2026.", "Una de dos mesas de noche de la misma visita, con los cajones alineados.", "Casa de juegos Barbie Dreamland, armada en una tarde. Diciembre de 2026.", "La misma casa: la torre con el tobogán, la piscina y el puente."),
+            "caps": ("Mesas de vidrio armadas en una casa de alquiler en Delray Beach, diciembre de 2026.", "Una de dos mesas de noche de la misma visita, con los cajones alineados.", "Mecedora de exterior, armada y colocada en su lugar.", "Casa de juegos Barbie Dreamland, armada en una tarde. Diciembre de 2026.", "La misma casa: la torre con el tobogán, la piscina y el puente."),
             "steps_h": "Cómo funciona", "steps": [("Envíe la lista", "El cálculo de arriba, o fotos y enlaces por mensaje. Confirmamos el precio y el horario."), ("Vamos los dos", "Llevamos herramientas y anclajes. Desarmamos las cajas y las llevamos al cuarto de basura."), ("Revisa y luego paga", "Zelle, tarjeta o efectivo cuando ya abrió cada cajón y puerta.")],
             "g_h": "90 días en el armado", "g_p": "Si algo que armamos se afloja o se traba en 90 días, volvemos y lo arreglamos sin cargo.",
             "rev_h": "Lo que dicen los clientes",
