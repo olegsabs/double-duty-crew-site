@@ -149,3 +149,11 @@ test('a saved action is acknowledged when the store refuses a second write of th
   assert.equal((await t.call('POST', '/act', { id: ID(1), data: 'x'.repeat(60) }, { cookie: c })).status, 200);
   assert.equal([...t.kv.keys()].filter((k) => k.startsWith('hq:in:')).length, 1);
 });
+
+test('guessing an invite writes nothing', async () => {
+  const t = setup();
+  await t.invite('oleg', C('a'));
+  const before = JSON.stringify([...t.kv]);
+  for (let i = 0; i < 30; i++) assert.equal((await t.call('POST', '/open', { who: 'oleg', code: C('x') })).status, 403);
+  assert.equal(JSON.stringify([...t.kv]), before);
+});

@@ -92,8 +92,9 @@ async function guarded(request, env, who, now, check, daily = true) {
   if (a >= WRONG_IP || b >= WRONG_DAY) return no(429, 'wait');
   const good = await check();
   if (good) return good;
+  if (!daily) return no(403, 'wrong');  // no count: strangers must not use up the store's writes
   await hint(env, byIp, String(a + 1), { expirationTtl: 1800 });
-  if (daily) await hint(env, byDay, String(b + 1), { expirationTtl: 2 * DAY });
+  await hint(env, byDay, String(b + 1), { expirationTtl: 2 * DAY });
   return no(403, 'wrong');
 }
 
