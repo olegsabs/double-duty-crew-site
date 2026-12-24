@@ -278,6 +278,10 @@ html.film-on { scroll-behavior: auto; }      /* a smooth jump across the track w
 .v2-film-beats li[data-motion] p { margin: 0; }
 .v2-film-cta { display: inline-block; padding: 13px 24px; border-radius: 999px; background: var(--film-ink); color: var(--film-bg); font-size: 16px; font-weight: 600; line-height: 1.25; text-decoration: none; }
 /* service pages: the film's button is the site's main button */
+/* Reduce Motion: the still and the list stand, and the same button as on a slow line offers the film */
+.film-calm .v2-film-stage { display: flex; flex-direction: column; }
+.film-calm .v2-film-beats { order: 2; width: 100%; box-sizing: border-box; }
+.film-calm .v2-film-ask { order: 1; display: block; margin: 20px auto 0; font: inherit; font-weight: 500; padding: 14px 22px; min-height: 48px; border: 0; border-radius: 999px; background: var(--film-ink); color: var(--film-bg); cursor: pointer; }
 .v2-film-cta.btn-accent { display: inline-flex; min-height: 48px; background: var(--coral-fill, #bc4f39); color: #fff; }
 .v2-film-cta:focus-visible { outline: 2px solid var(--film-brass); outline-offset: 3px; }
 @media (max-height: 580px) { .v2-film-cta { padding: 8px 18px; font-size: 14px; } }
