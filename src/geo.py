@@ -462,3 +462,10 @@ from geo_areas import EXTRA_DIST  # noqa: E402
 
 ANSWERS += ANSWERS2 + ANSWERS3
 DIST.update(EXTRA_DIST)
+
+# ---- 2026-12-24: fewer city x service pages (Google scaled-content guidance). Only cities with real
+# demand keep their own TV / furniture pages; the rest point to the city page (stub redirects in build.py).
+CS_CITIES = ["sunny-isles-beach", "bal-harbour", "aventura", "golden-beach", "hallandale-beach",
+             "miami-beach", "fort-lauderdale", "hollywood"]
+
+from geo_tv import TV_HUB, TV_ARTICLES  # noqa: E402
