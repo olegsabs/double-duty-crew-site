@@ -925,15 +925,16 @@ FILM_HEAD = """<script>(function(h){var c=navigator.connection||{},t="deviceMemo
 """
 
 
-def film_markup(*, base, room, told, screens, label, skip, skip_href, ask, done_alt, cards, marks=None):
+def film_markup(*, base, room, told, screens, label, skip, skip_href, ask, done_alt, cards, marks=None, skip_shown=False):
     """The scroll film as its own section: a still and a list of cards until its script mounts the player.
+    `skip_shown`: the way past the film stays in sight on the stage (service pages: people come there for a price).
     `cards` is the ready <li data-card> list; the player takes each card's frames from the package's meta.json."""
     r = base + room + "/"
     marks = f' data-marks="{escape(json.dumps(marks))}"' if marks else ""      # film frames with a name, for the words that move with it
+    past = f'  <a class="v2-film-skip{" v2-film-skip-shown" if skip_shown else ""}" href="{skip_href}" data-ev="film_skip">{escape(skip)}</a>\n'
     return f"""<section class="v2-film-track" id="film" data-film="{base}" data-room="{room}" data-told="{told}"{marks} style="--screens:{screens}" aria-label="{escape(label)}">
-  <a class="v2-film-skip" href="{skip_href}" data-ev="film_skip">{escape(skip)}</a>
-  <div class="v2-film-stage">
-    <div class="v2-film-load"></div>
+{"" if skip_shown else past}  <div class="v2-film-stage">
+{past if skip_shown else ""}    <div class="v2-film-load"></div>
     <div class="v2-film-pic">
       <picture class="v2-film-poster"><source media="(orientation: portrait)" srcset="{r}poster-s.webp"><img src="{r}poster-w.webp" alt="" loading="lazy" decoding="async"></picture>
       <canvas width="1280" height="720" role="img" aria-label="{escape(label)}"></canvas>
@@ -1368,7 +1369,7 @@ def service_film(s, lang):
         h, tp, t = FILM_PAGES[f["page"]], FILM_PAGES[f["page"]][lang], FILM_T[lang]
         return (f'<link rel="stylesheet" href="/film.css?v={FILM_V}">\n' + FILM_HEAD
                 + film_markup(base=f'/film/{f["version"]}/{f["take"]}/', room=f.get("room", "stage"), told=h["told"], screens=h["screens"], label=tp["label"],
-                              skip=tp["skip"], skip_href="#film-end", ask=tp["ask"], done_alt=tp["done_alt"], cards=tp["cards"], marks=h["marks"])
+                              skip=tp["skip"], skip_href="#film-end", ask=tp["ask"], done_alt=tp["done_alt"], cards=tp["cards"], marks=h["marks"], skip_shown=True)
                 + SERVICE_FILM_BAR + '<div id="film-end"></div>\n')
     scene, t = SERVICE_FILM_CARDS[f["take"]], FILM_T[lang]
     assert scene["slug"] == s["slug"], (f["take"], s["slug"])
@@ -1385,7 +1386,7 @@ def service_film(s, lang):
     label = f'{FILM_WORD[lang]}: {s[lang]["name"]}'
     return (f'<link rel="stylesheet" href="/film.css?v={FILM_V}">\n<link rel="stylesheet" href="/film-service.css?v={FILM_V}">\n' + FILM_HEAD
             + film_markup(base=f'/film/{f["version"]}/{f["take"]}/', room=f.get("room", "stage"), told=f.get("told", ""), screens=f.get("screens", scene["screens"]),
-                          label=label, skip=t["skip"], skip_href="#calc", ask=t["ask"], done_alt=text["cards"][-1]["h"], cards=cards)
+                          label=label, skip=t["skip"], skip_href="#calc", ask=t["ask"], done_alt=text["cards"][-1]["h"], cards=cards, skip_shown=True)
             + SERVICE_FILM_BAR)
 
 
