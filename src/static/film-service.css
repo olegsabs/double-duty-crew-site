@@ -14,3 +14,6 @@
   .film-on .v2-film-beats li[data-motion][data-veil][data-side="right"]::before { inset: -20% -20% -20% auto;
     background: linear-gradient(to left, rgba(var(--film-scrim), .86) 0, rgba(var(--film-scrim), .8) 45%, rgba(var(--film-scrim), .62) 65%, rgba(var(--film-scrim), .25) 85%, rgba(var(--film-scrim), 0) 100%); }
 }
+
+/* The still list of who asked for less motion: the price and the warranty in full ink there too, not grey. */
+.v2-film-beats .v2-film-small { color: var(--film-ink); opacity: 1; }
