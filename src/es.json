@@ -208,24 +208,24 @@
    ]
   },
   "heavy-lifting": {
-   "name": "Cargar y mover objetos pesados",
-   "short": "Dos pares de manos fuertes: reacomodar cuartos, llevar al depósito, cargar o descargar su camión o contenedor.",
-   "answer": "Un equipo de dos personas para objetos pesados cuesta $300 hasta 2 horas, $450 hasta 3 y $600 hasta 4. Cargamos, reacomodamos y subimos o bajamos; no transportamos objetos en nuestro vehículo.",
+   "name": "Levantar y reacomodar objetos pesados",
+   "short": "Dos pares de manos fuertes: reacomodar cuartos, llevar al depósito del edificio, entrar un sofá nuevo.",
+   "answer": "Un equipo de dos personas para objetos pesados cuesta $300 hasta 2 horas, $450 hasta 3 y $600 hasta 4. Llevamos y reacomodamos dentro de su casa y su edificio; no cargamos camiones ni transportamos objetos.",
    "do": [
     "Reacomodar muebles dentro de su casa o condominio",
     "Llevar y traer cosas del depósito de su edificio",
-    "Cargar o descargar un camión de alquiler o contenedor que usted reservó",
     "Colocar un sofá, colchón o electrodoméstico nuevo en su lugar",
     "Bajar muebles viejos a la acera o al cuarto de basura"
    ],
    "dont": [
+    "Cargar o descargar camiones y contenedores",
     "Transportar sus pertenencias en nuestro vehículo",
     "Desconectar electrodomésticos de gas, agua o electricidad"
    ],
    "faq": [
     [
-     "¿Traen camión?",
-     "No. Somos la mano de obra. Usted alquila el camión o contenedor, nosotros cargamos y descargamos."
+     "¿Cargan camiones de alquiler o contenedores?",
+     "No. Trabajamos dentro de su casa y su edificio: levantar, llevar y reacomodar."
     ],
     [
      "¿Pueden reservar el ascensor de servicio?",

@@ -168,9 +168,9 @@ const locales = {
     "Carga de objetos pesados"
   ],
   "services.liftInfo": [
-    "Два человека на срок до двух часов. Переставим мебель или загрузим вашу машину. Перевозку организуете вы.",
-    "Двоє людей на термін до двох годин. Переставимо меблі чи завантажимо вашу машину. Перевезення організуєте ви.",
-    "Dos personas por un máximo de dos horas. Reordenamos los muebles o cargamos tu camión. El transporte corre por tu cuenta."
+    "Два человека на срок до двух часов. Переставим мебель и перенесём тяжёлое внутри дома. Траки не грузим.",
+    "Двоє людей на термін до двох годин. Переставимо меблі й перенесемо важке всередині дому. Траки не вантажимо.",
+    "Dos personas por un máximo de dos horas. Reordenamos los muebles y llevamos lo pesado dentro de tu casa. No cargamos camiones."
   ],
   "services.fix": [
     "Мелкий ремонт",
@@ -888,9 +888,9 @@ const locales = {
     "Montaje de TV y pared"
   ],
   "service3": [
-    "Тяжёлое: поднять, переставить, погрузить",
-    "Важке: підняти, переставити, завантажити",
-    "Cargar y mover objetos pesados"
+    "Тяжёлое: поднять, переставить, занести",
+    "Важке: підняти, переставити, занести",
+    "Levantar y reacomodar objetos pesados"
   ],
   "service4": [
     "Мелкий ремонт",
