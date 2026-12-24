@@ -30,11 +30,13 @@ p{margin:0}.muted{color:var(--muted)}
 .price{font-size:52px;font-weight:600;line-height:1.1;letter-spacing:-.045em;margin:18px 0 30px;font-variant-numeric:tabular-nums}
 fieldset{border:0;margin:0;padding:0;min-width:0}
 legend{padding:0;font-weight:600;font-size:18px;margin-bottom:12px}
-.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.opt{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:76px;border:1.5px solid var(--line);border-radius:16px;background:#fff;cursor:pointer;text-align:center;padding:6px 4px;-webkit-tap-highlight-color:transparent}
-.opt.row{grid-column:1/-1;min-height:56px}
+.opts{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.opt{grid-column:span 2;position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:76px;border:1.5px solid var(--line);border-radius:16px;background:#fff;cursor:pointer;text-align:center;padding:6px 4px;-webkit-tap-highlight-color:transparent}
+.opt.row{grid-column:span 3;min-height:52px}
 .opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
 .opt b{font-size:19px;font-weight:650}.opt.row b{font-size:16px;font-weight:600}
+/* A touch quieter than the other choices, same colour and tap area (Oleg, 2026-12-24). */
+.opt.none b{font-size:14.5px;font-weight:500}
 .opt span{color:var(--muted);font-variant-numeric:tabular-nums}
 .opt:has(:checked){border-color:var(--ink);background:var(--ink);color:#fff}.opt:has(:checked) span{color:#d5dedb}
 .opt:has(:focus-visible),button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
@@ -43,11 +45,9 @@ legend{padding:0;font-weight:600;font-size:18px;margin-bottom:12px}
 .own input{flex:1;min-width:0;font:inherit;border:0;background:none;color:inherit;height:56px;padding:0 0 0 6px;outline:0}
 .own div:focus-within{outline:3px solid var(--teal);outline-offset:2px}
 .err{color:#9c2f1b;margin-top:10px;font-weight:500}
-.sum{margin:26px 0 14px;border-top:1px solid var(--line);padding-top:14px}
-.sum div{display:flex;justify-content:space-between;gap:16px;padding:3px 0;font-variant-numeric:tabular-nums}
-.sum .tot{font-weight:700;font-size:20px;padding-top:8px}
+.sum{min-height:24px;margin:22px 0 10px;text-align:center;color:var(--muted);font-variant-numeric:tabular-nums}
 button{display:block;width:100%;min-height:58px;border:0;border-radius:100px;background:var(--coral);color:#fff;font:600 18px/1.2 Inter,sans-serif;cursor:pointer}
-button:disabled{background:#ddd5c6;color:#5b5f58;cursor:default}
+button:disabled,button.idle{background:#ddd5c6;color:#5b5f58;cursor:default}
 .note{margin-top:14px;text-align:center;font-size:14px}
 #done:focus{outline:0}
 .done a.big{display:flex;align-items:center;justify-content:center;min-height:56px;border:1.5px solid var(--ink);border-radius:100px;font-weight:600;color:inherit;text-decoration:none;margin-top:26px}
@@ -69,8 +69,8 @@ footer{margin-top:40px;text-align:center;font-size:14px;color:var(--muted)}foote
 </fieldset>
 <div class="own" id="own" hidden><label for="cash" data-t="ownl"></label><div>$<input id="cash" inputmode="decimal" autocomplete="off" maxlength="8" placeholder="0" aria-describedby="err"></div></div>
 <p class="err" id="err" role="alert" hidden></p>
-<div class="sum" aria-live="polite"><div><span data-t="work"></span><span id="s-work"></span></div><div id="s-tipr" hidden><span data-t="tip"></span><span id="s-tip"></span></div><div class="tot" id="s-totr" hidden><span data-t="total"></span><span id="s-tot"></span></div></div>
-<button id="go" disabled></button>
+<p class="sum" id="sum" aria-live="polite"></p>
+<button id="go"></button>
 <p class="note muted" data-t="safe"></p>
 </form>
 <section id="done" class="done" hidden tabindex="-1"><h1 id="done-h"></h1><p id="done-p"></p><a class="big" id="review" data-t="review" hidden></a></section>
@@ -80,13 +80,13 @@ footer{margin-top:40px;text-align:center;font-size:14px;color:var(--muted)}foote
 (function(){
 'use strict';
 var L={
-en:{hi:'Hi {n}, your total is ready',hi0:'Your total is ready',tipq:'Would you like to add a tip?',own:'Other amount',none:'No tip',ownl:'Your tip',work:'Work',tip:'Tip',total:'Total',pick:'Choose a tip or “No tip”',pay:'Pay {s}',going:'Opening the payment page…',safe:'Card or Apple Pay. The payment page is run by Stripe, we never see your card number.',wait:'Loading…',big:'The most you can enter here is {s}.',bad:'Enter an amount, for example 15 or 12.50.',fail:'The payment page didn’t open. Nothing was charged. Please try again, or text us.',paid:'Paid, thank you!',paidp:'We received {s}.',paidt:'We received {s}, including a {t} tip. We really appreciate it.',closed:'This link is closed',closedp:'There is nothing to pay here. Questions? Text us.',lost:'We can’t find this link',lostp:'Please open the full link from our message, or text us.',review:'Leave a review',help:'Questions? Text us:'},
-es:{hi:'Hola {n}, su total está listo',hi0:'Su total está listo',tipq:'¿Desea agregar una propina?',own:'Otra cantidad',none:'Sin propina',ownl:'Su propina',work:'Trabajo',tip:'Propina',total:'Total',pick:'Elija una propina o «Sin propina»',pay:'Pagar {s}',going:'Abriendo la página de pago…',safe:'Tarjeta o Apple Pay. La página de pago es de Stripe, nosotros no vemos el número de su tarjeta.',wait:'Cargando…',big:'Lo máximo que puede poner aquí es {s}.',bad:'Escriba una cantidad, por ejemplo 15 o 12.50.',fail:'La página de pago no se abrió. No se cobró nada. Inténtelo de nuevo o escríbanos.',paid:'Pagado, ¡gracias!',paidp:'Recibimos {s}.',paidt:'Recibimos {s}, con una propina de {t}. Se lo agradecemos mucho.',closed:'Este enlace está cerrado',closedp:'Aquí no hay nada que pagar. ¿Preguntas? Escríbanos.',lost:'No encontramos este enlace',lostp:'Abra el enlace completo de nuestro mensaje o escríbanos.',review:'Dejar una reseña',help:'¿Preguntas? Escríbanos:'},
-ru:{hi:'{n}, ваш счёт готов',hi0:'Ваш счёт готов',tipq:'Хотите добавить чаевые?',own:'Другая сумма',none:'Без чаевых',ownl:'Ваши чаевые',work:'Работа',tip:'Чаевые',total:'Итого',pick:'Выберите чаевые или «Без чаевых»',pay:'Оплатить {s}',going:'Открываем страницу оплаты…',safe:'Карта или Apple Pay. Страницу оплаты ведёт Stripe, номер карты мы не видим.',wait:'Загружаем…',big:'Здесь можно указать не больше {s}.',bad:'Введите сумму, например 15 или 12.50.',fail:'Страница оплаты не открылась. Деньги не списаны. Попробуйте ещё раз или напишите нам.',paid:'Оплачено, спасибо!',paidp:'Мы получили {s}.',paidt:'Мы получили {s}, из них {t} чаевых. Нам очень приятно.',closed:'Эта ссылка закрыта',closedp:'Платить здесь ничего не нужно. Есть вопросы? Напишите нам.',lost:'Не нашли такую ссылку',lostp:'Откройте ссылку из нашего сообщения целиком или напишите нам.',review:'Оставить отзыв',help:'Вопросы? Напишите нам:'},
-uk:{hi:'{n}, ваш рахунок готовий',hi0:'Ваш рахунок готовий',tipq:'Бажаєте додати чайові?',own:'Інша сума',none:'Без чайових',ownl:'Ваші чайові',work:'Робота',tip:'Чайові',total:'Разом',pick:'Оберіть чайові або «Без чайових»',pay:'Сплатити {s}',going:'Відкриваємо сторінку оплати…',safe:'Картка або Apple Pay. Сторінку оплати веде Stripe, номер картки ми не бачимо.',wait:'Завантажуємо…',big:'Тут можна вказати не більше {s}.',bad:'Введіть суму, наприклад 15 або 12.50.',fail:'Сторінка оплати не відкрилася. Гроші не списано. Спробуйте ще раз або напишіть нам.',paid:'Сплачено, дякуємо!',paidp:'Ми отримали {s}.',paidt:'Ми отримали {s}, з них {t} чайових. Нам дуже приємно.',closed:'Це посилання закрите',closedp:'Платити тут нічого не потрібно. Є запитання? Напишіть нам.',lost:'Не знайшли такого посилання',lostp:'Відкрийте посилання з нашого повідомлення повністю або напишіть нам.',review:'Залишити відгук',help:'Запитання? Напишіть нам:'}};
+en:{hi:'Hi {n}, your total is ready',hi0:'Your total is ready',tipq:'Add a tip for the crew?',own:'Other amount',none:'No tip',ownl:'Your tip',plus:'{w} + {t} tip',pick:'Choose an option above.',pay0:'Pay',pay:'Pay {s}',going:'Opening the payment page…',safe:'Card or Apple Pay, through Stripe. We never see your card number.',wait:'Loading…',big:'The most you can enter here is {s}.',bad:'Enter an amount, for example 15 or 12.50.',fail:'The payment page didn’t open. Nothing was charged. Please try again, or text us.',paid:'Paid, thank you!',paidp:'We received {s}.',paidt:'We received {s}, including a {t} tip. We really appreciate it.',closed:'This link is closed',closedp:'There is nothing to pay here. Questions? Text us.',lost:'We can’t find this link',lostp:'Please open the full link from our message, or text us.',review:'Leave a review',help:'Questions? Text us:'},
+es:{hi:'Hola {n}, su total está listo',hi0:'Su total está listo',tipq:'¿Agregar una propina para el equipo?',own:'Otra cantidad',none:'Sin propina',ownl:'Su propina',plus:'{w} + {t} de propina',pick:'Elija una opción arriba.',pay0:'Pagar',pay:'Pagar {s}',going:'Abriendo la página de pago…',safe:'Tarjeta o Apple Pay, por Stripe. No vemos el número de su tarjeta.',wait:'Cargando…',big:'Lo máximo que puede poner aquí es {s}.',bad:'Escriba una cantidad, por ejemplo 15 o 12.50.',fail:'La página de pago no se abrió. No se cobró nada. Inténtelo de nuevo o escríbanos.',paid:'Pagado, ¡gracias!',paidp:'Recibimos {s}.',paidt:'Recibimos {s}, con una propina de {t}. Se lo agradecemos mucho.',closed:'Este enlace está cerrado',closedp:'Aquí no hay nada que pagar. ¿Preguntas? Escríbanos.',lost:'No encontramos este enlace',lostp:'Abra el enlace completo de nuestro mensaje o escríbanos.',review:'Dejar una reseña',help:'¿Preguntas? Escríbanos:'},
+ru:{hi:'{n}, ваш счёт готов',hi0:'Ваш счёт готов',tipq:'Добавить чаевые мастерам?',own:'Другая сумма',none:'Без чаевых',ownl:'Ваши чаевые',plus:'{w} + {t} чаевых',pick:'Выберите вариант выше.',pay0:'Оплатить',pay:'Оплатить {s}',going:'Открываем страницу оплаты…',safe:'Карта или Apple Pay, через Stripe. Номер карты мы не видим.',wait:'Загружаем…',big:'Здесь можно указать не больше {s}.',bad:'Введите сумму, например 15 или 12.50.',fail:'Страница оплаты не открылась. Деньги не списаны. Попробуйте ещё раз или напишите нам.',paid:'Оплачено, спасибо!',paidp:'Мы получили {s}.',paidt:'Мы получили {s}, из них {t} чаевых. Нам очень приятно.',closed:'Эта ссылка закрыта',closedp:'Платить здесь ничего не нужно. Есть вопросы? Напишите нам.',lost:'Не нашли такую ссылку',lostp:'Откройте ссылку из нашего сообщения целиком или напишите нам.',review:'Оставить отзыв',help:'Вопросы? Напишите нам:'},
+uk:{hi:'{n}, ваш рахунок готовий',hi0:'Ваш рахунок готовий',tipq:'Додати чайові майстрам?',own:'Інша сума',none:'Без чайових',ownl:'Ваші чайові',plus:'{w} + {t} чайових',pick:'Оберіть варіант вище.',pay0:'Сплатити',pay:'Сплатити {s}',going:'Відкриваємо сторінку оплати…',safe:'Картка або Apple Pay, через Stripe. Номер картки ми не бачимо.',wait:'Завантажуємо…',big:'Тут можна вказати не більше {s}.',bad:'Введіть суму, наприклад 15 або 12.50.',fail:'Сторінка оплати не відкрилася. Гроші не списано. Спробуйте ще раз або напишіть нам.',paid:'Сплачено, дякуємо!',paidp:'Ми отримали {s}.',paidt:'Ми отримали {s}, з них {t} чайових. Нам дуже приємно.',closed:'Це посилання закрите',closedp:'Платити тут нічого не потрібно. Є запитання? Напишіть нам.',lost:'Не знайшли такого посилання',lostp:'Відкрийте посилання з нашого повідомлення повністю або напишіть нам.',review:'Залишити відгук',help:'Запитання? Напишіть нам:'}};
 var $=function(i){return document.getElementById(i)},id=location.hash.slice(1),sid=new URLSearchParams(location.search).get('s')||'';
-var nav=(navigator.language||'en').slice(0,2),lang=L[nav]?nav:'en',data=null,state='wait',busy=false,fail=false;
-function usd(c){return '$'+(c%100?(c/100).toFixed(2):String(c/100))}
+var nav=(navigator.language||'en').slice(0,2),lang=L[nav]?nav:'en',data=null,state='wait',busy=false,fail=false,asked=false;
+function usd(c){return '$'+(c/100).toLocaleString('en-US',{minimumFractionDigits:c%100?2:0,maximumFractionDigits:2})}
 function t(k,v){return L[lang][k].replace(/\{(\w)\}/g,function(_,x){return v[x]})}
 function picked(){var c=document.querySelector('[name=tip]:checked');return c?c.value:''}
 // The chosen tip in cents; null while nothing valid is chosen.
@@ -103,9 +103,9 @@ function tip(){
 var DOLLARS_UP_TO=40000;
 function options(){
   var box=$('opts'),keep=picked();box.textContent='';
-  data.percents.map(function(p,i){return [String(i),p.percent+'%',data.amount<=DOLLARS_UP_TO?usd(p.cents):'']}).concat([['none',t('none')],['own',t('own')]]).forEach(function(o){
+  data.percents.map(function(p,i){return [String(i),p.percent+'%',data.amount<=DOLLARS_UP_TO?usd(p.cents):'']}).concat([['own',t('own')],['none',t('none')]]).forEach(function(o){
     var l=document.createElement('label'),r=document.createElement('input'),b=document.createElement('b');
-    l.className='opt'+(/^\d$/.test(o[0])?'':' row');r.type='radio';r.name='tip';r.value=o[0];r.checked=o[0]===keep;b.textContent=o[1];
+    l.className='opt'+(/^\d$/.test(o[0])?'':o[0]==='none'?' row none':' row');r.type='radio';r.name='tip';r.value=o[0];r.checked=o[0]===keep;b.textContent=o[1];
     l.append(r,b);if(o[2]){var s=document.createElement('span');s.textContent=o[2];l.append(s)}box.append(l);
   });
 }
@@ -113,13 +113,13 @@ function sum(){
   var c=tip(),own=picked()==='own',typed=$('cash').value.trim(),msg='';
   $('own').hidden=!own;
   if(own&&typed&&c===null)msg=/^\d+([.,]\d{0,2})?$/.test(typed)?t('big',{s:usd(data.cap)}):t('bad');
+  if(asked&&!msg)msg=picked()?t('bad'):t('pick');
   if(fail)msg=t('fail');
   $('err').hidden=!msg;$('err').textContent=msg;
-  $('s-work').textContent=usd(data.amount);
-  $('s-tipr').hidden=!c;$('s-totr').hidden=c===null;
-  if(c!==null){$('s-tip').textContent=usd(c);$('s-tot').textContent=usd(data.amount+c)}
-  $('go').disabled=c===null||busy;
-  $('go').textContent=busy?t('going'):c===null?(own?t('ownl'):t('pick')):t('pay',{s:usd(data.amount+c)});
+  // The price is already on top, so only a chosen tip adds a line; the button carries the total.
+  $('sum').textContent=c?t('plus',{w:usd(data.amount),t:usd(c)}):'';
+  $('go').disabled=busy;$('go').className=c===null?'idle':'';
+  $('go').textContent=busy?t('going'):c===null?t('pay0'):t('pay',{s:usd(data.amount+c)});
 }
 function draw(){
   document.documentElement.lang=lang;$('lang').value=lang;
@@ -145,10 +145,12 @@ function start(){
   }).catch(function(){state='wait';draw();$('wait').textContent=t('fail')});
 }
 $('lang').onchange=function(){lang=this.value;draw()};
-$('opts').onchange=function(){fail=false;sum();if(picked()==='own')$('cash').focus()};
-$('cash').oninput=function(){fail=false;sum()};
+$('opts').onchange=function(){fail=asked=false;sum();if(picked()==='own')$('cash').focus()};
+$('cash').oninput=function(){fail=asked=false;sum()};
 $('form').onsubmit=function(e){
-  e.preventDefault();var c=tip(),v=picked();if(c===null||busy)return;
+  e.preventDefault();var c=tip(),v=picked();if(busy)return;
+  // Nothing chosen yet: say so and lead to the choice instead of a dead button.
+  if(c===null){asked=true;sum();(v?$('cash'):document.querySelector('[name=tip]')).focus();return}
   busy=true;fail=false;sum();
   fetch('/api/pay',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:id,lang:lang,tip:/^\d$/.test(v)?{percent:data.percents[+v].percent}:{cents:c}})})
   .then(function(r){if(!r.ok)throw 0;return r.json()})
