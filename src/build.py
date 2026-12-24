@@ -946,8 +946,9 @@ def film_markup(*, base, room, told, screens, label, skip, skip_href, ask, done_
 </section>
 <script>(function(){{var t=document.getElementById("film"),h=document.documentElement,done=false;if(!t)return;
 function go(){{if(done)return;done=true;var s=document.createElement("script");s.src="/film.js?v={FILM_V}";s.onload=function(){{window.ddcHomeFilm=ddcFilm.mount(t)}};s.onerror=function(){{h.classList.remove("film-on")}};document.head.appendChild(s)}}
-if(h.classList.contains("film-on")){{if("IntersectionObserver" in window)new IntersectionObserver(function(e,o){{if(e[0].isIntersecting){{o.disconnect();go()}}}},{{rootMargin:"150% 0px"}}).observe(t);else go()}}
-var a=t.querySelector(".v2-film-ask");if(a)a.addEventListener("click",function(){{h.classList.remove("film-ask","film-calm");h.classList.add("film-on");go();t.scrollIntoView()}})}})()</script>
+function near(){{h.classList.add("film-font");if(h.classList.contains("film-on"))go()}}
+if("IntersectionObserver" in window)new IntersectionObserver(function(e,o){{if(e[0].isIntersecting){{o.disconnect();near()}}}},{{rootMargin:"150% 0px"}}).observe(t);else near()
+var a=t.querySelector(".v2-film-ask");if(a)a.addEventListener("click",function(){{h.classList.remove("film-ask","film-calm");h.classList.add("film-on","film-font");go();t.scrollIntoView()}})}})()</script>
 """
 
 
@@ -1149,8 +1150,11 @@ def home_v2(lang):
 
     alts = "".join(f'<link rel="alternate" hreflang="{l}" href="{SITE["domain"]}{alt[l]}">\n' for l in LANGS)
     desc = t["desc"]
+    # The fonts are files (shared with the inner pages), fetched next to the stylesheet instead of inside it.
+    v2_fonts = "".join(f'<link rel="preload" href="/fonts/{f}.woff2" as="font" type="font/woff2" crossorigin>\n' for f in
+                       ["inter-var-latin", "fraunces-500-latin"] + (["inter-var-cyrillic"] if lang in ("ru", "uk") else []))
     return f"""<!doctype html>
-<html lang="{lang}" id="top" data-packed-three>
+<html lang="{lang}" id="top">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -1172,7 +1176,7 @@ def home_v2(lang):
 <meta name="theme-color" content="#f6f2ea">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/v2.css?v={V2_V}">
+{v2_fonts}<link rel="stylesheet" href="/v2.css?v={V2_V}">
 {film_head}{tracking()}{ld(business_ld())}
 </head>
 {body}</html>
@@ -2116,7 +2120,18 @@ def main(out):
             write(out, tv_url(lang, a["slug"]), tv_article(lang, a)); urls.append(tv_url(lang, a["slug"]))
     for lang in LANGS:
         write(out, PREFIX[lang] + "/review/", review_page(lang))
-    for f in ("styles.css", "app.js", "track.js", "v2.css", "v2.js", "film.css", "film.js", "film-service.css", "film-fraunces.woff2", "film-fraunces-OFL.txt", "coast.css", "coast.js", "favicon.svg", "og.png", "apple-touch-icon.png"):
+    # v2.js carries three.js packed inside for a three-file preview. The site serves it as a file of its own,
+    # fetched only when the 3D scene starts, so the page script is a third of the size.
+    v2 = open(os.path.join(here, "static", "v2.js"), encoding="utf-8").read()
+    i, j = v2.index("function packedThree(){return '"), v2.rindex("'}")
+    lic = v2[v2.rindex("/*", 0, i):i]
+    packed = v2[i + len("function packedThree(){return '"):j]
+    import base64, gzip
+    with open(os.path.join(out, "three.module.min.js"), "wb") as f:
+        f.write(lic.replace("Embedded fallback for a three-file preview. ", "").replace("ESM, gzip.", "ESM.").encode() + gzip.decompress(base64.b64decode(packed)))
+    with open(os.path.join(out, "v2.js"), "w", encoding="utf-8") as f:
+        f.write(v2[:v2.rindex("/*", 0, i)] + "function packedThree(){return ''}" + v2[j + 2:])
+    for f in ("styles.css", "app.js", "track.js", "v2.css", "film.css", "film.js", "film-service.css", "film-fraunces.woff2", "film-fraunces-OFL.txt", "coast.css", "coast.js", "favicon.svg", "og.png", "apple-touch-icon.png"):
         shutil.copy(os.path.join(here, "static", f), os.path.join(out, f))
     write(out, "/v2.js", open(os.path.join(here, "static", "v2.js"), encoding="utf-8").read())  # its texts name prices
     shutil.copytree(os.path.join(here, "static", "work"), os.path.join(out, "work"), dirs_exist_ok=True)

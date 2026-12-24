@@ -1777,6 +1777,13 @@ function saveDraft() {
       if(!film){
         const gl=canvas.getContext('webgl2',{alpha:true,antialias:true,powerPreference:'low-power',failIfMajorPerformanceCaveat:true});
         if(!gl)throw Error('WebGL unavailable');
+        // A software renderer draws this scene at a few frames a second and freezes the page while it tries:
+        // the photo stays, and Replay still starts the scene for whoever asks.
+        if(initial){
+          const info=gl.getExtension('WEBGL_debug_renderer_info');
+          const name=info?String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL)):'';
+          if(/swiftshader|llvmpipe|softpipe|software|basic render/i.test(name)){stop();replay.hidden=false;return;}
+        }
         const [T]=await Promise.all([loadThree(),clean.decode(),poster.decode()]);
         if(expired)return;
         film=build(T,gl);
@@ -1806,9 +1813,12 @@ function saveDraft() {
   const constrained = network?.saveData || ['2g','slow-2g'].includes(network?.effectiveType)
       || navigator.hardwareConcurrency<=2 || navigator.deviceMemory<=2;
   if(!motionOff.matches&&!constrained){
-    requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    // The scene waits for the page itself: first the photo, the text and the buttons, then, in a quiet moment, the 3D.
+    const begin=()=>{
       if(!stage.classList.contains('v2-before')&&performance.now()<9000) play(true);else stop();
-    }));
+    };
+    const quiet=()=>('requestIdleCallback' in window?requestIdleCallback(begin,{timeout:1200}):setTimeout(begin,200));
+    if(document.readyState==='complete')quiet();else addEventListener('load',quiet,{once:true});
   } else { stop(); if(motionOff.matches) replay.hidden=false; }
 }
 
