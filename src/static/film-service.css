@@ -23,4 +23,14 @@
 @media (max-height: 480px) and (min-aspect-ratio: 5/4) {
   .film-on .v2-film-beats li[data-motion][data-side="right"] { width: max-content; max-width: min(320px, 100%); }
   .film-on .v2-film-beats li[data-motion][data-side="right"] .v2-film-whole { display: block; }      /* a sentence a line */
+  /* film.css hides every other line of a card here; these scenes leave room beside the picture, so the button of the last card stays */
+  .film-on .v2-film-beats li[data-motion] p:has(.v2-film-cta) { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; }
+}
+@media (max-height: 480px) and (min-aspect-ratio: 5/4) {
+  .film-on .v2-film-beats li[data-motion]:has(.v2-film-cta) .v2-film-whole { display: block; }
+}
+/* the smallest phone on its side: closer to the edge, so that the button ends before the picture begins */
+@media (max-height: 480px) and (min-aspect-ratio: 5/4) and (max-width: 760px) {
+  .film-on .v2-film-beats li[data-motion] { --edge: 4px; }
+  .film-on .v2-film-beats li[data-motion] .v2-film-cta { padding-inline: 12px; }
 }
