@@ -28,6 +28,8 @@ USD = re.compile(r"\$\s?(\d[\d,]*)(?!\w)")
 # Pages that show other money: the friend's gift, a card payment, the partners' own pages, legal texts.
 SKIP = ("gift", "pay", "money", "hq", "j", "privacy", "terms", "check")
 OK = {2500, 500, 1500, 4000, 10000, 0, 1}
+# What stores ask for the closet systems themselves (closets_guide.json): not ours, and only on this page.
+STORE = {os.path.join("services", "closets", "index.html"): {150, 340, 400, 1100, 2100, 3400}}
 
 
 def amounts(root):
@@ -53,7 +55,9 @@ def main():
             assert "function packedThree(){return ''}" in f.read(), "v2.js carries three.js again"
     assert now.keys() == moved.keys()
     ours = set(P.values())
-    stuck = {f: sorted({n for n in ns if n < 5000 and n not in OK}) for f, ns in moved.items()}
+    def store(f):
+        return next((v for k, v in STORE.items() if f.endswith(k)), set())
+    stuck = {f: sorted({n for n in ns if n < 5000 and n not in OK | store(f)}) for f, ns in moved.items()}
     stuck = {f: ns for f, ns in stuck.items() if ns}
     assert not stuck, stuck
     seen = sum(n in ours for ns in now.values() for n in ns)

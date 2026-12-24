@@ -317,6 +317,42 @@
      "Alguien debe abrirnos, mostrar dónde va cada cosa y revisar el resultado. No hace falta que nos mire trabajar."
     ]
    ]
+  },
+  "closets": {
+   "name": "Clósets y roperos: instalación",
+   "short": "elfa, BOAXEL, ClosetMaid o PAX: usted compra el sistema y nosotros dos lo instalamos nivelado y bien fijado.",
+   "answer": "Usted compra el sistema y nosotros lo instalamos. Un sistema colgado en la pared, como elfa, IKEA BOAXEL o ClosetMaid, cuesta desde $[W9], según su plano y sus fotos. IKEA PAX y roperos grandes similares: $[A4] por sección. Usted sabe el total antes de que lleguemos.",
+   "do": [
+    "Antes del precio comparamos el plano de la tienda con las fotos y medidas del cuarto",
+    "Contamos las piezas con la lista del pedido antes de taladrar",
+    "Riel superior a nivel, fijado a los montantes o al concreto con los anclajes correctos",
+    "Soportes, repisas, barras, cajones y canastas colgados según su plano",
+    "Secciones PAX unidas, fijadas a la pared y con las puertas alineadas",
+    "Antes de irnos probamos repisas y barras con carga a mano"
+   ],
+   "dont": [
+    "Carpintería y muebles empotrados a medida",
+    "Iluminación con cableado: es trabajo de un electricista con licencia",
+    "Mover paredes o cualquier trabajo que requiera permiso"
+   ],
+   "faq": [
+    [
+     "¿Venden el sistema de clóset?",
+     "No. Usted lo compra a su nombre, así la garantía y las devoluciones de la tienda siguen siendo suyas. Instalamos lo que compró."
+    ],
+    [
+     "¿Y si falta una pieza?",
+     "Primero contamos las piezas con la lista del pedido. Si falta algo, lo sabe antes del primer agujero y puede pedirlo a la tienda."
+    ],
+    [
+     "¿Se puede colgar un clóset en una pared de concreto?",
+     "Sí. El concreto, el bloque y los montantes de madera o de metal llevan anclajes distintos. Envíe una foto de la pared vacía y díganos qué sabe de ella."
+    ],
+    [
+     "¿Quitan las repisas viejas?",
+     "Sí. Quitar las repisas viejas y tapar los agujeros entra en el mismo total. Envíe una foto de lo que hay ahora."
+    ]
+   ]
   }
  }
 }
