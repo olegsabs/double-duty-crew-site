@@ -1465,7 +1465,10 @@ def service_film(s, lang):
         small = f'<p class="v2-film-small">{escape(c["p"])}</p>' if c.get("p") else ""
         # the site's main button (art direction): coral, 48 px or taller; v2-film-cta keeps the film's own link rules off it
         more = f'<p><a class="btn btn-accent v2-film-cta" href="{"#calc" if built else "#quote"}" data-ev="film_cta">{escape(text["cta"])}</a></p>' if i == n else ""
-        cards += (f'<li data-card="{escape(c["id"])}" data-motion="rise" data-side="{escape(c["side"])}" data-veil>'
+        # the frames a card stands for come with the pictures; "ranges" in service_films.json wins over them
+        own = scene.get("ranges", {}).get(c["id"])
+        frames = f' data-from="{own[0]}" data-to="{own[1]}"' if own else ""
+        cards += (f'<li data-card="{escape(c["id"])}" data-motion="rise" data-side="{escape(c["side"])}"{frames} data-veil>'
                   f'<h2 class="v2-film-big">{c["big"]}</h2>{small}{more}</li>')
     label = f'{FILM_WORD[lang]}: {s[lang]["name"]}'
     return (f'<link rel="stylesheet" href="/film.css?v={FILM_V}">\n<link rel="stylesheet" href="/film-service.css?v={FILM_V}">\n' + FILM_HEAD
