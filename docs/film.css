@@ -90,7 +90,8 @@
 
 /* words that ride with the film: the cards in one place, like the title block of a drawing; two of them stand on the
    right (data-side), because the work is at the lower left there. Only the card that stands takes the pointer */
-.film-on .v2-film-beats { --pad: 28px; position: absolute; z-index: 2; top: 28px; left: 28px; right: 28px; bottom: 28px; grid-template-rows: minmax(0, 1fr); max-width: none; margin: 0; padding: 0; gap: 0; pointer-events: none; }
+/* --side: the margin left and right, never under a phone's notch where the page asks for the whole screen (viewport-fit=cover) */
+.film-on .v2-film-beats { --pad: 28px; --side: max(var(--pad), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)); position: absolute; z-index: 2; top: 28px; left: var(--side); right: var(--side); bottom: 28px; grid-template-rows: minmax(0, 1fr); max-width: none; margin: 0; padding: 0; gap: 0; pointer-events: none; }
 .film-on .v2-film-beats li { grid-area: 1 / 1; align-self: end; justify-self: start; opacity: 0; max-width: none;
             width: min(26em, calc(100vw - 56px)); padding: 18px 20px 20px; border: 1px solid var(--film-line); border-radius: 4px;
             background: rgba(var(--film-scrim), .84); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
@@ -110,7 +111,7 @@
 }
 /* a phone on its side: the picture is some 340 px tall, so a card is one line; the rest of it stays for a screen reader */
 @media (max-height: 480px) and (min-aspect-ratio: 5/4) {
-  .film-on .v2-film-beats { --pad: 16px; left: 16px; right: 16px; bottom: 12px; }
+  .film-on .v2-film-beats { --pad: 16px; bottom: 12px; }
   .film-on .v2-film-beats li { width: auto; max-width: 62vw; padding: 8px 12px; }
   .film-on .v2-film-beats :is(h2, h3) { font-size: 16px; }
   .film-on .v2-film-beats p, .film-on .v2-film-beats .v2-film-step { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -137,7 +138,7 @@
 
 .film-on .v2-film-beats li[data-motion] {
   --big: 56px; --small: 28px; --glyph: calc(var(--film-h) * .28);          /* --glyph: the height of the great numeral */
-  --edge: calc(clamp(28px, 6vw, 96px) - var(--pad));
+  --edge: max(0px, calc(clamp(28px, 6vw, 96px) - var(--side)));
   align-self: center; width: min(480px, 100%); margin: 0 var(--edge); padding: 0; gap: 14px; border: 0; border-radius: 0;
   background: none; -webkit-backdrop-filter: none; backdrop-filter: none; isolation: isolate; font-family: var(--film-text, inherit); }
 .film-on .v2-film-beats li[data-motion][data-side="right"] { justify-self: end; }
@@ -161,7 +162,7 @@
 @media (min-aspect-ratio: 5/4) and (min-width: 1000px) {
   .film-on .v2-film-beats li[data-motion]:not([data-side="screen"]) {
     --pic: max(100vw, calc(var(--film-h) * 16 / 9));
-    --room: calc(50vw - var(--pic) * .165 - var(--pad) - var(--edge));
+    --room: calc(50vw - var(--pic) * .165 - var(--side) - var(--edge));
     --col: clamp(280px, var(--room), 480px);
     --big: calc(var(--col) * .1167); --small: clamp(22px, calc(var(--col) * .0583), 28px);
     width: min(var(--col), 100%); }
@@ -171,7 +172,7 @@
 .film-on .v2-film-beats li[data-motion][data-side="screen"] {
   --wide: var(--film-rect-w, 440px); --big: clamp(22px, calc(var(--wide) * .094), 44px); --small: clamp(14px, calc(var(--wide) * .0515), 24px);
   grid-area: auto; position: absolute; margin: 0; padding: 0 3%; gap: 12px; align-items: center; justify-content: center; text-align: center;
-  left: calc(var(--film-rect-l, 0px) - var(--pad)); top: calc(var(--film-rect-t, 0px) - var(--pad)); width: var(--wide); height: var(--film-rect-h, auto); }
+  left: calc(var(--film-rect-l, 0px) - var(--side)); top: calc(var(--film-rect-t, 0px) - var(--pad)); width: var(--wide); height: var(--film-rect-h, auto); }
 
 /* the motion: in, up 24 px out of a blur; out, 16 px further up. The small line, the button and whatever else follow the big line */
 .film-on .v2-film-beats li[data-motion] > * { --come: var(--in2, 1);
