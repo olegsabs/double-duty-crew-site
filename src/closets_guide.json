@@ -1,0 +1,118 @@
+{
+ "en": {
+  "budget_h": "What your budget buys",
+  "checked": "Rough totals for the goods only, installation is separate. Store prices across the US, checked December 23, 2026. They change, so look at the store before you order.",
+  "budget": [
+   ["$500", "One wall", "A top track, two hanging rods and four ventilated shelves."],
+   ["$1,500", "Two walls", "Double and long hanging, shelves, shoe shelves, one stack of drawers or baskets."],
+   ["$4,000", "Three walls", "Wood-look fronts, drawers, a shoe wall and accessories."],
+   ["$10,000+", "A built-in look", "Island, lighting, cabinetry made to order. Custom companies build this, not us."]
+  ],
+  "systems_h": "Which system to choose",
+  "systems_p": "Ranges for the goods, before installation.",
+  "systems": [
+   ["$150–500", "Rail on the wall", "ClosetMaid ShelfTrack, Rubbermaid, IKEA BOAXEL. For one reach-in closet."],
+   ["$400–3,400", "elfa, ready-made sets", "Also hangs from one top track. A full walk-in ran $4,000–6,200 at full price."],
+   ["$340–2,100", "IKEA PAX", "Wardrobes with frames and doors. The tall frame is about 93 inches high: check your ceiling first."],
+   ["$1,100–7,000", "Custom closet companies", "Measured, built and installed by their own crews. Luxury projects go far higher."]
+  ],
+  "names": "Double Duty Crew works independently. We are not affiliated with these brands, and they do not endorse us. All names belong to their owners.",
+  "measure_h": "Measure before you order",
+  "measure_p": "Ten minutes with a tape saves a trip back to the store.",
+  "measure": [
+   "Width of each wall at three heights: floor, middle, top. Use the smallest number.",
+   "Ceiling height on the left and on the right.",
+   "Depth, and how far the door swings in.",
+   "Baseboards, outlets, switches, vents and access panels: mark them on the plan.",
+   "What the wall is made of. In condo towers here it is often concrete or metal studs.",
+   "When the boxes arrive, check them against the order list before anyone drills."
+  ]
+ },
+ "ru": {
+  "budget_h": "Что даёт ваш бюджет",
+  "checked": "Примерные суммы только за товар, установка отдельно. Цены магазинов США, проверено 23 декабря 2026 года. Они меняются, поэтому перед заказом загляните в магазин.",
+  "budget": [
+   ["$500", "Одна стена", "Верхняя рейка, две штанги и четыре сетчатые полки."],
+   ["$1,500", "Две стены", "Штанги в два яруса и для длинных вещей, полки, полки для обуви, один блок ящиков или корзин."],
+   ["$4,000", "Три стены", "Фасады под дерево, ящики, стена для обуви и аксессуары."],
+   ["$10,000+", "Как встроенная", "Остров, свет, мебель на заказ. Это делают фирмы на заказ, не мы."]
+  ],
+  "systems_h": "Какую систему выбрать",
+  "systems_p": "Цены на товар, без установки.",
+  "systems": [
+   ["$150–500", "Рейка на стене", "ClosetMaid ShelfTrack, Rubbermaid, IKEA BOAXEL. На одну нишу."],
+   ["$400–3,400", "elfa, готовые наборы", "Тоже висит на одной верхней рейке. Целая гардеробная комната без скидок выходила в $4,000–6,200."],
+   ["$340–2,100", "IKEA PAX", "Шкафы с каркасом и дверями. Высокий каркас около 236 см: сначала проверьте потолок."],
+   ["$1,100–7,000", "Фирмы на заказ", "Сами меряют, делают и ставят. Люксовые проекты намного дороже."]
+  ],
+  "names": "Double Duty Crew работает независимо. Мы не связаны с этими марками и не рекомендованы ими. Все названия принадлежат их владельцам.",
+  "measure_h": "Сначала замер, потом заказ",
+  "measure_p": "Десять минут с рулеткой экономят поездку обратно в магазин.",
+  "measure": [
+   "Ширина каждой стены на трёх высотах: у пола, посередине, вверху. Берите меньшую.",
+   "Высота потолка слева и справа.",
+   "Глубина и то, насколько дверь открывается внутрь.",
+   "Плинтусы, розетки, выключатели, вентиляция и люки: отметьте их на плане.",
+   "Из чего стена. В здешних башнях это часто бетон или металлические стойки.",
+   "Когда придут коробки, сверьте их со списком заказа до первого отверстия."
+  ]
+ },
+ "uk": {
+  "budget_h": "Що дає ваш бюджет",
+  "checked": "Приблизні суми лише за товар, встановлення окремо. Ціни магазинів США, перевірено 23 грудня 2026 року. Вони змінюються, тож перед замовленням загляньте в магазин.",
+  "budget": [
+   ["$500", "Одна стіна", "Верхня рейка, дві штанги та чотири сітчасті полиці."],
+   ["$1,500", "Дві стіни", "Штанги у два яруси та для довгих речей, полиці, полиці для взуття, один блок шухляд або кошиків."],
+   ["$4,000", "Три стіни", "Фасади під дерево, шухляди, стіна для взуття та аксесуари."],
+   ["$10,000+", "Як вбудована", "Острів, світло, меблі на замовлення. Це роблять фірми на замовлення, не ми."]
+  ],
+  "systems_h": "Яку систему обрати",
+  "systems_p": "Ціни на товар, без встановлення.",
+  "systems": [
+   ["$150–500", "Рейка на стіні", "ClosetMaid ShelfTrack, Rubbermaid, IKEA BOAXEL. На одну нішу."],
+   ["$400–3,400", "elfa, готові набори", "Теж висить на одній верхній рейці. Ціла гардеробна кімната без знижок виходила у $4,000–6,200."],
+   ["$340–2,100", "IKEA PAX", "Шафи з каркасом і дверима. Високий каркас близько 236 см: спершу перевірте стелю."],
+   ["$1,100–7,000", "Фірми на замовлення", "Самі міряють, роблять і ставлять. Люксові проєкти набагато дорожчі."]
+  ],
+  "names": "Double Duty Crew працює незалежно. Ми не пов'язані з цими марками й не рекомендовані ними. Усі назви належать їхнім власникам.",
+  "measure_h": "Спершу замір, потім замовлення",
+  "measure_p": "Десять хвилин із рулеткою заощаджують поїздку назад до магазину.",
+  "measure": [
+   "Ширина кожної стіни на трьох висотах: біля підлоги, посередині, вгорі. Беріть меншу.",
+   "Висота стелі ліворуч і праворуч.",
+   "Глибина і те, наскільки двері відчиняються всередину.",
+   "Плінтуси, розетки, вимикачі, вентиляція та люки: позначте їх на плані.",
+   "З чого стіна. У тутешніх вежах це часто бетон або металеві стійки.",
+   "Коли прийдуть коробки, звірте їх зі списком замовлення до першого отвору."
+  ]
+ },
+ "es": {
+  "budget_h": "Qué compra su presupuesto",
+  "checked": "Montos aproximados solo de los productos, la instalación va aparte. Precios de tiendas en EE. UU., revisados el 23 de diciembre de 2026. Cambian, así que mire la tienda antes de pedir.",
+  "budget": [
+   ["$500", "Una pared", "Un riel superior, dos barras y cuatro repisas de rejilla."],
+   ["$1,500", "Dos paredes", "Barras a dos alturas y para prendas largas, repisas, zapatero y un módulo de cajones o canastas."],
+   ["$4,000", "Tres paredes", "Frentes tipo madera, cajones, pared de zapatos y accesorios."],
+   ["$10,000+", "Aspecto empotrado", "Isla, luz y muebles a medida. Lo hacen empresas a medida, no nosotros."]
+  ],
+  "systems_h": "Qué sistema elegir",
+  "systems_p": "Precios de los productos, sin instalación.",
+  "systems": [
+   ["$150–500", "Riel en la pared", "ClosetMaid ShelfTrack, Rubbermaid, IKEA BOAXEL. Para un clóset empotrado sencillo."],
+   ["$400–3,400", "elfa, conjuntos listos", "También cuelga de un riel superior. Un vestidor completo costaba $4,000–6,200 sin descuento."],
+   ["$340–2,100", "IKEA PAX", "Roperos con estructura y puertas. La estructura alta mide unos 236 cm: revise primero el techo."],
+   ["$1,100–7,000", "Empresas a medida", "Miden, fabrican e instalan con su propio equipo. Los proyectos de lujo cuestan mucho más."]
+  ],
+  "names": "Double Duty Crew es un servicio independiente. No estamos afiliados a estas marcas ni avalados por ellas. Todos los nombres pertenecen a sus dueños.",
+  "measure_h": "Mida antes de pedir",
+  "measure_p": "Diez minutos con la cinta le ahorran volver a la tienda.",
+  "measure": [
+   "Ancho de cada pared a tres alturas: piso, medio y arriba. Use el menor.",
+   "Altura del techo a la izquierda y a la derecha.",
+   "Profundidad y cuánto abre la puerta hacia adentro.",
+   "Zócalos, enchufes, interruptores, rejillas y registros: márquelos en el plano.",
+   "De qué es la pared. En las torres de aquí suele ser concreto o montantes de metal.",
+   "Cuando lleguen las cajas, revíselas con la lista del pedido antes de taladrar."
+  ]
+ }
+}

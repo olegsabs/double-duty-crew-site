@@ -927,6 +927,11 @@ const locales = {
     "Setup Day: дім за один день",
     "Setup Day: su casa en un día"
   ],
+  "service8": [
+    "Гардеробные и шкафы: установка",
+    "Гардеробні та шафи: встановлення",
+    "Clósets y roperos: instalación"
+  ],
   "city13": [
     "Другое",
     "Інше",

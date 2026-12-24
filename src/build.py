@@ -124,6 +124,7 @@ REVIEW_PICKS = {
     "home-setup": ("Skyler V.", "Finn J.", "Jody J."),
     "small-repairs": ("Jody J.", "Skyler V.", "Finn J."),
     "heavy-lifting": ("Yanick R.", "Jody J.", "Finn J."),
+    "closets": ("Jhon N.", "Sabrina E.", "Skyler V."),
     "city": ("Skyler V.", "Jhon N."),
 }
 assert all(len(set(v)) == len(v) and set(v) <= {n for _, n, _ in REVIEWS} for v in REVIEW_PICKS.values())
@@ -262,6 +263,28 @@ SERVICES = [
             "do": ["Собираем мебель и крепим её к стене", "Вешаем телевизоры, картины, зеркала, полки, карнизы и жалюзи", "Расставляем всё так, как вам нужно", "Защищаем пол и стены, пока работаем", "Выносим упаковку туда, где в вашем здании мусор или переработка, и пылесосим перед уходом", "В тот же день присылаем фото готовых комнат"],
             "dont": ["Электрика, сантехника, кондиционеры и проводка в стене", "Кронштейны, особый крепёж и другие материалы: ваши или по цене магазина", "Перевозка мебели между адресами"],
             "faq": [("Всё успеете за один день?", "Пришлите фото комнат и коробок и список. До бронирования скажем, что помещается в день. Если нужно больше времени, вы узнаете об этом и о цене заранее, а не на месте."), ("А если список короткий?", "Тогда посчитаем по ценам за каждую работу, если так дешевле пакета."), ("Нужно ли быть дома?", "Кто-то должен открыть дверь, показать, что куда, и принять работу. Стоять рядом не нужно.")],
+        },
+    },
+    {
+        "slug": "closets",
+        "icon": "closet",
+        "price_from": P["W9"],
+        "unit": "photo",
+        "en": {
+            "name": "Closets and wardrobes, installed",
+            "short": "elfa, BOAXEL, ClosetMaid or PAX: you buy the system, two of us install it level and anchored.",
+            "answer": "You buy the closet system, we install it. A wall-hung system such as elfa, IKEA BOAXEL or ClosetMaid starts at $[W9], priced from your plan and photos. IKEA PAX and similar large wardrobes are $[A4] per section. You get one total before we come.",
+            "do": ["Your store plan compared with the photos and sizes of the room before we name the price", "Parts counted against the order list before we drill", "Top track set level and fixed into studs, or into concrete with the right anchors", "Standards, shelves, rods, drawers and baskets hung to your plan", "PAX frames joined, anchored to the wall, doors aligned", "Shelves and rods load-tested by hand before we leave"],
+            "dont": ["Custom carpentry and built-ins made to order", "Wired lighting: that is a job for a licensed electrician", "Moving walls, or any work that needs a permit"],
+            "faq": [("Do you sell the closet system?", "No. You buy it in your own name, so the store's warranty and returns stay with you. We install what you bought."), ("What if a part is missing?", "We count the parts against the order list first. If something is missing, you know it before the first hole, and you can ask the store for it."), ("Can you hang a closet on a concrete wall?", "Yes. Concrete, block, wood studs and metal studs each take different anchors. Send a photo of the empty wall and tell us what you know about it."), ("Can you take down the old shelves?", "Yes. Taking down old shelving and patching the holes goes into the same total. Send a photo of what is there now.")],
+        },
+        "ru": {
+            "name": "Гардеробные и шкафы: установка",
+            "short": "elfa, BOAXEL, ClosetMaid или PAX: систему покупаете вы, мы вдвоём ставим её ровно и надёжно крепим.",
+            "answer": "Систему покупаете вы, мы её устанавливаем. Навесная система вроде elfa, IKEA BOAXEL или ClosetMaid стоит от $[W9], считаем по вашему плану и фото. IKEA PAX и похожие большие шкафы: $[A4] за секцию. Общую сумму вы знаете до нашего приезда.",
+            "do": ["До цены сверяем план из магазина с фото и размерами комнаты", "До сверления пересчитываем детали по списку заказа", "Верхнюю рейку ставим по уровню и крепим в стойки, а в бетон на подходящие анкеры", "Вешаем стойки, полки, штанги, ящики и корзины по вашему плану", "Секции PAX соединяем, крепим к стене, двери выравниваем", "Перед уходом проверяем полки и штанги нагрузкой руками"],
+            "dont": ["Столярка и встроенная мебель на заказ", "Проводная подсветка: это работа лицензированного электрика", "Перенос стен и всё, что требует разрешения"],
+            "faq": [("Вы продаёте гардеробные системы?", "Нет. Вы покупаете на своё имя, поэтому гарантия и возврат в магазине остаются за вами. Мы ставим то, что вы купили."), ("А если не хватает детали?", "Сначала пересчитываем детали по списку заказа. Если чего-то нет, вы узнаете об этом до первого отверстия и сможете запросить деталь в магазине."), ("Можно повесить гардеробную на бетонную стену?", "Да. Для бетона, блока, деревянных и металлических стоек нужен разный крепёж. Пришлите фото пустой стены и напишите, что о ней знаете."), ("Снимете старые полки?", "Да. Демонтаж старых полок и заделка отверстий войдут в ту же сумму. Пришлите фото того, что висит сейчас.")],
         },
     },
 ]
@@ -553,6 +576,7 @@ ICONS = {
     "tv": '<rect x="3" y="5" width="18" height="11.5" rx="1.5"/><path d="M12 16.5V20M8 20h8"/>',
     "lift": '<rect x="5" y="10" width="14" height="10" rx="1.5"/><path d="M5 14.5h14M12 7V2.8M9.5 5.2 12 2.7l2.5 2.5"/>',
     "wrench": '<path d="M14.7 6.3a4 4 0 0 1-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4 2.5-2.5Z"/>',
+    "closet": '<rect x="4" y="3.5" width="16" height="17" rx="1.5"/><path d="M12 3.5v17M4 8h8M6.5 11v4M9.5 11v4M12 9h8M12 14.5h8"/>',
     "home": '<path d="M3.5 11 12 4l8.5 7M5.5 9.5V20h13V9.5M10 20v-5.5h4V20"/>',
     "phone": '<path d="M6 3H4a1.5 1.5 0 0 0-1.5 1.6C3 13 11 21 19.4 21.5A1.5 1.5 0 0 0 21 20v-3a1.5 1.5 0 0 0-1.1-1.5l-3.8-1a1.5 1.5 0 0 0-1.5.45L13 16.45a16.6 16.6 0 0 1-5.45-5.5L9 9.5A1.5 1.5 0 0 0 9.45 8L8.5 4A1.5 1.5 0 0 0 7 3Z"/>',
     "star": '<path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9L3.5 9.7l5.9-.8Z"/>',
@@ -570,7 +594,7 @@ HALF_DAY = {"en": " for half a day", "ru": " за полдня", "uk": " за п
 
 def price_label(s, t):
     unit = {"hour": t["per_hour"], "job": " " + t["per_job"], "package": " " + t["per_package"],
-            "visit": " " + t["per_visit"], "block": " " + t["per_block"], "half_day": HALF_DAY[t["lang"]]}[s["unit"]]
+            "visit": " " + t["per_visit"], "block": " " + t["per_block"], "half_day": HALF_DAY[t["lang"]], "photo": ""}[s["unit"]]
     return f'{t["from"]} ${s["price_from"]}{unit}'
 
 
@@ -1601,6 +1625,13 @@ RATES = {
         "note": {"en": "Inside your home and building. We don't load trucks.", "ru": "Внутри дома и здания. Траки не грузим.",
                  "uk": "Усередині дому та будівлі. Траки не вантажимо.", "es": "Dentro de su casa y su edificio. No cargamos camiones."},
     },
+    "closets": {
+        "rows": [(("from", P["W9"]), {"en": "Wall-hung system, by photo", "ru": "Навесная система, по фото", "uk": "Навісна система, за фото", "es": "Sistema colgado en la pared, por foto"}),
+                 (P["A4"], {"en": "PAX or similar, per section", "ru": "PAX или похожий шкаф, за секцию", "uk": "PAX або схожа шафа, за секцію", "es": "PAX o similar, por sección"}),
+                 (None, {"en": "Parts counted, shelves load-tested", "ru": "Пересчёт деталей и проверка нагрузкой", "uk": "Перерахунок деталей і перевірка навантаженням", "es": "Conteo de piezas y prueba de carga"})],
+        "note": {"en": "Installation only. You buy the system in your own name.", "ru": "Только установка. Систему вы покупаете на своё имя.",
+                 "uk": "Лише встановлення. Систему ви купуєте на своє ім'я.", "es": "Solo instalación. Usted compra el sistema a su nombre."},
+    },
     "small-repairs": {
         "rows": [(P["R1"], {"en": "First small fix", "ru": "Первая мелкая починка", "uk": "Перший дрібний ремонт", "es": "Primer arreglo pequeño"}),
                  (P["R1x"], {"en": "Each extra fix", "ru": "Каждая следующая", "uk": "Кожен наступний", "es": "Cada arreglo adicional"}),
@@ -1638,6 +1669,21 @@ def rate_card(lang, s):
             f'<p>{escape(r["note"][lang])}</p></aside>')
 
 
+# The closets page is a guide first: what a budget buys, which system, how to measure. Store prices, not ours: see "checked".
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "closets_guide.json"), encoding="utf-8") as _f:
+    CLOSETS_GUIDE = json.load(_f)
+
+
+def closets_guide(lang):
+    g = CLOSETS_GUIDE[lang]
+    def tiers(rows):
+        return '<ul class="tiers">' + "".join(f"<li><b>{escape(a)}</b><div><h3>{escape(h)}</h3><p>{escape(p)}</p></div></li>" for a, h, p in rows) + "</ul>"
+    steps = "".join(f"<li>{escape(x)}</li>" for x in g["measure"])
+    return (sec(escape(g["budget_h"]), tiers(g["budget"]), escape(g["checked"]))
+            + sec(escape(g["systems_h"]), tiers(g["systems"]) + f'<p class="hint">{escape(g["names"])}</p>', escape(g["systems_p"]))
+            + sec(escape(g["measure_h"]), f'<ol class="steps">{steps}</ol>', escape(g["measure_p"])))
+
+
 def service_page(lang, s):
     t = T[lang]
     c = s[lang]
@@ -1665,7 +1711,7 @@ def service_page(lang, s):
   <div class="cta"><a class="btn btn-accent" href="#quote">{t['quote_btn']}{icon("right")}</a><a class="btn btn-light" href="{sms_href()}" data-ev="sms">{t['text_btn']}</a></div>
   </div>{rate_card(lang, s)}</div>
 </div></section>
-{service_film(s, lang)}{sec(t['includes'], f'<ul class="ticks">{do}</ul>' + dont_block)}
+{service_film(s, lang)}{closets_guide(lang) if s["slug"] == "closets" else ""}{sec(t['includes'], f'<ul class="ticks">{do}</ul>' + dont_block)}
 {reviews_sec(lang, s['slug'])}
 {faq_html(t, c['faq'])}
 {form(t, service=c['name'])}

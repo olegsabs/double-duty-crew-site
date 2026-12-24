@@ -192,7 +192,7 @@ ANSWERS3 = [
     {
         "slug": "closet-system-installation-elfa-boaxel",
         "updated": "2026-12-22",
-        "services": ["furniture-assembly"],
+        "services": ["closets", "furniture-assembly"],
         "en": {
             "q": "Do you install closet systems like Elfa, ClosetMaid or Boaxel?",
             "a": "Yes: Double Duty Crew installs wall-hung closet systems and shelving such as Elfa, ClosetMaid and IKEA Boaxel, priced by photo from $[W9]. If you would rather have a freestanding wardrobe, an IKEA PAX or similar large wardrobe is $[A4] per section. The firm price depends on the closet width, the number of rails and shelves, and the wall type.",
