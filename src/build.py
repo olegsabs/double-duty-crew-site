@@ -762,7 +762,10 @@ def form(t, city=None, service=None):
         return head + "".join(opt(n, picked) for n in names)
     def opt(n, picked):
         return f"<option{' selected' if n == picked else ''}>{escape(n)}</option>"
-    svc_opts = opts([s[t['lang']]['name'] for s in SERVICES] + [t['f_other']], service)
+    # data-key names the service the same way here and in the home page's form, so a saved draft finds it in either list.
+    svc_opts = opts([], None) if service is None else f'<option value="" disabled hidden>{escape(t["f_pick"])}</option>'
+    svc_opts += "".join(f'<option data-key="{k}"{" selected" if n == service else ""}>{escape(n)}</option>'
+                        for k, n in [(s["slug"], s[t["lang"]]["name"]) for s in SERVICES] + [("other", t["f_other"])])
     # Cities come grouped by county; option order is the same in every language, so a draft keeps its place.
     city_opts = (f'<option value="" disabled hidden{"" if city in ALL_CITIES else " selected"}>{escape(t["f_pick"])}</option>'
                  + "".join(f'<optgroup label="{escape(county)}">' + "".join(opt(n, city) for n in cs) + "</optgroup>" for county, cs in COUNTIES)
@@ -1531,7 +1534,7 @@ def landing(t, s, c, L):
     <div class="cta"><a class="btn btn-accent" href="#calc">{escape(L['calc_h'])}{icon("right")}</a><a class="btn btn-light" href="{sms_href()}" data-ev="sms">{t['text_btn']}</a></div>
   </div>
   <figure class="shot" style="--x:{x};--y:{y};--pos:{pos}">
-    <img src="/work/{hero}-640.jpg" srcset="/work/{hero}-640.jpg 640w, /work/{hero}-1200.jpg 1200w" sizes="(min-width:900px) 46vw, 92vw" width="1200" height="900" alt="{escape(hero_cap)}" fetchpriority="high">
+    <img src="/work/{hero}-640.jpg" srcset="/work/{hero}-640.jpg 640w, /work/{hero}-900.jpg 900w, /work/{hero}-1200.jpg 1200w" sizes="(min-width:900px) 46vw, 92vw" width="1200" height="900" alt="{escape(hero_cap)}" fetchpriority="high">
     <figcaption class="tag"><i aria-hidden="true"></i><span>{price_tag(s, t)}</span></figcaption>
   </figure>
   </div>

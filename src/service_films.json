@@ -226,8 +226,8 @@
      {
       "id": "dining",
       "side": "left",
-      "h": "2 of us. One day.",
-      "big": "<span class=\"v2-film-whole\">2 of us.</span> <span class=\"v2-film-whole\">One day.</span>",
+      "h": "2 of us. Start to finish.",
+      "big": "<span class=\"v2-film-whole\">2 of us.</span> <span class=\"v2-film-whole\">Start to finish.</span>",
       "p": ""
      },
      {
@@ -280,8 +280,8 @@
      {
       "id": "dining",
       "side": "left",
-      "h": "2 человека. Один день.",
-      "big": "<span class=\"v2-film-whole\">2 человека.</span> <span class=\"v2-film-whole\">Один день.</span>",
+      "h": "Нас двое. От начала до конца.",
+      "big": "<span class=\"v2-film-whole\">Нас двое.</span> <span class=\"v2-film-whole\">От начала до конца.</span>",
       "p": ""
      },
      {
@@ -334,8 +334,8 @@
      {
       "id": "dining",
       "side": "left",
-      "h": "2 людини. Один день.",
-      "big": "<span class=\"v2-film-whole\">2 людини.</span> <span class=\"v2-film-whole\">Один день.</span>",
+      "h": "Нас двоє. Від початку до кінця.",
+      "big": "<span class=\"v2-film-whole\">Нас двоє.</span> <span class=\"v2-film-whole\">Від початку до кінця.</span>",
       "p": ""
      },
      {
@@ -388,8 +388,8 @@
      {
       "id": "dining",
       "side": "left",
-      "h": "2 personas. Un día.",
-      "big": "<span class=\"v2-film-whole\">2 personas.</span> <span class=\"v2-film-whole\">Un día.</span>",
+      "h": "Somos dos. De principio a fin.",
+      "big": "<span class=\"v2-film-whole\">Somos dos.</span> <span class=\"v2-film-whole\">De principio a fin.</span>",
       "p": ""
      },
      {
