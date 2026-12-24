@@ -2136,11 +2136,9 @@ def main(out):
     import base64, gzip
     with open(os.path.join(out, "three.module.min.js"), "wb") as f:
         f.write(lic.replace("Embedded fallback for a three-file preview. ", "").replace("ESM, gzip.", "ESM.").encode() + gzip.decompress(base64.b64decode(packed)))
-    with open(os.path.join(out, "v2.js"), "w", encoding="utf-8") as f:
-        f.write(v2[:v2.rindex("/*", 0, i)] + "function packedThree(){return ''}" + v2[j + 2:])
+    write(out, "/v2.js", v2[:v2.rindex("/*", 0, i)] + "function packedThree(){return ''}" + v2[j + 2:])  # its texts name prices
     for f in ("styles.css", "app.js", "track.js", "v2.css", "film.css", "film.js", "film-service.css", "film-fraunces.woff2", "film-fraunces-OFL.txt", "coast.css", "coast.js", "favicon.svg", "og.png", "apple-touch-icon.png"):
         shutil.copy(os.path.join(here, "static", f), os.path.join(out, f))
-    write(out, "/v2.js", open(os.path.join(here, "static", "v2.js"), encoding="utf-8").read())  # its texts name prices
     shutil.copytree(os.path.join(here, "static", "work"), os.path.join(out, "work"), dirs_exist_ok=True)
     os.makedirs(os.path.join(out, "coast"))
     for f in COAST_PICS:
