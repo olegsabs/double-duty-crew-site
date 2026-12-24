@@ -18,6 +18,7 @@
   ],
   "names": "Double Duty Crew works independently. We are not affiliated with these brands, and they do not endorse us. All names belong to their owners.",
   "measure_h": "Measure before you order",
+  "measure_open": "How to measure",
   "measure_p": "Ten minutes with a tape saves a trip back to the store.",
   "measure": [
    "Width of each wall at three heights: floor, middle, top. Use the smallest number.",
@@ -47,6 +48,7 @@
   ],
   "names": "Double Duty Crew работает независимо. Мы не связаны с этими марками и не рекомендованы ими. Все названия принадлежат их владельцам.",
   "measure_h": "Сначала замер, потом заказ",
+  "measure_open": "Как замерить",
   "measure_p": "Десять минут с рулеткой экономят поездку обратно в магазин.",
   "measure": [
    "Ширина каждой стены на трёх высотах: у пола, посередине, вверху. Берите меньшую.",
@@ -76,6 +78,7 @@
   ],
   "names": "Double Duty Crew працює незалежно. Ми не пов'язані з цими марками й не рекомендовані ними. Усі назви належать їхнім власникам.",
   "measure_h": "Спершу замір, потім замовлення",
+  "measure_open": "Як заміряти",
   "measure_p": "Десять хвилин із рулеткою заощаджують поїздку назад до магазину.",
   "measure": [
    "Ширина кожної стіни на трьох висотах: біля підлоги, посередині, вгорі. Беріть меншу.",
@@ -105,6 +108,7 @@
   ],
   "names": "Double Duty Crew es un servicio independiente. No estamos afiliados a estas marcas ni avalados por ellas. Todos los nombres pertenecen a sus dueños.",
   "measure_h": "Mida antes de pedir",
+  "measure_open": "Cómo medir",
   "measure_p": "Diez minutos con la cinta le ahorran volver a la tienda.",
   "measure": [
    "Ancho de cada pared a tres alturas: piso, medio y arriba. Use el menor.",
