@@ -1442,6 +1442,7 @@ def landing(t, s, c, L):
 {sec(t['includes'], included)}
 {sec(escape(L['rev_h']), f'<div class="rv-grid">{reviews_html(REVIEWS[1:])}</div>')}
 {faq_html(t, c['faq'])}
+{tv_guides(t['lang']) if s['slug'] == 'tv-mounting' else ''}
 {form(t, service=c['name'])}
 </main>
 """
@@ -1695,6 +1696,12 @@ def answer_url(lang, slug=""):
 
 def cs_url(lang, city_slug, svc_slug):
     return PREFIX[lang] + f"/areas/{city_slug}/{svc_slug}/"
+
+
+def tv_guides(lang):
+    """Links from the TV mounting service page to the Double Duty TV hub and its articles."""
+    return sec(escape(G.TV_HUB[lang]["h1"]), link_list(
+        [(G.TV_HUB[lang]["h1"], tv_url(lang))] + [(a[lang]["q"], tv_url(lang, a["slug"])) for a in G.TV_ARTICLES]))
 
 
 def link_list(items, cols=False):
