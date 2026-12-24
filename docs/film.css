@@ -59,6 +59,8 @@
 .film-on .v2-film-track { position: relative; height: calc(var(--film-h) * (1 + var(--screens) + var(--hold))); }
 /* the stage grows with a phone's window when the toolbar folds; the track does not, and the last picture's hold takes the difference */
 .film-on .v2-film-stage { position: sticky; top: 0; height: var(--film-h); min-height: min(100dvh, 1400px); overflow: hidden; display: flex; flex-direction: column; }
+/* the pinned stage wears its track's own colour: Safari tints the clock's bar by what is pinned at the window's edge */
+.v2-film-track > .v2-film-stage { background-color: inherit; }
 .film-on .v2-film-done, .film-on .v2-film-ask { display: none; }
 
 /* the picture: full window when the window is wider than tall, a band above the words when it is upright or nearly square */
@@ -213,7 +215,8 @@
   .film-on .v2-film-beats li[data-motion] > .v2-film-glyph ~ * { margin-left: calc(var(--glyph) * .9); }
   .film-on .v2-film-beats li[data-motion] > .v2-film-glyph + .v2-film-big { margin-top: calc(var(--glyph) * .1); }
 }
-@media (max-aspect-ratio: 5/4) and (max-width: 760px) { .film-on .v2-film-beats li[data-motion], .film-on .v2-film-beats li[data-motion][data-side="screen"] { --big: clamp(30px, 9.2vw, 46px); --small: clamp(20px, 5.6vw, 26px); --glyph: min(calc(var(--film-h) * .2), 34vw); width: 100%; } }
+@media (max-aspect-ratio: 5/4) and (max-width: 760px) { .film-on .v2-film-beats li[data-motion], .film-on .v2-film-beats li[data-motion][data-side="screen"] { --big: clamp(30px, 9.2vw, 46px); --small: clamp(20px, 5.6vw, 26px); --glyph: min(calc(var(--film-h) * .2), 34vw); width: 100%; }
+  .film-on .v2-film-beats li[data-motion][data-side] { width: 100%; } }      /* the card that names its side outranks the line above and stayed at 320 px */
 /* a phone on its side */
 @media (max-height: 480px) and (min-aspect-ratio: 5/4) {
   .film-on .v2-film-beats li[data-motion]:not([data-side="screen"]) { --big: 32px; --small: 20px; max-width: none; width: min(320px, 100%); gap: 8px; }
