@@ -16,6 +16,8 @@ from html import escape, unescape
 from urllib.parse import quote
 import datetime
 
+from prices import P, brief, check_sources, fill
+
 SITE = {
     "name": "Double Duty Crew",
     "domain": "https://doubledutycrew.com",
@@ -49,7 +51,7 @@ SITE = {
     # The coast board, section "Where we work" on the home page. "on": False builds a plain list of the cities instead (the rollback).
     # "version" names the package of scroll frames on the ddc-shore Worker, e.g. "shore-1a2b3c4d" (never in docs/); empty means
     # there is none: the board stands still on its last picture and takes no scroll of its own.
-    "coast": {"on": True, "version": "shore-4cebbafd", "shapes": ("tall",)},
+    "coast": {"on": True, "version": "shore-219faa3d"},
     "turnstile_sitekey": "0x4AAAAAAG5aL__Bjr9G7gDF",   # public site key; empty keeps the form on the text-message path
     "ga4_id": "G-NLW1N5JJJ5",  # e.g. "G-XXXXXXXXXX"
     "meta_pixel_id": "1816630559408556",  # Meta Pixel id; the Worker sends the same Lead server-side (worker/README.md)
@@ -65,7 +67,7 @@ SITE = {
     "rate_one": 65,
     "rate_two": 110,
     "min_hours": 2,
-    "visit_min": 129,  # price menu v2: charged when the order adds up to less
+    "visit_min": P["MIN"],  # price menu v2: charged when the order adds up to less
     # Friend gift (/gift/?from=Kim&c=KIM-7Q): the friend gets money off a first job; the client
     # who shares it gets nothing. Change the amounts here only; the page is built from them.
     "gift": {"small_usd": 50, "small_min_usd": 249, "big_usd": 100, "big_min_usd": 599, "valid_days": 90},
@@ -108,7 +110,7 @@ REVIEWS = [
 R1, R2, MH = SITE["rate_one"], SITE["rate_two"], SITE["min_hours"]
 VM = SITE["visit_min"]
 # Furniture visit minimum: with assembly in the order the floor is this, not the general one.
-FVM = 149
+FVM = P["MINF"]
 
 SERVICES = [
     {
@@ -119,14 +121,14 @@ SERVICES = [
         "en": {
             "name": "Furniture assembly",
             "short": "IKEA, Wayfair, Amazon: beds, wardrobes, desks, cribs, patio sets.",
-            "answer": f"Furniture assembly in {SITE['base_city']} and nearby has a flat price per piece: bed frame up to queen $149 (king $239), dresser from $169, desk, table or TV stand $129, nightstand $69, IKEA PAX $169 per section. Three or four pieces in one visit: 5% off the assembly; five or more: 10% off. The visit minimum with furniture is ${FVM}, and you get the total before we come.",
+            "answer": f"Furniture assembly in {SITE['base_city']} and nearby has a flat price per piece: bed frame up to queen $[A1] (king $[A1k]), dresser from $[A3], desk, table or TV stand $[A5], nightstand $[A3n], IKEA PAX $[A4] per section. Three or four pieces in one visit: 5% off the assembly; five or more: 10% off. The visit minimum with furniture is ${FVM}, and you get the total before we come.",
             "do": ["IKEA, Wayfair, Amazon, West Elm and similar flat-pack furniture", "Beds, wardrobes, dressers, desks, bookcases, cribs", "Wall anchoring of tall furniture (tip-over safety)", "Patio and balcony furniture", "Packaging broken down and taken to your building's trash room"],
             "faq": [("Do I need to be home?", "Someone has to let us in and check the result. You don't need to watch us work."), ("Do you bring tools?", "Yes. Drills, bits, anchors and levels come with us. You only provide the furniture.")],
         },
         "ru": {
             "name": "Сборка мебели",
             "short": "IKEA, Wayfair, Amazon: кровати, шкафы, столы, детские кроватки, мебель для балкона.",
-            "answer": f"Сборка мебели в {SITE['base_city']} и рядом — фиксированная цена за предмет: каркас кровати до queen $149 (king $239), комод от $169, стол или тумба под ТВ $129, тумбочка $69, шкаф IKEA PAX $169 за секцию. Три-четыре предмета за один выезд: скидка 5% на сборку, от пяти предметов 10%. Минимальный выезд с мебелью ${FVM}, итог называем до приезда.",
+            "answer": f"Сборка мебели в {SITE['base_city']} и рядом — фиксированная цена за предмет: каркас кровати до queen $[A1] (king $[A1k]), комод от $[A3], стол или тумба под ТВ $[A5], тумбочка $[A3n], шкаф IKEA PAX $[A4] за секцию. Три-четыре предмета за один выезд: скидка 5% на сборку, от пяти предметов 10%. Минимальный выезд с мебелью ${FVM}, итог называем до приезда.",
             "do": ["Мебель IKEA, Wayfair, Amazon, West Elm и похожая", "Кровати, шкафы, комоды, столы, стеллажи, кроватки", "Крепление высокой мебели к стене от опрокидывания", "Мебель для патио и балкона", "Упаковку разбираем и относим в мусорную комнату здания"],
             "faq": [("Нужно ли быть дома?", "Кто-то должен открыть дверь и принять работу. Стоять рядом не нужно."), ("Инструмент ваш?", "Да, всё привозим с собой. От вас только мебель.")],
         },
@@ -134,12 +136,12 @@ SERVICES = [
     {
         "slug": "tv-mounting",
         "icon": "tv",
-        "price_from": 199,
+        "price_from": P["W1"],
         "unit": "job",
         "en": {
             "name": "TV & wall mounting",
             "short": "TVs, shelves, mirrors, art, curtain rods and blinds, on drywall or concrete.",
-            "answer": f"TV mounting in {SITE['base_city']} starts at $199 for one TV up to 65 inches on your mount. Concrete, block or metal-stud walls, which most South Florida condos have, add $50.",
+            "answer": f"TV mounting in {SITE['base_city']} starts at $[W1] for one TV up to 65 inches on your mount. Concrete, block or metal-stud walls, which most South Florida condos have, add $[W1a].",
             "do": ["TVs up to 85 inches, fixed, tilting or full-motion mounts", "Concrete, block and drywall walls", "Shelves, mirrors, art, gallery walls", "Curtain rods, blinds and shades", "Cable covers on the wall surface"],
             "dont": ["Relocating or adding electrical outlets inside the wall: that needs a licensed electrician"],
             "faq": [("Can you hide the wires?", "We run them in a paintable cover on the wall surface. Running wires inside the wall or adding an outlet is electrical work, and we don't do it."), ("Do you sell mounts?", "We can pick one up for you at cost, or install yours.")],
@@ -147,7 +149,7 @@ SERVICES = [
         "ru": {
             "name": "Монтаж ТВ и навеска",
             "short": "Телевизоры, полки, зеркала, картины, карнизы и жалюзи — на гипсокартон и бетон.",
-            "answer": f"Повесить телевизор в {SITE['base_city']} — от $199 за один ТВ до 65 дюймов на вашем кронштейне. Бетон, блок или металлические стойки, как в большинстве кондо Южной Флориды, +$50.",
+            "answer": f"Повесить телевизор в {SITE['base_city']} — от $[W1] за один ТВ до 65 дюймов на вашем кронштейне. Бетон, блок или металлические стойки, как в большинстве кондо Южной Флориды, +$[W1a].",
             "do": ["Телевизоры до 85 дюймов: фиксированные, наклонные, поворотные кронштейны", "Стены из бетона, блока и гипсокартона", "Полки, зеркала, картины, фотостены", "Карнизы, жалюзи, шторы", "Кабель-каналы по стене"],
             "dont": ["Переносить или добавлять розетки в стене: это работа лицензированного электрика"],
             "faq": [("Спрячете провода?", "Уложим в кабель-канал по стене, его можно покрасить. Провода внутри стены и новые розетки — работа электрика, мы её не делаем."), ("Кронштейн купите?", "Можем купить по цене магазина или повесить ваш.")],
@@ -156,12 +158,12 @@ SERVICES = [
     {
         "slug": "heavy-lifting",
         "icon": "lift",
-        "price_from": 300,
+        "price_from": P["L1"],
         "unit": "block",
         "en": {
             "name": "Heavy lifting & rearranging",
             "short": "Two pairs of strong hands: rearrange rooms, carry to storage in your building, bring in a new sofa.",
-            "answer": "A two-person crew for heavy lifting costs $300 for up to 2 hours, $450 for up to 3 and $600 for up to 4. We carry and rearrange inside your home and building; we don't load trucks or transport items.",
+            "answer": "A two-person crew for heavy lifting costs $[L1] for up to 2 hours, $[L1h3] for up to 3 and $[L1h4] for up to 4. We carry and rearrange inside your home and building; we don't load trucks or transport items.",
             "do": ["Rearranging furniture inside your home or condo", "Carrying items to and from a storage unit in your building", "Getting a new sofa, mattress or appliance into place", "Taking old furniture down to the curb or trash room"],
             "dont": ["Loading or unloading trucks and containers", "Transporting your belongings in our vehicle", "Disconnecting gas, water or electrical appliances"],
             "faq": [("Do you load rental trucks or containers?", "No. We work inside your home and building: carry, lift and rearrange."), ("Can you book the service elevator?", "Your building books it; we'll tell you how much time to reserve.")],
@@ -169,7 +171,7 @@ SERVICES = [
         "ru": {
             "name": "Тяжёлое: поднять, переставить, занести",
             "short": "Две пары сильных рук: переставить мебель, отнести в сторедж здания, занести новый диван.",
-            "answer": "Бригада из двух человек — $300 до 2 часов, $450 до 3 часов, $600 до 4 часов. Носим и переставляем внутри дома и здания; траки не грузим и вещи не перевозим.",
+            "answer": "Бригада из двух человек — $[L1] до 2 часов, $[L1h3] до 3 часов, $[L1h4] до 4 часов. Носим и переставляем внутри дома и здания; траки не грузим и вещи не перевозим.",
             "do": ["Перестановка мебели в доме или кондо", "Отнести вещи в сторедж здания и обратно", "Занести и поставить новый диван, матрас, технику", "Вынести старую мебель к мусорке"],
             "dont": ["Загрузка и разгрузка траков и контейнеров", "Перевозка ваших вещей в нашей машине", "Отключение газа, воды или электрики у техники"],
             "faq": [("Арендованный трак загрузите?", "Нет. Работаем внутри дома и здания: поднять, перенести, переставить."), ("Грузовой лифт закажете?", "Его бронирует здание; скажем, на сколько времени брать.")],
@@ -183,7 +185,7 @@ SERVICES = [
         "en": {
             "name": "Small home repairs",
             "short": "Drywall patches, re-caulking, sticky doors, cabinet hinges, weatherstripping, hardware.",
-            "answer": f"Small repairs have flat prices: the first small fix is $79 and each extra one is $39; a drywall patch or a re-caulked tub is $149. The visit minimum is ${VM}. Send a photo of the list and we'll send one total before we come.",
+            "answer": f"Small repairs have flat prices: the first small fix is $[R1] and each extra one is $[R1x]; a drywall patch or a re-caulked tub is $[R3]. The visit minimum is ${VM}. Send a photo of the list and we'll send one total before we come.",
             "do": ["Drywall holes and dents patched and sanded", "Bathtub, shower and kitchen re-caulking", "Doors that stick or don't latch, cabinet hinges, drawer slides", "Weatherstripping, door sweeps, peepholes, door stops", "Towel bars, hooks and other hardware"],
             "dont": ["Electrical work of any kind beyond changing a light bulb", "Plumbing work: leaks, pipes, toilets, water heaters", "Any job over $2,500, structural work or work that needs a permit"],
             "faq": [("Can you do a whole punch list in one visit?", "Yes. Text us the list with photos and we'll send one flat total."), ("Do you paint?", "Touch-ups after our own patches, yes. Whole rooms, not yet.")],
@@ -191,7 +193,7 @@ SERVICES = [
         "ru": {
             "name": "Мелкий ремонт",
             "short": "Дыры в гипсокартоне, замена герметика, заедающие двери, петли шкафов, уплотнители, фурнитура.",
-            "answer": f"Мелкий ремонт по фиксированным ценам: первая мелкая починка $79, каждая следующая $39; заделка гипсокартона или новый герметик у ванны $149. Минимальный выезд ${VM}. Пришлите фото списка, и мы назовём общую сумму до приезда.",
+            "answer": f"Мелкий ремонт по фиксированным ценам: первая мелкая починка $[R1], каждая следующая $[R1x]; заделка гипсокартона или новый герметик у ванны $[R3]. Минимальный выезд ${VM}. Пришлите фото списка, и мы назовём общую сумму до приезда.",
             "do": ["Заделать дыры и вмятины в гипсокартоне", "Заменить герметик у ванны, душа, на кухне", "Заедающие двери, петли шкафов, направляющие ящиков", "Уплотнители, пороги, глазки, стопоры", "Полотенцесушители, крючки и фурнитура"],
             "dont": ["Электрика, кроме замены лампочки", "Сантехника: протечки, трубы, унитазы, бойлеры", "Работы дороже $2,500, несущие конструкции и всё, что требует разрешения"],
             "faq": [("Можно весь список за один приезд?", "Да. Пришлите список с фото, назовём одну сумму."), ("Красите?", "Подкрашиваем свои заделки. Целые комнаты пока нет.")],
@@ -200,23 +202,23 @@ SERVICES = [
     {
         "slug": "home-setup",
         "icon": "home",
-        "price_from": 295,
+        "price_from": P["H3"],
         "unit": "package",
         "en": {
             "name": "Snowbird open, close & storm prep",
             "short": "Your unit ready before you land, closed right when you leave, and storm-ready in between. Photo report every time.",
-            "answer": "Opening or closing your unit starts at $295 for the two of us for 1.5 hours: assembly, hanging, AC filter and smoke-detector batteries changed, and a photo report for you or your manager.",
+            "answer": "Opening or closing your unit starts at $[H3] for the two of us for 1.5 hours: assembly, hanging, AC filter and smoke-detector batteries changed, and a photo report for you or your manager.",
             "do": ["Unbox and assemble furniture", "Hang TVs, art, mirrors and curtains", "Replace the AC air filter and smoke-detector batteries", "Walk-through with photos of anything that needs a licensed pro", "Closing checklist when you leave: water off, AC set, fridge and balcony handled", "Storm prep: balcony furniture brought inside, windows and doors checked"],
             "dont": ["AC repair, plumbing or electrical repairs: we flag them and you call a licensed pro"],
-            "faq": [("I'm not in Florida yet. Can you do it before I arrive?", "Yes, if the building lets us in. You get photos of every step."), ("Is it a fixed price?", "$295 covers the two of us for 1.5 hours. Extra time is billed hourly, and we tell you before going over.")],
+            "faq": [("I'm not in Florida yet. Can you do it before I arrive?", "Yes, if the building lets us in. You get photos of every step."), ("Is it a fixed price?", "$[H3] covers the two of us for 1.5 hours. Extra time is billed hourly, and we tell you before going over.")],
         },
         "ru": {
             "name": "Квартира к приезду и отъезду, подготовка к шторму",
             "short": "Квартира готова к вашему прилёту, правильно закрыта при отъезде и готова к шторму. Фотоотчёт каждый раз.",
-            "answer": "Подготовить квартиру к приезду или закрыть её на время отъезда — от $295 за 1,5 часа работы вдвоём: сборка, навеска, замена фильтра кондиционера и батареек в датчиках дыма, фотоотчёт вам или вашему менеджеру.",
+            "answer": "Подготовить квартиру к приезду или закрыть её на время отъезда — от $[H3] за 1,5 часа работы вдвоём: сборка, навеска, замена фильтра кондиционера и батареек в датчиках дыма, фотоотчёт вам или вашему менеджеру.",
             "do": ["Распаковать и собрать мебель", "Повесить ТВ, картины, зеркала, шторы", "Заменить фильтр кондиционера и батарейки датчиков дыма", "Обход с фото всего, где нужен лицензированный мастер", "Чек-лист при отъезде: вода перекрыта, кондиционер выставлен, холодильник и балкон в порядке", "Перед штормом: мебель с балкона внутрь, окна и двери проверены"],
             "dont": ["Ремонт кондиционера, сантехники и электрики: отметим и подскажем вызвать специалиста"],
-            "faq": [("Я ещё не во Флориде. Можно до приезда?", "Да, если здание нас пустит. Фото каждого шага пришлём."), ("Цена фиксированная?", "$295 — это 1,5 часа работы вдвоём. Дальше почасово, и предупредим заранее.")],
+            "faq": [("Я ещё не во Флориде. Можно до приезда?", "Да, если здание нас пустит. Фото каждого шага пришлём."), ("Цена фиксированная?", "$[H3] — это 1,5 часа работы вдвоём. Дальше почасово, и предупредим заранее.")],
         },
     },
 ]
@@ -260,7 +262,7 @@ T = {
         "dont": ["Electrical or plumbing work", "Jobs over $2,500, structural work or anything that needs a permit", "We are a handyman service, not a contractor"],
         "faq_h": "Questions",
         "faq": [
-            ("How much does a handyman cost in Hallandale Beach?", f"Each task has a flat price and the visit minimum is ${VM}. TV mounting is $199 for a TV up to 65 inches, a bed frame up to queen is $149, the first small fix is $79. Three or more different tasks in one visit get 10% off, up to $60."),
+            ("How much does a handyman cost in Hallandale Beach?", f"Each task has a flat price and the visit minimum is ${VM}. TV mounting is $[W1] for a TV up to 65 inches, a bed frame up to queen is $[A1], the first small fix is $[R1]. Three or more different tasks in one visit get 10% off, up to $[CAP]."),
             ("Do you speak Russian or Ukrainian?", "Yes. English, Russian and Ukrainian."),
             ("How fast can you come?", "Often the same or next day. Text us and we'll give you the nearest slot."),
             ("Which areas do you cover?", "Bal Harbour, Sunny Isles Beach, Golden Beach, Aventura, Hallandale Beach, Hollywood and the rest of Southeast Florida: all of Miami-Dade, Broward and Palm Beach counties."),
@@ -320,7 +322,7 @@ T = {
         "dont": ["Электрика и сантехника", "Работы дороже $2,500, несущие конструкции и всё, что требует разрешения", "Мы сервис мастеров на час, а не подрядчик"],
         "faq_h": "Вопросы",
         "faq": [
-            ("Сколько стоит мастер на час в Hallandale Beach?", f"У каждой работы фиксированная цена, минимальный выезд ${VM}. Монтаж ТВ до 65 дюймов $199, сборка каркаса кровати до queen $149, первая мелкая починка $79. Три и больше разных работ за один приезд: скидка 10%, до $60."),
+            ("Сколько стоит мастер на час в Hallandale Beach?", f"У каждой работы фиксированная цена, минимальный выезд ${VM}. Монтаж ТВ до 65 дюймов $[W1], сборка каркаса кровати до queen $[A1], первая мелкая починка $[R1]. Три и больше разных работ за один приезд: скидка 10%, до $[CAP]."),
             ("Говорите по-русски?", "Да, по-русски, по-украински и по-английски."),
             ("Как быстро приедете?", "Часто в тот же или на следующий день. Напишите — назовём ближайшее окно."),
             ("Какие районы?", "Bal Harbour, Sunny Isles Beach, Golden Beach, Aventura, Hallandale Beach, Hollywood и вся остальная юго-восточная Флорида: округа Miami-Dade, Broward и Palm Beach."),
@@ -830,7 +832,7 @@ def home(lang):
 <section class="band">
   <div class="wrap band-in">
     <div><b data-count="{VM}" data-pre="$">${VM}</b><span>{ {'en': 'visit minimum', 'ru': 'минимальный выезд', 'uk': 'мінімальний виїзд', 'es': 'visita mínima'}[lang] }</span></div>
-    <div><b data-count="199" data-pre="$">$199</b><span>{ {'en': 'TV on the wall, up to 65 in', 'ru': 'ТВ на стену, до 65 дюймов', 'uk': 'ТВ на стіну, до 65 дюймів', 'es': 'TV en la pared, hasta 65 pulgadas'}[lang] }</span></div>
+    <div><b data-count="[[W1]]" data-pre="$">$[W1]</b><span>{ {'en': 'TV on the wall, up to 65 in', 'ru': 'ТВ на стену, до 65 дюймов', 'uk': 'ТВ на стіну, до 65 дюймів', 'es': 'TV en la pared, hasta 65 pulgadas'}[lang] }</span></div>
     <div><b>EN · RU · UA</b><span>{ {'en': 'we speak all three', 'ru': 'говорим на трёх языках', 'uk': 'говоримо трьома мовами', 'es': 'hablamos inglés, ruso y ucraniano'}[lang] }</span></div>
     <div><b data-count="3" data-suf="{t['miles'][1:]}">{t['miles']}</b><span>Miami-Dade · Broward · Palm Beach</span></div>
   </div>
@@ -862,11 +864,11 @@ def home(lang):
 # table inside v2.js (RU/UK/ES), plus the head, links, form settings and the city list from here.
 # v2.js is the only script on this page: app.js is NOT loaded, or the form would send twice.
 _V2_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "home_v2")
-V2_V = _h.sha1(b"".join(open(os.path.join(_STATIC, f), "rb").read() for f in ("v2.css", "v2.js"))).hexdigest()[:8]
+V2_V = _h.sha1(b"".join(open(os.path.join(_STATIC, f), "rb").read() for f in ("v2.css", "v2.js")) + json.dumps(P).encode()).hexdigest()[:8]
 
 
 def _v2_locales():
-    js = open(os.path.join(_STATIC, "v2.js"), encoding="utf-8").read()
+    js = fill(open(os.path.join(_STATIC, "v2.js"), encoding="utf-8").read())
     a = js.index("const locales = ") + len("const locales = ")
     return json.loads(js[a:js.index("\n};", a) + 2])
 
@@ -944,8 +946,9 @@ def film_markup(*, base, room, told, screens, label, skip, skip_href, ask, done_
 </section>
 <script>(function(){{var t=document.getElementById("film"),h=document.documentElement,done=false;if(!t)return;
 function go(){{if(done)return;done=true;var s=document.createElement("script");s.src="/film.js?v={FILM_V}";s.onload=function(){{window.ddcHomeFilm=ddcFilm.mount(t)}};s.onerror=function(){{h.classList.remove("film-on")}};document.head.appendChild(s)}}
-if(h.classList.contains("film-on")){{if("IntersectionObserver" in window)new IntersectionObserver(function(e,o){{if(e[0].isIntersecting){{o.disconnect();go()}}}},{{rootMargin:"150% 0px"}}).observe(t);else go()}}
-var a=t.querySelector(".v2-film-ask");if(a)a.addEventListener("click",function(){{h.classList.remove("film-ask","film-calm");h.classList.add("film-on");go();t.scrollIntoView()}})}})()</script>
+function near(){{h.classList.add("film-font");if(h.classList.contains("film-on"))go()}}
+if("IntersectionObserver" in window)new IntersectionObserver(function(e,o){{if(e[0].isIntersecting){{o.disconnect();near()}}}},{{rootMargin:"150% 0px"}}).observe(t);else near()
+var a=t.querySelector(".v2-film-ask");if(a)a.addEventListener("click",function(){{h.classList.remove("film-ask","film-calm");h.classList.add("film-on","film-font");go();t.scrollIntoView()}})}})()</script>
 """
 
 
@@ -1098,7 +1101,7 @@ def coast_block(lang):
 def home_v2(lang):
     t = T[lang]
     path, alt = t["home"], {l: T[l]["home"] for l in LANGS}
-    src = open(os.path.join(_V2_DIR, "index.html"), encoding="utf-8").read()
+    src = fill(open(os.path.join(_V2_DIR, "index.html"), encoding="utf-8").read())
     body = src[src.index("<body>"):src.index("</html>")]
 
     def once(a, b):
@@ -1154,8 +1157,11 @@ def home_v2(lang):
 
     alts = "".join(f'<link rel="alternate" hreflang="{l}" href="{SITE["domain"]}{alt[l]}">\n' for l in LANGS)
     desc = t["desc"]
+    # The fonts are files (shared with the inner pages), fetched next to the stylesheet instead of inside it.
+    v2_fonts = "".join(f'<link rel="preload" href="/fonts/{f}.woff2" as="font" type="font/woff2" crossorigin>\n' for f in
+                       ["inter-var-latin", "fraunces-500-latin"] + (["inter-var-cyrillic"] if lang in ("ru", "uk") else []))
     return f"""<!doctype html>
-<html lang="{lang}" id="top" data-packed-three>
+<html lang="{lang}" id="top">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -1177,15 +1183,16 @@ def home_v2(lang):
 <meta name="theme-color" content="#f6f2ea">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/v2.css?v={V2_V}">
+{v2_fonts}<link rel="stylesheet" href="/v2.css?v={V2_V}">
 {film_head}{tracking()}{ld(business_ld())}
 </head>
 {body}</html>
 """
 
 
-TV_P = {"base": 199, "big": 249, "hard": 50, "motion": 40, "soundbar": 59, "cord": 59, "takedown": 49, "second_off": 20, "late": 30}
-FURN_P = [("bed", 149), ("kingbed", 239), ("storagebed", 259), ("dresser", 169), ("dresser5", 209), ("dresser7", 249), ("nightstand", 69), ("desk", 129), ("pax", 169), ("slider", 169), ("crib", 139), ("outdoor", 199), ("antitip", 25)]
+TV_P = {"base": P["W1"], "big": P["W2"], "hard": P["W1a"], "motion": P["W1b"], "soundbar": P["W1c"], "cord": P["W1d"], "takedown": P["W1f"], "second_off": P["W1g"], "late": P["EVENING"]}
+FURN_P = [("bed", P["A1"]), ("kingbed", P["A1k"]), ("storagebed", P["A2"]), ("dresser", P["A3"]), ("dresser5", P["A3m"]), ("dresser7", P["A3l"]), ("nightstand", P["A3n"]), ("desk", P["A5"]),
+          ("pax", P["A4"]), ("slider", P["A4s"]), ("crib", P["A6"]), ("outdoor", P["A7"]), ("antitip", P["S1"])]
 LANDINGS = {
     "furniture-assembly": {
         "photos": ("end-tables", "nightstand"),
@@ -1195,7 +1202,7 @@ LANDINGS = {
             "items_h": "What needs assembling",
             "items": {"bed": "Bed frame, up to queen", "kingbed": "King bed frame", "dresser": "Dresser, up to 4 drawers", "dresser5": "Dresser, 5-6 drawers", "storagebed": "Bed with storage, bunk or loft bed", "dresser7": "Dresser, 7 or more drawers", "nightstand": "Nightstand", "desk": "Desk, table or TV stand", "pax": "IKEA PAX wardrobe, per section", "slider": "Big wardrobe with sliding doors, per section", "crib": "Crib", "outdoor": "Outdoor set", "antitip": "Anchor a tall piece to the wall"},
             "total": "Your price", "send": "Send me this price", "msg": "Furniture assembly from the price builder:", "volume": "Assembly {sum}, volume discount {pct}%: −{off}",
-            "note": "Three or four pieces in one visit: 5% off the assembly; five or more: 10% off. The visit minimum with furniture is $149. Evenings and Sundays add $30. Something not on the list? Send a photo or a link and we text a flat price.",
+            "note": "Three or four pieces in one visit: 5% off the assembly; five or more: 10% off. The visit minimum with furniture is $[MINF]. Evenings and Sundays add $[EVENING]. Something not on the list? Send a photo or a link and we text a flat price.",
             "photos_h": "A real job, not a stock photo",
             "caps": ("Glass end tables assembled in a Delray Beach rental, December 2026.", "One of two nightstands from the same visit, drawers aligned."),
             "steps_h": "How it goes", "steps": [("Send the list", "Builder above, or photos and links by text. We confirm the price and a time window."), ("We come as two", "Tools, bits and anchors come with us. Boxes are broken down and taken to the trash room."), ("You check, then pay", "Zelle, card or cash after you have opened every drawer and door.")],
@@ -1208,7 +1215,7 @@ LANDINGS = {
             "items_h": "Что собрать",
             "items": {"bed": "Каркас кровати до queen", "kingbed": "Каркас кровати king", "dresser": "Комод до 4 ящиков", "dresser5": "Комод, 5–6 ящиков", "storagebed": "Кровать с ящиками, двухъярусная или чердак", "dresser7": "Комод от 7 ящиков", "nightstand": "Тумбочка", "desk": "Стол или тумба под ТВ", "pax": "Шкаф IKEA PAX, за секцию", "slider": "Большой шкаф-купе, за секцию", "crib": "Детская кроватка", "outdoor": "Комплект уличной мебели", "antitip": "Закрепить высокий предмет к стене"},
             "total": "Ваша цена", "send": "Отправить эту цену", "msg": "Сборка мебели, расчёт с сайта:", "volume": "Сборка {sum}, скидка за объём {pct}%: −{off}",
-            "note": "Три-четыре предмета за один выезд: скидка 5% на сборку, от пяти предметов 10%. Минимальный выезд с мебелью $149. Вечером и в воскресенье +$30. Чего-то нет в списке? Пришлите фото или ссылку, назовём фиксированную цену.",
+            "note": "Три-четыре предмета за один выезд: скидка 5% на сборку, от пяти предметов 10%. Минимальный выезд с мебелью $[MINF]. Вечером и в воскресенье +$[EVENING]. Чего-то нет в списке? Пришлите фото или ссылку, назовём фиксированную цену.",
             "photos_h": "Наша работа, а не картинка из интернета",
             "caps": ("Стеклянные столики, собранные в доме под аренду в Делрей-Бич, декабрь 2026.", "Одна из двух тумбочек с того же визита, ящики выставлены ровно."),
             "steps_h": "Как это проходит", "steps": [("Пришлите список", "Расчёт выше или фото и ссылки в сообщении. Подтвердим цену и окно времени."), ("Приезжаем вдвоём", "Инструмент и крепёж привозим с собой. Коробки разбираем и относим в мусорную комнату."), ("Проверили и оплатили", "Zelle, карта или наличные, когда вы открыли каждый ящик и дверцу.")],
@@ -1221,7 +1228,7 @@ LANDINGS = {
             "items_h": "Що зібрати",
             "items": {"bed": "Каркас ліжка до queen", "kingbed": "Каркас ліжка king", "dresser": "Комод до 4 шухляд", "dresser5": "Комод, 5–6 шухляд", "storagebed": "Ліжко з шухлядами, двоярусне або горище", "dresser7": "Комод від 7 шухляд", "nightstand": "Тумбочка", "desk": "Стіл або тумба під ТВ", "pax": "Шафа IKEA PAX, за секцію", "slider": "Велика шафа-купе, за секцію", "crib": "Дитяче ліжечко", "outdoor": "Комплект вуличних меблів", "antitip": "Закріпити високий предмет до стіни"},
             "total": "Ваша ціна", "send": "Надіслати цю ціну", "msg": "Збирання меблів, розрахунок із сайту:", "volume": "Збирання {sum}, знижка за обсяг {pct}%: −{off}",
-            "note": "Три-чотири предмети за один виїзд: знижка 5% на збирання, від п’яти предметів 10%. Мінімальний виїзд із меблями $149. Увечері та в неділю +$30. Чогось немає у списку? Надішліть фото або посилання, назвемо фіксовану ціну.",
+            "note": "Три-чотири предмети за один виїзд: знижка 5% на збирання, від п’яти предметів 10%. Мінімальний виїзд із меблями $[MINF]. Увечері та в неділю +$[EVENING]. Чогось немає у списку? Надішліть фото або посилання, назвемо фіксовану ціну.",
             "photos_h": "Наша робота, а не картинка з інтернету",
             "caps": ("Скляні столики, зібрані в орендному будинку в Делрей-Біч, грудень 2026.", "Одна з двох тумбочок із того самого візиту, шухляди виставлені рівно."),
             "steps_h": "Як це відбувається", "steps": [("Надішліть список", "Розрахунок вище або фото й посилання в повідомленні. Підтвердимо ціну й вікно часу."), ("Приїжджаємо вдвох", "Інструмент і кріплення привозимо з собою. Коробки розбираємо й відносимо до сміттєвої кімнати."), ("Перевірили й оплатили", "Zelle, картка або готівка, коли ви відкрили кожну шухляду й дверцята.")],
@@ -1234,7 +1241,7 @@ LANDINGS = {
             "items_h": "Qué hay que armar",
             "items": {"bed": "Base de cama, hasta queen", "kingbed": "Base de cama king", "dresser": "Cómoda de hasta 4 cajones", "dresser5": "Cómoda de 5 a 6 cajones", "storagebed": "Cama con cajones, litera o cama alta", "dresser7": "Cómoda de 7 cajones o más", "nightstand": "Mesa de noche", "desk": "Escritorio, mesa o mueble de TV", "pax": "Clóset IKEA PAX, por sección", "slider": "Clóset grande de puertas corredizas, por sección", "crib": "Cuna", "outdoor": "Juego de exterior", "antitip": "Anclar un mueble alto a la pared"},
             "total": "Su precio", "send": "Enviarme este precio", "msg": "Armado de muebles, cálculo del sitio:", "volume": "Armado {sum}, descuento por volumen {pct}%: −{off}",
-            "note": "Tres o cuatro piezas en una visita: 5% de descuento en el armado; cinco o más: 10%. La visita mínima con muebles es de $149. Noches y domingos, $30 más. ¿Algo que no está en la lista? Envíe una foto o un enlace y le damos un precio fijo.",
+            "note": "Tres o cuatro piezas en una visita: 5% de descuento en el armado; cinco o más: 10%. La visita mínima con muebles es de $[MINF]. Noches y domingos, $[EVENING] más. ¿Algo que no está en la lista? Envíe una foto o un enlace y le damos un precio fijo.",
             "photos_h": "Un trabajo real, no una foto de catálogo",
             "caps": ("Mesas de vidrio armadas en una casa de alquiler en Delray Beach, diciembre de 2026.", "Una de dos mesas de noche de la misma visita, con los cajones alineados."),
             "steps_h": "Cómo funciona", "steps": [("Envíe la lista", "El cálculo de arriba, o fotos y enlaces por mensaje. Confirmamos el precio y el horario."), ("Vamos los dos", "Llevamos herramientas y anclajes. Desarmamos las cajas y las llevamos al cuarto de basura."), ("Revisa y luego paga", "Zelle, tarjeta o efectivo cuando ya abrió cada cajón y puerta.")],
@@ -1251,9 +1258,9 @@ LANDINGS = {
             "wall_tip": ("In a condo?", "Most towers here have concrete or block walls. Pick the second line, it adds ${p}."), "wall": "Wall", "wall_a": "Drywall on wood studs", "wall_b": "Concrete, block or metal studs",
             "mount": "Mount", "mount_a": "Fixed or tilting", "mount_b": "Full-motion arm",
             "extras": "Add to the visit", "soundbar": "Mount a soundbar", "cord": "Cord cover on the wall", "takedown": "Take down the old TV",
-            "second": "Second TV in the same visit", "second_note": "$20 off the second one",
+            "second": "Second TV in the same visit", "second_note": "$[W1g] off the second one",
             "total": "Your price", "send": "Send me this price", "msg": "TV mounting from the price builder:",
-            "note": "You provide the mount, or we pick one up at store cost. Evenings and Sundays add $30. Not sure about the wall? Pick drywall and send a photo, we will tell you before we come.",
+            "note": "You provide the mount, or we pick one up at store cost. Evenings and Sundays add $[EVENING]. Not sure about the wall? Pick drywall and send a photo, we will tell you before we come.",
             "photos_h": "A real job, not a stock photo",
             "caps": ("65-inch TV on a full-motion mount, Delray Beach, December 2026.", "The same mount: every lag bolt in solid framing, checked with a level."),
             "steps_h": "How it goes", "steps": [("Send the price", "Builder above or a photo by text. We confirm the price and a time window."), ("We come as two", "One holds, one levels. Most TVs take under an hour."), ("You check, then pay", "Zelle, card or cash after you have seen it hang straight.")],
@@ -1267,9 +1274,9 @@ LANDINGS = {
             "wall_tip": ("Живёте в кондо?", "В большинстве здешних башен стены из бетона или блока. Выберите вторую строку, это +${p}."), "wall": "Стена", "wall_a": "Гипсокартон на деревянных стойках", "wall_b": "Бетон, блок или металлические стойки",
             "mount": "Кронштейн", "mount_a": "Фиксированный или наклонный", "mount_b": "Поворотный на рычаге",
             "extras": "Добавить к визиту", "soundbar": "Повесить саундбар", "cord": "Кабель-канал по стене", "takedown": "Снять старый телевизор",
-            "second": "Второй телевизор в тот же визит", "second_note": "на второй скидка $20",
+            "second": "Второй телевизор в тот же визит", "second_note": "на второй скидка $[W1g]",
             "total": "Ваша цена", "send": "Отправить эту цену", "msg": "Монтаж ТВ, расчёт с сайта:",
-            "note": "Кронштейн ваш, или купим по цене магазина. Вечером и в воскресенье +$30. Не знаете, какая стена? Выберите гипсокартон и пришлите фото, скажем до приезда.",
+            "note": "Кронштейн ваш, или купим по цене магазина. Вечером и в воскресенье +$[EVENING]. Не знаете, какая стена? Выберите гипсокартон и пришлите фото, скажем до приезда.",
             "photos_h": "Наша работа, а не картинка из интернета",
             "caps": ("Телевизор 65 дюймов на поворотном кронштейне, Делрей-Бич, декабрь 2026.", "Тот же кронштейн: каждый болт в каркасе стены, выставлено по уровню."),
             "steps_h": "Как это проходит", "steps": [("Отправьте цену", "Расчёт выше или фото в сообщении. Подтвердим цену и окно времени."), ("Приезжаем вдвоём", "Один держит, второй выставляет по уровню. Обычно меньше часа."), ("Проверили и оплатили", "Zelle, карта или наличные, когда увидели, что висит ровно.")],
@@ -1283,9 +1290,9 @@ LANDINGS = {
             "wall_tip": ("Живете в кондо?", "У більшості тутешніх веж стіни з бетону або блоку. Оберіть другий рядок, це +${p}."), "wall": "Стіна", "wall_a": "Гіпсокартон на дерев'яних стійках", "wall_b": "Бетон, блок або металеві стійки",
             "mount": "Кронштейн", "mount_a": "Фіксований або нахильний", "mount_b": "Поворотний на важелі",
             "extras": "Додати до візиту", "soundbar": "Повісити саундбар", "cord": "Кабель-канал по стіні", "takedown": "Зняти старий телевізор",
-            "second": "Другий телевізор у той самий візит", "second_note": "на другий знижка $20",
+            "second": "Другий телевізор у той самий візит", "second_note": "на другий знижка $[W1g]",
             "total": "Ваша ціна", "send": "Надіслати цю ціну", "msg": "Монтаж ТВ, розрахунок із сайту:",
-            "note": "Кронштейн ваш, або купимо за ціною магазину. Увечері та в неділю +$30. Не знаєте, яка стіна? Оберіть гіпсокартон і надішліть фото, скажемо до приїзду.",
+            "note": "Кронштейн ваш, або купимо за ціною магазину. Увечері та в неділю +$[EVENING]. Не знаєте, яка стіна? Оберіть гіпсокартон і надішліть фото, скажемо до приїзду.",
             "photos_h": "Наша робота, а не картинка з інтернету",
             "caps": ("Телевізор 65 дюймів на поворотному кронштейні, Делрей-Біч, грудень 2026.", "Той самий кронштейн: кожен болт у каркасі стіни, виставлено за рівнем."),
             "steps_h": "Як це відбувається", "steps": [("Надішліть ціну", "Розрахунок вище або фото в повідомленні. Підтвердимо ціну й вікно часу."), ("Приїжджаємо вдвох", "Один тримає, другий виставляє за рівнем. Зазвичай менше години."), ("Перевірили й оплатили", "Zelle, картка або готівка, коли побачили, що висить рівно.")],
@@ -1299,9 +1306,9 @@ LANDINGS = {
             "wall_tip": ("¿Vive en un condominio?", "La mayoría de las torres de la zona tienen paredes de concreto o bloque. Elija la segunda línea, suma ${p}."), "wall": "Pared", "wall_a": "Drywall con montantes de madera", "wall_b": "Concreto, bloque o montantes de metal",
             "mount": "Soporte", "mount_a": "Fijo o inclinable", "mount_b": "Brazo articulado",
             "extras": "Agregar a la visita", "soundbar": "Montar una barra de sonido", "cord": "Canaleta para cables en la pared", "takedown": "Bajar el TV anterior",
-            "second": "Segundo TV en la misma visita", "second_note": "$20 menos en el segundo",
+            "second": "Segundo TV en la misma visita", "second_note": "$[W1g] menos en el segundo",
             "total": "Su precio", "send": "Enviarme este precio", "msg": "Montaje de TV, cálculo del sitio:",
-            "note": "Usted pone el soporte, o lo compramos al precio de la tienda. Noches y domingos, $30 más. ¿No sabe qué pared tiene? Elija drywall y envíe una foto, le avisamos antes de ir.",
+            "note": "Usted pone el soporte, o lo compramos al precio de la tienda. Noches y domingos, $[EVENING] más. ¿No sabe qué pared tiene? Elija drywall y envíe una foto, le avisamos antes de ir.",
             "photos_h": "Un trabajo real, no una foto de catálogo",
             "caps": ("TV de 65 pulgadas en soporte articulado, Delray Beach, diciembre de 2026.", "El mismo soporte: cada tornillo en la estructura de la pared, revisado con nivel."),
             "steps_h": "Cómo funciona", "steps": [("Envíe el precio", "El cálculo de arriba o una foto por mensaje. Confirmamos el precio y el horario."), ("Vamos los dos", "Uno sostiene, el otro nivela. La mayoría toma menos de una hora."), ("Revisa y luego paga", "Zelle, tarjeta o efectivo cuando ya lo vio derecho.")],
@@ -1340,7 +1347,7 @@ SERVICE_FILM_CARDS = json.load(open(os.path.join(os.path.dirname(os.path.abspath
 FILM_WORD = {"en": "Film", "ru": "Фильм", "uk": "Фільм", "es": "Película"}
 
 # The share image (static/og.png, drawn from src/og/og.html) shows this price: redraw it when the price changes.
-assert TV_P["base"] == 199, "redraw src/static/og.png from src/og/og.html with the new TV price"
+assert open(os.path.join(_STATIC, "..", "og", "drawn.txt")).read().strip() == fill("$[W1]"), "the share image shows the old TV price: run python3 src/og/draw.py"
 
 
 # While a service film fills the window the page's bottom bar steps aside: on a phone it lay over the film's own button.
@@ -1459,21 +1466,21 @@ def landing(t, s, c, L):
 RATE_T = {"en": ("Flat prices", "included", "from "), "ru": ("Цены", "входит", "от "), "uk": ("Ціни", "входить", "від "), "es": ("Precios fijos", "incluido", "desde ")}
 RATES = {
     "heavy-lifting": {
-        "rows": [(300, {"en": "Two of us, up to 2 hours", "ru": "Вдвоём, до 2 часов", "uk": "Удвох, до 2 годин", "es": "Los dos, hasta 2 horas"}),
-                 (450, {"en": "Up to 3 hours", "ru": "До 3 часов", "uk": "До 3 годин", "es": "Hasta 3 horas"}),
-                 (600, {"en": "Up to 4 hours", "ru": "До 4 часов", "uk": "До 4 годин", "es": "Hasta 4 horas"})],
+        "rows": [(P["L1"], {"en": "Two of us, up to 2 hours", "ru": "Вдвоём, до 2 часов", "uk": "Удвох, до 2 годин", "es": "Los dos, hasta 2 horas"}),
+                 (P["L1h3"], {"en": "Up to 3 hours", "ru": "До 3 часов", "uk": "До 3 годин", "es": "Hasta 3 horas"}),
+                 (P["L1h4"], {"en": "Up to 4 hours", "ru": "До 4 часов", "uk": "До 4 годин", "es": "Hasta 4 horas"})],
         "note": {"en": "Inside your home and building. We don't load trucks.", "ru": "Внутри дома и здания. Траки не грузим.",
                  "uk": "Усередині дому та будівлі. Траки не вантажимо.", "es": "Dentro de su casa y su edificio. No cargamos camiones."},
     },
     "small-repairs": {
-        "rows": [(79, {"en": "First small fix", "ru": "Первая мелкая починка", "uk": "Перший дрібний ремонт", "es": "Primer arreglo pequeño"}),
-                 (39, {"en": "Each extra fix", "ru": "Каждая следующая", "uk": "Кожен наступний", "es": "Cada arreglo adicional"}),
-                 (149, {"en": "Drywall patch", "ru": "Заделка гипсокартона", "uk": "Латка гіпсокартону", "es": "Parche de drywall"}),
-                 (149, {"en": "Tub re-caulked", "ru": "Новый герметик у ванны", "uk": "Новий герметик біля ванни", "es": "Sellado nuevo de la tina"})],
+        "rows": [(P["R1"], {"en": "First small fix", "ru": "Первая мелкая починка", "uk": "Перший дрібний ремонт", "es": "Primer arreglo pequeño"}),
+                 (P["R1x"], {"en": "Each extra fix", "ru": "Каждая следующая", "uk": "Кожен наступний", "es": "Cada arreglo adicional"}),
+                 (P["R3"], {"en": "Drywall patch", "ru": "Заделка гипсокартона", "uk": "Латка гіпсокартону", "es": "Parche de drywall"}),
+                 (P["R4"], {"en": "Tub re-caulked", "ru": "Новый герметик у ванны", "uk": "Новий герметик біля ванни", "es": "Sellado nuevo de la tina"})],
         "note": {"en": f"Visit minimum ${VM}.", "ru": f"Минимальный выезд ${VM}.", "uk": f"Мінімальний виїзд ${VM}.", "es": f"Visita mínima ${VM}."},
     },
     "home-setup": {
-        "rows": [("from295", {"en": "Open or close, two of us, 1.5 hours", "ru": "Открыть или закрыть квартиру, вдвоём, 1,5 часа", "uk": "Відкрити або закрити квартиру, удвох, 1,5 години", "es": "Abrir o cerrar la unidad, los dos, 1.5 horas"}),
+        "rows": [(("from", P["H3"]), {"en": "Open or close, two of us, 1.5 hours", "ru": "Открыть или закрыть квартиру, вдвоём, 1,5 часа", "uk": "Відкрити або закрити квартиру, удвох, 1,5 години", "es": "Abrir o cerrar la unidad, los dos, 1.5 horas"}),
                  (None, {"en": "AC filter and smoke-detector batteries changed", "ru": "Замена фильтра кондиционера и батареек датчиков дыма", "uk": "Заміна фільтра кондиціонера та батарейок датчиків диму", "es": "Cambio del filtro del aire y de las pilas de los detectores"}),
                  (None, {"en": "Photo report", "ru": "Фотоотчёт", "uk": "Фотозвіт", "es": "Informe con fotos"})],
         "note": {"en": "Extra time is hourly, and we tell you before going over.", "ru": "Дальше почасово, предупредим заранее.",
@@ -1490,13 +1497,13 @@ def rate_card(lang, s):
     def val(v):
         if v is None:
             return f"<i>{incl}</i>"
-        if isinstance(v, str):
-            return f"<b><small>{frm}</small>${v[4:]}</b>"
+        if isinstance(v, tuple):  # ("from", dollars)
+            return f"<b><small>{frm}</small>${v[1]:,}</b>"
         return f"<b>${v}</b>"
     for v, _ in r["rows"]:
         if v is not None:
-            n = v[4:] if isinstance(v, str) else str(v)
-            assert f"${n}" in s[lang]["answer"], (s["slug"], lang, n)
+            n = f"${v[1] if isinstance(v, tuple) else v:,}"
+            assert n in fill(s[lang]["answer"]), (s["slug"], lang, n)
     rows = "".join(f"<li><span>{escape(lab[lang])}</span>{val(v)}</li>" for v, lab in r["rows"])
     return (f'<aside class="rate"><h2>{icon(s["icon"])}{escape(title)}</h2><ul>{rows}</ul>'
             f'<p>{escape(r["note"][lang])}</p></aside>')
@@ -1617,11 +1624,11 @@ AREAS = [
 ]
 AREA_T = {
     "en": {"h1": "Handyman in {c}", "title": "Handyman in {c}, FL: TV mounting, furniture assembly, condo setup", "why": "What we usually do in {c}", "svc": "Services and prices in {c}", "all": "All areas",
-           "q1": "How much does a handyman cost in {c}?", "q2": "How fast can you come to {c}?", "a2_far": "We come to {c} on route days, when we already work nearby, usually within a few days. An order of $600 or more opens its own day there. Text us a photo and we name the nearest date.", "a2": "Often the same or next day. Text us a photo of the job and we reply with a price and the nearest slot."},
+           "q1": "How much does a handyman cost in {c}?", "q2": "How fast can you come to {c}?", "a2_far": "We come to {c} on route days, when we already work nearby, usually within a few days. An order of $[ROUTEDAY] or more opens its own day there. Text us a photo and we name the nearest date.", "a2": "Often the same or next day. Text us a photo of the job and we reply with a price and the nearest slot."},
     "ru": {"h1": "Мастер на час в {c}", "title": "Мастер на час в {c}, FL: монтаж ТВ, сборка мебели, подготовка кондо", "why": "Что мы обычно делаем в {c}", "svc": "Услуги и цены в {c}", "all": "Все районы",
-           "q1": "Сколько стоит мастер на час в {c}?", "q2": "Как быстро приедете в {c}?", "a2_far": "В {c} приезжаем в дни маршрута, когда уже работаем рядом, обычно в течение нескольких дней. Заказ от $600 открывает отдельный день там. Пришлите фото задачи, назовём ближайшую дату.", "a2": "Часто в тот же или на следующий день. Пришлите фото задачи, ответим ценой и ближайшим окном."},
+           "q1": "Сколько стоит мастер на час в {c}?", "q2": "Как быстро приедете в {c}?", "a2_far": "В {c} приезжаем в дни маршрута, когда уже работаем рядом, обычно в течение нескольких дней. Заказ от $[ROUTEDAY] открывает отдельный день там. Пришлите фото задачи, назовём ближайшую дату.", "a2": "Часто в тот же или на следующий день. Пришлите фото задачи, ответим ценой и ближайшим окном."},
     "uk": {"h1": "Майстер на годину в {c}", "title": "Майстер на годину в {c}, FL: монтаж ТВ, збирання меблів, підготовка кондо", "why": "Що ми зазвичай робимо в {c}", "svc": "Послуги та ціни в {c}", "all": "Усі райони",
-           "q1": "Скільки коштує майстер на годину в {c}?", "q2": "Як швидко приїдете в {c}?", "a2_far": "У {c} приїжджаємо в дні маршруту, коли вже працюємо поруч, зазвичай протягом кількох днів. Замовлення від $600 відкриває окремий день там. Надішліть фото завдання, назвемо найближчу дату.", "a2": "Часто того ж або наступного дня. Надішліть фото завдання, відповімо ціною і найближчим вікном."},
+           "q1": "Скільки коштує майстер на годину в {c}?", "q2": "Як швидко приїдете в {c}?", "a2_far": "У {c} приїжджаємо в дні маршруту, коли вже працюємо поруч, зазвичай протягом кількох днів. Замовлення від $[ROUTEDAY] відкриває окремий день там. Надішліть фото завдання, назвемо найближчу дату.", "a2": "Часто того ж або наступного дня. Надішліть фото завдання, відповімо ціною і найближчим вікном."},
 }
 AREAS_ES = {
     "sunny-isles-beach": {"lead": "Sunny Isles Beach es una hilera de torres frente al mar a lo largo de Collins Avenue, con muchos dueños que viven aquí solo parte del año. Estamos a pocos minutos al norte, en Hallandale Beach.",
@@ -1638,7 +1645,7 @@ AREAS_ES = {
 for _a in AREAS:
     _a["es"] = AREAS_ES[_a["slug"]]
 AREA_T["es"] = {"h1": "Handyman en {c}", "title": "Handyman en {c}, FL: montaje de TV, armado de muebles, preparación de condominios", "why": "Lo que solemos hacer en {c}", "svc": "Servicios y precios en {c}", "all": "Todas las zonas",
-                "q1": "¿Cuánto cuesta un handyman en {c}?", "q2": "¿Qué tan rápido pueden venir a {c}?", "a2_far": "Vamos a {c} en días de ruta, cuando ya trabajamos cerca, normalmente en pocos días. Un pedido de $600 o más abre su propio día allí. Envíenos una foto y le decimos la fecha más cercana.", "a2": "A menudo el mismo día o al siguiente. Envíenos una foto del trabajo y le respondemos con precio y el horario más cercano."}
+                "q1": "¿Cuánto cuesta un handyman en {c}?", "q2": "¿Qué tan rápido pueden venir a {c}?", "a2_far": "Vamos a {c} en días de ruta, cuando ya trabajamos cerca, normalmente en pocos días. Un pedido de $[ROUTEDAY] o más abre su propio día allí. Envíenos una foto y le decimos la fecha más cercana.", "a2": "A menudo el mismo día o al siguiente. Envíenos una foto del trabajo y le respondemos con precio y el horario más cercano."}
 from geo_areas import EXTRA_AREAS, FAR_AREAS  # noqa: E402  (GEO loop: more city pages)
 AREAS += EXTRA_AREAS
 AREA_SLUG = {a["city"]: a["slug"] for a in AREAS}
@@ -1729,7 +1736,7 @@ def answer_page(lang, a):
              "mainEntity": [{"@type": "Question", "name": c["q"], "acceptedAnswer": {"@type": "Answer", "text": c["a"] + " " + " ".join(c["steps"])}}]}
     howto = {"@context": "https://schema.org", "@type": "HowTo", "name": c["q"], "inLanguage": lang,
              "step": [{"@type": "HowToStep", "position": i + 1, "text": x} for i, x in enumerate(c["steps"])]}
-    html = head(t, f'{c["q"]} | {SITE["name"]}', c["a"][:155], path, paths, [qa_ld, howto])
+    html = head(t, f'{c["q"]} | {SITE["name"]}', brief(c["a"]), path, paths, [qa_ld, howto])
     html += f"""<main id="main">
 <article>
 <section class="hero hero-text"><div class="wrap">
@@ -1784,7 +1791,7 @@ def city_service_page(lang, area, svc_slug):
               "serviceType": s["en"]["name"], "provider": {"@id": SITE["domain"] + "/#business"},
               "areaServed": {"@type": "City", "name": f"{city}, FL"},
               "offers": {"@type": "Offer", "price": s["price_from"], "priceCurrency": "USD"}}
-    html = head(t, ct["title"].format(c=city), lead[:155], path, paths, [svc_ld, faq_ld(faq)])
+    html = head(t, ct["title"].format(c=city), brief(lead), path, paths, [svc_ld, faq_ld(faq)])
     html += f"""<main id="main">
 <section class="hero hero-text"><div class="wrap">
   <a class="back" href="{area_url(lang, area['slug'])}">{escape(AREA_T[lang]['h1'].format(c=city))}</a>
@@ -1834,7 +1841,7 @@ def tv_hub(lang):
           "serviceType": "TV mounting", "provider": {"@id": SITE["domain"] + "/#business"}, "inLanguage": lang,
           "areaServed": [{"@type": "AdministrativeArea", "name": f"{c} County, FL"} for c, _ in COUNTIES],
           "offers": {"@type": "Offer", "price": svc["price_from"], "priceCurrency": "USD"}}
-    html = head(t, h["title"], h["lead"][:155], path, paths, [ld])
+    html = head(t, h["title"], brief(h["lead"]), path, paths, [ld])
     html += f"""<main id="main">
 <section class="hero hero-text"><div class="wrap">
   <h1>{escape(h['h1'])}</h1>
@@ -1871,7 +1878,7 @@ def tv_article(lang, a):
               "author": {"@id": SITE["domain"] + "/#business"}, "publisher": {"@id": SITE["domain"] + "/#business"}}
     qa_ld = {"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": lang, "url": url,
              "mainEntity": [{"@type": "Question", "name": c["q"], "acceptedAnswer": {"@type": "Answer", "text": c["a"]}}]}
-    html = head(t, f'{c["q"]} | {h["h1"]}', c["a"][:155], path, paths, [art_ld, qa_ld])
+    html = head(t, f'{c["q"]} | {h["h1"]}', brief(c["a"]), path, paths, [art_ld, qa_ld])
     html += f"""<main id="main">
 <article>
 <section class="hero hero-text"><div class="wrap">
@@ -1982,7 +1989,7 @@ def llms_txt():
     lines = [f"# {SITE['name']}", "",
              f"> Two-person handyman crew based in {SITE['base_city']}, Florida, focused on oceanfront condo owners, many of them seasonal, from Bal Harbour and Sunny Isles Beach to Aventura and Hallandale Beach. Also serves homes and condos across all of Southeast Florida (Miami-Dade, Broward and Palm Beach counties). Photo report after every job; can work while the owner is away if the building allows access. English, Russian and Ukrainian.", "",
              f"- Phone / text: {SITE['phone_display']}", f"- Email: {SITE['email']}", f"- Hours: {SITE['hours_en']}",
-             f"- Prices: flat price per task, visit minimum ${VM}; TV mounting $199 up to 65 inches (concrete or metal studs +$50); bed frame assembly up to queen $149 (king $239), visit minimum with furniture $149; first small fix $79; season open or close from $295; Setup Day for people moving in: the two of us for up to 8 hours on site $1,490, Setup Half Day up to 4 hours $790 (assembly, TVs, art, mirrors and curtains hung, everything placed, packaging out, vacuum, photo report).",
+             f"- Prices: flat price per task, visit minimum ${VM}; TV mounting $[W1] up to 65 inches (concrete or metal studs +$[W1a]); bed frame assembly up to queen $[A1] (king $[A1k]), visit minimum with furniture $[MINF]; first small fix $[R1]; season open or close from $[H3]; Setup Day for people moving in: the two of us for up to 8 hours on site $[B4], Setup Half Day up to 4 hours $[B4h] (assembly, TVs, art, mirrors and curtains hung, everything placed, packaging out, vacuum, photo report).",
              "- Payment: card, Zelle, cash after the job.",
              "- Not offered: electrical, plumbing, permitted or structural work, jobs over $2,500. Handyman service, not a contractor.",
              "- Areas: all of Southeast Florida (Miami-Dade, Broward and Palm Beach counties): " + ", ".join(ALL_CITIES) + ".", "", "## Services", ""]
@@ -2016,7 +2023,7 @@ def write(out, rel, content):
         p += "index.html"
     os.makedirs(os.path.dirname(p), exist_ok=True)
     with open(p, "w", encoding="utf-8") as f:
-        f.write(content)
+        f.write(fill(content))
 
 
 OAUTH_CALLBACKS = ("/oauth/thumbtack/callback/", "/oauth/thumbtack/staging/callback/")
@@ -2092,6 +2099,7 @@ def check_page():
 
 
 def main(out):
+    check_sources()
     here = os.path.dirname(os.path.abspath(__file__))
     if os.path.exists(out):
         shutil.rmtree(out)
@@ -2119,7 +2127,17 @@ def main(out):
             write(out, tv_url(lang, a["slug"]), tv_article(lang, a)); urls.append(tv_url(lang, a["slug"]))
     for lang in LANGS:
         write(out, PREFIX[lang] + "/review/", review_page(lang))
-    for f in ("styles.css", "app.js", "track.js", "v2.css", "v2.js", "film.css", "film.js", "film-service.css", "film-fraunces.woff2", "film-fraunces-OFL.txt", "coast.css", "coast.js", "favicon.svg", "og.png", "apple-touch-icon.png"):
+    # v2.js carries three.js packed inside for a three-file preview. The site serves it as a file of its own,
+    # fetched only when the 3D scene starts, so the page script is a third of the size.
+    v2 = open(os.path.join(here, "static", "v2.js"), encoding="utf-8").read()
+    i, j = v2.index("function packedThree(){return '"), v2.rindex("'}")
+    lic = v2[v2.rindex("/*", 0, i):i]
+    packed = v2[i + len("function packedThree(){return '"):j]
+    import base64, gzip
+    with open(os.path.join(out, "three.module.min.js"), "wb") as f:
+        f.write(lic.replace("Embedded fallback for a three-file preview. ", "").replace("ESM, gzip.", "ESM.").encode() + gzip.decompress(base64.b64decode(packed)))
+    write(out, "/v2.js", v2[:v2.rindex("/*", 0, i)] + "function packedThree(){return ''}" + v2[j + 2:])  # its texts name prices
+    for f in ("styles.css", "app.js", "track.js", "v2.css", "film.css", "film.js", "film-service.css", "film-fraunces.woff2", "film-fraunces-OFL.txt", "coast.css", "coast.js", "favicon.svg", "og.png", "apple-touch-icon.png"):
         shutil.copy(os.path.join(here, "static", f), os.path.join(out, f))
     shutil.copytree(os.path.join(here, "static", "work"), os.path.join(out, "work"), dirs_exist_ok=True)
     os.makedirs(os.path.join(out, "coast"))
@@ -2162,6 +2180,7 @@ def main(out):
     shutil.copy(os.path.join(here, "static", "hq.html"), os.path.join(out, "hq", "index.html"))
     os.makedirs(os.path.join(out, "hq", "how"))  # how to put it on the phone's home screen
     shutil.copy(os.path.join(here, "static", "hq-how.html"), os.path.join(out, "hq", "how", "index.html"))
+    write(out, "/prices.json", json.dumps(P, indent=1) + "\n")  # HQ reads it every hour to compare the live site with the menu
     write(out, "/404.html", not_found())
     write(out, "/CNAME", "doubledutycrew.com\n")
     write(out, "/.nojekyll", "")

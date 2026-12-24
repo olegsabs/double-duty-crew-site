@@ -14,7 +14,7 @@ ANSWERS = [
         "services": ["tv-mounting"],
         "en": {
             "q": "Can you mount a TV on a concrete wall in a Florida condo?",
-            "a": "Yes. Most oceanfront condo towers in Sunny Isles Beach, Bal Harbour, Aventura and Hallandale Beach have poured-concrete or block walls, and a TV mounts on them very securely with a hammer drill and concrete anchors. Double Duty Crew mounts one TV up to 65 inches on your bracket from $199.",
+            "a": "Yes. Most oceanfront condo towers in Sunny Isles Beach, Bal Harbour, Aventura and Hallandale Beach have poured-concrete or block walls, and a TV mounts on them very securely with a hammer drill and concrete anchors. Double Duty Crew mounts one TV up to 65 inches on your bracket from $[W1].",
             "steps": ["Tell us the TV size, the bracket type (fixed, tilting or full-motion) and send a photo of the wall.",
                       "We check the wall for hidden wiring and pipes before drilling.",
                       "We drill with a hammer drill and set concrete screws or sleeve anchors rated for the TV and bracket weight.",
@@ -23,7 +23,7 @@ ANSWERS = [
         },
         "ru": {
             "q": "Можно ли повесить телевизор на бетонную стену в кондо во Флориде?",
-            "a": "Да. В большинстве башен у океана в Sunny Isles Beach, Bal Harbour, Aventura и Hallandale Beach стены из монолитного бетона или блока, и телевизор на них держится очень надёжно: нужен перфоратор и анкеры по бетону. Double Duty Crew вешает один телевизор до 65 дюймов на ваш кронштейн от $199.",
+            "a": "Да. В большинстве башен у океана в Sunny Isles Beach, Bal Harbour, Aventura и Hallandale Beach стены из монолитного бетона или блока, и телевизор на них держится очень надёжно: нужен перфоратор и анкеры по бетону. Double Duty Crew вешает один телевизор до 65 дюймов на ваш кронштейн от $[W1].",
             "steps": ["Напишите размер ТВ, тип кронштейна (фиксированный, наклонный, поворотный) и пришлите фото стены.",
                       "Перед сверлением проверяем стену на скрытую проводку и трубы.",
                       "Сверлим перфоратором и ставим анкеры по бетону под вес телевизора и кронштейна.",
@@ -32,7 +32,7 @@ ANSWERS = [
         },
         "uk": {
             "q": "Чи можна повісити телевізор на бетонну стіну в кондо у Флориді?",
-            "a": "Так. У більшості веж біля океану в Sunny Isles Beach, Bal Harbour, Aventura та Hallandale Beach стіни з монолітного бетону або блоку, і телевізор на них тримається дуже надійно: потрібен перфоратор і анкери по бетону. Double Duty Crew вішає один телевізор до 65 дюймів на ваш кронштейн від $199.",
+            "a": "Так. У більшості веж біля океану в Sunny Isles Beach, Bal Harbour, Aventura та Hallandale Beach стіни з монолітного бетону або блоку, і телевізор на них тримається дуже надійно: потрібен перфоратор і анкери по бетону. Double Duty Crew вішає один телевізор до 65 дюймів на ваш кронштейн від $[W1].",
             "steps": ["Напишіть розмір ТВ, тип кронштейна (фіксований, похилий, поворотний) і надішліть фото стіни.",
                       "Перед свердлінням перевіряємо стіну на приховану проводку і труби.",
                       "Свердлимо перфоратором і ставимо анкери по бетону під вагу телевізора і кронштейна.",
@@ -46,7 +46,7 @@ ANSWERS = [
         "services": ["tv-mounting"],
         "en": {
             "q": "How much does TV mounting cost in Sunny Isles Beach, Aventura and Hallandale Beach?",
-            "a": "At Double Duty Crew, mounting one TV up to 65 inches on your bracket costs $199 on drywall with wood studs; concrete, block or metal-stud walls add $50. A cord cover on the wall is $59, a soundbar $59, and a second TV in the same visit is $20 off. TVs of 66 to 85 inches are $249.",
+            "a": "At Double Duty Crew, mounting one TV up to 65 inches on your bracket costs $[W1] on drywall with wood studs; concrete, block or metal-stud walls add $[W1a]. A cord cover on the wall is $[W1d], a soundbar $[W1c], and a second TV in the same visit is $[W1g] off. TVs of 66 to 85 inches are $[W2].",
             "steps": ["The price depends on TV size, wall type and the bracket (full-motion takes longer).",
                       "A second TV in the same visit costs less than a separate trip.",
                       "We can buy a bracket for you at store price, or install yours.",
@@ -55,7 +55,7 @@ ANSWERS = [
         },
         "ru": {
             "q": "Сколько стоит повесить телевизор в Sunny Isles Beach, Aventura и Hallandale Beach?",
-            "a": "В Double Duty Crew монтаж одного телевизора до 65 дюймов на ваш кронштейн стоит $199 на гипсокартон с деревянными стойками; бетон, блок или металлические стойки +$50. Кабель-канал по стене $59, саундбар $59, второй телевизор за тот же приезд на $20 дешевле. ТВ 66–85 дюймов — $249.",
+            "a": "В Double Duty Crew монтаж одного телевизора до 65 дюймов на ваш кронштейн стоит $[W1] на гипсокартон с деревянными стойками; бетон, блок или металлические стойки +$[W1a]. Кабель-канал по стене $[W1d], саундбар $[W1c], второй телевизор за тот же приезд на $[W1g] дешевле. ТВ 66–85 дюймов — $[W2].",
             "steps": ["Цена зависит от размера ТВ, типа стены и кронштейна (поворотный дольше).",
                       "Второй телевизор за тот же приезд дешевле отдельного выезда.",
                       "Кронштейн можем купить по цене магазина или повесить ваш.",
@@ -64,7 +64,7 @@ ANSWERS = [
         },
         "uk": {
             "q": "Скільки коштує повісити телевізор у Sunny Isles Beach, Aventura та Hallandale Beach?",
-            "a": "У Double Duty Crew монтаж одного телевізора до 65 дюймів на ваш кронштейн коштує $199 на гіпсокартон із дерев'яними стійками; бетон, блок або металеві стійки +$50. Кабель-канал по стіні $59, саундбар $59, другий телевізор за той самий приїзд на $20 дешевше. ТВ 66–85 дюймів: $249.",
+            "a": "У Double Duty Crew монтаж одного телевізора до 65 дюймів на ваш кронштейн коштує $[W1] на гіпсокартон із дерев'яними стійками; бетон, блок або металеві стійки +$[W1a]. Кабель-канал по стіні $[W1d], саундбар $[W1c], другий телевізор за той самий приїзд на $[W1g] дешевше. ТВ 66–85 дюймів: $[W2].",
             "steps": ["Ціна залежить від розміру ТВ, типу стіни та кронштейна (поворотний довше).",
                       "Другий телевізор за той самий приїзд дешевший за окремий виїзд.",
                       "Кронштейн можемо купити за ціною магазину або повісити ваш.",
@@ -110,7 +110,7 @@ ANSWERS = [
         "services": ["furniture-assembly"],
         "en": {
             "q": "How long does it take to assemble an IKEA PAX wardrobe or an IKEA bed?",
-            "a": "For an experienced assembler, an IKEA bed frame usually takes 1 to 2 hours and a PAX wardrobe frame with doors takes 2 to 4 hours, more with many drawers and interior fittings. Double Duty Crew charges a flat price per piece: bed frame up to queen $149 (king $239), PAX $169 per section, visit minimum with furniture $149, and anchors tall pieces to the wall for $25 each.",
+            "a": "For an experienced assembler, an IKEA bed frame usually takes 1 to 2 hours and a PAX wardrobe frame with doors takes 2 to 4 hours, more with many drawers and interior fittings. Double Duty Crew charges a flat price per piece: bed frame up to queen $[A1] (king $[A1k]), PAX $[A4] per section, visit minimum with furniture $[MINF], and anchors tall pieces to the wall for $[S1] each.",
             "steps": ["Send the IKEA order list or a photo of the boxes; we send the total before coming.",
                       "Tall wardrobes are assembled lying down and raised by two people, so a two-person crew is faster for PAX.",
                       "Tall furniture is anchored to the wall against tip-over; in concrete we use concrete anchors.",
@@ -119,7 +119,7 @@ ANSWERS = [
         },
         "ru": {
             "q": "Сколько времени занимает сборка шкафа IKEA PAX или кровати IKEA?",
-            "a": "У опытного сборщика кровать IKEA обычно занимает 1–2 часа, каркас шкафа PAX с дверями — 2–4 часа, дольше с ящиками и наполнением. Double Duty Crew берёт фиксированную цену за предмет: каркас кровати до queen $149 (king $239), PAX $169 за секцию, минимальный выезд с мебелью $149, и крепит высокую мебель к стене за $25 за предмет.",
+            "a": "У опытного сборщика кровать IKEA обычно занимает 1–2 часа, каркас шкафа PAX с дверями — 2–4 часа, дольше с ящиками и наполнением. Double Duty Crew берёт фиксированную цену за предмет: каркас кровати до queen $[A1] (king $[A1k]), PAX $[A4] за секцию, минимальный выезд с мебелью $[MINF], и крепит высокую мебель к стене за $[S1] за предмет.",
             "steps": ["Пришлите список заказа IKEA или фото коробок — назовём сумму до приезда.",
                       "Высокий шкаф собирают лёжа и поднимают вдвоём, поэтому PAX быстрее делает бригада из двух.",
                       "Высокую мебель крепим к стене от опрокидывания; в бетон — анкерами по бетону.",
@@ -128,7 +128,7 @@ ANSWERS = [
         },
         "uk": {
             "q": "Скільки часу займає збирання шафи IKEA PAX або ліжка IKEA?",
-            "a": "У досвідченого збирача ліжко IKEA зазвичай займає 1–2 години, каркас шафи PAX з дверима — 2–4 години, довше з шухлядами і наповненням. Double Duty Crew бере фіксовану ціну за предмет: каркас ліжка до queen $149 (king $239), PAX $169 за секцію, мінімальний виїзд із меблями $149, і кріпить високі меблі до стіни за $25 за предмет.",
+            "a": "У досвідченого збирача ліжко IKEA зазвичай займає 1–2 години, каркас шафи PAX з дверима — 2–4 години, довше з шухлядами і наповненням. Double Duty Crew бере фіксовану ціну за предмет: каркас ліжка до queen $[A1] (king $[A1k]), PAX $[A4] за секцію, мінімальний виїзд із меблями $[MINF], і кріпить високі меблі до стіни за $[S1] за предмет.",
             "steps": ["Надішліть список замовлення IKEA або фото коробок — назвемо суму до приїзду.",
                       "Високу шафу збирають лежачи і піднімають удвох, тому PAX швидше робить бригада з двох.",
                       "Високі меблі кріпимо до стіни від перекидання; у бетон — анкерами по бетону.",
@@ -142,7 +142,7 @@ ANSWERS = [
         "services": ["home-setup"],
         "en": {
             "q": "How do I close my South Florida condo for the summer? (snowbird checklist)",
-            "a": "Before leaving a South Florida condo for the summer: shut the main water valve, set the AC to keep humidity down rather than turning it off, empty or prop open the fridge, bring balcony furniture inside, unplug electronics, and arrange for someone to check the unit after storms. Double Duty Crew does a closing visit from $295 with a photo report.",
+            "a": "Before leaving a South Florida condo for the summer: shut the main water valve, set the AC to keep humidity down rather than turning it off, empty or prop open the fridge, bring balcony furniture inside, unplug electronics, and arrange for someone to check the unit after storms. Double Duty Crew does a closing visit from $[H3] with a photo report.",
             "steps": ["Water: main valve off, ice maker off, water heater set per your building's rules.",
                       "Air: AC left on a humidity-safe setting (many owners use the high 70s to low 80s °F) and a fresh filter.",
                       "Kitchen: fridge emptied and cleaned, or left running with nothing perishable.",
@@ -153,7 +153,7 @@ ANSWERS = [
         },
         "ru": {
             "q": "Как закрыть кондо во Флориде на лето? (чек-лист для сезонных владельцев)",
-            "a": "Перед отъездом из кондо в Южной Флориде на лето: перекройте главный кран воды, оставьте кондиционер работать против влажности, а не выключайте, освободите или приоткройте холодильник, занесите мебель с балкона, выключите технику из розеток и договоритесь, кто проверит квартиру после шторма. Double Duty Crew закрывает квартиру от $295 с фотоотчётом.",
+            "a": "Перед отъездом из кондо в Южной Флориде на лето: перекройте главный кран воды, оставьте кондиционер работать против влажности, а не выключайте, освободите или приоткройте холодильник, занесите мебель с балкона, выключите технику из розеток и договоритесь, кто проверит квартиру после шторма. Double Duty Crew закрывает квартиру от $[H3] с фотоотчётом.",
             "steps": ["Вода: главный кран закрыт, ледогенератор выключен, бойлер — по правилам здания.",
                       "Воздух: кондиционер на режиме против влажности (многие ставят около 78–82 °F) и новый фильтр.",
                       "Кухня: холодильник пустой и чистый или работает без скоропортящегося.",
@@ -164,7 +164,7 @@ ANSWERS = [
         },
         "uk": {
             "q": "Як закрити кондо у Флориді на літо? (чек-лист для сезонних власників)",
-            "a": "Перед від'їздом з кондо в Південній Флориді на літо: перекрийте головний кран води, залиште кондиціонер працювати проти вологості, а не вимикайте, звільніть або прочиніть холодильник, занесіть меблі з балкона, вимкніть техніку з розеток і домовтеся, хто перевірить квартиру після шторму. Double Duty Crew закриває квартиру від $295 з фотозвітом.",
+            "a": "Перед від'їздом з кондо в Південній Флориді на літо: перекрийте головний кран води, залиште кондиціонер працювати проти вологості, а не вимикайте, звільніть або прочиніть холодильник, занесіть меблі з балкона, вимкніть техніку з розеток і домовтеся, хто перевірить квартиру після шторму. Double Duty Crew закриває квартиру від $[H3] з фотозвітом.",
             "steps": ["Вода: головний кран закритий, льодогенератор вимкнений, бойлер — за правилами будівлі.",
                       "Повітря: кондиціонер у режимі проти вологості (багато хто ставить близько 78–82 °F) і новий фільтр.",
                       "Кухня: холодильник порожній і чистий або працює без швидкопсувного.",
@@ -180,7 +180,7 @@ ANSWERS = [
         "services": ["home-setup", "heavy-lifting"],
         "en": {
             "q": "How do I prepare a condo balcony for a hurricane in Miami-Dade or Broward?",
-            "a": "Bring everything off the balcony that wind can lift: furniture, planters, grills, decor and cushions. Close and lock sliding doors, lower blinds, move valuables away from glass, and follow your building's shutter and evacuation instructions. If you are away, Double Duty Crew can do the storm prep and send photos, from $295.",
+            "a": "Bring everything off the balcony that wind can lift: furniture, planters, grills, decor and cushions. Close and lock sliding doors, lower blinds, move valuables away from glass, and follow your building's shutter and evacuation instructions. If you are away, Double Duty Crew can do the storm prep and send photos, from $[H3].",
             "steps": ["Balcony cleared completely; heavy planters moved inside by two people.",
                       "Sliding doors locked, towels at door tracks where water gets in.",
                       "Shutters or panels: your building's rules decide who installs them; we can help with ones that need no tools beyond the building's instructions.",
@@ -190,7 +190,7 @@ ANSWERS = [
         },
         "ru": {
             "q": "Как подготовить балкон кондо к урагану в Miami-Dade или Broward?",
-            "a": "Уберите с балкона всё, что может поднять ветер: мебель, кашпо, гриль, декор и подушки. Закройте и заблокируйте раздвижные двери, опустите жалюзи, уберите ценное от стёкол и следуйте указаниям здания по ставням и эвакуации. Если вас нет во Флориде, Double Duty Crew подготовит квартиру к шторму и пришлёт фото, от $295.",
+            "a": "Уберите с балкона всё, что может поднять ветер: мебель, кашпо, гриль, декор и подушки. Закройте и заблокируйте раздвижные двери, опустите жалюзи, уберите ценное от стёкол и следуйте указаниям здания по ставням и эвакуации. Если вас нет во Флориде, Double Duty Crew подготовит квартиру к шторму и пришлёт фото, от $[H3].",
             "steps": ["Балкон полностью пустой; тяжёлые кашпо заносим вдвоём.",
                       "Раздвижные двери заблокированы, полотенца у направляющих, где затекает вода.",
                       "Ставни и панели: кто их ставит, решают правила здания; поможем с теми, что ставятся без инструмента по инструкции здания.",
@@ -200,7 +200,7 @@ ANSWERS = [
         },
         "uk": {
             "q": "Як підготувати балкон кондо до урагану в Miami-Dade або Broward?",
-            "a": "Приберіть з балкона все, що може підняти вітер: меблі, вазони, гриль, декор і подушки. Зачиніть і заблокуйте розсувні двері, опустіть жалюзі, відсуньте цінне від скла і виконуйте вказівки будівлі щодо віконниць та евакуації. Якщо вас немає у Флориді, Double Duty Crew підготує квартиру до шторму і надішле фото, від $295.",
+            "a": "Приберіть з балкона все, що може підняти вітер: меблі, вазони, гриль, декор і подушки. Зачиніть і заблокуйте розсувні двері, опустіть жалюзі, відсуньте цінне від скла і виконуйте вказівки будівлі щодо віконниць та евакуації. Якщо вас немає у Флориді, Double Duty Crew підготує квартиру до шторму і надішле фото, від $[H3].",
             "steps": ["Балкон повністю порожній; важкі вазони заносимо вдвох.",
                       "Розсувні двері заблоковані, рушники біля напрямних, де затікає вода.",
                       "Віконниці й панелі: хто їх ставить, вирішують правила будівлі; допоможемо з тими, що ставляться без інструмента за інструкцією будівлі.",
@@ -279,7 +279,7 @@ ANSWERS = [
         "services": ["furniture-assembly", "tv-mounting", "small-repairs"],
         "en": {
             "q": "Is there a Russian or Ukrainian speaking handyman in Sunny Isles Beach, Aventura or Hallandale Beach?",
-            "a": "Yes. Double Duty Crew is a two-person handyman crew based in Hallandale Beach that speaks English, Russian and Ukrainian with owners, managers and front desks. It serves Sunny Isles Beach, Bal Harbour, Golden Beach, Aventura and the rest of Miami-Dade, Broward and Palm Beach counties, with a flat price per task and a $129 visit minimum.",
+            "a": "Yes. Double Duty Crew is a two-person handyman crew based in Hallandale Beach that speaks English, Russian and Ukrainian with owners, managers and front desks. It serves Sunny Isles Beach, Bal Harbour, Golden Beach, Aventura and the rest of Miami-Dade, Broward and Palm Beach counties, with a flat price per task and a $[MIN] visit minimum.",
             "steps": ["Text or call (754) 231-0767 in English, Russian or Ukrainian.",
                       "Send photos of the job; you get a price and the nearest slot.",
                       "We talk to your building's front desk and manager in English for you.",
@@ -288,7 +288,7 @@ ANSWERS = [
         },
         "ru": {
             "q": "Есть ли русскоязычный мастер на час в Sunny Isles Beach, Aventura или Hallandale Beach?",
-            "a": "Да. Double Duty Crew — бригада мастеров на час из двух человек с базой в Hallandale Beach, говорим по-русски, по-украински и по-английски с владельцами, управляющими и ресепшеном. Работаем в Sunny Isles Beach, Bal Harbour, Golden Beach, Aventura и по всей юго-восточной Флориде (Miami-Dade, Broward, Palm Beach): фиксированная цена за каждую работу, минимальный выезд $129.",
+            "a": "Да. Double Duty Crew — бригада мастеров на час из двух человек с базой в Hallandale Beach, говорим по-русски, по-украински и по-английски с владельцами, управляющими и ресепшеном. Работаем в Sunny Isles Beach, Bal Harbour, Golden Beach, Aventura и по всей юго-восточной Флориде (Miami-Dade, Broward, Palm Beach): фиксированная цена за каждую работу, минимальный выезд $[MIN].",
             "steps": ["Пишите или звоните на (754) 231-0767 по-русски, по-украински или по-английски.",
                       "Пришлите фото задачи — назовём цену и ближайшее окно.",
                       "С ресепшеном и управляющим здания по-английски договоримся сами.",
@@ -297,7 +297,7 @@ ANSWERS = [
         },
         "uk": {
             "q": "Чи є україномовний майстер на годину в Sunny Isles Beach, Aventura або Hallandale Beach?",
-            "a": "Так. Double Duty Crew — бригада майстрів на годину з двох людей з базою в Hallandale Beach, говоримо українською, російською та англійською з власниками, керуючими і ресепшеном. Працюємо в Sunny Isles Beach, Bal Harbour, Golden Beach, Aventura і по всій південно-східній Флориді (Miami-Dade, Broward, Palm Beach): фіксована ціна за кожну роботу, мінімальний виїзд $129.",
+            "a": "Так. Double Duty Crew — бригада майстрів на годину з двох людей з базою в Hallandale Beach, говоримо українською, російською та англійською з власниками, керуючими і ресепшеном. Працюємо в Sunny Isles Beach, Bal Harbour, Golden Beach, Aventura і по всій південно-східній Флориді (Miami-Dade, Broward, Palm Beach): фіксована ціна за кожну роботу, мінімальний виїзд $[MIN].",
             "steps": ["Пишіть або телефонуйте на (754) 231-0767 українською, російською чи англійською.",
                       "Надішліть фото завдання — назвемо ціну і найближче вікно.",
                       "З ресепшеном і керуючим будівлі англійською домовимося самі.",
@@ -321,31 +321,31 @@ CITY_SERVICES = ["tv-mounting", "furniture-assembly"]
 
 CS_T = {
     "tv-mounting": {
-        "en": {"h1": "TV mounting in {c}", "title": "TV mounting in {c}, FL — from $199, concrete walls | Double Duty Crew",
-               "lead": "TV mounting in {c} starts at $199 for one TV up to 65 inches on your bracket; concrete or metal-stud walls add $50, a cord cover is $59. We are based in Hallandale Beach, {d}.",
-               "q1": "How much is TV mounting in {c}?", "a1": "$199 for one TV up to 65 inches on your bracket, plus $50 on concrete or metal studs. A second TV in the same visit is $20 off; a soundbar or a cord cover is $59 each.",
+        "en": {"h1": "TV mounting in {c}", "title": "TV mounting in {c}, FL — from $[W1], concrete walls | Double Duty Crew",
+               "lead": "TV mounting in {c} starts at $[W1] for one TV up to 65 inches on your bracket; concrete or metal-stud walls add $[W1a], a cord cover is $[W1d]. We are based in Hallandale Beach, {d}.",
+               "q1": "How much is TV mounting in {c}?", "a1": "$[W1] for one TV up to 65 inches on your bracket, plus $[W1a] on concrete or metal studs. A second TV in the same visit is $[W1g] off; a soundbar or a cord cover is $[W1c] each.",
                "q2": "Can you drill the concrete walls in {c} condos?", "a2": "Yes. We bring a hammer drill and concrete anchors rated for the TV weight, and check for wiring and pipes before drilling."},
-        "ru": {"h1": "Повесить телевизор в {c}", "title": "Монтаж ТВ в {c}, FL — от $199, бетонные стены | Double Duty Crew",
-               "lead": "Монтаж телевизора в {c} — от $199 за один ТВ до 65 дюймов на ваш кронштейн; бетон или металлические стойки +$50, кабель-канал $59. Наша база в Hallandale Beach, {d}.",
-               "q1": "Сколько стоит повесить телевизор в {c}?", "a1": "$199 за один ТВ до 65 дюймов на ваш кронштейн, бетон или металлические стойки +$50. Второй ТВ за тот же приезд на $20 дешевле; саундбар или кабель-канал по $59.",
+        "ru": {"h1": "Повесить телевизор в {c}", "title": "Монтаж ТВ в {c}, FL — от $[W1], бетонные стены | Double Duty Crew",
+               "lead": "Монтаж телевизора в {c} — от $[W1] за один ТВ до 65 дюймов на ваш кронштейн; бетон или металлические стойки +$[W1a], кабель-канал $[W1d]. Наша база в Hallandale Beach, {d}.",
+               "q1": "Сколько стоит повесить телевизор в {c}?", "a1": "$[W1] за один ТВ до 65 дюймов на ваш кронштейн, бетон или металлические стойки +$[W1a]. Второй ТВ за тот же приезд на $[W1g] дешевле; саундбар или кабель-канал по $[W1c].",
                "q2": "Сверлите бетонные стены в кондо {c}?", "a2": "Да. Привозим перфоратор и анкеры по бетону под вес телевизора, перед сверлением проверяем стену на проводку и трубы."},
-        "uk": {"h1": "Повісити телевізор у {c}", "title": "Монтаж ТВ у {c}, FL — від $199, бетонні стіни | Double Duty Crew",
-               "lead": "Монтаж телевізора в {c} — від $199 за один ТВ до 65 дюймів на ваш кронштейн; бетон або металеві стійки +$50, кабель-канал $59. Наша база в Hallandale Beach, {d}.",
-               "q1": "Скільки коштує повісити телевізор у {c}?", "a1": "$199 за один ТВ до 65 дюймів на ваш кронштейн, бетон або металеві стійки +$50. Другий ТВ за той самий приїзд на $20 дешевше; саундбар або кабель-канал по $59.",
+        "uk": {"h1": "Повісити телевізор у {c}", "title": "Монтаж ТВ у {c}, FL — від $[W1], бетонні стіни | Double Duty Crew",
+               "lead": "Монтаж телевізора в {c} — від $[W1] за один ТВ до 65 дюймів на ваш кронштейн; бетон або металеві стійки +$[W1a], кабель-канал $[W1d]. Наша база в Hallandale Beach, {d}.",
+               "q1": "Скільки коштує повісити телевізор у {c}?", "a1": "$[W1] за один ТВ до 65 дюймів на ваш кронштейн, бетон або металеві стійки +$[W1a]. Другий ТВ за той самий приїзд на $[W1g] дешевше; саундбар або кабель-канал по $[W1c].",
                "q2": "Свердлите бетонні стіни в кондо {c}?", "a2": "Так. Привозимо перфоратор і анкери по бетону під вагу телевізора, перед свердлінням перевіряємо стіну на проводку і труби."},
     },
     "furniture-assembly": {
         "en": {"h1": "Furniture assembly in {c}", "title": "Furniture assembly in {c}, FL — IKEA, Wayfair, flat prices | Double Duty Crew",
-               "lead": "Furniture assembly in {c} has a flat price per piece: bed frame up to queen $149 (king $239), dresser from $169, desk $129, IKEA PAX $169 per section, visit minimum with furniture $149. We assemble IKEA, Wayfair, Amazon, beds, wardrobes, cribs and patio sets. We are based in Hallandale Beach, {d}.",
-               "q1": "How much is furniture assembly in {c}?", "a1": "Flat price per piece: bed frame up to queen $149 (king $239), dresser from $169, desk or table $129, nightstand $69, PAX $169 per section. Three or four pieces in one visit: 5% off the assembly; five or more: 10% off. The visit minimum with furniture is $149.",
+               "lead": "Furniture assembly in {c} has a flat price per piece: bed frame up to queen $[A1] (king $[A1k]), dresser from $[A3], desk $[A5], IKEA PAX $[A4] per section, visit minimum with furniture $[MINF]. We assemble IKEA, Wayfair, Amazon, beds, wardrobes, cribs and patio sets. We are based in Hallandale Beach, {d}.",
+               "q1": "How much is furniture assembly in {c}?", "a1": "Flat price per piece: bed frame up to queen $[A1] (king $[A1k]), dresser from $[A3], desk or table $[A5], nightstand $[A3n], PAX $[A4] per section. Three or four pieces in one visit: 5% off the assembly; five or more: 10% off. The visit minimum with furniture is $[MINF].",
                "q2": "Do you take the boxes away?", "a2": "Yes. Packaging is broken down and taken to your building's trash room or curb."},
         "ru": {"h1": "Сборка мебели в {c}", "title": "Сборка мебели в {c}, FL — IKEA, Wayfair, цена за предмет | Double Duty Crew",
-               "lead": "Сборка мебели в {c} — фиксированная цена за предмет: каркас кровати до queen $149 (king $239), комод от $169, стол $129, IKEA PAX $169 за секцию, минимальный выезд с мебелью $149. Собираем IKEA, Wayfair, Amazon, кровати, шкафы, кроватки, мебель для балкона. Наша база в Hallandale Beach, {d}.",
-               "q1": "Сколько стоит сборка мебели в {c}?", "a1": "Фиксированная цена за предмет: каркас кровати до queen $149 (king $239), комод от $169, стол $129, тумбочка $69, PAX $169 за секцию. Три-четыре предмета за один выезд: скидка 5% на сборку, от пяти предметов 10%. Минимальный выезд с мебелью $149.",
+               "lead": "Сборка мебели в {c} — фиксированная цена за предмет: каркас кровати до queen $[A1] (king $[A1k]), комод от $[A3], стол $[A5], IKEA PAX $[A4] за секцию, минимальный выезд с мебелью $[MINF]. Собираем IKEA, Wayfair, Amazon, кровати, шкафы, кроватки, мебель для балкона. Наша база в Hallandale Beach, {d}.",
+               "q1": "Сколько стоит сборка мебели в {c}?", "a1": "Фиксированная цена за предмет: каркас кровати до queen $[A1] (king $[A1k]), комод от $[A3], стол $[A5], тумбочка $[A3n], PAX $[A4] за секцию. Три-четыре предмета за один выезд: скидка 5% на сборку, от пяти предметов 10%. Минимальный выезд с мебелью $[MINF].",
                "q2": "Коробки заберёте?", "a2": "Да. Упаковку разбираем и относим в мусорную комнату здания или к обочине."},
         "uk": {"h1": "Збирання меблів у {c}", "title": "Збирання меблів у {c}, FL — IKEA, Wayfair, ціна за предмет | Double Duty Crew",
-               "lead": "Збирання меблів у {c} — фіксована ціна за предмет: каркас ліжка до queen $149 (king $239), комод від $169, стіл $129, IKEA PAX $169 за секцію, мінімальний виїзд із меблями $149. Збираємо IKEA, Wayfair, Amazon, ліжка, шафи, ліжечка, меблі для балкона. Наша база в Hallandale Beach, {d}.",
-               "q1": "Скільки коштує збирання меблів у {c}?", "a1": "Фіксована ціна за предмет: каркас ліжка до queen $149 (king $239), комод від $169, стіл $129, тумбочка $69, PAX $169 за секцію. Три-чотири предмети за один виїзд: знижка 5% на збирання, від п’яти предметів 10%. Мінімальний виїзд із меблями $149.",
+               "lead": "Збирання меблів у {c} — фіксована ціна за предмет: каркас ліжка до queen $[A1] (king $[A1k]), комод від $[A3], стіл $[A5], IKEA PAX $[A4] за секцію, мінімальний виїзд із меблями $[MINF]. Збираємо IKEA, Wayfair, Amazon, ліжка, шафи, ліжечка, меблі для балкона. Наша база в Hallandale Beach, {d}.",
+               "q1": "Скільки коштує збирання меблів у {c}?", "a1": "Фіксована ціна за предмет: каркас ліжка до queen $[A1] (king $[A1k]), комод від $[A3], стіл $[A5], тумбочка $[A3n], PAX $[A4] за секцію. Три-чотири предмети за один виїзд: знижка 5% на збирання, від п’яти предметів 10%. Мінімальний виїзд із меблями $[MINF].",
                "q2": "Коробки заберете?", "a2": "Так. Пакування розбираємо і відносимо до сміттєвої кімнати будівлі або до узбіччя."},
     },
 }
@@ -363,7 +363,7 @@ DIST = {
 _ES = {
     "mount-tv-concrete-wall-condo": {
         "q": "¿Se puede montar un TV en una pared de concreto en un condominio de Florida?",
-        "a": "Sí. La mayoría de las torres frente al mar en Sunny Isles Beach, Bal Harbour, Aventura y Hallandale Beach tienen paredes de concreto o bloque, y un TV queda muy firme en ellas con un rotomartillo y anclajes para concreto. Double Duty Crew monta un TV de hasta 65 pulgadas en su soporte desde $199.",
+        "a": "Sí. La mayoría de las torres frente al mar en Sunny Isles Beach, Bal Harbour, Aventura y Hallandale Beach tienen paredes de concreto o bloque, y un TV queda muy firme en ellas con un rotomartillo y anclajes para concreto. Double Duty Crew monta un TV de hasta 65 pulgadas en su soporte desde $[W1].",
         "steps": ["Díganos el tamaño del TV, el tipo de soporte (fijo, inclinable o articulado) y envíe una foto de la pared.",
                   "Revisamos la pared por cables y tuberías ocultos antes de perforar.",
                   "Perforamos con rotomartillo y colocamos tornillos o anclajes para concreto según el peso del TV y del soporte.",
@@ -371,7 +371,7 @@ _ES = {
         "note": "Reubicar un tomacorriente o pasar electricidad por dentro de la pared es trabajo de un electricista con licencia; no lo hacemos."},
     "tv-mounting-cost-sunny-isles-aventura": {
         "q": "¿Cuánto cuesta montar un TV en Sunny Isles Beach, Aventura y Hallandale Beach?",
-        "a": "En Double Duty Crew, montar un TV de hasta 65 pulgadas en su soporte cuesta $199 en drywall con montantes de madera; en concreto, bloque o montantes metálicos se suman $50. La canaleta para cables cuesta $59, la barra de sonido $59 y un segundo TV en la misma visita tiene $20 de descuento. Los TV de 66 a 85 pulgadas cuestan $249.",
+        "a": "En Double Duty Crew, montar un TV de hasta 65 pulgadas en su soporte cuesta $[W1] en drywall con montantes de madera; en concreto, bloque o montantes metálicos se suman $[W1a]. La canaleta para cables cuesta $[W1d], la barra de sonido $[W1c] y un segundo TV en la misma visita tiene $[W1g] de descuento. Los TV de 66 a 85 pulgadas cuestan $[W2].",
         "steps": ["El precio depende del tamaño del TV, el tipo de pared y el soporte (el articulado toma más tiempo).",
                   "Un segundo TV en la misma visita cuesta menos que otro viaje.",
                   "Podemos comprarle el soporte a precio de tienda o instalar el suyo.",
@@ -387,7 +387,7 @@ _ES = {
         "note": "Double Duty Crew solo instala canaletas sobre la pared y no hace trabajo eléctrico."},
     "ikea-pax-assembly-time": {
         "q": "¿Cuánto tiempo toma armar un clóset IKEA PAX o una cama IKEA?",
-        "a": "Para un armador con experiencia, una cama IKEA suele tomar de 1 a 2 horas y la estructura de un clóset PAX con puertas de 2 a 4 horas, más si lleva muchos cajones y accesorios interiores. Double Duty Crew cobra un precio fijo por pieza: base de cama hasta queen $149 (king $239), PAX $169 por sección, visita mínima con muebles de $149, y ancla a la pared los muebles altos por $25 cada uno.",
+        "a": "Para un armador con experiencia, una cama IKEA suele tomar de 1 a 2 horas y la estructura de un clóset PAX con puertas de 2 a 4 horas, más si lleva muchos cajones y accesorios interiores. Double Duty Crew cobra un precio fijo por pieza: base de cama hasta queen $[A1] (king $[A1k]), PAX $[A4] por sección, visita mínima con muebles de $[MINF], y ancla a la pared los muebles altos por $[S1] cada uno.",
         "steps": ["Envíe la lista del pedido de IKEA o una foto de las cajas; le damos el total antes de ir.",
                   "Los clósets altos se arman acostados y los levantan dos personas, por eso un equipo de dos es más rápido con PAX.",
                   "Los muebles altos se anclan a la pared contra vuelcos; en concreto usamos anclajes para concreto.",
@@ -395,7 +395,7 @@ _ES = {
         "note": ""},
     "close-condo-for-summer-checklist": {
         "q": "¿Cómo cierro mi condominio del sur de Florida para el verano? (lista para snowbirds)",
-        "a": "Antes de dejar un condominio del sur de Florida para el verano: cierre la llave principal del agua, deje el aire acondicionado controlando la humedad en lugar de apagarlo, vacíe o deje entreabierta la nevera, entre los muebles del balcón, desenchufe los electrónicos y acuerde quién revisará la unidad después de las tormentas. Double Duty Crew hace la visita de cierre desde $295 con reporte de fotos.",
+        "a": "Antes de dejar un condominio del sur de Florida para el verano: cierre la llave principal del agua, deje el aire acondicionado controlando la humedad en lugar de apagarlo, vacíe o deje entreabierta la nevera, entre los muebles del balcón, desenchufe los electrónicos y acuerde quién revisará la unidad después de las tormentas. Double Duty Crew hace la visita de cierre desde $[H3] con reporte de fotos.",
         "steps": ["Agua: llave principal cerrada, máquina de hielo apagada, calentador según las reglas del edificio.",
                   "Aire: el aire acondicionado en un ajuste seguro para la humedad (muchos dueños usan entre 78 y 82 °F) y un filtro nuevo.",
                   "Cocina: nevera vacía y limpia, o funcionando sin nada perecedero.",
@@ -405,7 +405,7 @@ _ES = {
         "note": "Los problemas de aire acondicionado, plomería o electricidad que encontremos van en el reporte de fotos para un profesional con licencia; no los reparamos."},
     "condo-balcony-hurricane-prep": {
         "q": "¿Cómo preparo el balcón de un condominio para un huracán en Miami-Dade o Broward?",
-        "a": "Saque del balcón todo lo que el viento pueda levantar: muebles, macetas, parrillas, decoración y cojines. Cierre y trabe las puertas corredizas, baje las persianas, aleje los objetos de valor del vidrio y siga las instrucciones de su edificio sobre contraventanas y evacuación. Si usted está fuera, Double Duty Crew hace la preparación y le envía fotos, desde $295.",
+        "a": "Saque del balcón todo lo que el viento pueda levantar: muebles, macetas, parrillas, decoración y cojines. Cierre y trabe las puertas corredizas, baje las persianas, aleje los objetos de valor del vidrio y siga las instrucciones de su edificio sobre contraventanas y evacuación. Si usted está fuera, Double Duty Crew hace la preparación y le envía fotos, desde $[H3].",
         "steps": ["Balcón completamente vacío; las macetas pesadas las entran dos personas.",
                   "Puertas corredizas trabadas, toallas en los rieles por donde entra agua.",
                   "Contraventanas o paneles: las reglas del edificio deciden quién los instala; ayudamos con los que no necesitan herramientas más allá de las instrucciones del edificio.",
@@ -430,7 +430,7 @@ _ES = {
         "note": "¿No sabe cuál necesita? Envíe una foto al (754) 231-0767 y le decimos honestamente."},
     "russian-ukrainian-speaking-handyman-miami": {
         "q": "¿Hay un handyman que hable ruso o ucraniano en Sunny Isles Beach, Aventura o Hallandale Beach?",
-        "a": "Sí. Double Duty Crew es un equipo de dos handymen con base en Hallandale Beach que habla inglés, ruso y ucraniano con dueños, administradores y recepciones. Atiende Sunny Isles Beach, Bal Harbour, Golden Beach, Aventura y el resto de los condados de Miami-Dade, Broward y Palm Beach, con precio fijo por tarea y una visita mínima de $129.",
+        "a": "Sí. Double Duty Crew es un equipo de dos handymen con base en Hallandale Beach que habla inglés, ruso y ucraniano con dueños, administradores y recepciones. Atiende Sunny Isles Beach, Bal Harbour, Golden Beach, Aventura y el resto de los condados de Miami-Dade, Broward y Palm Beach, con precio fijo por tarea y una visita mínima de $[MIN].",
         "steps": ["Escriba o llame al (754) 231-0767 en inglés, ruso o ucraniano.",
                   "Envíe fotos del trabajo; recibe precio y el horario más cercano.",
                   "Nosotros hablamos en inglés con la recepción y el administrador de su edificio.",
@@ -443,13 +443,13 @@ for _a in ANSWERS:
 ANSWER_T["es"] = {"hub_h": "Respuestas directas", "hub_p": "Respuestas cortas y con datos a lo que más nos preguntan los dueños de condominios en Bal Harbour, Sunny Isles Beach, Aventura y Hallandale Beach.",
                   "steps": "Paso a paso", "updated": "Actualizado", "related": "Servicio relacionado", "more": "Más respuestas", "hub_title": "Respuestas de handyman para dueños de condominios en el sur de Florida"}
 
-CS_T["tv-mounting"]["es"] = {"h1": "Montaje de TV en {c}", "title": "Montaje de TV en {c}, FL — desde $199, paredes de concreto | Double Duty Crew",
-    "lead": "El montaje de TV en {c} empieza en $199 por un TV de hasta 65 pulgadas en su soporte; en concreto o montantes metálicos se suman $50 y la canaleta cuesta $59. Nuestra base está en Hallandale Beach, {d}.",
-    "q1": "¿Cuánto cuesta montar un TV en {c}?", "a1": "$199 por un TV de hasta 65 pulgadas en su soporte, más $50 en concreto o montantes metálicos. Un segundo TV en la misma visita tiene $20 de descuento; la barra de sonido o la canaleta cuestan $59 cada una.",
+CS_T["tv-mounting"]["es"] = {"h1": "Montaje de TV en {c}", "title": "Montaje de TV en {c}, FL — desde $[W1], paredes de concreto | Double Duty Crew",
+    "lead": "El montaje de TV en {c} empieza en $[W1] por un TV de hasta 65 pulgadas en su soporte; en concreto o montantes metálicos se suman $[W1a] y la canaleta cuesta $[W1d]. Nuestra base está en Hallandale Beach, {d}.",
+    "q1": "¿Cuánto cuesta montar un TV en {c}?", "a1": "$[W1] por un TV de hasta 65 pulgadas en su soporte, más $[W1a] en concreto o montantes metálicos. Un segundo TV en la misma visita tiene $[W1g] de descuento; la barra de sonido o la canaleta cuestan $[W1c] cada una.",
     "q2": "¿Pueden perforar las paredes de concreto de los condominios de {c}?", "a2": "Sí. Traemos rotomartillo y anclajes para concreto según el peso del TV, y revisamos cables y tuberías antes de perforar."}
 CS_T["furniture-assembly"]["es"] = {"h1": "Armado de muebles en {c}", "title": "Armado de muebles en {c}, FL — IKEA, Wayfair, precio fijo | Double Duty Crew",
-    "lead": "El armado de muebles en {c} tiene precio fijo por pieza: base de cama hasta queen $149 (king $239), cómoda desde $169, escritorio $129, IKEA PAX $169 por sección, visita mínima con muebles de $149. Armamos IKEA, Wayfair, Amazon, camas, clósets, cunas y muebles de patio. Nuestra base está en Hallandale Beach, {d}.",
-    "q1": "¿Cuánto cuesta armar muebles en {c}?", "a1": "Precio fijo por pieza: base de cama hasta queen $149 (king $239), cómoda desde $169, escritorio o mesa $129, mesa de noche $69, PAX $169 por sección. Tres o cuatro piezas en una visita: 5% de descuento en el armado; cinco o más: 10%. La visita mínima con muebles es de $149.",
+    "lead": "El armado de muebles en {c} tiene precio fijo por pieza: base de cama hasta queen $[A1] (king $[A1k]), cómoda desde $[A3], escritorio $[A5], IKEA PAX $[A4] por sección, visita mínima con muebles de $[MINF]. Armamos IKEA, Wayfair, Amazon, camas, clósets, cunas y muebles de patio. Nuestra base está en Hallandale Beach, {d}.",
+    "q1": "¿Cuánto cuesta armar muebles en {c}?", "a1": "Precio fijo por pieza: base de cama hasta queen $[A1] (king $[A1k]), cómoda desde $[A3], escritorio o mesa $[A5], mesa de noche $[A3n], PAX $[A4] por sección. Tres o cuatro piezas en una visita: 5% de descuento en el armado; cinco o más: 10%. La visita mínima con muebles es de $[MINF].",
     "q2": "¿Se llevan las cajas?", "a2": "Sí. Desarmamos el embalaje y lo llevamos al cuarto de basura del edificio o a la acera."}
 for _slug, _d in {"sunny-isles-beach": "a unos 10 minutos", "bal-harbour": "a unos 15 minutos", "aventura": "la ciudad vecina",
                   "golden-beach": "a unos 5 minutos", "hallandale-beach": "aquí mismo"}.items():

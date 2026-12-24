@@ -11,7 +11,7 @@ ANSWERS2 = [
         "services": ["furniture-assembly"],
         "en": {
             "q": "How much does furniture assembly cost in Miami and Fort Lauderdale?",
-            "a": "Double Duty Crew charges a flat price per piece: a bed frame up to queen is $149, a king bed frame $239, a storage, bunk or loft bed $259, a nightstand $69, a dresser $169 (up to 4 drawers), $209 (5-6 drawers) or $249 (7 or more), an IKEA PAX or large wardrobe $169 per section, a desk, table or TV stand $129, a crib or changing table $139 and an outdoor table with 4 chairs $199. Three or four pieces in one visit are 5% off and five or more are 10% off. The visit minimum with furniture is $149, and the firm price comes from the model, so these are starting prices until we see the box label.",
+            "a": "Double Duty Crew charges a flat price per piece: a bed frame up to queen is $[A1], a king bed frame $[A1k], a storage, bunk or loft bed $[A2], a nightstand $[A3n], a dresser $[A3] (up to 4 drawers), $[A3m] (5-6 drawers) or $[A3l] (7 or more), an IKEA PAX or large wardrobe $[A4] per section, a desk, table or TV stand $[A5], a crib or changing table $[A6] and an outdoor table with 4 chairs $[A7]. Three or four pieces in one visit are 5% off and five or more are 10% off. The visit minimum with furniture is $[MINF], and the firm price comes from the model, so these are starting prices until we see the box label.",
             "steps": ["Send the brand and model, a photo of the label on every box, and the number of drawers and doors.",
                       "We reply with a fixed total: each piece at its menu price, then the 5% or 10% volume discount as its own line.",
                       "Two people assemble tall and heavy pieces, which is faster and safer for wardrobes and big dressers.",
@@ -21,7 +21,7 @@ ANSWERS2 = [
         },
         "ru": {
             "q": "Сколько стоит сборка мебели в Майами и Форт-Лодердейле?",
-            "a": "Double Duty Crew берёт фиксированную цену за предмет: каркас кровати до queen $149, king $239, кровать с ящиками, двухъярусная или чердак $259, тумбочка $69, комод $169 (до 4 ящиков), $209 (5–6 ящиков) или $249 (7 и больше), шкаф IKEA PAX или большой шкаф $169 за секцию, стол, письменный стол или тумба под ТВ $129, детская кроватка или пеленальный столик $139, уличный стол с 4 стульями $199. За 3–4 предмета за один приезд скидка 5%, за 5 и больше — 10%. Минимальный выезд с мебелью $149, а точная цена зависит от модели, поэтому до фото этикетки на коробке это цены «от».",
+            "a": "Double Duty Crew берёт фиксированную цену за предмет: каркас кровати до queen $[A1], king $[A1k], кровать с ящиками, двухъярусная или чердак $[A2], тумбочка $[A3n], комод $[A3] (до 4 ящиков), $[A3m] (5–6 ящиков) или $[A3l] (7 и больше), шкаф IKEA PAX или большой шкаф $[A4] за секцию, стол, письменный стол или тумба под ТВ $[A5], детская кроватка или пеленальный столик $[A6], уличный стол с 4 стульями $[A7]. За 3–4 предмета за один приезд скидка 5%, за 5 и больше — 10%. Минимальный выезд с мебелью $[MINF], а точная цена зависит от модели, поэтому до фото этикетки на коробке это цены «от».",
             "steps": ["Пришлите бренд и модель, фото этикетки на каждой коробке и количество ящиков и дверей.",
                       "Отвечаем фиксированной суммой: каждый предмет по цене из меню, затем скидка 5% или 10% отдельной строкой.",
                       "Высокую и тяжёлую мебель собираем вдвоём: шкафы и большие комоды так быстрее и безопаснее.",
@@ -31,7 +31,7 @@ ANSWERS2 = [
         },
         "uk": {
             "q": "Скільки коштує збирання меблів у Маямі та Форт-Лодердейлі?",
-            "a": "Double Duty Crew бере фіксовану ціну за предмет: каркас ліжка до queen $149, king $239, ліжко з шухлядами, двоярусне або горище $259, тумбочка $69, комод $169 (до 4 шухляд), $209 (5–6 шухляд) або $249 (7 і більше), шафа IKEA PAX чи велика шафа $169 за секцію, стіл, письмовий стіл або тумба під ТВ $129, дитяче ліжечко чи сповивальний столик $139, вуличний стіл із 4 стільцями $199. За 3–4 предмети за один приїзд знижка 5%, за 5 і більше — 10%. Мінімальний виїзд із меблями $149, а точна ціна залежить від моделі, тож до фото етикетки на коробці це ціни «від».",
+            "a": "Double Duty Crew бере фіксовану ціну за предмет: каркас ліжка до queen $[A1], king $[A1k], ліжко з шухлядами, двоярусне або горище $[A2], тумбочка $[A3n], комод $[A3] (до 4 шухляд), $[A3m] (5–6 шухляд) або $[A3l] (7 і більше), шафа IKEA PAX чи велика шафа $[A4] за секцію, стіл, письмовий стіл або тумба під ТВ $[A5], дитяче ліжечко чи сповивальний столик $[A6], вуличний стіл із 4 стільцями $[A7]. За 3–4 предмети за один приїзд знижка 5%, за 5 і більше — 10%. Мінімальний виїзд із меблями $[MINF], а точна ціна залежить від моделі, тож до фото етикетки на коробці це ціни «від».",
             "steps": ["Надішліть бренд і модель, фото етикетки на кожній коробці та кількість шухляд і дверей.",
                       "Відповідаємо фіксованою сумою: кожен предмет за ціною з меню, потім знижка 5% або 10% окремим рядком.",
                       "Високі й важкі меблі збираємо удвох: шафи та великі комоди так швидше і безпечніше.",
@@ -41,7 +41,7 @@ ANSWERS2 = [
         },
         "es": {
             "q": "¿Cuánto cuesta armar muebles en Miami y Fort Lauderdale?",
-            "a": "Double Duty Crew cobra un precio fijo por pieza: estructura de cama hasta queen $149, cama king $239, cama con cajones, litera o cama alta $259, mesita de noche $69, cómoda $169 (hasta 4 cajones), $209 (5-6 cajones) o $249 (7 o más), clóset IKEA PAX o ropero grande $169 por sección, escritorio, mesa o mueble de TV $129, cuna o cambiador $139 y juego de exterior (mesa y 4 sillas) $199. Con 3 o 4 piezas en una visita hay 5% de descuento, y con 5 o más, 10%. La visita mínima con muebles es $149 y el precio final depende del modelo, así que son precios desde hasta ver la etiqueta de la caja.",
+            "a": "Double Duty Crew cobra un precio fijo por pieza: estructura de cama hasta queen $[A1], cama king $[A1k], cama con cajones, litera o cama alta $[A2], mesita de noche $[A3n], cómoda $[A3] (hasta 4 cajones), $[A3m] (5-6 cajones) o $[A3l] (7 o más), clóset IKEA PAX o ropero grande $[A4] por sección, escritorio, mesa o mueble de TV $[A5], cuna o cambiador $[A6] y juego de exterior (mesa y 4 sillas) $[A7]. Con 3 o 4 piezas en una visita hay 5% de descuento, y con 5 o más, 10%. La visita mínima con muebles es $[MINF] y el precio final depende del modelo, así que son precios desde hasta ver la etiqueta de la caja.",
             "steps": ["Envíe la marca y el modelo, una foto de la etiqueta de cada caja y el número de cajones y puertas.",
                       "Le respondemos con un total fijo: cada pieza a su precio del menú y luego el descuento de 5% o 10% en una línea aparte.",
                       "Las piezas altas y pesadas las arman dos personas, lo que es más rápido y seguro para roperos y cómodas grandes.",
@@ -57,7 +57,7 @@ ANSWERS2 = [
         "services": ["tv-mounting"],
         "en": {
             "q": "Can you mount a TV over a fireplace or on a tile or stone wall?",
-            "a": "Yes, but it is priced by photo: at Double Duty Crew a TV over a fireplace or on tile, stone or brick starts at $299, and so does any TV of 86 inches or more. For comparison, a 66-85 inch TV on a plain wall is $249, and a concrete or block wall adds $50. Tile and stone need special bits and careful drilling, so we look at the wall before naming a firm price.",
+            "a": "Yes, but it is priced by photo: at Double Duty Crew a TV over a fireplace or on tile, stone or brick starts at $[W2X], and so does any TV of 86 inches or more. For comparison, a 66-85 inch TV on a plain wall is $[W2], and a concrete or block wall adds $[W1a]. Tile and stone need special bits and careful drilling, so we look at the wall before naming a firm price.",
             "steps": ["Send a photo of the whole wall, a close-up of the tile or stone, the TV size and the bracket model.",
                       "We check where the drill holes land: in grout lines where possible, and into solid backing behind the tile or stone.",
                       "We drill tile and stone with the right bits at low speed to avoid cracks, then set anchors rated for the TV and bracket.",
@@ -67,7 +67,7 @@ ANSWERS2 = [
         },
         "ru": {
             "q": "Можно ли повесить телевизор над камином или на стену из плитки или камня?",
-            "a": "Да, но цена считается по фото: в Double Duty Crew телевизор над камином или на плитку, камень или кирпич — от $299, столько же стоит любой ТВ от 86 дюймов. Для сравнения: ТВ 66–85 дюймов на обычную стену — $249, бетон или блок +$50. Плитка и камень требуют специальных свёрл и аккуратного сверления, поэтому точную цену называем после фото стены.",
+            "a": "Да, но цена считается по фото: в Double Duty Crew телевизор над камином или на плитку, камень или кирпич — от $[W2X], столько же стоит любой ТВ от 86 дюймов. Для сравнения: ТВ 66–85 дюймов на обычную стену — $[W2], бетон или блок +$[W1a]. Плитка и камень требуют специальных свёрл и аккуратного сверления, поэтому точную цену называем после фото стены.",
             "steps": ["Пришлите фото всей стены, крупный план плитки или камня, размер ТВ и модель кронштейна.",
                       "Смотрим, куда попадут отверстия: по возможности в швы, и в прочное основание за плиткой или камнем.",
                       "Сверлим плитку и камень подходящими свёрлами на низких оборотах, чтобы не было трещин, и ставим анкеры под вес ТВ и кронштейна.",
@@ -77,7 +77,7 @@ ANSWERS2 = [
         },
         "uk": {
             "q": "Чи можна повісити телевізор над каміном або на стіну з плитки чи каменю?",
-            "a": "Так, але ціна рахується за фото: у Double Duty Crew телевізор над каміном або на плитку, камінь чи цеглу — від $299, стільки ж коштує будь-який ТВ від 86 дюймів. Для порівняння: ТВ 66–85 дюймів на звичайну стіну — $249, бетон або блок +$50. Плитка і камінь потребують спеціальних свердел і акуратного свердління, тому точну ціну називаємо після фото стіни.",
+            "a": "Так, але ціна рахується за фото: у Double Duty Crew телевізор над каміном або на плитку, камінь чи цеглу — від $[W2X], стільки ж коштує будь-який ТВ від 86 дюймів. Для порівняння: ТВ 66–85 дюймів на звичайну стіну — $[W2], бетон або блок +$[W1a]. Плитка і камінь потребують спеціальних свердел і акуратного свердління, тому точну ціну називаємо після фото стіни.",
             "steps": ["Надішліть фото всієї стіни, великий план плитки чи каменю, розмір ТВ і модель кронштейна.",
                       "Дивимося, куди потраплять отвори: по можливості у шви, і в міцну основу за плиткою чи каменем.",
                       "Свердлимо плитку і камінь відповідними свердлами на низьких обертах, щоб не було тріщин, і ставимо анкери під вагу ТВ і кронштейна.",
@@ -87,7 +87,7 @@ ANSWERS2 = [
         },
         "es": {
             "q": "¿Pueden montar un TV sobre una chimenea o en una pared de cerámica o piedra?",
-            "a": "Sí, pero se cotiza por foto: en Double Duty Crew un TV sobre una chimenea o en cerámica, piedra o ladrillo cuesta desde $299, igual que cualquier TV de 86 pulgadas o más. Como referencia, un TV de 66 a 85 pulgadas en una pared común cuesta $249, y en concreto o bloque se suman $50. La cerámica y la piedra requieren brocas especiales y una perforación cuidadosa, así que damos el precio final después de ver la pared.",
+            "a": "Sí, pero se cotiza por foto: en Double Duty Crew un TV sobre una chimenea o en cerámica, piedra o ladrillo cuesta desde $[W2X], igual que cualquier TV de 86 pulgadas o más. Como referencia, un TV de 66 a 85 pulgadas en una pared común cuesta $[W2], y en concreto o bloque se suman $[W1a]. La cerámica y la piedra requieren brocas especiales y una perforación cuidadosa, así que damos el precio final después de ver la pared.",
             "steps": ["Envíe una foto de toda la pared, un acercamiento de la cerámica o piedra, el tamaño del TV y el modelo del soporte.",
                       "Revisamos dónde caen las perforaciones: en las juntas cuando es posible y en una base firme detrás de la cerámica o la piedra.",
                       "Perforamos cerámica y piedra con las brocas adecuadas a baja velocidad para evitar grietas y colocamos anclajes según el peso del TV y del soporte.",
@@ -103,7 +103,7 @@ ANSWERS2 = [
         "services": ["tv-mounting"],
         "en": {
             "q": "How do you hang a heavy mirror or art on a concrete condo wall, and what does it cost?",
-            "a": "A heavy mirror or artwork goes on a concrete wall with a hammer drill and concrete anchors or a French cleat, never on nails or adhesive hooks. Double Duty Crew charges $49 for a medium piece (24-48 inches or 10-30 lb), from $99 for a large one (over 48 inches or 30-60 lb) and from $199 for an oversize piece (6 ft or 60 lb and up), with the firm price from a photo. A small piece is $25, but only together with another task, and a gallery wall is $149 for up to 5 pieces or $229 for 6-10.",
+            "a": "A heavy mirror or artwork goes on a concrete wall with a hammer drill and concrete anchors or a French cleat, never on nails or adhesive hooks. Double Duty Crew charges $[W3M] for a medium piece (24-48 inches or 10-30 lb), from $[W3L] for a large one (over 48 inches or 30-60 lb) and from $[W3X] for an oversize piece (6 ft or 60 lb and up), with the firm price from a photo. A small piece is $[S1], but only together with another task, and a gallery wall is $[W4] for up to 5 pieces or $[W4B] for 6-10.",
             "steps": ["Send a photo of the piece with its size and approximate weight, the hardware on the back, and a photo of the wall.",
                       "We check the wall for hidden wiring and pipes before drilling.",
                       "Heavy pieces get concrete anchors rated for the weight; long mirrors and oversize art usually get a cleat or several anchor points.",
@@ -113,7 +113,7 @@ ANSWERS2 = [
         },
         "ru": {
             "q": "Как повесить тяжёлое зеркало или картину на бетонную стену в кондо и сколько это стоит?",
-            "a": "Тяжёлое зеркало или картину вешают на бетон перфоратором на анкеры по бетону или на французскую планку, но не на гвозди и не на клеевые крючки. В Double Duty Crew средний предмет (24–48 дюймов или 10–30 фунтов) стоит $49, большой (больше 48 дюймов или 30–60 фунтов) — от $99, крупногабаритный (от 6 футов или от 60 фунтов) — от $199, точная цена по фото. Маленький предмет — $25, но только вместе с другой задачей, а галерейная стена — $149 до 5 предметов или $229 за 6–10.",
+            "a": "Тяжёлое зеркало или картину вешают на бетон перфоратором на анкеры по бетону или на французскую планку, но не на гвозди и не на клеевые крючки. В Double Duty Crew средний предмет (24–48 дюймов или 10–30 фунтов) стоит $[W3M], большой (больше 48 дюймов или 30–60 фунтов) — от $[W3L], крупногабаритный (от 6 футов или от 60 фунтов) — от $[W3X], точная цена по фото. Маленький предмет — $[S1], но только вместе с другой задачей, а галерейная стена — $[W4] до 5 предметов или $[W4B] за 6–10.",
             "steps": ["Пришлите фото предмета с размером и примерным весом, крепления на обороте и фото стены.",
                       "Перед сверлением проверяем стену на скрытую проводку и трубы.",
                       "Тяжёлое вешаем на анкеры по бетону под этот вес; длинные зеркала и крупные картины обычно — на планку или несколько точек крепления.",
@@ -123,7 +123,7 @@ ANSWERS2 = [
         },
         "uk": {
             "q": "Як повісити важке дзеркало чи картину на бетонну стіну в кондо і скільки це коштує?",
-            "a": "Важке дзеркало чи картину вішають на бетон перфоратором на анкери по бетону або на французьку планку, але не на цвяхи й не на клейові гачки. У Double Duty Crew середній предмет (24–48 дюймів або 10–30 фунтів) коштує $49, великий (понад 48 дюймів або 30–60 фунтів) — від $99, великогабаритний (від 6 футів або від 60 фунтів) — від $199, точна ціна за фото. Маленький предмет — $25, але лише разом з іншим завданням, а галерейна стіна — $149 до 5 предметів або $229 за 6–10.",
+            "a": "Важке дзеркало чи картину вішають на бетон перфоратором на анкери по бетону або на французьку планку, але не на цвяхи й не на клейові гачки. У Double Duty Crew середній предмет (24–48 дюймів або 10–30 фунтів) коштує $[W3M], великий (понад 48 дюймів або 30–60 фунтів) — від $[W3L], великогабаритний (від 6 футів або від 60 фунтів) — від $[W3X], точна ціна за фото. Маленький предмет — $[S1], але лише разом з іншим завданням, а галерейна стіна — $[W4] до 5 предметів або $[W4B] за 6–10.",
             "steps": ["Надішліть фото предмета з розміром і приблизною вагою, кріплення на звороті та фото стіни.",
                       "Перед свердлінням перевіряємо стіну на приховану проводку і труби.",
                       "Важке вішаємо на анкери по бетону під цю вагу; довгі дзеркала та великі картини зазвичай — на планку або кілька точок кріплення.",
@@ -133,7 +133,7 @@ ANSWERS2 = [
         },
         "es": {
             "q": "¿Cómo se cuelga un espejo o cuadro pesado en una pared de concreto de un condominio y cuánto cuesta?",
-            "a": "Un espejo o cuadro pesado se cuelga en concreto con rotomartillo y anclajes para concreto o con un listón francés, nunca con clavos ni ganchos adhesivos. Double Duty Crew cobra $49 por una pieza mediana (24 a 48 pulgadas o 10 a 30 lb), desde $99 por una grande (más de 48 pulgadas o 30 a 60 lb) y desde $199 por una extra grande (6 pies o 60 lb en adelante), con el precio final por foto. Una pieza pequeña cuesta $25, solo junto con otro trabajo, y una pared de galería cuesta $149 hasta 5 piezas o $229 de 6 a 10.",
+            "a": "Un espejo o cuadro pesado se cuelga en concreto con rotomartillo y anclajes para concreto o con un listón francés, nunca con clavos ni ganchos adhesivos. Double Duty Crew cobra $[W3M] por una pieza mediana (24 a 48 pulgadas o 10 a 30 lb), desde $[W3L] por una grande (más de 48 pulgadas o 30 a 60 lb) y desde $[W3X] por una extra grande (6 pies o 60 lb en adelante), con el precio final por foto. Una pieza pequeña cuesta $[S1], solo junto con otro trabajo, y una pared de galería cuesta $[W4] hasta 5 piezas o $[W4B] de 6 a 10.",
             "steps": ["Envíe una foto de la pieza con su tamaño y peso aproximado, los herrajes de atrás y una foto de la pared.",
                       "Revisamos la pared por cables y tuberías ocultos antes de perforar.",
                       "Las piezas pesadas llevan anclajes para concreto según su peso; los espejos largos y los cuadros extra grandes suelen llevar un listón o varios puntos de anclaje.",
@@ -149,7 +149,7 @@ ANSWERS2 = [
         "services": ["tv-mounting"],
         "en": {
             "q": "How much does it cost to install curtain rods or blinds in a concrete condo?",
-            "a": "At Double Duty Crew a curtain rod with the curtains hung costs $99 for the first window and $59 for each extra window, and a rod over 8 feet or over a sliding glass door is $129. Blinds or a shade are $69 for the first window and $39 for each extra one. Work on a ladder above 8 feet adds $40 once per visit.",
+            "a": "At Double Duty Crew a curtain rod with the curtains hung costs $[W5] for the first window and $[W5x] for each extra window, and a rod over 8 feet or over a sliding glass door is $[W5L]. Blinds or a shade are $[W7] for the first window and $[W7x] for each extra one. Work on a ladder above 8 feet adds $[LADDER] once per visit.",
             "steps": ["Send the number of windows, the width of each and a photo of the wall above them; say if the rod or blinds are already bought.",
                       "Above condo windows and sliding doors there is usually a concrete beam, so we drill with a hammer drill and use concrete anchors.",
                       "We check for hidden wiring before drilling and set the brackets level across the whole width.",
@@ -159,7 +159,7 @@ ANSWERS2 = [
         },
         "ru": {
             "q": "Сколько стоит установить карнизы или жалюзи в бетонном кондо?",
-            "a": "В Double Duty Crew карниз с навешиванием штор стоит $99 за первое окно и $59 за каждое следующее, карниз длиннее 8 футов или над раздвижной стеклянной дверью — $129. Жалюзи или рулонная штора — $69 за первое окно и $39 за каждое следующее. Работа на стремянке выше 8 футов +$40 один раз за приезд.",
+            "a": "В Double Duty Crew карниз с навешиванием штор стоит $[W5] за первое окно и $[W5x] за каждое следующее, карниз длиннее 8 футов или над раздвижной стеклянной дверью — $[W5L]. Жалюзи или рулонная штора — $[W7] за первое окно и $[W7x] за каждое следующее. Работа на стремянке выше 8 футов +$[LADDER] один раз за приезд.",
             "steps": ["Пришлите количество окон, ширину каждого и фото стены над ними; напишите, куплены ли уже карнизы или жалюзи.",
                       "Над окнами и раздвижными дверями в кондо обычно бетонная балка, поэтому сверлим перфоратором и ставим анкеры по бетону.",
                       "Перед сверлением проверяем стену на скрытую проводку и выставляем кронштейны по уровню на всю ширину.",
@@ -169,7 +169,7 @@ ANSWERS2 = [
         },
         "uk": {
             "q": "Скільки коштує встановити карнизи чи жалюзі в бетонному кондо?",
-            "a": "У Double Duty Crew карниз із навішуванням штор коштує $99 за перше вікно і $59 за кожне наступне, карниз довший за 8 футів або над розсувними скляними дверима — $129. Жалюзі чи рулонна штора — $69 за перше вікно і $39 за кожне наступне. Робота на драбині вище 8 футів +$40 один раз за приїзд.",
+            "a": "У Double Duty Crew карниз із навішуванням штор коштує $[W5] за перше вікно і $[W5x] за кожне наступне, карниз довший за 8 футів або над розсувними скляними дверима — $[W5L]. Жалюзі чи рулонна штора — $[W7] за перше вікно і $[W7x] за кожне наступне. Робота на драбині вище 8 футів +$[LADDER] один раз за приїзд.",
             "steps": ["Надішліть кількість вікон, ширину кожного і фото стіни над ними; напишіть, чи вже куплені карнизи або жалюзі.",
                       "Над вікнами й розсувними дверима в кондо зазвичай бетонна балка, тому свердлимо перфоратором і ставимо анкери по бетону.",
                       "Перед свердлінням перевіряємо стіну на приховану проводку і виставляємо кронштейни за рівнем на всю ширину.",
@@ -179,7 +179,7 @@ ANSWERS2 = [
         },
         "es": {
             "q": "¿Cuánto cuesta instalar barras de cortina o persianas en un condominio de concreto?",
-            "a": "En Double Duty Crew una barra de cortina con las cortinas colgadas cuesta $99 por la primera ventana y $59 por cada ventana adicional, y una barra de más de 8 pies o sobre una puerta corrediza de vidrio cuesta $129. Las persianas o cortinas enrollables cuestan $69 por la primera ventana y $39 por cada adicional. El trabajo en escalera a más de 8 pies suma $40 una vez por visita.",
+            "a": "En Double Duty Crew una barra de cortina con las cortinas colgadas cuesta $[W5] por la primera ventana y $[W5x] por cada ventana adicional, y una barra de más de 8 pies o sobre una puerta corrediza de vidrio cuesta $[W5L]. Las persianas o cortinas enrollables cuestan $[W7] por la primera ventana y $[W7x] por cada adicional. El trabajo en escalera a más de 8 pies suma $[LADDER] una vez por visita.",
             "steps": ["Envíe el número de ventanas, el ancho de cada una y una foto de la pared encima; indique si ya compró las barras o persianas.",
                       "Sobre las ventanas y puertas corredizas de un condominio suele haber una viga de concreto, así que perforamos con rotomartillo y usamos anclajes para concreto.",
                       "Revisamos que no haya cables ocultos antes de perforar y nivelamos los soportes en todo el ancho.",
@@ -195,7 +195,7 @@ ANSWERS2 = [
         "services": ["home-setup", "furniture-assembly"],
         "en": {
             "q": "How much does it cost to set up an Airbnb or rental unit with furniture, TV and art in South Florida?",
-            "a": "Double Duty Crew sets up a short-term rental for $795: two people for up to 4 hours of assembly, hanging and small items. A full launch setup of a rental unit with the furniture already on site is $795 for a studio, $1,195 for a 1-bedroom and $1,695 for a 2-bedroom. We do not transport furniture in our vehicle, so the furniture and boxes must be delivered to the unit first.",
+            "a": "Double Duty Crew sets up a short-term rental for $[P1]: two people for up to 4 hours of assembly, hanging and small items. A full launch setup of a rental unit with the furniture already on site is $[P2studio] for a studio, $[P2br1] for a 1-bedroom and $[P2br2] for a 2-bedroom. We do not transport furniture in our vehicle, so the furniture and boxes must be delivered to the unit first.",
             "steps": ["Send the furniture list with brands and models, the TV sizes, and photos of the rooms and walls.",
                       "Schedule the store deliveries before our day, and book the service elevator and vendor hours with the building if it requires them.",
                       "On the day we assemble furniture, mount TVs, hang art, mirrors and curtains, and anchor tall pieces to the wall.",
@@ -205,7 +205,7 @@ ANSWERS2 = [
         },
         "ru": {
             "q": "Сколько стоит подготовить квартиру под Airbnb или аренду (мебель, телевизор, картины) в Южной Флориде?",
-            "a": "Double Duty Crew готовит квартиру под краткосрочную аренду за $795: двое мастеров до 4 часов на сборку, навешивание и мелкие задачи. Полная подготовка арендной квартиры к запуску, когда мебель уже на месте, стоит $795 за студию, $1,195 за 1 спальню и $1,695 за 2 спальни. Мебель на своей машине мы не возим, поэтому мебель и коробки должны быть доставлены в квартиру заранее.",
+            "a": "Double Duty Crew готовит квартиру под краткосрочную аренду за $[P1]: двое мастеров до 4 часов на сборку, навешивание и мелкие задачи. Полная подготовка арендной квартиры к запуску, когда мебель уже на месте, стоит $[P2studio] за студию, $[P2br1] за 1 спальню и $[P2br2] за 2 спальни. Мебель на своей машине мы не возим, поэтому мебель и коробки должны быть доставлены в квартиру заранее.",
             "steps": ["Пришлите список мебели с брендами и моделями, размеры телевизоров и фото комнат и стен.",
                       "Назначьте доставку из магазинов до нашего дня и, если здание требует, забронируйте грузовой лифт и часы для подрядчиков.",
                       "В день работы собираем мебель, вешаем телевизоры, картины, зеркала и шторы, крепим высокую мебель к стене.",
@@ -215,7 +215,7 @@ ANSWERS2 = [
         },
         "uk": {
             "q": "Скільки коштує підготувати квартиру під Airbnb чи оренду (меблі, телевізор, картини) у Південній Флориді?",
-            "a": "Double Duty Crew готує квартиру під короткострокову оренду за $795: двоє майстрів до 4 годин на збирання, навішування та дрібні завдання. Повна підготовка орендної квартири до запуску, коли меблі вже на місці, коштує $795 за студію, $1,195 за 1 спальню і $1,695 за 2 спальні. Меблі своєю машиною ми не возимо, тож меблі та коробки мають бути доставлені в квартиру заздалегідь.",
+            "a": "Double Duty Crew готує квартиру під короткострокову оренду за $[P1]: двоє майстрів до 4 годин на збирання, навішування та дрібні завдання. Повна підготовка орендної квартири до запуску, коли меблі вже на місці, коштує $[P2studio] за студію, $[P2br1] за 1 спальню і $[P2br2] за 2 спальні. Меблі своєю машиною ми не возимо, тож меблі та коробки мають бути доставлені в квартиру заздалегідь.",
             "steps": ["Надішліть список меблів із брендами й моделями, розміри телевізорів і фото кімнат та стін.",
                       "Призначте доставку з магазинів до нашого дня і, якщо будівля вимагає, забронюйте вантажний ліфт і години для виконавців.",
                       "У день роботи збираємо меблі, вішаємо телевізори, картини, дзеркала та штори, кріпимо високі меблі до стіни.",
@@ -225,7 +225,7 @@ ANSWERS2 = [
         },
         "es": {
             "q": "¿Cuánto cuesta preparar un Airbnb o una unidad de alquiler (muebles, TV, cuadros) en el sur de Florida?",
-            "a": "Double Duty Crew prepara una unidad de alquiler de corto plazo por $795: dos personas hasta 4 horas de armado, colgado y tareas pequeñas. La preparación completa de una unidad de alquiler con los muebles ya en el lugar cuesta $795 por un estudio, $1,195 por 1 habitación y $1,695 por 2 habitaciones. No transportamos muebles en nuestro vehículo, así que los muebles y las cajas deben entregarse en la unidad antes.",
+            "a": "Double Duty Crew prepara una unidad de alquiler de corto plazo por $[P1]: dos personas hasta 4 horas de armado, colgado y tareas pequeñas. La preparación completa de una unidad de alquiler con los muebles ya en el lugar cuesta $[P2studio] por un estudio, $[P2br1] por 1 habitación y $[P2br2] por 2 habitaciones. No transportamos muebles en nuestro vehículo, así que los muebles y las cajas deben entregarse en la unidad antes.",
             "steps": ["Envíe la lista de muebles con marcas y modelos, los tamaños de los TV y fotos de los cuartos y paredes.",
                       "Programe las entregas de las tiendas antes de nuestro día y, si el edificio lo pide, reserve el elevador de servicio y el horario para proveedores.",
                       "Ese día armamos los muebles, montamos los TV, colgamos cuadros, espejos y cortinas y anclamos a la pared las piezas altas.",
@@ -241,7 +241,7 @@ ANSWERS2 = [
         "services": ["small-repairs"],
         "en": {
             "q": "My condo's sliding glass door is hard to slide. Can a handyman fix it?",
-            "a": "Usually yes: most hard-to-slide doors have a dirty track or rollers that need adjusting, and Double Duty Crew cleans the track and adjusts the rollers for $129. If the rollers are worn out, replacing them is priced by photo from $249. A bent frame, broken glass or a door that is part of the building's exterior may need the building's maintenance or a glass and door company instead.",
+            "a": "Usually yes: most hard-to-slide doors have a dirty track or rollers that need adjusting, and Double Duty Crew cleans the track and adjusts the rollers for $[R6]. If the rollers are worn out, replacing them is priced by photo from $[R6rollers]. A bent frame, broken glass or a door that is part of the building's exterior may need the building's maintenance or a glass and door company instead.",
             "steps": ["Send a short video of the door sliding and a photo of the bottom track and the door edge.",
                       "We vacuum and clean the track; salt air and sand build up fast near the ocean.",
                       "We adjust the roller height screws so the door rides level and stops rubbing.",
@@ -251,7 +251,7 @@ ANSWERS2 = [
         },
         "ru": {
             "q": "Раздвижная стеклянная дверь в кондо туго ездит. Может ли мастер это починить?",
-            "a": "Обычно да: чаще всего виноваты грязные полозья или ролики, которые нужно отрегулировать, и Double Duty Crew чистит полозья и регулирует ролики за $129. Если ролики изношены, замена считается по фото, от $249. Погнутая рама, разбитое стекло или дверь, которая относится к фасаду здания, — это скорее к службе эксплуатации здания или к компании по стеклу и дверям.",
+            "a": "Обычно да: чаще всего виноваты грязные полозья или ролики, которые нужно отрегулировать, и Double Duty Crew чистит полозья и регулирует ролики за $[R6]. Если ролики изношены, замена считается по фото, от $[R6rollers]. Погнутая рама, разбитое стекло или дверь, которая относится к фасаду здания, — это скорее к службе эксплуатации здания или к компании по стеклу и дверям.",
             "steps": ["Пришлите короткое видео, как ездит дверь, и фото нижнего полоза и торца двери.",
                       "Пылесосим и чистим полозья: у океана соль и песок набиваются быстро.",
                       "Регулируем винты высоты роликов, чтобы дверь шла ровно и не тёрлась.",
@@ -261,7 +261,7 @@ ANSWERS2 = [
         },
         "uk": {
             "q": "Розсувні скляні двері в кондо туго їздять. Чи може майстер це полагодити?",
-            "a": "Зазвичай так: найчастіше винні брудні напрямні або ролики, які треба відрегулювати, і Double Duty Crew чистить напрямні та регулює ролики за $129. Якщо ролики зношені, заміна рахується за фото, від $249. Погнута рама, розбите скло або двері, що належать до фасаду будівлі, — це радше до служби експлуатації будівлі або до компанії зі скла та дверей.",
+            "a": "Зазвичай так: найчастіше винні брудні напрямні або ролики, які треба відрегулювати, і Double Duty Crew чистить напрямні та регулює ролики за $[R6]. Якщо ролики зношені, заміна рахується за фото, від $[R6rollers]. Погнута рама, розбите скло або двері, що належать до фасаду будівлі, — це радше до служби експлуатації будівлі або до компанії зі скла та дверей.",
             "steps": ["Надішліть коротке відео, як їздять двері, і фото нижньої напрямної та торця дверей.",
                       "Пилососимо і чистимо напрямні: біля океану сіль і пісок набиваються швидко.",
                       "Регулюємо гвинти висоти роликів, щоб двері йшли рівно і не терлися.",
@@ -271,7 +271,7 @@ ANSWERS2 = [
         },
         "es": {
             "q": "La puerta corrediza de vidrio de mi condominio cuesta mucho deslizarla. ¿Un handyman la puede arreglar?",
-            "a": "Normalmente sí: en la mayoría de los casos el riel está sucio o las ruedas necesitan ajuste, y Double Duty Crew limpia el riel y ajusta las ruedas por $129. Si las ruedas están gastadas, el cambio se cotiza por foto desde $249. Un marco doblado, un vidrio roto o una puerta que forma parte de la fachada del edificio pueden requerir al mantenimiento del edificio o a una empresa de vidrios y puertas.",
+            "a": "Normalmente sí: en la mayoría de los casos el riel está sucio o las ruedas necesitan ajuste, y Double Duty Crew limpia el riel y ajusta las ruedas por $[R6]. Si las ruedas están gastadas, el cambio se cotiza por foto desde $[R6rollers]. Un marco doblado, un vidrio roto o una puerta que forma parte de la fachada del edificio pueden requerir al mantenimiento del edificio o a una empresa de vidrios y puertas.",
             "steps": ["Envíe un video corto de la puerta deslizándose y una foto del riel inferior y del borde de la puerta.",
                       "Aspiramos y limpiamos el riel; cerca del mar la sal y la arena se acumulan rápido.",
                       "Ajustamos los tornillos de altura de las ruedas para que la puerta corra nivelada y deje de rozar.",
@@ -287,7 +287,7 @@ ANSWERS2 = [
         "services": ["small-repairs"],
         "en": {
             "q": "How much does it cost to re-caulk a shower or bathtub?",
-            "a": "Double Duty Crew removes the old caulk and applies new silicone around a tub or shower for $149, and a kitchen counter line for $99. Fresh silicone usually needs about 24 hours before the shower is used; follow the time on the product label. If water is leaking behind the tile or from the faucet or valve, new caulk will not fix it, and that is a job for a licensed plumber.",
+            "a": "Double Duty Crew removes the old caulk and applies new silicone around a tub or shower for $[R4], and a kitchen counter line for $[R4kitchen]. Fresh silicone usually needs about 24 hours before the shower is used; follow the time on the product label. If water is leaking behind the tile or from the faucet or valve, new caulk will not fix it, and that is a job for a licensed plumber.",
             "steps": ["Send a photo of the old caulk line and any dark spots.",
                       "We cut out all the old caulk; new caulk over old does not bond and peels.",
                       "We clean the joint, treat surface mold, and let it dry before sealing.",
@@ -297,7 +297,7 @@ ANSWERS2 = [
         },
         "ru": {
             "q": "Сколько стоит заменить герметик в душе или вокруг ванны?",
-            "a": "Double Duty Crew удаляет старый герметик и наносит новый силикон вокруг ванны или душа за $149, по линии кухонной столешницы — за $99. Свежему силикону обычно нужно около 24 часов, прежде чем пользоваться душем; ориентируйтесь на время на упаковке. Если вода протекает за плитку или из смесителя, новый герметик не поможет — это работа лицензированного сантехника.",
+            "a": "Double Duty Crew удаляет старый герметик и наносит новый силикон вокруг ванны или душа за $[R4], по линии кухонной столешницы — за $[R4kitchen]. Свежему силикону обычно нужно около 24 часов, прежде чем пользоваться душем; ориентируйтесь на время на упаковке. Если вода протекает за плитку или из смесителя, новый герметик не поможет — это работа лицензированного сантехника.",
             "steps": ["Пришлите фото старого шва и тёмных пятен, если они есть.",
                       "Срезаем весь старый герметик: новый поверх старого не схватывается и отходит.",
                       "Чистим шов, обрабатываем плесень на поверхности и даём высохнуть перед герметизацией.",
@@ -307,7 +307,7 @@ ANSWERS2 = [
         },
         "uk": {
             "q": "Скільки коштує замінити герметик у душі чи навколо ванни?",
-            "a": "Double Duty Crew видаляє старий герметик і наносить новий силікон навколо ванни чи душу за $149, по лінії кухонної стільниці — за $99. Свіжому силікону зазвичай потрібно близько 24 годин, перш ніж користуватися душем; орієнтуйтеся на час на упаковці. Якщо вода протікає за плитку або зі змішувача, новий герметик не допоможе — це робота ліцензованого сантехніка.",
+            "a": "Double Duty Crew видаляє старий герметик і наносить новий силікон навколо ванни чи душу за $[R4], по лінії кухонної стільниці — за $[R4kitchen]. Свіжому силікону зазвичай потрібно близько 24 годин, перш ніж користуватися душем; орієнтуйтеся на час на упаковці. Якщо вода протікає за плитку або зі змішувача, новий герметик не допоможе — це робота ліцензованого сантехніка.",
             "steps": ["Надішліть фото старого шва і темних плям, якщо вони є.",
                       "Зрізаємо весь старий герметик: новий поверх старого не схоплюється і відходить.",
                       "Чистимо шов, обробляємо цвіль на поверхні і даємо висохнути перед герметизацією.",
@@ -317,7 +317,7 @@ ANSWERS2 = [
         },
         "es": {
             "q": "¿Cuánto cuesta cambiar el sellador (silicona) de la ducha o la bañera?",
-            "a": "Double Duty Crew retira el sellador viejo y aplica silicona nueva alrededor de una bañera o ducha por $149, y en la línea de la encimera de la cocina por $99. La silicona nueva suele necesitar unas 24 horas antes de usar la ducha; siga el tiempo indicado en el producto. Si el agua se filtra detrás de la cerámica o sale de la llave o la válvula, el sellador nuevo no lo resuelve y es trabajo de un plomero con licencia.",
+            "a": "Double Duty Crew retira el sellador viejo y aplica silicona nueva alrededor de una bañera o ducha por $[R4], y en la línea de la encimera de la cocina por $[R4kitchen]. La silicona nueva suele necesitar unas 24 horas antes de usar la ducha; siga el tiempo indicado en el producto. Si el agua se filtra detrás de la cerámica o sale de la llave o la válvula, el sellador nuevo no lo resuelve y es trabajo de un plomero con licencia.",
             "steps": ["Envíe una foto de la línea de sellador vieja y de cualquier mancha oscura.",
                       "Retiramos todo el sellador viejo; el nuevo encima del viejo no se adhiere y se despega.",
                       "Limpiamos la junta, tratamos el moho de la superficie y dejamos secar antes de sellar.",
@@ -333,7 +333,7 @@ ANSWERS2 = [
         "services": ["furniture-assembly", "small-repairs"],
         "en": {
             "q": "Can you anchor furniture and a TV against tip-over and baby-proof a condo?",
-            "a": "Yes. Double Duty Crew anchors furniture or a TV against tip-over for $25 each or 5 for $99, installs a hardware-mounted baby gate for $59 plus $39 for each extra gate, and fits a set of up to 10 cabinet and drawer locks for $79. The full nursery package (crib assembly, a dresser up to 4 drawers with its anchor, one gate and curtains on one window) is $419.",
+            "a": "Yes. Double Duty Crew anchors furniture or a TV against tip-over for $[S1] each or 5 for $[S1x5], installs a hardware-mounted baby gate for $[S2] plus $[S2x] for each extra gate, and fits a set of up to 10 cabinet and drawer locks for $[S3]. The full nursery package (crib assembly, a dresser up to 4 drawers with its anchor, one gate and curtains on one window) is $[P3].",
             "steps": ["Walk through the rooms and list every dresser, bookcase, wardrobe and TV a child could pull on.",
                       "Send photos of the furniture and of the walls behind it, and the spots where you want gates.",
                       "In concrete condo walls we drill with a hammer drill and set concrete anchors; the straps go to a solid part of the furniture.",
@@ -343,7 +343,7 @@ ANSWERS2 = [
         },
         "ru": {
             "q": "Можете закрепить мебель и телевизор от опрокидывания и обезопасить кондо для ребёнка?",
-            "a": "Да. Double Duty Crew крепит мебель или телевизор от опрокидывания за $25 за предмет или 5 за $99, ставит детские ворота на креплениях за $59 плюс $39 за каждые следующие и устанавливает набор до 10 замков на шкафчики и ящики за $79. Полный пакет для детской: сборка кроватки, комод до 4 ящиков с креплением к стене, одни ворота и шторы на одно окно — $419.",
+            "a": "Да. Double Duty Crew крепит мебель или телевизор от опрокидывания за $[S1] за предмет или 5 за $[S1x5], ставит детские ворота на креплениях за $[S2] плюс $[S2x] за каждые следующие и устанавливает набор до 10 замков на шкафчики и ящики за $[S3]. Полный пакет для детской: сборка кроватки, комод до 4 ящиков с креплением к стене, одни ворота и шторы на одно окно — $[P3].",
             "steps": ["Пройдите по комнатам и запишите все комоды, стеллажи, шкафы и телевизоры, за которые может потянуть ребёнок.",
                       "Пришлите фото мебели и стен за ней, а также места, где нужны ворота.",
                       "В бетонных стенах кондо сверлим перфоратором и ставим анкеры по бетону; ремни крепим к прочной части мебели.",
@@ -353,7 +353,7 @@ ANSWERS2 = [
         },
         "uk": {
             "q": "Чи можете закріпити меблі й телевізор від перекидання та убезпечити кондо для дитини?",
-            "a": "Так. Double Duty Crew кріпить меблі чи телевізор від перекидання за $25 за предмет або 5 за $99, ставить дитячі ворота на кріпленнях за $59 плюс $39 за кожні наступні і встановлює набір до 10 замків на шафки й шухляди за $79. Повний пакет для дитячої: збирання ліжечка, комод до 4 шухляд із кріпленням до стіни, одні ворота і штори на одне вікно — $419.",
+            "a": "Так. Double Duty Crew кріпить меблі чи телевізор від перекидання за $[S1] за предмет або 5 за $[S1x5], ставить дитячі ворота на кріпленнях за $[S2] плюс $[S2x] за кожні наступні і встановлює набір до 10 замків на шафки й шухляди за $[S3]. Повний пакет для дитячої: збирання ліжечка, комод до 4 шухляд із кріпленням до стіни, одні ворота і штори на одне вікно — $[P3].",
             "steps": ["Пройдіть кімнатами і запишіть усі комоди, стелажі, шафи та телевізори, за які може потягнути дитина.",
                       "Надішліть фото меблів і стін за ними, а також місця, де потрібні ворота.",
                       "У бетонних стінах кондо свердлимо перфоратором і ставимо анкери по бетону; ремені кріпимо до міцної частини меблів.",
@@ -363,7 +363,7 @@ ANSWERS2 = [
         },
         "es": {
             "q": "¿Pueden anclar muebles y un TV contra vuelcos y hacer un condominio seguro para bebés?",
-            "a": "Sí. Double Duty Crew ancla muebles o un TV contra vuelcos por $25 cada uno o 5 por $99, instala una reja de seguridad para bebés atornillada por $59 más $39 por cada reja adicional, y coloca un juego de hasta 10 seguros para gabinetes y cajones por $79. El paquete completo de cuarto de bebé (armado de cuna, cómoda de hasta 4 cajones con su anclaje, una reja y cortinas en una ventana) cuesta $419.",
+            "a": "Sí. Double Duty Crew ancla muebles o un TV contra vuelcos por $[S1] cada uno o 5 por $[S1x5], instala una reja de seguridad para bebés atornillada por $[S2] más $[S2x] por cada reja adicional, y coloca un juego de hasta 10 seguros para gabinetes y cajones por $[S3]. El paquete completo de cuarto de bebé (armado de cuna, cómoda de hasta 4 cajones con su anclaje, una reja y cortinas en una ventana) cuesta $[P3].",
             "steps": ["Recorra los cuartos y anote cada cómoda, librero, ropero y TV del que un niño podría jalar.",
                       "Envíe fotos de los muebles y de las paredes detrás, y de los lugares donde quiere las rejas.",
                       "En las paredes de concreto del condominio perforamos con rotomartillo y usamos anclajes para concreto; las correas van a una parte firme del mueble.",
@@ -379,9 +379,9 @@ ANSWERS2 = [
         "services": ["small-repairs", "tv-mounting"],
         "en": {
             "q": "How does handyman pricing work: is there a minimum, and do you charge for travel?",
-            "a": "Double Duty Crew charges a fixed price per task, not by the hour, with a visit minimum of $129. Travel is included within about 20 miles of Hallandale Beach; farther away we come on a day our route is already in your area, an order of $600 or more opens a route day by itself, and an urgent off-route visit is +$70. Evenings after 6 PM or Sundays add $30, ladder work above 8 feet adds $40, and 3 or more different tasks in one visit get 10% off, up to $60.",
+            "a": "Double Duty Crew charges a fixed price per task, not by the hour, with a visit minimum of $[MIN]. Travel is included within about 20 miles of Hallandale Beach; farther away we come on a day our route is already in your area, an order of $[ROUTEDAY] or more opens a route day by itself, and an urgent off-route visit is +$[TRAVEL]. Evenings after 6 PM or Sundays add $[EVENING], ladder work above 8 feet adds $[LADDER], and 3 or more different tasks in one visit get 10% off, up to $[CAP].",
             "steps": ["Send a list of the tasks with photos; you get one total with each task priced before we come.",
-                      "If the tasks add up to less than $129, the visit is $129; if more, you pay the sum.",
+                      "If the tasks add up to less than $[MIN], the visit is $[MIN]; if more, you pay the sum.",
                       "The evening/Sunday, ladder and urgent-travel amounts are charged once per visit, on top of the total.",
                       "Extra work found on site is done only after you agree to the price in writing.",
                       "You pay after the job. Wall mounting has a 12-month guarantee; assembly and repairs 90 days."],
@@ -389,9 +389,9 @@ ANSWERS2 = [
         },
         "ru": {
             "q": "Как считается цена мастера на час: есть ли минимальный заказ и платить ли за выезд?",
-            "a": "Double Duty Crew берёт фиксированную цену за задачу, а не почасовую оплату; минимальный выезд — $129. Дорога включена в радиусе около 20 миль от Hallandale Beach; дальше мы приезжаем в день, когда маршрут уже проходит через ваш район, заказ от $600 сам открывает день в вашем районе, а срочный выезд вне маршрута — +$70. Вечер после 18:00 или воскресенье +$30, работа на стремянке выше 8 футов +$40, а за 3 и больше разных задач за один приезд скидка 10%, максимум $60.",
+            "a": "Double Duty Crew берёт фиксированную цену за задачу, а не почасовую оплату; минимальный выезд — $[MIN]. Дорога включена в радиусе около 20 миль от Hallandale Beach; дальше мы приезжаем в день, когда маршрут уже проходит через ваш район, заказ от $[ROUTEDAY] сам открывает день в вашем районе, а срочный выезд вне маршрута — +$[TRAVEL]. Вечер после 18:00 или воскресенье +$[EVENING], работа на стремянке выше 8 футов +$[LADDER], а за 3 и больше разных задач за один приезд скидка 10%, максимум $[CAP].",
             "steps": ["Пришлите список задач с фото — до приезда получите одну сумму с ценой каждой задачи.",
-                      "Если задачи в сумме меньше $129, выезд стоит $129; если больше — платите сумму.",
+                      "Если задачи в сумме меньше $[MIN], выезд стоит $[MIN]; если больше — платите сумму.",
                       "Доплаты за вечер или воскресенье, стремянку и срочный выезд берутся один раз за приезд, сверху.",
                       "Дополнительная работа на месте — только после вашего письменного согласия с ценой.",
                       "Оплата после работы. На монтаж на стену гарантия 12 месяцев, на сборку и ремонт — 90 дней."],
@@ -399,9 +399,9 @@ ANSWERS2 = [
         },
         "uk": {
             "q": "Як рахується ціна майстра на годину: чи є мінімальне замовлення і чи платити за виїзд?",
-            "a": "Double Duty Crew бере фіксовану ціну за завдання, а не погодинну оплату; мінімальний виїзд — $129. Дорога включена в радіусі близько 20 миль від Hallandale Beach; далі ми приїжджаємо в день, коли маршрут уже проходить через ваш район, замовлення від $600 саме відкриває день у вашому районі, а терміновий виїзд поза маршрутом — +$70. Вечір після 18:00 або неділя +$30, робота на драбині вище 8 футів +$40, а за 3 і більше різних завдань за один приїзд знижка 10%, максимум $60.",
+            "a": "Double Duty Crew бере фіксовану ціну за завдання, а не погодинну оплату; мінімальний виїзд — $[MIN]. Дорога включена в радіусі близько 20 миль від Hallandale Beach; далі ми приїжджаємо в день, коли маршрут уже проходить через ваш район, замовлення від $[ROUTEDAY] саме відкриває день у вашому районі, а терміновий виїзд поза маршрутом — +$[TRAVEL]. Вечір після 18:00 або неділя +$[EVENING], робота на драбині вище 8 футів +$[LADDER], а за 3 і більше різних завдань за один приїзд знижка 10%, максимум $[CAP].",
             "steps": ["Надішліть список завдань із фото — до приїзду отримаєте одну суму з ціною кожного завдання.",
-                      "Якщо завдання в сумі менші за $129, виїзд коштує $129; якщо більші — платите суму.",
+                      "Якщо завдання в сумі менші за $[MIN], виїзд коштує $[MIN]; якщо більші — платите суму.",
                       "Доплати за вечір чи неділю, драбину і терміновий виїзд беруться один раз за приїзд, зверху.",
                       "Додаткова робота на місці — лише після вашої письмової згоди з ціною.",
                       "Оплата після роботи. На монтаж на стіну гарантія 12 місяців, на збирання і ремонт — 90 днів."],
@@ -409,9 +409,9 @@ ANSWERS2 = [
         },
         "es": {
             "q": "¿Cómo cobra un handyman: hay un mínimo y cobran por el traslado?",
-            "a": "Double Duty Crew cobra un precio fijo por tarea, no por hora, con una visita mínima de $129. El traslado está incluido dentro de unas 20 millas de Hallandale Beach; más lejos vamos el día en que nuestra ruta ya pasa por su zona, un pedido de $600 o más abre un día de ruta por sí solo, y una visita urgente fuera de ruta suma $70. Las noches después de las 6 PM o los domingos suman $30, el trabajo en escalera a más de 8 pies suma $40, y 3 o más tareas diferentes en una visita tienen 10% de descuento, hasta $60.",
+            "a": "Double Duty Crew cobra un precio fijo por tarea, no por hora, con una visita mínima de $[MIN]. El traslado está incluido dentro de unas 20 millas de Hallandale Beach; más lejos vamos el día en que nuestra ruta ya pasa por su zona, un pedido de $[ROUTEDAY] o más abre un día de ruta por sí solo, y una visita urgente fuera de ruta suma $[TRAVEL]. Las noches después de las 6 PM o los domingos suman $[EVENING], el trabajo en escalera a más de 8 pies suma $[LADDER], y 3 o más tareas diferentes en una visita tienen 10% de descuento, hasta $[CAP].",
             "steps": ["Envíe la lista de tareas con fotos; recibe un total con el precio de cada tarea antes de que vayamos.",
-                      "Si las tareas suman menos de $129, la visita cuesta $129; si suman más, paga la suma.",
+                      "Si las tareas suman menos de $[MIN], la visita cuesta $[MIN]; si suman más, paga la suma.",
                       "Los cargos de noche o domingo, escalera y traslado urgente se cobran una vez por visita, aparte del total.",
                       "Cualquier trabajo extra en el lugar se hace solo después de que usted acepte el precio por escrito.",
                       "Paga después del trabajo. El montaje en pared tiene 12 meses de garantía; el armado y las reparaciones, 90 días."],
