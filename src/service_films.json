@@ -2,7 +2,7 @@
  "tvwall": {
   "slug": "tv-mounting",
   "last": 432,
-  "screens": 8,
+  "screens": 8, "ranges": {"numbers": [262, 343], "done": [352, 432]},
   "text": {
    "en": {
     "cta": "Get my price",
@@ -71,8 +71,8 @@
      {
       "id": "framing",
       "side": "right",
-      "h": "В каркас. Не в гипсокартон.",
-      "big": "<span class=\"v2-film-whole\">В каркас.</span> <span class=\"v2-film-whole\">Не в гипсокартон.</span>",
+      "h": "В каркас. Не в гипсокартон.",
+      "big": "<span class=\"v2-film-whole\">В каркас.</span> <span class=\"v2-film-whole\">Не в гипсокартон.</span>",
       "p": ""
      },
      {
@@ -118,8 +118,8 @@
      {
       "id": "framing",
       "side": "right",
-      "h": "У каркас. Не в гіпсокартон.",
-      "big": "<span class=\"v2-film-whole\">У каркас.</span> <span class=\"v2-film-whole\">Не в гіпсокартон.</span>",
+      "h": "У каркас. Не в гіпсокартон.",
+      "big": "<span class=\"v2-film-whole\">У каркас.</span> <span class=\"v2-film-whole\">Не в гіпсокартон.</span>",
       "p": ""
      },
      {

@@ -34,3 +34,9 @@
   .film-on .v2-film-beats li[data-motion] { --edge: 4px; }
   .film-on .v2-film-beats li[data-motion] .v2-film-cta { padding-inline: 12px; }
 }
+
+/* An upright phone: the words take the whole width under the picture; film.css leaves them 320 px, and a sentence broke for want of 10 px. */
+@media (max-aspect-ratio: 5/4) and (max-width: 760px) {
+  .film-on .v2-film-beats li[data-motion][data-side] { width: 100%; }
+  .film-on .v2-film-beats li[data-motion]:has(.v2-film-cta) .v2-film-whole { display: block; }      /* the last card reads the same on every phone */
+}
