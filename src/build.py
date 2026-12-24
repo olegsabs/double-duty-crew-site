@@ -1382,7 +1382,7 @@ def service_film(s, lang):
         # the site's main button (art direction): coral, 48 px or taller; v2-film-cta keeps the film's own link rules off it
         more = f'<p><a class="btn btn-accent v2-film-cta" href="#calc" data-ev="film_cta">{escape(text["cta"])}</a></p>' if i == n else ""
         cards += (f'<li data-card="{escape(c["id"])}" data-motion="rise" data-side="{escape(c["side"])}" data-veil>'
-                  f'<h3 class="v2-film-big">{c["big"]}</h3>{small}{more}</li>')
+                  f'<h2 class="v2-film-big">{c["big"]}</h2>{small}{more}</li>')
     label = f'{FILM_WORD[lang]}: {s[lang]["name"]}'
     return (f'<link rel="stylesheet" href="/film.css?v={FILM_V}">\n<link rel="stylesheet" href="/film-service.css?v={FILM_V}">\n' + FILM_HEAD
             + film_markup(base=f'/film/{f["version"]}/{f["take"]}/', room=f.get("room", "stage"), told=f.get("told", ""), screens=f.get("screens", scene["screens"]),
