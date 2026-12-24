@@ -17,3 +17,10 @@
 
 /* The still list of who asked for less motion: the price and the warranty in full ink there too, not grey. */
 .v2-film-beats .v2-film-small { color: var(--film-ink); opacity: 1; }
+
+/* A phone on its side: the words on the right take only the room they need, so they stand at the margin, clear of the
+   work in the middle of the picture (on a 667 px window the bolt of the TV scene passed under them). */
+@media (max-height: 480px) and (min-aspect-ratio: 5/4) {
+  .film-on .v2-film-beats li[data-motion][data-side="right"] { width: max-content; max-width: min(320px, 100%); }
+  .film-on .v2-film-beats li[data-motion][data-side="right"] .v2-film-whole { display: block; }      /* a sentence a line */
+}
