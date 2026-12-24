@@ -686,8 +686,8 @@
      {
       "id": "more",
       "side": "left",
-      "h": "Old one out. New one in.",
-      "big": "<span class=\"v2-film-whole\">Old one out.</span> <span class=\"v2-film-whole\">New one in.</span>",
+      "h": "Old one aside. New one in place.",
+      "big": "<span class=\"v2-film-whole\">Old one aside.</span> <span class=\"v2-film-whole\">New one in place.</span>",
       "p": ""
      },
      {
@@ -740,8 +740,8 @@
      {
       "id": "more",
       "side": "left",
-      "h": "Старое вынесем. Новое занесём.",
-      "big": "<span class=\"v2-film-whole\">Старое вынесем.</span> <span class=\"v2-film-whole\">Новое занесём.</span>",
+      "h": "Старое в сторону. Новое на место.",
+      "big": "<span class=\"v2-film-whole\">Старое в сторону.</span> <span class=\"v2-film-whole\">Новое на место.</span>",
       "p": ""
      },
      {
@@ -794,8 +794,8 @@
      {
       "id": "more",
       "side": "left",
-      "h": "Старе винесемо. Нове занесемо.",
-      "big": "<span class=\"v2-film-whole\">Старе винесемо.</span> <span class=\"v2-film-whole\">Нове занесемо.</span>",
+      "h": "Старе вбік. Нове на місце.",
+      "big": "<span class=\"v2-film-whole\">Старе вбік.</span> <span class=\"v2-film-whole\">Нове на місце.</span>",
       "p": ""
      },
      {
@@ -848,8 +848,8 @@
      {
       "id": "more",
       "side": "left",
-      "h": "Sale lo viejo. Entra lo nuevo.",
-      "big": "<span class=\"v2-film-whole\">Sale lo viejo.</span> <span class=\"v2-film-whole\">Entra lo nuevo.</span>",
+      "h": "Lo viejo, a un lado. Lo nuevo, a su sitio.",
+      "big": "<span class=\"v2-film-whole\">Lo viejo, a un lado.</span> <span class=\"v2-film-whole\">Lo nuevo, a su sitio.</span>",
       "p": ""
      },
      {
