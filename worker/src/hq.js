@@ -52,6 +52,10 @@ async function body(request, max) {
   } catch (e) { return null; }
 }
 const load = async (env, key) => JSON.parse((await env.LEADS.get(key)) || 'null');
+// A counter or a hint. The store takes one write a second per key: what matters is saved already.
+async function hint(env, key, value, options) {
+  try { await env.LEADS.put(key, value, options); } catch (e) { console.error('hint', String(e && e.message)); }
+}
 const count = async (env, key) => parseInt(await env.LEADS.get(key), 10) || 0;
 const cookie = (value, age) => 'ddc_hq=' + value + '; Path=/api/hq; Max-Age=' + age + '; HttpOnly; Secure; SameSite=Strict';
 
@@ -70,17 +74,26 @@ async function start(env, who, gen, wrapped) {
   return reply(200, { ok: true, who, wrapped }, { 'set-cookie': cookie(token, SESSION) });
 }
 
-// `check` runs only below the limits; a miss is counted
-async function guarded(request, env, who, now, check) {
-  const ip = await sha(request.headers.get('cf-connecting-ip') || 'none');
+// One home has a whole IPv6 /64
+function network(ip) {
+  if (!ip.includes(':')) return ip;
+  const [a, b] = ip.split('::'), head = a.split(':');
+  const tail = b ? b.split(':') : [];
+  return (b === undefined ? head : [...head, ...Array(Math.max(0, 8 - head.length - tail.length)).fill('0'), ...tail]).slice(0, 4).join(':');
+}
+
+// `check` runs only below the limits; a miss is counted. An invite code is 32 random bytes, so it
+// has no daily limit: strangers' misses must not close a partner's way back in.
+async function guarded(request, env, who, now, check, daily = true) {
+  const ip = await sha(network(request.headers.get('cf-connecting-ip') || 'none'));
   const byIp = 'hq:x:' + ip.slice(0, 24) + ':' + Math.floor(now / 900000);
   const byDay = 'hq:x:' + who + ':' + Math.floor(now / 86400000);
-  const [a, b] = [await count(env, byIp), await count(env, byDay)];
+  const [a, b] = [await count(env, byIp), daily ? await count(env, byDay) : 0];
   if (a >= WRONG_IP || b >= WRONG_DAY) return no(429, 'wait');
   const good = await check();
   if (good) return good;
-  await env.LEADS.put(byIp, String(a + 1), { expirationTtl: 1800 });
-  await env.LEADS.put(byDay, String(b + 1), { expirationTtl: 2 * DAY });
+  await hint(env, byIp, String(a + 1), { expirationTtl: 1800 });
+  if (daily) await hint(env, byDay, String(b + 1), { expirationTtl: 2 * DAY });
   return no(403, 'wrong');
 }
 
@@ -106,7 +119,7 @@ async function machine(request, env, url, now) {
     // The free store allows 1,000 list calls a day: list only when something new is announced,
     // and four times an hour in case an announcement was lost.
     const newest = await env.LEADS.get(NEWEST);
-    if ((!newest || newest === url.searchParams.get('seen')) && new Date(now).getUTCMinutes() % 15) return reply(200, { ok: true, newest, items: [] });
+    if ((!newest || newest <= (url.searchParams.get('seen') || '')) && new Date(now).getUTCMinutes() % 15) return reply(200, { ok: true, newest, items: [] });
     const { keys } = await env.LEADS.list({ prefix: 'hq:in:', limit: 100 });
     const items = [];
     for (const k of keys) {
@@ -146,8 +159,8 @@ export async function handleHq(request, env, now = Date.now()) {
     const key = 'hq:in:' + now + '-' + s.who + '-' + b.id;
     // no expiry: it waits as long as the machine is off
     await env.LEADS.put(key, JSON.stringify({ id: b.id, who: s.who, at: new Date(now).toISOString(), data: b.data }));
-    await env.LEADS.put(NEWEST, key);
-    await env.LEADS.put(tally, String(n + 1), { expirationTtl: 2 * DAY });
+    await hint(env, NEWEST, key);
+    await hint(env, tally, String(n + 1), { expirationTtl: 2 * DAY });
     return reply(200, { ok: true });
   }
   if (path === '/api/hq/out') {
@@ -180,7 +193,7 @@ export async function handleHq(request, env, now = Date.now()) {
       await env.LEADS.put('hq:user:' + b.who, JSON.stringify({ hash: await sha(b.auth), wrapped: b.wrapped, gen }));
       await env.LEADS.delete('hq:invite:' + b.who);
       return start(env, b.who, gen, b.wrapped);
-    });
+    }, false);
   }
   return no(404, 'path');
 }

@@ -125,3 +125,27 @@ test('another site cannot act, bad bodies are refused', async () => {
   assert.equal((await t.call('DELETE', '/box')).status, 405);
   assert.equal((await t.call('POST', '/login', { who: 'nina', auth: C('p') })).status, 400);
 });
+
+test('strangers can close the password door for a day, not the way in with a new invite', async () => {
+  const t = setup();
+  await t.join('oleg', C('a'), C('p'));
+  for (let i = 0; i < 60; i++) await t.call('POST', '/login', { who: 'oleg', auth: C('x') }, { ip: '3.3.3.' + i });
+  assert.equal((await t.call('POST', '/login', { who: 'oleg', auth: C('p') }, { ip: '2.2.2.2' })).status, 429);
+  await t.join('oleg', C('c'), C('n'));
+});
+
+test('one IPv6 network counts as one address', async () => {
+  const t = setup();
+  await t.join('oleg', C('a'), C('p'));
+  for (let i = 0; i < 8; i++) await t.call('POST', '/login', { who: 'oleg', auth: C('x') }, { ip: '2001:db8:1:2::' + i });
+  assert.equal((await t.call('POST', '/login', { who: 'oleg', auth: C('p') }, { ip: '2001:db8:1:2:9:9:9:9' })).status, 429);
+  assert.equal((await t.call('POST', '/login', { who: 'oleg', auth: C('p') }, { ip: '2001:db8:1:3::1' })).status, 200);
+});
+
+test('a saved action is acknowledged when the store refuses a second write of the hint', async () => {
+  const t = setup();
+  const c = await t.join('oleg', C('a'), C('p')), put = t.env.LEADS.put;
+  t.env.LEADS.put = async (k, v, o) => { if (k === 'hq:newest' || k.startsWith('hq:n:')) throw new Error('429'); return put(k, v, o); };
+  assert.equal((await t.call('POST', '/act', { id: ID(1), data: 'x'.repeat(60) }, { cookie: c })).status, 200);
+  assert.equal([...t.kv.keys()].filter((k) => k.startsWith('hq:in:')).length, 1);
+});

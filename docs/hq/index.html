@@ -91,6 +91,7 @@ if (location.hash) history.replaceState(null, "", location.pathname);  // the co
 let lang = store.get("lang") || ((invited[0] || store.get("who")) === "vova" ? "uk" : "ru");
 let who = null, key = null, data = null, box = "", net = false, tab = "tasks", only = "all", queue = [], refused = [];
 const opened = new Set();
+let entered = 0;  // just signed in: the server may not know the session everywhere for a minute
 const t = (k, v = {}) => T[lang][k].replace(/\{(\w)\}/g, (s, n) => v[n]);
 const money = (c) => (c < 0 ? "−" : "") + "$" + (Math.abs(c) / 100).toLocaleString("en-US", { minimumFractionDigits: c % 100 ? 2 : 0, maximumFractionDigits: 2 });
 const price = (x) => x.cost === null ? t("unknown") : x.cost === 0 ? t("free0") : money(x.cost) + (x.period === "once" ? "" : " " + t(x.period));
@@ -132,7 +133,7 @@ async function call(method, path, body) {
 // ---- the door -------------------------------------------------------------------------------
 function field(label, tag = "input", props = {}) { const i = el(tag); Object.assign(i, props); return [el("label", "", label, i), i]; }
 async function inside(w, bytes) {
-  key = await aes(bytes, ["encrypt", "decrypt"]); who = w;
+  key = await aes(bytes, ["encrypt", "decrypt"]); who = w; entered = Date.now();
   try { await base((s) => s.put({ who: w, key }, "me")); } catch (e) {}
   store.set("who", w);
   if (!store.get("lang")) lang = w === "vova" ? "uk" : "ru";
@@ -201,7 +202,7 @@ async function push() {
   try {
     for (const q of [...queue]) if (!q.sent) {
       const r = await call("POST", "/act", { id: q.id, data: q.data });
-      if (r.status === 401) { await forget(); door(); break; }
+      if (r.status === 401 && Date.now() - entered > 90000) { await forget(); door(); break; }
       if (r.status === 400) { queue.splice(queue.indexOf(q), 1); keep(); refused.push("unknown"); draw(); continue; }  // it must not hold the rest
       if (!r.ok) throw new Error("act");
       q.sent = true; keep(); net = false;
@@ -354,7 +355,7 @@ async function load() {
   if (!data) draw();
   try {
     const r = await call("GET", "/box");
-    if (r.status === 401) { await forget(); return door(); }
+    if (r.status === 401 && Date.now() - entered > 90000) { await forget(); return door(); }
     if (!r.ok) throw new Error("box");
     net = false;
     if (!r.box) { box = null; return status(); }
