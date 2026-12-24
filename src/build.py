@@ -1342,7 +1342,7 @@ SHOT = {"tv-mounting": ("38%", "52%", "center top"), "furniture-assembly": ("62%
 SERVICE_FILM = {
     # the whole first film, 16 screens; cards from film_furniture.json
     "furniture-assembly": {"page": "furniture", "take": "film", "version": "dd01-f13ee44a", "after": True},
-    "tv-mounting": {"take": "tvwall", "version": "dd01-a4257836", "told": "3,4,6"},
+    "tv-mounting": {"take": "tvwall", "version": "dd01-e0a9778c", "told": "3,4,6"},
 }
 SERVICE_FILM_CARDS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "service_films.json"), encoding="utf-8"))
 FILM_WORD = {"en": "Film", "ru": "Фильм", "uk": "Фільм", "es": "Película"}
