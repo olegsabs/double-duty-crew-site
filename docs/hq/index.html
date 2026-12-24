@@ -34,7 +34,7 @@ h1{font-size:17px;font-weight:600;margin:0}h2{font-size:20px;margin:28px 0 10px;
 .row>:last-child{white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}.row.sum{font-weight:700;border-top-color:var(--ink)}.row small{display:block;color:var(--muted);font-weight:400}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 10px}
 .top{display:flex;justify-content:space-between;gap:14px;align-items:flex-start}.top>:last-child{text-align:right;font-weight:650;font-variant-numeric:tabular-nums;flex:0 0 auto;max-width:42%}
-.top .none{font-weight:400;color:var(--coral)}
+.top .none{font-weight:400;color:var(--coral)}details .top .none{color:var(--muted)}
 .meta{color:var(--muted);font-size:14px;margin:6px 0 0}.late{color:var(--coral);font-weight:600}.pend{background:var(--wait);border-radius:6px;padding:1px 6px;font-size:14px;color:var(--ink)}
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.votes{margin:12px 0 0}
 .note{border-left:3px solid var(--line);padding-left:10px;margin:10px 0 0}
@@ -47,6 +47,9 @@ label{display:block;margin:12px 0 0;font-size:15px;color:var(--muted)}
 input,select,textarea{display:block;width:100%;margin-top:4px;padding:10px 12px;min-height:46px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}textarea{min-height:84px;resize:vertical}
 dialog{border:0;border-radius:18px;padding:18px;width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:var(--sand);color:var(--ink)}dialog::backdrop{background:#14201f99}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.err{color:var(--coral);min-height:24px;margin:10px 0 14px}
+.rows{display:flex;margin:0 0 12px;border-bottom:1px solid var(--line)}.rows button{flex:1 1 auto;border:0;border-radius:0;padding:0 2px;color:var(--muted);font-size:15px;white-space:nowrap;border-bottom:3px solid transparent}.rows [aria-pressed=true]{color:var(--ink);font-weight:700;border-color:var(--teal)}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:0 -16px 14px;padding:2px 16px;scrollbar-width:none}.chips button{flex:none;font-size:15px;color:var(--muted)}.chips [aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:600}
+.fuel{display:flex;align-items:center;gap:8px;margin:10px 0 0;font-size:14px;color:var(--muted)}.fuel svg{width:46px;height:27px;flex:none}.fuel.hot{color:var(--coral);font-weight:650}.fuel.warm{color:#7d5a00;font-weight:600}
 #door{max-width:420px;margin:8vh auto 0}
 </style>
 </head>
@@ -66,9 +69,10 @@ ru: { hq: "Double Duty HQ", oleg: "Олег", vova: "Вова", both: "Оба", 
  load: "Открываю штаб…", net: "Нет связи. Показываю последнее, что загрузилось. Твои нажатия не пропадут.", upd: "Обновлено {t}", stale: "Штаб молчит с {t}. Данные могли устареть.", empty: "Штаб ещё не прислал данные. Загляни через пару минут.", sending: "Отправляю: {n}",
  who: "Кто ты?", pass: "Пароль", enter: "Войти", make: "Придумай пароль, {n}", makep: "Не короче 8 знаков. Его знаешь только ты: восстановить его нельзя, можно только получить новую ссылку.", again: "Ещё раз", save: "Сохранить и войти", short: "Пароль короче 8 знаков", differ: "Пароли не совпали", wrong: "Не подошло. Проверь пароль. Если забыл, попроси новую ссылку.", used: "Пароль уже придуман? Введи его. Если ещё нет, ссылка устарела или не успела дойти: подожди минуту и открой её снова.", knock: "Открыть ссылку снова", wait: "Слишком много попыток. Подожди 15 минут.", offline: "Нет связи. Попробуй ещё раз.", face: "Войти по {f}", faceoff: "Не вышло. Введи пароль, потом включи вход по {f} заново.", faceask: "Входить по {f}?", facehelp: "Один раз подтвердишь, и пароль больше не понадобится. Он останется запасным.", faceon: "Включить {f}", facelater: "Не сейчас", facedone: "Готово, дальше вход по {f}.", faceno: "Этот телефон или браузер так не умеет. Пароль работает как раньше.", facepass: "Чтобы включить {f}, введи пароль ещё раз", facehere: "Вход по Face ID здесь не работает. Открой doubledutycrew.com/hq в Chrome или Safari, там он есть.", bio: "отпечатку или лицу", out: "Выйти", outall: "Выйти на всех телефонах", account: "Твой вход", close: "Закрыть",
  t_tasks: "Задачи", t_dec: "Решения", t_money: "Деньги", t_work: "Claude",
- add: "Новая задача", all: "Все", mine: "Мои", nothing: "Пусто", s_doing: "В работе", s_open: "Ждут", s_done: "Сделано за две недели",
+ add: "Новая задача", all: "Все", mine: "Мои", nothing: "Пусто", s_open: "Сделать", s_doing: "В работе", s_waiting: "Ждём", s_done: "Готово", s_dropped: "Убрано", s_ask: "Ещё нужно?", askh: "Просрочено больше трёх дней. Назначь новый срок или убери. Без ответа за неделю задача уйдёт в «Убрано» сама. Деньги, документы и клиентов штаб сам не убирает.", need: "Новый срок", auto: "убрал штаб: срок прошёл, ответа не было", hold: "Ждём", holdq: "Чего или кого ждём?",
+ topic: "Тема", topicown: "Или своя тема", none: "без темы", topics: { clients: "Клиенты", money: "Деньги", docs: "Документы", reviews: "Отзывы", ads: "Реклама", tools: "Инструмент" }, mins: "Сколько займёт сама работа", mlist: { "": "не знаю", 30: "полчаса", 60: "час", 120: "2 часа", 240: "полдня", 480: "день", 1440: "3 дня" }, left: "осталось {t}", over: "просрочено {t}", d: ["день", "дня", "дней"], h: ["час", "часа", "часов"],
  what: "Что сделать", why: "Зачем", lead: "Кто ведёт", due: "Срок", nodue: "без срока", late: "просрочено, было {d}", till: "до {d}", cost: "Стоимость, $", costh: "Пусто, если цена не известна. 0, если бесплатно.", per: "Как платим", once: "один раз", month: "в месяц", year: "в год", unknown: "цена не известна", free0: "бесплатно",
- start: "Взяли в работу", done: "Готово", reopen: "Вернуть", edit: "Изменить", drop: "Снять", note: "Написать", spend: "Предложить трату", send: "Отправить", pend: "записываю", nowhy: "Зачем: пока не написано",
+ start: "Взяли в работу", done: "Готово", reopen: "Вернуть", edit: "Изменить", drop: "Убрать", note: "Написать", spend: "Предложить трату", send: "Отправить", pend: "записываю", nowhy: "Зачем: пока не написано",
  dadd: "Предложить трату", dhelp: "Трата из общих денег идёт только после «да» от обоих. Новая сумма снова спрашивает обоих.", title: "На что", gives: "Что даёт", risk: "Чем рискуем", yes: "Да", no: "Нет", later: "Отложить", by: "Предложил: {n}", noans: "ещё не ответил", v_yes: "да", v_no: "нет", v_later: "отложить", price: "Изменить сумму", paid: "Я оплатил", withdraw: "Убрать", whyno: "Что не так? Напиши партнёру", whylater: "До чего откладываем?", needprice: "Сначала узнаем цену, потом решаем.", paidh: "Сумма попадёт в учёт бригады как расход, который оплатил ты.", paids: "Сколько заплатил, $",
  g_me: "Ждут твоего ответа", g_other: "Ждут партнёра или цены", g_agreed: "Решили оба, ещё не оплачено", g_later: "Отложено", g_closed: "История", st_declined: "не делаем", st_paid: "оплачено {d}", st_withdrawn: "убрано",
  free: "Свободно в кассе", cash: "Касса бригады", reserve: "Резерв", agreed: "Решили потратить", ahead: "Что впереди", asked: "На решении у вас", intasks: "Цена открытых задач без решения", unk: "Ещё без цены: {n}", since: "С {d}", earned: "Заработали", spent: "Расходы и лиды", profit: "Прибыль", book: "Открыть весь учёт", moneyh: "Числа из учёта бригады, второго учёта нет.",
@@ -78,9 +82,10 @@ uk: { hq: "Double Duty HQ", oleg: "Олег", vova: "Вова", both: "Обид�
  load: "Відкриваю штаб…", net: "Немає зв'язку. Показую останнє, що завантажилося. Твої натискання не зникнуть.", upd: "Оновлено {t}", stale: "Штаб мовчить з {t}. Дані могли застаріти.", empty: "Штаб ще не надіслав дані. Зазирни за кілька хвилин.", sending: "Надсилаю: {n}",
  who: "Хто ти?", pass: "Пароль", enter: "Увійти", make: "Придумай пароль, {n}", makep: "Не коротше 8 знаків. Його знаєш тільки ти: відновити його не можна, можна лише отримати нове посилання.", again: "Ще раз", save: "Зберегти й увійти", short: "Пароль коротший за 8 знаків", differ: "Паролі не збіглися", wrong: "Не підійшло. Перевір пароль. Якщо забув, попроси нове посилання.", used: "Пароль уже придумано? Введи його. Якщо ще ні, посилання застаріло або не встигло дійти: зачекай хвилину і відкрий його знову.", knock: "Відкрити посилання знову", wait: "Забагато спроб. Зачекай 15 хвилин.", offline: "Немає зв'язку. Спробуй ще раз.", face: "Увійти через {f}", faceoff: "Не вийшло. Введи пароль, потім увімкни вхід через {f} знову.", faceask: "Входити через {f}?", facehelp: "Один раз підтвердиш, і пароль більше не знадобиться. Він лишиться запасним.", faceon: "Увімкнути {f}", facelater: "Не зараз", facedone: "Готово, далі вхід через {f}.", faceno: "Цей телефон або браузер так не вміє. Пароль працює як раніше.", facepass: "Щоб увімкнути {f}, введи пароль ще раз", facehere: "Вхід через Face ID тут не працює. Відкрий doubledutycrew.com/hq у Chrome або Safari, там він є.", bio: "відбиток або обличчя", out: "Вийти", outall: "Вийти на всіх телефонах", account: "Твій вхід", close: "Закрити",
  t_tasks: "Задачі", t_dec: "Рішення", t_money: "Гроші", t_work: "Claude",
- add: "Нова задача", all: "Усі", mine: "Мої", nothing: "Порожньо", s_doing: "У роботі", s_open: "Чекають", s_done: "Зроблено за два тижні",
+ add: "Нова задача", all: "Усі", mine: "Мої", nothing: "Порожньо", s_open: "Зробити", s_doing: "У роботі", s_waiting: "Чекаємо", s_done: "Готово", s_dropped: "Прибрано", s_ask: "Ще потрібно?", askh: "Прострочено більше трьох днів. Признач новий термін або прибери. Без відповіді за тиждень задача піде в «Прибрано» сама. Гроші, документи і клієнтів штаб сам не прибирає.", need: "Новий термін", auto: "прибрав штаб: термін минув, відповіді не було", hold: "Чекаємо", holdq: "Чого або кого чекаємо?",
+ topic: "Тема", topicown: "Або своя тема", none: "без теми", topics: { clients: "Клієнти", money: "Гроші", docs: "Документи", reviews: "Відгуки", ads: "Реклама", tools: "Інструмент" }, mins: "Скільки займе сама робота", mlist: { "": "не знаю", 30: "пів години", 60: "година", 120: "2 години", 240: "пів дня", 480: "день", 1440: "3 дні" }, left: "ще {t}", over: "прострочено {t}", d: ["день", "дні", "днів"], h: ["година", "години", "годин"],
  what: "Що зробити", why: "Навіщо", lead: "Хто веде", due: "Термін", nodue: "без терміну", late: "прострочено, було {d}", till: "до {d}", cost: "Вартість, $", costh: "Порожньо, якщо ціна не відома. 0, якщо безкоштовно.", per: "Як платимо", once: "один раз", month: "на місяць", year: "на рік", unknown: "ціна не відома", free0: "безкоштовно",
- start: "Взяли в роботу", done: "Готово", reopen: "Повернути", edit: "Змінити", drop: "Зняти", note: "Написати", spend: "Запропонувати витрату", send: "Надіслати", pend: "записую", nowhy: "Навіщо: поки не написано",
+ start: "Взяли в роботу", done: "Готово", reopen: "Повернути", edit: "Змінити", drop: "Прибрати", note: "Написати", spend: "Запропонувати витрату", send: "Надіслати", pend: "записую", nowhy: "Навіщо: поки не написано",
  dadd: "Запропонувати витрату", dhelp: "Витрата зі спільних грошей іде лише після «так» від обох. Нова сума знову питає обох.", title: "На що", gives: "Що дає", risk: "Чим ризикуємо", yes: "Так", no: "Ні", later: "Відкласти", by: "Запропонував: {n}", noans: "ще не відповів", v_yes: "так", v_no: "ні", v_later: "відкласти", price: "Змінити суму", paid: "Я оплатив", withdraw: "Прибрати", whyno: "Що не так? Напиши партнеру", whylater: "До чого відкладаємо?", needprice: "Спочатку дізнаємося ціну, потім вирішуємо.", paidh: "Сума потрапить в облік бригади як витрата, яку оплатив ти.", paids: "Скільки заплатив, $",
  g_me: "Чекають твоєї відповіді", g_other: "Чекають партнера або ціни", g_agreed: "Вирішили обидва, ще не оплачено", g_later: "Відкладено", g_closed: "Історія", st_declined: "не робимо", st_paid: "оплачено {d}", st_withdrawn: "прибрано",
  free: "Вільно в касі", cash: "Каса бригади", reserve: "Резерв", agreed: "Вирішили витратити", ahead: "Що попереду", asked: "На вашому рішенні", intasks: "Ціна відкритих задач без рішення", unk: "Ще без ціни: {n}", since: "З {d}", earned: "Заробили", spent: "Витрати й ліди", profit: "Прибуток", book: "Відкрити весь облік", moneyh: "Числа з обліку бригади, другого обліку немає.",
@@ -91,7 +96,7 @@ const store = { get(k) { try { return localStorage.getItem("ddc-hq-" + k); } cat
 const invited = location.hash.slice(1).split(".");
 if (location.hash) history.replaceState(null, "", location.pathname);  // the code must not stay in the address
 let lang = store.get("lang") || ((invited[0] || store.get("who")) === "vova" ? "uk" : "ru");
-let who = null, key = null, data = null, box = "", net = false, tab = "tasks", only = "all", queue = [], refused = [];
+let who = null, key = null, data = null, box = "", net = false, tab = "tasks", only = "all", line = "open", about = null, queue = [], refused = [];
 const opened = new Set();
 let entered = 0;  // just signed in: the server may not know the session everywhere for a minute
 const t = (k, v = {}) => T[lang][k].replace(/\{(\w)\}/g, (s, n) => v[n]);
@@ -289,17 +294,17 @@ function view() {
   const d = structuredClone(data), task = (id) => d.tasks.find((x) => x.id === id), des = (id) => d.decisions.find((x) => x.id === id), at = new Date().toISOString();
   for (const { id, body: b } of queue) {
     const x = task(b.id) || des(b.id);
-    if (b.kind === "task.add") d.tasks.push({ id, text: b.text, why: b.why, owner: b.owner, due: b.due, cost: b.cost, period: b.period, state: "open", notes: [], pend: true, fresh: true });
+    if (b.kind === "task.add") d.tasks.push({ id, text: b.text, why: b.why, owner: b.owner, due: b.due, cost: b.cost, period: b.period, topic: b.topic, minutes: b.minutes, deadline: b.due ? ends(b.due) : null, state: "open", notes: [], pend: true, fresh: true });
     else if (b.kind === "dec.add") d.decisions.unshift({ id, title: b.title, gives: b.gives, risk: b.risk, cost: b.cost, period: b.period, by: who, version: 1, created: at, status: "open", votes: b.cost === null ? {} : { [who]: { vote: "yes", at } }, notes: [], pend: true, fresh: true });
     else if (x) {
       x.pend = true;
-      if (b.kind === "task.set") for (const k of ["text", "why", "owner", "due", "cost", "period"]) if (k in b) x[k] = b[k];
-      if (b.kind === "task.state") x.state = b.to;
+      if (b.kind === "task.set") for (const k of ["text", "why", "owner", "due", "cost", "period", "topic", "minutes"]) if (k in b) x[k] = b[k];
+      if (b.kind === "task.set" && "due" in b) { x.asked = null; x.deadline = b.due ? ends(b.due) : null; }
+      if (b.kind === "task.state") { x.state = b.to; x.asked = null; x.auto = false; }
       if (b.kind === "dec.vote") x.votes[who] = { vote: b.vote, at };
       if (b.kind === "note" || b.text && b.kind === "dec.vote") x.notes.push({ who, text: b.text, at });
     }
   }
-  d.tasks = d.tasks.filter((x) => x.state !== "dropped");
   return d;
 }
 
@@ -330,12 +335,18 @@ function ask(title, fields, onok, help = "") {
   d.replaceChildren(form); d.showModal();
 }
 const pay = (x) => [{ key: "cost", label: t("cost"), sum: true, value: x.cost, hint: t("costh") }, { key: "period", label: t("per"), options: ["once", "month", "year"].map((p) => [p, t(p)]), value: x.period }];
+const topicName = (k) => Object.hasOwn(T[lang].topics, k) ? T[lang].topics[k] : k;
 function taskForm(x) {
+  const mins = { ...T[lang].mlist }, known = [...new Set([...Object.keys(T.ru.topics), ...view().tasks.map((y) => y.topic).filter(Boolean)])];
+  if (x && x.minutes && !(x.minutes in mins)) mins[x.minutes] = String(x.minutes) + " min";
   ask(t(x ? "edit" : "add"), [{ key: "text", label: t("what"), need: true, long: true, max: 300, value: x && x.text }, { key: "why", label: t("why"), long: true, max: 500, value: x && x.why },
-    { key: "owner", label: t("lead"), options: ["both", "oleg", "vova"].map((o) => [o, t(o)]), value: x && x.owner }, { key: "due", label: t("due"), date: true, value: x && x.due }, ...pay(x || { cost: null, period: "once" })],
+    { key: "owner", label: t("lead"), options: ["both", "oleg", "vova"].map((o) => [o, t(o)]), value: x && x.owner }, { key: "due", label: t("due"), date: true, value: x && x.due },
+    { key: "minutes", label: t("mins"), options: Object.entries(mins).sort((a, b) => a[0] - b[0]), value: x && x.minutes ? String(x.minutes) : "" },
+    { key: "topic", label: t("topic"), options: [["", t("none")], ...known.map((k) => [k, topicName(k)])], value: x && x.topic }, { key: "own", label: t("topicown"), max: 40 }, ...pay(x || { cost: null, period: "once" })],
     (v) => {
-      if (!x) return act("task.add", v);
-      const diff = {}; for (const k of ["text", "why", "owner", "due"]) if (v[k] !== (x[k] || null)) diff[k] = v[k];  // only what he changed: the partner may be editing too
+      v.topic = v.own || v.topic; delete v.own; v.minutes = v.minutes ? +v.minutes : null;
+      if (!x) { line = "open"; return act("task.add", v); }
+      const diff = {}; for (const k of ["text", "why", "owner", "due", "topic", "minutes"]) if (v[k] !== (x[k] || null)) diff[k] = v[k];  // only what he changed: the partner may be editing too
       if (v.cost !== x.cost || v.period !== x.period) Object.assign(diff, { cost: v.cost, period: v.period });
       if (Object.keys(diff).length) act("task.set", { id: x.id, ...diff });
     });
@@ -350,23 +361,59 @@ const say = (x) => ask(t("note"), [{ key: "text", label: t("note"), long: true, 
 function cost(x) { return el("span", x.cost === null ? "none" : "", price(x)); }
 const pend = (x) => x.pend ? el("span", "pend", t("pend")) : null;
 const notes = (x) => x.notes.map((n) => el("div", "note", el("small", "muted", name(n.who) + ", " + time(n.at)), el("p", "", n.text)));
+// ---- how soon a task burns ------------------------------------------------------------------
+const HOUR = 3600e3, DAY = 24 * HOUR;
+// the end of that day in Miami, for a tap HQ has not answered yet; HQ sends the exact one
+const ends = (d) => { const at = Date.parse(d + "T00:00:00Z") + DAY + 5 * HOUR, h = +new Date(at).toLocaleString("en-US", { timeZone: "America/New_York", hour: "2-digit", hourCycle: "h23" }); return new Date(at - (h % 24) * HOUR).toISOString(); };
+const many = (n, w) => n + " " + (n % 10 === 1 && n % 100 !== 11 ? w[0] : n % 10 > 1 && n % 10 < 5 && (n % 100 < 12 || n % 100 > 14) ? w[1] : w[2]);
+const span = (ms) => ms < 2 * DAY ? many(Math.max(1, Math.round(ms / HOUR)), T[lang].h) : many(Math.floor(ms / DAY), T[lang].d);
+// what is left after the work itself: a day of work is 8 hours, so an hour of it takes three
+const slack = (x) => x.deadline ? Date.parse(x.deadline) - Date.now() - 3 * 60e3 * (x.minutes || 0) : Infinity;
+const heat = (x) => slack(x) <= DAY ? "hot" : slack(x) <= 3 * DAY ? "warm" : "cool";
+function gauge(x) {
+  const h = heat(x), left = Date.parse(x.deadline) - Date.now(), NS = "http://www.w3.org/2000/svg", svg = document.createElementNS(NS, "svg");
+  const put = (d, c, w, o) => { const p = document.createElementNS(NS, "path"); for (const [k, v] of Object.entries({ d, stroke: c, "stroke-width": w, fill: "none", "stroke-linecap": "round", opacity: o })) p.setAttribute(k, v); svg.append(p); };
+  const at = (f, r) => (23 - r * Math.cos(Math.PI * f)).toFixed(2) + " " + (23 - r * Math.sin(Math.PI * f)).toFixed(2), arc = (a, b) => `M${at(a, 19)}A19 19 0 0 1 ${at(b, 19)}`;
+  const s = slack(x) / DAY, f = s <= 0 ? .97 : s <= 1 ? .97 - .23 * s : s <= 3 ? .66 - .14 * (s - 1) : Math.max(.05, .3 - .025 * (s - 3));
+  svg.setAttribute("viewBox", "0 0 46 27"); svg.setAttribute("aria-hidden", "true");
+  put(arc(.02, .3), "#3f7d4e", 5, h === "cool" ? 1 : .3); put(arc(.38, .62), "#c08a12", 5, h === "warm" ? 1 : .3); put(arc(.7, .98), "#b54731", 5, h === "hot" ? 1 : .3); put(`M23 23L${at(f, 13)}`, "#14201f", 2.5, 1);
+  return el("div", "fuel " + h, svg, el("span", "", t(left < 0 ? "over" : "left", { t: span(Math.abs(left)) }) + ", " + t("till", { d: day(x.due) })));
+}
 function taskCard(x) {
-  const late = x.state !== "done" && x.due && x.due < data.today;
+  const live = !["done", "dropped"].includes(x.state), timed = live && x.deadline && x.state !== "waiting" && !x.asked, late = live && x.due && x.due < data.today;
+  const when = timed ? "" : x.state === "dropped" && x.auto ? t("auto") : !live ? day(x.done) : !x.due ? t("nodue") : late && x.state !== "waiting" ? t("late", { d: day(x.due) }) : t("till", { d: day(x.due) });
   const box = el("details", "card", el("summary", "", el("div", "top", el("h3", "", x.text), cost(x)),
-    el("p", "meta", t(x.owner) + ", ", el("span", late ? "late" : "", !x.due ? t("nodue") : late ? t("late", { d: day(x.due) }) : t("till", { d: day(x.due) })), x.notes.length ? ", 💬 " + x.notes.length : "", x.pend ? " " : "", pend(x))));
-  const acts = x.fresh ? null : x.state === "done" ? el("div", "acts", btn(t("reopen"), () => act("task.state", { id: x.id, to: "open" }))) : el("div", "acts",
-    btn(t("done"), () => act("task.state", { id: x.id, to: "done" }), "main"), x.state === "open" ? btn(t("start"), () => act("task.state", { id: x.id, to: "doing" })) : null,
-    btn(t("edit"), () => taskForm(x)), btn(t("note"), () => say(x)), btn(t("spend"), () => decForm(x)), btn(t("drop"), () => act("task.state", { id: x.id, to: "dropped" }), "quiet"));
+    el("p", "meta", [t(x.owner), x.topic ? topicName(x.topic) : "", when, x.notes.length ? "💬 " + x.notes.length : ""].filter(Boolean).join(", "), x.pend ? " " : "", pend(x)), timed ? gauge(x) : null));
+  const to = (s) => () => act("task.state", { id: x.id, to: s });
+  const wait = () => ask(t("hold"), [{ key: "text", label: t("holdq"), long: true, max: 1000 }], (v) => { if (v.text) act("note", { id: x.id, text: v.text }); act("task.state", { id: x.id, to: "waiting" }); });
+  const ask1 = x.asked && live ? el("div", "acts", btn(t("need"), () => ask(t("need"), [{ key: "due", label: t("due"), date: true, need: true }], (v) => act("task.set", { id: x.id, due: v.due })), "main"), btn(t("done"), to("done")), btn(t("drop"), to("dropped"))) : null;
+  const acts = x.fresh ? null : !live ? el("div", "acts", btn(t("reopen"), to("open"))) : el("div", "acts",
+    ask1 ? null : btn(t("done"), to("done"), "main"), x.state !== "doing" ? btn(t("start"), to("doing")) : null, x.state !== "waiting" ? btn(t("hold"), wait) : null, x.state !== "open" ? btn(t("s_open"), to("open")) : null,
+    btn(t("edit"), () => taskForm(x)), btn(t("note"), () => say(x)), btn(t("spend"), () => decForm(x)), ask1 ? null : btn(t("drop"), to("dropped"), "quiet"));
+  if (ask1) { ask1.onclick = (e) => e.preventDefault(); box.firstChild.append(ask1); }  // a tap here does not unfold the card
   box.append(el("div", "more", x.why ? el("p", "", x.why) : el("p", "muted", t("nowhy")), notes(x), acts));
   box.open = opened.has(x.id); box.addEventListener("toggle", () => box.open ? opened.add(x.id) : opened.delete(x.id));
   return box;
 }
+const press = (label, on, pick, cls = "") => { const b = btn(label, pick, cls); b.setAttribute("aria-pressed", on); return b; };
+// a topic is a filter while it is needed: the three main ones from one live task, others from two
+function filters(list) {
+  const n = {}; for (const x of list) if (x.topic && !["done", "dropped"].includes(x.state)) n[x.topic] = (n[x.topic] || 0) + 1;
+  const main = ["clients", "money", "docs"];
+  return [...main.filter((k) => n[k]), ...Object.keys(n).filter((k) => !main.includes(k) && n[k] > 1).sort((a, b) => n[b] - n[a])];
+}
 function tasksPage(d, page) {
-  const seg = el("span", "seg", ["all", "mine"].map((k) => { const b = btn(t(k), () => { only = k; draw(); }, "quiet"); b.setAttribute("aria-pressed", only === k); return b; }));
-  page.append(el("div", "bar", btn("+ " + t("add"), () => taskForm(), "main"), seg));
-  const list = d.tasks.filter((x) => only === "all" || x.owner === who || x.owner === "both");
-  for (const s of ["doing", "open", "done"]) { const some = list.filter((x) => x.state === s); if (some.length) page.append(el("h2", "", t("s_" + s) + " (" + some.length + ")"), ...some.map(taskCard)); }
-  if (!list.length) page.append(el("p", "muted", t("nothing")));
+  page.append(el("div", "bar", btn("+ " + t("add"), () => taskForm(), "main"), el("span", "seg", ["all", "mine"].map((k) => press(t(k), only === k, () => { only = k; draw(); }, "quiet")))));
+  const own = d.tasks.filter((x) => only === "all" || x.owner === who || x.owner === "both"), topics = filters(own);
+  if (!topics.includes(about)) about = null;
+  if (topics.length) page.append(el("div", "chips", topics.map((k) => press(topicName(k), about === k, () => { about = about === k ? null : k; draw(); }))));
+  const list = own.filter((x) => !about || x.topic === about), of = (s) => list.filter((x) => x.state === s);
+  page.append(el("div", "rows", ["open", "doing", "waiting", "done"].map((s) => press(t("s_" + s) + (s !== "done" && of(s).length ? " " + of(s).length : ""), line === s, () => { line = s; draw(); }))));
+  const some = of(line).sort((a, b) => line === "done" ? (b.done || "").localeCompare(a.done || "") : slack(a) - slack(b)), asked = some.filter((x) => x.asked && line !== "waiting"), rest = some.filter((x) => !asked.includes(x)), gone = line === "done" ? of("dropped") : [];
+  page.append(...rest.map(taskCard));
+  if (asked.length) page.append(el("h2", "", t("s_ask") + " " + asked.length), el("p", "muted small", t("askh")), ...asked.map(taskCard));
+  if (gone.length) page.append(el("h2", "", t("s_dropped")), ...gone.map(taskCard));
+  if (!some.length && !gone.length) page.append(el("p", "muted", t("nothing")));
 }
 function decCard(x) {
   const other = who === "oleg" ? "vova" : "oleg", live = ["open", "later", "declined", "agreed"].includes(x.status), v = (w) => x.votes[w] ? t("v_" + x.votes[w].vote) + ", " + time(x.votes[w].at) : t("noans");
