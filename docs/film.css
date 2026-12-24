@@ -289,3 +289,11 @@ html.film-on { scroll-behavior: auto; }      /* a smooth jump across the track w
 @media (max-height: 580px) { .v2-film-cta { padding: 8px 18px; font-size: 14px; } }
 /* a service page's bottom bar steps aside while its film fills the window (the class is set beside the film, in build.py) */
 html.film-on.film-in .sticky { transform: translateY(110%); visibility: hidden; }
+/* service pages: the way past the film stays in sight, in the free corner above the picture. As a plain list (no film) there
+   is nothing to skip, so it is back to the keyboard's link there. Quieter than the film's own button on purpose */
+.film-on .v2-film-skip-shown { left: auto; right: max(12px, env(safe-area-inset-right)); top: max(4px, env(safe-area-inset-top)); display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px;
+  background: rgba(var(--film-scrim), .72); color: var(--film-ink); border: 1px solid var(--film-line); font-size: 15px; font-weight: 500; line-height: 1.2; white-space: nowrap; }
+@media (min-aspect-ratio: 5/4) and (min-width: 1000px) { .film-on .v2-film-skip-shown { top: 20px; right: 28px; } }
+.film-on .v2-film-skip-shown:hover { background: var(--film-ink); color: var(--film-bg); }
+.film-on .v2-film-skip-shown:focus-visible { outline: 2px solid var(--film-brass); outline-offset: 2px; }
+html:not(.film-on) .v2-film-skip-shown:not(:focus) { width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
