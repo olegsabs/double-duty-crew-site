@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" id="top" data-packed-three>
+<html lang="en" id="top">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -25,8 +25,10 @@
 <meta name="theme-color" content="#f6f2ea">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/v2.css?v=497bf5a0">
-<link rel="stylesheet" href="/film.css?v=24e6deae">
+<link rel="preload" href="/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/fraunces-500-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/v2.css?v=2891eab9">
+<link rel="stylesheet" href="/film.css?v=c0b6cee1">
 <script>(function(h){var c=navigator.connection||{},t="deviceMemory" in navigator;var s=c.saveData||/2g$/.test(c.effectiveType||"")||(t&&(navigator.deviceMemory<=2||navigator.hardwareConcurrency<=2));h.classList.add(matchMedia("(prefers-reduced-motion: reduce)").matches?"film-calm":s?"film-ask":"film-on")})(document.documentElement)</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-NLW1N5JJJ5"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-NLW1N5JJJ5');gtag('config','AW-18647650214');</script>
@@ -115,9 +117,10 @@
   </div>
 </section>
 <script>(function(){var t=document.getElementById("film"),h=document.documentElement,done=false;if(!t)return;
-function go(){if(done)return;done=true;var s=document.createElement("script");s.src="/film.js?v=24e6deae";s.onload=function(){window.ddcHomeFilm=ddcFilm.mount(t)};s.onerror=function(){h.classList.remove("film-on")};document.head.appendChild(s)}
-if(h.classList.contains("film-on")){if("IntersectionObserver" in window)new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();go()}},{rootMargin:"150% 0px"}).observe(t);else go()}
-var a=t.querySelector(".v2-film-ask");if(a)a.addEventListener("click",function(){h.classList.remove("film-ask","film-calm");h.classList.add("film-on");go();t.scrollIntoView()})})()</script>
+function go(){if(done)return;done=true;var s=document.createElement("script");s.src="/film.js?v=c0b6cee1";s.onload=function(){window.ddcHomeFilm=ddcFilm.mount(t)};s.onerror=function(){h.classList.remove("film-on")};document.head.appendChild(s)}
+function near(){h.classList.add("film-font");if(h.classList.contains("film-on"))go()}
+if("IntersectionObserver" in window)new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();near()}},{rootMargin:"150% 0px"}).observe(t);else near()
+var a=t.querySelector(".v2-film-ask");if(a)a.addEventListener("click",function(){h.classList.remove("film-ask","film-calm");h.classList.add("film-on","film-font");go();t.scrollIntoView()})})()</script>
 <section id="brands" aria-labelledby="v2-brands-title"><div class="v2-wrap v2-brands">
   <div class="v2-brands-copy"><p data-i18n="brands.kicker" class="v2-eyebrow">Any box, any store</p><h2 id="v2-brands-title" data-i18n="brands.title">From IKEA to Crate &amp; Barrel</h2><p data-i18n="brands.lead" class="v2-brands-lead">We assemble what you ordered: flat pack or designer piece, with the manual or without. The price depends on the item, not on the label.</p></div>
   <div class="v2-brands-list">
@@ -450,7 +453,7 @@ var a=t.querySelector(".v2-film-ask");if(a)a.addEventListener("click",function()
 {
   const boot=document.createElement('script');
   if(location.protocol!=='file:')boot.type='module';
-  boot.fetchPriority='low';boot.src='/v2.js?v=497bf5a0';
+  boot.fetchPriority='low';boot.src='/v2.js?v=2891eab9';
   document.body.append(boot);
 }
 </script>
