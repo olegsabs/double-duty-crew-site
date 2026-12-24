@@ -51,7 +51,7 @@ SITE = {
     # The coast board, section "Where we work" on the home page. "on": False builds a plain list of the cities instead (the rollback).
     # "version" names the package of scroll frames on the ddc-shore Worker, e.g. "shore-1a2b3c4d" (never in docs/); empty means
     # there is none: the board stands still on its last picture and takes no scroll of its own.
-    "coast": {"on": True, "version": "shore-4cebbafd", "shapes": ("tall",)},
+    "coast": {"on": True, "version": "shore-219faa3d"},
     "turnstile_sitekey": "0x4AAAAAAG5aL__Bjr9G7gDF",   # public site key; empty keeps the form on the text-message path
     "ga4_id": "G-NLW1N5JJJ5",  # e.g. "G-XXXXXXXXXX"
     "meta_pixel_id": "1816630559408556",  # Meta Pixel id; the Worker sends the same Lead server-side (worker/README.md)
