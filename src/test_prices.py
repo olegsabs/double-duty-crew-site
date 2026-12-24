@@ -1,0 +1,65 @@
+"""python3 src/test_prices.py: a changed price reaches every page, in all four languages.
+
+Builds the site twice in temporary folders: once as it is, once with every price of the book moved.
+A dollar amount of ours that stays on a page after the move is typed by hand somewhere."""
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+from prices import P  # noqa: E402
+
+MOVE = 7000
+BUILD = f"""
+import sys; sys.path.insert(0, {HERE!r})
+import prices
+prices.P.update({{k: v + {MOVE} for k, v in prices.P.items()}})
+import builtins; real = builtins.open
+class Drawn:  # the share image is redrawn by og/draw.py, not by the build
+    def read(self): return prices.fill("$[W1]")
+builtins.open = lambda f, *a, **k: Drawn() if str(f).endswith("drawn.txt") else real(f, *a, **k)
+import build; build.main(sys.argv[1])
+"""
+USD = re.compile(r"\$\s?(\d[\d,]*)(?!\w)")
+# Pages that show other money: the friend's gift, a card payment, the partners' own pages, legal texts.
+SKIP = ("gift", "pay", "money", "hq", "j", "privacy", "terms", "check")
+OK = {2500, 500, 1500, 4000, 10000, 0, 1}
+
+
+def amounts(root):
+    out = {}
+    for folder, _, files in os.walk(root):
+        rel = os.path.relpath(folder, root)
+        if rel.split(os.sep)[0] in SKIP:
+            continue
+        for f in files:
+            if f.endswith((".html", ".txt")) or f == "v2.js":
+                text = open(os.path.join(folder, f), encoding="utf-8").read()
+                assert "$[" not in text and "%5BW" not in text, (rel, f, "a price code was left on the page")
+                out[os.path.join(rel, f)] = [int(x.replace(",", "") or 0) for x in USD.findall(text)]
+    return out
+
+
+def main():
+    with tempfile.TemporaryDirectory() as a, tempfile.TemporaryDirectory() as b:
+        subprocess.run([sys.executable, os.path.join(HERE, "build.py"), a], check=True, stdout=subprocess.DEVNULL)
+        subprocess.run([sys.executable, "-c", BUILD, b], check=True, stdout=subprocess.DEVNULL)
+        now, moved = amounts(a), amounts(b)
+    assert now.keys() == moved.keys()
+    ours = set(P.values())
+    stuck = {f: sorted({n for n in ns if n < 5000 and n not in OK}) for f, ns in moved.items()}
+    stuck = {f: ns for f, ns in stuck.items() if ns}
+    assert not stuck, stuck
+    seen = sum(n in ours for ns in now.values() for n in ns)
+    for home in ("index.html", "ru/index.html", "uk/index.html", "es/index.html"):
+        assert P["W1"] in now[os.path.normpath(home) if "/" in home else os.path.join(".", home)], home
+    assert seen > 2000, seen
+    print(json.dumps({"pages": len(now), "price mentions that follow the book": seen}))
+
+
+if __name__ == "__main__":
+    main()

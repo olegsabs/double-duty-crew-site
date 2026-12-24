@@ -107,7 +107,7 @@ const locales = {
     "Збирання меблів",
     "Armado de muebles"
   ],
-  "from69": [
+  "fromLow": [
     "от $69",
     "від $69",
     "desde $69"
@@ -192,7 +192,7 @@ const locales = {
     "Підготуємо квартиру до сезону або закриємо після вашого від’їзду. Надішлемо фотозвіт.",
     "Preparamos tu apartamento para la temporada o lo cerramos al irte. Recibirás un informe con fotos."
   ],
-  "services.from295": [
+  "services.fromH3": [
     "от $295",
     "від $295",
     "desde $295"
