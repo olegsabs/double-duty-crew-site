@@ -337,6 +337,11 @@ const locales = {
     "Надішліть фото кімнат і коробок. Ми підтвердимо, що встигнемо за день, до бронювання. Короткий зрозумілий список рахуємо за цінами за кожну роботу, якщо так дешевше.",
     "Envíe fotos de los cuartos y las cajas. Confirmamos qué cabe en el día antes de reservar. Una lista corta y clara se cobra por tarea cuando sale más barato."
   ],
+  "setup.more": [
+    "Как проходит этот день",
+    "Як проходить цей день",
+    "Cómo es ese día"
+  ],
   "kits.nursery": [
     "Детская: сборка",
     "Дитяча: збирання",
