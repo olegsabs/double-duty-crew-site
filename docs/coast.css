@@ -122,7 +122,7 @@
 /* A low window with two columns of cities, such as a phone held sideways: the footnote goes into the free room under the shorter
    column. Below the list it would run out of the section, onto the light one that follows. */
 @media (min-width: 840px) and (max-width: 1199px) and (max-height: 719px) {
-  .v2-coast-panel, .v2-coast[data-picked] .v2-coast-panel { display: grid; grid-template-columns: repeat(2, auto); justify-content: space-between; align-content: safe center; gap: 10px 14px; }
+  .v2-coast-panel, .v2-coast[data-picked] .v2-coast-panel { display: grid; grid-template-columns: repeat(2, auto); justify-content: space-between; align-content: safe center; gap: 4px 14px; padding-top: 2px; }
   .v2-coast-list { display: contents; }
   .v2-coast-foot { grid-area: 2 / 2; align-self: end; width: 0; min-width: 100%; margin: 0; }
   .v2-coast-note { align-items: baseline; margin-bottom: 4px; }
