@@ -24,7 +24,7 @@
    "Dos profesionales.",
    "Una llamada."
   ],
-  "from_line": "Precio fijo antes de empezar · visita mínima $129 · reporte con fotos después de cada trabajo",
+  "from_line": "Precio fijo antes de empezar · visita mínima $[MIN] · reporte con fotos después de cada trabajo",
   "slogan": [
    "Armado.",
    "Montado.",
@@ -105,7 +105,7 @@
   "faq": [
    [
     "¿Cuánto cuesta un handyman en Hallandale Beach?",
-    "Cada tarea tiene precio fijo y la visita mínima es de $129. El montaje de un TV de hasta 65 pulgadas cuesta $199, una base de cama hasta queen $149 y el primer arreglo pequeño $79. Tres o más tareas distintas en una visita: 10% de descuento, hasta $60."
+    "Cada tarea tiene precio fijo y la visita mínima es de $[MIN]. El montaje de un TV de hasta 65 pulgadas cuesta $[W1], una base de cama hasta queen $[A1] y el primer arreglo pequeño $[R1]. Tres o más tareas distintas en una visita: 10% de descuento, hasta $[CAP]."
    ],
    [
     "¿Hablan español?",
@@ -163,7 +163,7 @@
   "furniture-assembly": {
    "name": "Armado de muebles",
    "short": "IKEA, Wayfair, Amazon: camas, clósets, escritorios, cunas, muebles de patio.",
-   "answer": "El armado de muebles en {CITY} y alrededores tiene precio fijo por pieza: base de cama hasta queen $149 (king $239), cómoda desde $169, escritorio, mesa o mueble de TV $129, mesa de noche $69, clóset IKEA PAX $169 por sección. Tres o cuatro piezas en una visita: 5% de descuento en el armado; cinco o más: 10%. La visita mínima con muebles es de $149 y le damos el total antes de ir.",
+   "answer": "El armado de muebles en {CITY} y alrededores tiene precio fijo por pieza: base de cama hasta queen $[A1] (king $[A1k]), cómoda desde $[A3], escritorio, mesa o mueble de TV $[A5], mesa de noche $[A3n], clóset IKEA PAX $[A4] por sección. Tres o cuatro piezas en una visita: 5% de descuento en el armado; cinco o más: 10%. La visita mínima con muebles es de $[MINF] y le damos el total antes de ir.",
    "do": [
     "Muebles para armar de IKEA, Wayfair, Amazon, West Elm y similares",
     "Camas, clósets, cómodas, escritorios, libreros, cunas",
@@ -185,7 +185,7 @@
   "tv-mounting": {
    "name": "Montaje de TV y pared",
    "short": "TVs, repisas, espejos, cuadros, barras de cortina y persianas, en drywall o concreto.",
-   "answer": "El montaje de TV en {CITY} empieza en $199 por un TV de hasta 65 pulgadas en su soporte. En paredes de concreto, bloque o montantes metálicos, como en la mayoría de los condominios del sur de Florida, se suman $50.",
+   "answer": "El montaje de TV en {CITY} empieza en $[W1] por un TV de hasta 65 pulgadas en su soporte. En paredes de concreto, bloque o montantes metálicos, como en la mayoría de los condominios del sur de Florida, se suman $[W1a].",
    "do": [
     "TVs de hasta 85 pulgadas, soportes fijos, inclinables o articulados",
     "Paredes de concreto, bloque y drywall",
@@ -210,7 +210,7 @@
   "heavy-lifting": {
    "name": "Levantar y reacomodar objetos pesados",
    "short": "Dos pares de manos fuertes: reacomodar cuartos, llevar al depósito del edificio, entrar un sofá nuevo.",
-   "answer": "Un equipo de dos personas para objetos pesados cuesta $300 hasta 2 horas, $450 hasta 3 y $600 hasta 4. Llevamos y reacomodamos dentro de su casa y su edificio; no cargamos camiones ni transportamos objetos.",
+   "answer": "Un equipo de dos personas para objetos pesados cuesta $[L1] hasta 2 horas, $[L1h3] hasta 3 y $[L1h4] hasta 4. Llevamos y reacomodamos dentro de su casa y su edificio; no cargamos camiones ni transportamos objetos.",
    "do": [
     "Reacomodar muebles dentro de su casa o condominio",
     "Llevar y traer cosas del depósito de su edificio",
@@ -236,7 +236,7 @@
   "small-repairs": {
    "name": "Reparaciones menores",
    "short": "Parches de drywall, sellador nuevo, puertas que se traban, bisagras, burletes, herrajes.",
-   "answer": "Las reparaciones menores tienen precio fijo: el primer arreglo pequeño $79 y cada adicional $39; un parche de drywall o resellar una tina $149. La visita mínima es de $129. Envíe una foto de la lista y le damos un total antes de ir.",
+   "answer": "Las reparaciones menores tienen precio fijo: el primer arreglo pequeño $[R1] y cada adicional $[R1x]; un parche de drywall o resellar una tina $[R3]. La visita mínima es de $[MIN]. Envíe una foto de la lista y le damos un total antes de ir.",
    "do": [
     "Huecos y golpes en drywall parchados y lijados",
     "Sellador nuevo en bañera, ducha y cocina",
@@ -263,7 +263,7 @@
   "home-setup": {
    "name": "Apertura, cierre de temporada y preparación para tormentas",
    "short": "Su unidad lista antes de que aterrice, bien cerrada cuando se va y preparada para tormentas. Reporte con fotos cada vez.",
-   "answer": "Abrir o cerrar su unidad empieza en $295 por 1.5 horas de los dos: armado, colgar cosas, cambio del filtro del aire acondicionado y de las baterías de los detectores de humo, y un reporte con fotos para usted o su administrador.",
+   "answer": "Abrir o cerrar su unidad empieza en $[H3] por 1.5 horas de los dos: armado, colgar cosas, cambio del filtro del aire acondicionado y de las baterías de los detectores de humo, y un reporte con fotos para usted o su administrador.",
    "do": [
     "Desempacar y armar muebles",
     "Colgar TVs, cuadros, espejos y cortinas",
@@ -282,7 +282,7 @@
     ],
     [
      "¿Es precio fijo?",
-     "$295 cubre 1.5 horas de los dos. El tiempo extra se cobra por hora y le avisamos antes de pasarnos."
+     "$[H3] cubre 1.5 horas de los dos. El tiempo extra se cobra por hora y le avisamos antes de pasarnos."
     ]
    ]
   }

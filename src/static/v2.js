@@ -93,9 +93,9 @@ const locales = {
     "Enviar foto"
   ],
   "min": [
-    "Минимум за выезд $129, с мебелью $149",
-    "Мінімум за виїзд $129, з меблями $149",
-    "Mínimo por visita $129, con muebles $149"
+    "Минимум за выезд $[MIN], с мебелью $[MINF]",
+    "Мінімум за виїзд $[MIN], з меблями $[MINF]",
+    "Mínimo por visita $[MIN], con muebles $[MINF]"
   ],
   "hero.tv": [
     "ТВ на стене",
@@ -107,10 +107,10 @@ const locales = {
     "Збирання меблів",
     "Armado de muebles"
   ],
-  "from69": [
-    "от $69",
-    "від $69",
-    "desde $69"
+  "fromLow": [
+    "от $[A3n]",
+    "від $[A3n]",
+    "desde $[A3n]"
   ],
   "hero.alt": [
     "Квартира у океана с телевизором на стене и тумбой из ореха.",
@@ -158,9 +158,9 @@ const locales = {
     "Montaje de TV"
   ],
   "services.tvInfo": [
-    "До 65″ на ваш кронштейн, на деревянный каркас. Спрячем провода в настенный короб за $59.",
-    "До 65″ на ваш кронштейн, на дерев’яний каркас. Сховаємо дроти в настінний короб за $59.",
-    "Hasta 65″ con tu soporte sobre montantes de madera. Una canaleta de superficie oculta los cables por $59."
+    "До 65″ на ваш кронштейн, на деревянный каркас. Спрячем провода в настенный короб за $[W1d].",
+    "До 65″ на ваш кронштейн, на дерев’яний каркас. Сховаємо дроти в настінний короб за $[W1d].",
+    "Hasta 65″ con tu soporte sobre montantes de madera. Una canaleta de superficie oculta los cables por $[W1d]."
   ],
   "services.lift": [
     "Перенос тяжестей",
@@ -178,9 +178,9 @@ const locales = {
     "Reparaciones menores"
   ],
   "services.fixInfo": [
-    "Заедает дверь, разболталась петля или шатается полка? Первая мелкая работа стоит $79, каждая следующая $39.",
-    "Заїдають двері, розхиталася петля чи полиця? Перша дрібна робота коштує $79, кожна наступна $39.",
-    "Una puerta atascada, una bisagra floja o un estante inestable. El primer arreglo cuesta $79 y cada uno adicional $39."
+    "Заедает дверь, разболталась петля или шатается полка? Первая мелкая работа стоит $[R1], каждая следующая $[R1x].",
+    "Заїдають двері, розхиталася петля чи полиця? Перша дрібна робота коштує $[R1], кожна наступна $[R1x].",
+    "Una puerta atascada, una bisagra floja o un estante inestable. El primer arreglo cuesta $[R1] y cada uno adicional $[R1x]."
   ],
   "services.home": [
     "Подготовка к приезду и отъезду",
@@ -192,10 +192,10 @@ const locales = {
     "Підготуємо квартиру до сезону або закриємо після вашого від’їзду. Надішлемо фотозвіт.",
     "Preparamos tu apartamento para la temporada o lo cerramos al irte. Recibirás un informe con fotos."
   ],
-  "services.from295": [
-    "от $295",
-    "від $295",
-    "desde $295"
+  "services.fromH3": [
+    "от $[H3]",
+    "від $[H3]",
+    "desde $[H3]"
   ],
   "services.pick": [
     "В план",
@@ -448,9 +448,9 @@ const locales = {
     "TV de hasta 65″ con tu soporte"
   ],
   "plan.second": [
-    "Второй такой же ТВ · скидка $20",
-    "Другий такий самий ТВ · знижка $20",
-    "Segundo TV igual · $20 menos"
+    "Второй такой же ТВ · скидка $[W1g]",
+    "Другий такий самий ТВ · знижка $[W1g]",
+    "Segundo TV igual · $[W1g] menos"
   ],
   "plan.first": [
     "Первая мелкая работа",
@@ -468,9 +468,9 @@ const locales = {
     "Dos personas, hasta 2 horas"
   ],
   "plan.home": [
-    "Подготовка к сезону или отъезду, от $295",
-    "Підготовка до сезону або від’їзду, від $295",
-    "Apertura o cierre de temporada, desde $295"
+    "Подготовка к сезону или отъезду, от $[H3]",
+    "Підготовка до сезону або від’їзду, від $[H3]",
+    "Apertura o cierre de temporada, desde $[H3]"
   ],
   "plan.less": [
     "Убрать одну",
@@ -543,9 +543,9 @@ const locales = {
     "Editar servicios en el plan ↑"
   ],
   "kits.surcharge": [
-    "В плане учтём доплату $50 за тип стены.",
-    "У плані врахуємо доплату $50 за тип стіни.",
-    "Tu tipo de pared añade $50 al plan."
+    "В плане учтём доплату $[W1a] за тип стены.",
+    "У плані врахуємо доплату $[W1a] за тип стіни.",
+    "Tu tipo de pared añade $[W1a] al plan."
   ],
   "hi": [
     "Здравствуйте, Double Duty Crew!",
@@ -793,9 +793,9 @@ const locales = {
     "Anclaje de expansión"
   ],
   "how.extra": [
-    "На бетоне или металлическом каркасе монтаж стоит на $50 больше за каждый ТВ.",
-    "На бетоні або металевому каркасі монтаж коштує на $50 більше за кожен ТВ.",
-    "El hormigón y los montantes metálicos suman $50 por TV."
+    "На бетоне или металлическом каркасе монтаж стоит на $[W1a] больше за каждый ТВ.",
+    "На бетоні або металевому каркасі монтаж коштує на $[W1a] більше за кожен ТВ.",
+    "El hormigón y los montantes metálicos suman $[W1a] por TV."
   ],
   "coast.region": [
     "Юго-восток Флориды",
