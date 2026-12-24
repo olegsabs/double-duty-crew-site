@@ -339,7 +339,7 @@
 (function () {
   var bar = document.querySelector('[data-sticky]');
   if (!bar || !('IntersectionObserver' in window)) { if (bar) bar.classList.add('on'); return; }
-  var seen = {}, marks = [].slice.call(document.querySelectorAll('.hero .cta, #calc .calc, #quote, .foot'));
+  var seen = {}, marks = [].slice.call(document.querySelectorAll('.hero .cta, #film, #calc .calc, #quote, .foot'));
   var passedHero = false;
   function paint() {
     var busy = marks.some(function (m, i) { return seen[i]; });
