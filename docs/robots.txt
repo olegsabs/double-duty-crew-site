@@ -9,6 +9,7 @@ Disallow: /money/
 Disallow: /hq/
 Disallow: /lens/
 Disallow: /gift/
+Disallow: /demo/
 
 User-agent: GPTBot
 Allow: /
