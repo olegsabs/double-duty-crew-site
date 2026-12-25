@@ -31,3 +31,15 @@ A page of its own: 5, 10 or 15 of the visitor's photos printed, framed and hung 
 - `"on": true`: the page moves to `/lp/memory-wall/` with the ad tags and the live form.
 
 Before `"on": true`: the LLC and its bank account, the accountant's answer on sales tax and the registration for it, one test order from the printer, a private upload link for client photos with deletion after 30 days, Oleg's yes to the prices. After it: one test request from the live page, then the ads go to review, then Oleg's yes to the date and the cap.
+
+## Seasons (`src/seasons.py`, `src/seasons.json`)
+
+The memory wall with a scene and a line that follow the calendar in Florida, stories about kinds of photos, and a photo hunt.
+For now this is a closed, unlisted sample at `/demo/wall-seasons-r7k2vq9tx4/`. The memory wall page itself does not change.
+
+- `"on": false` in `seasons.json`: no calendar, the page always shows the neutral `base` scene.
+- `"orders_on": true`: shows the "order by" dates (`lead_days` before the holiday). Turn on only when sales start and the lead time is proven.
+- The first season whose dates match wins; no match shows `base`. Dates are the visitor's New York date, no rebuild needed.
+- Look at any season: `?season=<id>` or `?season=base`.
+- Pictures: `src/static/seasons/`, free Pexels photos, ids in `photos`. The page says they are stock. Never call these people our clients.
+- Check the calendar: `node src/test_seasons.js`.
