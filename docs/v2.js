@@ -427,6 +427,86 @@ const locales = {
     "від",
     "desde"
   ],
+  "task.twin": [
+    "Детская или подростковая кровать",
+    "Дитяче або підліткове ліжко",
+    "Cama infantil o juvenil"
+  ],
+  "task.desk": [
+    "Письменный или обычный стол",
+    "Письмовий або звичайний стіл",
+    "Escritorio o mesa"
+  ],
+  "kind.twin0": [
+    "Обычная",
+    "Звичайне",
+    "Normal"
+  ],
+  "kind.twin1": [
+    "С ящиками, двухъярусная",
+    "З шухлядами, двоярусне",
+    "Con cajones o litera"
+  ],
+  "style.bed": [
+    "Для двоих",
+    "Для двох",
+    "Para dos"
+  ],
+  "style.beauty": [
+    "Туалетный столик",
+    "Туалетний столик",
+    "Con tocador"
+  ],
+  "style.teen": [
+    "Подросток",
+    "Підліток",
+    "Juvenil"
+  ],
+  "tag.art": [
+    "Картина",
+    "Картина",
+    "Cuadro"
+  ],
+  "tag.curtain": [
+    "Шторы",
+    "Штори",
+    "Cortinas"
+  ],
+  "tag.mirror": [
+    "Зеркало",
+    "Дзеркало",
+    "Espejo"
+  ],
+  "tag.vanity": [
+    "Туалетный столик",
+    "Туалетний столик",
+    "Tocador"
+  ],
+  "tag.desk": [
+    "Стол",
+    "Стіл",
+    "Escritorio"
+  ],
+  "tag.shelf": [
+    "Стеллаж",
+    "Стелаж",
+    "Estantería"
+  ],
+  "task.side": [
+    "Маленький приставной столик",
+    "Маленький приставний столик",
+    "Mesita auxiliar"
+  ],
+  "tag.table": [
+    "Столик",
+    "Столик",
+    "Mesita"
+  ],
+  "tag.hooks": [
+    "Крючки",
+    "Гачки",
+    "Ganchos"
+  ],
   "kind.bed0": [
     "До Queen",
     "До Queen",
@@ -1253,7 +1333,7 @@ const notes = form.elements.details;
 const groups = all('[data-group]',builder);
 const usd = n=>'$'+n;
 // Furniture volume discount: 3-4 pieces 5% off the assembly lines, 5 or more 10%, rounded to a dollar.
-const PIECES = ['bed','night','dresser','console','shelf','vanity','crib'];
+const PIECES = ['bed','twin','night','side','dresser','desk','console','shelf','vanity','crib'];
 // Assembly is priced by the model, so its prices read "from" until the box label is seen.
 // What changes the price most is one tap under the line: the size of the bed, the drawers of the dresser.
 let kinds = {};
@@ -1288,15 +1368,21 @@ const tagsOf = key => tags.filter(t=>t.dataset.task===key);
 // The count each picture was last drawn for. A room fills by itself only when a count grows elsewhere,
 // so a thing taken out of the picture stays out while more of the same are in the plan.
 let drawn = {};
+// Two rooms have a TV: the second one is its own line, with its own discount.
+const countOf = key => selected(fields[key])+(key==='tv' ? selected(fields.second) : 0);
+function setCount(key,n){
+  put(fields[key],n);
+  if(key==='tv') put(fields.second,n>1);
+}
 function tapTag(tag){
-  const field=fields[tag.dataset.task];
-  put(field, selected(field)+(tag.checked ? 1 : -1));
-  drawn[tag.dataset.task]=selected(field);
+  const key=tag.dataset.task;
+  setCount(key, countOf(key)+(tag.checked ? 1 : -1));
+  drawn[key]=countOf(key);
   changePlan();
 }
 function furnishRooms(){
   for(const key of new Set(tags.map(t=>t.dataset.task))){
-    const row=tagsOf(key), count=selected(fields[key]);
+    const row=tagsOf(key), count=countOf(key);
     if(fields[key].dataset.kinds) for(const t of row) $('b',t.closest('label')).textContent=text('plan.from')+' '+usd(unit(fields[key]));
     let on=row.filter(t=>t.checked).length;
     for(const t of [...row].reverse()) if(on>count && t.checked){t.checked=false;on--;}
@@ -1304,15 +1390,25 @@ function furnishRooms(){
     for(const t of row) if(grew>0 && on<count && !t.checked){t.checked=true;on++;grew--;}
     drawn[key]=count;
   }
-  for(const tab of all('[data-tab]')){
-    const n=all('input:checked',kits.find(k=>k.dataset.kit===tab.dataset.tab)).length;
+  // One nightstand stands on the right; the pair is in the picture once two are in the plan.
+  $('[data-layer=night2]').classList.toggle('on',$('[data-kit=bed] [data-task=night]').checked && countOf('night')>1);
+  for(const tab of all('[data-tab],[data-style]')){
+    const n=kits.filter(k=>k.dataset.kit===tab.dataset.style || roomOf(k)===tab.dataset.tab).reduce((sum,k)=>sum+all('input:checked',k).length,0);
     const badge=$('[data-count]',tab);
     badge.hidden=!n;
     badge.textContent=n||'';
   }
 }
-function showRoom(name){
-  for(const kit of kits)kit.hidden=kit.dataset.kit!==name;
+// A room can come in several styles: the tab opens the style that was seen last.
+const roomOf = kit => kit.dataset.room || kit.dataset.kit;
+const seen = {};
+function showRoom(name,style=seen[name]){
+  const row=kits.filter(k=>roomOf(k)===name);
+  const open=row.find(k=>k.dataset.kit===style) || row[0];
+  seen[name]=open.dataset.kit;
+  for(const kit of kits)kit.hidden=kit!==open;
+  $('.v2-styles').hidden=row.length<2;
+  for(const b of all('[data-style]'))b.setAttribute('aria-pressed',String(b.dataset.style===open.dataset.kit));
   for(const tab of all('[data-tab]'))tab.setAttribute('aria-pressed',String(tab.dataset.tab===name));
 }
 // The lines of the visit under the room: the same fields as in the full list, so either place can change them.
@@ -1372,7 +1468,8 @@ function planSnapshot(){
 }
 function restorePlan(data) {
   // A draft from before the rooms has no tags: the rooms are then furnished from its values.
-  tags.forEach((t,i)=>{t.checked=!!data?.tags?.[i];});
+  const placed = data?.tags?.length===tags.length ? data.tags : null;     // the rooms have changed since: furnish them anew
+  tags.forEach((t,i)=>{t.checked=!!placed?.[i];});
   for(const [k,input] of Object.entries(fields)) put(input,Number(data?.values?.[k])||0);
   // Before the sizes the bed was a king, so an older draft keeps it.
   const saved = data?.kinds || {bed:data?.values?.bed ? 1 : 0};
@@ -1380,7 +1477,7 @@ function restorePlan(data) {
   for(const [k,input] of Object.entries(fields)) if(input.dataset.kinds?.split(',')[saved[k]]) kinds[k]=Number(saved[k]);
   make.value = typeof data?.make==='string' ? data.make.slice(0,80) : '';
   drawn = {};
-  if(data?.tags) for(const [k,input] of Object.entries(fields)) drawn[k]=selected(input);
+  if(placed) for(const k of Object.keys(fields)) drawn[k]=countOf(k);
   const wall = all('input[name=wall]',builder).find(el=>el.value===data?.wall) || $('input[name=wall]',builder);
   wall.checked = true;
   document.dispatchEvent(new CustomEvent('v2setwall',{detail:wall.value}));
@@ -1479,6 +1576,7 @@ function changePlan(sync=true){
   saveDraft();
 }
 for(const tab of all('[data-tab]')) tab.addEventListener('click',()=>showRoom(tab.dataset.tab));
+for(const b of all('[data-style]')) b.addEventListener('click',()=>showRoom('bed',b.dataset.style));
 for(const chip of all('[data-chip]')) chip.addEventListener('click',()=>{
   const field=fields[chip.dataset.chip];
   put(field,selected(field)?0:1);
