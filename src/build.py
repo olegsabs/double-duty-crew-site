@@ -1754,7 +1754,7 @@ def ads_tile(x):
     tag = f'<em>{escape(x["tag"])}</em>' if x.get("tag") else ""
     count = "" if one else (f'<span class="ask-n"><button type="button" data-less aria-label="One less: {escape(x["t"])}">&minus;</button><b data-n>0</b>'
                             f'<button type="button" data-plus aria-label="One more: {escape(x["t"])}">+</button></span>')
-    return (f'<div class="ask-tile ask-pick{"" if x.get("img") else " half" if x.get("half") else " wide"}" data-tile="{x["k"]}" data-free="{x.get("free", 1)}"{f' data-name="{escape(x["name"])}"' if x.get("name") else ""}{one}>'
+    return (f'<div class="ask-tile ask-pick{" wide row" if x.get("row") else "" if x.get("img") else " half" if x.get("half") else " wide"}" data-tile="{x["k"]}" data-free="{x.get("free", 1)}"{f' data-name="{escape(x["name"])}"' if x.get("name") else ""}{one}>'
             f'<button type="button" class="ask-add" data-add aria-pressed="false">{pic}<span><b>{escape(x["t"])}</b>{sub}{tag}</span></button>{count}{raw}</div>')
 
 
@@ -1826,7 +1826,7 @@ def ads_steps(t, a, name):
       <img class="lp-room" src="/lp/{a['hero']}-800.webp" width="1600" height="1067" alt="{escape(a['hero_alt'])}" loading="lazy" decoding="async">
       <i class="w-studs" aria-hidden="true"></i><i class="w-stone" aria-hidden="true"></i><i class="w-cord" aria-hidden="true"></i><i class="w-bar" aria-hidden="true"></i>
       <div class="lp-tv" aria-hidden="true"><img src="/lp/screen-640.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></div>
-      <p class="w-tags" aria-hidden="true"><span data-tag="old">Old TV down</span><span data-tag="second">+ second TV</span></p>
+      <p class="w-tags" aria-hidden="true"><span data-tag="old">Old TV down</span><span data-tag="second">+ second TV</span><span data-tag="stand">Stand built</span></p>
       <output class="w-price" data-price aria-live="polite">$[W1]</output></div>
       <div class="ask-inch"><button type="button" data-inch-step="-1" aria-label="Smaller TV">&minus;</button><b data-ask-inch>65&Prime; TV</b><button type="button" data-inch-step="1" aria-label="Bigger TV">+</button></div></div>"""
     calc = f'data-off="{P["second_off"]}" data-msg="TV mounting, picked on the ad page:" data-min="0"'
@@ -1871,6 +1871,44 @@ def ads_how(v):
     return f'<section class="lp-how" id="how"><div class="wrap"><h2>{escape(v["how_h"])}</h2><ol>{cards}</ol></div></section>'
 
 
+def ads_sets(v):
+    """Ready sets of work: the wall or the room is put together in the picture, a tap takes one piece off,
+    and the button puts the set into the price builder below (lp.js). Prices are the menu lines; "fixed" is a package of the menu."""
+    def price(x):
+        return fill(x).lstrip("$")
+    def card(c):
+        fixed, rows, total, pieces, built = c.get("fixed"), "", 0, 0, 0
+        for x in c["items"]:
+            if fixed:
+                rows += f'<li><span class="set-row"><i></i><b>{escape(x["t"])}</b></span></li>'
+                continue
+            one = TV_P["base"] if x.get("core") else int(price(x["v"]).replace(",", ""))
+            n = x.get("n", 1)
+            total += one * n
+            if x.get("piece"):
+                pieces += n
+                built += one * n
+            attrs = "".join(f' data-{k}="{escape(str(x[k]))}"' for k in ("label", "for", "n", "k", "piece", "show") if k in x)
+            tag = "span" if x.get("core") else "button"
+            more = " data-tv" if x.get("core") else ' type="button" aria-pressed="true"'
+            rows += f'<li><{tag} class="set-row" data-item data-p="{one}"{attrs}{more}><i></i><b>{escape(x["t"])}</b><em>${one * n:,}</em></{tag}></li>'
+        off = round(built * (10 if pieces >= 5 else 5 if pieces >= 3 else 0) / 100)
+        total = int(price(fixed["v"]).replace(",", "")) if fixed else total - off
+        if c.get("wall"):
+            pic = (f'<div class="set-pic set-wall" role="img" aria-label="{escape(c["wall"])}">'
+                   + "".join(f'<img{f" data-layer={k}" if k else ""} src="/lp/set-{n}.webp" width="960" height="800" alt="" loading="lazy" decoding="async">' if n else f'<span data-layer="{k}"></span>'
+                             for k, n in (("", "wall"), ("stand", "stand"), ("tv", "tv"), ("bar", "bar"), ("cord", ""), ("boxes", "boxes"))) + "</div>")
+        else:
+            pic = f'<div class="set-pic"><img src="/lp/{c["img"]}.webp" width="960" height="720" alt="{escape(c["alt"])}" loading="lazy" decoding="async"></div>'
+        fix = f' data-fixed="{fixed["for"]}"' if fixed else ""
+        save = '<p class="set-save" data-save hidden></p>' if built else ""   # the words come from lp.js
+        return (f'<article class="set" data-set-id="{c["id"]}" data-name="{escape(c["name"])}"{fix}>{pic}<div class="set-say"><h3>{escape(c["name"])}</h3><output class="w-price" data-set-total aria-live="polite">${total:,}</output>'
+                f'<ul>{rows}</ul>{save}<button type="button" class="btn btn-accent btn-wide" data-take data-all="{escape(c["go"][0])}" data-some="{escape(c["go"][1])}" data-done="{escape(c["done"])}">{escape(c["go"][0])}</button></div></article>')
+    z = v["sets"]
+    return (f'<section class="lp-sets" id="sets"><div class="wrap"><h2>{escape(z["h"])}</h2><p class="sub">{escape(z["p"])}</p>'
+            f'<div class="sets n{len(z["cards"])}">{"".join(card(c) for c in z["cards"])}</div><p class="ask-note">{escape(z["note"])}</p></div></section>\n')
+
+
 def ads_looks(v):
     """Rooms to look at: stock pictures, and the page says so next to them."""
     figs = "".join(f'<figure><img src="/lp/{n}-800.webp" width="{w}" height="{h}" alt="{escape(alt)}" loading="lazy" decoding="async"><figcaption>{escape(cap)}</figcaption></figure>'
@@ -1909,7 +1947,7 @@ def ads_page(a):
     v = a.get("steps")   # the version of one question at a time; without "steps" in ads_pages.json the page is the earlier one
     facts = (f'<ul class="ticks">{points}</ul>\n    <figure class="lp-rv"><blockquote>“{escape(quote_one)}”</blockquote><figcaption>{escape(reviews[0])} · Thumbtack</figcaption></figure>'
              if not v else f'<a class="lp-taps" href="#window">{escape(v["taps"])}{icon("right")}</a>')
-    core = (ads_window(v["win"]) + ads_steps(t, a, name)) if v else f"{ads_picks(a, build)}\n{middle}"
+    core = (ads_window(v["win"]) + (ads_sets(v) if v.get("sets") else "") + ads_steps(t, a, name)) if v else f"{ads_picks(a, build)}\n{middle}"
     band = "" if v else (f"""<section class="lp-band"><img src="/lp/{a['band']}-800.webp" srcset="/lp/{a['band']}-800.webp 800w, /lp/{a['band']}-1600.webp 1600w" sizes="(max-width:899px) 178vw, 100vw" width="1600" height="900" alt="" loading="lazy" decoding="async">"""
                          f"""<div class="wrap"><h2>{escape(promise[0].replace('-', chr(0x2011)))}</h2><p>{escape(promise[1])}</p></div></section>""")
     how_sec = sec(escape(t["how_h"]), f'<ol class="how">{how}</ol>')

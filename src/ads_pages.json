@@ -277,6 +277,18 @@
       ],
       [
        "checkbox",
+       "stand",
+       "TV stand assembly",
+       "$[A5]",
+       "A5",
+       "Build the TV stand",
+       "",
+       "+$[A5]",
+       "stand-tile",
+       ""
+      ],
+      [
+       "checkbox",
        "old",
        "Take down the old TV",
        "$[W1f]",
@@ -379,7 +391,49 @@
     ]
    ],
    "photo": "Send a photo",
-   "sms": "Hi! TV mounting. Here is a photo of my wall. My city: "
+   "sms": "Hi! TV mounting. Here is a photo of my wall. My city: ",
+   "sets": {
+    "h": "Do the whole wall at once",
+    "p": "One visit, one price. Already have a piece done? Tap it off.",
+    "cards": [
+     {
+      "id": "media",
+      "name": "Media Wall",
+      "wall": "A TV and a soundbar on the wall above a walnut TV stand",
+      "go": [
+       "Take the whole wall",
+       "Take these"
+      ],
+      "done": "On your list",
+      "items": [
+       {
+        "t": "TV on the wall",
+        "core": 1,
+        "show": "tv"
+       },
+       {
+        "t": "TV stand, built",
+        "v": "$[A5]",
+        "label": "TV stand assembly",
+        "show": "stand"
+       },
+       {
+        "t": "Soundbar, hung",
+        "v": "$[W1c]",
+        "label": "Mount a soundbar",
+        "show": "bar"
+       },
+       {
+        "t": "Cords, covered",
+        "v": "$[W1d]",
+        "label": "Cord cover on the wall",
+        "show": "cord"
+       }
+      ]
+     }
+    ],
+    "note": "The picture shows the idea, not our job."
+   }
   }
  },
  "furniture-assembly": {
@@ -864,7 +918,87 @@
     ]
    ],
    "photo": "Send a photo",
-   "sms": "Hi! Furniture assembly. Here is a photo of the boxes. My city: "
+   "sms": "Hi! Furniture assembly. Here is a photo of the boxes. My city: ",
+   "sets": {
+    "h": "Do the whole room at once",
+    "p": "One visit, one price. Already have a piece done? Tap it off.",
+    "cards": [
+     {
+      "id": "bedroom",
+      "name": "Bedroom",
+      "img": "set-bedroom",
+      "alt": "A made bed with a nightstand and a white dresser",
+      "go": [
+       "Take the bedroom",
+       "Take these"
+      ],
+      "done": "On your list",
+      "items": [
+       {
+        "t": "King bed",
+        "v": "$[A1k]",
+        "for": "bed",
+        "n": 1,
+        "k": 1,
+        "piece": 1
+       },
+       {
+        "t": "Two nightstands",
+        "v": "$[A3n]",
+        "for": "nightstand",
+        "n": 2,
+        "k": 0,
+        "piece": 1
+       },
+       {
+        "t": "Dresser, up to 4 drawers",
+        "v": "$[A3]",
+        "for": "dresser",
+        "n": 1,
+        "k": 0,
+        "piece": 1
+       }
+      ]
+     },
+     {
+      "id": "nursery",
+      "name": "Nursery",
+      "img": "set-nursery",
+      "alt": "A white crib next to a white dresser",
+      "go": [
+       "Take the nursery",
+       "Take these"
+      ],
+      "done": "On your list",
+      "items": [
+       {
+        "t": "Crib",
+        "v": "$[A6]",
+        "for": "crib",
+        "n": 1,
+        "k": 0,
+        "piece": 1
+       },
+       {
+        "t": "Dresser, up to 4 drawers",
+        "v": "$[A3]",
+        "for": "dresser",
+        "n": 1,
+        "k": 0,
+        "piece": 1
+       },
+       {
+        "t": "Dresser fixed to the wall",
+        "v": "$[S1]",
+        "for": "anchor",
+        "n": 1,
+        "k": 0
+       }
+      ]
+     }
+    ],
+    "note": "Another size? You change it in the next step. The pictures show the idea, not our jobs."
+   }
   }
  },
  "handyman": {
@@ -1269,6 +1403,32 @@
        "p": "Send a photo.",
        "other": "Something else, priced from a photo",
        "half": true
+      },
+      {
+       "k": "movein",
+       "t": "Move-in set",
+       "p": "TV, curtains on 2 windows, up to 5 pictures.",
+       "tag": "$[P4]",
+       "img": "movein-tile",
+       "row": true,
+       "first": [
+        "Move-in set: TV up to 65 inches, curtains on 2 windows, up to 5 small or medium pictures",
+        "$[P4]",
+        "P4"
+       ]
+      },
+      {
+       "k": "setup",
+       "t": "Setup Half Day",
+       "p": "Two of us, up to 4 hours, the whole home.",
+       "tag": "$[B4h]",
+       "img": "setup-tile",
+       "row": true,
+       "first": [
+        "Setup Half Day: two people, up to 4 hours on site",
+        "$[B4h]",
+        "B4h"
+       ]
       }
      ]
     }
@@ -1331,7 +1491,69 @@
     ]
    ],
    "photo": "Send a photo",
-   "sms": "Hi! Handyman visit. Here is a photo. My city: "
+   "sms": "Hi! Handyman visit. Here is a photo. My city: ",
+   "sets": {
+    "h": "Just moved in? Do it all at once",
+    "p": "One visit, one price.",
+    "cards": [
+     {
+      "id": "movein",
+      "name": "Move-in",
+      "img": "set-movein",
+      "alt": "A room with a TV on the wall, a picture and curtains",
+      "go": [
+       "Take Move-in",
+       "Take Move-in"
+      ],
+      "done": "On your list",
+      "items": [
+       {
+        "t": "TV up to 65″ on the wall"
+       },
+       {
+        "t": "Curtains on 2 windows"
+       },
+       {
+        "t": "Up to 5 pictures, small or medium"
+       }
+      ],
+      "fixed": {
+       "v": "$[P4]",
+       "for": "movein"
+      }
+     },
+     {
+      "id": "setup",
+      "name": "Setup Half Day",
+      "img": "set-setup",
+      "alt": "A finished bedroom with a TV, a picture and curtains",
+      "go": [
+       "Take the half day",
+       "Take the half day"
+      ],
+      "done": "On your list",
+      "items": [
+       {
+        "t": "Two of us, up to 4 hours"
+       },
+       {
+        "t": "Furniture built and anchored"
+       },
+       {
+        "t": "TVs, art and curtains up"
+       },
+       {
+        "t": "Boxes out, floor vacuumed"
+       }
+      ],
+      "fixed": {
+       "v": "$[B4h]",
+       "for": "setup"
+      }
+     }
+    ],
+    "note": "You have the mounts, rods and pictures. A concrete wall adds $[W1a] for the TV in Move-in. For Setup, send photos and we confirm what fits. A full day, up to 8 hours, is $[B4]. The pictures show the idea, not our jobs."
+   }
   }
  }
 }
