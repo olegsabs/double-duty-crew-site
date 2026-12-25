@@ -1223,7 +1223,7 @@ def home_v2(lang):
     for key, price in menu.items():
         found = set(re.findall(rf'data-(?:key|task)="{key}" data-[pu]="(\d+)"', body))
         assert found == {str(price)}, (key, found, price)
-    for key, codes in {"bed": ("bed", "kingbed", "storagebed"), "dresser": ("dresser", "dresser5", "dresser7")}.items():
+    for key, codes in {"bed": ("bed", "kingbed", "storagebed"), "dresser": ("dresser", "dresser5", "dresser7"), "twin": ("bed", "storagebed")}.items():
         assert re.search(rf'data-key="{key}" data-u="\d+" data-kinds="{",".join(str(fp[c]) for c in codes)}"', body), key
     assert f'data-calc data-min="{VM}" data-min-furniture="{FVM}" data-off="{TV_P["second_off"]}"' in body
     assert body.count(f'data-min="{VM}" data-min-furniture="{FVM}"') == 1

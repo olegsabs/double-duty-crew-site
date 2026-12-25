@@ -283,13 +283,25 @@ input:is([type=checkbox],[type=radio]){accent-color:var(--teal);flex:none;width:
 .v2-rooms b{position:absolute;top:6px;right:6px;min-width:24px;height:24px;padding:0 6px;border-radius:100px;background:var(--ink);color:#fff;font-size:13px;line-height:24px;text-align:center}
 .v2-room{overflow:hidden;border-radius:16px;aspect-ratio:6/5;position:relative;background:var(--sand-2)}
 .v2-room-pic{position:absolute;left:50%;top:0;height:100%;aspect-ratio:4/3;transform:translateX(-50%)}
+.v2-wide .v2-room-pic{left:0;top:50%;width:100%;height:auto;aspect-ratio:6/5;transform:translateY(-50%)}
+.v2-wide .v2-tag{left:calc(2% + var(--x)*.96%)}
 .v2-room-pic>:is(img,[data-layer]){position:absolute;inset:0;width:100%;height:100%;max-width:none}
 .v2-room-pic>[data-layer]{opacity:0;transform:translateY(-2.5%);transition:opacity .3s ease,transform .38s cubic-bezier(.2,.8,.2,1)}
 .v2-room:has([data-task=tv]:checked) [data-layer=tv],
 .v2-room:has([data-task=sound]:checked) [data-layer=bar],
 .v2-room:has([data-task=console]:checked) [data-layer=stand],
-.v2-room:has([data-task=bed]:checked) :is([data-layer=bed],[data-layer=shade]),
+.v2-room:has([data-task=bed]:checked) [data-layer=bed],
+.v2-room:has([data-task=art]:checked) [data-layer=art],
+.v2-room:has([data-task=curtain]:checked) [data-layer=curtain],
+.v2-room:has([data-task=mirror]:checked) [data-layer=mirror],
+.v2-room:has([data-task=vanity]:checked) [data-layer=vanity],
+.v2-room:has([data-task=twin]:checked) [data-layer=twin],
+.v2-room:has([data-task=desk]:checked) [data-layer=desk],
+.v2-room:has([data-task=shelf]:checked) [data-layer=shelf],
+.v2-room:has([data-task=hooks]:checked) [data-layer=hooks],
+.v2-room-pic>[data-layer=night2].on,
 .v2-room:has([data-task=night]:checked) [data-layer=night],
+.v2-room:has([data-task=side]:checked) [data-layer=side],
 .v2-room:has([data-task=dresser]:checked) [data-layer=dresser],
 [data-kit=nursery]:has([data-task=dresser]:checked) [data-layer=shade],
 .v2-room:has([data-task=crib]:checked) [data-layer=crib],
@@ -314,6 +326,12 @@ input:is([type=checkbox],[type=radio]){accent-color:var(--teal);flex:none;width:
 /* A chosen thing is in the picture already: its tag keeps the price and gets out of the way. */
 .v2-tag:has(:checked) span>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .v2-tag:has(:focus-visible){outline:3px solid var(--teal);outline-offset:3px}
+.v2-styles{display:flex;gap:6px;margin-top:10px}
+.v2-styles[hidden]{display:none}
+.v2-styles button{position:relative;flex:1 1 auto;min-height:44px;padding:5px 12px;border:1px solid #938f85;border-radius:100px;font-size:14px;font-weight:550;line-height:1.15;transition:background .22s,color .22s}
+.v2-styles button:nth-child(odd){white-space:nowrap}
+.v2-styles [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.v2-styles b{position:absolute;top:-7px;right:4px;min-width:20px;height:20px;padding:0 5px;border-radius:100px;background:var(--teal);color:#fff;font-size:12px;font-weight:600;line-height:20px}
 .v2-room-note{margin-top:9px;font-size:13px;line-height:1.4;color:var(--muted)}
 .v2-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
 .v2-chips p{flex-basis:100%;font-size:14px;font-weight:600}
@@ -406,6 +424,16 @@ footer .v2-wrap>div{display:flex;align-items:center;gap:0 28px;flex-wrap:wrap;pa
 footer .v2-wrap>div:first-child{flex-direction:column;align-items:flex-start}
 footer .v2-wrap>div+div{border-top:1px solid #ffffff35;font-size:13px;color:#d9ded6}
 footer .v2-wrap>div>span{margin:10px 0}
+/* On a phone a chosen thing keeps only its tick: six dark tags would hide the room, and the price is in the lines below. */
+@media(max-width:579px){
+ .v2-wide .v2-tag:has(:checked){padding-inline:6px;gap:0}
+ .v2-wide .v2-tag:has(:checked)>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}
+@media(max-width:359px){
+ .v2-wide .v2-tag{gap:6px;padding-right:9px;font-size:12px}
+ .v2-wide .v2-tag i{width:28px;height:28px}
+ .v2-styles button{padding-inline:6px;font-size:13px}
+}
 @media(min-width:360px){
  .v2-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
  .v2-fields>*{grid-column:1/-1}
