@@ -1478,7 +1478,7 @@ SHOT = {"tv-mounting": ("38%", "52%", "center top"), "furniture-assembly": ("62%
 SERVICE_FILM = {
     # the whole first film, 16 screens; cards from film_furniture.json
     "furniture-assembly": {"page": "furniture", "take": "film", "version": "dd01-f13ee44a", "after": True},
-    "tv-mounting": {"take": "tvwall", "version": "dd01-e0a9778c", "told": "3,4,6"},
+    "tv-mounting": {"take": "tvwall", "version": "dd01-06479980", "told": "3,4,6"},
     "setup-day": {"take": "home", "version": "dd01-56ec106a", "told": "4,6,7"},
     "small-repairs": {"take": "repair", "version": "dd01-990824e7", "told": "4,6,7"},
     "heavy-lifting": {"take": "heavy", "version": "dd01-d4a6755e", "told": "4,5,7"},
