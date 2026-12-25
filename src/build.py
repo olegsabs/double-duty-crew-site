@@ -1482,6 +1482,7 @@ SERVICE_FILM = {
     "setup-day": {"take": "home", "version": "dd01-56ec106a", "told": "4,6,7"},
     "small-repairs": {"take": "repair", "version": "dd01-990824e7", "told": "4,6,7"},
     "heavy-lifting": {"take": "heavy", "version": "dd01-d4a6755e", "told": "4,5,7"},
+    "closets": {"take": "closet", "version": "dd01-437bac37", "told": "3,6,7"},
 }
 SERVICE_FILM_CARDS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "service_films.json"), encoding="utf-8"))
 FILM_WORD = {"en": "Film", "ru": "Фильм", "uk": "Фільм", "es": "Película"}
