@@ -2594,7 +2594,7 @@ def demo_pages():
         path = os.path.join(src, name)
         if os.path.exists(path):
             with open(path, encoding="utf-8") as f:
-                pages[rel] = fill(f.read()) if name == "index.html" else gift_page("demo/" + name)  # home.html names no menu price, only the friend's gift
+                pages[rel] = fill(f.read() if name == "index.html" else gift_page("demo/" + name))  # home.html also names the friend's gift
     return pages
 
 
