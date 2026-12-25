@@ -10,7 +10,6 @@ import re
 import shutil
 import sys
 
-DEMO = ("demo", "k7wq2hd9xv")
 _STATIC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "static")
 ASSET_V = _h.sha1(b"".join(open(os.path.join(_STATIC, f), "rb").read() for f in ("styles.css", "app.js", "track.js", "photos.js", "photos.css"))).hexdigest()[:8]
 from html import escape, unescape
@@ -2537,6 +2536,22 @@ def gift_page(page="gift.html"):
     return html
 
 
+DEMO = "/demo/k7wq2hd9xv/"  # client journey with an invented client, to show people before launch
+
+
+def demo_pages():
+    """index.html is the path from the request to the payment, home.html (when it exists) is everything after it."""
+    src = os.path.join(os.path.dirname(os.path.abspath(__file__)), "static", "demo")
+    pages = {}
+    for name, rel in (("index.html", DEMO), ("home.html", DEMO + "home/")):
+        path = os.path.join(src, name)
+        if os.path.exists(path):
+            with open(path, encoding="utf-8") as f:
+                pages[rel] = fill(f.read()) if name == "index.html" else gift_page("demo/" + name)  # home.html names no menu price, only the friend's gift
+    pages[DEMO] = pages[DEMO].replace("__HOME__", "home/" if DEMO + "home/" in pages else "")
+    return pages
+
+
 def write(out, rel, content):
     p = os.path.join(out, rel.lstrip("/"))
     if p.endswith("/"):
@@ -2671,7 +2686,7 @@ def main(out):
         shutil.copy(os.path.join(_COAST_DIR, f), os.path.join(out, "coast", f))
     shutil.copytree(os.path.join(here, "static", "fonts"), os.path.join(out, "fonts"), dirs_exist_ok=True)
     write(out, "/llms.txt", llms_txt())
-    write(out, "/robots.txt", "User-agent: *\nAllow: /\nDisallow: /review/\nDisallow: /ru/review/\nDisallow: /uk/review/\nDisallow: /j/\nDisallow: /pay/\nDisallow: /money/\nDisallow: /hq/\nDisallow: /lens/\nDisallow: /gift/\n\n"
+    write(out, "/robots.txt", "User-agent: *\nAllow: /\nDisallow: /review/\nDisallow: /ru/review/\nDisallow: /uk/review/\nDisallow: /j/\nDisallow: /pay/\nDisallow: /money/\nDisallow: /hq/\nDisallow: /lens/\nDisallow: /gift/\nDisallow: /demo/\n\n"
           + "".join(f"User-agent: {b}\nAllow: /\nDisallow: /j/\n\n" for b in ("GPTBot", "OAI-SearchBot", "ChatGPT-User", "PerplexityBot", "ClaudeBot", "Claude-SearchBot", "Google-Extended", "Applebot-Extended"))
           + f"Sitemap: {SITE['domain']}/sitemap.xml\n")
     today = datetime.date.today().isoformat()
@@ -2698,6 +2713,8 @@ def main(out):
     if os.path.isdir(jobs):
         shutil.copytree(jobs, os.path.join(out, "j"))
     write(out, "/gift/", gift_page())  # friend gift, unlisted
+    for rel, page in demo_pages().items():
+        write(out, rel, page)  # unlisted demo
     os.makedirs(os.path.join(out, "pay"))  # card payment with a tip; talks to worker/src/pay.js
     shutil.copy(os.path.join(here, "static", "pay.html"), os.path.join(out, "pay", "index.html"))
     os.makedirs(os.path.join(out, "money"))  # the crew's sealed money page; worker/src/money.js
@@ -2706,9 +2723,6 @@ def main(out):
     shutil.copy(os.path.join(here, "static", "hq.html"), os.path.join(out, "hq", "index.html"))
     os.makedirs(os.path.join(out, "hq", "how"))  # how to put it on the phone's home screen
     shutil.copy(os.path.join(here, "static", "hq-how.html"), os.path.join(out, "hq", "how", "index.html"))
-    # The showing: a made-up client's whole path, for people we hand the link to. Unlisted and noindex, sends nothing.
-    write(out, "/" + "/".join(DEMO) + "/home/", gift_page("demo/home.html"))
-    write(out, "/" + "/".join(DEMO) + "/", moved_page("/" + "/".join(DEMO) + "/home/"))  # the path before payment takes this address when it is ready
     write(out, "/prices.json", json.dumps(P, indent=1) + "\n")  # HQ reads it every hour to compare the live site with the menu
     write(out, "/404.html", not_found())
     write(out, "/CNAME", "doubledutycrew.com\n")

@@ -126,11 +126,11 @@ dialog ol{padding-left:24px}dialog ol li{padding-left:4px}dialog ol li::marker{f
 @keyframes tag{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
 @keyframes lid2{0%{transform:none}25%{transform:translateY(-15px) rotate(-12deg)}72%{transform:translateY(-14px) rotate(-10deg)}100%{transform:none}}
 @font-face{font-family:Caveat;src:url(/fonts/caveat-600-latin.woff2) format("woff2");font-weight:600;font-display:swap}
-body{padding-bottom:calc(var(--tell,150px) + 24px)}
-.skip{bottom:calc(var(--tell,150px) + 14px)}
+body{padding-bottom:calc(var(--tell,112px) + 24px)}
+.skip{bottom:calc(var(--tell,112px) + 14px)}
 .shot{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:16px;background:var(--sand-2)}
 .jobc{background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:18px}
-.jobc .shot{border-radius:0}.jobc .in{padding:16px 18px 18px}.jobc h3{font-size:23px}
+.jobc .shot{border-radius:0}.shot.tv{aspect-ratio:2/1;object-position:50% 0}.jobc .in{padding:16px 18px 18px}.jobc h3{font-size:23px}
 .kv{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-top:1px solid var(--line);margin-top:12px}.kv b{text-align:right}
 .big{font:500 92px/1 Fraunces,Georgia,serif;letter-spacing:-.05em;text-align:center;font-variant-numeric:lining-nums}
 .got{list-style:none;padding:0;margin:18px 0 0}.got li{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
@@ -155,17 +155,15 @@ body{padding-bottom:calc(var(--tell,150px) + 24px)}
 @keyframes flap{0%{transform:none;z-index:4}49%{z-index:4}50%{z-index:1}100%{transform:rotateX(180deg);z-index:1}}
 @keyframes rise{from{transform:translateY(64px)}to{transform:translateY(-96px)}}
 @media(prefers-reduced-motion:reduce){.env.go .flap,.env.go .card{animation:none}}
-/* the strip of the person who shows the demo */
-.tell{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--ink);color:#fff;padding:6px 16px calc(10px + env(safe-area-inset-bottom))}
-.tell>div{max-width:480px;margin:0 auto}
-.tell p{font-size:14.5px;line-height:1.4;color:#e4e9e6}.tell p b{color:#fff}
-.tell .top{display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:13px;color:#b9c6c1;margin-bottom:2px}
-.tell .lang{display:flex;flex:none;margin:-6px -10px -6px 0}.tell .lang button{min-height:44px;min-width:44px;font-weight:650;color:#b9c6c1}.tell .lang button[aria-pressed=true]{color:#fff;text-decoration:underline;text-underline-offset:5px}
-.tell .go{display:grid;grid-template-columns:auto 1fr;gap:10px;margin-top:8px}
-.tell .go button{min-height:48px;border-radius:99px;padding:0 20px;font-weight:650;border:1px solid #ffffff66}
-.tell .go .nx{background:var(--brass-light);color:var(--ink);border-color:transparent}
-.tell :focus-visible{outline-color:#fff}
-@media(min-height:560px) and (max-height:700px){.tell p{font-size:13.5px}}
+/* narrator strip: same as in demo/index.html */
+#strip{position:fixed;inset:auto 0 0;z-index:40;min-height:112px;background:var(--ink);color:#fffcf7;padding:10px 16px max(10px,env(safe-area-inset-bottom));display:grid;align-content:center;gap:8px}
+#strip p{font-size:14px;line-height:1.35;min-height:38px;display:flex;align-items:center}
+#strip div{display:flex;align-items:center;gap:8px}
+#strip button{min-height:44px;min-width:44px;padding:0 14px;border-radius:99px;font-size:14px;font-weight:600;color:#d9ded6}
+#strip .nx{margin-left:auto;background:#fffcf7;color:var(--ink);padding:0 20px}
+#strip span{white-space:nowrap;font-size:13px;color:#a9b8b2}
+#strip :focus-visible{outline-color:#fff}
+@media(min-width:620px){body{background:var(--ink)}.wrap{width:400px;padding:0 16px;background:var(--sand);min-height:100dvh}#strip{border-top:1px solid #33423f}#strip>*{width:100%;max-width:560px;margin:0 auto}dialog{max-width:400px}}
 @media(max-width:359px){h1{font-size:34px}.tile strong{font-size:17px}.tile .p{font-size:13px}}
 @media(prefers-reduced-motion:reduce){.s *{animation:none!important}.tile,.btn,.sw i,.sw i::after{transition:none}}
 .earn{list-style:none;padding:0;margin:8px 0 0}.earn li{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line)}.earn b{white-space:nowrap}.eh{margin-top:26px}.old{opacity:.9;margin-top:18px}
@@ -175,7 +173,7 @@ body{padding-bottom:calc(var(--tell,150px) + 24px)}
 <div role="status" id="live" style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden"></div>
 <button class="skip" id="skip" hidden>Skip</button>
 <dialog id="sheet" aria-labelledby="shTitle"></dialog>
-<nav class="tell" id="tell" aria-label="Demo"></nav>
+<aside id="strip" aria-label="Demo"><p id="line" aria-live="polite"></p><div><button id="lang"></button><button id="bk"></button><span id="n"></span><button class="nx" id="nx"></button></div></aside>
 <script>{
 const GIFT={friendSmall:50,friendBig:100,friendBigMin:599,friendSmallMin:249,step5:5,visitUpTo:100,step10:10,giftBudget:200};
 const B='$'+GIFT.giftBudget,V='$'+GIFT.visitUpTo,PICK_BY='June 25, 2028';
@@ -184,7 +182,7 @@ const app=$('#app'),sheet=$('#sheet'),skip=$('#skip'),calm=matchMedia('(prefers-
 const lite=(navigator.deviceMemory||8)<=3;
 const EASE='cubic-bezier(.2,.8,.2,1)';
 const Q=new URLSearchParams(location.search);
-let S={p:Math.min(6,Math.max(3,+Q.get('p')||4)),x:(Q.get('x')||'soundbar').split(',').filter(k=>['soundbar','oldtv','picture'].includes(k)),held:0,n:0,signed:false,mail:true,sent:false,pick:null,status:'',view:'invite'};
+let S={p:Math.min(6,Math.max(3,+Q.get('p')||4)),x:(Q.get('x')||'').split(',').filter(k=>['soundbar','oldtv','picture'].includes(k)),held:0,n:0,signed:false,mail:true,sent:false,pick:null,status:'',view:'invite'};
 let timers=[],busy=false,skipFn=null;
 const at=(ms,f)=>timers.push(setTimeout(f,ms));
 const stop=()=>{timers.forEach(clearTimeout);timers=[]};
@@ -390,12 +388,12 @@ const stamp=()=>{S.pick=cur;S.status='picked';sheet._dirty=1;const sc=$('.scroll
 
 /* ---------- Dana's year: the screens around the board ---------- */
 const TASK={soundbar:'The soundbar',oldtv:'The old TV',picture:'The picture'};
-const JOB=()=>['55" TV on the wall',...S.x.map(k=>({soundbar:'soundbar',oldtv:'old TV taken down',picture:'one picture'}[k]))].join(', ');
+const JOB=()=>['55" TV on the wall','no cords in sight',...S.x.map(k=>({soundbar:'soundbar',oldtv:'old TV taken down',picture:'one picture'}[k]))].join(', ');
 const OWN=['start','keep','month','bday','card'];
 const near=()=>{const l=6-own();return l>0?`${l} more and you’re a Regular`:'You’re a Regular'};
-views.start=()=>`<h1 tabindex="-1" style="margin-top:12px">Paid. Thank you, Dana.</h1><p class="muted" style="margin-top:10px">Your job already counts. These are your first points.</p><p class="big" id="big" style="margin-top:22px">${S.p}</p><div class="railbox" style="margin-top:10px">${rail(0,S.p)}</div><p class="goal" style="text-align:center;margin-top:14px">${near()}</p><p class="small muted" style="text-align:center;margin-top:4px">First pick of dates, and your quotes hold for 30 days.</p><ul class="got"><li><span>Your visit</span><b>+3</b></li>${S.x.length?S.x.slice(0,3).map(k=>`<li><span>${TASK[k]}, done on the same visit</span><b>+1</b></li>`).join(''):S.p>3?`<li><span>Extra tasks, same visit</span><b>+${S.p-3}</b></li>`:''}</ul><p class="small muted" style="margin-top:12px">At 50 points a visit is on us. At 100 you pick a gift.</p><button class="btn main" style="margin-top:20px" data-t="keep">Next</button>${footer}`;
+views.start=()=>`<h1 tabindex="-1" style="margin-top:12px">Paid. Thank you, Dana.</h1><p class="muted" style="margin-top:10px">Your job already counts. These are your first points.</p><p class="big" id="big" style="margin-top:22px">${S.p}</p><div class="railbox" style="margin-top:10px">${rail(0,S.p)}</div><p class="goal" style="text-align:center;margin-top:14px">${near()}</p><p class="small muted" style="text-align:center;margin-top:4px">First pick of dates, and your quotes hold for 30 days.</p><ul class="got"><li><span>Your visit</span><b>+3</b></li>${['The cord cover',...S.x.map(k=>TASK[k])].slice(0,S.p-3).map(t=>`<li><span>${t}, on the same visit</span><b>+1</b></li>`).join('')}</ul><p class="small muted" style="margin-top:12px">At 50 points a visit is on us. At 100 you pick a gift.</p><button class="btn main" style="margin-top:20px" data-t="keep">Next</button>${footer}`;
 views.keep=()=>S.kept?`<h1 tabindex="-1" style="margin-top:12px">${S.kept==1?'Done. We’ll keep you posted.':'That’s fine.'}</h1><p style="margin-top:14px">${S.kept==1?'A note only when there’s a real reason. You can stop them from this page in one tap.':'No notes from us. Your job, your photos and your guarantee stay on this page.'}</p>${job()}<button class="btn main" style="margin-top:22px" data-t="month">Next</button>${footer}`:`<h1 tabindex="-1" style="margin-top:12px">Keep the two guys who know your home.</h1><p style="margin-top:14px">Your job, photos and guarantee stay here. If you like, we’ll write when there’s a real reason: your guarantee is about to end, a storm is heading for something we built, or we’re on your street and something is still on your list.</p><div style="margin-top:14px"><button class="tick" role="checkbox" aria-checked="${!!S.e}" data-tick="e"><i></i><span><b>Email me these notes</b><br><span class="small muted">At most 6 a year. dana@example.com</span></span></button><button class="tick" role="checkbox" aria-checked="${!!S.m}" data-tick="m"><i></i><span><b>Text me too</b><br><span class="small muted">No more than one a month. Reply STOP to end.</span></span></button></div><button class="btn main" style="margin-top:22px" data-kept="1" ${S.e||S.m?'':'disabled'}>Keep me posted</button><button class="btn" data-kept="2">No thanks, just the guarantee</button><p class="small muted" style="margin-top:12px">The guarantee needs neither box.</p>${footer}`;
-const job=()=>`<div class="jobc"><img class="shot" src="/lp/win-tv-last.webp" width="600" height="600" alt="A TV and a soundbar on the wall, no cords in sight"><div class="in"><h3>Your TV wall</h3><p class="muted" style="margin-top:4px">${JOB()}.</p><div class="kv"><span>We fix it free</span><b>for 12 months</b></div></div></div>`;
+const job=()=>`<div class="jobc"><img class="shot${S.x.includes('soundbar')?'':' tv'}" src="/lp/win-tv-last.webp" width="600" height="600" alt="The TV on the wall"><div class="in"><h3>Your TV wall</h3><p class="muted" style="margin-top:4px">${JOB()}.</p><div class="kv"><span>We fix it free</span><b>for 12 months</b></div></div></div>`;
 views.month=()=>`<h1 tabindex="-1" style="margin-top:12px">${S.held==2?'We’ll come back and fix it.':S.held?'Good to hear.':'A month in. Is it all holding up?'}</h1>${S.held?`<p style="margin-top:12px">${S.held==2?'No charge. One of us will call you to pick a time. ':''}Thank you for telling us. That’s 1 more point: <b>${own()} on your board</b>${own()>=6?', and you’re a Regular':''}.</p>`:`<div class="pair"><button class="btn line" data-held="1">All good</button><button class="btn line" data-held="2">Something moved</button></div><p class="small muted" style="margin-top:12px">A point either way. Only the two of us see your answer.</p>`}${job()}<h3 class="eh">Next on your list</h3><ul class="got" style="margin-top:4px"><li><span>Shelves in the hallway</span><span class="muted">no rush</span></li></ul><a class="btn line" style="margin-top:18px" href="../">Book a visit</a>${S.held?'<button class="btn main" style="margin-top:12px" data-t="bday">Next</button>':''}${footer}`;
 const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
 views.bday=()=>`<h1 tabindex="-1" style="margin-top:12px">When’s your birthday?</h1><p style="margin-top:12px">Month and day only. Once a year we send a card. No strings.</p><div class="pick2"><select id="bm" aria-label="Month">${MON.map((m,i)=>`<option${i==(S.bm??2)?' selected':''}>${m}</option>`).join('')}</select><select id="bd" aria-label="Day">${Array.from({length:31},(_,i)=>`<option${i+1==(S.bd??14)?' selected':''}>${i+1}</option>`).join('')}</select></div><button class="btn main" data-bday>Save the day</button><button class="btn" data-t="invite">Skip</button><p class="small muted" style="margin-top:12px">No points for this one, and no coupon on the card. It’s just a card.</p>${footer}`;
@@ -403,7 +401,7 @@ views.card=()=>`<h1 tabindex="-1" style="margin-top:12px">${MON[S.bm??2]} ${S.bd
 
 /* ---------- the strip: who shows the demo reads it aloud ---------- */
 const STORY=[
-{v:'start',en:'Dana’s TV is up and paid for. Her board is not empty on day one.',ru:'Дане повесили телевизор, она заплатила. Доска не пустая с первого дня.'},
+{v:'start',en:'Dana has paid, and her board is not empty. We ask for a review separately, no points for it.',ru:'Дана заплатила, и доска уже не пустая. Отзыв попросим отдельно, без баллов.'},
 {v:'keep',en:'We ask permission once. Both boxes start empty.',ru:'Разрешение писать спрашиваем один раз. Обе галочки пустые.'},
 {v:'month',en:'A month later: one honest question. Tap an answer.',ru:'Прошёл месяц. Один честный вопрос. Нажми любой ответ.'},
 {v:'bday',en:'On her next visit to the page, one small question.',ru:'Она зашла ещё раз. Один маленький вопрос.'},
@@ -418,18 +416,16 @@ const STORY=[
 {v:'board2',en:'And it doesn’t end: a second board, and a real walnut one for her wall.',ru:'И это не конец: вторая доска, а первую делаем ей из ореха.'}];
 let k=Math.max(0,STORY.findIndex(x=>x.v==Q.get('s'))),lang='en';
 try{lang=localStorage.getItem('ddc-demo-lang')||''}catch{}
-if(lang!='en'&&lang!='ru')lang=/^(ru|uk)/i.test(navigator.language)?'ru':'en';
-const strip=()=>{const x=STORY[k],ru=lang=='ru',T=$('#tell'),end=k==STORY.length-1;T.lang=lang;
- T.innerHTML=`<div><div class="top"><span>${ru?'Демо: клиентка вымышленная':'Demo: the client is made up'}</span><span class="lang"><button data-l="en" aria-pressed="${!ru}">EN</button><button data-l="ru" aria-pressed="${ru}" lang="ru">RU</button></span></div><p><b>${k+1}/${STORY.length}</b> ${x[lang]}</p><div class="go"><button data-k="-1">${ru?'Назад':'Back'}</button><button class="nx" data-k="1">${end?(ru?'С начала':'Start over'):(ru?'Дальше':'Next')}</button></div></div>`;
- document.documentElement.style.setProperty('--tell',T.offsetHeight+'px')};
+if(lang!='en'&&lang!='ru')lang=/^ru/.test(navigator.language||'')?'ru':'en';
+const W={en:{back:'Back',next:'Next',over:'Start over',lang:'Русский'},ru:{back:'Назад',next:'Дальше',over:'С начала',lang:'English'}};
+const strip=()=>{const t=W[lang],l=$('#line');l.textContent=STORY[k][lang];l.lang=lang;$('#lang').textContent=t.lang;$('#lang').lang=lang=='en'?'ru':'en';$('#bk').textContent=t.back;$('#nx').textContent=k==STORY.length-1?t.over:t.next;$('#n').textContent=`${k+1} / ${STORY.length}`;document.documentElement.style.setProperty('--tell',$('#strip').offsetHeight+'px')};
 const tell=v=>{const i=STORY.findIndex(x=>x.v==v);if(i>=0)k=i;
  /* arriving by the strip must leave the state the story needs */
  if(k>2&&!S.held)S.held=1;if(k<=5)S.n=0;if(k>=6)S.sent=true;if(k==6||k==7)S.n=1;
  strip();show(STORY[k].v);$('h1',app)?.focus({preventScroll:true})};
-$('#tell').onclick=e=>{const d=e.target.closest('button')?.dataset;if(!d)return;
- if(d.l){lang=d.l;try{localStorage.setItem('ddc-demo-lang',lang)}catch{}strip();$(`[data-l=${lang}]`).focus();return}
- const n=k+ +d.k;if(n<0||n>=STORY.length){location.href='../';return}
- tell(STORY[n].v);$('#tell .nx').focus({preventScroll:true})};
+$('#lang').onclick=()=>{lang=lang=='en'?'ru':'en';try{localStorage.setItem('ddc-demo-lang',lang)}catch{}strip()};
+$('#bk').onclick=()=>{if(k)tell(STORY[k-1].v);else location.href='../#done'};
+$('#nx').onclick=()=>{if(k<STORY.length-1)tell(STORY[k+1].v);else location.href='../'};
 addEventListener('resize',strip);
 app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset,again=()=>{const y=scrollY;paint(views[S.view]());scrollTo(0,y)};
  if(d.t)tell(d.t);
