@@ -1,0 +1,63 @@
+{
+ "tv-mounting": {
+  "slug": "tv-mounting",
+  "title": "TV Mounting from $[W1], Flat Price | Double Duty Crew",
+  "desc": "TV mounting from $[W1] in Hallandale Beach, Aventura, Sunny Isles and Hollywood. Concrete condo walls are fine. One flat price before we come.",
+  "h1": "TV mounting from $[W1]",
+  "lead": "Flat price, agreed before we come.",
+  "points": ["Up to 65 inches on your mount: $[W1]. Bigger: $[W2].", "Concrete, block or metal-stud condo wall: +$[W1a].", "Two of us, tools and anchors included."],
+  "form_h": "Get your flat price",
+  "form_p": "Tell us the TV size and the wall. We text back one total within the hour, 8 am to 8 pm.",
+  "details": "TV size, wall, anything else",
+  "photo": "tv-wall",
+  "service": "tv-mounting",
+  "more": "See everything else we do"
+ },
+ "furniture-assembly": {
+  "slug": "furniture-assembly",
+  "title": "Furniture Assembly, Flat Price per Piece | Double Duty Crew",
+  "desc": "Furniture assembly with a flat price per piece: bed $[A1], desk $[A5], IKEA PAX $[A4] a section. Hallandale Beach, Aventura, Sunny Isles, Hollywood.",
+  "h1": "Furniture assembly, flat price per piece",
+  "lead": "No hourly meter. One total before we come.",
+  "points": ["Bed frame $[A1], dresser from $[A3], crib $[A6].", "Desk or table $[A5], IKEA PAX $[A4] a section.", "Visit minimum $[MINF]. Boxes go to your trash room."],
+  "form_h": "Get your flat price",
+  "form_p": "Tell us what is in the boxes. We text back one total within the hour, 8 am to 8 pm.",
+  "details": "What needs assembling: brand, model or link",
+  "photo": "end-tables",
+  "service": "furniture-assembly",
+  "more": "See everything else we do"
+ },
+ "handyman": {
+  "slug": "handyman",
+  "title": "Handyman in Hallandale Beach, Flat Price | Double Duty Crew",
+  "desc": "Handyman visits from $[MIN] in Hallandale Beach, Aventura, Sunny Isles and Bal Harbour. Your whole list in one visit, one flat price before we come.",
+  "h1": "Handyman visits from $[MIN]",
+  "lead": "Your whole list in one visit. One total before we come.",
+  "points": ["Shelves, art, curtains, TVs and small fixes.", "Two of us, with our own tools.", "Floors protected, your building's rules followed."],
+  "form_h": "Send your list",
+  "form_p": "Write it the way you would text a friend. We text back one total within the hour, 8 am to 8 pm.",
+  "details": "Your list",
+  "photo": "art",
+  "photo_alt": "Art hung level with the window blind, Delray Beach, December 2026.",
+  "service": "Handyman visit",
+  "more": "See everything else we do",
+  "prices_h": "What things cost",
+  "prices_p": "The visit minimum is $[MIN]. Put a few things together and it fills up fast.",
+  "prices": [
+   ["First small fix: hinge, handle, towel bar", "$[R1]"],
+   ["Each extra small fix", "$[R1x]"],
+   ["Floating shelves, up to 2", "$[W6]"],
+   ["Medium picture or mirror", "$[W3M]"],
+   ["Curtain rod and curtains, one window", "$[W5]"],
+   ["Door that rubs or won't latch", "$[R5]"],
+   ["Drywall patch", "$[R3]"],
+   ["TV on the wall, up to 65 inches", "$[W1]"]
+  ],
+  "dont": ["Electrical work", "Plumbing work", "Jobs over $2,500 or anything that needs a permit"],
+  "faq": [
+   ["Can you do several small things in one visit?", "Yes, that is the best way to use us. Send the list, with photos if you have them, and you get one total."],
+   ["Do you work in condo buildings?", "Yes. Tell us your building's work hours and elevator rules, and we follow them."],
+   ["When do I pay?", "After the job, once you have checked it. Card, Zelle or cash."]
+  ]
+ }
+}
