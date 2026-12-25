@@ -25,12 +25,44 @@ def _pick(kind, value, inner, on):
             f'<span>{inner}</span></label>')
 
 
+# Outer size of a frame in inches: the print, a 2 inch mat and the frame. A lower-case letter is the same frame on its side.
+SIZE = {"S": (13.75, 15.75), "M": (16.75, 19.75), "L": (21.75, 25.75)}
+GAP = 2.2
+
+
+def boxes(cols):
+    """Where each frame of a layout sits, in inches from the layout's own top left corner: (x, y, w, h). mw.js draws the wall the same way."""
+    def size(k):
+        w, h = SIZE[k.upper()]
+        return (w, h) if k.isupper() else (h, w)
+    tall = max(sum(size(k)[1] for k in c) + GAP * (len(c) - 1) for c in cols)
+    out, x = [], 0
+    for c in cols:
+        w = max(size(k)[0] for k in c)
+        y = (tall - sum(size(k)[1] for k in c) - GAP * (len(c) - 1)) / 2
+        for k in c:
+            out.append((x + (w - size(k)[0]) / 2, y, *size(k)))
+            y += size(k)[1] + GAP
+        x += w + GAP
+    return out, x - GAP, tall
+
+
+def sketch(cols):
+    bs, w, h = boxes(cols)
+    rects = "".join(f'<rect x="{x:.1f}" y="{y:.1f}" width="{bw:.1f}" height="{bh:.1f}" rx="1"/>' for x, y, bw, bh in bs)
+    return f'<svg class="mw-sk" viewBox="-2 {-(60 - h) / 2 - 2:.1f} {w + 4:.1f} 64" aria-hidden="true">{rects}</svg>'
+
+
 def designer():
     p = W["prices"]
     sets = "".join(_pick("set", s["n"], f'<b>{escape(s["name"])}</b><em>{usd(p[str(s["n"])])}</em><small>{escape(s["note"])}</small>', s["n"] == 10) for s in W["sets"])
     styles = "".join(_pick("style", s["id"], f'<i class="mw-sw mw-sw-{s["id"]}"></i><b>{escape(s["name"])}</b><small>{escape(s["note"])}</small>', s["id"] == "oak") for s in W["styles"])
+    layouts = "".join(_pick("layout", l["id"], f'{sketch(l["cols"]["10"])}<b>{escape(l["name"])}</b><small>{escape(l["note"])}</small>', l["id"] == "mix") for l in W["layouts"])
+    for l in W["layouts"]:
+        assert all(sum(map(len, l["cols"][str(s["n"])])) == s["n"] for s in W["sets"]), f'layout {l["id"]}: the number of frames does not match the set'
     walls = "".join(_pick("wall", w["id"], f'<i class="mw-dot" style="background:{w["hex"]}"></i><b>{escape(w["name"])}</b>', w["id"] == "none") for w in W["walls"])
-    data = escape(json.dumps({"prices": p, "walls": {w["id"]: w["hex"] for w in W["walls"]}}))
+    data = escape(json.dumps({"prices": p, "walls": {w["id"]: w["hex"] for w in W["walls"]},
+                               "size": SIZE, "gap": GAP, "layouts": {l["id"]: l["cols"] for l in W["layouts"]}}))
     return f"""<section class="mw-lab" id="wall" data-mw="{data}">
   <div class="mw-room" role="img" aria-label="Example of a memory wall over a wooden bench">
     <img src="/mw/room-900.webp" srcset="/mw/room-900.webp 900w, /mw/room-1600.webp 1600w" sizes="(min-width:900px) 60vw, 100vw" width="1600" height="1466" alt="" fetchpriority="high">
@@ -40,7 +72,8 @@ def designer():
   </div>
   <div class="mw-panel">
     <fieldset><legend>How many?</legend><div class="mw-row">{sets}</div></fieldset>
-    <fieldset><legend>Which look?</legend><div class="mw-row mw-four">{styles}</div></fieldset>
+    <fieldset><legend>Which layout?</legend><div class="mw-row">{layouts}</div></fieldset>
+    <fieldset><legend>Which frame?</legend><div class="mw-row mw-four">{styles}</div></fieldset>
     <fieldset><legend>Wall color? <span>We paint it for {usd(p["paint"])}</span></legend><div class="mw-row mw-walls">{walls}</div></fieldset>
     <label class="mw-try"><input type="file" accept="image/*" multiple>{{camera}}<span><b>Try it with your photos</b><small>They stay on your phone. Nothing is uploaded.</small></span></label>
     <div class="mw-sum"><p><output class="mw-total">{usd(p["10"])}</output><small>Prints, frames, delivery and hanging. Before sales tax.</small></p><a class="btn btn-accent" href="#quote">I want this wall</a></div>

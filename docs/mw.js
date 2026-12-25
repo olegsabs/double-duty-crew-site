@@ -5,26 +5,25 @@
   var cfg = JSON.parse(lab.dataset.mw), box = lab.querySelector('.mw-frames'), paint = lab.querySelector('.mw-paint');
   var totalEl = lab.querySelector('.mw-total'), bar = document.querySelector('[data-mw-bar]'), file = lab.querySelector('input[type=file]');
   var details = document.querySelector('#quote textarea[name=details]');
-  var SAMPLES = 15, ROOM_W = 132, ROOM_H = 132 * 1466 / 1600, MIDDLE = 41.5, GAP = 2.2;
-  // Outer sizes in inches: B holds a 16x20 print, S an 11x14 one, with a 2 inch mat and the frame. L is S on its side.
-  var SIZE = { B: [21.5, 25.5], S: [16.5, 19.5], L: [19.5, 16.5] };
-  var COLS = { 5: ['S', 'B', 'S', 'B', 'S'], 10: ['SS', 'BL', 'LB', 'BL', 'SS'], 15: ['LBL', 'BLL', 'LLB', 'BLL', 'LBL'] };
+  var SAMPLES = 15, ROOM_W = 132, ROOM_H = 132 * 1466 / 1600, MIDDLE = 41.5, GAP = cfg.gap;
+  // Outer sizes in inches come from the page (memory_wall.py). A lower-case letter is the same frame on its side.
+  function size(k) { var s = cfg.size[k.toUpperCase()]; return k === k.toUpperCase() ? s : [s[1], s[0]]; }
   var mine = [];
 
   function val(n) { return lab.querySelector('input[name=mw-' + n + ']:checked').value; }
   function label(n) { return lab.querySelector('input[name=mw-' + n + ']:checked').parentNode.querySelector('b').textContent; }
 
   function hang() {
-    var cols = COLS[val('set')], bare = val('style') === 'canvas', i = 0;
-    var width = cols.reduce(function (w, c) { return w + Math.max.apply(null, c.split('').map(function (k) { return SIZE[k][0]; })); }, GAP * (cols.length - 1));
+    var cols = cfg.layouts[val('layout')][val('set')], i = 0;
+    var width = cols.reduce(function (w, c) { return w + Math.max.apply(null, c.split('').map(function (k) { return size(k)[0]; })); }, GAP * (cols.length - 1));
     var x = (ROOM_W - width) / 2;
     box.textContent = '';
     box.className = 'mw-frames mw-' + val('style');
     cols.forEach(function (c) {
-      var keys = c.split(''), w = Math.max.apply(null, keys.map(function (k) { return SIZE[k][0]; }));
-      var h = keys.reduce(function (s, k) { return s + SIZE[k][1]; }, GAP * (keys.length - 1)), y = MIDDLE - h / 2;
+      var keys = c.split(''), w = Math.max.apply(null, keys.map(function (k) { return size(k)[0]; }));
+      var h = keys.reduce(function (s, k) { return s + size(k)[1]; }, GAP * (keys.length - 1)), y = MIDDLE - h / 2;
       keys.forEach(function (k) {
-        var s = SIZE[k], f = document.createElement('span'), im = new Image();
+        var s = size(k), f = document.createElement('span'), im = new Image();
         f.className = 'mw-f';
         f.style.cssText = 'left:' + (x + (w - s[0]) / 2) / ROOM_W * 100 + '%;top:' + y / ROOM_H * 100 + '%;width:' + s[0] / ROOM_W * 100 + '%;height:' + s[1] / ROOM_H * 100 + '%;--i:' + i;
         im.alt = '';
@@ -50,7 +49,7 @@
     if (!details) return;
     // Our three lines lead the text; whatever the visitor typed after them stays.
     var note = details.value.replace(/^Memory wall: .*\n.*\nTotal: .* before sales tax\n?/, '');
-    details.value = 'Memory wall: ' + label('set') + ', ' + label('style') + '\n' + (wall === 'none' ? 'Wall stays as it is' : 'Paint one wall: ' + label('wall')) + '\nTotal: ' + usd + ' before sales tax' + (note ? '\n' + note : '');
+    details.value = 'Memory wall: ' + label('set') + ', ' + label('layout') + ', ' + label('style') + '\n' + (wall === 'none' ? 'Wall stays as it is' : 'Paint one wall: ' + label('wall')) + '\nTotal: ' + usd + ' before sales tax' + (note ? '\n' + note : '');
   }
   lab.addEventListener('change', function (e) {
     if (e.target === file) {
@@ -62,7 +61,7 @@
       lab.querySelector('.mw-room').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
       return;
     }
-    if (e.target.name === 'mw-set' || e.target.name === 'mw-style') hang();
+    if (e.target.name !== 'mw-wall') hang();
     sum();
   });
   window.addEventListener('resize', scale);

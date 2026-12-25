@@ -2,43 +2,223 @@
  "on": false,
  "preview": "/demo/wall-m4t8xq6zr2/",
  "live": "/lp/memory-wall/",
- "prices": {"5": 749, "10": 1390, "15": 1990, "paint": 490},
+ "prices": {
+  "5": 749,
+  "10": 1390,
+  "15": 1990,
+  "paint": 490
+ },
  "title": "Memory wall: your photos printed, framed and hung | Double Duty Crew",
  "desc": "Pick 5, 10 or 15 frames and send your photos. We design the wall, print, frame, deliver and hang everything.",
  "h1": "Your photos. On your wall. Done.",
  "lead": "You send the photos. We design the wall, print, frame, deliver and hang it. One price for all of it.",
  "sets": [
-  {"n": 5, "name": "5 frames", "note": "over a sofa or a bed"},
-  {"n": 10, "name": "10 frames", "note": "a real family wall"},
-  {"n": 15, "name": "15 frames", "note": "the whole story"}
+  {
+   "n": 5,
+   "name": "5 frames",
+   "note": "over a sofa or a bed"
+  },
+  {
+   "n": 10,
+   "name": "10 frames",
+   "note": "a real family wall"
+  },
+  {
+   "n": 15,
+   "name": "15 frames",
+   "note": "the whole story"
+  }
  ],
  "styles": [
-  {"id": "gallery", "name": "Gallery", "note": "thin black, white mat"},
-  {"id": "oak", "name": "Warm oak", "note": "wood, white mat"},
-  {"id": "gold", "name": "Gold", "note": "gold frame, white mat"},
-  {"id": "canvas", "name": "Canvas", "note": "no frame, no glass"}
+  {
+   "id": "gallery",
+   "name": "Gallery",
+   "note": "thin black, white mat"
+  },
+  {
+   "id": "oak",
+   "name": "Warm oak",
+   "note": "wood, white mat"
+  },
+  {
+   "id": "gold",
+   "name": "Gold",
+   "note": "gold frame, white mat"
+  },
+  {
+   "id": "canvas",
+   "name": "Canvas",
+   "note": "no frame, no glass"
+  }
  ],
  "walls": [
-  {"id": "none", "name": "Keep my wall", "hex": "#ffffff"},
-  {"id": "sage", "name": "Sage", "hex": "#a9b8a2"},
-  {"id": "sand", "name": "Sand", "hex": "#e2cfb4"},
-  {"id": "clay", "name": "Clay", "hex": "#cf8d73"},
-  {"id": "navy", "name": "Navy", "hex": "#3d5068"},
-  {"id": "coal", "name": "Charcoal", "hex": "#55585a"}
+  {
+   "id": "none",
+   "name": "Keep my wall",
+   "hex": "#ffffff"
+  },
+  {
+   "id": "sage",
+   "name": "Sage",
+   "hex": "#a9b8a2"
+  },
+  {
+   "id": "sand",
+   "name": "Sand",
+   "hex": "#e2cfb4"
+  },
+  {
+   "id": "clay",
+   "name": "Clay",
+   "hex": "#cf8d73"
+  },
+  {
+   "id": "navy",
+   "name": "Navy",
+   "hex": "#3d5068"
+  },
+  {
+   "id": "coal",
+   "name": "Charcoal",
+   "hex": "#55585a"
+  }
  ],
  "steps": [
-  ["You send photos", "Straight from your phone. Not sure which ones? Send more, we help you choose."],
-  ["You see your wall", "Within 24 hours you get a picture of your wall with your photos on it. Two rounds of changes are included. You pay only after you like it."],
-  ["We come and hang it", "Prints and frames arrive in about two weeks. We come after the boxes do, hang everything level and take the trash away."]
+  [
+   "You send photos",
+   "Straight from your phone. Not sure which ones? Send more, we help you choose."
+  ],
+  [
+   "You see your wall",
+   "Within 24 hours you get a picture of your wall with your photos on it. Two rounds of changes are included. You pay only after you like it."
+  ],
+  [
+   "We come and hang it",
+   "Prints and frames arrive in about two weeks. We come after the boxes do, hang everything level and take the trash away."
+  ]
  ],
- "included": ["The layout, drawn for your wall", "A check of every photo before printing", "Prints, frames and mats", "Delivery", "Hanging, level and evenly spaced", "A new print if a frame arrives damaged"],
- "privacy": ["Your photos stay yours", "The photos you try on this page never leave your phone. The ones you send for printing go through a private link, and we delete them 30 days after your wall is up. We never post them without asking you."],
+ "included": [
+  "The layout, drawn for your wall",
+  "A check of every photo before printing",
+  "Prints, frames and mats",
+  "Delivery",
+  "Hanging, level and evenly spaced",
+  "A new print if a frame arrives damaged"
+ ],
+ "privacy": [
+  "Your photos stay yours",
+  "The photos you try on this page never leave your phone. The ones you send for printing go through a private link, and we delete them 30 days after your wall is up. We never post them without asking you."
+ ],
  "faq": [
-  ["Are my phone photos good enough?", "Most are. We check each one at its print size before we order. If a photo is too small or too blurry, we tell you and pick another one together."],
-  ["Can you use old paper photos?", "Yes. Scan them or take a sharp photo in daylight without flash. We tell you honestly how big each one can go."],
-  ["What sizes are the prints?", "11 by 14 inches and 16 by 20 inches, mixed. Five frames are two large and three small, ten are three large and seven small, fifteen are five large and ten small."],
-  ["Can you paint the wall first?", "Yes, one wall, for the price shown above. We paint on a separate visit so the wall is dry before the frames go up."],
-  ["Is sales tax included?", "No. The prices here are before sales tax. You see the full total before you pay."],
-  ["Whose photos can I print?", "Your own, or ones you have permission to print. Photos from a professional photographer may need their okay."]
+  [
+   "Are my phone photos good enough?",
+   "Most are. We check each one at its print size before we order. If a photo is too small or too blurry, we tell you and pick another one together."
+  ],
+  [
+   "Can you use old paper photos?",
+   "Yes. Scan them or take a sharp photo in daylight without flash. We tell you honestly how big each one can go."
+  ],
+  [
+   "What sizes are the prints?",
+   "Three sizes: small 8 by 10 inches, medium 11 by 14 and large 16 by 20. Every photo gets a white mat, so each frame is about five inches bigger than its print. How many of each depends on the layout you pick."
+  ],
+  [
+   "Can you paint the wall first?",
+   "Yes, one wall, for the price shown above. We paint on a separate visit so the wall is dry before the frames go up."
+  ],
+  [
+   "Is sales tax included?",
+   "No. The prices here are before sales tax. You see the full total before you pay."
+  ],
+  [
+   "Whose photos can I print?",
+   "Your own, or ones you have permission to print. Photos from a professional photographer may need their okay."
+  ]
+ ],
+ "layouts": [
+  {
+   "id": "mix",
+   "name": "Mixed",
+   "note": "big and medium",
+   "cols": {
+    "5": [
+     "M",
+     "L",
+     "M",
+     "L",
+     "M"
+    ],
+    "10": [
+     "MM",
+     "Lm",
+     "mL",
+     "Lm",
+     "MM"
+    ],
+    "15": [
+     "mLm",
+     "Lmm",
+     "mmL",
+     "Lmm",
+     "mLm"
+    ]
+   }
+  },
+  {
+   "id": "grid",
+   "name": "Even grid",
+   "note": "all one size",
+   "cols": {
+    "5": [
+     "M",
+     "M",
+     "M",
+     "M",
+     "M"
+    ],
+    "10": [
+     "MM",
+     "MM",
+     "MM",
+     "MM",
+     "MM"
+    ],
+    "15": [
+     "MMM",
+     "MMM",
+     "MMM",
+     "MMM",
+     "MMM"
+    ]
+   }
+  },
+  {
+   "id": "hero",
+   "name": "One big",
+   "note": "small ones around it",
+   "cols": {
+    "5": [
+     "S",
+     "M",
+     "L",
+     "M",
+     "S"
+    ],
+    "10": [
+     "SS",
+     "sM",
+     "Ls",
+     "Ms",
+     "SS"
+    ],
+    "15": [
+     "SSS",
+     "sMs",
+     "sLs",
+     "sMs",
+     "SSS"
+    ]
+   }
+  }
  ]
 }
