@@ -72,7 +72,316 @@
     "tv-mount",
     "A full-motion mount, bolted into solid framing. Delray Beach, December 2026."
    ]
-  ]
+  ],
+  "steps": {
+   "lead": "One flat price. You know it before we come.",
+   "size_h": "How big is your TV? Drag.",
+   "taps": "3 taps to your price",
+   "win": {
+    "h": "Will it fall?",
+    "p": "No. Watch the bolt.",
+    "pack": "win-tv",
+    "sizes": [
+     7264,
+     7482,
+     7400,
+     7624,
+     7624,
+     7638,
+     7890,
+     7996,
+     7756,
+     7656,
+     7850,
+     7996,
+     7972,
+     8050,
+     8548,
+     8386,
+     8388,
+     8136,
+     8096,
+     7864,
+     7776,
+     7578,
+     7392,
+     7440,
+     7302,
+     6930,
+     7106,
+     7232,
+     7226,
+     6978,
+     7316,
+     7150,
+     7086,
+     6938,
+     6924,
+     7102,
+     7112,
+     6972,
+     6694,
+     6522,
+     6226,
+     6070,
+     6324,
+     6504,
+     6566,
+     6706,
+     6926,
+     6784,
+     7388,
+     8348,
+     8352,
+     8414,
+     9020,
+     9156,
+     9248,
+     9542,
+     9036,
+     8332,
+     7864,
+     7152,
+     6860,
+     6132,
+     5976,
+     5592,
+     6188,
+     7112,
+     8386,
+     9452,
+     10492,
+     10966,
+     11520,
+     11978,
+     12400,
+     13174,
+     13676,
+     13762,
+     13958,
+     13788,
+     13566,
+     13134
+    ],
+    "alt": "A bolt goes through the bracket into the wood inside the wall, then the TV hangs on it",
+    "say": "We bolt the bracket into the solid part of your wall. Two of us hang the TV.",
+    "keep": "If it comes loose within 12 months, we come back and fix it free.",
+    "small": "Wood studs shown. Concrete gets concrete anchors."
+   },
+   "ask_h": "Now your wall",
+   "q": [
+    {
+     "id": "wall",
+     "h": "What is your wall made of?",
+     "tiles": [
+      [
+       "radio",
+       "wall",
+       "Drywall on wood studs",
+       "0",
+       "",
+       "Regular wall",
+       "Sounds hollow when you knock.",
+       "No extra",
+       "studs-480",
+       ""
+      ],
+      [
+       "radio",
+       "wall",
+       "Concrete, block or metal studs",
+       "$[W1a]",
+       "W1a",
+       "Concrete or block",
+       "Most condo towers. Metal studs too.",
+       "+$[W1a]",
+       "tower-tile",
+       ""
+      ],
+      [
+       "radio",
+       "wall",
+       "Wall not sure, confirm from a photo",
+       "0",
+       "",
+       "Not sure",
+       "Send a photo later. We tell you before we come.",
+       "No extra",
+       "",
+       "on"
+      ]
+     ]
+    },
+    {
+     "id": "move",
+     "h": "Should the TV move?",
+     "note": "Use your own mount, or we pick one up at store cost.",
+     "tiles": [
+      [
+       "radio",
+       "mount",
+       "Fixed or tilting",
+       "0",
+       "",
+       "It stays flat",
+       "Close to the wall.",
+       "No extra",
+       "tv-tile",
+       "on"
+      ],
+      [
+       "radio",
+       "mount",
+       "Full-motion arm",
+       "$[W1b]",
+       "W1b",
+       "It turns to the couch",
+       "On a moving arm.",
+       "+$[W1b]",
+       "arm-tile",
+       ""
+      ]
+     ]
+    },
+    {
+     "id": "extras",
+     "h": "Anything else while we are there?",
+     "many": [
+      "Nothing else",
+      "Next"
+     ],
+     "tiles": [
+      [
+       "checkbox",
+       "cord",
+       "Cord cover on the wall",
+       "$[W1d]",
+       "W1d",
+       "Hide the cord",
+       "",
+       "+$[W1d]",
+       "cord-tile",
+       ""
+      ],
+      [
+       "checkbox",
+       "soundbar",
+       "Mount a soundbar",
+       "$[W1c]",
+       "W1c",
+       "Hang the soundbar",
+       "",
+       "+$[W1c]",
+       "soundbar-tile",
+       ""
+      ],
+      [
+       "checkbox",
+       "old",
+       "Take down the old TV",
+       "$[W1f]",
+       "W1f",
+       "Take down the old TV",
+       "",
+       "+$[W1f]",
+       "oldtv-tile",
+       ""
+      ],
+      [
+       "checkbox",
+       "second",
+       "Second TV in the same visit",
+       "second",
+       "W1g",
+       "Hang a second TV",
+       "",
+       "$[W1g] off it",
+       "second-tile",
+       ""
+      ]
+     ]
+    }
+   ],
+   "city_h": "Where are you?",
+   "cities": [
+    "Hallandale Beach",
+    "Aventura",
+    "Sunny Isles Beach",
+    "Hollywood"
+   ],
+   "city_more": "Another city",
+   "when_h": "When is good?",
+   "when_note": "Evenings and Sundays add $[EVENING].",
+   "phone_h": "Where do we text your price?",
+   "note_h": "Add a note",
+   "change": "Change",
+   "send": "Text me my price",
+   "after": "One total by text within the hour, 8 am to 8 pm. Pay after the job: card, Zelle or cash.",
+   "skip": "Skip",
+   "talk": "Rather talk?",
+   "back": "Back",
+   "how_h": "Three steps. That is all.",
+   "how": [
+    [
+     "",
+     "We text you one price",
+     "Within the hour, 8 am to 8 pm."
+    ],
+    [
+     "how-hang",
+     "Two of us hang it",
+     "One holds, one levels. Most TVs take under an hour."
+    ],
+    [
+     "how-done",
+     "You look, then you pay",
+     "Card, Zelle or cash."
+    ]
+   ],
+   "chat": [
+    "65-inch TV, regular wall: $[W1] total. Does Thursday work?",
+    "Yes, see you then"
+   ],
+   "looks_h": "Which wall is yours?",
+   "looks_p": "Ideas to borrow. These are stock photos, not our jobs.",
+   "looks": [
+    [
+     "look-marble",
+     "Stone and walnut",
+     "A TV on a pale stone wall between walnut cabinets",
+     800,
+     1000
+    ],
+    [
+     "look-dusk",
+     "Turned to the sofa",
+     "A TV on an arm, turned toward a blue sofa",
+     800,
+     640
+    ],
+    [
+     "look-oak",
+     "Set into oak",
+     "A TV on an oak panel wall",
+     800,
+     640
+    ],
+    [
+     "look-white",
+     "Plain white, no cords",
+     "A TV on a white wall with a purple orchid",
+     800,
+     640
+    ],
+    [
+     "look-green",
+     "Dark panels",
+     "A TV on dark green wall panels above a white console",
+     800,
+     640
+    ]
+   ]
+  }
  },
  "furniture-assembly": {
   "slug": "furniture-assembly",

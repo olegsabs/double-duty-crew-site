@@ -1702,7 +1702,7 @@ def ads_hero(a):
     if a["slug"] == "tv-mounting":
         return f"""<div class="lp-stage" data-size>
     <div class="lp-pic">{pic}<div class="lp-tv" aria-hidden="true"><img src="/lp/screen-640.webp" width="640" height="360" alt=""></div></div>
-    <div class="lp-dial"><label for="lp-inch">{escape(a['size_h'])}</label><output for="lp-inch"><b data-inch>65&Prime;</b> <span data-inch-price>$[W1]</span></output>
+    <div class="lp-dial"><label for="lp-inch">{escape(a.get('steps', a)['size_h'])}</label><output for="lp-inch"><b data-inch>65&Prime;</b> <span data-inch-price>$[W1]</span></output>
       <input id="lp-inch" type="range" min="43" max="85" step="1" value="65" data-base="$[W1]" data-big="$[W2]" aria-describedby="lp-scale"><small id="lp-scale">{escape(a['size_note'])}</small></div>
   </div>"""
     pins = "".join(f'<button type="button" class="lp-pin" data-pick="{escape(k)}" aria-pressed="false" style="--x:{x}%;--y:{y}%"><i aria-hidden="true"></i>{escape(n)} <b>{escape(v)}</b></button>'
@@ -1719,6 +1719,107 @@ def ads_picks(a, body):
                   f'<span class="lp-price">{escape(v)}</span><span class="lp-add" aria-hidden="true"></span><span class="lp-cap"><b>{escape(h)}</b><span>{escape(p)}</span></span></button></li>')
     return (f'<section class="lp-picks" id="picks"><div class="wrap"><h2>{escape(a["picks_h"])}</h2><p class="sub">{escape(a["picks_p"])}</p></div>'
             f'<ul class="lp-strip">{cards}</ul></section>')
+
+
+def ads_window(w):
+    """A small 3D picture inside the feed: its frames follow the scroll with a slight lag, and the page itself never stops.
+    The frames come in one file, fetched when the picture is a screen away; without motion there are two stills."""
+    return f"""<section class="lp-win" id="window"><div class="wrap">
+  <div class="lp-win-h"><h2>{escape(w['h'])}</h2><p class="sub">{escape(w['p'])}</p></div>
+  <div class="lp-win-pic" data-win="/lp/{w['pack']}.bin?v={LP_V}" data-sizes="{' '.join(str(n) for n in w['sizes'])}" role="img" aria-label="{escape(w['alt'])}">
+    <img src="/lp/{w['pack']}-first.webp" width="720" height="720" alt="" loading="lazy" decoding="async"><img class="lp-win-last" src="/lp/{w['pack']}-last.webp" width="720" height="720" alt="" loading="lazy" decoding="async"></div>
+  <div class="lp-win-say"><p>{escape(w['say'])}</p><p><b>{escape(w['keep'])}</b></p><small>{escape(w['small'])}</small></div>
+</div></section>
+"""
+
+
+def ads_steps(t, a, name):
+    """One question at a time on one picture of the wall: the answers draw on it and move the one price; the request is the last tap.
+    Every tile is a label around an input of the price builder, so app.js still adds up the sum."""
+    v = a["steps"]
+    def tile(kind, group, label, price, code, h, p, tag, img, on):
+        second = price == "second"
+        num = "" if second else f' data-p="{fill(price).lstrip("$")}"'
+        pic = f'<img src="/lp/{img}.webp" width="480" height="360" alt="" loading="lazy" decoding="async">' if img else '<i class="ask-q" aria-hidden="true">?</i>'
+        return (f'<label class="ask-tile{"" if img else " wide"}"><input type="{kind}" name="{group}"{num}{" data-second" if second else ""} data-code="{code}" data-label="{escape(label)}"{" checked" if on else ""}>'
+                f'{pic}<span><b>{escape(h)}</b>{f"<small>{escape(p)}</small>" if p else ""}<em>{escape(tag)}</em></span></label>')
+    P = TV_P
+    size = (f'<fieldset class="ask-size"><legend>{escape(v["size_h"])}</legend>'
+            f'<label class="opt"><input type="radio" name="size" data-core data-p="{P["base"]}" data-code="W1" data-label="Up to 65 in" checked><span>Up to 65 in</span><b>${P["base"]}</b></label>'
+            f'<label class="opt"><input type="radio" name="size" data-core data-p="{P["big"]}" data-code="W2" data-label="66 to 85 in"><span>66 to 85 in</span><b>${P["big"]}</b></label></fieldset>')
+    steps = ""
+    for i, q in enumerate(v["q"], 1):
+        many = q.get("many")
+        note = f'<p class="ask-note">{escape(q["note"])}</p>' if q.get("note") else ""
+        go = (f'<button type="button" class="btn btn-accent btn-wide" data-next data-none="{escape(many[0])}" data-some="{escape(many[1])}">{escape(many[0])}</button>' if many
+              else '<button type="button" class="ask-keys" data-next>Next</button>')
+        steps += (f'<fieldset data-step="{i}" data-id="{q["id"]}"{" class=" + chr(34) + "on" + chr(34) if i == 1 else ""}><legend tabindex="-1">{escape(q["h"])}</legend>'
+                  f'<div class="ask-tiles">{"".join(tile(*x) for x in q["tiles"])}</div>{note}{go}</fieldset>')
+    cities = (f'<option value="" disabled hidden selected>{escape(t["f_pick"])}</option>'
+              + "".join(f'<optgroup label="{escape(county)}">' + "".join(f"<option>{escape(n)}</option>" for n in cs) + "</optgroup>" for county, cs in COUNTIES)
+              + f"<option>{escape(t['f_other'])}</option>")
+    known = {n for _, cs in COUNTIES for n in cs}
+    assert set(v["cities"]) <= known, v["cities"]
+    def chips(names, sel):
+        return "".join(f'<button type="button" class="ask-chip" data-set="{sel}" data-value="{escape(n)}" aria-pressed="false">{escape(n)}</button>' for n in names)
+    whens = f'<option value="" disabled hidden selected>{escape(t["f_pick"])}</option>' + "".join(f"<option>{escape(n)}</option>" for n in t["f_when_opts"])
+    n = len(v["q"])
+    form = f"""<form id="qform" data-clarity-mask="True" {form_data(t)} data-more="{escape(a['more'])}" data-more-url="/">
+      <select name="service" hidden aria-hidden="true" tabindex="-1"><option data-key="{a['service']}" selected>{escape(name)}</option></select>
+      <textarea name="details" hidden aria-hidden="true" tabindex="-1"></textarea>
+      <div data-step="{n + 1}" data-id="city" role="group" aria-labelledby="ask-city"><h3 id="ask-city" tabindex="-1">{escape(v['city_h'])}</h3>
+        <div class="ask-chips">{chips(v['cities'], 'city')}<button type="button" class="ask-chip" data-other aria-expanded="false">{escape(v['city_more'])}</button></div>
+        <label class="ask-field" data-more-city>{t['f_city']}<select name="city" required>{cities}</select></label></div>
+      <div data-step="{n + 2}" data-id="when" role="group" aria-labelledby="ask-when"><h3 id="ask-when" tabindex="-1">{escape(v['when_h'])}</h3>
+        <div class="ask-chips">{chips(t['f_when_opts'], 'when')}</div>
+        <label class="ask-field ask-plain">{t['f_when']}<select name="when" required>{whens}</select></label>
+        <p class="ask-note">{escape(v['when_note'])}</p></div>
+      <div data-step="{n + 3}" data-id="phone" role="group" aria-labelledby="ask-phone"><h3 id="ask-phone" tabindex="-1">{escape(v['phone_h'])}</h3>
+        <p class="ask-sum"><span data-sum></span> <button type="button" data-goto="1">{escape(v['change'])}</button></p>
+        <label class="ask-field">{escape(t['f_phone'])}<input name="phone" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" required></label>
+        <label class="ask-field">{t['f_name']} (optional)<input name="name" maxlength="60" autocomplete="given-name"></label>
+        <details class="ask-more"><summary>{escape(v['note_h'])}</summary><textarea data-note rows="3" maxlength="400" aria-label="{escape(v['note_h'])}"></textarea></details>
+        <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+        <label class="optin"><input type="checkbox" name="optin" value="yes"><span>{escape(t['optin'])} <a href="/privacy/">{escape(t['pp'])}</a> · <a href="/terms/">{escape(t['terms'])}</a></span></label>
+        <div class="ts" data-ts></div>
+        <button class="btn btn-accent btn-wide" type="submit">{escape(v['send'])}</button>
+        <p class="hint">{escape(v['after'])} {escape(t["f_photo"].replace("[PH]", SITE["phone_display"]))}</p></div>
+    </form>"""
+    wall = f"""<div class="ask-wall"><div class="lp-pic" data-wall>
+      <img class="lp-room" src="/lp/{a['hero']}-800.webp" width="1600" height="1067" alt="{escape(a['hero_alt'])}" loading="lazy" decoding="async">
+      <i class="w-studs" aria-hidden="true"></i><i class="w-stone" aria-hidden="true"></i><i class="w-cord" aria-hidden="true"></i><i class="w-bar" aria-hidden="true"></i>
+      <div class="lp-tv" aria-hidden="true"><img src="/lp/screen-640.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></div>
+      <p class="w-tags" aria-hidden="true"><span data-tag="old">Old TV down</span><span data-tag="second">+ second TV</span></p>
+      <output class="w-price" data-price aria-live="polite">$[W1]</output></div>
+      <div class="ask-inch"><button type="button" data-inch-step="-1" aria-label="Smaller TV">&minus;</button><b data-ask-inch>65&Prime; TV</b><button type="button" data-inch-step="1" aria-label="Bigger TV">+</button></div></div>"""
+    return f"""<script>document.documentElement.classList.add("ask-on")</script>
+<section class="lp-ask" id="quote" data-ask><div class="wrap">
+  <h2>{escape(v['ask_h'])}</h2>
+  <div class="ask-in">{wall}
+  <div class="ask-body">
+    <div class="ask-nav"><button type="button" data-back hidden>{escape(v['back'])}</button><ol aria-hidden="true">{"<li></li>" * (n + 3)}</ol><button type="button" data-skip>{escape(v['skip'])}</button></div>
+    <form class="calc" data-calc data-off="{P['second_off']}" data-msg="TV mounting, picked on the ad page:" data-total-label="Price shown" data-service="{escape(name)}" data-min="0">{size}{steps}<output data-total hidden>$[W1]</output></form>
+    {form}
+    <p class="ask-talk">{escape(v['talk'])} <a href="tel:{SITE['phone_e164']}" data-ev="call">Call {SITE['phone_display']}</a></p>
+  </div></div>
+</div></section>
+"""
+
+
+def ads_how(v):
+    """What happens after the request, in three pictures: a drawn text message, then two frames of our 3D scene."""
+    chat = f'<div class="how-chat" aria-hidden="true"><p>{escape(v["chat"][0])}</p><p>{escape(v["chat"][1])}</p></div>'
+    cards = "".join(f'<li>{f"""<img src="/lp/{img}.webp" width="720" height="540" alt="" loading="lazy" decoding="async">""" if img else chat}<b>{escape(h)}</b><span>{escape(p)}</span></li>'
+                    for img, h, p in v["how"])
+    return f'<section class="lp-how"><div class="wrap"><h2>{escape(v["how_h"])}</h2><ol>{cards}</ol></div></section>'
+
+
+def ads_looks(v):
+    """Rooms with a TV on the wall: stock pictures, and the page says so next to them."""
+    figs = "".join(f'<figure><img src="/lp/{n}-800.webp" width="{w}" height="{h}" alt="{escape(alt)}" loading="lazy" decoding="async"><figcaption>{escape(cap)}</figcaption></figure>'
+                   for n, cap, alt, w, h in v["looks"])
+    return (f'<section class="lp-looks"><div class="wrap"><h2>{escape(v["looks_h"])}</h2><p class="sub">{escape(v["looks_p"])}</p><div class="looks">{figs}</div>'
+            f'<a class="btn btn-accent" href="#quote" data-bar>Get my price</a></div></section>')
 
 
 def ads_page(a):
@@ -1748,6 +1849,16 @@ def ads_page(a):
     no = sec(escape(t["excludes"]), '<ul class="crosses">' + "".join(f"<li>{escape(x)}</li>" for x in dont) + "</ul>") if dont else ""
     own = "".join(f'<figure><img src="/work/{n}-640.jpg" srcset="/work/{n}-640.jpg 640w, /work/{n}-1200.jpg 1200w" sizes="(min-width:900px) 30vw, 92vw" width="1200" height="900" '
                   f'loading="lazy" decoding="async" alt="{escape(cap)}"><figcaption>{escape(cap)}</figcaption></figure>' for n, cap in a["own"])
+    v = a.get("steps")   # the version of one question at a time; without "steps" in ads_pages.json the page is the earlier one
+    facts = (f'<ul class="ticks">{points}</ul>\n    <figure class="lp-rv"><blockquote>“{escape(quote_one)}”</blockquote><figcaption>{escape(reviews[0])} · Thumbtack</figcaption></figure>'
+             if not v else f'<a class="lp-taps" href="#window">{escape(v["taps"])}{icon("right")}</a>')
+    core = (ads_window(v["win"]) + ads_steps(t, a, name)) if v else f"{ads_picks(a, build)}\n{middle}"
+    band = "" if v else (f"""<section class="lp-band"><img src="/lp/{a['band']}-800.webp" srcset="/lp/{a['band']}-800.webp 800w, /lp/{a['band']}-1600.webp 1600w" sizes="(max-width:899px) 178vw, 100vw" width="1600" height="900" alt="" loading="lazy" decoding="async">"""
+                         f"""<div class="wrap"><h2>{escape(promise[0].replace('-', chr(0x2011)))}</h2><p>{escape(promise[1])}</p></div></section>""")
+    how_sec = sec(escape(t["how_h"]), f'<ol class="how">{how}</ol>')
+    own_sec = sec("From our own jobs", f'<div class="lp-own">{own}</div>')
+    revs = reviews_sec("en", s["slug"] if s else "small-repairs", slice(0 if v else 1, None))
+    below = ads_how(v) + "\n" + ads_looks(v) + "\n" + revs if v else how_sec + "\n" + own_sec + "\n" + revs
     return html + f"""<header class="top"><div class="wrap top-in">
   <span class="logo">{logo()}</span>
   <a class="btn btn-sm btn-light lp-tel" {call}>{icon("phone")}{SITE['phone_display']}</a>
@@ -1757,19 +1868,15 @@ def ads_page(a):
   {ads_hero(a)}
   <div class="lp-say">
     <h1>{escape(a['h1'])}</h1>
-    <p class="lead">{escape(a['lead'])}</p>
+    <p class="lead">{escape((v or a)['lead'])}</p>
     <div class="cta"><a class="btn btn-accent" href="#quote">Get my price{icon("right")}</a><a class="btn btn-light" {call}>{icon("phone")}Call us</a></div>
     <p class="lp-where">{escape(ADS_CITIES)}</p>
-    <ul class="ticks">{points}</ul>
-    <figure class="lp-rv"><blockquote>“{escape(quote_one)}”</blockquote><figcaption>{escape(reviews[0])} · Thumbtack</figcaption></figure>
+    {facts}
   </div>
 </section>
-{ads_picks(a, build)}
-{middle}
-<section class="lp-band"><img src="/lp/{a['band']}-800.webp" srcset="/lp/{a['band']}-800.webp 800w, /lp/{a['band']}-1600.webp 1600w" sizes="(max-width:899px) 178vw, 100vw" width="1600" height="900" alt="" loading="lazy" decoding="async"><div class="wrap"><h2>{escape(promise[0].replace('-', chr(0x2011)))}</h2><p>{escape(promise[1])}</p></div></section>
-{sec(escape(t['how_h']), f'<ol class="how">{how}</ol>')}
-{sec("From our own jobs", f'<div class="lp-own">{own}</div>')}
-{reviews_sec("en", s["slug"] if s else "small-repairs", slice(1, None))}
+{core}
+{band}
+{below}
 {no}
 {faq_html(t, faq)}
 </main>
