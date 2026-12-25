@@ -1002,12 +1002,13 @@ FILM_HEAD = """<script>(function(h){var c=navigator.connection||{},t="deviceMemo
 """
 
 
-def film_markup(*, base, room, told, screens, label, skip, skip_href, ask, more, done_alt, cards, marks=None, skip_shown=False, rooms="", cut=None):
+def film_markup(*, base, room, told, screens, label, skip, skip_href, ask, more, done_alt, cards, marks=None, skip_shown=False, rooms="", cut=None, ink=""):
     """The scroll film as its own section: a still and a list of cards until its script mounts the player.
     `skip_shown`: the way past the film stays in sight on the stage.
     `rooms`: the ready switch between two rooms of the same film; the page opens in `room`, the other loads on a tap.
     `more`: the word of the nudge that shows at rest: the film goes on with the scroll.
     `cut`: the frame of the film's one hard cut; from there the player marks the track with data-after-cut.
+    `ink`: "dark" where the room itself is light: dark words and no shade behind them (film-service.css).
     `cards` is the ready <li data-card> list; the player takes each card's frames from the package's meta.json."""
     r = base + room + "/"
     # how the scroll runs through this film (film/pace.py): shorter where the picture hardly moves
@@ -1017,7 +1018,7 @@ def film_markup(*, base, room, told, screens, label, skip, skip_href, ask, more,
     marks = f' data-marks="{escape(json.dumps(marks))}"' if marks else ""      # film frames with a name, for the words that move with it
     after = f' data-cut="{cut}"' if cut is not None else ""
     past = f'  <a class="v2-film-skip{" v2-film-skip-shown" if skip_shown else ""}" href="{skip_href}" data-ev="film_skip">{escape(skip)}</a>\n'
-    return f"""<section class="v2-film-track" id="film" data-film="{base}"{after} data-room="{room}" data-told="{told}"{marks}{pace} style="{size}" aria-label="{escape(label)}">
+    return f"""<section class="v2-film-track" id="film" data-film="{base}"{after}{f' data-ink="{ink}"' if ink else ""} data-room="{room}" data-told="{told}"{marks}{pace} style="{size}" aria-label="{escape(label)}">
 {"" if skip_shown else past}  <div class="v2-film-stage">
 {past if skip_shown else ""}    <div class="v2-film-load"></div>
 {rooms}    <div class="v2-film-pic">
@@ -1506,13 +1507,13 @@ SHOT = {"tv-mounting": ("38%", "52%", "center top"), "furniture-assembly": ("62%
 # The slot sits between the first screen and the price builder, full width, no padding; nothing above it clips overflow,
 # so a sticky stage inside works. The scene's own markup and player come from the service-scenes work (same film.js as home).
 # slug -> {"take": name in service_films.json and folder inside the version, "version": deployed package under /film/,
-#          "told": cards read aloud, optional "screens" (the scene's own count otherwise) and "room"}. Empty until a package is deployed.
+#          "told": cards read aloud, optional "screens" (the scene's own count otherwise), "room" and "ink": "dark" (a light room)}. Empty until a package is deployed.
 SERVICE_FILM = {
     # the whole first film, 16 screens; cards from film_furniture.json
     "furniture-assembly": {"page": "furniture", "take": "film", "version": "dd01-f13ee44a", "after": True},
     "tv-mounting": {"take": "tvwall", "version": "dd01-06479980", "told": "3,4,6"},
     "setup-day": {"take": "home", "version": "dd01-56ec106a", "told": "4,6,7"},
-    "small-repairs": {"take": "repair", "version": "dd01-990824e7", "told": "4,6,7"},
+    "small-repairs": {"take": "repair", "version": "dd01-b649e134", "told": "4,6,7", "ink": "dark"},
     "heavy-lifting": {"take": "heavy", "version": "dd01-d4a6755e", "told": "4,5,7"},
     "closets": {"take": "closet", "version": "dd01-437bac37", "told": "3,6,7"},
     "home-setup": {"take": "storm", "version": "dd01-f32adfde", "told": "4,5,7"},
@@ -1564,7 +1565,7 @@ def service_film(s, lang):
     label = f'{FILM_WORD[lang]}: {s[lang]["name"]}'
     return (f'<link rel="stylesheet" href="/film.css?v={FILM_V}">\n<link rel="stylesheet" href="/film-service.css?v={FILM_V}">\n' + FILM_HEAD
             + film_markup(base=f'/film/{f["version"]}/{f["take"]}/', room=f.get("room", "stage"), told=f.get("told", ""), screens=f.get("screens", scene["screens"]),
-                          label=label, skip=t["skip"], skip_href="#calc" if built else "#film-end", ask=t["ask"], more=FILM_T[lang]["more"], done_alt=text["cards"][-1]["h"], cards=cards, skip_shown=True)
+                          label=label, skip=t["skip"], skip_href="#calc" if built else "#film-end", ask=t["ask"], more=FILM_T[lang]["more"], done_alt=text["cards"][-1]["h"], cards=cards, skip_shown=True, ink=f.get("ink", ""))
             + SERVICE_FILM_BAR + ("" if built else '<div id="film-end"></div>\n'))
 
 

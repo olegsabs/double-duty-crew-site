@@ -866,7 +866,7 @@
  "repair": {
   "slug": "small-repairs",
   "last": 540,
-  "screens": 8,
+  "screens": 8, "ranges": {"two": [238, 304], "numbers": [329, 396], "price": [414, 462], "done": [464, 540]},
   "text": {
    "en": {
     "cta": "Get my price",
