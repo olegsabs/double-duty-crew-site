@@ -282,40 +282,33 @@ input:is([type=checkbox],[type=radio]){accent-color:var(--teal);flex:none;width:
 .v2-rooms [aria-pressed=true] img{opacity:1}
 .v2-rooms b{position:absolute;top:6px;right:6px;min-width:24px;height:24px;padding:0 6px;border-radius:100px;background:var(--ink);color:#fff;font-size:13px;line-height:24px;text-align:center}
 .v2-room{overflow:hidden;border-radius:16px;aspect-ratio:6/5;position:relative;background:var(--sand-2)}
-.v2-room-pic{position:absolute;left:50%;top:0;height:100%;aspect-ratio:4/3;transform:translateX(-50%)}
-.v2-wide .v2-room-pic{left:0;top:50%;width:100%;height:auto;aspect-ratio:6/5;transform:translateY(-50%)}
-.v2-wide .v2-tag{left:calc(2% + var(--x)*.96%)}
+.v2-room-pic{container-type:inline-size;position:absolute;left:0;top:50%;width:100%;aspect-ratio:6/5;transform:translateY(-50%)}
 .v2-room-pic>:is(img,[data-layer]){position:absolute;inset:0;width:100%;height:100%;max-width:none}
 .v2-room-pic>[data-layer]{opacity:0;transform:translateY(-2.5%);transition:opacity .3s ease,transform .38s cubic-bezier(.2,.8,.2,1)}
-.v2-room:has([data-task=tv]:checked) [data-layer=tv],
-.v2-room:has([data-task=sound]:checked) [data-layer=bar],
-.v2-room:has([data-task=console]:checked) [data-layer=stand],
-.v2-room:has([data-task=bed]:checked) [data-layer=bed],
-.v2-room:has([data-task=art]:checked) [data-layer=art],
-.v2-room:has([data-task=curtain]:checked) [data-layer=curtain],
-.v2-room:has([data-task=mirror]:checked) [data-layer=mirror],
-.v2-room:has([data-task=vanity]:checked) [data-layer=vanity],
-.v2-room:has([data-task=twin]:checked) [data-layer=twin],
-.v2-room:has([data-task=desk]:checked) [data-layer=desk],
-.v2-room:has([data-task=shelf]:checked) [data-layer=shelf],
-.v2-room:has([data-task=hooks]:checked) [data-layer=hooks],
 .v2-room-pic>[data-layer=night2].on,
+.v2-room:has([data-task=tv]:checked) [data-layer=tv],
+.v2-room:has([data-task=cover]:checked) [data-layer=cover],
+.v2-room:has([data-task=sound]:checked) [data-layer=sound],
+.v2-room:has([data-task=console]:checked) [data-layer=console],
+.v2-room:has([data-task=floats]:checked) [data-layer=floats],
+.v2-room:has([data-task=bed]:checked) [data-layer=bed],
+.v2-room:has([data-task=twin]:checked) [data-layer=twin],
 .v2-room:has([data-task=night]:checked) [data-layer=night],
 .v2-room:has([data-task=side]:checked) [data-layer=side],
 .v2-room:has([data-task=dresser]:checked) [data-layer=dresser],
-[data-kit=nursery]:has([data-task=dresser]:checked) [data-layer=shade],
+.v2-room:has([data-task=desk]:checked) [data-layer=desk],
+.v2-room:has([data-task=shelf]:checked) [data-layer=shelf],
+.v2-room:has([data-task=vanity]:checked) [data-layer=vanity],
 .v2-room:has([data-task=crib]:checked) [data-layer=crib],
-.v2-room:has([data-task=cover]:checked) [data-layer=cord],
-[data-kit=media]:has([data-task=tv]:checked) [data-layer=cord],
-[data-kit=nursery]:has([data-task=dresser]:checked):has([data-task=anchor]:checked) [data-layer=strap]{opacity:1;transform:none}
-/* The cord hangs from a new TV until its cover is on. */
-.v2-room-pic>[data-layer=cord]{inset:46% auto 25% 45.1%;width:.7%;height:auto;border-radius:4px;background:#15191a}
-.v2-room:has([data-task=cover]:checked) [data-layer=cord]{width:2.2%;left:44.4%;border-radius:2px;background:#f4ecdc;box-shadow:0 0 0 1px #14201f1f,2px 1px 4px #14201f33}
-.v2-room:has([data-task=sound]:checked) [data-layer=cord]{top:51.5%}
-.v2-room:has([data-task=console]:checked) [data-layer=cord]{bottom:37.4%}
-.v2-room-pic>[data-layer=strap]{inset:35% auto auto 48.6%;width:1.6%;height:5.4%;border-radius:2px;background:linear-gradient(90deg,#a98445,#e0c382 45%,#b08a48);box-shadow:1px 1px 3px #14201f4d}
-/* --x runs over the part of the picture a phone shows; the tag hangs by the same share of its own width, so no language pushes it out. */
-.v2-tag{position:absolute;left:calc(5% + var(--x)*.9%);top:var(--y);transform:translate(calc(var(--x)*-1%),-50%);display:flex;align-items:center;gap:8px;min-height:44px;padding:5px 13px 5px 6px;border-radius:100px;background:#fffcf7;color:var(--ink);box-shadow:0 6px 20px -6px #14201f66,0 0 0 1px #14201f14;font-size:13px;font-weight:600;line-height:1.16;letter-spacing:-.01em;white-space:nowrap;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:background .22s,color .22s}
+.v2-room:has([data-task=dresser]:checked):has([data-task=anchor]:checked) [data-layer=anchor],
+.v2-room:has([data-task=art]:checked) [data-layer=art],
+.v2-room:has([data-task=mirror]:checked) [data-layer=mirror],
+.v2-room:has([data-task=curtain]:checked) [data-layer=curtain],
+.v2-room:has([data-task=hooks]:checked) [data-layer=hooks]{opacity:1;transform:none}
+/* --x runs over the picture; the tag hangs by the same share of its own width, so no language pushes it out. */
+.v2-tag{--l:var(--x);--t:var(--y);position:absolute;left:calc(2% + var(--l)*.96%);top:var(--t);transform:translate(calc(var(--l)*-1%),-50%);display:flex;align-items:center;gap:8px;min-height:44px;padding:5px 13px 5px 6px;border-radius:100px;background:#fffcf7;color:var(--ink);box-shadow:0 6px 20px -6px #14201f66,0 0 0 1px #14201f14;font-size:13px;font-weight:600;line-height:1.16;letter-spacing:-.01em;white-space:nowrap;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:background .22s,color .22s}
+/* A big picture has room to hang the tag at the thing itself: --wx, --wy. */
+@container(min-width:560px){.v2-tag{--l:var(--wx,var(--x));--t:var(--wy,var(--y))}}
 .v2-tag i{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:50%;background:var(--ink);color:#fff}
 .v2-tag b{display:block;font-weight:600;color:var(--text-coral);font-variant-numeric:tabular-nums}
 .v2-tag .v2-ic,.v2-chips .v2-ic{stroke-width:2.2}
@@ -426,12 +419,12 @@ footer .v2-wrap>div+div{border-top:1px solid #ffffff35;font-size:13px;color:#d9d
 footer .v2-wrap>div>span{margin:10px 0}
 /* On a phone a chosen thing keeps only its tick: six dark tags would hide the room, and the price is in the lines below. */
 @media(max-width:579px){
- .v2-wide .v2-tag:has(:checked){padding-inline:6px;gap:0}
- .v2-wide .v2-tag:has(:checked)>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .v2-tag:has(:checked){padding-inline:6px;gap:0}
+ .v2-tag:has(:checked)>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 }
 @media(max-width:359px){
- .v2-wide .v2-tag{gap:6px;padding-right:9px;font-size:12px}
- .v2-wide .v2-tag i{width:28px;height:28px}
+ .v2-tag{gap:6px;padding-right:9px;font-size:12px}
+ .v2-tag i{width:28px;height:28px}
  .v2-styles button{padding-inline:6px;font-size:13px}
 }
 @media(min-width:360px){

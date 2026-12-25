@@ -382,6 +382,11 @@ const locales = {
     "Карниз-трек на стелю з гіпсокартону, до 3 м",
     "Riel de cortina en techo de drywall, hasta 3 m"
   ],
+  "task.floats": [
+    "Навесные полки, до 2 шт.",
+    "Навісні полиці, до 2 шт.",
+    "Repisas flotantes, hasta 2"
+  ],
   "task.lights": [
     "Ваши гирлянды на патио, до 15 м, розетка рядом",
     "Ваші гірлянди на патіо, до 15 м, розетка поруч",
@@ -501,6 +506,11 @@ const locales = {
     "Столик",
     "Столик",
     "Mesita"
+  ],
+  "tag.floats": [
+    "Полки",
+    "Полиці",
+    "Repisas"
   ],
   "tag.hooks": [
     "Крючки",
