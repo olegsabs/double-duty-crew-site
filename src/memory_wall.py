@@ -61,6 +61,8 @@ def designer():
     for l in W["layouts"]:
         assert all(sum(map(len, l["cols"][str(s["n"])])) == s["n"] for s in W["sets"]), f'layout {l["id"]}: the number of frames does not match the set'
     walls = "".join(_pick("wall", w["id"], f'<i class="mw-dot" style="background:{w["hex"]}"></i><b>{escape(w["name"])}</b>', w["id"] == "none") for w in W["walls"])
+    sizes = (_pick("size", "std", f'<b>Regular wall</b><em>+{usd(p["paint"])}</em><small>up to 12 ft wide, 9 ft high</small>', True)
+             + _pick("size", "big", "<b>Bigger wall or hallway</b><em>by photo</em><small>you get the price before you decide</small>", False))
     data = escape(json.dumps({"prices": p, "walls": {w["id"]: w["hex"] for w in W["walls"]},
                                "size": SIZE, "gap": GAP, "layouts": {l["id"]: l["cols"] for l in W["layouts"]}}))
     return f"""<section class="mw-lab" id="wall" data-mw="{data}">
@@ -71,11 +73,13 @@ def designer():
     <span class="mw-tag">Example, stock photos</span>
   </div>
   <div class="mw-panel">
+    <label class="mw-try"><input type="file" accept="image/*" multiple>{{camera}}<span><b>Start with your photos</b><small>Add them all at once and the wall sizes itself to fit. They stay on your phone.</small></span></label>
+    <p class="mw-fit" hidden></p>
     <fieldset><legend>How many?</legend><div class="mw-row">{sets}</div></fieldset>
     <fieldset><legend>Which layout?</legend><div class="mw-row">{layouts}</div></fieldset>
     <fieldset><legend>Which frame?</legend><div class="mw-row mw-four">{styles}</div></fieldset>
-    <fieldset><legend>Wall color? <span>We paint it for {usd(p["paint"])}</span></legend><div class="mw-row mw-walls">{walls}</div></fieldset>
-    <label class="mw-try"><input type="file" accept="image/*" multiple>{{camera}}<span><b>Try it with your photos</b><small>They stay on your phone. Nothing is uploaded.</small></span></label>
+    <fieldset><legend>Wall color? <span>We paint a regular wall for {usd(p["paint"])}</span></legend><div class="mw-row mw-walls">{walls}</div></fieldset>
+    <fieldset class="mw-big" hidden><legend>How big is the wall?</legend><div class="mw-row mw-two">{sizes}</div></fieldset>
     <div class="mw-sum"><p><output class="mw-total">{usd(p["10"])}</output><small>Prints, frames, delivery and hanging. Before sales tax.</small></p><a class="btn btn-accent" href="#quote">I want this wall</a></div>
   </div>
 </section>"""

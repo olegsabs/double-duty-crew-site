@@ -80,3 +80,13 @@
   .mw-how li{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){.mw-f{animation:none}.mw-paint{transition:none}}
+.mw-two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.mw-own .mw-f{appearance:none;margin:0;font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mw-own .mw-f:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.mw-empty{background:#f1eee6}
+.mw-empty::after{content:"+";position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(14px,4.4vw,30px);font-weight:300;line-height:1;color:#7d7a72}
+.mw-canvas .mw-empty{background:#e7e3da;box-shadow:inset 0 0 0 1px #0002}
+.mw-picked{outline:3px solid var(--coral,#c2553a);outline-offset:2px;z-index:2;transform:scale(1.04)}
+.mw-f{transition:transform .2s var(--ease)}
+.mw-fit{margin:-4px 2px 0;font-size:14px;line-height:1.4;color:var(--muted)}
+.mw-fit b{color:var(--ink)}
