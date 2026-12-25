@@ -12,6 +12,11 @@
  "look-art": 6636257, "look-frame": 7546215, "look-curtain": 7587780, "look-mirror": 6580393, "look-shelves": 5673447, "anchor-tile": 6956846, "dresser-tile": 6956842,
  "win-furniture": "frames of our own 3D scene of the console (package dd01-f13ee44a, square, 640)",
  "win-wall, patch-tile": "frames of our own 3D scene of the small repairs (package dd01-990824e7, square, 640)",
+ "set-movein, movein-tile": 7587783, "set-bedroom": "crop of bedroom",
+ "set-wall, set-boxes, set-tv, set-bar, set-stand": "generated for the home page 2026-12-21 (site-v2/concepts/1, plates/before, plates/clean), cut into aligned layers",
+ "set-nursery": "generated for the home page 2026-12-21 (site-v2/concepts/2)",
+ "set-setup, setup-tile": "generated for the home page 2026-12-21 (site-v2/concepts/3)",
+ "stand-tile": "last frame of win-furniture, our own 3D scene",
  "how-1, how-2, how-3": "our own Blender render: walnut board, brass numbers (phone screen: 7546217)",
  "arm": "our own photo, src/static/work/tv-mount-1200.jpg"
 }

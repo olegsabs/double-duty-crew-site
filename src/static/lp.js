@@ -97,7 +97,7 @@
     var dial = document.getElementById('lp-inch'), slug = ask.dataset.ask;
     var SIZES = dial ? dial.dataset.sizes.split(' ').map(Number) : [], now = 0, inch = 65, wait = 0, told = {};
     var cityAt = list.map(function (s) { return s.dataset.id; }).indexOf('city');
-    var things = all('[data-tile]').map(thing);
+    var things = all('[data-tile]').map(thing), sets = [];
 
     function tell(ev) { if (!told[ev]) { told[ev] = 1; document.dispatchEvent(new CustomEvent('ddc:track', { detail: { ev: ev } })); } }
     function on(label) { var i = find(label); return !!i && i.checked; }
@@ -141,7 +141,7 @@
       var c = {
         'w-regular': on('Drywall on wood studs'), 'w-concrete': on('Concrete, block or metal studs'), 'w-arm': on('Full-motion arm'),
         'w-loose': now === 2 || on('Cord cover on the wall'), 'w-cover': on('Cord cover on the wall'), 'w-sound': on('Mount a soundbar'),
-        'w-old': on('Take down the old TV'), 'w-second': on('Second TV in the same visit')
+        'w-old': on('Take down the old TV'), 'w-second': on('Second TV in the same visit'), 'w-stand': on('TV stand assembly')
       };
       Object.keys(c).forEach(function (k) { wall.classList.toggle(k, c[k]); });
       wall.style.setProperty('--inch', inch);
@@ -196,10 +196,11 @@
       var names = got.filter(function (i) { return i.name !== 'size'; }).map(line);
       if (dial) names.unshift(inch + '″ TV');
       else names = things.filter(function (t) { return t.count(); }).map(function (t) { return t.name() + (t.count() > 1 ? ' × ' + t.count() : ''); });
+      sets.forEach(function (c) { c.draw(); });
       var none = !dial && !got.length;
       q('[data-sum]').textContent = none ? 'Nothing picked yet. Tell us in the note.' : names.concat(shown).join(' · ');
       var saved = dial ? null : calc.querySelector('[data-volume]');
-      box.value = none && !note.value.trim() ? '' : calc.dataset.msg + (dial ? '\nTV: ' + inch + ' in' : '') + '\n' + (none ? 'Nothing picked' : got.map(line).join('\n'))
+      box.value = none && !note.value.trim() ? '' : calc.dataset.msg + (dial ? '\nTV: ' + inch + ' in' : '') + taken() + '\n' + (none ? 'Nothing picked' : got.map(line).join('\n'))
         + (saved && !saved.hidden ? '\n' + saved.textContent : '') + (none ? '' : '\n' + calc.dataset.totalLabel + ': ' + shown)
         + (note.value.trim() ? '\nNote: ' + note.value.trim() : '');
       // What the page after the request needs: the picks with their price codes, the sum and the picture.
@@ -223,6 +224,81 @@
         if (words && !told.note) { told.note = 1; head.parentNode.open = true; }
         head.textContent = words ? (none ? 'What do you need done?' : head.dataset.otherH) : 'Add a note';
       }
+    }
+
+    // A ready set (the section above): its rows are taken off by a tap, the button puts the rest on the list below.
+    // The list stays the only place where the request is counted; a set only shows the same sum for its own rows.
+    function set(el) {
+      var rows = [].slice.call(el.querySelectorAll('[data-item]')), go = el.querySelector('[data-take]'), total = el.querySelector('[data-set-total]');
+      var save = el.querySelector('[data-save]'), pic = el.querySelector('.set-wall'), fixed = el.dataset.fixed, gave = {}, took = false;
+      function has(r) { return r.getAttribute('aria-pressed') !== 'false'; }
+      function tile(k) { return things.filter(function (t) { return t.key === k; })[0]; }
+      function wants() {
+        var w = {};
+        if (fixed) w[fixed] = { n: 1, k: 0 };
+        rows.forEach(function (r) { if (r.dataset.for) w[r.dataset.for] = { n: has(r) ? +r.dataset.n : 0, k: +r.dataset.k }; });
+        return w;
+      }
+      // Still on the list as it was put there?
+      function whole() {
+        if (!took) return false;
+        return Object.keys(gave).every(function (k) { return tile(k).count() >= gave[k]; })
+          && rows.every(function (r) { return !r.dataset.label || on(r.dataset.label) === has(r); });
+      }
+      var me = { name: el.dataset.name, whole: whole };
+      me.draw = function () {
+        var sum = 0, pieces = 0, built = 0, all = true;
+        rows.forEach(function (r) {
+          var n = +(r.dataset.n || 1), p = r.hasAttribute('data-tv') ? +calc.querySelector('[data-core]:checked').dataset.p : +r.dataset.p;
+          if (r.hasAttribute('data-tv')) { r.querySelector('em').textContent = '$' + p; r.querySelector('b').textContent = inch + '″ TV on the wall'; }
+          if (pic) pic.classList.toggle('no-' + r.dataset.show, !has(r));
+          if (!has(r)) { all = false; return; }
+          sum += p * n;
+          if (r.dataset.piece) { pieces += n; built += p * n; }
+        });
+        if (rows.length) {
+          var off = Math.round(built * (pieces >= 5 ? 10 : pieces >= 3 ? 5 : 0) / 100), text = '$' + (sum - off);
+          if (save) { save.hidden = !off; save.textContent = pieces + ' pieces in one visit: $' + off + ' off'; }
+          if (total.textContent !== text) { total.textContent = text; total.classList.remove('up'); void total.offsetWidth; total.classList.add('up'); }
+          go.disabled = !sum;
+        }
+        var mine = whole();
+        el.classList.toggle('took', mine);
+        go.textContent = mine ? go.dataset.done : all ? go.dataset.all : go.dataset.some;
+      };
+      rows.forEach(function (r) {
+        if (r.tagName === 'BUTTON') r.addEventListener('click', function () { r.setAttribute('aria-pressed', has(r) ? 'false' : 'true'); took = false; me.draw(); });
+      });
+      go.addEventListener('click', function () {
+        if (!whole()) {
+          var w = wants();
+          // Two packages do the same work: the second takes the place of the first.
+          if (fixed) [].forEach.call(document.querySelectorAll('[data-fixed]'), function (o) { if (o !== el && tile(o.dataset.fixed).count()) tile(o.dataset.fixed).set(0); });
+          Object.keys(w).forEach(function (k) {   // two sets may share a thing: only the difference to what this set gave before is added
+            var t = tile(k), n = t.count();
+            t.set(Math.max(w[k].n, n + w[k].n - Math.min(n, gave[k] || 0)), w[k].n ? w[k].k : undefined);
+            gave[k] = w[k].n;
+          });
+          rows.forEach(function (r) { var i = r.dataset.label && find(r.dataset.label); if (i) { i.closest('[data-step]').classList.add('done'); if (i.checked !== has(r)) { i.checked = has(r); changed(i); } } });
+          took = true;
+        }
+        tell('lp_set_' + el.dataset.setId);
+        go0();
+      });
+      if (pic) {   // the boxes are unpacked when the picture is well on the screen
+        if (!('IntersectionObserver' in window)) return me;
+        pic.classList.add('packed');
+        new IntersectionObserver(function (e, o) { if (e[e.length - 1].isIntersecting) { o.disconnect(); setTimeout(function () { pic.classList.remove('packed'); }, 500); } }, { threshold: .7 }).observe(pic);
+      }
+      return me;
+    }
+    function go0() {
+      go(0);
+      ask.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    }
+    function taken() {
+      var n = sets.filter(function (c) { return c.whole(); }).map(function (c) { return c.name; });
+      return n.length ? '\nSet: ' + n.join(', ') : '';
     }
 
     // The question about size is asked only when something on the list comes in sizes.
@@ -304,6 +380,7 @@
     document.addEventListener('ddc:track', function (e) { if (e.detail && e.detail.name === 'lead') ask.classList.add('is-sent'); });
     window.addEventListener('pageshow', draw);
     list[0].classList.add('on'); dots[0].className = 'now';
+    sets = [].map.call(document.querySelectorAll('[data-set-id]'), set);
     draw();
   }
 })();

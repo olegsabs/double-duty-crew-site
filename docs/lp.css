@@ -298,3 +298,63 @@
   .ask-bag li i{background:var(--paper)}
   .ask-bag li b:not(:empty){left:auto;right:8px;top:8px;min-width:28px;height:28px;font-size:15px}
 }
+/* ready sets: the picture is put together, the rows are taken off by a tap */
+.lp-sets{padding-block:clamp(44px,6vw,96px);background:var(--ink);color:#fffcf7}
+.lp-sets h2{color:inherit}
+.lp-sets .sub{margin-top:8px;font-size:18px;color:#d9ded6}
+.lp-sets .ask-note{color:#b9c2bb}
+.sets{display:grid;gap:22px;margin-top:22px}
+.set{overflow:hidden;border-radius:22px;background:var(--paper);color:var(--ink)}
+.set-pic{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--sand-2)}
+.set-wall{aspect-ratio:6/5}
+.set-pic img{display:block;width:100%;height:100%;object-fit:cover}
+.set-wall>*{position:absolute;inset:0;transition:opacity .5s var(--ease),transform .6s var(--ease)}
+.set-wall [data-layer=cord]{inset:50.9% auto 38.6% 44.4%;width:2.2%;border-radius:2px;background:#f4ecdc;box-shadow:0 0 0 1px #14201f1f,2px 1px 4px #14201f33}
+.set-wall.no-cord [data-layer=cord]{width:.7%;border-radius:4px;background:#15191a;box-shadow:none;transform:rotate(3deg)}
+.set-wall.no-bar [data-layer=cord]{top:46.8%}
+.set-wall.no-stand [data-layer=cord]{bottom:27.5%}
+.set-wall [data-layer=boxes]{opacity:0}
+.set-wall.no-stand [data-layer=stand],.set-wall.no-bar [data-layer=bar],.set-wall.packed [data-layer]{opacity:0}
+.set-wall.no-stand [data-layer=stand]{transform:translateY(5%)}
+.set-wall.no-bar [data-layer=bar]{transform:translateY(-3%)}
+.set-wall.packed [data-layer=boxes]{opacity:1}
+.set-wall.packed [data-layer=stand]{transform:translateY(5%)}
+.set-wall.packed [data-layer=tv]{transform:translateY(-6%)}
+.set-wall.packed [data-layer=bar]{transform:translateY(-3%)}
+.set-wall:not(.packed) [data-layer=stand]{transition-delay:.35s}
+.set-wall:not(.packed) [data-layer=cord]{transition-delay:.7s}
+.set-wall:not(.packed) [data-layer=tv]{transition-delay:.95s}
+.set-wall:not(.packed) [data-layer=bar]{transition-delay:1.4s}
+.set-wall:is(.no-stand,.no-bar,.no-cord) [data-layer]{transition-delay:0s}
+.set-say{position:relative;padding:20px 18px 18px}
+.set-say h3{margin:0 110px 10px 0;font:500 34px/1.05 Fraunces,Georgia,serif;letter-spacing:-.04em}
+.set-say .w-price{right:16px;top:-24px;font-size:34px;padding:12px 18px 14px}
+.set-say ul{margin:0;padding:0;list-style:none}
+.set-row{display:grid;grid-template-columns:28px 1fr auto;align-items:center;gap:12px;width:100%;min-height:54px;padding:8px 0;border:0;border-bottom:1px solid var(--line);background:none;color:inherit;font:inherit;font-size:17px;line-height:1.25;text-align:left}
+button.set-row{cursor:pointer}
+.set-row b{font-weight:600}
+.set-row em{font-style:normal;font-weight:700;color:var(--text-coral);font-variant-numeric:tabular-nums}
+.set-row i{display:grid;place-content:center;width:28px;height:28px;border-radius:50%;background:var(--coral-fill)}
+.set-row i::before{content:"";width:17px;height:17px;background:#fff;-webkit-mask:var(--i-check) center/contain no-repeat;mask:var(--i-check) center/contain no-repeat}
+span.set-row i{background:var(--teal)}
+.set-row[aria-pressed=false] i{background:none;box-shadow:inset 0 0 0 2px var(--rule)}
+.set-row[aria-pressed=false] i::before{opacity:0}
+.set-row[aria-pressed=false] :is(b,em){color:var(--muted);text-decoration:line-through}
+.set-row:focus-visible,.set .btn:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.set-save{margin:12px 0 0;font-size:15px;font-weight:600;color:var(--teal)}
+.set .btn{margin-top:16px;min-height:58px;font-size:18px}
+.set.took .btn{background:var(--teal);color:#fff}
+html:not(.ask-on) .set .btn{display:none}
+.w-stand [data-tag=stand]{display:block}
+.ask-tiles>.ask-tile:not(.wide):last-child:nth-child(odd){grid-column:1/-1}
+.ask-tiles>.ask-tile:not(.wide):last-child:nth-child(odd) img{aspect-ratio:3/1}
+.ask-tile.row{grid-column:1/-1}
+.ask-tile.row .ask-add img{flex:none;width:40%;align-self:stretch;aspect-ratio:auto;object-fit:cover}
+@media(min-width:900px){
+  .sets.n2{grid-template-columns:1fr 1fr;gap:28px}
+  .sets.n1 .set{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+  .sets.n1 .set-say{display:flex;flex-direction:column;justify-content:center;padding:40px clamp(28px,4vw,64px)}
+  .sets.n1 .w-price{position:static;align-self:flex-start;margin-bottom:14px;order:-1;font-size:52px;padding:14px 24px 18px}
+  .sets.n1 h3{margin-right:0;font-size:46px}
+  .set-say{padding:26px 28px 28px}
+}
