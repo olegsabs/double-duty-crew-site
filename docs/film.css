@@ -296,7 +296,7 @@ html.film-on { scroll-behavior: auto; }      /* a smooth jump across the track w
 .v2-film-beats li[data-motion] { letter-spacing: 0; }
 .v2-film-beats li[data-motion] .v2-film-big { letter-spacing: -.02em; }
 .v2-film-beats li[data-motion] p { margin: 0; }
-.v2-film-cta { display: inline-block; padding: 13px 24px; border-radius: 999px; background: var(--film-ink); color: var(--film-bg); font-size: 16px; font-weight: 600; line-height: 1.25; text-decoration: none; }
+.v2-film-cta { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; padding: 13px 24px; border-radius: 999px; background: var(--film-ink); color: var(--film-bg); font-size: 16px; font-weight: 600; line-height: 1.25; text-decoration: none; }
 /* service pages: the film's button is the site's main button */
 /* Reduce Motion: the still and the list stand, and the same button as on a slow line offers the film */
 .film-calm .v2-film-stage { display: flex; flex-direction: column; }
@@ -304,7 +304,7 @@ html.film-on { scroll-behavior: auto; }      /* a smooth jump across the track w
 .film-calm .v2-film-ask { order: 1; display: block; margin: 20px auto 0; font: inherit; font-weight: 500; padding: 14px 22px; min-height: 48px; border: 0; border-radius: 999px; background: var(--film-ink); color: var(--film-bg); cursor: pointer; }
 .v2-film-cta.btn-accent { display: inline-flex; min-height: 48px; background: var(--coral-fill, #bc4f39); color: #fff; }
 .v2-film-cta:focus-visible { outline: 2px solid var(--film-brass); outline-offset: 3px; }
-@media (max-height: 580px) { .v2-film-cta { padding: 8px 18px; font-size: 14px; } }
+@media (max-height: 580px) { .v2-film-cta { min-height: 44px; padding: 8px 18px; font-size: 14px; } }
 /* a service page's bottom bar steps aside while its film fills the window (the class is set beside the film, in build.py) */
 html.film-on.film-in .sticky { transform: translateY(110%); visibility: hidden; }
 /* the way past the film stays in sight, in the free corner above the picture. As a plain list (no film) there
@@ -315,3 +315,38 @@ html.film-on.film-in .sticky { transform: translateY(110%); visibility: hidden; 
 .film-on .v2-film-skip-shown:hover { background: var(--film-ink); color: var(--film-bg); }
 .film-on .v2-film-skip-shown:focus-visible { outline: 2px solid var(--film-brass); outline-offset: 2px; }
 html:not(.film-on) .v2-film-skip-shown:not(:focus) { width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------------------------------------------------------------- the light room, from the film team (film-rooms.css) */
+/* The light room on the page (data-room="studio") and the switch between the two rooms. After film.css.
+
+   In a wide window the words lie on the picture. In the light room most of it is a cream wall, and the words are dark; but
+   the last card stands on the black screen of the TV and "precise" on walnut from edge to edge, so these keep the dark
+   room's colours. "hidden" stands across the cut: on walnut before it, on the cream wall after it (data-after-cut, set by
+   film.js at the track's data-cut), and changes with the picture, at once.
+   In an upright window every card is under the picture, on the page's own cream, and stays dark. */
+@media (min-aspect-ratio: 5/4) {
+  [data-room="studio"].v2-film-track .v2-film-beats li:is([data-side="screen"], [data-card="precise"]),
+  [data-room="studio"].v2-film-track:not([data-after-cut]) .v2-film-beats li[data-card="hidden"] {
+    --film-bg: #060606; --film-ink: #ecebe5; --film-muted: #96958e; --film-line: #2a2b2f; --film-brass: #d0a961; --film-scrim: 6, 6, 6;
+    color: var(--film-ink);
+  }
+}
+/* after the cut the wall itself is cream: no shade is wanted, it would only fog the black bracket beside the words */
+[data-room="studio"].v2-film-track[data-after-cut] .v2-film-beats li[data-motion][data-card="hidden"]::before { display: none; }
+/* a phone on its side: a little smaller, so that the longest line (Ukrainian) ends before the bracket */
+@media (min-aspect-ratio: 5/4) and (max-height: 380px) { .film-on [data-room="studio"].v2-film-track .v2-film-beats li[data-motion][data-card="hidden"] .v2-film-big { font-size: calc(var(--big) * .84); } }
+/* "two" stands in the shadow of the TV on the wall: a little more light close around its small line */
+@media (min-aspect-ratio: 5/4) {
+  .film-on [data-room="studio"].v2-film-track .v2-film-beats li[data-motion][data-card="two"] .v2-film-small {
+    text-shadow: 0 0 .15em rgba(var(--film-scrim), .8), 0 0 .5em rgba(var(--film-scrim), .95), 0 0 .8em rgba(var(--film-scrim), .95), 0 0 1.4em rgba(var(--film-scrim), .9);
+  }
+}
+/* The switch: opposite the skip link, both 44 px high */
+.film-on .v2-film-rooms { left: max(12px, env(safe-area-inset-left)); right: auto; top: max(4px, env(safe-area-inset-top)); padding: 3px; }
+.film-on .v2-film-rooms button { position: relative; min-height: 38px; padding: 0 14px; font-size: 14px; }
+.film-on .v2-film-rooms button::after { content: ""; position: absolute; inset: -3px 0; }   /* the finger gets the whole 44 px */
+@media (min-aspect-ratio: 5/4) and (min-width: 1000px) { .film-on .v2-film-rooms { left: 28px; top: 20px; } }
+@media (max-width: 374px) { .film-on .v2-film-rooms button { padding: 0 9px; font-size: 13px; } }   /* Ukrainian, beside the longest skip link */
+/* the site's: the switch is as high as the skip link, and on the narrowest phones the two stand apart in every language */
+.film-on .v2-film-rooms { padding: 2px; }
+@media (max-width: 374px) { .film-on .v2-film-stage:has(.v2-film-rooms) .v2-film-skip-shown { padding: 0 10px; font-size: 13px; } }

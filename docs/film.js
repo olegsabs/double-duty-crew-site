@@ -161,6 +161,10 @@ function mount(track, { onset, onframe, onrest } = {}) {
   const cards = Array.from(track.querySelectorAll(".v2-film-beats > li"), (el) => ({ el, from: NaN, to: NaN, shown: -1, close: false, told: false, moves: "motion" in el.dataset ? parts(el) : null }));
   const named = (track.dataset.told || "").split(",").map(Number).filter((k) => k >= 1 && k <= cards.length);
   const told = named.length ? named : TOLD;
+  /* data-cut on the track: the film time at which one picture gives way to another. From there on the track carries
+     data-after-cut, so that a card standing across the cut can change its colours with the picture; scrolled back, it goes */
+  const cut = parseFloat(track.dataset.cut);
+  let past = false;
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
   const upright = matchMedia("(orientation: portrait)");      // the same question the poster and player.css ask
   const net = navigator.connection || {};
@@ -526,6 +530,7 @@ function mount(track, { onset, onframe, onrest } = {}) {
     if (wanted !== room || dead) return;           // another one was tapped meanwhile
     if (!metas[room]) { press((coming || store).room); return; }
     begin();
+    lineRest = lineFails = 0;
     use(room, kindNow());
     try { sessionStorage.setItem("ddc-film-room", room); } catch (e) { /* a frame that may not: nothing is remembered */ }
     tell("room", { room });
@@ -634,6 +639,8 @@ function mount(track, { onset, onframe, onrest } = {}) {
       if (resting && seen) coming.early(rest);
       if (!near || coming.small(q) || coming.pic.has(Math.round(q)) || (resting && coming.sharpUrl.has(rest))) take();
       else if (coming.idle() && performance.now() >= lineRest) use(store.room, store.kind);      // it cannot be had: stay in this one
+      /* another room, and three requests in a row lost: say so. The switch goes back to the room that is on screen; a tap asks again */
+      else if (coming.room !== store.room && coming.idle() && lineFails >= 3) use(store.room, store.kind);
     }
 
     // where the playhead should be: on the scroll position, or on the nearest picture once the hand rests
@@ -756,6 +763,7 @@ function mount(track, { onset, onframe, onrest } = {}) {
      card that stands takes the pointer: they all lie in one place, and a link must not be caught by an unseen one */
   function says() {
     const t0 = store.t[0], t1 = store.t[store.n - 1], h = FADE / 2;
+    if ((film >= cut) !== past) { past = !past; track.toggleAttribute("data-after-cut", past); }
     cards.forEach((c, k) => {
       if (c.moves && !calm.matches) { stir(c, k, t0, t1); return; }
       const a = !(c.to > c.from) ? 0
@@ -838,7 +846,7 @@ function mount(track, { onset, onframe, onrest } = {}) {
     life.abort(); eye.disconnect(); if (size) size.disconnect();
     if (sharpStop) sharpStop.abort();
     for (const s of Object.values(stores)) { s.halt(); s.drop(); for (const url of s.sharpUrl.values()) URL.revokeObjectURL(url); }
-    sharpEl.remove(); stage.classList.remove("v2-film-live");
+    sharpEl.remove(); stage.classList.remove("v2-film-live"); track.removeAttribute("data-after-cut");
     for (const c of cards) { if (c.moves) c.moves.rest(); c.el.style.opacity = ""; c.el.classList.remove("v2-film-now", "v2-film-close"); }
   }
 

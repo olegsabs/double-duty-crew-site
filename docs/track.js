@@ -25,6 +25,12 @@
   // Events app.js already counts (lead, call, sms, email, calc) also go to Clarity and mark the session.
   document.addEventListener('ddc:track', function (e) {
     var d = e.detail || {};
+    // The scroll film names its events in `ev`: film_start, film_b04, film_room, film_skip, film_lite.
+    if (d.ev) {
+      send(d.ev, { page_type: kind, room: d.room, mbit: d.mbit });
+      if (d.ev === 'film_room') tag('film_room', d.room);
+    }
+    if (!d.name || d.name === d.ev) return;
     try {
       if (window.clarity) {
         clarity('event', d.name);

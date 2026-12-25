@@ -1,0 +1,12 @@
+# The light room of the home page's film, in a Worker of its own: beside the other packages it would pass the 20,000 files
+# one Worker may hold. Its route is narrower than ddc-film's /film/*, so Cloudflare gives it these addresses first.
+# Files: package dd01-31aa440b, home/studio, copied on the Mac to assets/film/dd01-0a0872d4/home/studio (not in git).
+# A new version of the home film needs a new route here, or its light room answers 404 and the page stays dark.
+name = "ddc-film-light"
+compatibility_date = "2026-12-01"
+workers_dev = false
+account_id = "7a043521b64797d8e62231e5f0988329"
+routes = [{ pattern = "doubledutycrew.com/film/dd01-0a0872d4/home/studio/*", zone_name = "doubledutycrew.com" }]
+
+[assets]
+directory = "./assets"
