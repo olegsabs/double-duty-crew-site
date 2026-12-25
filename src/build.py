@@ -47,7 +47,7 @@ SITE = {
     "lead_api": "/api/lead",   # served by the Worker in worker/
     # Scroll film of the DD-01 console on the home page. Frames live on the ddc-film Worker (film/), never in docs/.
     # "on": False builds the page without it, which is also the rollback. "version" is the package folder, e.g. "dd01-1a2b3c4d".
-    "film": {"on": True, "version": "dd01-0a0872d4", "set": "home", "room": "stage", "cut": "home2", "screens": 7, "told": "4,5,7", "light": "studio"},
+    "film": {"on": True, "version": "dd01-0a0872d4", "set": "home", "room": "stage", "cut": "home2", "screens": 7, "told": "4,5,7", "light": "studio", "cut_frame": 348},
     # The coast board, section "Where we work" on the home page. "on": False builds a plain list of the cities instead (the rollback).
     # "version" names the package of scroll frames on the ddc-shore Worker, e.g. "shore-1a2b3c4d" (never in docs/); empty means
     # there is none: the board stands still on its last picture and takes no scroll of its own.
@@ -998,15 +998,17 @@ FILM_HEAD = """<script>(function(h){var c=navigator.connection||{},t="deviceMemo
 """
 
 
-def film_markup(*, base, room, told, screens, label, skip, skip_href, ask, done_alt, cards, marks=None, skip_shown=False, rooms=""):
+def film_markup(*, base, room, told, screens, label, skip, skip_href, ask, done_alt, cards, marks=None, skip_shown=False, rooms="", cut=None):
     """The scroll film as its own section: a still and a list of cards until its script mounts the player.
     `skip_shown`: the way past the film stays in sight on the stage.
     `rooms`: the ready switch between two rooms of the same film; the page opens in `room`, the other loads on a tap.
+    `cut`: the frame of the film's one hard cut; from there the player marks the track with data-after-cut.
     `cards` is the ready <li data-card> list; the player takes each card's frames from the package's meta.json."""
     r = base + room + "/"
     marks = f' data-marks="{escape(json.dumps(marks))}"' if marks else ""      # film frames with a name, for the words that move with it
+    after = f' data-cut="{cut}"' if cut is not None else ""
     past = f'  <a class="v2-film-skip{" v2-film-skip-shown" if skip_shown else ""}" href="{skip_href}" data-ev="film_skip">{escape(skip)}</a>\n'
-    return f"""<section class="v2-film-track" id="film" data-film="{base}" data-room="{room}" data-told="{told}"{marks} style="--screens:{screens}" aria-label="{escape(label)}">
+    return f"""<section class="v2-film-track" id="film" data-film="{base}"{after} data-room="{room}" data-told="{told}"{marks} style="--screens:{screens}" aria-label="{escape(label)}">
 {"" if skip_shown else past}  <div class="v2-film-stage">
 {past if skip_shown else ""}    <div class="v2-film-load"></div>
 {rooms}    <div class="v2-film-pic">
@@ -1055,7 +1057,7 @@ def film_block(lang):
     if f.get("cut") == "home2":      # version two, the console and the TV: cards and marks as the film team handed them over (film/take_player.py)
         h, t = FILM_HOME, FILM_HOME[lang]
         return film_markup(base=f'/film/{f["version"]}/{f["set"]}/', room=f["room"], told=h["told"], screens=h["screens"], label=t["label"],
-                           skip=t["skip"], skip_href="#kits", ask=t["ask"], done_alt=t["done_alt"], cards=t["cards"], marks=h["marks"], skip_shown=True, rooms=film_rooms(lang))
+                           skip=t["skip"], skip_href="#kits", ask=t["ask"], done_alt=t["done_alt"], cards=t["cards"], marks=h["marks"], skip_shown=True, rooms=film_rooms(lang), cut=f.get("cut_frame"))
     cards = ""
     names = ("bolt", "dock", "cam", "cap", "carcass", "legs", "done")      # the home cut's cards, as its meta.json names them
     assert len(t["cards"]) == len(names)
