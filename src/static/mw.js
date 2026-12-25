@@ -5,7 +5,9 @@
   var cfg = JSON.parse(lab.dataset.mw), box = lab.querySelector('.mw-frames'), paint = lab.querySelector('.mw-paint');
   var totalEl = lab.querySelector('.mw-total'), bar = document.querySelector('[data-mw-bar]'), file = lab.querySelector('input[type=file]');
   var tag = lab.querySelector('.mw-tag'), tryB = lab.querySelector('.mw-try b'), tryS = lab.querySelector('.mw-try small'), big = lab.querySelector('.mw-big'), fit = lab.querySelector('.mw-fit');
-  var details = document.querySelector('#quote textarea[name=details]');
+  var details = document.querySelector('#quote textarea[name=details]'), note = document.querySelector('[data-mw-note]');
+  var mini = document.querySelector('[data-mw-mini]'), chips = document.querySelector('[data-mw-chips]'), total2 = document.querySelector('[data-mw-total]');
+  var room = lab.querySelector('.mw-room');
   var SAMPLES = 15, ROOM_W = 132, ROOM_H = 132 * 1466 / 1600, MIDDLE = 41.5, GAP = cfg.gap;
   // Outer sizes in inches come from the page (memory_wall.py). A lower-case letter is the same frame on its side.
   function size(k) { var s = cfg.size[k.toUpperCase()]; return k === k.toUpperCase() ? s : [s[1], s[0]]; }
@@ -36,6 +38,7 @@
       x += w + GAP;
     });
     scale();
+    if (mini && mini.firstChild) sum();
     if (!own) return;
     var n = +val('set'), have = mine.slice(0, n).filter(Boolean).length;
     tag.textContent = 'Your photos: ' + have + ' of ' + n;
@@ -57,12 +60,13 @@
     totalEl.textContent = usd + (byPhoto ? ' + paint' : '');
     if (bar) bar.textContent = 'I want this wall, ' + usd + (byPhoto ? ' + paint' : '');
     paint.style.backgroundColor = cfg.walls[wall];
+    ticket(usd + (byPhoto ? ' + paint' : ''), painted ? label('wall') + ' wall' + (byPhoto ? ', price by photo' : '') : 'Wall stays as it is');
     if (!details) return;
-    // Our three lines lead the text; whatever the visitor typed after them stays.
-    var note = details.value.replace(/^Memory wall: .*\n.*\nTotal: .* before sales tax\n?/, '');
+    // The request carries our three lines and then the visitor's own note.
+    var extra = note ? note.value.trim() : '';
     details.value = 'Memory wall: ' + label('set') + ', ' + label('layout') + ', ' + label('style') + '\n'
       + (painted ? 'Paint one wall: ' + label('wall') + (byPhoto ? ', a bigger wall, price by photo' : ', regular size') : 'Wall stays as it is')
-      + '\nTotal: ' + usd + (byPhoto ? ' plus paint,' : '') + ' before sales tax' + (note ? '\n' + note : '');
+      + '\nTotal: ' + usd + (byPhoto ? ' plus paint,' : '') + ' before sales tax' + (extra ? '\n' + extra : '');
   }
   function keys() { return cfg.layouts[val('layout')][val('set')].join('').split(''); }
   // Which photo suits which frame: wide photos into wide frames, and the sharpest ones into the biggest frames.
@@ -83,6 +87,23 @@
       im.onload = function () { done({ u: u, w: im.naturalWidth, h: im.naturalHeight }); };
       im.onerror = function () { URL.revokeObjectURL(u); done(null); };
       im.src = u;
+    });
+  }
+  // The ticket by the form: the same wall in small, and the choices as chips instead of text in a field.
+  function ticket(price, wall) {
+    if (!mini) return;
+    var n = +val('set'), have = own ? mine.slice(0, n).filter(Boolean).length : 0, copy = room.cloneNode(true);
+    copy.removeAttribute('role'); copy.removeAttribute('aria-label');
+    [].forEach.call(copy.querySelectorAll('.mw-picked'), function (f) { f.classList.remove('mw-picked'); });
+    var tag = copy.querySelector('.mw-tag'), frames = copy.querySelector('.mw-frames'), inch = mini.clientWidth / ROOM_W;
+    if (tag) tag.remove();
+    frames.style.setProperty('--b', Math.max(1, inch * (val('style') === 'gallery' ? .6 : 1)) + 'px');
+    frames.style.setProperty('--m', Math.max(1, inch * 1.9) + 'px');
+    mini.textContent = ''; mini.appendChild(copy);
+    total2.textContent = price;
+    chips.textContent = '';
+    [label('set'), label('layout'), label('style'), wall].concat(have ? ['Your photos: ' + have + ' of ' + n] : []).forEach(function (t) {
+      var li = document.createElement('li'); li.textContent = t; chips.appendChild(li);
     });
   }
   // The first batch picks the size of the wall. Later photos go into the empty frames; a full wall starts again.
@@ -145,7 +166,8 @@
     if (/^mw-(set|layout|style)$/.test(e.target.name)) { picked = -1; hang(); }
     sum();
   });
-  window.addEventListener('resize', scale);
+  window.addEventListener('resize', function () { scale(); sum(); });
+  if (note) note.addEventListener('input', sum);
   hang(); sum();
   // The request form restores an earlier draft of its text on "pageshow"; what is chosen on the wall is newer.
   window.addEventListener('pageshow', function () { setTimeout(sum, 0); });
