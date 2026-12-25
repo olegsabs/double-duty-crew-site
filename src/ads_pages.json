@@ -1555,5 +1555,1631 @@
     "note": "You have the mounts, rods and pictures. A concrete wall adds $[W1a] for the TV in Move-in. For Setup, send photos and we confirm what fits. A full day, up to 8 hours, is $[B4]. The pictures show the idea, not our jobs."
    }
   }
+ },
+ "curtains-blinds": {
+  "slug": "curtains-blinds",
+  "title": "Curtain and Blind Installation, Flat Price | Double Duty Crew",
+  "desc": "Curtain rods, curtains and blinds hung level in Hallandale Beach, Aventura, Sunny Isles and Hollywood. Visits from $[MIN], one flat price before we come.",
+  "h1": "Curtains and blinds, from $[MIN]",
+  "service": "Curtains and blinds",
+  "hero": "windows",
+  "hero_alt": "A bright living room with long curtains on a wide window",
+  "pins": [
+   [
+    "Curtain rod and curtains, one window",
+    "Curtains",
+    "$[W5]",
+    22,
+    24
+   ],
+   [
+    "Blinds or a shade, one window",
+    "Blinds",
+    "$[W7]",
+    40,
+    60
+   ]
+  ],
+  "pins_h": "Tap what your window needs",
+  "dont": [
+   "Hard-wired motors or any electrical work",
+   "Plumbing work",
+   "Jobs over $2,500 or anything that needs a permit"
+  ],
+  "faq": [
+   [
+    "Do I need to have the rod and curtains?",
+    "Yes, you choose and buy them, we put them up. Not sure about the size? Send a photo of the window before you order."
+   ],
+   [
+    "Can you hang a rod over a balcony door?",
+    "Yes. A rod over a sliding door, or longer than 8 feet, is $[W5L]."
+   ],
+   [
+    "Do you work in condo buildings?",
+    "Yes. Tell us your building's work hours and elevator rules, and we follow them."
+   ],
+   [
+    "When do I pay?",
+    "After the job, once you have checked it. Card, Zelle or cash."
+   ]
+  ],
+  "more": "See everything else we do",
+  "steps": {
+   "city_h": "Where are you?",
+   "cities": [
+    "Hallandale Beach",
+    "Aventura",
+    "Sunny Isles Beach",
+    "Hollywood"
+   ],
+   "city_more": "Another city",
+   "when_h": "When is good?",
+   "when_note": "Evenings and Sundays add $[EVENING].",
+   "phone_h": "Where do we text your price?",
+   "note_h": "Add a note",
+   "change": "Change",
+   "send": "Text me my price",
+   "after": "One total by text within the hour, 8 am to 8 pm. Pay after the job: card, Zelle or cash.",
+   "skip": "Skip",
+   "talk": "Rather talk?",
+   "back": "Back",
+   "how_h": "How we work",
+   "lead": "You pick the curtains. We make them hang right.",
+   "taps": "Tap your windows, see the price",
+   "win": {
+    "h": "Will the rod sag?",
+    "p": "Not when the brackets sit right. Watch.",
+    "pack": "win-curtains",
+    "alt": "Two brackets, a brass rod and linen curtains go up around a window with a sea view",
+    "say": "Brackets, rod, curtains. Level, and high enough to make the room taller.",
+    "keep": "If anything we did is not right within 30 days, we come back and make it right free.",
+    "small": "A drawn example. One window: $[W5]. Each extra window: $[W5x].",
+    "sizes": [
+     4234,
+     4300,
+     4340,
+     4284,
+     4358,
+     4258,
+     4356,
+     4312,
+     4958,
+     5352,
+     5140,
+     5038,
+     4920,
+     4844,
+     4732,
+     4760,
+     4730,
+     4878,
+     5138,
+     5084,
+     5532,
+     5766,
+     5880,
+     6134,
+     6516,
+     6810,
+     7002,
+     7008,
+     7106,
+     7058,
+     7064,
+     7150,
+     6904,
+     6712,
+     6854,
+     6838,
+     6768,
+     6730,
+     6690,
+     6764,
+     6548,
+     6492,
+     6366,
+     6548,
+     6616,
+     6642,
+     6528,
+     6652
+    ]
+   },
+   "ask_h": "What are your windows missing?",
+   "msg": "Curtains and blinds, picked on the ad page:",
+   "min": "$[MIN]",
+   "from": "from $[MIN]",
+   "say": {
+    "empty": "Tap a picture. The price adds up here.",
+    "min": "Visits start at $[MIN], so there is room for one more.",
+    "more": "",
+    "other": "Send a photo and we price it for you."
+   },
+   "other_h": "What is the something else?",
+   "q": [
+    {
+     "id": "list",
+     "h": "Tap what goes up, then count the windows",
+     "many": [
+      "Not sure yet",
+      "Next"
+     ],
+     "tiles": [
+      {
+       "k": "curtains",
+       "t": "Curtains",
+       "tag": "$[W5], next windows $[W5x]",
+       "img": "curtains-tile",
+       "first": [
+        "Curtain rod and curtains, one window",
+        "$[W5]",
+        "W5"
+       ],
+       "extra": [
+        "Curtains, each extra window",
+        "$[W5x]",
+        "W5x"
+       ],
+       "free": 1,
+       "p": "Rod up, curtains hung."
+      },
+      {
+       "k": "blinds",
+       "t": "Blinds or shades",
+       "tag": "$[W7], next windows $[W7x]",
+       "img": "blinds-tile",
+       "first": [
+        "Blinds or a shade, one window",
+        "$[W7]",
+        "W7"
+       ],
+       "extra": [
+        "Blinds or a shade, each extra window",
+        "$[W7x]",
+        "W7x"
+       ],
+       "free": 1
+      },
+      {
+       "k": "wide",
+       "t": "Over a balcony door",
+       "tag": "$[W5L] each",
+       "img": "balcony-tile",
+       "of": [
+        [
+         "Rod over a sliding door or over 8 feet, with curtains",
+         "$[W5L]",
+         "W5L"
+        ]
+       ],
+       "p": "Or any rod over 8 feet."
+      },
+      {
+       "k": "other",
+       "t": "Something else",
+       "p": "Send a photo.",
+       "other": "Something else, priced from a photo",
+       "half": true
+      }
+     ]
+    }
+   ],
+   "how": [
+    [
+     "Show us the window",
+     "One photo and your city. Write in any language."
+    ],
+    [
+     "Get one price",
+     "By text, within the hour, 8 am to 8 pm."
+    ],
+    [
+     "We hang it, you check, you pay",
+     "Pay after the job: card, Zelle or cash."
+    ]
+   ],
+   "chat": [
+    "Three windows and the balcony door: one total. Does Thursday work?",
+    "Yes, see you then"
+   ],
+   "looks_h": "What good curtains do to a room",
+   "looks_p": "Ideas to borrow. These are stock photos, not our jobs.",
+   "looks": [
+    [
+     "look-sheer",
+     "Sheers that catch the light",
+     "A tall window with floor-length sheer curtains",
+     800,
+     1000
+    ],
+    [
+     "look-sea",
+     "Frame the view",
+     "Light curtains open to a balcony and the sea",
+     800,
+     640
+    ],
+    [
+     "look-dark",
+     "Dark ones for sleeping in",
+     "Long dark grey curtains by a window",
+     800,
+     640
+    ],
+    [
+     "look-slats",
+     "Blinds for the hot side",
+     "White blinds with light between the slats",
+     800,
+     640
+    ],
+    [
+     "look-curtain",
+     "From the ceiling down",
+     "A bedroom with floor-to-ceiling grey curtains",
+     800,
+     640
+    ]
+   ],
+   "photo": "Send a photo",
+   "sms": "Hi! Curtains or blinds. Here is a photo of the window. My city: ",
+   "sets": {
+    "h": "Do every window at once",
+    "p": "The next windows cost less. Have one done already? Tap it off.",
+    "cards": [
+     {
+      "id": "bedroom",
+      "name": "Bedroom",
+      "img": "set-window",
+      "alt": "A room with patterned curtains over sheer ones",
+      "go": [
+       "Take the bedroom",
+       "Take these"
+      ],
+      "done": "On your list",
+      "items": [
+       {
+        "t": "Blinds on 1 window",
+        "v": "$[W7]",
+        "for": "blinds",
+        "n": 1,
+        "k": 0
+       },
+       {
+        "t": "Rod and curtains over them",
+        "v": "$[W5]",
+        "for": "curtains",
+        "n": 1,
+        "k": 0
+       }
+      ]
+     },
+     {
+      "id": "condo",
+      "name": "Whole condo",
+      "img": "set-condo",
+      "alt": "A tall living room with sheer curtains from ceiling to floor",
+      "go": [
+       "Take the whole condo",
+       "Take these"
+      ],
+      "done": "On your list",
+      "items": [
+       {
+        "t": "Curtains on 3 windows",
+        "v": [
+         "$[W5]",
+         "$[W5x]",
+         "$[W5x]"
+        ],
+        "for": "curtains",
+        "n": 3,
+        "k": 0
+       },
+       {
+        "t": "Wide rod over the balcony door",
+        "v": "$[W5L]",
+        "for": "wide",
+        "n": 1,
+        "k": 0
+       }
+      ]
+     }
+    ],
+    "note": "More windows? You add them in the next step. You have the rods, curtains and blinds. The pictures show the idea, not our jobs."
+   }
+  }
+ },
+ "wall-hanging": {
+  "slug": "wall-hanging",
+  "title": "Picture, Mirror and Shelf Hanging, Flat Price | Double Duty Crew",
+  "desc": "Pictures, mirrors, gallery walls and shelves hung level in Hallandale Beach, Aventura, Sunny Isles and Hollywood. Visits from $[MIN], one flat price before we come.",
+  "h1": "Pictures, mirrors, shelves. Hung straight.",
+  "service": "Pictures, mirrors and shelves",
+  "hero": "gallery",
+  "hero_alt": "Three framed prints in a row above a dark sofa",
+  "pins": [
+   [
+    "Gallery wall, up to 5 pieces",
+    "Whole wall, up to 5",
+    "$[W4]",
+    30,
+    18
+   ],
+   [
+    "Picture or mirror, 2 to 4 feet",
+    "One picture",
+    "$[W3M]",
+    74,
+    62
+   ]
+  ],
+  "pins_h": "Tap what is still on the floor",
+  "dont": [
+   "Electrical work",
+   "Plumbing work",
+   "Jobs over $2,500 or anything that needs a permit"
+  ],
+  "faq": [
+   [
+    "Will it hold on drywall?",
+    "We pick the anchor for the wall and the weight. Heavy or very large pieces we price from a photo first."
+   ],
+   [
+    "Do you help with the layout?",
+    "Yes. For a gallery wall the layout is part of the price: we agree on it with you before the first hole."
+   ],
+   [
+    "Do you work in condo buildings?",
+    "Yes. Tell us your building's work hours and elevator rules, and we follow them."
+   ],
+   [
+    "When do I pay?",
+    "After the job, once you have checked it. Card, Zelle or cash."
+   ]
+  ],
+  "more": "See everything else we do",
+  "steps": {
+   "city_h": "Where are you?",
+   "cities": [
+    "Hallandale Beach",
+    "Aventura",
+    "Sunny Isles Beach",
+    "Hollywood"
+   ],
+   "city_more": "Another city",
+   "when_h": "When is good?",
+   "when_note": "Evenings and Sundays add $[EVENING].",
+   "phone_h": "Where do we text your price?",
+   "note_h": "Add a note",
+   "change": "Change",
+   "send": "Text me my price",
+   "after": "One total by text within the hour, 8 am to 8 pm. Pay after the job: card, Zelle or cash.",
+   "skip": "Skip",
+   "talk": "Rather talk?",
+   "back": "Back",
+   "how_h": "How we work",
+   "lead": "Level, spaced, on the right anchors. Visits from $[MIN].",
+   "taps": "Tap your walls, see the price",
+   "win": {
+    "h": "Never quite straight?",
+    "p": "Watch what a laser does.",
+    "pack": "win-walls",
+    "alt": "A mirror and four pictures fly to a green wall, a laser line crosses them and they all turn level",
+    "say": "First the layout, then the laser, then the holes. In that order.",
+    "keep": "If anything we did is not right within 30 days, we come back and make it right free.",
+    "small": "A drawn example. Up to 5 pieces on one wall: $[W4], layout included.",
+    "sizes": [
+     4566,
+     5244,
+     5480,
+     5524,
+     5670,
+     7098,
+     7206,
+     7174,
+     6984,
+     6818,
+     7166,
+     7116,
+     7234,
+     7362,
+     7156,
+     7966,
+     7620,
+     7528,
+     7578,
+     9084,
+     9258,
+     9168,
+     9198,
+     9244,
+     9158,
+     9054,
+     8988,
+     8908,
+     8990,
+     9322,
+     9784,
+     9896,
+     9872,
+     9892,
+     9680,
+     9566,
+     9392,
+     9224,
+     8928,
+     8854,
+     8874,
+     8910,
+     8900,
+     8698,
+     8518,
+     8246,
+     8014,
+     8046
+    ]
+   },
+   "ask_h": "What is waiting for a wall?",
+   "msg": "Pictures, mirrors and shelves, picked on the ad page:",
+   "min": "$[MIN]",
+   "from": "from $[MIN]",
+   "say": {
+    "empty": "Tap a picture. The price adds up here.",
+    "min": "Visits start at $[MIN], so there is room for one more.",
+    "more": "",
+    "other": "Send a photo and we price it for you."
+   },
+   "other_h": "What is the something else?",
+   "q": [
+    {
+     "id": "list",
+     "h": "Tap what goes on the wall",
+     "many": [
+      "Not sure yet",
+      "Next"
+     ],
+     "tiles": [
+      {
+       "k": "picture",
+       "t": "Picture or mirror",
+       "p": "Up to 4 feet.",
+       "tag": "from $[W3S]",
+       "img": "pictures-tile",
+       "of": [
+        [
+         "Small picture or mirror, up to 2 feet",
+         "$[W3S]",
+         "W3S"
+        ],
+        [
+         "Picture or mirror, 2 to 4 feet",
+         "$[W3M]",
+         "W3M"
+        ]
+       ]
+      },
+      {
+       "k": "gallery",
+       "t": "Gallery wall",
+       "p": "Layout included.",
+       "tag": "from $[W4]",
+       "img": "gallery-tile",
+       "of": [
+        [
+         "Gallery wall, up to 5 pieces",
+         "$[W4]",
+         "W4"
+        ],
+        [
+         "Gallery wall, 6 to 10 pieces",
+         "$[W4B]",
+         "W4B"
+        ]
+       ]
+      },
+      {
+       "k": "large",
+       "t": "Big mirror or art",
+       "tag": "from $[W3L]",
+       "img": "mirror-tile",
+       "of": [
+        [
+         "Large mirror or art, over 4 feet or 30 to 60 lb",
+         "$[W3L]",
+         "W3L"
+        ]
+       ],
+       "p": "Over 4 feet, or over 30 lb.",
+       "from": true
+      },
+      {
+       "k": "shelves",
+       "t": "Floating shelves",
+       "tag": "$[W6] for up to 2",
+       "img": "shelves-tile",
+       "first": [
+        "Floating shelves, up to 2",
+        "$[W6]",
+        "W6"
+       ],
+       "extra": [
+        "Each extra floating shelf",
+        "$[W6x]",
+        "W6x"
+       ],
+       "free": 2
+      },
+      {
+       "k": "other",
+       "t": "Something else",
+       "p": "Send a photo.",
+       "other": "Something else, priced from a photo"
+      }
+     ]
+    },
+    {
+     "id": "size",
+     "h": "How big?",
+     "go": "Next",
+     "sizes": [
+      [
+       "picture",
+       "The picture or mirror",
+       [
+        "Up to 2 feet",
+        "2 to 4 feet"
+       ]
+      ],
+      [
+       "gallery",
+       "The gallery wall",
+       [
+        "Up to 5 pieces",
+        "6 to 10 pieces"
+       ]
+      ]
+     ]
+    }
+   ],
+   "how": [
+    [
+     "Show us the wall",
+     "One photo and your city. Write in any language."
+    ],
+    [
+     "Get one price",
+     "By text, within the hour, 8 am to 8 pm."
+    ],
+    [
+     "We hang it, you check, you pay",
+     "Pay after the job: card, Zelle or cash."
+    ]
+   ],
+   "chat": [
+    "Five pictures and two shelves: one total. Does Thursday work?",
+    "Yes, see you then"
+   ],
+   "looks_h": "What the wall is waiting for",
+   "looks_p": "Ideas to borrow. These are stock photos, not our jobs.",
+   "looks": [
+    [
+     "look-trio",
+     "Three in a row",
+     "Three framed prints above a dark sofa",
+     800,
+     1000
+    ],
+    [
+     "look-arch",
+     "A mirror like a window",
+     "A tall arched mirror in a white hallway",
+     800,
+     640
+    ],
+    [
+     "look-sunset",
+     "One big picture",
+     "A framed desert picture above a blue sofa",
+     800,
+     640
+    ],
+    [
+     "look-console",
+     "A mirror by the door",
+     "A mirror above a console in a white hall",
+     800,
+     640
+    ],
+    [
+     "look-shelves",
+     "Shelves for the good stuff",
+     "Long white shelves with books and a red toy car",
+     800,
+     640
+    ]
+   ],
+   "photo": "Send a photo",
+   "sms": "Hi! Something to hang. Here is a photo. My city: ",
+   "sets": {
+    "h": "Do the whole wall at once",
+    "p": "One visit, one price. Do not need a piece? Tap it off.",
+    "cards": [
+     {
+      "id": "sofa",
+      "name": "Over the sofa",
+      "img": "set-sofa",
+      "alt": "A large framed picture above a blue sofa with cushions",
+      "go": [
+       "Take the sofa wall",
+       "Take these"
+      ],
+      "done": "On your list",
+      "items": [
+       {
+        "t": "Gallery wall, up to 5 pieces",
+        "v": "$[W4]",
+        "for": "gallery",
+        "n": 1,
+        "k": 0
+       },
+       {
+        "t": "Two floating shelves",
+        "v": "$[W6]",
+        "for": "shelves",
+        "n": 2,
+        "k": 0,
+        "lump": true
+       }
+      ]
+     },
+     {
+      "id": "entry",
+      "name": "Entry",
+      "img": "set-entry",
+      "alt": "A mirror above a console in a white hall",
+      "go": [
+       "Take the entry",
+       "Take these"
+      ],
+      "done": "On your list",
+      "items": [
+       {
+        "t": "Mirror, 2 to 4 feet",
+        "v": "$[W3M]",
+        "for": "picture",
+        "n": 1,
+        "k": 1
+       },
+       {
+        "t": "Two floating shelves",
+        "v": "$[W6]",
+        "for": "shelves",
+        "n": 2,
+        "k": 0,
+        "lump": true
+       }
+      ]
+     }
+    ],
+    "note": "You have the pictures, mirrors and shelves. The photos show the idea, not our jobs."
+   }
+  }
+ },
+ "gym-patio": {
+  "slug": "gym-patio",
+  "title": "Gym Equipment and Patio Furniture Assembly | Double Duty Crew",
+  "desc": "Treadmills, bikes, racks, patio sets and grills assembled in Hallandale Beach, Aventura, Sunny Isles and Hollywood. Visits from $[MINF], one flat price before we come.",
+  "h1": "Home gym or patio, assembled",
+  "service": "Gym and patio assembly",
+  "hero": "terrace",
+  "hero_alt": "A sunny terrace with a glass table and black chairs",
+  "reviews": "fitness",
+  "pins": [
+   [
+    "Outdoor set, table and 4 chairs",
+    "Table and 4 chairs",
+    "$[A7]",
+    44,
+    52
+   ]
+  ],
+  "pins_h": "Tap it to add it",
+  "dont": [
+   "Gazebos and pergolas",
+   "Electrical work",
+   "Plumbing work",
+   "Jobs over $2,500 or anything that needs a permit"
+  ],
+  "faq": [
+   [
+    "Why is it \"from\" for gym equipment?",
+    "A bike and a full rack are different work. Send the model or a link, and you get one firm price before we come."
+   ],
+   [
+    "Can you take the boxes away?",
+    "Yes. We take the packaging to your building's trash for $[A11]."
+   ],
+   [
+    "Do you work in condo buildings?",
+    "Yes. Tell us your building's work hours and elevator rules, and we follow them."
+   ],
+   [
+    "When do I pay?",
+    "After the job, once you have checked it. Card, Zelle or cash."
+   ]
+  ],
+  "more": "See everything else we do",
+  "steps": {
+   "city_h": "Where are you?",
+   "cities": [
+    "Hallandale Beach",
+    "Aventura",
+    "Sunny Isles Beach",
+    "Hollywood"
+   ],
+   "city_more": "Another city",
+   "when_h": "When is good?",
+   "when_note": "Evenings and Sundays add $[EVENING].",
+   "phone_h": "Where do we text your price?",
+   "note_h": "Add a note",
+   "change": "Change",
+   "send": "Text me my price",
+   "after": "One total by text within the hour, 8 am to 8 pm. Pay after the job: card, Zelle or cash.",
+   "skip": "Skip",
+   "talk": "Rather talk?",
+   "back": "Back",
+   "how_h": "How we work",
+   "lead": "You get the fun part. We do the bolts. Visits from $[MINF].",
+   "taps": "Tap what is in the boxes",
+   "win": {
+    "h": "A bag of bolts and no evening?",
+    "p": "Watch it build itself.",
+    "pack": "win-outdoor",
+    "alt": "Loose boards become a wooden armchair with cushions, then a side table and an umbrella open on a deck by the sea",
+    "say": "Every bolt in, every leg on the ground.",
+    "keep": "If something we assembled loosens or sticks within 90 days, we come back and fix it free.",
+    "small": "A drawn example. Table and 4 chairs: $[A7]. Grill or umbrella: from $[A9].",
+    "sizes": [
+     8272,
+     8174,
+     8190,
+     9010,
+     9504,
+     9216,
+     9614,
+     9442,
+     10064,
+     10398,
+     10446,
+     10140,
+     10758,
+     11122,
+     11272,
+     11604,
+     11632,
+     11176,
+     11374,
+     11542,
+     11318,
+     11016,
+     11324,
+     11892,
+     11912,
+     12008,
+     12436,
+     12422,
+     12314,
+     11834,
+     11526,
+     11278,
+     12034,
+     11706,
+     11504,
+     11398,
+     11002,
+     10972,
+     10752,
+     10698,
+     10974,
+     11076,
+     11172,
+     11202,
+     11354,
+     11478,
+     11300,
+     11366
+    ]
+   },
+   "ask_h": "What is in the boxes?",
+   "msg": "Gym and patio assembly, picked on the ad page:",
+   "min": "$[MINF]",
+   "from": "from $[MINF]",
+   "say": {
+    "empty": "Tap a picture. The price adds up here.",
+    "min": "Visits start at $[MINF], so there is room for one more.",
+    "more": "",
+    "other": "Send a photo and we price it for you."
+   },
+   "other_h": "What is the something else?",
+   "q": [
+    {
+     "id": "list",
+     "h": "Tap everything still in a box",
+     "many": [
+      "Not sure yet",
+      "Next"
+     ],
+     "tiles": [
+      {
+       "k": "treadmill",
+       "t": "Treadmill",
+       "tag": "from $[A10]",
+       "img": "treadmill-tile",
+       "of": [
+        [
+         "Treadmill",
+         "$[A10]",
+         "A10"
+        ]
+       ],
+       "from": true
+      },
+      {
+       "k": "bike",
+       "t": "Exercise bike",
+       "tag": "from $[A10]",
+       "img": "bike-tile",
+       "of": [
+        [
+         "Exercise bike",
+         "$[A10]",
+         "A10"
+        ]
+       ],
+       "from": true
+      },
+      {
+       "k": "rack",
+       "t": "Rack or bench",
+       "tag": "from $[A10]",
+       "img": "rack-tile",
+       "of": [
+        [
+         "Rack or bench station",
+         "$[A10]",
+         "A10"
+        ]
+       ],
+       "from": true
+      },
+      {
+       "k": "patio",
+       "t": "Table and 4 chairs",
+       "tag": "$[A7]",
+       "img": "patio-tile",
+       "of": [
+        [
+         "Outdoor set, table and 4 chairs",
+         "$[A7]",
+         "A7"
+        ]
+       ]
+      },
+      {
+       "k": "umbrella",
+       "t": "Patio umbrella",
+       "tag": "from $[A9]",
+       "img": "umbrella-tile",
+       "of": [
+        [
+         "Patio umbrella",
+         "$[A9]",
+         "A9"
+        ]
+       ],
+       "from": true
+      },
+      {
+       "k": "grill",
+       "t": "Grill",
+       "tag": "from $[A9]",
+       "img": "grill-tile",
+       "of": [
+        [
+         "Grill",
+         "$[A9]",
+         "A9"
+        ]
+       ],
+       "from": true
+      },
+      {
+       "k": "packaging",
+       "t": "Boxes out",
+       "p": "To your building's trash.",
+       "tag": "$[A11]",
+       "img": "packaging-tile",
+       "first": [
+        "Packaging taken to the building's trash",
+        "$[A11]",
+        "A11"
+       ]
+      },
+      {
+       "k": "other",
+       "t": "Something else",
+       "p": "Send a photo.",
+       "other": "Something else, priced from a photo",
+       "half": true
+      }
+     ]
+    }
+   ],
+   "how": [
+    [
+     "Show us the boxes",
+     "One photo or a link, and your city. Any language."
+    ],
+    [
+     "Get one price",
+     "By text, within the hour, 8 am to 8 pm."
+    ],
+    [
+     "We build it, you check, you pay",
+     "Pay after the job: card, Zelle or cash."
+    ]
+   ],
+   "chat": [
+    "A treadmill and the patio set: one total. Does Thursday work?",
+    "Yes, see you then"
+   ],
+   "looks_h": "Where it all ends up",
+   "looks_p": "Ideas to borrow. These are stock photos, not our jobs.",
+   "looks": [
+    [
+     "look-lounge",
+     "Coffee with a view",
+     "A balcony with two woven armchairs and a round table",
+     800,
+     1000
+    ],
+    [
+     "look-aegean",
+     "A sofa outside",
+     "A white outdoor sofa and a wooden table by the sea",
+     800,
+     640
+    ],
+    [
+     "look-homegym",
+     "No membership needed",
+     "A home gym with weights and machines",
+     800,
+     640
+    ],
+    [
+     "look-rail",
+     "Breakfast by the water",
+     "A green table and yellow chairs on a balcony above the sea",
+     800,
+     640
+    ],
+    [
+     "look-tread",
+     "Miles at the window",
+     "A treadmill in front of a large window",
+     800,
+     640
+    ]
+   ],
+   "photo": "Send a photo",
+   "sms": "Hi! Something to assemble. Here is a photo of the boxes. My city: ",
+   "sets": {
+    "h": "Do it all in one visit",
+    "p": "Already have a piece done? Tap it off.",
+    "cards": [
+     {
+      "id": "balcony",
+      "name": "Balcony",
+      "img": "set-balcony",
+      "alt": "A balcony with woven armchairs, a round table and a plant",
+      "go": [
+       "Take the balcony",
+       "Take these"
+      ],
+      "done": "On your list",
+      "items": [
+       {
+        "t": "Table and 4 chairs",
+        "v": "$[A7]",
+        "for": "patio",
+        "n": 1,
+        "k": 0
+       },
+       {
+        "t": "Umbrella",
+        "v": "$[A9]",
+        "for": "umbrella",
+        "n": 1,
+        "k": 0,
+        "from": true
+       },
+       {
+        "t": "Boxes out",
+        "v": "$[A11]",
+        "for": "packaging",
+        "n": 1,
+        "k": 0
+       }
+      ]
+     },
+     {
+      "id": "gym",
+      "name": "Gym",
+      "img": "set-gym",
+      "alt": "A dark home gym with a rack, a bench and a ball",
+      "go": [
+       "Take the gym",
+       "Take these"
+      ],
+      "done": "On your list",
+      "items": [
+       {
+        "t": "Treadmill or bike",
+        "v": "$[A10]",
+        "for": "treadmill",
+        "n": 1,
+        "k": 0,
+        "from": true
+       },
+       {
+        "t": "Rack or bench",
+        "v": "$[A10]",
+        "for": "rack",
+        "n": 1,
+        "k": 0,
+        "from": true
+       },
+       {
+        "t": "Boxes out",
+        "v": "$[A11]",
+        "for": "packaging",
+        "n": 1,
+        "k": 0
+       }
+      ]
+     }
+    ],
+    "note": "\"From\" becomes one firm price once we see the model. The photos show the idea, not our jobs."
+   }
+  }
+ },
+ "new-home-setup": {
+  "slug": "new-home-setup",
+  "title": "New Home Setup in One Visit, Flat Price | Double Duty Crew",
+  "desc": "Just got the keys? Furniture built, TV and art up, curtains hung in one visit. Hallandale Beach, Aventura, Sunny Isles and Hollywood. One flat price before we come.",
+  "h1": "From boxes to home in one visit",
+  "service": "New home setup",
+  "hero": "boxes",
+  "hero_alt": "A bright room full of closed cardboard boxes",
+  "reviews": "setup-day",
+  "pins": [
+   [
+    "Bed frame, up to queen",
+    "A bed?",
+    "$[A1]",
+    40,
+    76
+   ],
+   [
+    "Nightstand",
+    "Nightstand?",
+    "$[A3n]",
+    24,
+    24
+   ],
+   [
+    "Dresser, up to 4 drawers",
+    "A dresser?",
+    "$[A3]",
+    74,
+    44
+   ]
+  ],
+  "pins_h": "Tap a box. What is inside?",
+  "dont": [
+   "Moving things between addresses",
+   "Cords inside the wall",
+   "Electrical work",
+   "Plumbing work",
+   "Jobs over $2,500 or anything that needs a permit"
+  ],
+  "faq": [
+   [
+    "What fits in a half day?",
+    "It depends on the list: two of us work for up to 4 hours. Send photos, and we confirm what fits before we come."
+   ],
+   [
+    "Do you hide the TV cords?",
+    "Yes, in a slim cover on the wall. We do not run cords inside the wall."
+   ],
+   [
+    "Do you work in condo buildings?",
+    "Yes. Tell us your building's work hours and elevator rules, and we follow them."
+   ],
+   [
+    "When do I pay?",
+    "After the job, once you have checked it. Card, Zelle or cash."
+   ]
+  ],
+  "more": "See everything else we do",
+  "steps": {
+   "city_h": "Where are you?",
+   "cities": [
+    "Hallandale Beach",
+    "Aventura",
+    "Sunny Isles Beach",
+    "Hollywood"
+   ],
+   "city_more": "Another city",
+   "when_h": "When is good?",
+   "when_note": "Evenings and Sundays add $[EVENING].",
+   "phone_h": "Where do we text your price?",
+   "note_h": "Add a note",
+   "change": "Change",
+   "send": "Text me my price",
+   "after": "One total by text within the hour, 8 am to 8 pm. Pay after the job: card, Zelle or cash.",
+   "skip": "Skip",
+   "talk": "Rather talk?",
+   "back": "Back",
+   "how_h": "How we work",
+   "lead": "Furniture built, TV and curtains up, boxes out. Two of us, half a day: $[B4h].",
+   "taps": "Tap your list, see the price",
+   "win": {
+    "h": "Still living out of boxes?",
+    "p": "Watch the room come together.",
+    "pack": "win-movein",
+    "alt": "A room full of boxes turns into a bedroom with a bed, a TV, curtains, a picture and a plant",
+    "say": "Build, hang, clear the boxes. You come back to a home.",
+    "keep": "If anything we did is not right within 30 days, we come back and make it right free.",
+    "small": "A drawn example. Two of us, up to 4 hours: $[B4h]. A full day: $[B4].",
+    "sizes": [
+     7240,
+     7228,
+     7290,
+     7312,
+     7246,
+     7264,
+     7260,
+     7340,
+     7306,
+     7346,
+     7434,
+     7336,
+     7386,
+     7420,
+     7374,
+     7668,
+     7556,
+     9404,
+     9506,
+     8986,
+     9012,
+     9082,
+     9138,
+     9018,
+     8884,
+     8770,
+     8740,
+     8988,
+     9052,
+     9024,
+     9906,
+     9864,
+     10052,
+     10274,
+     10694,
+     10740,
+     10650,
+     10718,
+     10854,
+     10784,
+     11228,
+     11382,
+     11432,
+     11344,
+     11492,
+     11482,
+     11448,
+     11588
+    ]
+   },
+   "ask_h": "What does your new place need?",
+   "msg": "New home setup, picked on the ad page:",
+   "min": "$[MINF]",
+   "from": "from $[MINF]",
+   "say": {
+    "empty": "Tap a picture. The price adds up here.",
+    "min": "Visits start at $[MINF], so there is room for one more.",
+    "more": "One more piece and 5% comes off.",
+    "other": "Send a photo and we price it for you.",
+    "five": "Five pieces save 10%."
+   },
+   "other_h": "What is the something else?",
+   "q": [
+    {
+     "id": "list",
+     "h": "Tap your list, or take the whole day",
+     "many": [
+      "Not sure yet",
+      "Next"
+     ],
+     "tiles": [
+      {
+       "k": "setup",
+       "t": "Half day",
+       "p": "Two of us, up to 4 hours, your whole list.",
+       "tag": "$[B4h]",
+       "img": "setup-tile",
+       "row": true,
+       "first": [
+        "Setup Half Day: two people, up to 4 hours on site",
+        "$[B4h]",
+        "B4h"
+       ],
+       "covers": [
+        "bed",
+        "dresser",
+        "nightstand",
+        "desk",
+        "tv",
+        "cord",
+        "curtains",
+        "picture",
+        "shelves",
+        "day",
+        "movein"
+       ],
+       "whole": true
+      },
+      {
+       "k": "day",
+       "t": "Full day",
+       "p": "Two of us, up to 8 hours.",
+       "tag": "$[B4]",
+       "img": "movein-tile",
+       "row": true,
+       "first": [
+        "Setup Day: two people, up to 8 hours on site",
+        "$[B4]",
+        "B4"
+       ],
+       "covers": [
+        "bed",
+        "dresser",
+        "nightstand",
+        "desk",
+        "tv",
+        "cord",
+        "curtains",
+        "picture",
+        "shelves",
+        "setup",
+        "movein"
+       ],
+       "whole": true
+      },
+      {
+       "k": "bed",
+       "t": "Bed",
+       "tag": "from $[A1]",
+       "img": "bed-tile",
+       "piece": "n",
+       "of": [
+        [
+         "Bed frame, up to queen",
+         "$[A1]",
+         "A1"
+        ],
+        [
+         "King bed frame",
+         "$[A1k]",
+         "A1k"
+        ],
+        [
+         "Bed with storage, bunk or loft bed",
+         "$[A2]",
+         "A2"
+        ]
+       ]
+      },
+      {
+       "k": "dresser",
+       "t": "Dresser",
+       "tag": "from $[A3]",
+       "img": "dresser-tile",
+       "piece": "n",
+       "of": [
+        [
+         "Dresser, up to 4 drawers",
+         "$[A3]",
+         "A3"
+        ],
+        [
+         "Dresser, 5-6 drawers",
+         "$[A3m]",
+         "A3m"
+        ],
+        [
+         "Dresser, 7 or more drawers",
+         "$[A3l]",
+         "A3l"
+        ]
+       ]
+      },
+      {
+       "k": "nightstand",
+       "t": "Nightstand",
+       "tag": "$[A3n]",
+       "img": "nightstand-tile",
+       "piece": "n",
+       "of": [
+        [
+         "Nightstand",
+         "$[A3n]",
+         "A3n"
+        ]
+       ]
+      },
+      {
+       "k": "desk",
+       "t": "Desk, table or TV stand",
+       "tag": "$[A5]",
+       "img": "desk-tile",
+       "piece": "n",
+       "of": [
+        [
+         "Desk, table or TV stand",
+         "$[A5]",
+         "A5"
+        ]
+       ]
+      },
+      {
+       "k": "tv",
+       "t": "TV on the wall",
+       "p": "Up to 65 inches, your mount.",
+       "tag": "$[W1]",
+       "img": "tv-tile",
+       "first": [
+        "TV on the wall, up to 65 inches",
+        "$[W1]",
+        "W1"
+       ]
+      },
+      {
+       "k": "cord",
+       "t": "Hide the TV cords",
+       "p": "A slim cover on the wall.",
+       "tag": "$[W1d]",
+       "img": "cord-tile",
+       "first": [
+        "Cord cover on the wall",
+        "$[W1d]",
+        "W1d"
+       ]
+      },
+      {
+       "k": "curtains",
+       "t": "Curtains",
+       "tag": "$[W5], next windows $[W5x]",
+       "img": "curtains-tile",
+       "first": [
+        "Curtain rod and curtains, one window",
+        "$[W5]",
+        "W5"
+       ],
+       "extra": [
+        "Curtains, each extra window",
+        "$[W5x]",
+        "W5x"
+       ],
+       "free": 1,
+       "p": "Rod up, curtains hung."
+      },
+      {
+       "k": "picture",
+       "t": "Picture or mirror",
+       "tag": "$[W3M] each",
+       "img": "pictures-tile",
+       "of": [
+        [
+         "Medium picture or mirror",
+         "$[W3M]",
+         "W3M"
+        ]
+       ],
+       "p": "2 to 4 feet wide."
+      },
+      {
+       "k": "shelves",
+       "t": "Floating shelves",
+       "tag": "$[W6] for up to 2",
+       "img": "shelves-tile",
+       "first": [
+        "Floating shelves, up to 2",
+        "$[W6]",
+        "W6"
+       ],
+       "extra": [
+        "Each extra floating shelf",
+        "$[W6x]",
+        "W6x"
+       ],
+       "free": 2
+      },
+      {
+       "k": "other",
+       "t": "Something else",
+       "p": "Send a photo.",
+       "other": "Something else, priced from a photo",
+       "half": true
+      }
+     ]
+    },
+    {
+     "id": "size",
+     "h": "How big?",
+     "go": "Next",
+     "sizes": [
+      [
+       "bed",
+       "The bed",
+       [
+        "Up to queen",
+        "King",
+        "Storage, bunk or loft"
+       ]
+      ],
+      [
+       "dresser",
+       "The dresser",
+       [
+        "Up to 4 drawers",
+        "5 or 6 drawers",
+        "7 drawers or more"
+       ]
+      ]
+     ]
+    }
+   ],
+   "how": [
+    [
+     "Show us the boxes",
+     "A few photos and your city. Any language."
+    ],
+    [
+     "Get one price",
+     "By text, within the hour, 8 am to 8 pm."
+    ],
+    [
+     "We set it up, you check, you pay",
+     "Pay after the job: card, Zelle or cash."
+    ]
+   ],
+   "chat": [
+    "Bed, dresser, TV and curtains: one total. Does Thursday work?",
+    "Yes, see you then"
+   ],
+   "looks_h": "The day after the boxes",
+   "looks_p": "Ideas to borrow. These are stock photos, not our jobs.",
+   "looks": [
+    [
+     "look-art",
+     "Art where you wake up",
+     "A tall blue painting next to a bed",
+     800,
+     1000
+    ],
+    [
+     "look-table",
+     "Dinner for six",
+     "A wooden dining table with grey chairs",
+     800,
+     640
+    ],
+    [
+     "look-curtain",
+     "From the ceiling down",
+     "A bedroom with floor-to-ceiling grey curtains",
+     800,
+     640
+    ],
+    [
+     "look-stand",
+     "A place for the book",
+     "A round white nightstand next to a bed",
+     800,
+     640
+    ],
+    [
+     "look-dusk",
+     "Movie night, day one",
+     "A TV on a wall at dusk",
+     800,
+     640
+    ]
+   ],
+   "photo": "Send a photo",
+   "sms": "Hi! New home setup. Here is a photo of the boxes. My city: ",
+   "sets": {
+    "h": "Do it all at once",
+    "p": "One visit, one price.",
+    "cards": [
+     {
+      "id": "setup",
+      "name": "Setup Half Day",
+      "img": "set-setup",
+      "alt": "A finished bedroom with a TV, a picture and curtains",
+      "go": [
+       "Take the half day",
+       "Take the half day"
+      ],
+      "done": "On your list",
+      "items": [
+       {
+        "t": "Two of us, up to 4 hours"
+       },
+       {
+        "t": "Furniture built and anchored"
+       },
+       {
+        "t": "TVs, art and curtains up"
+       },
+       {
+        "t": "Boxes out, floor vacuumed"
+       }
+      ],
+      "fixed": {
+       "v": "$[B4h]",
+       "for": "setup"
+      }
+     },
+     {
+      "id": "day",
+      "name": "Setup Day",
+      "img": "set-bedroom",
+      "alt": "A made bed with a nightstand and a white dresser",
+      "go": [
+       "Take the full day",
+       "Take the full day"
+      ],
+      "done": "On your list",
+      "items": [
+       {
+        "t": "Two of us, up to 8 hours"
+       },
+       {
+        "t": "Furniture built and anchored"
+       },
+       {
+        "t": "TVs, art, curtains and shelves up"
+       },
+       {
+        "t": "Boxes out, floor vacuumed, photo report"
+       }
+      ],
+      "fixed": {
+       "v": "$[B4]",
+       "for": "day"
+      }
+     }
+    ],
+    "note": "You have the furniture, mounts, rods and pictures. Send photos, and we confirm what fits before we come. The pictures show the idea, not our jobs."
+   },
+   "volume": true
+  }
  }
 }

@@ -126,6 +126,7 @@ REVIEW_PICKS = {
     "heavy-lifting": ("Yanick R.", "Jody J.", "Finn J."),
     "closets": ("Jhon N.", "Sabrina E.", "Yanick R."),
     "city": ("Skyler V.", "Jhon N."),
+    "fitness": ("Marco B.", "Jhon N.", "Sabrina E.", "Yanick R."),   # the ad page of gym and patio assembly
 }
 assert all(len(set(v)) == len(v) and set(v) <= {n for _, n, _ in REVIEWS} for v in REVIEW_PICKS.values())
 assert "Finn J." not in REVIEW_PICKS["furniture-assembly"]
@@ -1748,13 +1749,16 @@ def ads_window(w):
 
 def ads_tile(x):
     """A picture that puts a thing on the list; its counter appears once it is there. The numbers live in inputs of the price builder:
-    "of" = one input per size of the thing, "first" + "extra" = one price for the first "free" pieces and another for each next one."""
+    "of" = one input per size of the thing, "first" + "extra" = one price for the first "free" pieces and another for each next one,
+    "from" = the price depends on the model, so the sum says "from", "covers" = a package that does the work of those tiles."""
+    def amount(v):
+        return fill(v).lstrip("$").replace(",", "")
     def num(it, more=""):
-        return (f'<input class="ask-raw" type="number" min="0" max="20" value="0" data-u="{fill(it[1]).lstrip("$")}" data-code="{it[2]}" data-label="{escape(it[0])}" aria-label="{escape(it[0])}"{more}>')
+        return (f'<input class="ask-raw" type="number" min="0" max="20" value="0" data-u="{amount(it[1])}" data-code="{it[2]}" data-label="{escape(it[0])}" aria-label="{escape(it[0])}"{" data-from" if x.get("from") else ""}{more}>')
     raw = "".join(num(it, f' data-piece="{x["piece"]}"' if x.get("piece") else "") for it in x.get("of", []))
     if x.get("first"):
         n, v, c = x["first"]
-        raw = f'<input class="ask-raw" type="checkbox" data-p="{fill(v).lstrip("$")}" data-code="{c}" data-label="{escape(n)}" aria-label="{escape(n)}" data-first>' + (num(x["extra"], " data-extra") if x.get("extra") else "")
+        raw = f'<input class="ask-raw" type="checkbox" data-p="{amount(v)}" data-code="{c}" data-label="{escape(n)}" aria-label="{escape(n)}" data-first>' + (num(x["extra"], " data-extra") if x.get("extra") else "")
     if x.get("other"):
         raw = f'<input class="ask-raw" type="checkbox" data-p="0" data-code="" data-label="{escape(x["other"])}" aria-label="{escape(x["other"])}" data-first>'
     one = "" if x.get("of") or x.get("extra") else " data-one"
@@ -1763,7 +1767,7 @@ def ads_tile(x):
     tag = f'<em>{escape(x["tag"])}</em>' if x.get("tag") else ""
     count = "" if one else (f'<span class="ask-n"><button type="button" data-less aria-label="One less: {escape(x["t"])}">&minus;</button><b data-n>0</b>'
                             f'<button type="button" data-plus aria-label="One more: {escape(x["t"])}">+</button></span>')
-    return (f'<div class="ask-tile ask-pick{" wide row" if x.get("row") else "" if x.get("img") else " half" if x.get("half") else " wide"}" data-tile="{x["k"]}" data-free="{x.get("free", 1)}"{f' data-name="{escape(x["name"])}"' if x.get("name") else ""}{one}>'
+    return (f'<div class="ask-tile ask-pick{" wide row" if x.get("row") else "" if x.get("img") else " half" if x.get("half") else " wide"}" data-tile="{x["k"]}" data-free="{x.get("free", 1)}"{f' data-name="{escape(x["name"])}"' if x.get("name") else ""}{f' data-covers="{" ".join(x["covers"])}"' if x.get("covers") else ""}{one}>'
             f'<button type="button" class="ask-add" data-add aria-pressed="false">{pic}<span><b>{escape(x["t"])}</b>{sub}{tag}</span></button>{count}{raw}</div>')
 
 
@@ -1845,7 +1849,7 @@ def ads_steps(t, a, name):
         wall = f"""<div class="ask-wall ask-bag" data-wall><img class="lp-room" src="/lp/{a['hero']}-800.webp" width="1600" height="1067" alt="" loading="lazy" decoding="async"><ul data-bag aria-hidden="true"></ul>
       <output class="w-price" data-price data-from="{escape(v['from'])}" aria-live="polite">{escape(v['from'])}</output>
       <p data-say data-empty="{escape(say['empty'])}" data-floor="{escape(say['min'])}" data-more="{escape(say['more'])}" data-five="{escape(say.get('five', ''))}" data-photo="{escape(say['other'])}">{escape(say['empty'])}</p></div>"""
-        volume = f' data-volume="{escape(LANDINGS[a["service"]]["en"]["volume"])}"' if a["service"] in LANDINGS and LANDINGS[a["service"]]["en"].get("volume") else ""
+        volume = f' data-volume="{escape(LANDINGS["furniture-assembly"]["en"]["volume"])}"' if a["service"] == "furniture-assembly" or v.get("volume") else ""
         calc = f'data-off="0" data-msg="{escape(v["msg"])}" data-min="{fill(v["min"]).lstrip("$")}"{volume}'
         size = '<p data-volume hidden></p>' if volume else ""
         total = "$0"
@@ -1886,21 +1890,27 @@ def ads_sets(v):
     def price(x):
         return fill(x).lstrip("$")
     def card(c):
-        fixed, rows, total, pieces, built = c.get("fixed"), "", 0, 0, 0
+        fixed, rows, total, pieces, built, anyfrom = c.get("fixed"), "", 0, 0, 0, ""
         for x in c["items"]:
             if fixed:
                 rows += f'<li><span class="set-row"><i></i><b>{escape(x["t"])}</b></span></li>'
                 continue
-            one = TV_P["base"] if x.get("core") else int(price(x["v"]).replace(",", ""))
             n = x.get("n", 1)
-            total += one * n
+            # "v" as a list: the first window has one price, the next ones another; "lump": one price for all of them.
+            lump = isinstance(x.get("v"), list) or x.get("lump")
+            one = TV_P["base"] if x.get("core") else sum(int(price(c).replace(",", "")) for c in (x["v"] if isinstance(x["v"], list) else [x["v"]]))
+            starts = "from " if x.get("from") else ""
+            anyfrom = anyfrom or starts
+            cost = one if lump else one * n
+            total += cost
             if x.get("piece"):
                 pieces += n
                 built += one * n
             attrs = "".join(f' data-{k}="{escape(str(x[k]))}"' for k in ("label", "for", "n", "k", "piece", "show") if k in x)
+            attrs += (" data-lump" if lump else "") + (" data-from" if starts else "")
             tag = "span" if x.get("core") else "button"
             more = " data-tv" if x.get("core") else ' type="button" aria-pressed="true"'
-            rows += f'<li><{tag} class="set-row" data-item data-p="{one}"{attrs}{more}><i></i><b>{escape(x["t"])}</b><em>${one * n:,}</em></{tag}></li>'
+            rows += f'<li><{tag} class="set-row" data-item data-p="{one}"{attrs}{more}><i></i><b>{escape(x["t"])}</b><em>{starts}${cost:,}</em></{tag}></li>'
         off = round(built * (10 if pieces >= 5 else 5 if pieces >= 3 else 0) / 100)
         total = int(price(fixed["v"]).replace(",", "")) if fixed else total - off
         if c.get("wall"):
@@ -1911,7 +1921,7 @@ def ads_sets(v):
             pic = f'<div class="set-pic"><img src="/lp/{c["img"]}.webp" width="960" height="720" alt="{escape(c["alt"])}" loading="lazy" decoding="async"></div>'
         fix = f' data-fixed="{fixed["for"]}"' if fixed else ""
         save = '<p class="set-save" data-save hidden></p>' if built else ""   # the words come from lp.js
-        return (f'<article class="set" data-set-id="{c["id"]}" data-name="{escape(c["name"])}"{fix}>{pic}<div class="set-say"><h3>{escape(c["name"])}</h3><output class="w-price" data-set-total aria-live="polite">${total:,}</output>'
+        return (f'<article class="set" data-set-id="{c["id"]}" data-name="{escape(c["name"])}"{fix}>{pic}<div class="set-say"><h3>{escape(c["name"])}</h3><output class="w-price" data-set-total aria-live="polite">{anyfrom}${total:,}</output>'
                 f'<ul>{rows}</ul>{save}<button type="button" class="btn btn-accent btn-wide" data-take data-all="{escape(c["go"][0])}" data-some="{escape(c["go"][1])}" data-done="{escape(c["done"])}">{escape(c["go"][0])}</button></div></article>')
     z = v["sets"]
     return (f'<section class="lp-sets" id="sets"><div class="wrap"><h2>{escape(z["h"])}</h2><p class="sub">{escape(z["p"])}</p>'
@@ -1935,10 +1945,14 @@ def ads_page(a):
     html = re.sub(r'<link rel="alternate" hreflang=[^>]*>\n', "", html[:html.index('<div class="rvbar">')])
     html = html.replace("</head>", f'<meta name="robots" content="noindex">\n<link rel="stylesheet" href="/lp.css?v={LP_V}">\n</head>', 1)
     call = f'href="tel:{SITE["phone_e164"]}" data-ev="call"'
-    reviews = REVIEW_PICKS[s["slug"] if s else "small-repairs"]
+    v = a.get("steps")   # the version of one question at a time; without "steps" in ads_pages.json the page is the earlier one
+    rev = s["slug"] if s else a.get("reviews", "small-repairs")
+    reviews = REVIEW_PICKS[rev]
     quote_one = next(q for q, n, _ in REVIEWS if n == reviews[0])
-    points = "".join(f"<li>{escape(x)}</li>" for x in a["points"])
-    if s:
+    points = "".join(f"<li>{escape(x)}</li>" for x in a.get("points", []))
+    if v:
+        dont, faq = (s["en"].get("dont", []), s["en"]["faq"]) if s else (a["dont"], a["faq"])
+    elif s:
         build = price_builder(t, s, s["en"], L)
         calc = sec(escape(L["calc_h"]), build, escape(L["calc_p"]), sid="calc")
         steps, promise, dont, faq = L["steps"], (L["g_h"], L["g_p"]), s["en"].get("dont", []), s["en"]["faq"]
@@ -1946,22 +1960,22 @@ def ads_page(a):
         build = ads_builder(a)
         calc = sec(escape(a["calc_h"]), build, escape(a["prices_p"]), sid="calc")
         steps, promise, dont, faq = t["how"], (t["guarantee_h"], t["guarantee_p"]), a["dont"], a["faq"]
-    film = service_film(SVC_BY_SLUG[a["film"]], "en")
-    ask = calc + ads_form(t, a, name)
-    middle = ask + film if a.get("film_last") else film + ask
-    how = "".join(f"<li><b>{escape(x)}</b><span>{escape(y)}</span></li>" for x, y in steps)
+    if not v:
+        film = service_film(SVC_BY_SLUG[a["film"]], "en")
+        ask = calc + ads_form(t, a, name)
+        middle = ask + film if a.get("film_last") else film + ask
+        how = "".join(f"<li><b>{escape(x)}</b><span>{escape(y)}</span></li>" for x, y in steps)
     no = sec(escape(t["excludes"]), '<ul class="crosses">' + "".join(f"<li>{escape(x)}</li>" for x in dont) + "</ul>") if dont else ""
     own = "".join(f'<figure><img src="/work/{n}-640.jpg" srcset="/work/{n}-640.jpg 640w, /work/{n}-1200.jpg 1200w" sizes="(min-width:900px) 30vw, 92vw" width="1200" height="900" '
-                  f'loading="lazy" decoding="async" alt="{escape(cap)}"><figcaption>{escape(cap)}</figcaption></figure>' for n, cap in a["own"])
-    v = a.get("steps")   # the version of one question at a time; without "steps" in ads_pages.json the page is the earlier one
+                  f'loading="lazy" decoding="async" alt="{escape(cap)}"><figcaption>{escape(cap)}</figcaption></figure>' for n, cap in a.get("own", []))
     facts = (f'<ul class="ticks">{points}</ul>\n    <figure class="lp-rv"><blockquote>“{escape(quote_one)}”</blockquote><figcaption>{escape(reviews[0])} · Thumbtack</figcaption></figure>'
              if not v else f'<a class="lp-taps" href="#window">{escape(v["taps"])}{icon("right")}</a>')
     core = (ads_window(v["win"]) + (ads_sets(v) if v.get("sets") else "") + ads_steps(t, a, name)) if v else f"{ads_picks(a, build)}\n{middle}"
     band = "" if v else (f"""<section class="lp-band"><img src="/lp/{a['band']}-800.webp" srcset="/lp/{a['band']}-800.webp 800w, /lp/{a['band']}-1600.webp 1600w" sizes="(max-width:899px) 178vw, 100vw" width="1600" height="900" alt="" loading="lazy" decoding="async">"""
                          f"""<div class="wrap"><h2>{escape(promise[0].replace('-', chr(0x2011)))}</h2><p>{escape(promise[1])}</p></div></section>""")
-    how_sec = sec(escape(t["how_h"]), f'<ol class="how">{how}</ol>')
+    how_sec = "" if v else sec(escape(t["how_h"]), f'<ol class="how">{how}</ol>')
     own_sec = sec("From our own jobs", f'<div class="lp-own">{own}</div>')
-    revs = reviews_sec("en", s["slug"] if s else "small-repairs", slice(0 if v else 1, None))
+    revs = reviews_sec("en", rev, slice(0 if v else 1, None))
     below = ads_how(v) + "\n" + ads_looks(v) + "\n" + revs if v else how_sec + "\n" + own_sec + "\n" + revs
     return html + f"""<header class="top"><div class="wrap top-in">
   <span class="logo">{logo()}</span>
