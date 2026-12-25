@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Your page · Double Duty Crew</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<style>
+@font-face{font-family:Fraunces;src:url(/fonts/fraunces-500-latin.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Inter;src:url(/fonts/inter-var-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light;--sand:#f6f2ea;--sand-2:#ece5d9;--paper:#fffcf7;--ink:#14201f;--muted:#465652;--line:#e2dccf;--coral:#c8553d;--coral-deep:#ab412c;--teal:#2f6f6a;--teal-light:#c9ded6;--teal-deep:#255a56;--brass:#b88738;--brass-light:#e9c47c;--walnut:#7a5533;--walnut-deep:#5d4014;--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{background:var(--sand)}
+body{margin:0;background:var(--sand);color:var(--ink);font:400 16px/1.5 Inter,system-ui,sans-serif;letter-spacing:-.01em;overflow-x:clip;-webkit-text-size-adjust:100%;padding-bottom:84px}
+h1,h2,h3,p,ul,ol{margin:0}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:500;letter-spacing:-.05em;line-height:1.08;text-wrap:balance}
+h1{font-size:40px}h2{font-size:27px}
+button{font:inherit;color:inherit;letter-spacing:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+h1:focus,h2:focus{outline:none}
+.wrap{max-width:480px;margin:0 auto;padding:0 20px}
+header{display:flex;justify-content:space-between;align-items:center;height:64px}
+.logo{display:flex;gap:9px;align-items:center;font-weight:650;font-size:17px;letter-spacing:-.03em}
+.logo svg{width:27px;height:24px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;border-radius:99px;padding:12px 22px;font-weight:600;text-align:center;transition:transform .12s;text-decoration:none;color:var(--ink)}
+.btn:active{transform:scale(.975)}
+.btn.main{background:#ba4b34;color:#fff}
+.btn.line{border:1.5px solid var(--ink)}
+.txt{min-height:44px;text-decoration:underline;text-underline-offset:4px;font-weight:550;font-size:15px}
+.muted{color:var(--muted)}.small{font-size:13.5px;line-height:1.45}
+.eyebrow{font-weight:650;font-size:14px;color:var(--teal)}
+section{margin-top:44px}
+/* rail */
+.hero{position:relative;text-align:center;padding-top:6px}
+.railbox{position:relative;width:100%;max-width:400px;margin:0 auto}
+.rail{display:block;width:100%;overflow:visible}
+.num{position:absolute;left:0;right:0;bottom:calc(100% + 20px);font:500 104px/1 Fraunces,Georgia,serif;letter-spacing:-.04em;font-variant-numeric:lining-nums tabular-nums;opacity:0}
+.count{font-weight:650;font-size:15px;margin:10px 0 0}
+.goal2{text-wrap:balance}.goal{text-wrap:balance;font:500 21px/1.25 Fraunces,Georgia,serif;letter-spacing:-.03em;margin-top:4px}
+.dots{display:grid;grid-template-columns:repeat(10,1fr);background:var(--walnut);border-radius:8px;padding:9px 8px;margin:18px 0 10px}
+.dots i{justify-self:center;width:15px;height:15px;border-radius:50%;background:var(--walnut-deep)}
+.dots .on{background:var(--brass)}.dots .new{background:var(--brass-light);box-shadow:0 0 0 3px #e9c47c66}
+.marks{position:relative;height:22px;font-size:13px;line-height:1.3;color:var(--muted);margin-top:6px}
+.marks span{position:absolute;white-space:nowrap}
+.marks span:first-child{left:45%;transform:translateX(-50%)}
+.marks span:last-child{right:0;text-align:right}
+.hero .eyebrow{margin-top:20px}.hero h1{margin-top:4px}.hero .line{margin-top:8px;font-size:17px;color:var(--muted)}
+.skip{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);z-index:30;min-height:44px;padding:0 24px;border-radius:99px;background:var(--paper);border:1px solid var(--line);font-weight:600}
+dialog canvas.fx{position:absolute!important}
+canvas.fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:25}
+/* gift ready */
+.ticket{margin-top:18px;background:var(--teal);color:#fff;border-radius:16px;padding:22px 22px 20px;position:relative;overflow:hidden}
+.ticket b{display:block;font:500 58px/1 Fraunces,Georgia,serif;letter-spacing:-.04em;margin:10px 0 6px}
+.ticket svg{position:absolute;right:10px;top:6px;width:104px}
+.ask{font:500 21px/1.25 Fraunces,Georgia,serif;letter-spacing:-.02em;margin:22px 0 16px;text-wrap:balance}
+.bubble{background:var(--teal-light);border-radius:9px;padding:14px 16px;font-size:15px;margin-top:14px}
+.friends{list-style:none;padding:0;margin-top:14px}
+.friends li{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}
+.panel{background:var(--sand-2);border-radius:16px;padding:22px 20px}
+.panel .btn{margin-top:12px;background:var(--paper);border:1px solid var(--line)}
+.panel h2{margin-bottom:8px}
+.sw{display:flex;justify-content:space-between;align-items:center;gap:14px;width:100%;text-align:left;margin-top:14px;min-height:48px;font-weight:600}
+.sw i{flex:none;width:50px;height:30px;border-radius:99px;background:#aeb5ae;position:relative;transition:background .2s}
+.sw i::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .2s var(--ease)}
+.sw[aria-checked=true] i{background:var(--teal)}.sw[aria-checked=true] i::after{transform:translateX(20px)}
+/* cards */
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:20px}
+.tile{position:relative;display:flex;flex-direction:column;text-align:left;background:var(--paper);border:1.5px solid var(--line);border-radius:16px;padding:6px 6px 14px;transition:opacity .3s,transform .3s}
+.tile:active{transform:scale(.97)}
+.tile .pic{display:block;border-radius:12px;overflow:hidden;aspect-ratio:4/3;width:100%}
+.pic svg{display:block;width:100%;height:100%}
+.tile .in{padding:12px 8px 0}
+.tile strong{display:block;font:500 19px/1.15 Fraunces,Georgia,serif;letter-spacing:-.025em}
+.tile .p{display:block;margin-top:5px;font-size:13.5px;line-height:1.38;color:var(--muted)}
+.tile.locked .pic{opacity:.62}.tile.aim{border-color:var(--brass)}.tile.aim .pic{opacity:1}.tile.aim .tag{background:var(--brass-light);color:var(--ink)}
+.tile .tag{position:absolute;right:14px;top:14px;background:var(--paper);border-radius:99px;padding:3px 10px;font-weight:650;font-size:13px}
+.wide{grid-column:1/-1}.wide .pic{aspect-ratio:16/9}
+
+.tile:has(.sealed) .disc,.pic:has(+.sealed) .disc,.pic:has(.sealed) .disc{opacity:0}
+.sealed{position:absolute;right:16px;top:16px;width:44px;height:44px}
+.status{font-weight:600;color:var(--teal);margin-top:8px;font-size:14.5px;display:block}
+.hint{text-align:center;margin-top:18px;font-size:14.5px;color:var(--muted)}
+.links{display:flex;justify-content:center;gap:22px;margin-top:10px;flex-wrap:wrap}
+.terms{margin-top:22px;border-top:1px solid var(--line);padding-top:16px}
+/* sheet */
+dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:480px;height:calc(100dvh - 20px);max-height:none;background:var(--paper);color:var(--ink);border-radius:16px 16px 0 0;overflow:hidden}
+dialog::backdrop{background:#f6f2eacc}
+.scroll{height:100%;overflow-y:auto;overscroll-behavior:contain;padding-bottom:128px}
+dialog .pic{height:236px;overflow:hidden}
+dialog .body{padding:22px 22px 0}
+dialog h2{font-size:34px}
+dialog .lead{font-size:18px;margin-top:6px;color:var(--muted)}
+dialog h3{font-size:20px;margin:26px 0 8px}
+dialog ul{list-style:none;padding:0}
+dialog li{padding:7px 0 7px 26px;position:relative}
+dialog ul.yes li::before{content:"";position:absolute;left:4px;top:13px;width:11px;height:6px;border:solid var(--teal);border-width:0 0 2.5px 2.5px;transform:rotate(-45deg)}
+dialog ul.no li{color:var(--muted)}
+dialog ul.no li::before{content:"";position:absolute;left:4px;top:18px;width:11px;height:2.5px;background:var(--coral)}
+dialog ol{padding-left:24px}dialog ol li{padding-left:4px}dialog ol li::marker{font:500 18px Fraunces,Georgia,serif;color:var(--coral-deep)}
+.x{position:absolute;left:14px;top:14px;z-index:3;min-height:44px;padding:0 18px;border-radius:99px;background:var(--paper);font-weight:600}
+.bar{position:absolute;left:0;right:0;bottom:0;background:var(--paper);border-top:1px solid var(--line);padding:12px 20px 16px;z-index:3}
+.bar .q{font-weight:650}.bar .two{display:grid;grid-template-columns:1.4fr 1fr;gap:10px;margin-top:10px}
+.fly{position:absolute;border-radius:50%;background:var(--brass);z-index:5;box-shadow:inset 0 0 0 2px var(--brass-light);display:grid;place-items:center}
+.fly svg,.sealed svg{width:60%}
+/* mail */
+.mail{background:#fff;border-radius:16px;border:1px solid var(--line);overflow:hidden;margin-top:14px}
+.mail .top{padding:18px 20px;border-bottom:1px solid var(--line)}
+.mail .top b{display:block;font-size:18px;line-height:1.3;margin-bottom:10px}
+.mail .txtb{padding:22px 20px;background:var(--sand)}.mail p+p{margin-top:14px}.mail .btn{margin:20px 0}
+/* scenes: idle */
+.s *{transform-box:view-box}
+.s{background:var(--sand-2)}
+.still .s *,.s.still *{animation-play-state:paused!important}
+@keyframes L40{to{transform:translateX(-40px)}}@keyframes R40{from{transform:translateX(-40px)}to{transform:none}}
+@keyframes boat{from{transform:translateY(-1px) rotate(-1.5deg)}to{transform:translateY(1px) rotate(1.5deg)}}
+@keyframes bob{to{transform:translateY(1.5px)}}
+@keyframes steam{0%{transform:translateY(6px);opacity:0}45%{opacity:.8}100%{transform:translateY(-14px);opacity:0}}
+@keyframes lamp{to{opacity:.84}}
+@keyframes leafA{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
+@keyframes flame{to{transform:scaleY(1.2) rotate(4deg)}}
+@keyframes glow{to{opacity:.5}}
+@keyframes shuffle{to{transform:translateX(4px)}}
+@keyframes hover{from{transform:rotate(-6deg)}to{transform:translateY(-2px) rotate(-4.5deg)}}
+@keyframes shine{0%,82%{transform:translateX(-60px)}96%,100%{transform:translateX(120px)}}
+@keyframes lid{0%,82%,100%{transform:none}91%{transform:translateY(-3px)}}
+@keyframes slit{0%,82%,100%{opacity:0}91%{opacity:.95}}
+@keyframes tag{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+@keyframes lid2{0%{transform:none}25%{transform:translateY(-15px) rotate(-12deg)}72%{transform:translateY(-14px) rotate(-10deg)}100%{transform:none}}
+@font-face{font-family:Caveat;src:url(/fonts/caveat-600-latin.woff2) format("woff2");font-weight:600;font-display:swap}
+body{padding-bottom:calc(var(--tell,150px) + 24px)}
+.skip{bottom:calc(var(--tell,150px) + 14px)}
+.shot{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:16px;background:var(--sand-2)}
+.jobc{background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:18px}
+.jobc .shot{border-radius:0}.jobc .in{padding:16px 18px 18px}.jobc h3{font-size:23px}
+.kv{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-top:1px solid var(--line);margin-top:12px}.kv b{text-align:right}
+.big{font:500 92px/1 Fraunces,Georgia,serif;letter-spacing:-.05em;text-align:center;font-variant-numeric:lining-nums}
+.got{list-style:none;padding:0;margin:18px 0 0}.got li{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.tick{display:flex;gap:14px;align-items:flex-start;width:100%;text-align:left;padding:16px 0;border-bottom:1px solid var(--line)}
+.tick i{flex:none;width:28px;height:28px;border-radius:8px;border:2px solid var(--ink);display:grid;place-items:center;margin-top:1px}
+.tick i::after{content:"";width:13px;height:7px;border:solid #fff;border-width:0 0 3px 3px;transform:translateY(-2px) rotate(-45deg) scale(0);transition:transform .18s var(--ease)}
+.tick[aria-checked=true] i{background:var(--teal);border-color:var(--teal)}.tick[aria-checked=true] i::after{transform:translateY(-2px) rotate(-45deg)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.pick2{display:grid;grid-template-columns:1.6fr 1fr;gap:10px;margin:20px 0 14px}
+.pick2 select{font:600 17px Inter,system-ui,sans-serif;color:var(--ink);min-height:54px;width:100%;border-radius:12px;border:1.5px solid var(--ink);background:var(--paper);padding:0 14px}
+/* the birthday card */
+.env{position:relative;height:408px;margin-top:16px;perspective:1100px}
+.env .back,.env .front{position:absolute;left:0;right:0;bottom:0;height:226px;border-radius:14px}
+.env .back{background:#235551}
+.env .front{background:var(--teal);clip-path:polygon(0 0,50% 48%,100% 0,100% 100%,0 100%);z-index:3}
+.env .flap{position:absolute;left:0;right:0;bottom:113px;height:113px;background:#3d837d;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0;z-index:4}
+.env .card{position:absolute;left:18px;right:18px;bottom:16px;height:296px;background:var(--paper);border-radius:8px;z-index:2;padding:22px 22px 0;box-shadow:0 1px 0 var(--line);font:600 25px/1.16 Caveat,cursive;letter-spacing:0;color:#1d3f3c}
+.env .card p+p{margin-top:9px}
+.env .card svg{position:absolute;right:16px;top:14px;width:62px}
+.env.open .flap{z-index:1;transform:rotateX(180deg)}.env.open .card{transform:translateY(-96px)}
+.env.go .flap{animation:flap .7s .5s ease-in-out both}.env.go .card{animation:rise .9s 1.1s var(--ease) both}
+@keyframes flap{0%{transform:none;z-index:4}49%{z-index:4}50%{z-index:1}100%{transform:rotateX(180deg);z-index:1}}
+@keyframes rise{from{transform:translateY(64px)}to{transform:translateY(-96px)}}
+@media(prefers-reduced-motion:reduce){.env.go .flap,.env.go .card{animation:none}}
+/* the strip of the person who shows the demo */
+.tell{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--ink);color:#fff;padding:6px 16px calc(10px + env(safe-area-inset-bottom))}
+.tell>div{max-width:480px;margin:0 auto}
+.tell p{font-size:14.5px;line-height:1.4;color:#e4e9e6}.tell p b{color:#fff}
+.tell .top{display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:13px;color:#b9c6c1;margin-bottom:2px}
+.tell .lang{display:flex;flex:none;margin:-6px -10px -6px 0}.tell .lang button{min-height:44px;min-width:44px;font-weight:650;color:#b9c6c1}.tell .lang button[aria-pressed=true]{color:#fff;text-decoration:underline;text-underline-offset:5px}
+.tell .go{display:grid;grid-template-columns:auto 1fr;gap:10px;margin-top:8px}
+.tell .go button{min-height:48px;border-radius:99px;padding:0 20px;font-weight:650;border:1px solid #ffffff66}
+.tell .go .nx{background:var(--brass-light);color:var(--ink);border-color:transparent}
+.tell :focus-visible{outline-color:#fff}
+@media(min-height:560px) and (max-height:700px){.tell p{font-size:13.5px}}
+@media(max-width:359px){h1{font-size:34px}.tile strong{font-size:17px}.tile .p{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.s *{animation:none!important}.tile,.btn,.sw i,.sw i::after{transition:none}}
+.earn{list-style:none;padding:0;margin:8px 0 0}.earn li{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line)}.earn b{white-space:nowrap}.eh{margin-top:26px}.old{opacity:.9;margin-top:18px}
+</style></head><body>
+<div class="wrap"><header><div class="logo"><svg viewBox="0 0 40 36" aria-hidden="true"><path fill="#c8553d" d="M1 34 9 2H21L13 34Z"/><path fill="#14201f" d="M18 34 26 2H38L30 34Z"/></svg>Double Duty</div></header>
+<main id="app"></main></div>
+<div role="status" id="live" style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden"></div>
+<button class="skip" id="skip" hidden>Skip</button>
+<dialog id="sheet" aria-labelledby="shTitle"></dialog>
+<nav class="tell" id="tell" aria-label="Demo"></nav>
+<script>{
+const GIFT={friendSmall:50,friendBig:100,friendBigMin:599,step5:5,visitUpTo:100,step10:10,giftBudget:200};
+const B='$'+GIFT.giftBudget,V='$'+GIFT.visitUpTo,PICK_BY='June 25, 2028';
+const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)];
+const app=$('#app'),sheet=$('#sheet'),skip=$('#skip'),calm=matchMedia('(prefers-reduced-motion:reduce)');
+const lite=(navigator.deviceMemory||8)<=3;
+const EASE='cubic-bezier(.2,.8,.2,1)';
+const Q=new URLSearchParams(location.search);
+let S={p:Math.min(6,Math.max(3,+Q.get('p')||4)),x:(Q.get('x')||'soundbar').split(',').filter(k=>['soundbar','oldtv','picture'].includes(k)),held:0,n:0,signed:false,mail:true,sent:false,pick:null,status:'',view:'invite'};
+let timers=[],busy=false,skipFn=null;
+const at=(ms,f)=>timers.push(setTimeout(f,ms));
+const stop=()=>{timers.forEach(clearTimeout);timers=[]};
+const say=t=>{$('#live').textContent=t};
+
+/* ---------- scenes: flat inlay drawings, one brass disc in each ---------- */
+const wave=(y,h,c)=>{let d=`M-40,${y}`;for(let x=-40;x<240;x+=40)d+=`q10,${-h} 20,0 t20,0`;return `<path d="${d}V130H-40Z" fill="${c}"/>`};
+const C={sand:'#ece5d9',paper:'#fffcf7',ink:'#14201f',coral:'#c8553d',cd:'#ab412c',teal:'#2f6f6a',tl:'#c9ded6',td:'#255a56',br:'#b88738',bl:'#e9c47c',w:'#7a5533',wd:'#5d4014'};
+const disc=(x,y,r)=>`<circle class="disc" cx="${x}" cy="${y}" r="${r}" fill="${C.br}"/>`;
+const an=(css,o,inner)=>`<g style="animation:${css};${o?`transform-origin:${o}`:''}">${inner}</g>`;
+const mark=`<path fill="${C.coral}" d="M1 34 9 2H21L13 34Z"/><path fill="${C.ink}" d="M18 34 26 2H38L30 34Z"/>`;
+const tagG=(x,y)=>an('tag 3s ease-in-out infinite alternate',`${x}px ${y}px`,`<path d="M${x},${y}l8,12" stroke="${C.ink}" stroke-width=".75"/><g transform="translate(${x+2},${y+11}) rotate(-12)"><rect width="17" height="12" rx="2" fill="${C.paper}"/><g transform="translate(4,2) scale(.23)">${mark}</g></g>`);
+const lights=[[52,23],[74,27.5],[96,29],[118,27],[140,21.5]];
+let uid=0;
+const SC={
+boat:()=>disc(118,32,11)+an('L40 6s linear infinite','',wave(70,3,C.tl))
+ +an('boat 4s ease-in-out infinite alternate','80px 80px',`<path d="M50,68H110L102,82H58Z" fill="${C.w}"/><path d="M51.5,70.5H108.5L107.4,73H52.6Z" fill="${C.coral}"/><rect x="66" y="54" width="22" height="14" rx="2" fill="${C.paper}"/><rect x="71" y="57.5" width="6" height="5" rx="1" fill="${C.teal}"/><g class="rod" style="transform-origin:92px 66px"><path d="M92,67 122,38" stroke="${C.ink}" stroke-width="1.7" stroke-linecap="round"/><path d="M122,38V74" stroke="${C.ink}" stroke-width=".7"/></g>`)
+ +`<g class="fish" opacity="0"><ellipse rx="8" ry="3.8" fill="${C.bl}"/><path d="M-7,0-13,-4V4Z" fill="${C.bl}"/><circle cx="4.5" cy="-1" r=".9" fill="${C.ink}"/></g>`
+ +an('L40 9s linear infinite','',wave(80,3,C.teal))+`<g class="float">${an('bob 1s ease-in-out infinite alternate','',`<circle cx="122" cy="76" r="3" fill="${C.coral}"/>`)}</g>`
+ +`<g class="drops" fill="${C.tl}" opacity="0"><circle cx="122" cy="78" r="1.6"/><circle cx="122" cy="78" r="1.6"/><circle cx="122" cy="78" r="1.6"/></g>`+an('R40 12s linear infinite','',wave(96,5,C.td)),
+bath:()=>`<rect y="92" width="160" height="28" fill="${C.w}"/><path d="M46,92V58a34,34 0 0 1 68,0V92Z" fill="${C.teal}"/><path d="M54,92V60a26,26 0 0 1 52,0V92Z" fill="${C.td}"/><path d="M80,34V38" stroke="${C.br}"/>${an('lamp 2.5s ease-in-out infinite alternate','',disc(80,46,8))}
+ <path d="M56,92a24,6 0 0 0 48,0l-6,13h-36Z" fill="${C.paper}"/><ellipse cx="80" cy="92" rx="24" ry="5.5" fill="${C.tl}"/>
+ <g class="stones" fill="${C.ink}"><rect x="18" y="84" width="16" height="9" rx="4.5"/><rect x="33" y="85" width="13" height="8" rx="4"/><rect x="25" y="77" width="14" height="8" rx="4"/></g>
+ <path d="M126,78h16l-2,15h-12Z" fill="${C.wd}"/><rect x="126.6" y="82" width="14.8" height="2" fill="${C.br}"/>
+ <g stroke="${C.paper}" stroke-width="3" stroke-linecap="round" fill="none">${[70,80,90].map((x,i)=>`<path style="animation:steam 3.6s ${-i*1.2}s ease-in-out infinite" d="M${x},86q-4,-6 0,-12t0,-12"/>`).join('')}</g>
+ <g class="puff" fill="${C.paper}" opacity="0">${[[26,74,8],[34,70,10],[42,74,7],[30,66,8],[38,64,6]].map(c=>`<circle cx="${c[0]}" cy="${c[1]}" r="${c[2]}"/>`).join('')}</g>`,
+garden:()=>`<rect y="100" width="160" height="20" fill="${C.td}"/>${disc(118,44,12)}<path d="M36,18Q96,40 156,16" stroke="${C.ink}" stroke-width=".75" fill="none"/>
+ <g class="lights" fill="${C.br}">${lights.map((p,i)=>`<circle style="animation:glow 1.2s ${-i*.5}s ease-in-out infinite alternate;transform-origin:${p[0]}px ${p[1]}px" cx="${p[0]}" cy="${p[1]}" r="2.6"/>`).join('')}</g>
+ <g class="lb" style="transform-origin:2px 112px">${an('leafA 6.5s ease-in-out infinite alternate-reverse','2px 112px',`<path d="M2,112C-6,78 4,48 24,26C34,56 28,90 2,112Z" fill="${C.td}"/>`)}</g>
+ <g class="la" style="transform-origin:8px 112px">${an('leafA 5s ease-in-out infinite alternate','8px 112px',`<path d="M8,112C10,70 30,40 62,30C56,62 40,92 8,112Z" fill="${C.teal}"/><path d="M10,108C24,82 38,58 58,34" stroke="${C.tl}" stroke-width=".8" fill="none"/>`)}</g>
+ ${an('leafA 4.2s ease-in-out infinite alternate','18px 112px',`<path d="M18,112C36,96 56,88 78,90C62,104 42,112 18,112Z" fill="${C.tl}"/>`)}
+ <path d="M114,86h4v18h6v2h-16v-2h6Z" fill="${C.w}"/><ellipse cx="116" cy="86" rx="25" ry="5" fill="${C.paper}"/><rect x="114" y="73" width="4" height="12" rx="1" fill="${C.sand}"/>
+ <g class="fl" style="transform-origin:116px 73px">${an('flame .9s ease-in-out infinite alternate','116px 73px',`<path d="M116,61q5,7 0,12q-5,-5 0,-12Z" fill="${C.coral}"/>`)}</g>
+ <path d="M97,85l1,-7h7l1,7Z M126,85l1,-7h7l1,7Z" fill="${C.teal}"/>`,
+slide:()=>disc(134,28,11)+`<rect x="54" y="30" width="4" height="70" fill="${C.w}"/><rect x="100" y="50" width="4" height="50" fill="${C.w}"/>
+ <path d="M30,30H70C102,30 102,60 72,60C40,60 40,94 110,94" stroke="${C.cd}" stroke-width="13" stroke-linecap="round" fill="none" transform="translate(0,2)"/><path class="track" d="M30,30H70C102,30 102,60 72,60C40,60 40,94 110,94" stroke="${C.coral}" stroke-width="11" stroke-linecap="round" fill="none"/>
+ <g class="tube" transform="translate(36,25)">${an('shuffle .9s ease-in-out infinite alternate','',`<circle r="6" fill="none" stroke="${C.paper}" stroke-width="4"/><circle r="6" fill="none" stroke="${C.bl}" stroke-width="4" stroke-dasharray="4.7 4.7"/>`)}</g>
+ ${an('L40 7s linear infinite','',wave(98,3,C.teal))}<g class="splash" fill="${C.tl}" opacity="0">${'0123456'.split('').map(()=>`<circle cx="112" cy="96" r="2.2"/>`).join('')}</g>${an('R40 10s linear infinite','',wave(109,3,C.td))}`,
+card:()=>{const k='k'+ ++uid;return `<g transform="rotate(6 90 59)"><rect x="46" y="28" width="92" height="58" rx="8" fill="${C.w}"/></g>${an('hover 2.5s ease-in-out infinite alternate','80px 62px',`<clipPath id="${k}"><rect x="30" y="32" width="100" height="62" rx="8"/></clipPath><g class="flip" style="transform-origin:80px 62px"><g class="front" clip-path="url(#${k})"><rect x="30" y="32" width="100" height="62" fill="${C.teal}"/><g class="rv"><rect x="56" y="32" width="10" height="62" fill="${C.coral}"/></g><g class="rh"><rect x="30" y="56" width="100" height="10" fill="${C.coral}"/></g><g style="animation:shine 6s linear infinite"><rect x="20" y="20" width="14" height="90" fill="#fff" opacity=".2" transform="skewX(-20)"/></g></g>
+ <g class="bow" style="transform-origin:61px 60px"><ellipse cx="52" cy="54" rx="10" ry="5.5" fill="${C.cd}" transform="rotate(35 52 54)"/><ellipse cx="70" cy="54" rx="10" ry="5.5" fill="${C.cd}" transform="rotate(-35 70 54)"/><circle cx="61" cy="59" r="4" fill="${C.coral}"/></g>
+ <g class="back" style="display:none"><rect x="30" y="32" width="100" height="62" rx="8" fill="${C.paper}"/><text x="42" y="72" font-family="Fraunces,Georgia,serif" font-weight="500" font-size="27" letter-spacing="-1" fill="${C.ink}">${B}</text></g>${disc(114,80,8)}</g>`)}`},
+box:()=>`<ellipse cx="80" cy="101" rx="42" ry="4" fill="${C.ink}" opacity=".12"/><rect x="46" y="60" width="68" height="40" rx="3" fill="${C.w}"/><rect x="53" y="69" width="54" height="24" rx="2" fill="${C.wd}" opacity=".35"/><rect class="slit" style="animation:slit 4s infinite" x="49" y="57" width="62" height="4" fill="${C.bl}"/>
+ <g class="sparks" fill="${C.br}" opacity="0">${'01234567'.split('').map(()=>`<circle cx="80" cy="58" r="2"/>`).join('')}</g><g class="lid" style="transform-origin:44px 60px">${an('lid 4s infinite','',`<rect x="42" y="47" width="76" height="13" rx="3" fill="${C.wd}"/><rect x="42" y="47" width="76" height="3" rx="1.5" fill="${C.w}"/>`)}</g>${disc(80,80,6.5)}${tagG(80,84)}`,
+door:()=>`<rect y="106" width="160" height="14" fill="${C.w}"/><rect x="50" y="18" width="60" height="88" fill="${C.wd}"/><rect x="54" y="22" width="52" height="84" fill="${C.bl}"/><rect x="42" y="105" width="76" height="5" rx="2" fill="${C.coral}"/><g class="dr" style="transform-origin:54px 60px"><rect x="54" y="22" width="52" height="84" rx="1" fill="${C.teal}"/><rect x="61" y="30" width="38" height="29" rx="2" fill="${C.td}"/><rect x="61" y="68" width="38" height="30" rx="2" fill="${C.td}"/>${disc(99,63.5,4.5)}${tagG(99,66)}</g>`};
+const scene=k=>`<svg class="s" data-k="${k}" viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">${SC[k]()}</svg>`;
+const A=(e,kf,ms,o={})=>e&&e.animate(kf,{duration:ms,easing:'ease-in-out',...o});
+/* what a scene does when it is touched */
+const react=svg=>{ if(!svg||calm.matches)return; const q=c=>$(c,svg),qa=c=>$$(c+'>*',svg),show=(e,ms,d=0)=>A(e,[{opacity:0},{opacity:1,offset:.1},{opacity:1,offset:.8},{opacity:0}],ms,{delay:d});
+ const fan=(els,ms,dx,up,d=0)=>els.forEach((e,i)=>{const t=els.length>1?i/(els.length-1)*2-1:0;A(e,[{transform:'none'},{transform:`translate(${t*dx*.7}px,${-up*(1-.3*Math.abs(t))}px)`,offset:.5,easing:'ease-in'},{transform:`translate(${t*dx}px,${up*.2}px)`}],ms,{delay:d,easing:'ease-out'})});
+ ({boat(){A(q('.float'),[{transform:'none'},{transform:'translateY(6px)',offset:.2},{transform:'none'}],700);A(q('.rod'),[{transform:'none'},{transform:'rotate(8deg)',offset:.45},{transform:'none'}],700);
+   const f=q('.fish');A(f,[{opacity:0,transform:'translate(128px,82px) rotate(-120deg)'},{opacity:1,transform:'translate(124px,62px) rotate(-120deg)',offset:.15},{opacity:1,transform:'translate(108px,42px) rotate(-180deg)',offset:.5},{opacity:1,transform:'translate(92px,64px) rotate(-250deg)',offset:.85},{opacity:0,transform:'translate(88px,84px) rotate(-255deg)'}],850,{delay:150});show(q('.drops'),650,150);fan(qa('.drops'),650,11,15,150)},
+  bath(){A(q('.stones'),[{fill:C.ink},{fill:C.coral,offset:.25},{fill:C.ink}],900);const p=q('.puff');A(p,[{opacity:0},{opacity:.95,offset:.2},{opacity:0}],1000,{delay:80});qa('.puff').forEach((c,i)=>{c.style.transformOrigin='34px 78px';A(c,[{transform:'scale(.4)'},{transform:'translate(8px,-28px) scale(1.6)'}],1000,{delay:80+i*40,easing:'ease-out'})})},
+  garden(){qa('.lights').forEach((c,i)=>A(c,[{transform:'none',opacity:1},{transform:'scale(2)',fill:C.bl,opacity:1,offset:.3},{transform:'none',opacity:1}],600,{delay:i*90}));A(q('.la'),[{transform:'none'},{transform:'rotate(-8deg)',offset:.4},{transform:'none'}],900);A(q('.lb'),[{transform:'none'},{transform:'rotate(-7deg)',offset:.4},{transform:'none'}],900);A(q('.fl'),[{transform:'none'},{transform:'scale(1.5)',offset:.5},{transform:'none'}],800)},
+  slide(){const t=q('.tube'),p=q('.track'),n=p.getTotalLength(),t0=performance.now(),D=950;if(t.dataset.run)return;t.dataset.run=1;const f=now=>{const k=Math.min(1,(now-t0)/D),e=k*k*(1.6-.6*k),pt=p.getPointAtLength(6+e*(n-6));t.setAttribute('transform',`translate(${pt.x},${pt.y-4*(1-k)}) rotate(${k*540})`);if(k<1)return requestAnimationFrame(f);A(t,[{opacity:1},{opacity:0}],80,{fill:'forwards'});show(q('.splash'),650);fan(qa('.splash'),650,26,24);setTimeout(()=>{t.setAttribute('transform','translate(36,25)');t.getAnimations().forEach(a=>a.cancel());delete t.dataset.run;A(t,[{opacity:0},{opacity:1}],300)},600)};requestAnimationFrame(f)},
+  card(){const fl=q('.flip'),fr=q('.front'),bk=q('.back'),bow=q('.bow');if(fl.dataset.run)return;fl.dataset.run=1;const h={fill:'forwards'},go=[A(bow,[{transform:'none',opacity:1},{transform:'scale(0)',opacity:0}],220,h),A(q('.rv'),[{transform:'none'},{transform:'translateY(70px)'}],350,{...h,delay:120}),A(q('.rh'),[{transform:'none'},{transform:'translateX(110px)'}],350,{...h,delay:120})];
+   const turn=(d,toBack)=>setTimeout(()=>{A(fl,[{transform:'none'},{transform:'scaleX(0)'}],240,{easing:'ease-in'}).onfinish=()=>{fr.style.display=bow.style.display=toBack?'none':'';bk.style.display=toBack?'':'none';if(!toBack){go.forEach(a=>a.cancel());delete fl.dataset.run}A(fl,[{transform:'scaleX(0)'},{transform:'none'}],260,{easing:'ease-out'})}},d);turn(430,true);turn(3200,false)},
+  box(){const l=q('.lid');l.style.animation='lid2 1.2s ease';setTimeout(()=>l.style.animation='',1250);A(q('.slit'),[{opacity:1},{opacity:1,offset:.8},{opacity:0}],1200);show(q('.sparks'),700,130);fan(qa('.sparks'),700,32,34,130)},
+  door(){A(q('.dr'),[{transform:'none'},{transform:'scaleX(.72)',offset:.3},{transform:'scaleX(.72)',offset:.7},{transform:'none'}],1400)}})[svg.dataset.k]()};
+
+const CARDS=[
+{k:'boat',n:'Out on the water',p:'A half-day fishing trip for two on a shared boat.',a:'About four hours off the coast, morning or afternoon. The boat’s crew sets you up and cleans what you catch. No experience needed.',y:['Two spots on a shared half-day trip','Rods and tackle','The boat’s fishing license covers you','Your catch, cleaned and filleted'],no:['A tip for the mate (15 to 20% is customary)','Food and drinks','Getting to the dock'],h:['Pick this and text us two dates that work.','We book it in your name and text you the dock, the time and what to bring.','Show up. It’s paid.']},
+{k:'bath',n:'Steam and quiet',p:'A weekday at a bathhouse for two.',a:'Steam rooms, a sauna, a cold plunge and nowhere to be. We’ll suggest one or two places that are an easy drive from you.',y:['Two day passes, Monday to Thursday','The steam rooms, saunas and pools'],no:['Massages, scrubs and other treatments','Weekend passes, which cost more','Food and drinks'],h:['Pick this and text us two weekdays that work.','We buy the passes in your name and text you the address and hours.','Show up. It’s paid.']},
+{k:'garden',n:'Garden, then dinner',p:'Two garden tickets, and dinner after.',a:`An afternoon in one of South Florida’s tropical gardens, then dinner for two somewhere you choose. We buy the tickets and put the rest of the ${B} toward dinner.`,y:['Two garden tickets',`The rest of the ${B} as a gift card for the restaurant you name`],no:[`Anything above ${B} in total`,'Parking and getting there'],h:['Pick this and text us the day and a restaurant that sells gift cards.','We buy the tickets and the gift card and send both to you.','Go. It’s paid.']},
+{k:'slide',n:'Slides all day',p:'A water park day for two, parking covered.',a:'Slides, a lazy river and a wave pool, on any open day you like. Water parks here close for the winter; the season starts around mid-March.',y:['Two any-day tickets','Parking','One locker'],no:['Food and drinks','Cabanas',`Extra tickets. Bringing the family? We put the full ${B} toward it and you cover the rest.`],h:['Pick this.','We buy the tickets and text them to you.','Go on any open day this season.']},
+{k:'card',n:'Your call',p:`A ${B} gift card to a place you name.`,a:'A restaurant, a garden center, a furniture store, the place you were going to anyway. Name it and we send the card.',y:[`One gift card worth ${B}`,'Sent by text or email, or mailed if the store only does plastic'],no:['Cash','Splitting it across several places'],h:['Pick this and text us the place.','We buy the card.','It reaches you within three business days.']},
+{k:'box',n:'Surprise me',p:'We choose. You hear what it is before we book.',a:'We’ve spent a few hours in your home, so we have a guess at what you’d enjoy. If it isn’t right, you pick another card.',y:[`One gift chosen by the two of us, up to ${B}`,'Your say before anything is booked'],no:['A random pick. We choose it with you in mind.'],h:['Pick this.','We text you our idea within one business day.','Say yes, or pick another card.']}];
+const VISIT={k:'door',n:'A visit on us',p:`Up to ${V} off any job, until ${PICK_BY}.`,a:`Book any job with us before ${PICK_BY} and we take up to ${V} off the price. Then keep going: at 100 points, you pick a gift.`,y:[`Up to ${V} off one visit`,'Any service we offer'],no:[`Cash back if the job comes to less than ${V}`,'Stacking with another discount'],h:['Text us what you need.',`We send one fixed price with ${V} already off.`,'We come and do it.']};
+
+/* ---------- rail ---------- */
+const X=i=>18+36*(i-1);
+const rail=(n,part=0)=>`<svg class="rail" viewBox="0 0 360 44" role="img" aria-label="${n} of 10 pegs"><rect y="7" width="360" height="35" rx="8" fill="${C.wd}"/><rect y="5" width="360" height="34" rx="8" fill="${C.w}"/><rect x="5" y="5" width="350" height="2" rx="1" fill="#96714a"/><g stroke="${C.wd}" stroke-opacity=".4" stroke-width=".7" fill="none"><path d="M4,13Q90,10 180,14T356,12M4,31Q120,35 210,31T356,33"/></g><rect class="mid" x="179" y="9" width="2" height="26" fill="${C.br}"/>${Array.from({length:10},(_,j)=>{const i=j+1;return `<circle cx="${X(i)}" cy="22" r="8" fill="${C.wd}"/><g class="peg" data-i="${i}" style="transform-origin:${X(i)}px 22px;${i>n?'opacity:0':''}"><circle class="sh" cx="${X(i)}" cy="22" r="7.2" fill="#2c1c08" opacity="0"/><circle class="b" cx="${X(i)}" cy="22" r="7.2" fill="${C.br}"/><circle cx="${X(i)-2}" cy="20" r="2.3" fill="${C.bl}" opacity=".85"/></g>`}).join('')}${part&&n<10?`<circle cx="${X(n+1)}" cy="22" r="6" fill="none" stroke="${C.bl}" stroke-width="3" pathLength="10" stroke-dasharray="${part} 10" transform="rotate(-90 ${X(n+1)} 22)"/>`:''}</svg>`;
+const tick=(c='#fff')=>`<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" stroke-dasharray="1" d="M5 12.5 10 17.5 19 7"/></svg>`;
+const seal=`<span class="sealed fly" aria-hidden="true">${tick()}</span>`;
+
+/* ---------- particles ---------- */
+const fx=host=>{const c=document.createElement('canvas');c.className='fx';host.append(c);const r=c.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,lite?1.5:2),g=c.getContext('2d');c.width=r.width*d;c.height=r.height*d;g.scale(d,d);const P=[];let last=performance.now(),dead=0,on=true;
+ const R=(a,b)=>a+Math.random()*(b-a),one=a=>a[Math.random()*a.length|0];
+ const add=(x,y,a,v,G,life,t,col)=>P.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,G,life,age:0,t,col,r:R(1.6,2.8),rot:R(0,6),w:R(-6,6),l:R(10,16)});
+ const step=n=>{const dt=Math.min(.034,(n-last)/1000);last=n;g.clearRect(0,0,r.width,r.height);
+  for(let i=P.length;i--;){const p=P[i];p.age+=dt*1000;if(p.age>p.life){P.splice(i,1);continue}const f=Math.pow(.985,dt*60);p.vx*=f;p.vy=p.vy*f+p.G*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.rot+=p.w*dt;g.globalAlpha=Math.min(1,(p.life-p.age)/300);g.fillStyle=g.strokeStyle=p.col;
+   if(p.t=='s'){g.beginPath();g.arc(p.x,p.y,p.r,0,7);g.fill()}else{g.save();g.translate(p.x,p.y);g.rotate(p.rot);if(p.t=='c'){g.lineWidth=2.2;g.lineCap='round';g.beginPath();g.arc(0,0,p.l/2.6,0,3.6);g.stroke()}else{g.scale(1,Math.cos(p.age/90));g.fillRect(-4,-6,8,12)}g.restore()}}
+  g.globalAlpha=1;if(on||P.length)requestAnimationFrame(step);else c.remove()};requestAnimationFrame(n=>{last=n;step(n)});
+ const o={r,
+  burst(x,y,n){x-=r.left;y-=r.top;const lean=(.5-x/r.width)*.9;for(let i=0;i<n;i++){const t=i/n<.4?'c':i/n<.74?'s':'p',a=-Math.PI/2+lean+R(-.8,.8);add(x,y,a,R(420,1080),1250,R(1300,2100),t,t=='c'?one([C.w,C.bl]):t=='s'?one([C.br,C.bl]):one([C.coral,C.teal,C.paper,C.coral]))}},
+  ring(x,y,n,v=[220,310],G=260,L=[800,1150]){for(let i=0;i<n;i++)add(x,y,i/n*6.283+R(-.1,.1),R(...v),G,R(...L),'s',one([C.br,C.bl,C.br,C.coral,C.teal]))},
+  seal(x,y){x-=r.left;y-=r.top;o.ring(x,y,24,[170,270],300,[500,700]);for(let i=0;i<10;i++)add(x,y,R(0,6.28),R(120,240),300,650,'c',one([C.w,C.br]))},
+  rocket(x0,y0,x,y,n){const t0=performance.now();const f=now=>{const k=Math.min(1,(now-t0)/350),e=1-(1-k)**2,cx=x0+(x-x0)*e,cy=y0+(y-y0)*e;add(cx,cy,1.57,R(10,50),60,260,'s',C.br);if(k<1)requestAnimationFrame(f);else{o.ring(x,y,n);o.ring(x,y,n*.6|0,[110,170]);}};requestAnimationFrame(f)},
+  clear(){P.length=0;on=false},end(){on=false}};return o};
+let FX=null;
+
+/* no sound at all: a short buzz where the phone supports it */
+const knock=()=>{try{navigator.vibrate?.(18)}catch(e){}};
+
+/* ---------- views ---------- */
+const tile=(c,i,cls='',extra='')=>`<button class="tile ${cls}" data-c="${i}"><span class="pic">${scene(c.k)}</span>${extra}<span class="in"><strong>${c.n}</strong><span class="p">${c.p}</span></span></button>`;
+const footer=`<p class="small muted foot" style="text-align:center;margin-top:36px">doubledutycrew.com · Privacy · SMS terms</p>`;
+const hero=(n,eb,h,l,marks)=>`<div class="hero"><div class="railbox"><div class="num" aria-hidden="true"></div>${rail(n,marks?own():0)}</div><p class="count">${marks?pts(n)+' points'+rank(pts(n)):n+' of 10 pegs'}</p>${marks?`<p class="goal">${goal(n)}</p><p class="goal2 small muted">${goal2(n)}</p>`:''}${marks?`<div class="marks"><span>50 · visit on us</span><span>100 · your gift</span></div>`:''}${h?`<p class="eyebrow">${eb}</p><h1 tabindex="-1">${h}</h1><p class="line">${l}</p>`:''}</div>`;
+const googleG=`<svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M45 24.5c0-1.6-.1-2.8-.4-4H24v7.6h12c-.2 2-1.600 5-4.500 7l6.900 5.300C42.500 36.700 45 31.200 45 24.500Z"/><path fill="#34A853" d="M24 46c5.900 0 10.900-2 14.400-5.500l-6.900-5.300c-1.800 1.300-4.300 2.200-7.500 2.200-5.700 0-10.600-3.800-12.300-9l-7.100 5.500C8.100 41 15.500 46 24 46Z"/><path fill="#FBBC05" d="M11.700 28.400a13.700 13.700 0 0 1 0-8.800l-7.100-5.500a22 22 0 0 0 0 19.800l7.100-5.500Z"/><path fill="#EA4335" d="M24 10.700c4 0 6.700 1.700 8.300 3.200l6-5.900C34.900 4.400 29.900 2 24 2 15.500 2 8.100 7 4.600 14.100l7.100 5.500c1.700-5.200 6.600-8.900 12.300-8.900Z"/></svg>`;
+const fbF=`<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path fill="#fff" d="M13.500 24v-8.700h2.900l.5-3.500h-3.400V9.600c0-1 .5-1.900 2-1.900H17V4.700s-1.400-.2-2.700-.2c-2.700 0-4.500 1.700-4.500 4.700v2.600H6.700v3.500h3.100V24Z"/></svg>`;
+const DREAM=['you’re out on the water','it’s steam and quiet','it’s the garden, then dinner','it’s slides all day','you name the gift card','we surprise you'];
+const own=()=>S.p+(S.held?1:0),pts=n=>n*10+own(),left=n=>(n<5?50:100)-pts(n);
+const goal=n=>n<5?`${left(n)} more points, and your next visit is on us.`:`${left(n)} more points, and ${S.goal==null?'you pick a gift':DREAM[S.goal]}.`;
+const goal2=n=>S.goal==null?(n<5?'Then the board keeps going: at 100 points you pick a gift.':''):n<5?`Your goal at 100: ${CARDS[S.goal].n}. ${100-pts(n)} to go.`:'';
+const rank=p=>p>=15?' · Circle':p>=6?' · Regular':'';
+const EARN=[['A friend’s first job with your gift',10],['A job at your place',3],['Each extra task in that job, up to three',1],['A real request through your link',2],['After a job: a photo, and is it all holding up?',1]];
+const earn=()=>`<h3 class="eh">What moves your board</h3><ul class="earn">${EARN.map(e=>`<li><span>${e[0]}</span><b>+${e[1]}</b></li>`).join('')}</ul><p class="small muted" style="margin-top:10px">Points never expire. They can’t be bought or turned into cash, and none of them are for reviews.</p>`;
+const dots=n=>`<div class="dots" role="img" aria-label="${n} of 10 pegs">${Array.from({length:10},(_,i)=>`<i class="${i<n?'on':''}${i==n-1?' new':''}"></i>`).join('')}</div>`;
+const NAMES=['Nora','Mike','Priya','Tom','Ana','Luis','Beth','Sam','Joy','Ray'];
+const views={
+invite(n=S.n||0){S.shown=n;const names=NAMES;return `<h1 tabindex="-1" style="margin-top:12px">Your gift is ready to send</h1>
+ <div class="ticket"><svg viewBox="0 0 160 120" aria-hidden="true"><g transform="translate(-24 8)"><ellipse cx="80" cy="50" rx="30" ry="15" fill="${C.cd}" transform="rotate(35 80 50)"/><ellipse cx="128" cy="50" rx="30" ry="15" fill="${C.cd}" transform="rotate(-35 128 50)"/><circle cx="104" cy="62" r="11" fill="${C.coral}"/></g></svg><span>A gift from you</span><b>$${GIFT.friendSmall} off</b><span>your friend’s first job from $249.<br>$${GIFT.friendBig} off from $${GIFT.friendBigMin}.</span></div>
+ <p class="small muted" style="margin-top:10px">Your friend sees your first name on it.</p>
+ <p class="ask">Who just moved, bought a TV, or has a box still waiting in the garage?</p>
+ <div id="send">${S.sent?`<h2 style="margin-bottom:6px">Nice.</h2><p class="muted" style="margin-bottom:14px">When your friend texts us, you’ll see it here.</p><button class="btn line" data-a="send">Send to someone else</button>`:`<button class="btn main" data-a="send">Send the gift</button>`}</div>
+ <p class="small muted" style="margin-top:12px">You send it from your own phone. We never see who you sent it to.</p>
+ <section>${hero(n,'','','',true)}<p style="margin-top:14px"><b>Every 10 points set a peg.</b> At 5 pegs your next visit is on us (up to ${V}, within 6 months). At 10, you pick a gift.${''}</p>
+ <p id="news" class="status" style="min-height:22px"></p>${earn()}<h3 class="eh">Your friends</h3><ul class="friends">${names.slice(0,n).map(x=>`<li><b>${x}</b><span class="muted">job done · +10</span></li>`).join('')}${n==0&&!S.sent?'<li><span class="muted">Nobody yet. The first one is worth 10 points.</span></li>':''}${n<10&&S.sent?`<li><b>${names[n]}</b><span class="muted">gift claimed</span></li>`:''}</ul><p class="small muted" style="margin-top:10px">You see a first name and whether the gift was used. Nothing about their job.</p></section>
+ <section><h2>Fill the board and pick one of these</h2><p class="muted" style="margin-top:8px">Which one are you going for? Tap a card and make it your goal.</p><div class="grid">${CARDS.map((c,i)=>tile(c,i,'locked'+(S.goal===i?' aim':''),`<span class="tag">${S.goal===i?'Your goal':'At 100'}</span>`)).join('')}</div></section>
+ <section class="panel">${S.signed?`<h2>You’re signed in</h2><p>This page now opens on any device. We’ll email you when a friend uses your gift and when your thank-you is ready.</p><button class="sw" role="switch" aria-checked="${S.mail}" data-a="mail"><span>Email me about my gifts<br><span class="small muted" style="font-weight:400">To the address you signed in with.</span></span><i></i></button><button class="txt" data-a="out">Sign out</button>`:`<h2>Keep this page and hear from us</h2><p>Sign in and your page opens on any device. We’ll email you at that address when a friend uses your gift and when your thank-you is ready. Nothing else. Optional.</p><button class="btn" data-a="in">${googleG}Sign in with Google</button><button class="btn" data-a="in">${fbF}Sign in with Facebook</button>`}</section>${footer}`},
+friendMail:n=>`<p class="muted" style="margin-top:8px">This email comes each time a friend’s job is done and paid.</p><article class="mail"><div class="top"><b>${NAMES[n-1]} used your gift. +10 points for you</b><span class="small muted">Oleg &amp; Volodya, Double Duty Crew</span></div><div class="txtb"><p>Hi Dana,</p><p>${NAMES[n-1]}’s job is done, and your gift took $${GIFT.friendSmall} off the price. Thank you for sending them our way.</p>${dots(n)}<p class="count" style="margin:0">${pts(n)} points</p><p class="goal">${goal(n)}</p><p class="small muted" style="margin-top:6px">${goal2(n)}</p><button class="btn main" data-a="see">See my page</button><p>Oleg &amp; Volodya<br>Double Duty Crew · (754) 231-0767</p><p class="small muted">You’re getting this because you signed in to your Double Duty Crew page and asked us to email you about your gifts. To stop these emails, reply STOP or switch them off on your page.</p></div></article>`,
+mail:()=>`<p class="muted" style="margin-top:8px">This email comes to the address you signed in with.</p><article class="mail"><div class="top"><b>Your board is full. Your thank-you is ready</b><span class="small muted">Oleg &amp; Volodya, Double Duty Crew</span></div><div class="txtb"><p>Hi Dana,</p><p>The tenth peg is in. Congratulations, and thank you for the friends you sent and the jobs you trusted us with. For a two-person crew, that is a lot.</p><p>Your thank-you gift is ready. Open your page and pick the one you’d like.</p><button class="btn main" data-a="open">Open my gift</button><p>Pick by ${PICK_BY}.</p><p>Oleg &amp; Volodya<br>Double Duty Crew · (754) 231-0767</p><p class="small muted">You’re getting this because you signed in to your Double Duty Crew page and asked us to email you about your gifts. To stop these emails, reply STOP or switch them off on your page.</p></div></article>`,
+ten(){const p=S.pick,st=S.status=='booked'?'Booked: Saturday, January 15, 9:00 AM. We texted you the address and what to bring.':'We’ll text you within one business day.';
+ const order=p==null?CARDS.map((c,i)=>tile(c,i)):[tile(CARDS[p],p,'wide',seal+'').replace('</strong>',`</strong><span class="status">${st}</span>`)];
+ return hero(10,'Congratulations','Your board is full.',p==null?'Thank you. Pick the gift you’d like.':'Thank you. Your gift is picked.')+`<div class="grid">${order.join('')}</div><div class="after">${p==null?`<p class="hint">Tap a card to look inside. Nothing is picked until you say so.</p>`:''}<div class="links">${p!=null&&S.status!='booked'?'<button class="txt" data-a="change">Change my pick</button>':''}<button class="txt" data-a="again">Play it again</button></div><p class="terms small muted">A thank-you for a full board: 100 points from paid jobs, friends and requests. One gift, up to ${B} in total, not exchangeable for cash. Pick by ${PICK_BY}. We book with independent local businesses and aren’t affiliated with them; dates depend on their availability.</p></div>${footer}`},
+five:()=>hero(5,'Congratulations','Five pegs in.','Your next visit is on us.')+`<div class="grid">${tile(VISIT,-1,'wide')}</div><div class="after"><p class="hint">Then keep going: at 100 points, you pick a gift.</p><div class="links"><button class="txt" data-a="again5">Play it again</button></div></div>${footer}`};
+views.board2=()=>`<h1 tabindex="-1" style="margin-top:12px">Board No. 7 is full. Thank you.</h1><p style="margin-top:12px">We’re making the real one for you: walnut, ten brass pegs, built by the two of us.</p><div class="old">${rail(10)}</div><section><h2>Your second board has started</h2>${hero(0,'','','',true)}<p style="margin-top:14px">Same thank-yous again: a visit on us at 50 points, a gift you pick at 100. You stay Circle: first choice of dates, quotes held 30 days, one free tighten-up visit a year.</p>${earn()}<button class="btn main" style="margin-top:20px" data-a="send2">Send another gift</button></section>${footer}`;
+let io;
+const paint=(html)=>{app.innerHTML=html;io?.disconnect();io=new IntersectionObserver(es=>es.forEach(e=>{const s=$('.s',e.target);s&&s.classList.toggle('still',!e.isIntersecting||e.target.classList.contains('locked'))}));$$('.tile').forEach(t=>io.observe(t))};
+document.addEventListener('visibilitychange',()=>document.body.classList.toggle('still',document.hidden));
+const show=v=>{stop();FX?.clear();FX=null;busy=false;skip.hidden=true;skipFn=null;if(sheet.open)sheet.close();S.view=v;scrollTo(0,0);
+ if(views[v]&&OWN.includes(v))paint(views[v]());else if(v=='mail')paint(views.mail());else if(v=='board2')paint(views.board2());else if(v=='mail1'){S.n=1;paint(views.friendMail(S.n))}
+ else if(v=='c10'){S.pick=null;S.status='';paint(views.ten());play(10)}
+ else if(v=='c5'){paint(views.five());play(5)}
+ else if(v=='booked'){S.pick=S.pick??0;S.status='booked';paint(views.ten())}
+ else if(v=='knock'){const n=S.n||1;paint(views.invite(n));const h=$('.hero');h.scrollIntoView({block:'center'});peg(n)}
+ else paint(views.invite())};
+
+/* ---------- the peg goes in ---------- */
+const sock=i=>{const r=$('.rail').getBoundingClientRect();return [r.left+r.width*X(i)/360,r.top+r.height*.5]};
+const drop=(i,t,h)=>{const p=$(`.peg[data-i="${i}"]`),sh=$('.sh',p),b=$('.b',p).parentNode;
+ A(p,[{opacity:0,transform:`translateY(${-h}px)`},{opacity:1,offset:.2},{opacity:1,transform:'translateY(-5px)'}],420,{delay:t,easing:'cubic-bezier(.5,0,1,.6)',fill:'both'});
+ at(t+500,()=>{p.style.opacity=1;A(b,[{transform:'translateY(-5px)'},{transform:'scale(.92)',offset:.4},{transform:'none'}],200,{fill:'forwards'});});
+ at(t+580,()=>{knock();A($('.rail'),[{transform:'none'},{transform:'translateY(4px)'},{transform:'none'}],150)})};
+const peg=i=>{const news=$('#news'),line=NAMES[i-1]+'’s job is done. +10 points.';if(calm.matches){news.textContent=line;return}
+ const cnt=$('.count');cnt.textContent=pts(i-1)+' points'+rank(pts(i-1));const gl=$('.goal');gl.textContent=goal(i-1);const g2=$('.goal2');g2.textContent=goal2(i-1);FX=fx(document.body);drop(i,350,70);at(930,()=>{FX&&FX.burst(...sock(i),lite?14:26);cnt.textContent=pts(i)+' points'+rank(pts(i));gl.textContent=goal(i);g2.textContent=goal2(i);A(gl,[{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],420,{easing:EASE});news.textContent=line;A(news,[{opacity:0},{opacity:1}],300)});at(3000,()=>FX?.end())};
+const play=N=>{const H=$('.hero'),h1=$('h1',H),num=$('.num'),tiles=$$('.tile'),after=$('.after'),txt=[$('.eyebrow',H),h1,$('.line',H)],cnt=$('.count');
+ const done=()=>{stop();FX?.end();busy=false;skip.hidden=true;skipFn=null;$$('*',app).forEach(e=>e.getAnimations().forEach(a=>{if(!(a instanceof CSSAnimation))a.cancel()}));document.body.classList.remove('still');h1.focus({preventScroll:true});say(N==10?'Congratulations. Your board is full. Six gifts to choose from.':'Congratulations. Five pegs are in. Your next visit is on us.')};
+ if(calm.matches){done();A(app,[{opacity:0},{opacity:1}],300);return}
+ busy=true;document.body.classList.add('still');
+ const r=$('.railbox').getBoundingClientRect(),dy=innerHeight*.44-r.top,hide={opacity:0},F={fill:'both'};
+ [...tiles,after,cnt,$('.foot'),...txt].forEach(e=>A(e,[hide,hide],1,{fill:'forwards'}));
+ A(H,[{opacity:0,transform:`translateY(${dy+12}px)`},{opacity:1,transform:`translateY(${dy}px)`}],300,F);
+ const T=N==10?{pd:1200,hit:1780,tx:[2000,2150,2600],up:3100,cards:3600,end:4700}:{pd:800,hit:1380,tx:[1500,1650,2000],up:2300,cards:2750,end:3300};
+ num.textContent='';
+ for(let i=1;i<N;i++)at(300+(i-1)*100,()=>{num.textContent=i;num.style.opacity=1;A(num,[{transform:'translateY(7px)'},{transform:'none'}],90);A($(`.peg[data-i="${i}"] .b`),[{fill:C.br},{fill:'#fff1cf'},{fill:C.br}],220)});
+ drop(N,T.pd,innerHeight*.22);
+ at(600,()=>{skip.hidden=false});
+ at(T.hit,()=>{num.textContent=N;A(num,[{transform:'scale(1.18)'},{transform:'none'}],320,{easing:EASE});FX=fx(document.body);FX.burst(...sock(N),N==10?(lite?44:150):(lite?26:64));if(N==5)A($('.mid'),[{fill:C.br},{fill:'#fff1cf'},{fill:C.br}],400)});
+ if(N==10){const n=lite?20:46;at(2100,()=>{const s=sock(3);FX.rocket(s[0],s[1],FX.r.width*.28,FX.r.height*.24,n)});if(!lite)at(2350,()=>{const s=sock(8);FX.rocket(s[0],s[1],FX.r.width*.76,FX.r.height*.15,n)});if(!lite)at(2650,()=>{const s=sock(5);FX.rocket(s[0],s[1],FX.r.width*.5,FX.r.height*.1,n)})}
+ txt.forEach((e,i)=>A(e,[{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],420,{delay:T.tx[i],easing:EASE,...F}));
+ at(T.up,()=>{A(H,[{transform:`translateY(${dy}px)`},{transform:'none'}],600,F);num.style.transition='opacity .2s';num.style.opacity=0;A(cnt,[hide,{opacity:1}],200,{delay:400,...F})});
+ tiles.forEach((t,i)=>A(t,[{opacity:0,transform:`translateY(44px) rotate(${i%2?2:-2}deg)`},{opacity:1,transform:'none'}],520,{delay:T.cards+i*110,easing:EASE,...F}));
+ A(after,[hide,{opacity:1}],300,{delay:T.end,...F});
+ at(T.end+320,done);
+ skipFn=()=>{FX?.clear();num.style.opacity=0;done();A(app,[{opacity:.2},{opacity:1}],300)}};
+skip.onclick=e=>{e.stopPropagation();skipFn?.()};
+app.addEventListener('click',e=>{if(busy){skipFn?.();e.stopPropagation();e.preventDefault()}},true);
+
+/* ---------- sheet ---------- */
+let cur=null,from=null,armed=0;
+const li=a=>a.map(x=>`<li>${x}</li>`).join('');
+const bar=h=>{$('.bar',sheet).innerHTML=h};
+const aimBar=i=>S.goal===i?`<p class="q">This is your goal.</p><p class="small muted">${100-pts(S.shown??0)} points to go. You can still pick another when the board is full.</p>`:`<button class="btn main" data-a="aim">Make this my goal</button><p class="small muted" style="margin-top:8px">Yours to pick at 100 points. You can switch any time.</p>`;
+const openCard=(i,el)=>{const c=i<0?VISIT:CARDS[i],locked=el.classList.contains('locked'),mine=S.pick===i;cur=i;from=el;
+ sheet.innerHTML=`<button class="x" data-a="close">Close</button><div class="scroll"><div class="pic">${scene(c.k)}</div><div class="body"><h2 id="shTitle" tabindex="-1">${c.n}</h2><p class="lead">${c.p}</p><div class="blk"><p style="margin-top:16px">${c.a}</p></div><div class="blk"><h3>What’s included</h3><ul class="yes">${li(c.y)}</ul><h3>Not included</h3><ul class="no">${li(c.no)}</ul></div><div class="blk"><h3 id="how">How it works</h3><ol>${li(c.h)}</ol></div></div></div><div class="bar"></div>`;
+ bar(locked?aimBar(i):i<0?`<button class="btn main" data-a="book">Text us to book it</button>`:mine?`<p class="q">This is your pick.</p><p class="small muted">${S.status=='booked'?'It’s booked. Text us if something came up.':'We’ll text you within one business day.'}</p>`:S.pick!=null?`<p class="q">You picked ${CARDS[S.pick].n}.</p><p class="small muted">${S.status=='booked'?'It’s booked.':'You can change it on your page.'}</p>`:`<button class="btn main" data-a="pick">Pick this one</button>`);
+ if(mine)$('.pic',sheet).insertAdjacentHTML('beforeend',seal);
+ const a=$('.pic',el).getBoundingClientRect(),tr=el.getBoundingClientRect();sheet.showModal();$('#shTitle').focus({preventScroll:true});const r=sheet.getBoundingClientRect();
+ if(calm.matches)A(sheet,[{opacity:0},{opacity:1}],200);
+ else{const k=a.width/r.width;sheet.style.transformOrigin='0 0';const fr={transform:`translate(${a.left-r.left}px,${a.top-r.top}px) scale(${k})`,clipPath:`inset(0 0 ${Math.max(0,r.height-tr.height/k)}px 0 round ${16/k}px)`};sheet._from=fr;A(sheet,[fr,{transform:'none',clipPath:'inset(0 0 0 0 round 16px)'}],500,{easing:EASE});$$('.blk,.lead',sheet).forEach((b,j)=>A(b,[{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],320,{delay:300+j*80,fill:'backwards'}));setTimeout(()=>react($('.s',sheet)),260)}};
+const closeSheet=()=>{if(!sheet.open)return;const end=()=>{sheet.close();if(sheet._dirty){sheet._dirty=0;paint(views.ten());scrollTo({top:0});$('.tile.wide')?.focus({preventScroll:true})}else from?.isConnected&&from.focus({preventScroll:true})};
+ if(calm.matches||sheet._dirty){end();return}const a=A(sheet,[{transform:'none',clipPath:'inset(0 0 0 0 round 16px)'},sheet._from],340,{easing:'ease-in-out'});a.onfinish=end};
+sheet.addEventListener('cancel',e=>{e.preventDefault();closeSheet()});
+sheet.addEventListener('click',e=>{if(e.target===sheet&&e.offsetY<0)return closeSheet();const a=e.target.closest('[data-a]')?.dataset.a;
+ if(a=='close')closeSheet();
+ if(a=='aim'){S.goal=cur;knock();bar(aimBar(cur));react($('.s',sheet));$$('.tile.locked').forEach(t=>{const on=+t.dataset.c===cur;t.classList.toggle('aim',on);$('.tag',t).textContent=on?'Your goal':'At 100'});const n=S.shown??0;$('.goal').textContent=goal(n);$('.goal2').textContent=goal2(n)}
+ if(a=='pick'){armed=performance.now()+400;bar(`<p class="q">Pick ${CARDS[cur].n}?</p><p class="small muted">You can change it until we book.</p><div class="two"><button class="btn main" data-a="yes">Yes, this one</button><button class="btn line" data-a="no">Not yet</button></div>`);$('[data-a=yes]',sheet).focus({preventScroll:true})}
+ if((a=='yes'||a=='no')&&performance.now()<armed)return;
+ if(a=='no')bar(`<button class="btn main" data-a="pick">Pick this one</button>`);
+ if(a=='yes')stamp();
+ if(a=='book')bar(`<p class="small muted">Opens a text to (754) 231-0767:</p><p class="q">Hi! I’d like to book my thank-you visit. Ref 7F3K</p>`)});
+const stamp=()=>{S.pick=cur;S.status='picked';sheet._dirty=1;const sc=$('.scroll',sheet);sc.scrollTop=0;bar(`<p class="q">Saving…</p>`);
+ const d=$('.disc',sheet),b=d.getBoundingClientRect(),r=sheet.getBoundingClientRect(),x0=b.left-r.left,y0=b.top-r.top,x1=r.width-72,y1=18;
+ const f=document.createElement('div');f.className='fly';f.style.cssText=`left:${x1}px;top:${y1}px;width:52px;height:52px`;f.innerHTML=tick();sheet.append(f);const path=$('path',f);
+ const settle=()=>{$('#shTitle').textContent='Good pick.';$('#how').textContent='What happens next';$('.lead',sheet).textContent=CARDS[cur].n+'. We’ll text you within one business day.';bar(`<button class="btn main" data-a="close">Done</button>`);$('[data-a=close].btn',sheet).focus({preventScroll:true});say('Good pick. '+CARDS[cur].n)};
+ if(calm.matches){d.style.opacity=0;A(f,[{opacity:0},{opacity:1}],200);settle();return}
+ const k=b.width/52,dx=x0-x1,dy=y0-y1;A(path,[{strokeDashoffset:1},{strokeDashoffset:1}],760);
+ setTimeout(()=>d.style.opacity=0,130);
+ A(f,[{transform:`translate(${dx}px,${dy}px) scale(${k})`},{transform:`translate(${dx*.5}px,${dy*.5-40}px) scale(${(k+1.35)/2})`,offset:.55},{transform:'scale(1.4)',offset:.78,easing:'ease-in'},{transform:'scale(1)'}],560,{delay:130,fill:'backwards'}).finished.catch(()=>{});
+ f.style.transformOrigin='0 0';
+ setTimeout(()=>{if(!sheet.open)return;f.style.transformOrigin='50% 50%';knock();const q=fx(sheet);$('.fx',sheet).style.position='absolute';q.seal(r.left+x1+26,r.top+y1+26);setTimeout(q.end,1200);A(sc,[{transform:'none'},{transform:'translateY(3px)'},{transform:'none'}],130)},690);
+ setTimeout(()=>{A(path,[{strokeDashoffset:1},{strokeDashoffset:0}],220)},760);setTimeout(settle,860)};
+
+/* ---------- Dana's year: the screens around the board ---------- */
+const TASK={soundbar:'The soundbar',oldtv:'The old TV',picture:'The picture'};
+const JOB=()=>['55" TV on the wall',...S.x.map(k=>({soundbar:'soundbar',oldtv:'old TV taken down',picture:'one picture'}[k]))].join(', ');
+const OWN=['start','keep','month','bday','card'];
+const near=()=>{const l=6-own();return l>0?`${l} more and you’re a Regular`:'You’re a Regular'};
+views.start=()=>`<h1 tabindex="-1" style="margin-top:12px">Paid. Thank you, Dana.</h1><p class="muted" style="margin-top:10px">Your job already counts. These are your first points.</p><p class="big" id="big" style="margin-top:22px">${S.p}</p><div class="railbox" style="margin-top:10px">${rail(0,S.p)}</div><p class="goal" style="text-align:center;margin-top:14px">${near()}</p><p class="small muted" style="text-align:center;margin-top:4px">First pick of dates, and your quotes hold for 30 days.</p><ul class="got"><li><span>Your visit</span><b>+3</b></li>${S.x.length?S.x.slice(0,3).map(k=>`<li><span>${TASK[k]}, done on the same visit</span><b>+1</b></li>`).join(''):S.p>3?`<li><span>Extra tasks, same visit</span><b>+${S.p-3}</b></li>`:''}</ul><p class="small muted" style="margin-top:12px">At 50 points a visit is on us. At 100 you pick a gift.</p><button class="btn main" style="margin-top:20px" data-t="keep">Next</button>${footer}`;
+views.keep=()=>S.kept?`<h1 tabindex="-1" style="margin-top:12px">${S.kept==1?'Done. We’ll keep you posted.':'That’s fine.'}</h1><p style="margin-top:14px">${S.kept==1?'A note only when there’s a real reason. You can stop them from this page in one tap.':'No notes from us. Your job, your photos and your guarantee stay on this page.'}</p>${job()}<button class="btn main" style="margin-top:22px" data-t="month">Next</button>${footer}`:`<h1 tabindex="-1" style="margin-top:12px">Keep the two guys who know your home.</h1><p style="margin-top:14px">Your job, photos and guarantee stay here. If you like, we’ll write when there’s a real reason: your guarantee is about to end, a storm is heading for something we built, or we’re on your street and something is still on your list.</p><div style="margin-top:14px"><button class="tick" role="checkbox" aria-checked="${!!S.e}" data-tick="e"><i></i><span><b>Email me these notes</b><br><span class="small muted">At most 6 a year. dana@example.com</span></span></button><button class="tick" role="checkbox" aria-checked="${!!S.m}" data-tick="m"><i></i><span><b>Text me too</b><br><span class="small muted">No more than one a month. Reply STOP to end.</span></span></button></div><button class="btn main" style="margin-top:22px" data-kept="1" ${S.e||S.m?'':'disabled'}>Keep me posted</button><button class="btn" data-kept="2">No thanks, just the guarantee</button><p class="small muted" style="margin-top:12px">The guarantee needs neither box.</p>${footer}`;
+const job=()=>`<div class="jobc"><img class="shot" src="/lp/win-tv-last.webp" width="600" height="600" alt="A TV and a soundbar on the wall, no cords in sight"><div class="in"><h3>Your TV wall</h3><p class="muted" style="margin-top:4px">${JOB()}.</p><div class="kv"><span>We fix it free</span><b>for 12 months</b></div></div></div>`;
+views.month=()=>`<h1 tabindex="-1" style="margin-top:12px">${S.held==2?'We’ll come back and fix it.':S.held?'Good to hear.':'A month in. Is it all holding up?'}</h1>${S.held?`<p style="margin-top:12px">${S.held==2?'No charge. One of us will call you to pick a time. ':''}Thank you for telling us. That’s 1 more point: <b>${own()} on your board</b>${own()>=6?', and you’re a Regular':''}.</p>`:`<div class="pair"><button class="btn line" data-held="1">All good</button><button class="btn line" data-held="2">Something moved</button></div><p class="small muted" style="margin-top:12px">A point either way. Only the two of us see your answer.</p>`}${job()}<h3 class="eh">Next on your list</h3><ul class="got" style="margin-top:4px"><li><span>Shelves in the hallway</span><span class="muted">no rush</span></li></ul><a class="btn line" style="margin-top:18px" href="../">Book a visit</a>${S.held?'<button class="btn main" style="margin-top:12px" data-t="bday">Next</button>':''}${footer}`;
+const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+views.bday=()=>`<h1 tabindex="-1" style="margin-top:12px">When’s your birthday?</h1><p style="margin-top:12px">Month and day only. Once a year we send a card. No strings.</p><div class="pick2"><select id="bm" aria-label="Month">${MON.map((m,i)=>`<option${i==(S.bm??2)?' selected':''}>${m}</option>`).join('')}</select><select id="bd" aria-label="Day">${Array.from({length:31},(_,i)=>`<option${i+1==(S.bd??14)?' selected':''}>${i+1}</option>`).join('')}</select></div><button class="btn main" data-bday>Save the day</button><button class="btn" data-t="invite">Skip</button><p class="small muted" style="margin-top:12px">No points for this one, and no coupon on the card. It’s just a card.</p>${footer}`;
+views.card=()=>`<h1 tabindex="-1" style="margin-top:12px">${MON[S.bm??2]} ${S.bd??14}. In the mailbox.</h1><div class="env ${calm.matches?'open':'go'}" role="img" aria-label="A handwritten birthday card from Oleg and Volodya"><div class="back"></div><div class="card"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M12 52h36V32H12z" fill="#c8553d"/><path d="M12 38q6 6 12 0t12 0 12 0v-6H12z" fill="#fffcf7" stroke="#c8553d"/><path d="M30 32V18" stroke="#b88738" stroke-width="3"/><path d="M30 6q6 7 0 11-6-4 0-11z" fill="#e9c47c"/></svg><p>Dana,</p><p>Happy birthday!<br>May everything on your<br>walls stay level this year.</p><p>Your two guys,<br>Oleg &amp; Volodya</p></div><div class="front"></div><div class="flap"></div></div><p class="muted" style="margin-top:20px;text-align:center">Written by hand. Nothing to buy, nothing to click.</p><button class="btn main" style="margin-top:18px" data-t="invite">Next</button>${footer}`;
+
+/* ---------- the strip: who shows the demo reads it aloud ---------- */
+const STORY=[
+{v:'start',en:'Dana’s TV is up and paid for. Her board is not empty on day one.',ru:'Дане повесили телевизор, она заплатила. Доска не пустая с первого дня.'},
+{v:'keep',en:'We ask permission once. Both boxes start empty.',ru:'Разрешение писать спрашиваем один раз. Обе галочки пустые.'},
+{v:'month',en:'A month later: one honest question. Tap an answer.',ru:'Прошёл месяц. Один честный вопрос. Нажми любой ответ.'},
+{v:'bday',en:'On her next visit to the page, one small question.',ru:'Она зашла ещё раз. Один маленький вопрос.'},
+{v:'card',en:'On the day, a real card comes in the mail.',ru:'В этот день приходит настоящая открытка по почте.'},
+{v:'invite',en:'Dana gives a friend $50 off. Tap a gift below to set her goal.',ru:'Дана дарит подруге $50. Ниже нажми на подарок: это её цель.'},
+{v:'mail1',en:'Her friend Nora’s job is done. Dana gets this email.',ru:'У подруги Норы всё сделали. Дане приходит письмо.'},
+{v:'knock',en:'The first brass peg goes in.',ru:'Первый латунный шкант встаёт на место.'},
+{v:'c5',en:'Five friends later. The next visit is on us.',ru:'Пять друзей. Следующий визит за наш счёт.'},
+{v:'mail',en:'A year on, the board is full.',ru:'Прошёл год, доска заполнена.'},
+{v:'c10',en:'She opens the page. Tap a card and pick a gift.',ru:'Она открывает страницу. Нажми на карточку и выбери подарок.'},
+{v:'booked',en:'We book it for her. She just shows up.',ru:'Бронируем мы. Ей остаётся прийти.'},
+{v:'board2',en:'And it doesn’t end: a second board, and a real walnut one for her wall.',ru:'И это не конец: вторая доска, а первую делаем ей из ореха.'}];
+let k=Math.max(0,STORY.findIndex(x=>x.v==Q.get('s'))),lang='en';
+try{lang=localStorage.getItem('ddc-demo-lang')||''}catch{}
+if(lang!='en'&&lang!='ru')lang=/^(ru|uk)/i.test(navigator.language)?'ru':'en';
+const strip=()=>{const x=STORY[k],ru=lang=='ru',T=$('#tell'),end=k==STORY.length-1;T.lang=lang;
+ T.innerHTML=`<div><div class="top"><span>${ru?'Демо: клиентка вымышленная':'Demo: the client is made up'}</span><span class="lang"><button data-l="en" aria-pressed="${!ru}">EN</button><button data-l="ru" aria-pressed="${ru}" lang="ru">RU</button></span></div><p><b>${k+1}/${STORY.length}</b> ${x[lang]}</p><div class="go"><button data-k="-1">${ru?'Назад':'Back'}</button><button class="nx" data-k="1">${end?(ru?'С начала':'Start over'):(ru?'Дальше':'Next')}</button></div></div>`;
+ document.documentElement.style.setProperty('--tell',T.offsetHeight+'px')};
+const tell=v=>{const i=STORY.findIndex(x=>x.v==v);if(i>=0)k=i;
+ /* arriving by the strip must leave the state the story needs */
+ if(k>2&&!S.held)S.held=1;if(k<=5)S.n=0;if(k>=6)S.sent=true;if(k==6||k==7)S.n=1;
+ strip();show(STORY[k].v);$('h1',app)?.focus({preventScroll:true})};
+$('#tell').onclick=e=>{const d=e.target.closest('button')?.dataset;if(!d)return;
+ if(d.l){lang=d.l;try{localStorage.setItem('ddc-demo-lang',lang)}catch{}strip();$(`[data-l=${lang}]`).focus();return}
+ const n=k+ +d.k;if(n<0||n>=STORY.length){location.href='../';return}
+ tell(STORY[n].v);$('#tell .nx').focus({preventScroll:true})};
+addEventListener('resize',strip);
+app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset,again=()=>{const y=scrollY;paint(views[S.view]());scrollTo(0,y)};
+ if(d.t)tell(d.t);
+ else if(d.tick){S[d.tick]=!S[d.tick];again();$(`[data-tick=${d.tick}]`).focus()}
+ else if(d.kept){S.kept=+d.kept;show('keep');$('h1',app).focus({preventScroll:true})}
+ else if(d.held){S.held=+d.held;knock();show('month');$('h1',app).focus({preventScroll:true})}
+ else if('bday' in d){S.bm=$('#bm').selectedIndex;S.bd=$('#bd').selectedIndex+1;tell('card')}});
+
+/* ---------- page actions ---------- */
+app.addEventListener('click',e=>{const t=e.target.closest('.tile');if(t)return openCard(+t.dataset.c,t);const a=e.target.closest('[data-a]')?.dataset.a;if(!a)return;
+ if(a=='see')tell('knock');if(a=='send2')tell('invite');if(a=='open')tell('c10');if(a=='again')show('c10');if(a=='again5')show('c5');if(a=='change'){S.pick=null;S.status='';paint(views.ten());scrollTo(0,0)}
+ if(a=='send'){$('#send').innerHTML=`<p class="muted">Your phone’s share menu opens with this message:</p><div class="bubble">We had Double Duty Crew over: two guys, one fixed price, done right. I’ve got a gift for you, $${GIFT.friendSmall} off your first job with them ($${GIFT.friendBig} off bigger ones). They send me a thank-you if you book. doubledutycrew.com/gift</div><button class="btn main" style="margin-top:14px" data-a="sent">Sent it</button>`}
+ if(a=='sent'){S.sent=true;$('#send').innerHTML=`<h2 style="margin-bottom:6px">Nice.</h2><p class="muted" style="margin-bottom:14px">When your friend texts us, you’ll see it here.</p><button class="btn line" data-a="send">Send to someone else</button>`}
+ if(a=='in'||a=='out'){S.signed=a=='in';const y=scrollY;paint(views.invite());scrollTo(0,y);$('.panel h2').scrollIntoView({block:'center'})}
+ if(a=='mail'){S.mail=!S.mail;e.target.closest('.sw').setAttribute('aria-checked',S.mail)}});
+Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,800))]).then(()=>tell(STORY[k].v));
+}</script></body></html>
