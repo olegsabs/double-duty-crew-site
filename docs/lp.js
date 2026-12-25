@@ -18,6 +18,7 @@
     picks.forEach(function (b) { b.setAttribute('aria-pressed', isOn(find(b.dataset.pick)) ? 'true' : 'false'); });
     if (!touched) return;
     var any = lines().length > 0;
+    any = any && out.textContent !== '$0';
     bars.forEach(function (b) { b.textContent = any ? 'Get it for ' + out.textContent : 'Get my price'; });
     // The request says what was picked, unless the visitor wrote something of their own there.
     if (box && !ask && !own && (box.value === '' || box.value.indexOf(calc.dataset.msg) === 0)) {
@@ -87,20 +88,56 @@
   if (ask) steps(ask);
   paint();
 
-  // One question at a time: an answer draws on the wall, moves the price and brings the next question.
+  // One question at a time: an answer draws on the wall or drops into the bag, moves the price and brings the next question.
   function steps(ask) {
     function q(s) { return ask.querySelector(s); }
     function all(s) { return [].slice.call(ask.querySelectorAll(s)); }
     var list = all('[data-step]'), dots = all('.ask-nav li'), wall = q('[data-wall]'), price = q('[data-price]');
     var back = q('[data-back]'), skip = q('[data-skip]'), note = q('[data-note]'), more = q('[data-more-city]'), other = q('[data-other]');
-    var dial = document.getElementById('lp-inch');
-    var SIZES = dial.dataset.sizes.split(' ').map(Number), now = 0, inch = 65, wait = 0, told = {};
+    var dial = document.getElementById('lp-inch'), slug = ask.dataset.ask;
+    var SIZES = dial ? dial.dataset.sizes.split(' ').map(Number) : [], now = 0, inch = 65, wait = 0, told = {};
+    var cityAt = list.map(function (s) { return s.dataset.id; }).indexOf('city');
+    var things = all('[data-tile]').map(thing);
 
     function tell(ev) { if (!told[ev]) { told[ev] = 1; document.dispatchEvent(new CustomEvent('ddc:track', { detail: { ev: ev } })); } }
     function on(label) { var i = find(label); return !!i && i.checked; }
-    function answered(id) { return list.some(function (s) { return s.dataset.id === id && s.classList.contains('done'); }); }
 
-    function draw() {
+    // A thing of the list. Its count is kept in the inputs of the price builder and nowhere else.
+    function thing(el) {
+      var first = el.querySelector('[data-first]'), extra = el.querySelector('[data-extra]'), free = +el.dataset.free;
+      var of = [].slice.call(el.querySelectorAll('[data-u]:not([data-extra])')), last = 0;
+      var me = { el: el, key: el.dataset.tile, of: of, other: !!first && first.dataset.p === '0' };
+      me.count = function () {
+        if (first) return first.checked ? free + (extra ? +extra.value : 0) : 0;
+        return of.reduce(function (n, i) { return n + +i.value; }, 0);
+      };
+      me.name = function () {
+        var g = q('[data-for="' + me.key + '"]'), title = el.dataset.name || el.querySelector('b').textContent;
+        return g ? title + ', ' + g.querySelectorAll('span')[me.size()].textContent.toLowerCase() : title;
+      };
+      me.size = function () { of.forEach(function (i, k) { if (+i.value > 0) last = k; }); return last; };
+      me.set = function (n, k) {
+        n = Math.max(0, Math.min(20, n));
+        if (first) { first.checked = n >= free; if (extra) extra.value = Math.max(0, n - free); changed(first); return; }
+        if (k === undefined) k = me.size();
+        last = k;
+        of.forEach(function (i, j) { i.value = j === k ? n : 0; });
+        changed(of[k]);
+      };
+      // The pins of the first screen switch only the first input; the count of the next ones goes with it.
+      if (extra) first.addEventListener('change', function () { if (!first.checked && +extra.value) { extra.value = 0; changed(extra); } });
+      el.querySelector('[data-add]').addEventListener('click', function () { me.set(me.count() ? 0 : free); });
+      var less = el.querySelector('[data-less]'), plus = el.querySelector('[data-plus]');
+      if (less) less.addEventListener('click', function () {
+        var n = me.count() - 1;
+        me.set(n < free ? 0 : n);
+        if (n < free) el.querySelector('[data-add]').focus({ preventScroll: true });
+      });
+      if (plus) plus.addEventListener('click', function () { me.set(me.count() + 1); });
+      return me;
+    }
+
+    function drawWall() {
       var c = {
         'w-regular': on('Drywall on wood studs'), 'w-concrete': on('Concrete, block or metal studs'), 'w-arm': on('Full-motion arm'),
         'w-loose': now === 2 || on('Cord cover on the wall'), 'w-cover': on('Cord cover on the wall'), 'w-sound': on('Mount a soundbar'),
@@ -109,41 +146,115 @@
       Object.keys(c).forEach(function (k) { wall.classList.toggle(k, c[k]); });
       wall.style.setProperty('--inch', inch);
       q('[data-ask-inch]').textContent = inch + '″ TV';
-      if (price.textContent !== out.textContent) {
-        price.textContent = out.textContent;
+      return out.textContent;
+    }
+
+    function drawBag() {
+      var bag = q('[data-bag]'), say = q('[data-say]'), saving = calc.querySelector('[data-volume]');
+      var pieces = 0, sum = 0, photo = false;
+      things.forEach(function (t) {
+        var n = t.count(), li = bag.querySelector('[data-k="' + t.key + '"]');
+        t.el.classList.toggle('on', n > 0);
+        t.el.querySelector('[data-add]').setAttribute('aria-pressed', n ? 'true' : 'false');
+        var b = t.el.querySelector('[data-n]');
+        if (b) b.textContent = n;
+        if (n && !li) {
+          li = document.createElement('li'); li.dataset.k = t.key;
+          var img = t.el.querySelector('img');
+          li.innerHTML = (img ? '<img src="' + img.getAttribute('src') + '" alt="">' : '<i>?</i>') + '<b></b>';
+          bag.appendChild(li);
+        } else if (!n && li) bag.removeChild(li);
+        if (n) li.lastChild.textContent = n > 1 ? n : '';
+        if (n && t.other) photo = true;
+        if (n && t.of.length && t.of[0].dataset.piece) pieces += t.of[0].dataset.piece === 'one' ? 1 : n;
+      });
+      inputs.filter(isOn).forEach(function (i) { sum += i.type === 'number' ? i.value * i.dataset.u : +i.dataset.p; });
+      all('[data-for]').forEach(function (g) {
+        var t = things.filter(function (x) { return x.key === g.dataset.for; })[0];
+        g.hidden = !t.count();
+        g.querySelectorAll('input')[t.size()].checked = true;
+        [].forEach.call(g.querySelectorAll('[data-of]'), function (e) { e.textContent = '$' + t.of[+e.dataset.of].dataset.u; });
+      });
+      say.textContent = !sum ? (photo ? say.dataset.photo : say.dataset.empty)
+        : saving && !saving.hidden ? 'You save $' + saving.textContent.split('$').pop() + '. ' + (pieces < 5 ? say.dataset.five : '')
+        : sum < +calc.dataset.min ? say.dataset.floor
+        : pieces === 2 && say.dataset.more ? say.dataset.more
+        : photo ? say.dataset.photo : '';
+      return sum ? out.textContent + (photo ? ' + photo' : '') : photo ? 'Price by photo' : price.dataset.from;
+    }
+
+    function draw() {
+      var shown = dial ? drawWall() : drawBag();
+      if (price.textContent !== shown) {
+        price.textContent = shown;
         price.classList.remove('up'); void price.offsetWidth; price.classList.add('up');
       }
-      var got = inputs.filter(function (i) { return i.checked; });
-      q('[data-sum]').textContent = [inch + '″ TV'].concat(got.filter(function (i) { return i.name !== 'size'; }).map(function (i) { return i.dataset.label; }), out.textContent).join(' · ');
-      box.value = calc.dataset.msg + '\nTV: ' + inch + ' in\n' + got.map(function (i) { return i.dataset.label; }).join('\n') + '\n' + calc.dataset.totalLabel + ': ' + out.textContent
+      dots.forEach(function (d, i) { d.hidden = !live(i); });
+      var got = inputs.filter(isOn);
+      function qty(i) { return i.type === 'number' ? +i.value : 1; }
+      function line(i) { return i.dataset.label + (qty(i) > 1 ? ' x ' + i.value : ''); }
+      var names = got.filter(function (i) { return i.name !== 'size'; }).map(line);
+      if (dial) names.unshift(inch + '″ TV');
+      else names = things.filter(function (t) { return t.count(); }).map(function (t) { return t.name() + (t.count() > 1 ? ' × ' + t.count() : ''); });
+      var none = !dial && !got.length;
+      q('[data-sum]').textContent = none ? 'Nothing picked yet. Tell us in the note.' : names.concat(shown).join(' · ');
+      var saved = dial ? null : calc.querySelector('[data-volume]');
+      box.value = none && !note.value.trim() ? '' : calc.dataset.msg + (dial ? '\nTV: ' + inch + ' in' : '') + '\n' + (none ? 'Nothing picked' : got.map(line).join('\n'))
+        + (saved && !saved.hidden ? '\n' + saved.textContent : '') + (none ? '' : '\n' + calc.dataset.totalLabel + ': ' + shown)
         + (note.value.trim() ? '\nNote: ' + note.value.trim() : '');
       // What the page after the request needs: the picks with their price codes, the sum and the picture.
-      form.dataset.order = JSON.stringify({
-        service: 'tv-mounting', page: location.pathname, inch: inch, total: out.textContent, image: wall.querySelector('.lp-room').getAttribute('src'),
-        items: got.map(function (i) { return { code: i.dataset.code || '', label: i.dataset.label, price: i.hasAttribute('data-second') ? null : +i.dataset.p }; })
+      var order = { service: slug, page: location.pathname, total: none ? '' : shown, image: ask.dataset.hero };
+      if (dial) order.inch = inch;
+      order.items = got.map(function (i) {
+        var it = { code: i.dataset.code || '', label: i.dataset.label, price: i.hasAttribute('data-second') ? null : +(i.dataset.p || i.dataset.u) };
+        if (qty(i) > 1) it.qty = qty(i);
+        return it;
       });
-      var many = q('[data-id=extras] [data-next]'), any = q('[data-id=extras]').querySelector(':checked');
-      many.textContent = any ? many.dataset.some : many.dataset.none;
+      form.dataset.order = JSON.stringify(order);
+      all('[data-next][data-none]').forEach(function (b) {
+        var any = [].some.call(b.closest('[data-step]').querySelectorAll('input[data-label]'), isOn);
+        b.textContent = any ? b.dataset.some : b.dataset.none;
+      });
       all('[data-set]').forEach(function (b) { b.setAttribute('aria-pressed', form.elements[b.dataset.set].value === b.dataset.value ? 'true' : 'false'); });
+      // Something without a price needs words: the note opens by itself.
+      var head = q('.ask-more summary');
+      if (head.dataset.otherH && list[now].dataset.id === 'phone') {
+        var words = none || things.some(function (t) { return t.other && t.count(); });
+        if (words && !told.note) { told.note = 1; head.parentNode.open = true; }
+        head.textContent = words ? (none ? 'What do you need done?' : head.dataset.otherH) : 'Add a note';
+      }
     }
+
+    // The question about size is asked only when something on the list comes in sizes.
+    function live(i) {
+      var g = list[i] ? [].slice.call(list[i].querySelectorAll('[data-for]')) : [];
+      return !g.length || g.some(function (x) { return !x.hidden; });
+    }
+    function near(i, way) { while (i > 0 && i < list.length - 1 && !live(i)) i += way; return i; }
 
     function go(n) {
       clearTimeout(wait); wait = 0;
       now = Math.max(0, Math.min(list.length - 1, n));
       list.forEach(function (s, i) { s.classList.toggle('on', i === now); });
       dots.forEach(function (d, i) { d.className = i === now ? 'now' : i < now ? 'past' : ''; });
-      back.hidden = now === 0; skip.hidden = now > 2;
+      back.hidden = now === 0; skip.hidden = now >= cityAt;
       draw();
       var head = list[now].querySelector('legend,h3'), r = head.getBoundingClientRect();
-      if (r.top < 0 || r.top > innerHeight * .75) ask.querySelector('.ask-in').scrollIntoView({ block: 'start', behavior: 'smooth' });
+      if (r.top < (dial ? 0 : 120) || r.top > innerHeight * .75) ask.querySelector('.ask-in').scrollIntoView({ block: 'start', behavior: 'smooth' });
       head.focus({ preventScroll: true });
     }
     function next(ms) {
       list[now].classList.add('done'); tell('lp_' + list[now].dataset.id);
       draw(); clearTimeout(wait);
-      var to = now + 1;
+      var to = near(now + 1, 1);
       wait = setTimeout(function () { go(to); }, ms || 0);
     }
+    all('[data-for] input').forEach(function (i) {
+      i.addEventListener('change', function () {
+        var key = i.closest('[data-for]').dataset.for;
+        things.forEach(function (t) { if (t.key === key) t.set(t.count(), +i.value); });
+      });
+    });
 
     // A tap answers and moves on; arrow keys only choose, and Next is there for the keyboard.
     var finger = false, chip = false;
@@ -159,8 +270,8 @@
       });
     });
     all('[data-next]').forEach(function (b) { b.addEventListener('click', function () { next(); }); });
-    back.addEventListener('click', function () { go(now - 1); });
-    skip.addEventListener('click', function () { tell('lp_skip'); go(3); });
+    back.addEventListener('click', function () { go(near(now - 1, -1)); });
+    skip.addEventListener('click', function () { tell('lp_skip'); go(cityAt); });
     q('[data-goto]').addEventListener('click', function () { go(0); });
     all('[data-set]').forEach(function (b) {
       b.addEventListener('click', function () {
@@ -169,13 +280,13 @@
       });
     });
     other.addEventListener('click', function () { more.classList.add('on'); other.setAttribute('aria-expanded', 'true'); form.elements.city.focus(); });
-    form.elements.city.addEventListener('change', function () { if (!chip && now === 3) next(350); });
+    form.elements.city.addEventListener('change', function () { if (!chip && now === cityAt) next(350); });
     note.addEventListener('input', draw);
     calc.addEventListener('change', draw);
     calc.addEventListener('submit', function (e) { e.preventDefault(); e.stopImmediatePropagation(); }, true);
 
     // The size: the slider of the first screen and these two buttons are one thing.
-    dial.addEventListener('input', function () { inch = SIZES[+dial.value]; draw(); });
+    if (dial) dial.addEventListener('input', function () { inch = SIZES[+dial.value]; draw(); });
     all('[data-inch-step]').forEach(function (b) {
       b.addEventListener('click', function () {
         dial.value = +dial.value + +b.dataset.inchStep;
