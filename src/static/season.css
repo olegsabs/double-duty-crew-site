@@ -1,0 +1,68 @@
+/* Seasons and family stories over the memory wall page. --season is a thin accent, never a text color. */
+.sn-walk{display:flex;gap:6px;align-items:center;overflow-x:auto;padding:8px max(16px,env(safe-area-inset-left));background:#20302e;color:#fffcf7;font-size:13px;scrollbar-width:none;position:relative}
+.sn-walk::-webkit-scrollbar{display:none}
+.sn-walk b{flex:none}
+.sn-walk a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:100px;box-shadow:inset 0 0 0 1px #fff4;color:inherit;text-decoration:none}
+.sn-walk a[aria-current]{background:#fffcf7;color:var(--ink);font-weight:600}
+.sn-top{padding:clamp(18px,3vw,44px) 0 clamp(30px,4vw,64px)}
+.sn-in{display:grid;gap:20px}
+.sn-eye{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:15px;font-weight:600}
+.sn-eye::before{content:"";width:26px;height:3px;border-radius:2px;background:var(--season,var(--teal))}
+.sn-top h1{font-size:clamp(38px,5.6vw,72px);line-height:1;text-wrap:balance}
+.sn-line{margin:14px 0 0;max-width:30ch;font:500 clamp(21px,2.1vw,27px)/1.28 Fraunces,serif;letter-spacing:-.02em;text-wrap:pretty}
+.sn-top .lead{max-width:46ch;margin:0}
+.sn-order{display:inline-block;margin:0;justify-self:start;padding:8px 14px;border-radius:9px;background:var(--sand-2);font-size:15px;font-weight:600}
+.sn-scene{position:relative;margin-bottom:34px;aspect-ratio:1/1.06}
+.sn-scene>img,.sn-scene>noscript>img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 72%;border-radius:16px;background:var(--sand-2)}
+.sn-scene .mw-tag{right:10px;bottom:10px;left:auto}
+.sn-print{position:absolute;left:14px;bottom:-34px;width:34%;max-width:190px}
+.sn-print span{display:block;padding:16% 15%;border:6px solid;border-color:#b98a57 #a87a49 #9c6f40 #b08150;background:#fbfaf6;box-shadow:0 2px 3px #0004,6px 14px 26px -6px #0000008c}
+.sn-print img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.sn-up .sn-print{left:33%;bottom:auto;top:19%}
+.sn-tag{position:absolute;left:0;bottom:calc(100% + 18px);margin:0;padding:10px 14px;border-radius:12px;background:#fffdf8f7;box-shadow:0 4px 22px #14201f24;font-size:14px;font-weight:550;line-height:1.22;letter-spacing:-.02em;white-space:nowrap}
+.sn-tag i{position:absolute;left:44px;top:100%;width:1px;height:20px;background:#fff;filter:drop-shadow(0 1px 3px #14201f59)}
+.sn-tag i::after{content:"";position:absolute;left:50%;top:100%;width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px #ffffff55;transform:translate(-50%,-50%)}
+.sn-tag b{font-size:1.08em;color:var(--text-coral)}
+.sn-act{display:grid;gap:14px}
+.sn-up{margin-bottom:0}
+.sn-act small{font-size:14px;color:var(--muted)}
+.sn-stories{padding-block:clamp(48px,6vw,92px) clamp(36px,4vw,60px);background:var(--sand-2);overflow:hidden}
+.sn-stories .lead{max-width:44ch;margin-top:10px}
+.sn-strip{--g:clamp(20px,3vw,44px);display:flex;gap:var(--g);margin:28px 0 0;padding:4px max(var(--edge),calc((100vw - 1320px)/2)) 22px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-left:max(var(--edge),calc((100vw - 1320px)/2));list-style:none;scrollbar-width:thin;scrollbar-color:#938f85 transparent}
+.sn-card{flex:none;width:min(76vw,330px);scroll-snap-align:start}
+.sn-frame{display:block;padding:22px;border:9px solid;background:#fbfaf6;box-shadow:0 2px 3px #0003,5px 12px 22px -8px #00000073}
+.sn-frame img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.sn-oak{border-color:#b98a57 #a87a49 #9c6f40 #b08150}
+.sn-gallery{border-color:#191b1c}
+.sn-gold{border-color:#d9b765 #b8923e #a47f30 #c9a44f}
+.sn-card h3{margin:22px 0 0;font-size:25px;line-height:1.1;text-wrap:balance}
+.sn-card p{margin:10px 0 0;font-size:16.5px;line-height:1.5}
+.sn-card .sn-hint{font-size:15px;color:var(--muted)}
+.sn-hint b{color:var(--ink)}
+.sn-have{min-height:44px;margin-top:12px;padding:0;border:0;background:none;color:var(--ink);font:600 16px/1.2 inherit;font-family:inherit;text-decoration:underline;text-decoration-thickness:2px;text-decoration-color:var(--coral-fill,#c8553d);text-underline-offset:6px;cursor:pointer}
+.sn-note{margin:14px 0 0;font-size:14px;color:var(--muted)}
+.sn-hunt{padding-block:clamp(48px,6vw,92px)}
+.sn-hunt .lead{max-width:38ch;margin-top:10px}
+.sn-hunt-in{display:grid;gap:24px}
+.sn-hunt ul{margin:0;padding:0;list-style:none;border-top:1px solid var(--rule)}
+.sn-hunt li{border-bottom:1px solid var(--rule)}
+.sn-hunt li button{display:flex;align-items:center;gap:14px;width:100%;min-height:54px;padding:10px 2px;border:0;background:none;color:inherit;font:inherit;font-size:17px;line-height:1.3;text-align:left;cursor:pointer}
+.sn-hunt li button::before{content:"";flex:none;width:24px;height:30px;border:3px solid #a87a49;background:#fbfaf6;transition:background .25s var(--ease)}
+.sn-hunt li button[aria-pressed=true]::before{background:linear-gradient(#8fb0b8 55%,#d9c9a8 55%) content-box #fbfaf6;padding:3px}
+.sn-hunt li button[aria-pressed=true]{font-weight:600}
+.sn-now button::after{content:"this season";margin-left:auto;flex:none;padding:4px 10px;border-radius:100px;box-shadow:inset 0 0 0 1.5px var(--season);font-size:12px;font-weight:600}
+.sn-found{display:grid;gap:14px;margin-top:20px}
+.sn-found p{margin:0;font:500 22px/1.3 Fraunces,serif;letter-spacing:-.02em;min-height:2.6em}
+.sn-top button:focus-visible,.sn-have:focus-visible,.sn-hunt button:focus-visible,.sn-strip:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+@media(min-width:900px){
+  .sn-in{grid-template-columns:minmax(0,1fr) minmax(0,520px);grid-template-rows:auto 1fr;column-gap:clamp(40px,6vw,96px);row-gap:28px}
+  .sn-say{align-self:end}
+  .sn-scene{grid-column:2;grid-row:1/3;aspect-ratio:4/5;margin-bottom:0}
+  .sn-print{left:-70px;bottom:44px}
+  .sn-up .sn-print{left:32%;top:22%}
+  .sn-act{align-self:start;justify-items:start}
+  .sn-hunt-in{grid-template-columns:4fr 7fr;gap:clamp(40px,6vw,96px)}
+  .sn-hunt ul{columns:2;column-gap:40px;border-top:0}
+  .sn-hunt li{break-inside:avoid;border-top:1px solid var(--rule);border-bottom:0}
+  .sn-found{grid-template-columns:1fr auto;align-items:center}
+}

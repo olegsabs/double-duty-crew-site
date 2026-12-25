@@ -1,0 +1,279 @@
+{
+ "on": true,
+ "orders_on": false,
+ "lead_days": 21,
+ "preview": "/demo/wall-seasons-r7k2vq9tx4/",
+ "base": {
+  "eyebrow": "Printed, framed and hung for you",
+  "h1": "Your photos. On your wall. Done.",
+  "lead": "Your best photos are stuck in your phone. Send them to us. We design the wall, print, frame, deliver and hang it. One price for all of it.",
+  "lead_story": "nobody_remembers_joke",
+  "alt": "A small brown dog asleep in a knitted blanket on a sofa.",
+  "tint": "#2f6f6a"
+ },
+ "stories_intro": {
+  "h2": "Which photos go on a wall?",
+  "p": "Not the posed ones. Here are eight kinds of photo that most phones are hiding. See which ones you have."
+ },
+ "stories": [
+  {
+   "id": "nobody_remembers_joke",
+   "title": "Everybody laughing, nobody remembers why",
+   "text": "Half the table has their eyes shut. Someone is mid-bite. It is a terrible photo. It is also the one everybody asks you to send again.",
+   "hint": "Group shots from dinners and birthdays. Pick the messy one, not the one where everybody is standing straight.",
+   "alt": "Two friends at a candlelit dinner table, one laughing so hard they cover their face."
+  },
+  {
+   "id": "took_the_picture",
+   "title": "The one who took the picture",
+   "text": "Scroll back a year. One person is in almost none of the photos, because that person was holding the phone. Find the three where they got caught. Those go in the middle.",
+   "hint": "Selfies where one arm is too long, mirror shots, and the few photos somebody else took of the family photographer.",
+   "alt": "A person on a sofa smiling while taking a phone photo of a child."
+  },
+  {
+   "id": "ocean_away",
+   "title": "The kitchen you grew up in",
+   "text": "Maybe it is four states away, maybe an ocean. A paper photo with soft corners, somebody at the stove, younger than you are now. Scan it. We tell you how big it can go.",
+   "hint": "Paper photos from a drawer or from a relative. Take a sharp picture of each one in daylight, no flash.",
+   "alt": "A hand holding a small black and white photo with worn edges."
+  },
+  {
+   "id": "two_of_us",
+   "title": "Before the good camera",
+   "text": "The first photo of the two of you is blurry, badly lit and taken at arm's length. Put it next to the one from last month. Same two faces. Better phone.",
+   "hint": "The first photo of the two of you, the last one, and three trips in between.",
+   "alt": "An older couple laughing together over iced coffee."
+  },
+  {
+   "id": "grandkids_far",
+   "title": "Taller every time they visit",
+   "text": "The kids fly in twice a year and leave sand in the guest room. In between, there is a video call that freezes. A wall does not freeze. One frame for every visit.",
+   "hint": "One photo from each visit, taken in the same spot if you have it. Leave an empty place for the next one.",
+   "alt": "An older person holding a child's hand by the water."
+  },
+  {
+   "id": "dog_and_friends",
+   "title": "Yes, the dog counts",
+   "text": "So does the cat who hates the camera, the friend from the old job, the fishing boat and the finish line. It is your wall. Nobody checks who is on it.",
+   "hint": "Pets, friends, trips, the day you finished something hard. A wall does not need a family of five.",
+   "alt": "A person in a sun hat sitting on the beach with a white dog."
+  },
+  {
+   "id": "new_place",
+   "title": "The wall above the sofa",
+   "text": "The boxes are gone and the TV is up, but one wall still looks like nobody lives here. Five frames over the sofa fix that. Now it looks like you live here.",
+   "hint": "Five photos that have followed you from home to home, plus one of the old place.",
+   "alt": "Two people resting on the floor of a new apartment among moving boxes."
+  },
+  {
+   "id": "for_parents",
+   "title": "Fifty years, one wall",
+   "text": "Their wedding photo, black and white. The first apartment. The first car. The kids, then the kids' kids. All in order. We bring the level. Somebody should bring tissues.",
+   "hint": "Ask the relatives for paper photos from each decade. One photo for every ten years is enough to start.",
+   "alt": "Two older people laughing over a printed photo."
+  }
+ ],
+ "prompts": {
+  "h2": "Not sure which photos? Start here.",
+  "p": "Open your camera roll and look for these. It takes five minutes, and you will get stuck on at least two.",
+  "items": [
+   "The oldest photo on your phone.",
+   "A photo you have sent to someone more than once.",
+   "Somebody asleep where they should not be.",
+   "The meal everybody still talks about.",
+   "A photo a stranger took because you asked.",
+   "The person who is usually behind the camera.",
+   "A place you would go back to tomorrow.",
+   "The worst haircut in the family.",
+   "A paper photo that lives in a drawer.",
+   "The last photo that made you laugh out loud."
+  ]
+ },
+ "seasons": [
+  {
+   "id": "behind_the_camera",
+   "name_ru": "Тот, кто всегда снимает (к Дню матери)",
+   "rule": {
+    "anchor": "mothers_day",
+    "from_days": -45,
+    "to_days": 0
+   },
+   "eyebrow": "For the one behind the camera",
+   "line": "Somebody took most of your photos and is in almost none of them. This is a good month to fix that.",
+   "lead_story": "took_the_picture",
+   "order_by": {
+    "event": "Mother's Day",
+    "text_template": "Order by {date} and it is on the wall by Mother's Day."
+   },
+   "tint": "#b9727a",
+   "alt": "Breakfast on a bed tray with yellow flowers, and a black and white cat about to help itself.",
+   "prompt": "Three photos where the family photographer got caught.",
+   "pos": "50% 35%"
+  },
+  {
+   "id": "never_poses",
+   "name_ru": "Тот, кто не любит сниматься (к Дню отца и выпускным)",
+   "rule": {
+    "anchor": "fathers_day",
+    "from_days": -41,
+    "to_days": 0
+   },
+   "eyebrow": "For the one who never poses",
+   "line": "Some people say they hate being in photos. Then they stand in front of their own wall for ten minutes.",
+   "lead_story": "nobody_remembers_joke",
+   "order_by": {
+    "event": "Father's Day",
+    "text_template": "Order by {date} and it is on the wall by Father's Day."
+   },
+   "tint": "#2f6f6a",
+   "alt": "Four people playing dominoes at a wooden table, seen from above.",
+   "prompt": "Someone who claims to hate photos, laughing."
+  },
+  {
+   "id": "before_everybody_lands",
+   "name_ru": "Пока все не прилетели (до Дня благодарения)",
+   "rule": {
+    "anchor": "thanksgiving",
+    "from_days": -45,
+    "to_days": 0
+   },
+   "eyebrow": "Before everybody lands",
+   "line": "The guest room is ready and the airport runs are planned. Give them something to stand in front of and point at.",
+   "lead_story": "grandkids_far",
+   "order_by": {
+    "event": "Thanksgiving",
+    "text_template": "Order by {date} and it is up before Thanksgiving dinner."
+   },
+   "tint": "#a8643a",
+   "alt": "A long table in the sun, set with bowls and plates for many people.",
+   "prompt": "A photo of everyone who is about to walk in."
+  },
+  {
+   "id": "house_is_full",
+   "name_ru": "Полный дом (декабрь)",
+   "rule": {
+    "from": "11-23",
+    "to": "12-25"
+   },
+   "eyebrow": "The house is full",
+   "line": "Everybody is in one place this month. Take the photos now. The wall can go up in January.",
+   "lead_story": "for_parents",
+   "order_by": {
+    "event": "December 24",
+    "text_template": "Order by {date} and it is on the wall by December 24.",
+    "day": "12-24"
+   },
+   "tint": "#b58a3c",
+   "alt": "Three pairs of shoes in a row by a front door, from big to very small.",
+   "prompt": "Get one photo this month with everybody in it.",
+   "pos": "50% 100%",
+   "up": true
+  },
+  {
+   "id": "year_on_your_phone",
+   "name_ru": "Год в телефоне (после праздников)",
+   "rule": {
+    "from": "12-26",
+    "to": "01-10"
+   },
+   "eyebrow": "A year on your phone",
+   "line": "A whole year of photos is sitting in there. Ten of them deserve better than a phone screen.",
+   "lead_story": "took_the_picture",
+   "order_by": null,
+   "tint": "#3d5068",
+   "alt": "A cup of coffee and a blanket on a leather sofa in soft light.",
+   "prompt": "Your best photo of the past year."
+  },
+  {
+   "id": "two_people_one_wall",
+   "name_ru": "Двое (до 14 февраля)",
+   "rule": {
+    "from": "01-11",
+    "to": "02-14"
+   },
+   "eyebrow": "Two people, one wall",
+   "line": "Flowers last a week. The photo from your first trip together can stay up a lot longer.",
+   "lead_story": "two_of_us",
+   "order_by": {
+    "event": "Valentine's Day",
+    "text_template": "Order by {date} and it is on the wall by Valentine's Day.",
+    "day": "02-14"
+   },
+   "tint": "#c8553d",
+   "alt": "Two cups of coffee on a table by the water in the morning sun.",
+   "prompt": "The first photo of the two of you."
+  },
+  {
+   "id": "company_is_coming",
+   "name_ru": "Сезон гостей (зима – весна)",
+   "rule": {
+    "from": "02-15",
+    "to": "05-14"
+   },
+   "eyebrow": "Company is coming",
+   "line": "Winter here means somebody is always flying in. Have the wall up before the next visit.",
+   "lead_story": "new_place",
+   "order_by": null,
+   "tint": "#3a8f96",
+   "alt": "Two people hugging in an open doorway on a sunny day.",
+   "prompt": "A photo from the last time they visited."
+  },
+  {
+   "id": "too_hot_to_go_out",
+   "name_ru": "Лето (слишком жарко выходить)",
+   "rule": {
+    "from": "06-01",
+    "to": "08-15"
+   },
+   "eyebrow": "Too hot to go out",
+   "line": "Nobody goes outside before six in this heat. A good afternoon to sit in the cold air and go through the camera roll.",
+   "lead_story": "dog_and_friends",
+   "order_by": null,
+   "tint": "#d9a441",
+   "alt": "A bowl of watermelon, a glass of ice water and an open book in the shade.",
+   "prompt": "The best photo from a trip you took."
+  },
+  {
+   "id": "shoebox_season",
+   "name_ru": "Коробка с бумажными фото (конец лета – осень)",
+   "rule": {
+    "from": "08-16",
+    "to": "10-14"
+   },
+   "eyebrow": "Shoebox season",
+   "line": "It rains at four every afternoon anyway. Pull out the box of paper photos and see who is in there.",
+   "lead_story": "ocean_away",
+   "order_by": null,
+   "tint": "#6f7f8f",
+   "alt": "An open box of old paper photos, with some of them spread out on a wooden table.",
+   "prompt": "A paper photo with handwriting on the back."
+  }
+ ],
+ "cta": {
+  "button": "Try it with my photos",
+  "under": "Your photos stay on your phone. You pay only after you see your wall and like it."
+ },
+ "stock_note": "The people in these pictures are stock photo models, not our customers.",
+ "photos": {
+  "license": "Pexels License, https://www.pexels.com/license/ : free for commercial use, no credit needed, edits allowed. The people are stock models: never present them as our customers.",
+  "source": "https://www.pexels.com/photo/<id>/",
+  "base": 4075969,
+  "behind_the_camera": 7580979,
+  "never_poses": 12007076,
+  "before_everybody_lands": 36442007,
+  "house_is_full": 1909015,
+  "year_on_your_phone": 17871060,
+  "two_people_one_wall": 28462796,
+  "company_is_coming": 8550106,
+  "too_hot_to_go_out": 16446090,
+  "shoebox_season": 34384419,
+  "s-nobody_remembers_joke": 6955644,
+  "s-took_the_picture": 4624908,
+  "s-ocean_away": 9292048,
+  "s-two_of_us": 38461711,
+  "s-grandkids_far": 5637741,
+  "s-dog_and_friends": 17371364,
+  "s-new_place": 4554240,
+  "s-for_parents": 6916770
+ }
+}
