@@ -227,6 +227,15 @@
   .film-on .v2-film-beats li[data-motion]:not([data-side="screen"]) { --big: 32px; --small: 20px; max-width: none; width: min(320px, 100%); gap: 8px; }
   .film-on .v2-film-beats li[data-motion] .v2-film-small { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; }
 }
+/* the home film's first card, a phone on its side: the screwdriver passes right above the words, so each stands in one line,
+   low under it (data-cut is only on the home film; the service films' first cards are longer) */
+@media (max-height: 480px) and (min-aspect-ratio: 5/4) {
+  .film-on .v2-film-track[data-cut] .v2-film-beats li[data-motion][data-card="detail"] { width: auto; }
+  .film-on .v2-film-track[data-cut] .v2-film-beats li[data-motion][data-card="detail"] :is(.v2-film-big, .v2-film-small) { white-space: nowrap; }
+}
+@media (max-height: 340px) and (min-aspect-ratio: 5/4) {
+  .film-on .v2-film-track[data-cut] .v2-film-beats li[data-motion][data-card="detail"] { --big: 28px; --small: 17px; }
+}
 /* the words on the TV's screen: there is room for the button too, so the last card keeps it on a phone on its side */
 @media (max-height: 480px) and (min-aspect-ratio: 5/4) {
   .film-on .v2-film-beats li[data-motion][data-side="screen"] { gap: 6px; }
