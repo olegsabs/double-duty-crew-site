@@ -22,3 +22,12 @@ Rules: no "moving"/"movers" wording (trademark), never claim "licensed"/"contrac
 `doubledutycrew.com/lens*` belongs to the Worker `hq-lens` in the private HQ repository (its spec 103),
 not to this site. Do not create pages under `/lens/`; the site only keeps it out of search
 (`robots.txt` in `src/build.py`).
+
+## Memory wall (`src/memory_wall.py`, `src/memory_wall.json`)
+
+A page of its own: 5, 10 or 15 of the visitor's photos printed, framed and hung for one price. It is closed until the LLC exists.
+
+- `"on": false` (now): an unlisted preview address, noindex, no ad tags, a form that cannot send. The build fails if the closed page could send a request.
+- `"on": true`: the page moves to `/lp/memory-wall/` with the ad tags and the live form.
+
+Before `"on": true`: the LLC and its bank account, the accountant's answer on sales tax and the registration for it, one test order from the printer, a private upload link for client photos with deletion after 30 days, Oleg's yes to the prices. After it: one test request from the live page, then the ads go to review, then Oleg's yes to the date and the cap.

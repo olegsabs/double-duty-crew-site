@@ -1,0 +1,98 @@
+"""The memory wall: photos printed, framed and hung for one price. A page of its own with a wall the visitor arranges.
+
+"on": false in memory_wall.json keeps it at an unlisted address: noindex, no ad tags, and a form that cannot send.
+"on": true moves it to /lp/memory-wall/ with the ad tags and the live form. Launch steps: README, "Memory wall"."""
+import hashlib
+import json
+import os
+import re
+from html import escape
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+with open(os.path.join(HERE, "memory_wall.json"), encoding="utf-8") as _f:
+    W = json.load(_f)
+URL = W["live"] if W["on"] else W["preview"]
+V = hashlib.sha1(b"".join(open(os.path.join(HERE, "static", f), "rb").read() for f in ("mw.css", "mw.js"))).hexdigest()[:8]
+PHOTOS = 15
+
+
+def usd(n):
+    return f"${n:,}"
+
+
+def _pick(kind, value, inner, on):
+    return (f'<label class="mw-opt mw-{kind}"><input type="radio" name="mw-{kind}" value="{value}"{" checked" if on else ""}>'
+            f'<span>{inner}</span></label>')
+
+
+def designer():
+    p = W["prices"]
+    sets = "".join(_pick("set", s["n"], f'<b>{escape(s["name"])}</b><em>{usd(p[str(s["n"])])}</em><small>{escape(s["note"])}</small>', s["n"] == 10) for s in W["sets"])
+    styles = "".join(_pick("style", s["id"], f'<i class="mw-sw mw-sw-{s["id"]}"></i><b>{escape(s["name"])}</b><small>{escape(s["note"])}</small>', s["id"] == "oak") for s in W["styles"])
+    walls = "".join(_pick("wall", w["id"], f'<i class="mw-dot" style="background:{w["hex"]}"></i><b>{escape(w["name"])}</b>', w["id"] == "none") for w in W["walls"])
+    data = escape(json.dumps({"prices": p, "walls": {w["id"]: w["hex"] for w in W["walls"]}}))
+    return f"""<section class="mw-lab" id="wall" data-mw="{data}">
+  <div class="mw-room" role="img" aria-label="Example of a memory wall over a wooden bench">
+    <img src="/mw/room-900.webp" srcset="/mw/room-900.webp 900w, /mw/room-1600.webp 1600w" sizes="(min-width:900px) 60vw, 100vw" width="1600" height="1466" alt="" fetchpriority="high">
+    <div class="mw-paint"></div>
+    <div class="mw-frames"></div>
+    <span class="mw-tag">Example, stock photos</span>
+  </div>
+  <div class="mw-panel">
+    <fieldset><legend>How many?</legend><div class="mw-row">{sets}</div></fieldset>
+    <fieldset><legend>Which look?</legend><div class="mw-row mw-four">{styles}</div></fieldset>
+    <fieldset><legend>Wall color? <span>We paint it for {usd(p["paint"])}</span></legend><div class="mw-row mw-walls">{walls}</div></fieldset>
+    <label class="mw-try"><input type="file" accept="image/*" multiple>{{camera}}<span><b>Try it with your photos</b><small>They stay on your phone. Nothing is uploaded.</small></span></label>
+    <div class="mw-sum"><p><output class="mw-total">{usd(p["10"])}</output><small>Prints, frames, delivery and hanging. Before sales tax.</small></p><a class="btn btn-accent" href="#quote">I want this wall</a></div>
+  </div>
+</section>"""
+
+
+def page(b):
+    """b is the build module: its header, form and footer pieces are shared with the other ad pages."""
+    t, SITE, icon = b.T["en"], b.SITE, b.icon
+    html = b.head(t, W["title"], W["desc"], URL, {l: URL for l in b.LANGS})
+    html = re.sub(r'<link rel="alternate" hreflang=[^>]*>\n', "", html[:html.index('<div class="rvbar">')])
+    if not W["on"]:
+        html = html.replace(b.tracking(), "")
+    robots = "noindex" if W["on"] else "noindex, nofollow, noarchive"
+    html = html.replace("</head>", f'<meta name="robots" content="{robots}">\n<link rel="stylesheet" href="/lp.css?v={b.LP_V}">\n<link rel="stylesheet" href="/mw.css?v={V}">\n</head>', 1)
+    form = b.ads_form(t, {"service": "memory-wall", "more": "See everything we do", "details": "Your wall",
+                          "form_h": "Get your wall started", "form_p": "Your choices are already in the request. We text you back, and then you send the photos."}, "Memory wall")
+    form = form.replace(escape(t["f_photo"].replace("[PH]", SITE["phone_display"])), "You pay only after you see your wall and like it.")
+    banner = ""
+    if not W["on"]:
+        form = form.replace('id="qform"', 'id="mw-off" inert', 1).replace(f'data-api="{SITE["lead_api"]}"', 'data-api=""').replace('type="submit"', 'type="button" disabled')
+        form = form.replace("<form ", '<p class="mw-closed">Preview. This service is not on sale yet, so the form is switched off.</p><form ', 1)
+        assert 'id="qform"' not in form and 'type="submit"' not in form and SITE["lead_api"] not in form, "the closed page must not send requests"
+        banner = '<p class="mw-banner">Preview. Not on sale yet.</p>'
+    steps = "".join(f'<li><i>{i}</i><div><b>{escape(x)}</b><p>{escape(y)}</p></div></li>' for i, (x, y) in enumerate(W["steps"], 1))
+    inc = "".join(f"<li>{escape(x)}</li>" for x in W["included"])
+    call = f'href="tel:{SITE["phone_e164"]}" data-ev="call"'
+    return html + f"""{banner}<header class="top"><div class="wrap top-in">
+  <span class="logo">{b.logo()}</span>
+  <a class="btn btn-sm btn-light lp-tel" {call}>{icon("phone")}{SITE['phone_display']}</a>
+</div></header>
+<main id="main" class="lp mw">
+<section class="mw-top"><div class="wrap">
+  <h1>{escape(W['h1'])}</h1>
+  <p class="lead">{escape(W['lead'])} <b>From {usd(W['prices']['5'])}.</b></p>
+</div></section>
+{designer().replace("{camera}", icon("camera"))}
+<section class="mw-how"><div class="wrap"><h2>You send photos. We do the rest.</h2><ol>{steps}</ol></div></section>
+{b.sec("All of this is in the price", f'<ul class="ticks mw-inc">{inc}</ul>')}
+{form}
+<section class="mw-priv"><div class="wrap"><h2>{escape(W['privacy'][0])}</h2><p>{escape(W['privacy'][1])}</p></div></section>
+{b.faq_html(t, W["faq"])}
+</main>
+<footer class="foot"><div class="wrap">
+  <div class="row"><span class="logo">{b.logo()}</span><span class="place">{escape(t['footer_area'])}</span><a {call}>{SITE['phone_display']}</a><a href="mailto:{SITE['email']}" data-ev="email">{SITE['email']}</a></div>
+  <div class="row"><span>{escape(SITE['hours_en'])}</span><a class="push" href="/privacy/">{escape(t['pp'])}</a><a href="/terms/">{escape(t['terms'])}</a></div>
+  <p class="fine">{escape(t['fine'])} The room and the photos in it are stock pictures, not our job. Frame sizes on the wall are approximate.</p>
+</div></footer>
+<div class="sticky" data-sticky><a class="btn btn-accent" href="#quote" data-mw-bar>I want this wall</a><a class="btn btn-light" {call}>Call</a></div>
+<script src="/app.js?v={b.ASSET_V}" defer></script>
+<script src="/mw.js?v={V}" defer></script>
+</body>
+</html>
+"""

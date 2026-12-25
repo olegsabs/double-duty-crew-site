@@ -11,6 +11,7 @@ import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import memory_wall  # noqa: E402
 from prices import P  # noqa: E402
 
 MOVE = 7000
@@ -32,6 +33,10 @@ OK = {2500, 500, 1500, 4000, 10000, 0, 1}
 STORE = {os.path.join("services", "closets", "index.html"): {150, 340, 400, 1100, 2100, 3400},
          # The demo names the friend's gift, filled from SITE["gift"] like /gift/ itself; every other amount there is still checked.
          os.path.join("home", "index.html"): {50, 100, 249, 599}}
+
+# The memory wall is not in the menu until it goes on sale; its prices live in memory_wall.json.
+for _u in (memory_wall.W["preview"], memory_wall.W["live"]):
+    STORE[os.path.join(_u.strip("/"), "index.html")] = set(memory_wall.W["prices"].values())
 
 
 def amounts(root):
