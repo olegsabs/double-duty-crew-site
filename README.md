@@ -16,3 +16,9 @@ text: write the menu code, `$[W1]` (see `src/prices.py`). The build stops on a t
 price and checks that all pages follow, in all four languages.
 
 Rules: no "moving"/"movers" wording (trademark), never claim "licensed"/"contractor", no electrical or plumbing services, no fake reviews.
+
+## Paths served by other Workers
+
+`doubledutycrew.com/lens*` belongs to the Worker `hq-lens` in the private HQ repository (its spec 103),
+not to this site. Do not create pages under `/lens/`; the site only keeps it out of search
+(`robots.txt` in `src/build.py`).
