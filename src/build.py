@@ -1558,7 +1558,8 @@ def service_film(s, lang):
 TALL = ("playhouse", "playhouse-pool")
 
 
-def landing(t, s, c, L):
+def price_builder(t, s, c, L):
+    """The price builder of a service with a landing; the total goes into the page's request form."""
     P = TV_P
     def radio(group, label, price, checked=False, plus=True):
         tag = (f"+${price}" if price else "$0") if plus else f"${price:,}"
@@ -1566,21 +1567,6 @@ def landing(t, s, c, L):
                 f'{" checked" if checked else ""}><span>{escape(label)}</span><b>{tag}</b></label>')
     def check(label, price):
         return f'<label class="opt"><input type="checkbox" data-p="{price}" data-label="{escape(label)}"><span>{escape(label)}</span><b>+${price}</b></label>'
-    # a long film stands after the price builder, so nobody who came for a price has to pass it
-    film, after = service_film(s, t["lang"]), SERVICE_FILM.get(s["slug"], {}).get("after")
-    photos = list(zip(LANDINGS[s["slug"]]["photos"], L["caps"], strict=True))
-    # The first photo is the hero; the section below shows the others, so no picture is used twice.
-    def fig(n, cap):
-        # upright photos are cut 2:3 (480 and 860 px wide), the rest 4:3 (640 and 1200)
-        a, b, h, cls, sizes = (480, 860, 1290, ' class="tall"', "(min-width:960px) 28vw, (min-width:620px) 45vw, 92vw") if n in TALL else (640, 1200, 900, "", "(min-width:960px) 56vw, 92vw")
-        return (f'<figure{cls}><img src="/work/{n}-{a}.jpg" srcset="/work/{n}-{a}.jpg {a}w, /work/{n}-{b}.jpg {b}w" sizes="{sizes}" '
-                f'width="{b}" height="{h}" loading="lazy" decoding="async" alt="{escape(cap)}"><figcaption>{escape(cap)}</figcaption></figure>')
-    figs = "".join(fig(n, cap) for n, cap in photos[1:])
-    steps = "".join(f"<li><b>{escape(a)}</b><span>{escape(b)}</span></li>" for a, b in L["steps"])
-    do = "".join(f"<li>{escape(x)}</li>" for x in c["do"])
-    dont = "".join(f"<li>{escape(x)}</li>" for x in c.get("dont", []))
-    hero, hero_cap = photos[0]
-    x, y, pos = SHOT[s["slug"]]
     if s["slug"] == "tv-mounting":
         fields = (f"<fieldset><legend>{escape(L['size'])}</legend>{radio('size', L['size_a'], P['base'], True, False)}{radio('size', L['size_b'], P['big'], False, False)}</fieldset>"
                   f"<fieldset><legend>{escape(L['wall'])}</legend>{radio('wall', L['wall_a'], 0, True)}{radio('wall', L['wall_b'], P['hard'])}"
@@ -1599,13 +1585,32 @@ def landing(t, s, c, L):
             for k, pr in FURN_P)
         fields = f"<fieldset><legend>{escape(L['items_h'])}</legend>{rows}</fieldset>"
         start, floor = FVM, FVM
-    calc = f"""<form class="calc" data-calc data-off="{P['second_off']}" data-msg="{escape(L['msg'])}" data-total-label="{escape(L['total'])}" data-service="{escape(c['name'])}" data-min="{floor}"{f' data-volume="{escape(L["volume"])}"' if L.get("volume") else ""}>
+    return f"""<form class="calc" data-calc data-off="{P['second_off']}" data-msg="{escape(L['msg'])}" data-total-label="{escape(L['total'])}" data-service="{escape(c['name'])}" data-min="{floor}"{f' data-volume="{escape(L["volume"])}"' if L.get("volume") else ""}>
     {fields}
     {'<p class="hint" data-volume hidden></p>' if L.get("volume") else ""}
     <div class="calc-total"><span>{escape(L['total'])}</span><output data-total>${start:,}</output></div>
     <button class="btn btn-accent btn-wide" type="submit">{escape(L['send'])}{icon("right")}</button>
     <p class="hint">{escape(L['note'])}</p>
-  </form>
+  </form>"""
+
+
+def landing(t, s, c, L):
+    # a long film stands after the price builder, so nobody who came for a price has to pass it
+    film, after = service_film(s, t["lang"]), SERVICE_FILM.get(s["slug"], {}).get("after")
+    photos = list(zip(LANDINGS[s["slug"]]["photos"], L["caps"], strict=True))
+    # The first photo is the hero; the section below shows the others, so no picture is used twice.
+    def fig(n, cap):
+        # upright photos are cut 2:3 (480 and 860 px wide), the rest 4:3 (640 and 1200)
+        a, b, h, cls, sizes = (480, 860, 1290, ' class="tall"', "(min-width:960px) 28vw, (min-width:620px) 45vw, 92vw") if n in TALL else (640, 1200, 900, "", "(min-width:960px) 56vw, 92vw")
+        return (f'<figure{cls}><img src="/work/{n}-{a}.jpg" srcset="/work/{n}-{a}.jpg {a}w, /work/{n}-{b}.jpg {b}w" sizes="{sizes}" '
+                f'width="{b}" height="{h}" loading="lazy" decoding="async" alt="{escape(cap)}"><figcaption>{escape(cap)}</figcaption></figure>')
+    figs = "".join(fig(n, cap) for n, cap in photos[1:])
+    steps = "".join(f"<li><b>{escape(a)}</b><span>{escape(b)}</span></li>" for a, b in L["steps"])
+    do = "".join(f"<li>{escape(x)}</li>" for x in c["do"])
+    dont = "".join(f"<li>{escape(x)}</li>" for x in c.get("dont", []))
+    hero, hero_cap = photos[0]
+    x, y, pos = SHOT[s["slug"]]
+    calc = price_builder(t, s, c, L) + f"""
   <div class="proof">{reviews_html(t['lang'], s['slug'], slice(1))}</div>"""
     included = f'<ul class="ticks">{do}</ul>' + (f'<h2>{t["excludes"]}</h2><ul class="crosses">{dont}</ul>' if dont else "")
     return f"""<main id="main">
@@ -1633,6 +1638,101 @@ def landing(t, s, c, L):
 {tv_guides(t['lang']) if s['slug'] == 'tv-mounting' else ''}
 {form(t, service=c['name'])}
 </main>
+"""
+
+
+# Pages for Google Ads, English only: /lp/<slug>/. One service, no menu and no way out before the request; the link to the
+# whole site comes after it is sent. Out of the index and out of the sitemap, but NOT closed in robots.txt: the ads robot has to read them.
+ADS_PAGES = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "ads_pages.json"), encoding="utf-8"))
+ADS_CITIES = "Hallandale Beach · Aventura · Sunny Isles · Hollywood"
+
+
+def ads_url(slug):
+    return f"/lp/{slug}/"
+
+
+def ads_form(t, a, name):
+    """The short request form: five fields. app.js reads the service from a select, so it stays one, hidden, with a single line."""
+    def opts(names):
+        return f'<option value="" disabled hidden selected>{escape(t["f_pick"])}</option>' + "".join(f"<option>{escape(n)}</option>" for n in names)
+    key = a["service"] if a["service"] in SVC_BY_SLUG else "other"
+    cities = (f'<option value="" disabled hidden selected>{escape(t["f_pick"])}</option>'
+              + "".join(f'<optgroup label="{escape(county)}">' + "".join(f"<option>{escape(n)}</option>" for n in cs) + "</optgroup>" for county, cs in COUNTIES)
+              + f"<option>{escape(t['f_other'])}</option>")
+    body = f"""<form id="qform" data-clarity-mask="True" {form_data(t)} data-more="{escape(a['more'])}" data-more-url="/">
+      <select name="service" hidden aria-hidden="true" tabindex="-1"><option data-key="{key}" selected>{escape(name)}</option></select>
+      <label>{escape(a['details'])}<textarea name="details" rows="3" maxlength="600"></textarea></label>
+      <label class="half">{t['f_city']}<select name="city" required>{cities}</select></label>
+      <label class="half">{t['f_when']}<select name="when" required>{opts(t["f_when_opts"])}</select></label>
+      <label class="half">{t['f_name']}<input name="name" maxlength="60" autocomplete="given-name"></label>
+      <label class="half">{escape(t['f_phone'])}<input name="phone" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" required></label>
+      <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+      <label class="optin"><input type="checkbox" name="optin" value="yes"><span>{escape(t['optin'])} <a href="/privacy/">{escape(t['pp'])}</a> · <a href="/terms/">{escape(t['terms'])}</a></span></label>
+      <div class="ts" data-ts></div>
+      <button class="btn btn-accent btn-wide" type="submit">{escape(t['api_send'])}</button>
+      <p class="hint">{escape(t['api_hint'])} {escape(t["f_photo"].replace("[PH]", SITE["phone_display"]))}</p>
+    </form>"""
+    return sec(escape(a["form_h"]), body, escape(a["form_p"]), "quote", "quote")
+
+
+def ads_page(a):
+    t, path = T["en"], ads_url(a["slug"])
+    s = SVC_BY_SLUG.get(a["service"])
+    L = LANDINGS[s["slug"]]["en"] if s else None
+    name = s["en"]["name"] if s else a["service"]
+    html = head(t, a["title"], a["desc"], path, {l: path for l in LANGS})
+    html = re.sub(r'<link rel="alternate" hreflang=[^>]*>\n', "", html[:html.index('<div class="rvbar">')])
+    html = html.replace("</head>", '<meta name="robots" content="noindex">\n</head>', 1)
+    call = f'href="tel:{SITE["phone_e164"]}" data-ev="call"'
+    reviews = REVIEW_PICKS[s["slug"] if s else "small-repairs"]
+    quote_one = next(q for q, n, _ in REVIEWS if n == reviews[0])
+    points = "".join(f"<li>{escape(x)}</li>" for x in a["points"])
+    alt = a.get("photo_alt") or L["caps"][0]
+    if s:
+        middle = sec(escape(L["calc_h"]), price_builder(t, s, s["en"], L), escape(L["calc_p"]), sid="calc")
+        steps, promise, dont, faq = L["steps"], (L["g_h"], L["g_p"]), s["en"].get("dont", []), s["en"]["faq"]
+    else:
+        rows = "".join(f"<li><span>{escape(x)}</span><b>{escape(v)}</b></li>" for x, v in a["prices"])
+        middle = sec(escape(a["prices_h"]), f'<div class="rate"><ul>{rows}</ul></div>', escape(a["prices_p"]))
+        steps, promise, dont, faq = t["how"], (t["guarantee_h"], t["guarantee_p"]), a["dont"], a["faq"]
+    how = "".join(f"<li><b>{escape(x)}</b><span>{escape(y)}</span></li>" for x, y in steps)
+    no = sec(escape(t["excludes"]), '<ul class="crosses">' + "".join(f"<li>{escape(x)}</li>" for x in dont) + "</ul>") if dont else ""
+    # webp copies exist only for the photos that open a service page
+    webp = os.path.exists(os.path.join(_STATIC, "work", f'{a["photo"]}-640.webp'))
+    source = (f'<source type="image/webp" srcset="/work/{a["photo"]}-640.webp 640w, /work/{a["photo"]}-1200.webp 1200w" sizes="(min-width:900px) 46vw, 92vw">' if webp else "")
+    return html + f"""<header class="top"><div class="wrap top-in">
+  <span class="logo">{logo()}</span>
+  <a class="btn btn-sm btn-light lp-tel" {call}>{icon("phone")}{SITE['phone_display']}</a>
+</div></header>
+<main id="main" class="lp">
+<section class="hero land"><div class="wrap land-grid">
+  <div>
+    <p class="lp-where">{escape(ADS_CITIES)}</p>
+    <h1>{escape(a['h1'])}</h1>
+    <p class="lead">{escape(a['lead'])}</p>
+    <ul class="ticks">{points}</ul>
+    <div class="cta"><a class="btn btn-accent" href="#quote">Get my price{icon("right")}</a><a class="btn btn-light" {call}>{icon("phone")}Call us</a></div>
+    <figure class="lp-rv"><blockquote>“{escape(quote_one)}”</blockquote><figcaption>{escape(reviews[0])} · Thumbtack</figcaption></figure>
+  </div>
+  <figure class="shot"><picture>{source}<img src="/work/{a['photo']}-640.jpg" srcset="/work/{a['photo']}-640.jpg 640w, /work/{a['photo']}-1200.jpg 1200w" sizes="(min-width:900px) 46vw, 92vw" width="1200" height="900" alt="{escape(alt)}"></picture></figure>
+</div></section>
+{middle}
+{ads_form(t, a, name)}
+{sec(escape(t['how_h']), f'<ol class="how">{how}</ol>')}
+<section class="sec alt guarantee"><div class="wrap g-in">{MARK}<div><h2>{escape(promise[0])}</h2><p>{escape(promise[1])}</p></div></div></section>
+{reviews_sec("en", s["slug"] if s else "small-repairs", slice(1, None))}
+{no}
+{faq_html(t, faq)}
+</main>
+<footer class="foot"><div class="wrap">
+  <div class="row"><span class="logo">{logo()}</span><span class="place">{escape(t['footer_area'])}</span><a {call}>{SITE['phone_display']}</a><a href="mailto:{SITE['email']}" data-ev="email">{SITE['email']}</a></div>
+  <div class="row"><span>{escape(SITE['hours_en'])}</span><a class="push" href="/privacy/">{escape(t['pp'])}</a><a href="/terms/">{escape(t['terms'])}</a></div>
+  <p class="fine">{escape(t['fine'])}</p>
+</div></footer>
+<div class="sticky" data-sticky><a class="btn btn-accent" href="#quote">Get my price</a><a class="btn btn-light" {call}>Call</a></div>
+<script src="/app.js?v={ASSET_V}" defer></script>
+</body>
+</html>
 """
 
 
@@ -2314,6 +2414,8 @@ def main(out):
         write(out, T[lang]["home"], home); urls.append(T[lang]["home"])
         for s in SERVICES:
             write(out, svc_url(lang, s["slug"]), service_page(lang, s)); urls.append(svc_url(lang, s["slug"]))
+    for a in ADS_PAGES.values():  # ads only: not in urls, so not in the sitemap
+        write(out, ads_url(a["slug"]), ads_page(a))
     for a in AREAS:
         for lang in LANGS:
             write(out, area_url(lang, a["slug"]), area_page(lang, a)); urls.append(area_url(lang, a["slug"]))

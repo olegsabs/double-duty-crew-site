@@ -342,3 +342,20 @@ p{text-wrap:pretty}
 /* The pinned film stage wears its track's own colour: Safari takes the tint of its bars from what is pinned at the
    window's edge, and an unpainted stage left the clock's bar light over the black film. */
 .v2-film-stage{background-color:inherit}
+
+/* pages for ads (/lp/): price, request and call on the first phone screen */
+.lp-tel .ic{width:17px;height:17px}
+.lp-where{margin-bottom:12px;font-size:13px;font-weight:550;line-height:1.4;color:var(--teal)}
+.lp .hero h1{font-size:clamp(35px,4.4vw,62px)}
+.lp .hero .lead{margin-top:12px}
+.lp .hero .ticks{margin-top:14px}
+.lp .hero .ticks li{padding-block:9px;font-size:16px}
+.lp .hero .ticks li::before{top:10px}
+.lp .hero .cta{margin-top:20px}
+.lp .cta .btn .ic{width:18px;height:18px}
+.lp-rv{margin-top:22px;max-width:52ch;font-size:15px;line-height:1.5}
+.lp-rv figcaption{margin-top:6px;font-size:13px;color:var(--muted)}
+.lp .hero .ticks+.cta .btn{flex:1 1 0;padding-inline:14px;white-space:nowrap}
+@media(min-width:560px){.lp .hero .ticks+.cta .btn{flex:none;padding-inline:24px}}
+.lp .rate ul{margin-top:0}
+.lp .rate li:first-child{border-top:0}

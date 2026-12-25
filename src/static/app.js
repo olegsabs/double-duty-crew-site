@@ -142,6 +142,12 @@
     p.appendChild(tel);
     p.appendChild(document.createTextNode('.'));
     box.appendChild(p);
+    if (d.more) {  // ad pages: the way to the whole site opens after the request
+      var row = el('div', 'sent-row'), more = el('a', 'btn btn-line', d.more);
+      more.href = d.moreUrl;
+      row.appendChild(more);
+      box.appendChild(row);
+    }
     f.parentNode.insertBefore(box, f.nextSibling);
     draftClear();
     f.reset();
