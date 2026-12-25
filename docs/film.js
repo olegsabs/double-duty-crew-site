@@ -664,7 +664,7 @@ function mount(track, { onset, onframe, onrest } = {}) {
   function glide() {
     if (!store) return;
     const mid = (c) => (Math.max(c.from, store.t[0]) * .55 + Math.min(c.to, store.t[store.n - 1]) * .45);
-    const next = cards.find((c) => c.to > c.from && mid(c) > film + 4);
+    const next = cards.find((c) => c.to > c.from && c.from > film);      // new words with every tap, never the same card twice
     if (!next) return;
     const y0 = document.scrollingElement.scrollTop, y1 = placeOf(mid(next)), ms = clamp(700 + 1300 * Math.abs(y1 - y0) / innerHeight, 900, 3200);
     const turn = ++gliding, t0 = performance.now();
