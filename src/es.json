@@ -105,7 +105,7 @@
   "faq": [
    [
     "¿Cuánto cuesta un handyman en Hallandale Beach?",
-    "Cada tarea tiene precio fijo y la visita mínima es de $[MIN]. El montaje de un TV de hasta 65 pulgadas cuesta $[W1], una base de cama hasta queen $[A1] y el primer arreglo pequeño $[R1]. Tres o más tareas distintas en una visita: 10% de descuento, hasta $[CAP]."
+    "Cada tarea tiene precio fijo y la visita mínima es de $[MIN]. El montaje de un TV de hasta 65 pulgadas cuesta $[W1], una base de cama hasta queen desde $[A1] y el primer arreglo pequeño $[R1]. Tres o más tareas distintas en una visita: 10% de descuento, hasta $[CAP]."
    ],
    [
     "¿Hablan español?",
@@ -163,7 +163,7 @@
   "furniture-assembly": {
    "name": "Armado de muebles",
    "short": "IKEA, Wayfair, Amazon: camas, clósets, escritorios, cunas, muebles de patio.",
-   "answer": "El armado de muebles en {CITY} y alrededores tiene precio fijo por pieza: base de cama hasta queen $[A1] (king $[A1k]), cómoda desde $[A3], escritorio, mesa o mueble de TV $[A5], mesa de noche $[A3n], clóset IKEA PAX $[A4] por sección. Tres o cuatro piezas en una visita: 5% de descuento en el armado; cinco o más: 10%. La visita mínima con muebles es de $[MINF] y le damos el total antes de ir.",
+   "answer": "El armado de muebles en {CITY} y alrededores se cotiza según el modelo: base de cama hasta queen desde $[A1] (king desde $[A1k]), cómoda desde $[A3], escritorio, mesa o mueble de TV desde $[A5], mesa de noche desde $[A3n], clóset IKEA PAX desde $[A4] por sección. Tres o cuatro piezas en una visita: 5% de descuento en el armado; cinco o más: 10%. La visita mínima con muebles es de $[MINF] y confirmamos el total antes de ir, con una foto de la etiqueta de la caja.",
    "do": [
     "Muebles para armar de IKEA, Wayfair, Amazon, West Elm y similares",
     "Camas, clósets, cómodas, escritorios, libreros, cunas",
@@ -323,7 +323,7 @@
   "closets": {
    "name": "Clósets y roperos: instalación",
    "short": "elfa, BOAXEL, ClosetMaid o PAX: usted compra el sistema y nosotros dos lo instalamos nivelado y bien fijado.",
-   "answer": "Usted compra el sistema y nosotros lo instalamos. Un sistema colgado en la pared, como elfa, IKEA BOAXEL o ClosetMaid, cuesta desde $[W9], según su plano y sus fotos. IKEA PAX y roperos grandes similares: $[A4] por sección. Usted sabe el total antes de que lleguemos.",
+   "answer": "Usted compra el sistema y nosotros lo instalamos. Un sistema colgado en la pared, como elfa, IKEA BOAXEL o ClosetMaid, cuesta desde $[W9], según su plano y sus fotos. IKEA PAX y roperos grandes similares: desde $[A4] por sección. Usted sabe el total antes de que lleguemos.",
    "do": [
     "Antes del precio comparamos el plano de la tienda con las fotos y medidas del cuarto",
     "Contamos las piezas con la lista del pedido antes de taladrar",
