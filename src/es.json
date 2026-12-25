@@ -263,16 +263,18 @@
   "home-setup": {
    "name": "Apertura, cierre de temporada y preparación para tormentas",
    "short": "Su unidad lista antes de que aterrice, bien cerrada cuando se va y preparada para tormentas. Reporte con fotos cada vez.",
-   "answer": "Abrir o cerrar su unidad empieza en $[H3] por 1.5 horas de los dos: armado, colgar cosas, cambio del filtro del aire acondicionado y de las baterías de los detectores de humo, y un reporte con fotos para usted o su administrador.",
+   "answer": "Abrir o cerrar su unidad empieza en $[H3] por 1.5 horas de los dos: armado, colgar cosas, cambio del filtro del aire acondicionado y de las baterías de los detectores de humo, y un reporte con fotos para usted o su administrador. Ponemos o quitamos sus paneles contra tormentas en los rieles existentes desde $[H2], según foto.",
    "do": [
     "Desempacar y armar muebles",
     "Colgar TVs, cuadros, espejos y cortinas",
     "Cambiar el filtro del aire acondicionado y las baterías de los detectores de humo",
     "Recorrido con fotos de todo lo que necesite un profesional con licencia",
     "Lista de cierre al irse: agua cerrada, aire configurado, nevera y balcón listos",
-    "Antes de una tormenta: muebles del balcón adentro, ventanas y puertas revisadas"
+    "Antes de una tormenta: muebles del balcón adentro, ventanas y puertas revisadas",
+    "Sus propios paneles contra tormentas: ponerlos o quitarlos en los rieles que ya tiene"
    ],
    "dont": [
+    "Paneles, contraventanas o rieles nuevos",
     "Reparación de aire acondicionado, plomería o electricidad: lo anotamos y le sugerimos llamar a un profesional con licencia"
    ],
    "faq": [
