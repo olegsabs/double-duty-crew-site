@@ -75,7 +75,6 @@ h4{margin:0;font:500 21px/1.2 var(--serif);letter-spacing:-.03em}
 .cover .b{flex:1;display:flex;flex-direction:column;justify-content:center;padding-top:24px}.cover h3{font-size:42px}.cover .sub{color:#d9ded6}
 .own{position:relative;display:flex;align-items:center;min-height:44px;margin-top:14px;font-weight:600;text-decoration:underline;text-underline-offset:4px;cursor:pointer}.own input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
 .own:focus-within{outline:3px solid #b88738;outline-offset:3px}
-.paid{min-height:var(--full);display:grid;place-content:center;justify-items:center;text-align:center;padding:24px}.paid svg{width:96px;height:96px;margin-bottom:18px}.paid path{stroke-dasharray:60;animation:tick .6s .15s both}@keyframes tick{from{stroke-dashoffset:60}}
 /* narrator strip */
 #strip{position:fixed;inset:auto 0 0;z-index:9;min-height:var(--strip);background:var(--ink);color:#fffcf7;padding:10px 16px max(10px,env(safe-area-inset-bottom));display:grid;align-content:center;gap:8px}
 #strip p{font-size:14px;line-height:1.35;min-height:38px;display:flex;align-items:center}
@@ -90,7 +89,6 @@ h4{margin:0;font:500 21px/1.2 var(--serif);letter-spacing:-.03em}
 <aside id="strip" aria-label="Demo"><p id="line" aria-live="polite"></p><div><button id="lang"></button><button id="bk"></button><span id="n"></span><button class="nx" id="nx"></button></div></aside>
 <script>
 {
-const HOME='home/';
 const $=s=>document.querySelector(s),I={wall:'/lp/wall-800.webp',screen:'/lp/screen-640.webp',back:'/lp/oldtv-640.webp',under:'/lp/cord-640.webp'};
 const store={get(){try{return localStorage.getItem('ddc-demo-lang')}catch(e){return null}},set(v){try{localStorage.setItem('ddc-demo-lang',v)}catch(e){}}};
 let L=store.get()||((navigator.language||'').startsWith('ru')?'ru':'en');if(L!=='ru')L='en';
@@ -98,7 +96,7 @@ const logo='<svg viewBox="0 0 40 36" aria-hidden="true"><path fill="#c8553d" d="
 const bar=t=>`<div class="bar">${logo}Double Duty<span>${t||''}</span></div>`;
 const wall=(c='')=>`<div class="pic"><img src="${I.wall}" alt="Living room wall"><div class="tv ${c}"><img src="${I.screen}" alt="TV on the wall"></div></div>`;
 const trk=n=>`<div class="trk">${['Request','Time','Photos','Booked'].map((x,i)=>`<span class="${i<n?'on':''}"><i></i>${x}</span>`).join('')}</div>`;
-const S={ph:0,slot:-1,ex:[0,0],yes:0,ok:0,chk:0,open:0,skip:0,human:0,bld:0,off:0,paid:0};
+const S={ph:0,slot:-1,ex:[0,0],yes:0,ok:0,chk:0,open:0,skip:0,human:0,bld:0,off:0};
 const PR={tv:199,wall:50,arm:40,cord:59,sound:59,old:49,pic:49},BASE=PR.tv+PR.wall+PR.arm+PR.cord,EX=[['Mount the soundbar',PR.sound],['Take down the old TV',PR.old]];
 const SL=['Tue, Jan 5 · 10 to 12','Tue, Jan 5 · 1 to 3 PM','Wed, Jan 6 · 9 to 11'],ETA=['10:20','1:20','9:20'],EVE=['Mon, Jan 4','Mon, Jan 4','Tue, Jan 5'];
 const slot=()=>S.slot<0?1:S.slot,when=()=>SL[slot()],hours=()=>when().split(' · ')[1],day=()=>when().replace(' · ',', ').replace(/, Jan \d/,'');
@@ -107,7 +105,7 @@ const more=()=>S.ex[0]?['Hang one picture',PR.pic,'picture']:['Mount the soundba
 const total=()=>before()+(S.ok==1?more()[1]:0);
 const extras=()=>[S.ex[0]&&'soundbar',S.ex[1]&&'oldtv',S.ok==1&&more()[2]].filter(Boolean);
 const points=()=>3+Math.min(3,1+extras().length); // visit 3, +1 per task after the first, up to +3; the cord cover is the second task
-const next=()=>`${HOME}?v=1&p=${points()}&x=${extras().join(',')}`;
+const next=()=>`home/?v=1&p=${points()}&x=${extras().join(',')}`;
 const slots=()=>`<div class="slots">${SL.map((x,i)=>`<button class="opt" data-slot="${i}" aria-pressed="${S.slot==i}">${x}</button>`).join('')}</div>`;
 const subj=()=>S.slot<0?`Your TV, $${BASE} so far. One step left.`:`Your TV, $${BASE}, ${day()} on hold`;
 const SH=[['The wall','From across the room',I.wall,'<path d="M4 4h92v72H4zM4 60h92M30 60v16M70 60v16"/>'],['The TV','And the label on its back',I.back,'<path d="M4 12h92v56H4zM36 30h28v20H36zM42 36h16M42 43h10"/>'],['The outlet','And what stands under it',I.under,'<path d="M4 4h92v72H4zM40 26h20v28H40zM46 34v5M54 34v5M46 46h8"/>']];
@@ -133,33 +131,32 @@ const A=[
  v:()=>bar('Today')+`<div class="b"><p class="sub">We're on our way. At your door around</p><p class="eta">${ETA[slot()]}</p><h4>Oleg and Volodya</h4><div class="box"><h4>Before we ring</h4><div class="row"><span>Clear the space under the TV</span></div><div class="row" style="border:0"><span>Keep the remote close, we test it with you</span></div></div><button class="btn c" data-to="extra">They're here</button></div>`},
 {id:'extra',en:'Dana asked for one more thing. The price and the new total come first, the drill comes second.',ru:'Dana попросила ещё одно дело. Сначала цена и новый итог, потом дрель.',
  v:()=>{const n=more();return bar('Your visit')+`<div class="b"><h3>${S.ok==1?'Added. Thank you.':S.ok==2?'No problem.':'One more thing?'}</h3><p class="sub">${S.ok==1?'You approved it. We are on it.':S.ok==2?'It is on your list for next time.':'You asked for it. Nothing starts until you say yes.'}</p><div class="box"><h4>${n[0]}</h4><div class="row"><span>Price</span><b>$${n[1]}</b></div><div class="row"><span>Time</span><b>about 20 min</b></div><div class="row sum"><span>${S.ok==2?'Total':'New total'}</span><b>$${before()+(S.ok==2?0:n[1])}</b></div></div>${S.ok?'<button class="btn c" data-to="done">Work finished</button>':'<button class="btn c" data-ok="1">Yes, add it</button><button class="btn" data-ok="2">Not today</button>'}</div>`}},
-{id:'done',enPaid:'Two hours later, a separate text asks for an honest review. No points for it, ever.',ruPaid:'Через два часа отдельным сообщением попросят честный отзыв. Баллов за него нет.',en:'First she checks the work with her own hands, then she pays. Tap all three.',ru:'Сначала проверяет руками, потом платит. Нажми все три пункта.',
- v:()=>S.paid?`<div class="paid"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#2f6f6a"/><path d="M14 25l7 7 13-15" stroke="#fffcf7" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Paid. Thank you, Dana.</h3><p class="sub">$${total()} for ${2+extras().length} things off your list.</p>${HOME?'<button class="btn c" data-home>See what you earned</button>':'<button class="btn" data-to="start">Start over</button>'}</div>`:wall()+`<div class="b"><h3 style="margin-top:20px">Check it with your hands.</h3><div class="slots">${['It is level','No cords in sight','The room is clean'].map((x,i)=>`<button class="opt" data-chk="${i}" aria-pressed="${!!(S.chk>>i&1)}"><span>${x}</span><b>${S.chk>>i&1?'Yes':''}</b></button>`).join('')}</div><div class="row sum"><span>Total</span><b>$${total()}</b></div><button class="btn c" data-pay ${S.chk==7?'':'disabled'}>Pay $${total()}</button>${S.off?'<p class="sub" style="margin-top:12px">Show us what. We fix it now, before you pay.</p>':'<button class="btn" data-off>Something is off</button>'}</div>`}
+{id:'done',en:'First she checks the work with her own hands, then she pays. Tap all three.',ru:'Сначала проверяет руками, потом платит. Нажми все три пункта.',
+ v:()=>wall()+`<div class="b"><h3 style="margin-top:20px">Check it with your hands.</h3><div class="slots">${['It is level','No cords in sight','The room is clean'].map((x,i)=>`<button class="opt" data-chk="${i}" aria-pressed="${!!(S.chk>>i&1)}"><span>${x}</span><b>${S.chk>>i&1?'Yes':''}</b></button>`).join('')}</div><div class="row sum"><span>Total</span><b>$${total()}</b></div><button class="btn c" data-pay ${S.chk==7?'':'disabled'}>Pay $${total()}</button>${S.off?'<p class="sub" style="margin-top:12px">Show us what. We fix it now, before you pay.</p>':'<button class="btn" data-off>Something is off</button>'}</div>`}
 ];
 const T={en:{back:'Back',next:'Next',lang:'Русский'},ru:{back:'Назад',next:'Дальше',lang:'English'}};
 let k=0;
 const at=id=>A.findIndex(x=>x.id==id);
-function strip(){const x=A[k],t=T[L],l=$('#line'),s=S.paid&&x[L+'Paid']||S.skip&&x[L+'Skip']||x[L];if(l.textContent!==s)l.textContent=s;l.lang=L;
+function strip(){const x=A[k],t=T[L],l=$('#line'),s=S.skip&&x[L+'Skip']||x[L];if(l.textContent!==s)l.textContent=s;l.lang=L;
  $('#lang').textContent=t.lang;$('#lang').lang=L=='en'?'ru':'en';$('#bk').textContent=t.back;$('#bk').hidden=!k;$('#nx').textContent=t.next;
- $('#nx').hidden=x.id=='done'&&S.paid&&!HOME;$('#n').textContent=k?`${k} / ${A.length-1}`:''}
+ $('#n').textContent=k?`${k} / ${A.length-1}`:''}
 function draw(fresh){const s=$('#scr'),f=fresh?null:focusKey();s.classList.toggle('new',!!fresh);s.innerHTML=A[k].v();
  if(fresh){scrollTo(0,0);s.focus({preventScroll:true})}
  else{s.querySelectorAll('.tv.drop').forEach(t=>t.classList.remove('drop'));f&&s.querySelector(f)?.focus({preventScroll:true})}
  strip()}
 function focusKey(){const d=document.activeElement?.dataset;if(!d)return null;for(const n of['slot','ex','chk','ph'])if(d[n]!=null)return `[data-${n}="${d[n]}"]`;return null}
 function go(i){k=i;if(A[k].id=='mail')S.open=0;if(at('booked')<=k&&S.slot<0)S.slot=1;history.replaceState(null,'',k?'#'+A[k].id:location.pathname);draw(1)}
-function reset(){Object.assign(S,{ph:0,slot:-1,ex:[0,0],yes:0,ok:0,chk:0,open:0,skip:0,human:0,bld:0,off:0,paid:0})}
+function reset(){Object.assign(S,{ph:0,slot:-1,ex:[0,0],yes:0,ok:0,chk:0,open:0,skip:0,human:0,bld:0,off:0})}
 $('#scr').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
- if('home' in d){location.href=next();return}
  if('skip' in d)S.skip=1;if('jes' in d&&S.slot<0)S.slot=1;
  if(d.to){if(d.to=='start')reset();if(d.to=='price'&&S.ph==7)S.skip=0;go(at(d.to));return}
  if(d.ph)S.ph|=1<<d.ph;else if(d.slot)S.slot=+d.slot;else if(d.ex){S.ex[d.ex]^=1;S.ok=0}else if(d.ok)S.ok=+d.ok;else if(d.chk)S.chk^=1<<d.chk;
- else if('pay' in d){S.paid=1;draw(1);return}
+ else if('pay' in d){location.href=next();return}
  else if('yes' in d)S.yes=1;else if('human' in d)S.human=1;else if(d.bld)S.bld=+d.bld;else if('open' in d){S.open=1;draw(1);return}else if('off' in d)S.off=1;else return;draw(0)});
 $('#scr').addEventListener('change',e=>{const f=e.target.id=='own'&&e.target.files[0];if(!f)return;const u=URL.createObjectURL(f),p=new Image;
  p.onload=()=>{I.wall=u;S.ph|=1;draw(0)};p.onerror=()=>URL.revokeObjectURL(u);p.src=u});
-$('#nx').onclick=()=>{const id=A[k].id;if(id=='mail'&&!S.open){S.open=1;draw(1)}else if(id=='done'){if(S.paid)location.href=next();else{S.chk=7;S.paid=1;draw(1)}}else go(k+1)};
-$('#bk').onclick=()=>{if(S.paid){S.paid=0;draw(1)}else go(k-1)};
+$('#nx').onclick=()=>{const id=A[k].id;if(id=='mail'&&!S.open){S.open=1;draw(1)}else if(id=='done')location.href=next();else go(k+1)};
+$('#bk').onclick=()=>go(k-1);
 $('#lang').onclick=()=>{L=L=='en'?'ru':'en';store.set(L);strip()};
 const h=at(location.hash.slice(1));if(h>0)go(h);else draw(1);
 }

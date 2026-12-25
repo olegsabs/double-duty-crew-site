@@ -2595,7 +2595,6 @@ def demo_pages():
         if os.path.exists(path):
             with open(path, encoding="utf-8") as f:
                 pages[rel] = fill(f.read()) if name == "index.html" else gift_page("demo/" + name)  # home.html names no menu price, only the friend's gift
-    pages[DEMO] = pages[DEMO].replace("__HOME__", "home/" if DEMO + "home/" in pages else "")
     return pages
 
 
