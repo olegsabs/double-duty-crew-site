@@ -110,7 +110,7 @@ ANSWERS = [
         "services": ["furniture-assembly"],
         "en": {
             "q": "How long does it take to assemble an IKEA PAX wardrobe or an IKEA bed?",
-            "a": "For an experienced assembler, an IKEA bed frame usually takes 1 to 2 hours and a PAX wardrobe frame with doors takes 2 to 4 hours, more with many drawers and interior fittings. Double Duty Crew charges a flat price per piece: bed frame up to queen $[A1] (king $[A1k]), PAX $[A4] per section, visit minimum with furniture $[MINF], and anchors tall pieces to the wall for $[S1] each.",
+            "a": "For an experienced assembler, an IKEA bed frame usually takes 1 to 2 hours and a PAX wardrobe frame with doors takes 2 to 4 hours, more with many drawers and interior fittings. Double Duty Crew prices assembly by the model: bed frame up to queen from $[A1] (king from $[A1k]), PAX from $[A4] per section, visit minimum with furniture $[MINF], and anchors tall pieces to the wall for $[S1] each.",
             "steps": ["Send the IKEA order list or a photo of the boxes; we send the total before coming.",
                       "Tall wardrobes are assembled lying down and raised by two people, so a two-person crew is faster for PAX.",
                       "Tall furniture is anchored to the wall against tip-over; in concrete we use concrete anchors.",
@@ -119,7 +119,7 @@ ANSWERS = [
         },
         "ru": {
             "q": "Сколько времени занимает сборка шкафа IKEA PAX или кровати IKEA?",
-            "a": "У опытного сборщика кровать IKEA обычно занимает 1–2 часа, каркас шкафа PAX с дверями — 2–4 часа, дольше с ящиками и наполнением. Double Duty Crew берёт фиксированную цену за предмет: каркас кровати до queen $[A1] (king $[A1k]), PAX $[A4] за секцию, минимальный выезд с мебелью $[MINF], и крепит высокую мебель к стене за $[S1] за предмет.",
+            "a": "У опытного сборщика кровать IKEA обычно занимает 1–2 часа, каркас шкафа PAX с дверями — 2–4 часа, дольше с ящиками и наполнением. Double Duty Crew считает сборку по модели: каркас кровати до queen от $[A1] (king от $[A1k]), PAX от $[A4] за секцию, минимальный выезд с мебелью $[MINF], и крепит высокую мебель к стене за $[S1] за предмет.",
             "steps": ["Пришлите список заказа IKEA или фото коробок — назовём сумму до приезда.",
                       "Высокий шкаф собирают лёжа и поднимают вдвоём, поэтому PAX быстрее делает бригада из двух.",
                       "Высокую мебель крепим к стене от опрокидывания; в бетон — анкерами по бетону.",
@@ -128,7 +128,7 @@ ANSWERS = [
         },
         "uk": {
             "q": "Скільки часу займає збирання шафи IKEA PAX або ліжка IKEA?",
-            "a": "У досвідченого збирача ліжко IKEA зазвичай займає 1–2 години, каркас шафи PAX з дверима — 2–4 години, довше з шухлядами і наповненням. Double Duty Crew бере фіксовану ціну за предмет: каркас ліжка до queen $[A1] (king $[A1k]), PAX $[A4] за секцію, мінімальний виїзд із меблями $[MINF], і кріпить високі меблі до стіни за $[S1] за предмет.",
+            "a": "У досвідченого збирача ліжко IKEA зазвичай займає 1–2 години, каркас шафи PAX з дверима — 2–4 години, довше з шухлядами і наповненням. Double Duty Crew рахує збирання за моделлю: каркас ліжка до queen від $[A1] (king від $[A1k]), PAX від $[A4] за секцію, мінімальний виїзд із меблями $[MINF], і кріпить високі меблі до стіни за $[S1] за предмет.",
             "steps": ["Надішліть список замовлення IKEA або фото коробок — назвемо суму до приїзду.",
                       "Високу шафу збирають лежачи і піднімають удвох, тому PAX швидше робить бригада з двох.",
                       "Високі меблі кріпимо до стіни від перекидання; у бетон — анкерами по бетону.",
@@ -336,16 +336,16 @@ CS_T = {
     },
     "furniture-assembly": {
         "en": {"h1": "Furniture assembly in {c}", "title": "Furniture assembly in {c}, FL — IKEA, Wayfair, flat prices | Double Duty Crew",
-               "lead": "Furniture assembly in {c} has a flat price per piece: bed frame up to queen $[A1] (king $[A1k]), dresser from $[A3], desk $[A5], IKEA PAX $[A4] per section, visit minimum with furniture $[MINF]. We assemble IKEA, Wayfair, Amazon, beds, wardrobes, cribs and patio sets. We are based in Hallandale Beach, {d}.",
-               "q1": "How much is furniture assembly in {c}?", "a1": "Flat price per piece: bed frame up to queen $[A1] (king $[A1k]), dresser from $[A3], desk or table $[A5], nightstand $[A3n], PAX $[A4] per section. Three or four pieces in one visit: 5% off the assembly; five or more: 10% off. The visit minimum with furniture is $[MINF].",
+               "lead": "Furniture assembly in {c} is priced by the model: bed frame up to queen from $[A1] (king from $[A1k]), dresser from $[A3], desk from $[A5], IKEA PAX from $[A4] per section, visit minimum with furniture $[MINF]. We assemble IKEA, Wayfair, Amazon, beds, wardrobes, cribs and patio sets. We are based in Hallandale Beach, {d}.",
+               "q1": "How much is furniture assembly in {c}?", "a1": "It depends on the model: bed frame up to queen from $[A1] (king from $[A1k]), dresser from $[A3], desk or table from $[A5], nightstand from $[A3n], PAX from $[A4] per section. Three or four pieces in one visit: 5% off the assembly; five or more: 10% off. The visit minimum with furniture is $[MINF]. A photo of the box label gets you the firm price before we come.",
                "q2": "Do you take the boxes away?", "a2": "Yes. Packaging is broken down and taken to your building's trash room or curb."},
         "ru": {"h1": "Сборка мебели в {c}", "title": "Сборка мебели в {c}, FL — IKEA, Wayfair, цена за предмет | Double Duty Crew",
-               "lead": "Сборка мебели в {c} — фиксированная цена за предмет: каркас кровати до queen $[A1] (king $[A1k]), комод от $[A3], стол $[A5], IKEA PAX $[A4] за секцию, минимальный выезд с мебелью $[MINF]. Собираем IKEA, Wayfair, Amazon, кровати, шкафы, кроватки, мебель для балкона. Наша база в Hallandale Beach, {d}.",
-               "q1": "Сколько стоит сборка мебели в {c}?", "a1": "Фиксированная цена за предмет: каркас кровати до queen $[A1] (king $[A1k]), комод от $[A3], стол $[A5], тумбочка $[A3n], PAX $[A4] за секцию. Три-четыре предмета за один выезд: скидка 5% на сборку, от пяти предметов 10%. Минимальный выезд с мебелью $[MINF].",
+               "lead": "Сборка мебели в {c} считается по модели: каркас кровати до queen от $[A1] (king от $[A1k]), комод от $[A3], стол от $[A5], IKEA PAX от $[A4] за секцию, минимальный выезд с мебелью $[MINF]. Собираем IKEA, Wayfair, Amazon, кровати, шкафы, кроватки, мебель для балкона. Наша база в Hallandale Beach, {d}.",
+               "q1": "Сколько стоит сборка мебели в {c}?", "a1": "Зависит от модели: каркас кровати до queen от $[A1] (king от $[A1k]), комод от $[A3], стол от $[A5], тумбочка от $[A3n], PAX от $[A4] за секцию. Три-четыре предмета за один выезд: скидка 5% на сборку, от пяти предметов 10%. Минимальный выезд с мебелью $[MINF]. Точную цену называем до приезда по фото этикетки на коробке.",
                "q2": "Коробки заберёте?", "a2": "Да. Упаковку разбираем и относим в мусорную комнату здания или к обочине."},
         "uk": {"h1": "Збирання меблів у {c}", "title": "Збирання меблів у {c}, FL — IKEA, Wayfair, ціна за предмет | Double Duty Crew",
-               "lead": "Збирання меблів у {c} — фіксована ціна за предмет: каркас ліжка до queen $[A1] (king $[A1k]), комод від $[A3], стіл $[A5], IKEA PAX $[A4] за секцію, мінімальний виїзд із меблями $[MINF]. Збираємо IKEA, Wayfair, Amazon, ліжка, шафи, ліжечка, меблі для балкона. Наша база в Hallandale Beach, {d}.",
-               "q1": "Скільки коштує збирання меблів у {c}?", "a1": "Фіксована ціна за предмет: каркас ліжка до queen $[A1] (king $[A1k]), комод від $[A3], стіл $[A5], тумбочка $[A3n], PAX $[A4] за секцію. Три-чотири предмети за один виїзд: знижка 5% на збирання, від п’яти предметів 10%. Мінімальний виїзд із меблями $[MINF].",
+               "lead": "Збирання меблів у {c} рахується за моделлю: каркас ліжка до queen від $[A1] (king від $[A1k]), комод від $[A3], стіл від $[A5], IKEA PAX від $[A4] за секцію, мінімальний виїзд із меблями $[MINF]. Збираємо IKEA, Wayfair, Amazon, ліжка, шафи, ліжечка, меблі для балкона. Наша база в Hallandale Beach, {d}.",
+               "q1": "Скільки коштує збирання меблів у {c}?", "a1": "Залежить від моделі: каркас ліжка до queen від $[A1] (king від $[A1k]), комод від $[A3], стіл від $[A5], тумбочка від $[A3n], PAX від $[A4] за секцію. Три-чотири предмети за один виїзд: знижка 5% на збирання, від п’яти предметів 10%. Мінімальний виїзд із меблями $[MINF]. Точну ціну називаємо до приїзду за фото етикетки на коробці.",
                "q2": "Коробки заберете?", "a2": "Так. Пакування розбираємо і відносимо до сміттєвої кімнати будівлі або до узбіччя."},
     },
 }
@@ -387,7 +387,7 @@ _ES = {
         "note": "Double Duty Crew solo instala canaletas sobre la pared y no hace trabajo eléctrico."},
     "ikea-pax-assembly-time": {
         "q": "¿Cuánto tiempo toma armar un clóset IKEA PAX o una cama IKEA?",
-        "a": "Para un armador con experiencia, una cama IKEA suele tomar de 1 a 2 horas y la estructura de un clóset PAX con puertas de 2 a 4 horas, más si lleva muchos cajones y accesorios interiores. Double Duty Crew cobra un precio fijo por pieza: base de cama hasta queen $[A1] (king $[A1k]), PAX $[A4] por sección, visita mínima con muebles de $[MINF], y ancla a la pared los muebles altos por $[S1] cada uno.",
+        "a": "Para un armador con experiencia, una cama IKEA suele tomar de 1 a 2 horas y la estructura de un clóset PAX con puertas de 2 a 4 horas, más si lleva muchos cajones y accesorios interiores. Double Duty Crew cotiza el armado según el modelo: base de cama hasta queen desde $[A1] (king desde $[A1k]), PAX desde $[A4] por sección, visita mínima con muebles de $[MINF], y ancla a la pared los muebles altos por $[S1] cada uno.",
         "steps": ["Envíe la lista del pedido de IKEA o una foto de las cajas; le damos el total antes de ir.",
                   "Los clósets altos se arman acostados y los levantan dos personas, por eso un equipo de dos es más rápido con PAX.",
                   "Los muebles altos se anclan a la pared contra vuelcos; en concreto usamos anclajes para concreto.",
@@ -448,8 +448,8 @@ CS_T["tv-mounting"]["es"] = {"h1": "Montaje de TV en {c}", "title": "Montaje de 
     "q1": "¿Cuánto cuesta montar un TV en {c}?", "a1": "$[W1] por un TV de hasta 65 pulgadas en su soporte, más $[W1a] en concreto o montantes metálicos. Un segundo TV en la misma visita tiene $[W1g] de descuento; la barra de sonido o la canaleta cuestan $[W1c] cada una.",
     "q2": "¿Pueden perforar las paredes de concreto de los condominios de {c}?", "a2": "Sí. Traemos rotomartillo y anclajes para concreto según el peso del TV, y revisamos cables y tuberías antes de perforar."}
 CS_T["furniture-assembly"]["es"] = {"h1": "Armado de muebles en {c}", "title": "Armado de muebles en {c}, FL — IKEA, Wayfair, precio fijo | Double Duty Crew",
-    "lead": "El armado de muebles en {c} tiene precio fijo por pieza: base de cama hasta queen $[A1] (king $[A1k]), cómoda desde $[A3], escritorio $[A5], IKEA PAX $[A4] por sección, visita mínima con muebles de $[MINF]. Armamos IKEA, Wayfair, Amazon, camas, clósets, cunas y muebles de patio. Nuestra base está en Hallandale Beach, {d}.",
-    "q1": "¿Cuánto cuesta armar muebles en {c}?", "a1": "Precio fijo por pieza: base de cama hasta queen $[A1] (king $[A1k]), cómoda desde $[A3], escritorio o mesa $[A5], mesa de noche $[A3n], PAX $[A4] por sección. Tres o cuatro piezas en una visita: 5% de descuento en el armado; cinco o más: 10%. La visita mínima con muebles es de $[MINF].",
+    "lead": "El armado de muebles en {c} se cotiza según el modelo: base de cama hasta queen desde $[A1] (king desde $[A1k]), cómoda desde $[A3], escritorio desde $[A5], IKEA PAX desde $[A4] por sección, visita mínima con muebles de $[MINF]. Armamos IKEA, Wayfair, Amazon, camas, clósets, cunas y muebles de patio. Nuestra base está en Hallandale Beach, {d}.",
+    "q1": "¿Cuánto cuesta armar muebles en {c}?", "a1": "Depende del modelo: base de cama hasta queen desde $[A1] (king desde $[A1k]), cómoda desde $[A3], escritorio o mesa desde $[A5], mesa de noche desde $[A3n], PAX desde $[A4] por sección. Tres o cuatro piezas en una visita: 5% de descuento en el armado; cinco o más: 10%. La visita mínima con muebles es de $[MINF]. Con una foto de la etiqueta de la caja le damos el precio final antes de ir.",
     "q2": "¿Se llevan las cajas?", "a2": "Sí. Desarmamos el embalaje y lo llevamos al cuarto de basura del edificio o a la acera."}
 for _slug, _d in {"sunny-isles-beach": "a unos 10 minutos", "bal-harbour": "a unos 15 minutos", "aventura": "la ciudad vecina",
                   "golden-beach": "a unos 5 minutos", "hallandale-beach": "aquí mismo"}.items():

@@ -195,7 +195,7 @@ ANSWERS3 = [
         "services": ["closets", "furniture-assembly"],
         "en": {
             "q": "Do you install closet systems like Elfa, ClosetMaid or Boaxel?",
-            "a": "Yes: Double Duty Crew installs wall-hung closet systems and shelving such as Elfa, ClosetMaid and IKEA Boaxel, priced by photo from $[W9]. If you would rather have a freestanding wardrobe, an IKEA PAX or similar large wardrobe is $[A4] per section. The firm price depends on the closet width, the number of rails and shelves, and the wall type.",
+            "a": "Yes: Double Duty Crew installs wall-hung closet systems and shelving such as Elfa, ClosetMaid and IKEA Boaxel, priced by photo from $[W9]. If you would rather have a freestanding wardrobe, an IKEA PAX or similar large wardrobe starts at $[A4] per section. The firm price depends on the closet width, the number of rails and shelves, and the wall type.",
             "steps": ["Send the design or parts list from the store, the closet measurements, and a photo of the empty closet walls.",
                       "We check the wall: concrete, block, drywall on wood studs or on metal studs each take different anchors.",
                       "We hang the top track level, then the standards, shelves, baskets and rods to your plan.",
@@ -205,7 +205,7 @@ ANSWERS3 = [
         },
         "ru": {
             "q": "Вы устанавливаете гардеробные системы вроде Elfa, ClosetMaid или Boaxel?",
-            "a": "Да: Double Duty Crew устанавливает навесные гардеробные системы и стеллажи вроде Elfa, ClosetMaid и IKEA Boaxel, цена по фото, от $[W9]. Если вам удобнее отдельно стоящий шкаф, IKEA PAX или похожий большой шкаф стоит $[A4] за секцию. Точная цена зависит от ширины гардеробной, количества штанг и полок и типа стены.",
+            "a": "Да: Double Duty Crew устанавливает навесные гардеробные системы и стеллажи вроде Elfa, ClosetMaid и IKEA Boaxel, цена по фото, от $[W9]. Если вам удобнее отдельно стоящий шкаф, IKEA PAX или похожий большой шкаф стоит от $[A4] за секцию. Точная цена зависит от ширины гардеробной, количества штанг и полок и типа стены.",
             "steps": ["Пришлите проект или список деталей из магазина, размеры гардеробной и фото пустых стен.",
                       "Проверяем стену: бетон, блок, гипсокартон на деревянном или металлическом каркасе — у каждой свои анкеры.",
                       "Вешаем верхнюю рейку по уровню, затем стойки, полки, корзины и штанги по вашему плану.",
@@ -215,7 +215,7 @@ ANSWERS3 = [
         },
         "uk": {
             "q": "Ви встановлюєте гардеробні системи на кшталт Elfa, ClosetMaid чи Boaxel?",
-            "a": "Так: Double Duty Crew встановлює навісні гардеробні системи та стелажі на кшталт Elfa, ClosetMaid та IKEA Boaxel, ціна за фото, від $[W9]. Якщо вам зручніша окрема шафа, IKEA PAX або схожа велика шафа коштує $[A4] за секцію. Точна ціна залежить від ширини гардеробної, кількості штанг і полиць та типу стіни.",
+            "a": "Так: Double Duty Crew встановлює навісні гардеробні системи та стелажі на кшталт Elfa, ClosetMaid та IKEA Boaxel, ціна за фото, від $[W9]. Якщо вам зручніша окрема шафа, IKEA PAX або схожа велика шафа коштує від $[A4] за секцію. Точна ціна залежить від ширини гардеробної, кількості штанг і полиць та типу стіни.",
             "steps": ["Надішліть проєкт або список деталей із магазину, розміри гардеробної та фото порожніх стін.",
                       "Перевіряємо стіну: бетон, блок, гіпсокартон на дерев'яному чи металевому каркасі — у кожної свої анкери.",
                       "Вішаємо верхню рейку за рівнем, потім стійки, полиці, кошики та штанги за вашим планом.",
@@ -225,7 +225,7 @@ ANSWERS3 = [
         },
         "es": {
             "q": "¿Instalan sistemas de clóset como Elfa, ClosetMaid o Boaxel?",
-            "a": "Sí: Double Duty Crew instala sistemas de clóset y repisas colgados en la pared como Elfa, ClosetMaid e IKEA Boaxel, cotizados por foto desde $[W9]. Si prefiere un ropero independiente, un IKEA PAX o un ropero grande similar cuesta $[A4] por sección. El precio final depende del ancho del clóset, la cantidad de barras y repisas y el tipo de pared.",
+            "a": "Sí: Double Duty Crew instala sistemas de clóset y repisas colgados en la pared como Elfa, ClosetMaid e IKEA Boaxel, cotizados por foto desde $[W9]. Si prefiere un ropero independiente, un IKEA PAX o un ropero grande similar cuesta desde $[A4] por sección. El precio final depende del ancho del clóset, la cantidad de barras y repisas y el tipo de pared.",
             "steps": ["Envíe el diseño o la lista de piezas de la tienda, las medidas del clóset y una foto de las paredes vacías.",
                       "Revisamos la pared: concreto, bloque, drywall sobre madera o sobre perfiles metálicos llevan anclajes distintos.",
                       "Colgamos el riel superior a nivel y luego los soportes, repisas, canastas y barras según su plan.",
@@ -241,7 +241,7 @@ ANSWERS3 = [
         "services": ["furniture-assembly"],
         "en": {
             "q": "How much does it cost to assemble a grill, a patio umbrella or an outdoor furniture set?",
-            "a": "Double Duty Crew assembles a grill or a patio umbrella for $[A9] to $[A9max], depending on the model, and an outdoor set of a table and 4 chairs for $[A7]. We do not build gazebos or pergolas. Connecting a grill to a gas line is not our work; a natural-gas hookup is for a licensed gas pro.",
+            "a": "Double Duty Crew assembles a grill or a patio umbrella for $[A9] to $[A9max], depending on the model, and an outdoor set of a table and 4 chairs from $[A7]. We do not build gazebos or pergolas. Connecting a grill to a gas line is not our work; a natural-gas hookup is for a licensed gas pro.",
             "steps": ["Send the brand and model and a photo of the box label, so we can name the firm price.",
                       "We assemble on the balcony, patio or terrace, or in a spot you choose, and keep the packaging out of the way.",
                       "For an umbrella we set it in your base and check it opens, tilts and locks.",
@@ -250,7 +250,7 @@ ANSWERS3 = [
         },
         "ru": {
             "q": "Сколько стоит собрать гриль, уличный зонт или комплект садовой мебели?",
-            "a": "Double Duty Crew собирает гриль или уличный зонт за $[A9]–[[A9max]] в зависимости от модели, а уличный комплект из стола и 4 стульев — за $[A7]. Беседки и перголы мы не собираем. Подключение гриля к газовой линии — не наша работа; это для лицензированного газовщика.",
+            "a": "Double Duty Crew собирает гриль или уличный зонт за $[A9]–[[A9max]] в зависимости от модели, а уличный комплект из стола и 4 стульев — от $[A7]. Беседки и перголы мы не собираем. Подключение гриля к газовой линии — не наша работа; это для лицензированного газовщика.",
             "steps": ["Пришлите бренд и модель и фото этикетки на коробке, чтобы назвать точную цену.",
                       "Собираем на балконе, патио или террасе либо там, где скажете, упаковку убираем из-под ног.",
                       "Зонт ставим в вашу подставку и проверяем, что он открывается, наклоняется и фиксируется.",
@@ -259,7 +259,7 @@ ANSWERS3 = [
         },
         "uk": {
             "q": "Скільки коштує зібрати гриль, вуличну парасолю або комплект садових меблів?",
-            "a": "Double Duty Crew збирає гриль або вуличну парасолю за $[A9]–[[A9max]] залежно від моделі, а вуличний комплект зі столу та 4 стільців — за $[A7]. Альтанки та перголи ми не збираємо. Під'єднання гриля до газової лінії — не наша робота; це для ліцензованого газовика.",
+            "a": "Double Duty Crew збирає гриль або вуличну парасолю за $[A9]–[[A9max]] залежно від моделі, а вуличний комплект зі столу та 4 стільців — від $[A7]. Альтанки та перголи ми не збираємо. Під'єднання гриля до газової лінії — не наша робота; це для ліцензованого газовика.",
             "steps": ["Надішліть бренд і модель та фото етикетки на коробці, щоб назвати точну ціну.",
                       "Збираємо на балконі, патіо чи терасі або там, де скажете, пакування прибираємо з-під ніг.",
                       "Парасолю ставимо у вашу підставку й перевіряємо, що вона відкривається, нахиляється та фіксується.",
@@ -268,7 +268,7 @@ ANSWERS3 = [
         },
         "es": {
             "q": "¿Cuánto cuesta armar una parrilla, una sombrilla de patio o un juego de muebles de exterior?",
-            "a": "Double Duty Crew arma una parrilla o una sombrilla de patio por $[A9] a $[A9max], según el modelo, y un juego de exterior de mesa y 4 sillas por $[A7]. No armamos gazebos ni pérgolas. Conectar una parrilla a una línea de gas no es nuestro trabajo; eso le corresponde a un profesional de gas con licencia.",
+            "a": "Double Duty Crew arma una parrilla o una sombrilla de patio por $[A9] a $[A9max], según el modelo, y un juego de exterior de mesa y 4 sillas desde $[A7]. No armamos gazebos ni pérgolas. Conectar una parrilla a una línea de gas no es nuestro trabajo; eso le corresponde a un profesional de gas con licencia.",
             "steps": ["Envíe la marca y el modelo y una foto de la etiqueta de la caja para darle el precio final.",
                       "Armamos en el balcón, el patio o la terraza, o donde usted indique, y dejamos el empaque fuera del paso.",
                       "La sombrilla la colocamos en su base y verificamos que abra, se incline y quede trabada.",

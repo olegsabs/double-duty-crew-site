@@ -252,6 +252,8 @@ p{text-wrap:pretty}
 .opt:has(input:checked) b{color:var(--text-coral)}
 .opt.qty{cursor:default}
 .opt.qty b{color:var(--ink)}
+.opt.qty b{flex:none;white-space:nowrap}
+.opt.qty small{font-size:13px;font-weight:450;color:var(--muted)}
 .opt.qty input{flex:none;width:64px;height:40px;padding:0 4px;border:1px solid var(--rule);border-radius:var(--r-field);background:#fff;text-align:center;font-size:16px;font-weight:600;font-variant-numeric:tabular-nums}
 .calc-total{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:clamp(20px,2.2vw,28px);padding:18px 0 16px;border-top:1px solid var(--ink);font-weight:550}
 .calc-total output{font:500 clamp(40px,4vw,54px)/1 Fraunces,Georgia,serif;letter-spacing:-.05em;color:var(--text-coral);font-variant-numeric:tabular-nums}

@@ -144,14 +144,14 @@ SERVICES = [
         "en": {
             "name": "Furniture assembly",
             "short": "IKEA, Wayfair, Amazon: beds, wardrobes, desks, cribs, patio sets.",
-            "answer": f"Furniture assembly in {SITE['base_city']} and nearby has a flat price per piece: bed frame up to queen $[A1] (king $[A1k]), dresser from $[A3], desk, table or TV stand $[A5], nightstand $[A3n], IKEA PAX $[A4] per section. Three or four pieces in one visit: 5% off the assembly; five or more: 10% off. The visit minimum with furniture is ${FVM}, and you get the total before we come.",
+            "answer": f"Furniture assembly in {SITE['base_city']} and nearby is priced by the model: bed frame up to queen from $[A1] (king from $[A1k]), dresser from $[A3], desk, table or TV stand from $[A5], nightstand from $[A3n], IKEA PAX from $[A4] per section. Three or four pieces in one visit: 5% off the assembly; five or more: 10% off. The visit minimum with furniture is ${FVM}, and we confirm the total from a photo of the box label before we come.",
             "do": ["IKEA, Wayfair, Amazon, West Elm and similar flat-pack furniture", "Beds, wardrobes, dressers, desks, bookcases, cribs", "Wall anchoring of tall furniture (tip-over safety)", "Patio and balcony furniture", "Packaging broken down and taken to your building's trash room"],
             "faq": [("Do I need to be home?", "Someone has to let us in and check the result. You don't need to watch us work."), ("Do you bring tools?", "Yes. Drills, bits, anchors and levels come with us. You only provide the furniture.")],
         },
         "ru": {
             "name": "Сборка мебели",
             "short": "IKEA, Wayfair, Amazon: кровати, шкафы, столы, детские кроватки, мебель для балкона.",
-            "answer": f"Сборка мебели в {SITE['base_city']} и рядом — фиксированная цена за предмет: каркас кровати до queen $[A1] (king $[A1k]), комод от $[A3], стол или тумба под ТВ $[A5], тумбочка $[A3n], шкаф IKEA PAX $[A4] за секцию. Три-четыре предмета за один выезд: скидка 5% на сборку, от пяти предметов 10%. Минимальный выезд с мебелью ${FVM}, итог называем до приезда.",
+            "answer": f"Сборка мебели в {SITE['base_city']} и рядом считается по модели: каркас кровати до queen от $[A1] (king от $[A1k]), комод от $[A3], стол или тумба под ТВ от $[A5], тумбочка от $[A3n], шкаф IKEA PAX от $[A4] за секцию. Три-четыре предмета за один выезд: скидка 5% на сборку, от пяти предметов 10%. Минимальный выезд с мебелью ${FVM}, точный итог называем до приезда по фото этикетки на коробке.",
             "do": ["Мебель IKEA, Wayfair, Amazon, West Elm и похожая", "Кровати, шкафы, комоды, столы, стеллажи, кроватки", "Крепление высокой мебели к стене от опрокидывания", "Мебель для патио и балкона", "Упаковку разбираем и относим в мусорную комнату здания"],
             "faq": [("Нужно ли быть дома?", "Кто-то должен открыть дверь и принять работу. Стоять рядом не нужно."), ("Инструмент ваш?", "Да, всё привозим с собой. От вас только мебель.")],
         },
@@ -274,7 +274,7 @@ SERVICES = [
         "en": {
             "name": "Closets and wardrobes, installed",
             "short": "elfa, BOAXEL, ClosetMaid or PAX: you buy the system, two of us install it level and anchored.",
-            "answer": "You buy the closet system, we install it. A wall-hung system such as elfa, IKEA BOAXEL or ClosetMaid starts at $[W9], priced from your plan and photos. IKEA PAX and similar large wardrobes are $[A4] per section. You get one total before we come.",
+            "answer": "You buy the closet system, we install it. A wall-hung system such as elfa, IKEA BOAXEL or ClosetMaid starts at $[W9], priced from your plan and photos. IKEA PAX and similar large wardrobes start at $[A4] per section. You get one total before we come.",
             "do": ["Your store plan compared with the photos and sizes of the room before we name the price", "Parts counted against the order list before we drill", "Top track set level and fixed into studs, or into concrete with the right anchors", "Standards, shelves, rods, drawers and baskets hung to your plan", "PAX frames joined, anchored to the wall, doors aligned", "Shelves and rods load-tested by hand before we leave"],
             "dont": ["Custom carpentry and built-ins made to order", "Wired lighting: that is an electrician's job", "Taking walls down, or any work that needs a permit"],
             "faq": [("Do you sell the closet system?", "No. You buy it in your own name, so the store's warranty and returns stay with you. We install what you bought."), ("What if a part is missing?", "We count the parts against the order list first. If something is missing, you know it before the first hole, and you can ask the store for it."), ("Can you hang a closet on a concrete wall?", "Yes. Concrete, block, wood studs and metal studs each take different anchors. Send a photo of the empty wall and tell us what you know about it."), ("Can you take down the old shelves?", "Yes. Taking down old shelving and patching the holes goes into the same total. Send a photo of what is there now.")],
@@ -282,7 +282,7 @@ SERVICES = [
         "ru": {
             "name": "Гардеробные и шкафы: установка",
             "short": "elfa, BOAXEL, ClosetMaid или PAX: систему покупаете вы, мы вдвоём ставим её ровно и надёжно крепим.",
-            "answer": "Систему покупаете вы, мы её устанавливаем. Навесная система вроде elfa, IKEA BOAXEL или ClosetMaid стоит от $[W9], считаем по вашему плану и фото. IKEA PAX и похожие большие шкафы: $[A4] за секцию. Общую сумму вы знаете до нашего приезда.",
+            "answer": "Систему покупаете вы, мы её устанавливаем. Навесная система вроде elfa, IKEA BOAXEL или ClosetMaid стоит от $[W9], считаем по вашему плану и фото. IKEA PAX и похожие большие шкафы: от $[A4] за секцию. Общую сумму вы знаете до нашего приезда.",
             "do": ["До цены сверяем план из магазина с фото и размерами комнаты", "До сверления пересчитываем детали по списку заказа", "Верхнюю рейку ставим по уровню и крепим в стойки, а в бетон на подходящие анкеры", "Вешаем стойки, полки, штанги, ящики и корзины по вашему плану", "Секции PAX соединяем, крепим к стене, двери выравниваем", "Перед уходом проверяем полки и штанги нагрузкой руками"],
             "dont": ["Столярка и встроенная мебель на заказ", "Проводная подсветка: это работа электрика", "Снос стен и всё, что требует разрешения"],
             "faq": [("Вы продаёте гардеробные системы?", "Нет. Вы покупаете на своё имя, поэтому гарантия и возврат в магазине остаются за вами. Мы ставим то, что вы купили."), ("А если не хватает детали?", "Сначала пересчитываем детали по списку заказа. Если чего-то нет, вы узнаете об этом до первого отверстия и сможете запросить деталь в магазине."), ("Можно повесить гардеробную на бетонную стену?", "Да. Для бетона, блока, деревянных и металлических стоек нужен разный крепёж. Пришлите фото пустой стены и напишите, что о ней знаете."), ("Снимете старые полки?", "Да. Демонтаж старых полок и заделка отверстий войдут в ту же сумму. Пришлите фото того, что висит сейчас.")],
@@ -329,7 +329,7 @@ T = {
         "dont": ["Electrical or plumbing work", "Jobs over $2,500, structural work or anything that needs a permit", "We are a handyman service, not a contractor"],
         "faq_h": "Questions",
         "faq": [
-            ("How much does a handyman cost in Hallandale Beach?", f"Each task has a flat price and the visit minimum is ${VM}. TV mounting is $[W1] for a TV up to 65 inches, a bed frame up to queen is $[A1], the first small fix is $[R1]. Three or more different tasks in one visit get 10% off, up to $[CAP]."),
+            ("How much does a handyman cost in Hallandale Beach?", f"Each task has a flat price and the visit minimum is ${VM}. TV mounting is $[W1] for a TV up to 65 inches, a bed frame up to queen starts at $[A1], the first small fix is $[R1]. Three or more different tasks in one visit get 10% off, up to $[CAP]."),
             ("Do you speak Russian or Ukrainian?", "Yes. English, Russian and Ukrainian."),
             ("How fast can you come?", "Often the same or next day. Text us and we'll give you the nearest slot."),
             ("Which areas do you cover?", "Bal Harbour, Sunny Isles Beach, Golden Beach, Aventura, Hallandale Beach, Hollywood and the rest of Southeast Florida: all of Miami-Dade, Broward and Palm Beach counties."),
@@ -389,7 +389,7 @@ T = {
         "dont": ["Электрика и сантехника", "Работы дороже $2,500, несущие конструкции и всё, что требует разрешения", "Мы сервис мастеров на час, а не подрядчик"],
         "faq_h": "Вопросы",
         "faq": [
-            ("Сколько стоит мастер на час в Hallandale Beach?", f"У каждой работы фиксированная цена, минимальный выезд ${VM}. Монтаж ТВ до 65 дюймов $[W1], сборка каркаса кровати до queen $[A1], первая мелкая починка $[R1]. Три и больше разных работ за один приезд: скидка 10%, до $[CAP]."),
+            ("Сколько стоит мастер на час в Hallandale Beach?", f"У каждой работы фиксированная цена, минимальный выезд ${VM}. Монтаж ТВ до 65 дюймов $[W1], сборка каркаса кровати до queen от $[A1], первая мелкая починка $[R1]. Три и больше разных работ за один приезд: скидка 10%, до $[CAP]."),
             ("Говорите по-русски?", "Да, по-русски, по-украински и по-английски."),
             ("Как быстро приедете?", "Часто в тот же или на следующий день. Напишите — назовём ближайшее окно."),
             ("Какие районы?", "Bal Harbour, Sunny Isles Beach, Golden Beach, Aventura, Hallandale Beach, Hollywood и вся остальная юго-восточная Флорида: округа Miami-Dade, Broward и Palm Beach."),
@@ -1306,11 +1306,11 @@ LANDINGS = {
     "furniture-assembly": {
         "photos": ("end-tables", "nightstand", "rocking-chair", "playhouse", "playhouse-pool"),
         "en": {
-            "h1": "Furniture assembled, flat price per piece",
-            "calc_h": "Build your price", "calc_p": "Set how many of each. This is the price you pay, set before we come.",
+            "h1": "Furniture assembled, price set before we come",
+            "calc_h": "Build your price", "calc_p": "Set how many of each. These are starting prices: a photo of the box label gets you the firm one before we come.",
             "items_h": "What needs assembling",
             "items": {"bed": "Bed frame, up to queen", "kingbed": "King bed frame", "dresser": "Dresser, up to 4 drawers", "dresser5": "Dresser, 5-6 drawers", "storagebed": "Bed with storage, bunk or loft bed", "dresser7": "Dresser, 7 or more drawers", "nightstand": "Nightstand", "desk": "Desk, table or TV stand", "pax": "IKEA PAX wardrobe, per section", "slider": "Big wardrobe with sliding doors, per section", "crib": "Crib", "outdoor": "Outdoor set", "antitip": "Anchor a tall piece to the wall"},
-            "total": "Your price", "send": "Send me this price", "msg": "Furniture assembly from the price builder:", "volume": "Assembly {sum}, volume discount {pct}%: −{off}",
+            "total": "Your price", "send": "Get my firm price", "msg": "Furniture assembly from the price builder:", "volume": "Assembly {sum}, volume discount {pct}%: −{off}",
             "note": "Three or four pieces in one visit: 5% off the assembly; five or more: 10% off. The visit minimum with furniture is $[MINF]. Evenings and Sundays add $[EVENING]. Something not on the list? Send a photo or a link and we text a flat price.",
             "photos_h": "A real job, not a stock photo",
             "caps": ("Glass end tables assembled in a Delray Beach rental, December 2026.", "One of two nightstands from the same visit, drawers aligned.", "Outdoor rocking chair, assembled and set in place.", "Barbie Dreamland playhouse, put together in one evening. December 2026.", "The same playhouse: the tower with the slide, the pool and the bridge."),
@@ -1320,10 +1320,10 @@ LANDINGS = {
         },
         "ru": {
             "h1": "Сборка мебели, цена за предмет известна заранее",
-            "calc_h": "Соберите свою цену", "calc_p": "Укажите, сколько чего. Это цена, которую вы платите. Она известна до нашего приезда.",
+            "calc_h": "Соберите свою цену", "calc_p": "Укажите, сколько чего. Это цены «от»: точную назовём до приезда по фото этикетки на коробке.",
             "items_h": "Что собрать",
             "items": {"bed": "Каркас кровати до queen", "kingbed": "Каркас кровати king", "dresser": "Комод до 4 ящиков", "dresser5": "Комод, 5–6 ящиков", "storagebed": "Кровать с ящиками, двухъярусная или чердак", "dresser7": "Комод от 7 ящиков", "nightstand": "Тумбочка", "desk": "Стол или тумба под ТВ", "pax": "Шкаф IKEA PAX, за секцию", "slider": "Большой шкаф-купе, за секцию", "crib": "Детская кроватка", "outdoor": "Комплект уличной мебели", "antitip": "Закрепить высокий предмет к стене"},
-            "total": "Ваша цена", "send": "Отправить эту цену", "msg": "Сборка мебели, расчёт с сайта:", "volume": "Сборка {sum}, скидка за объём {pct}%: −{off}",
+            "total": "Ваша цена", "send": "Узнать точную цену", "msg": "Сборка мебели, расчёт с сайта:", "volume": "Сборка {sum}, скидка за объём {pct}%: −{off}",
             "note": "Три-четыре предмета за один выезд: скидка 5% на сборку, от пяти предметов 10%. Минимальный выезд с мебелью $[MINF]. Вечером и в воскресенье +$[EVENING]. Чего-то нет в списке? Пришлите фото или ссылку, назовём фиксированную цену.",
             "photos_h": "Наша работа, а не картинка из интернета",
             "caps": ("Стеклянные столики, собранные в доме под аренду в Делрей-Бич, декабрь 2026.", "Одна из двух тумбочек с того же визита, ящики выставлены ровно.", "Уличное кресло-качалка: собрали и поставили на место.", "Домик Barbie Dreamland, собрали за один вечер. Декабрь 2026.", "Тот же домик: башня с горкой, бассейн и мостик."),
@@ -1333,10 +1333,10 @@ LANDINGS = {
         },
         "uk": {
             "h1": "Збирання меблів, ціна за предмет відома заздалегідь",
-            "calc_h": "Складіть свою ціну", "calc_p": "Вкажіть, скільки чого. Це ціна, яку ви платите. Вона відома до нашого приїзду.",
+            "calc_h": "Складіть свою ціну", "calc_p": "Вкажіть, скільки чого. Це ціни «від»: точну назвемо до приїзду за фото етикетки на коробці.",
             "items_h": "Що зібрати",
             "items": {"bed": "Каркас ліжка до queen", "kingbed": "Каркас ліжка king", "dresser": "Комод до 4 шухляд", "dresser5": "Комод, 5–6 шухляд", "storagebed": "Ліжко з шухлядами, двоярусне або горище", "dresser7": "Комод від 7 шухляд", "nightstand": "Тумбочка", "desk": "Стіл або тумба під ТВ", "pax": "Шафа IKEA PAX, за секцію", "slider": "Велика шафа-купе, за секцію", "crib": "Дитяче ліжечко", "outdoor": "Комплект вуличних меблів", "antitip": "Закріпити високий предмет до стіни"},
-            "total": "Ваша ціна", "send": "Надіслати цю ціну", "msg": "Збирання меблів, розрахунок із сайту:", "volume": "Збирання {sum}, знижка за обсяг {pct}%: −{off}",
+            "total": "Ваша ціна", "send": "Дізнатися точну ціну", "msg": "Збирання меблів, розрахунок із сайту:", "volume": "Збирання {sum}, знижка за обсяг {pct}%: −{off}",
             "note": "Три-чотири предмети за один виїзд: знижка 5% на збирання, від п’яти предметів 10%. Мінімальний виїзд із меблями $[MINF]. Увечері та в неділю +$[EVENING]. Чогось немає у списку? Надішліть фото або посилання, назвемо фіксовану ціну.",
             "photos_h": "Наша робота, а не картинка з інтернету",
             "caps": ("Скляні столики, зібрані в орендному будинку в Делрей-Біч, грудень 2026.", "Одна з двох тумбочок із того самого візиту, шухляди виставлені рівно.", "Вуличне крісло-гойдалка: зібрали й поставили на місце.", "Будиночок Barbie Dreamland, зібрали за один вечір. Грудень 2026.", "Той самий будиночок: вежа з гіркою, басейн і місток."),
@@ -1345,11 +1345,11 @@ LANDINGS = {
             "rev_h": "Що кажуть клієнти",
         },
         "es": {
-            "h1": "Muebles armados, precio fijo por pieza",
-            "calc_h": "Arme su precio", "calc_p": "Indique cuántos de cada uno. Este es el precio que paga, definido antes de que lleguemos.",
+            "h1": "Muebles armados, precio definido antes de ir",
+            "calc_h": "Arme su precio", "calc_p": "Indique cuántos de cada uno. Son precios desde: con una foto de la etiqueta de la caja le damos el precio final antes de ir.",
             "items_h": "Qué hay que armar",
             "items": {"bed": "Base de cama, hasta queen", "kingbed": "Base de cama king", "dresser": "Cómoda de hasta 4 cajones", "dresser5": "Cómoda de 5 a 6 cajones", "storagebed": "Cama con cajones, litera o cama alta", "dresser7": "Cómoda de 7 cajones o más", "nightstand": "Mesa de noche", "desk": "Escritorio, mesa o mueble de TV", "pax": "Clóset IKEA PAX, por sección", "slider": "Clóset grande de puertas corredizas, por sección", "crib": "Cuna", "outdoor": "Juego de exterior", "antitip": "Anclar un mueble alto a la pared"},
-            "total": "Su precio", "send": "Enviarme este precio", "msg": "Armado de muebles, cálculo del sitio:", "volume": "Armado {sum}, descuento por volumen {pct}%: −{off}",
+            "total": "Su precio", "send": "Pedir mi precio final", "msg": "Armado de muebles, cálculo del sitio:", "volume": "Armado {sum}, descuento por volumen {pct}%: −{off}",
             "note": "Tres o cuatro piezas en una visita: 5% de descuento en el armado; cinco o más: 10%. La visita mínima con muebles es de $[MINF]. Noches y domingos, $[EVENING] más. ¿Algo que no está en la lista? Envíe una foto o un enlace y le damos un precio fijo.",
             "photos_h": "Un trabajo real, no una foto de catálogo",
             "caps": ("Mesas de vidrio armadas en una casa de alquiler en Delray Beach, diciembre de 2026.", "Una de dos mesas de noche de la misma visita, con los cajones alineados.", "Mecedora de exterior, armada y colocada en su lugar.", "Casa de juegos Barbie Dreamland, armada en una tarde. Diciembre de 2026.", "La misma casa: la torre con el tobogán, la piscina y el puente."),
@@ -1574,6 +1574,8 @@ TALL = ("playhouse", "playhouse-pool")
 def price_builder(t, s, c, L):
     """The price builder of a service with a landing; the total goes into the page's request form."""
     P = TV_P
+    # assembly is priced by the model, so until we see the box label its prices read "from"
+    frm = t["from"] + " " if s["slug"] == "furniture-assembly" else ""
     def radio(group, label, price, checked=False, plus=True):
         tag = (f"+${price}" if price else "$0") if plus else f"${price:,}"
         return (f'<label class="opt"><input type="radio" name="{group}" data-core data-p="{price}" data-label="{escape(label)}"'
@@ -1593,15 +1595,15 @@ def price_builder(t, s, c, L):
         start, floor = SETUP_P["day"], 0
     else:
         rows = "".join(
-            f'<label class="opt qty"><span>{escape(L["items"][k])}</span><b>${pr}</b>'
+            f'<label class="opt qty"><span>{escape(L["items"][k])}</span><b>{"" if k == "antitip" else f"<small>{frm}</small>"}${pr}</b>'
             f'<input type="number" inputmode="numeric" min="0" max="20" value="{1 if k == "bed" else 0}" data-u="{pr}"{"" if k == "antitip" else ' data-piece="one"' if k in ("pax", "slider") else ' data-piece="n"'} data-label="{escape(L["items"][k])}" aria-label="{escape(L["items"][k])}"></label>'
             for k, pr in FURN_P)
         fields = f"<fieldset><legend>{escape(L['items_h'])}</legend>{rows}</fieldset>"
         start, floor = FVM, FVM
-    return f"""<form class="calc" data-calc data-off="{P['second_off']}" data-msg="{escape(L['msg'])}" data-total-label="{escape(L['total'])}" data-service="{escape(c['name'])}" data-min="{floor}"{f' data-volume="{escape(L["volume"])}"' if L.get("volume") else ""}>
+    return f"""<form class="calc" data-calc data-off="{P['second_off']}" data-msg="{escape(L['msg'])}" data-total-label="{escape(L['total'])}" data-service="{escape(c['name'])}" data-min="{floor}"{f' data-from="{escape(frm)}"' if frm else ""}{f' data-volume="{escape(L["volume"])}"' if L.get("volume") else ""}>
     {fields}
     {'<p class="hint" data-volume hidden></p>' if L.get("volume") else ""}
-    <div class="calc-total"><span>{escape(L['total'])}</span><output data-total>${start:,}</output></div>
+    <div class="calc-total"><span>{escape(L['total'])}</span><output data-total>{frm}${start:,}</output></div>
     <button class="btn btn-accent btn-wide" type="submit">{escape(L['send'])}{icon("right")}</button>
     <p class="hint">{escape(L['note'])}</p>
   </form>"""
@@ -2031,7 +2033,7 @@ RATES = {
     },
     "closets": {
         "rows": [(("from", P["W9"]), {"en": "Wall-hung system, by photo", "ru": "Навесная система, по фото", "uk": "Навісна система, за фото", "es": "Sistema colgado en la pared, por foto"}),
-                 (P["A4"], {"en": "PAX or similar, per section", "ru": "PAX или похожий шкаф, за секцию", "uk": "PAX або схожа шафа, за секцію", "es": "PAX o similar, por sección"}),
+                 (("from", P["A4"]), {"en": "PAX or similar, per section", "ru": "PAX или похожий шкаф, за секцию", "uk": "PAX або схожа шафа, за секцію", "es": "PAX o similar, por sección"}),
                  (None, {"en": "Parts counted, shelves load-tested", "ru": "Пересчёт деталей и проверка нагрузкой", "uk": "Перерахунок деталей і перевірка навантаженням", "es": "Conteo de piezas y prueba de carga"})],
         "note": {"en": "Installation only. You buy the system in your own name.", "ru": "Только установка. Систему вы покупаете на своё имя.",
                  "uk": "Лише встановлення. Систему ви купуєте на своє ім'я.", "es": "Solo instalación. Usted compra el sistema a su nombre."},
@@ -2577,7 +2579,7 @@ def llms_txt():
     lines = [f"# {SITE['name']}", "",
              f"> Two-person handyman crew based in {SITE['base_city']}, Florida, focused on oceanfront condo owners, many of them seasonal, from Bal Harbour and Sunny Isles Beach to Aventura and Hallandale Beach. Also serves homes and condos across all of Southeast Florida (Miami-Dade, Broward and Palm Beach counties). Photo report after every job; can work while the owner is away if the building allows access. English, Russian and Ukrainian.", "",
              f"- Phone / text: {SITE['phone_display']}", f"- Email: {SITE['email']}", f"- Hours: {SITE['hours_en']}",
-             f"- Prices: flat price per task, visit minimum ${VM}; TV mounting $[W1] up to 65 inches (concrete or metal studs +$[W1a]); bed frame assembly up to queen $[A1] (king $[A1k]), visit minimum with furniture $[MINF]; first small fix $[R1]; season open or close from $[H3]; Setup Day for people moving in: the two of us for up to 8 hours on site $[B4], Setup Half Day up to 4 hours $[B4h] (assembly, TVs, art, mirrors and curtains hung, everything placed, packaging out, vacuum, photo report).",
+             f"- Prices: flat price per task (furniture assembly is priced by the model, firm after a photo of the box label), visit minimum ${VM}; TV mounting $[W1] up to 65 inches (concrete or metal studs +$[W1a]); bed frame assembly up to queen from $[A1] (king from $[A1k]), visit minimum with furniture $[MINF]; first small fix $[R1]; season open or close from $[H3]; Setup Day for people moving in: the two of us for up to 8 hours on site $[B4], Setup Half Day up to 4 hours $[B4h] (assembly, TVs, art, mirrors and curtains hung, everything placed, packaging out, vacuum, photo report).",
              "- Payment: card, Zelle, cash after the job.",
              "- Not offered: electrical, plumbing, permitted or structural work, jobs over $2,500. Handyman service, not a contractor.",
              "- Areas: all of Southeast Florida (Miami-Dade, Broward and Palm Beach counties): " + ", ".join(ALL_CITIES) + ".", "", "## Services", ""]
