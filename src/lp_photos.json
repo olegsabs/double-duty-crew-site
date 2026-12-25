@@ -18,5 +18,7 @@
  "set-setup, setup-tile": "generated for the home page 2026-12-21 (site-v2/concepts/3)",
  "stand-tile": "last frame of win-furniture, our own 3D scene",
  "how-1, how-2, how-3": "our own Blender render: walnut board, brass numbers (phone screen: 7546217)",
- "arm": "our own photo, src/static/work/tv-mount-1200.jpg"
+ "arm": "our own photo, src/static/work/tv-mount-1200.jpg",
+ "mw/room, mw/wall-mask": "6020432, wall made taller, mask of the wall for the paint color",
+ "mw/p1..p15": [1129615, 12341927, 18106144, 20464674, 325690, 9909228, 16409183, 11163123, 8623346, 30328275, 1694649, 28522149, 15101343, 3968120, 17514971]
 }
