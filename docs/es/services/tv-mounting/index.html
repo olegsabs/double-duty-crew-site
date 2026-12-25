@@ -65,8 +65,8 @@
   </figure>
   </div>
 </div></section>
-<link rel="stylesheet" href="/film.css?v=9c80b0bc">
-<link rel="stylesheet" href="/film-service.css?v=9c80b0bc">
+<link rel="stylesheet" href="/film.css?v=c2e69543">
+<link rel="stylesheet" href="/film-service.css?v=c2e69543">
 <script>(function(h){var c=navigator.connection||{},t="deviceMemory" in navigator;var s=c.saveData||/2g$/.test(c.effectiveType||"")||(t&&(navigator.deviceMemory<=2||navigator.hardwareConcurrency<=2));h.classList.add(matchMedia("(prefers-reduced-motion: reduce)").matches?"film-calm":s?"film-ask":"film-on")})(document.documentElement)</script>
 <section class="v2-film-track" id="film" data-film="/film/dd01-06479980/tvwall/" data-room="stage" data-told="3,4,6" data-pace="0,127,251,373,545,766,992,1211,1430,1656,1882,2092,2296,2487,2694,2920,3147,3366,3531,3656,3776,3891,4005,4175,4398,4625,4852,5096,5367,5590,5838,6136,6394,6622,6843,7070,7291,7462,7580,7687,7807,7990,8215,8442,8659,8851,9040,9210,9348,9484,9643,9779,9873,9943,10000" style="--screens:5.48;--hold:0.4" aria-label="Película: Montaje de TV y pared">
   <div class="v2-film-stage">
@@ -85,7 +85,7 @@
   </div>
 </section>
 <script>(function(){var t=document.getElementById("film"),h=document.documentElement,done=false;if(!t)return;
-function go(){if(done)return;done=true;var s=document.createElement("script");s.src="/film.js?v=9c80b0bc";s.onload=function(){window.ddcHomeFilm=ddcFilm.mount(t)};s.onerror=function(){h.classList.remove("film-on")};document.head.appendChild(s)}
+function go(){if(done)return;done=true;var s=document.createElement("script");s.src="/film.js?v=c2e69543";s.onload=function(){window.ddcHomeFilm=ddcFilm.mount(t)};s.onerror=function(){h.classList.remove("film-on")};document.head.appendChild(s)}
 function near(){h.classList.add("film-font");if(h.classList.contains("film-on"))go()}
 if("IntersectionObserver" in window)new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();near()}},{rootMargin:"150% 0px"}).observe(t);else near()
 var a=t.querySelector(".v2-film-ask");if(a)a.addEventListener("click",function(){h.classList.remove("film-ask","film-calm");h.classList.add("film-on","film-font");go();t.scrollIntoView()})})()</script>
