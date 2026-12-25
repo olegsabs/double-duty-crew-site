@@ -25,6 +25,9 @@ def _pick(kind, value, inner, on):
             f'<span>{inner}</span></label>')
 
 
+TICK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
+
+
 # Outer size of a frame in inches: the print, a 2 inch mat and the frame. A lower-case letter is the same frame on its side.
 SIZE = {"S": (13.75, 15.75), "M": (16.75, 19.75), "L": (21.75, 25.75)}
 GAP = 2.2
@@ -95,14 +98,32 @@ def page(b):
     robots = "noindex" if W["on"] else "noindex, nofollow, noarchive"
     html = html.replace("</head>", f'<meta name="robots" content="{robots}">\n<link rel="stylesheet" href="/lp.css?v={b.LP_V}">\n<link rel="stylesheet" href="/mw.css?v={V}">\n</head>', 1)
     form = b.ads_form(t, {"service": "memory-wall", "more": "See everything we do", "details": "Your wall",
-                          "form_h": "Get your wall started", "form_p": "Your choices are already in the request. We text you back, and then you send the photos."}, "Memory wall")
+                          "form_h": "Like it? Let's put it up.", "form_p": "Leave your number. We text you back, you send the photos, and you see your real wall before you pay anything."}, "Memory wall")
     form = form.replace(escape(t["f_photo"].replace("[PH]", SITE["phone_display"])), "You pay only after you see your wall and like it.")
+    # The choices travel in the hidden "details" field; the visitor sees them as the ticket above the form and types only a note.
+    old = f'<label>Your wall<textarea name="details" rows="3" maxlength="600"></textarea></label>'
+    assert old in form, "the shared form changed: the memory wall ticket no longer fits it"
+    form = form.replace(old, '<textarea name="details" maxlength="600" hidden></textarea>'
+                             '<label>Anything we should know? <span class="mw-opt-note">Optional</span>'
+                             '<textarea data-mw-note rows="2" maxlength="300" placeholder="Stairs, a TV on that wall, a date you need it by"></textarea></label>')
+    form = form.replace(f'>{escape(t["api_send"])}</button>', '>Send my wall</button>')
+    ticket = f"""<div class="mw-ticket">
+      <div class="mw-mini" data-mw-mini inert aria-hidden="true"></div>
+      <div class="mw-tk">
+        <p class="mw-tprice"><output data-mw-total>{usd(W["prices"]["10"])}</output><small>Prints, frames, delivery and hanging. Before sales tax.</small></p>
+        <ul class="mw-chips" data-mw-chips></ul>
+        <a class="mw-change" href="#wall">Change something</a>
+      </div>
+      <ul class="mw-promise"><li>{TICK}Pay nothing today</li><li>{TICK}You see your wall first</li><li>{TICK}Two rounds of changes included</li></ul>
+    </div>"""
     banner = ""
     if not W["on"]:
         form = form.replace('id="qform"', 'id="mw-off" inert', 1).replace(f'data-api="{SITE["lead_api"]}"', 'data-api=""').replace('type="submit"', 'type="button" disabled')
         form = form.replace("<form ", '<p class="mw-closed">Preview. This service is not on sale yet, so the form is switched off.</p><form ', 1)
         assert 'id="qform"' not in form and 'type="submit"' not in form and SITE["lead_api"] not in form, "the closed page must not send requests"
         banner = '<p class="mw-banner">Preview. Not on sale yet.</p>'
+    at = form.index('<p class="mw-closed">' if not W["on"] else "<form ")
+    form = form[:at] + ticket + form[at:]
     steps = "".join(f'<li><i>{i}</i><div><b>{escape(x)}</b><p>{escape(y)}</p></div></li>' for i, (x, y) in enumerate(W["steps"], 1))
     inc = "".join(f"<li>{escape(x)}</li>" for x in W["included"])
     call = f'href="tel:{SITE["phone_e164"]}" data-ev="call"'
