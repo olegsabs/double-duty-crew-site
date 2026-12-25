@@ -109,6 +109,7 @@
         appearance: 'interaction-only',
         callback: function (t) { ts.token = t; if (ts.wait) { ts.wait(t); ts.wait = null; } },
         'expired-callback': function () { ts.token = ''; },
+        'before-interactive-callback': function () { if (ts.photos) box.scrollIntoView({ block: 'center' }); },
         'error-callback': function () { if (ts.wait) { ts.wait(''); ts.wait = null; } }
       });
     };
@@ -118,14 +119,32 @@
     sc.onerror = function () { ts.failed = true; if (ts.wait) { ts.wait(''); ts.wait = null; } };
     document.head.appendChild(sc);
   }
-  function tsToken(form, cb) {
+  function tsToken(form, cb, wait) {
     if (ts.token) return cb(ts.token);
     if (ts.failed) return cb('');
     var done = false;
     function once(t) { if (!done) { done = true; cb(t); } }
     ts.wait = once;
     tsLoad(form);
-    setTimeout(function () { once(''); }, 12000);
+    setTimeout(function () { once(''); }, wait || 12000);
+  }
+  // photos.js asks for a check of its own. A token works once, so the form's next one is ordered right away.
+  window.ddcHuman = function (cb) {
+    var form = document.getElementById('qform');
+    if (!form || !form.dataset.api) return cb('');
+    ts.photos = true;
+    tsToken(form, function (t) {
+      ts.photos = false; ts.token = '';
+      try { if (t && window.turnstile && ts.id !== null) turnstile.reset(ts.id); } catch (e) {}
+      cb(t);
+    }, 45000);
+  };
+  if (document.querySelector('[data-photos]')) {
+    var ver = ((document.querySelector('script[src^="/app.js"]') || {}).src || '').split('?')[1] || '';
+    var pcss = el('link'), pjs = el('script');
+    pcss.rel = 'stylesheet'; pcss.href = '/photos.css?' + ver;
+    pjs.src = '/photos.js?' + ver;
+    document.head.appendChild(pcss); document.head.appendChild(pjs);
   }
 
   function received(f, id) {
@@ -232,8 +251,15 @@
       var label = btn.textContent;
       btn.disabled = true; btn.textContent = q.dataset.sending;
       // Any failure falls back to the ready text message, so the request is never lost.
-      function fallback() { btn.disabled = false; btn.textContent = label; deliver(q, subject, text); }
-      tsToken(q, function (token) {
+      var pics = window.ddcPhotos;
+      function fallback() {
+        btn.disabled = false; btn.textContent = label;
+        var url = pics && pics.url();
+        deliver(q, subject, url ? text + '\n' + url : text);
+      }
+      // Photos still on their way finish first, so the request carries them; no longer than 20 seconds.
+      function afterPhotos(go) { if (pics) pics.settled(20000, go); else go(); }
+      afterPhotos(function () { tsToken(q, function (token) {
         if (!token) return fallback();
         // A stalled connection must not leave the button dead: give up after 10 seconds.
         var ac = window.AbortController ? new AbortController() : null;
@@ -245,15 +271,16 @@
           body: JSON.stringify({
             token: token, phone: phone, name: name, service: d.get('service'), city: d.get('city'), building: b,
             when: d.get('when'), details: det, optin: !!d.get('optin'), website: d.get('website') || '',
-            lang: q.dataset.lang, page: location.pathname, attr: attr
+            lang: q.dataset.lang, page: location.pathname, attr: attr, photos: pics ? pics.ref() : undefined
           })
         }).then(function (r) { return r.ok ? r.json() : { ok: false }; }).then(function (out) {
           clearTimeout(timer);
           if (!out.ok) return fallback();
           btn.disabled = false; btn.textContent = label;
+          if (pics) pics.sent();
           received(q, out.id);
         }).catch(function () { clearTimeout(timer); fallback(); });
-      });
+      }); });
     });
   }
 

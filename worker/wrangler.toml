@@ -16,6 +16,15 @@ ALLOWED_ORIGINS = "https://doubledutycrew.com"
 binding = "LEADS"
 id = "ed4793f583a14c499ce8b1297dd0e77b"
 
+# Photos from the site: one object per album. SQLite-backed objects are part of the free plan.
+[[durable_objects.bindings]]
+name = "PHOTOS"
+class_name = "PhotoAlbum"
+
+[[migrations]]
+tag = "photos-1"
+new_sqlite_classes = ["PhotoAlbum"]
+
 # Secrets, set with `npx wrangler secret put <NAME>`, never committed:
 #   TURNSTILE_SECRET  the Turnstile widget's secret key
 #   LEADS_PULL_KEY    key the crew's own machine uses on GET /api/leads and for pay links
