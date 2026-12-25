@@ -69,7 +69,7 @@ SITE = {
     "min_hours": 2,
     "visit_min": P["MIN"],  # price menu v2: charged when the order adds up to less
     # Friend gift (/gift/?from=Kim&c=KIM-7Q): the friend gets money off a first job; the client
-    # who shares it gets nothing. Change the amounts here only; the page is built from them.
+    # who shares it may earn a thank-you (5 and 10 paid friends), disclosed on the page. Change the amounts here only; the page is built from them.
     "gift": {"small_usd": 50, "small_min_usd": 249, "big_usd": 100, "big_min_usd": 599, "valid_days": 90},
 }
 
