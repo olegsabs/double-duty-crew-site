@@ -29,7 +29,9 @@ USD = re.compile(r"\$\s?(\d[\d,]*)(?!\w)")
 SKIP = ("gift", "pay", "money", "hq", "j", "privacy", "terms", "check")
 OK = {2500, 500, 1500, 4000, 10000, 0, 1}
 # What stores ask for the closet systems themselves (closets_guide.json): not ours, and only on this page.
-STORE = {os.path.join("services", "closets", "index.html"): {150, 340, 400, 1100, 2100, 3400}}
+STORE = {os.path.join("services", "closets", "index.html"): {150, 340, 400, 1100, 2100, 3400},
+         # The demo names the friend's gift, filled from SITE["gift"] like /gift/ itself; every other amount there is still checked.
+         os.path.join("home", "index.html"): {50, 100, 249, 599}}
 
 
 def amounts(root):

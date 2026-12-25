@@ -177,7 +177,7 @@ body{padding-bottom:calc(var(--tell,150px) + 24px)}
 <dialog id="sheet" aria-labelledby="shTitle"></dialog>
 <nav class="tell" id="tell" aria-label="Demo"></nav>
 <script>{
-const GIFT={friendSmall:50,friendBig:100,friendBigMin:599,step5:5,visitUpTo:100,step10:10,giftBudget:200};
+const GIFT={friendSmall:__SMALL__,friendBig:__BIG__,friendBigMin:__BIG_MIN__,friendSmallMin:__SMALL_MIN__,step5:5,visitUpTo:100,step10:10,giftBudget:200};
 const B='$'+GIFT.giftBudget,V='$'+GIFT.visitUpTo,PICK_BY='June 25, 2028';
 const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)];
 const app=$('#app'),sheet=$('#sheet'),skip=$('#skip'),calm=matchMedia('(prefers-reduced-motion:reduce)');
@@ -295,7 +295,7 @@ const dots=n=>`<div class="dots" role="img" aria-label="${n} of 10 pegs">${Array
 const NAMES=['Nora','Mike','Priya','Tom','Ana','Luis','Beth','Sam','Joy','Ray'];
 const views={
 invite(n=S.n||0){S.shown=n;const names=NAMES;return `<h1 tabindex="-1" style="margin-top:12px">Your gift is ready to send</h1>
- <div class="ticket"><svg viewBox="0 0 160 120" aria-hidden="true"><g transform="translate(-24 8)"><ellipse cx="80" cy="50" rx="30" ry="15" fill="${C.cd}" transform="rotate(35 80 50)"/><ellipse cx="128" cy="50" rx="30" ry="15" fill="${C.cd}" transform="rotate(-35 128 50)"/><circle cx="104" cy="62" r="11" fill="${C.coral}"/></g></svg><span>A gift from you</span><b>$${GIFT.friendSmall} off</b><span>your friend’s first job from $249.<br>$${GIFT.friendBig} off from $${GIFT.friendBigMin}.</span></div>
+ <div class="ticket"><svg viewBox="0 0 160 120" aria-hidden="true"><g transform="translate(-24 8)"><ellipse cx="80" cy="50" rx="30" ry="15" fill="${C.cd}" transform="rotate(35 80 50)"/><ellipse cx="128" cy="50" rx="30" ry="15" fill="${C.cd}" transform="rotate(-35 128 50)"/><circle cx="104" cy="62" r="11" fill="${C.coral}"/></g></svg><span>A gift from you</span><b>$${GIFT.friendSmall} off</b><span>your friend’s first job from $${GIFT.friendSmallMin}.<br>$${GIFT.friendBig} off from $${GIFT.friendBigMin}.</span></div>
  <p class="small muted" style="margin-top:10px">Your friend sees your first name on it.</p>
  <p class="ask">Who just moved, bought a TV, or has a box still waiting in the garage?</p>
  <div id="send">${S.sent?`<h2 style="margin-bottom:6px">Nice.</h2><p class="muted" style="margin-bottom:14px">When your friend texts us, you’ll see it here.</p><button class="btn line" data-a="send">Send to someone else</button>`:`<button class="btn main" data-a="send">Send the gift</button>`}</div>
@@ -408,7 +408,7 @@ const STORY=[
 {v:'month',en:'A month later: one honest question. Tap an answer.',ru:'Прошёл месяц. Один честный вопрос. Нажми любой ответ.'},
 {v:'bday',en:'On her next visit to the page, one small question.',ru:'Она зашла ещё раз. Один маленький вопрос.'},
 {v:'card',en:'On the day, a real card comes in the mail.',ru:'В этот день приходит настоящая открытка по почте.'},
-{v:'invite',en:'Dana gives a friend $50 off. Tap a gift below to set her goal.',ru:'Дана дарит подруге $50. Ниже нажми на подарок: это её цель.'},
+{v:'invite',en:'Dana gives a friend $__SMALL__ off. Tap a gift below to set her goal.',ru:'Дана дарит подруге $__SMALL__. Ниже нажми на подарок: это её цель.'},
 {v:'mail1',en:'Her friend Nora’s job is done. Dana gets this email.',ru:'У подруги Норы всё сделали. Дане приходит письмо.'},
 {v:'knock',en:'The first brass peg goes in.',ru:'Первый латунный шкант встаёт на место.'},
 {v:'c5',en:'Five friends later. The next visit is on us.',ru:'Пять друзей. Следующий визит за наш счёт.'},

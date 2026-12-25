@@ -2525,10 +2525,10 @@ def llms_txt():
     return "\n".join(lines) + "\n"
 
 
-def gift_page():
+def gift_page(page="gift.html"):
     g = SITE["gift"]
     assert 0 < g["small_usd"] < g["big_usd"] and g["small_min_usd"] < g["big_min_usd"] and g["small_usd"] < g["small_min_usd"]
-    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "static", "gift.html"), encoding="utf-8") as f:
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "static", page), encoding="utf-8") as f:
         html = f.read()
     for key, val in (("__SMALL_MIN__", g["small_min_usd"]), ("__BIG_MIN__", g["big_min_usd"]),
                      ("__SMALL__", g["small_usd"]), ("__BIG__", g["big_usd"]), ("__DAYS__", g["valid_days"])):
@@ -2707,8 +2707,7 @@ def main(out):
     os.makedirs(os.path.join(out, "hq", "how"))  # how to put it on the phone's home screen
     shutil.copy(os.path.join(here, "static", "hq-how.html"), os.path.join(out, "hq", "how", "index.html"))
     # The showing: a made-up client's whole path, for people we hand the link to. Unlisted and noindex, sends nothing.
-    os.makedirs(os.path.join(out, *DEMO, "home"))
-    shutil.copy(os.path.join(here, "static", "demo", "home.html"), os.path.join(out, *DEMO, "home", "index.html"))
+    write(out, "/" + "/".join(DEMO) + "/home/", gift_page("demo/home.html"))
     write(out, "/" + "/".join(DEMO) + "/", moved_page("/" + "/".join(DEMO) + "/home/"))  # the path before payment takes this address when it is ready
     write(out, "/prices.json", json.dumps(P, indent=1) + "\n")  # HQ reads it every hour to compare the live site with the menu
     write(out, "/404.html", not_found())
