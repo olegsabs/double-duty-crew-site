@@ -308,51 +308,54 @@
   }
 })();
 
-// A 3D picture inside the feed. Its frames follow the place of the picture on the screen and catch up with a slight lag;
+// 3D pictures inside the feed. The frames of each follow the place of the picture on the screen and catch up with a slight lag;
 // the page is never held. One frame is decoded at a time, so an old phone skips frames instead of piling them up.
 (function () {
-  var pic = document.querySelector('[data-win]');
-  if (!pic || !window.createImageBitmap || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var sizes = pic.dataset.sizes.split(' ').map(Number), last = sizes.length - 1, at = [], sum = 0;
-  sizes.forEach(function (n) { at.push(sum); sum += n; });
-  var pack = null, asked = false, near = false, cur = 0, shown = -1, busy = false, raf = 0, ctx = null, seen = {};
-  function tell(ev) { if (!seen[ev]) { seen[ev] = 1; document.dispatchEvent(new CustomEvent('ddc:track', { detail: { ev: ev } })); } }
+  if (!window.createImageBitmap || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  [].forEach.call(document.querySelectorAll('[data-win]'), play);
 
-  function goal() {   // 0 when the picture comes in from below, 1 when its top is near the top of the screen
-    var r = pic.getBoundingClientRect(), h = innerHeight, from = h * .8, to = Math.min(h * .14, h - r.height - 40);
-    return Math.max(0, Math.min(1, (from - r.top) / (from - to))) * last;
-  }
-  function show(i) {
-    busy = true;
-    createImageBitmap(pack.slice(at[i], at[i] + sizes[i], 'image/webp')).then(function (b) {
-      if (!ctx) {
-        var c = document.createElement('canvas');
-        c.width = b.width; c.height = b.height; ctx = c.getContext('2d'); ctx.drawImage(b, 0, 0); pic.appendChild(c);
-      } else ctx.drawImage(b, 0, 0);
-      b.close(); shown = i; busy = false; wake();
-    }, function () { pack = null; });
-  }
-  function tick() {
-    raf = 0;
-    if (!pack || !near) return;
-    var g = goal();
-    cur += (g - cur) * .14;
-    if (Math.abs(g - cur) < .3) cur = g;
-    var i = Math.round(cur);
-    if (i !== shown && !busy) show(i);
-    if (i > last * .3) tell('lp_window');
-    if (i === last) tell('lp_window_end');
-    if (cur !== g) wake();
-  }
-  function wake() { if (!raf && near && pack) raf = requestAnimationFrame(tick); }
-  new IntersectionObserver(function (e) {
-    near = e[e.length - 1].isIntersecting;
-    if (near && !asked) {
-      asked = true;
-      fetch(pic.dataset.win).then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) { if (b.size === sum) { pack = b; cur = goal() * .6; wake(); } }).catch(function () {});
+  function play(pic) {
+    var sizes = pic.dataset.sizes.split(' ').map(Number), last = sizes.length - 1, at = [], sum = 0;
+    sizes.forEach(function (n) { at.push(sum); sum += n; });
+    var pack = null, asked = false, near = false, cur = 0, shown = -1, busy = false, raf = 0, ctx = null, seen = {}, name = pic.dataset.name || 'lp_window';
+    function tell(ev) { if (!seen[ev]) { seen[ev] = 1; document.dispatchEvent(new CustomEvent('ddc:track', { detail: { ev: ev } })); } }
+
+    function goal() {   // 0 when the picture comes in from below, 1 when its top is near the top of the screen
+      var r = pic.getBoundingClientRect(), h = innerHeight, from = h * .8, to = Math.min(h * .14, h - r.height - 40);
+      return Math.max(0, Math.min(1, (from - r.top) / (from - to))) * last;
     }
-    wake();
-  }, { rootMargin: '60% 0px 60% 0px' }).observe(pic);
-  addEventListener('scroll', wake, { passive: true });
-  addEventListener('resize', wake);
+    function show(i) {
+      busy = true;
+      createImageBitmap(pack.slice(at[i], at[i] + sizes[i], 'image/webp')).then(function (b) {
+        if (!ctx) {
+          var c = document.createElement('canvas');
+          c.width = b.width; c.height = b.height; ctx = c.getContext('2d'); ctx.drawImage(b, 0, 0); pic.appendChild(c);
+        } else ctx.drawImage(b, 0, 0);
+        b.close(); shown = i; busy = false; wake();
+      }, function () { pack = null; });
+    }
+    function tick() {
+      raf = 0;
+      if (!pack || !near) return;
+      var g = goal();
+      cur += (g - cur) * .14;
+      if (Math.abs(g - cur) < .3) cur = g;
+      var i = Math.round(cur);
+      if (i !== shown && !busy) show(i);
+      if (i > last * .3) tell(name);
+      if (i === last) tell(name + '_end');
+      if (cur !== g) wake();
+    }
+    function wake() { if (!raf && near && pack) raf = requestAnimationFrame(tick); }
+    new IntersectionObserver(function (e) {
+      near = e[e.length - 1].isIntersecting;
+      if (near && !asked) {
+        asked = true;
+        fetch(pic.dataset.win).then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) { if (b.size === sum) { pack = b; cur = goal() * .6; wake(); } }).catch(function () {});
+      }
+      wake();
+    }, { rootMargin: '60% 0px 60% 0px' }).observe(pic);
+    addEventListener('scroll', wake, { passive: true });
+    addEventListener('resize', wake);
+  }
 })();

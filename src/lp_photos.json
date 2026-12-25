@@ -7,10 +7,11 @@
  "shelves": 19109111, "pictures": 5905067, "curtains": 28098308, "door": 9788371, "handles": 25525670, "tv": 39338464,
  "band-tv": 14614673, "band-furniture": 7535012, "band-handyman": 5673447,
  "arm-tile": 8089078, "look-marble": 6636297, "look-dusk": 8089078, "look-oak": 6934267, "look-white": 6782368, "look-green": 7546648,
- "win-tv, studs-480, how-hang, how-done": "frames of our own 3D scene of the TV wall (package dd01-06479980, square, 1080)", "*-tile": "crops of the picture of the same name",
+ "win-tv, studs-480": "frames of our own 3D scene of the TV wall (package dd01-06479980, square, 1080)", "*-tile": "crops of the picture of the same name",
  "look-closet": 7535017, "look-float": 5673446, "look-table": 6934264, "look-cat": 6580399, "look-stand": 7535010,
  "look-art": 6636257, "look-frame": 7546215, "look-curtain": 7587780, "look-mirror": 6580393, "look-shelves": 5673447, "anchor-tile": 6956846, "dresser-tile": 6956842,
- "win-furniture, how-build, how-built": "frames of our own 3D scene of the console (package dd01-f13ee44a, square, 640)",
- "win-wall, patch-tile, how-paint, how-room": "frames of our own 3D scene of the small repairs (package dd01-990824e7, square, 640)",
+ "win-furniture": "frames of our own 3D scene of the console (package dd01-f13ee44a, square, 640)",
+ "win-wall, patch-tile": "frames of our own 3D scene of the small repairs (package dd01-990824e7, square, 640)",
+ "how-1, how-2, how-3": "our own Blender render: walnut board, brass numbers (phone screen: 7546217)",
  "arm": "our own photo, src/static/work/tv-mount-1200.jpg"
 }
