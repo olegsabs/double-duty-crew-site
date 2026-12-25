@@ -9,7 +9,8 @@
   "form_h": "Get your flat price",
   "form_p": "Tell us the TV size and the wall. We text back one total within the hour, 8 am to 8 pm.",
   "details": "TV size, wall, anything else",
-  "photo": "tv-wall",
+  "photo": "tv-mount",
+  "photo_alt": "Our work: a full-motion mount, bolted into solid framing. Delray Beach, December 2026.",
   "service": "tv-mounting",
   "more": "See everything else we do"
  },

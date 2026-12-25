@@ -1714,7 +1714,7 @@ def ads_page(a):
     <div class="cta"><a class="btn btn-accent" href="#quote">Get my price{icon("right")}</a><a class="btn btn-light" {call}>{icon("phone")}Call us</a></div>
     <figure class="lp-rv"><blockquote>“{escape(quote_one)}”</blockquote><figcaption>{escape(reviews[0])} · Thumbtack</figcaption></figure>
   </div>
-  <figure class="shot"><picture>{source}<img src="/work/{a['photo']}-640.jpg" srcset="/work/{a['photo']}-640.jpg 640w, /work/{a['photo']}-1200.jpg 1200w" sizes="(min-width:900px) 46vw, 92vw" width="1200" height="900" alt="{escape(alt)}"></picture></figure>
+  <div><figure class="shot"><picture>{source}<img src="/work/{a['photo']}-640.jpg" srcset="/work/{a['photo']}-640.jpg 640w, /work/{a['photo']}-1200.jpg 1200w" sizes="(min-width:900px) 46vw, 92vw" width="1200" height="900" alt="{escape(alt)}"></picture></figure><p class="hint">{escape(alt)}</p></div>
 </div></section>
 {middle}
 {ads_form(t, a, name)}
