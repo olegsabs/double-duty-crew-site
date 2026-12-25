@@ -43,9 +43,9 @@ const locales = {
     "Servicios"
   ],
   "nav.kits": [
-    "Комплекты",
-    "Комплекти",
-    "Paquetes"
+    "Цены",
+    "Ціни",
+    "Precios"
   ],
   "nav.how": [
     "Как работаем",
@@ -212,16 +212,6 @@ const locales = {
     "До плану",
     "Añadir al plan"
   ],
-  "kits.title": [
-    "Выберите комнату",
-    "Виберіть кімнату",
-    "Elige una habitación"
-  ],
-  "kits.help": [
-    "Снимите галочки с готовых работ. Минимальная сумма действует на весь выезд.",
-    "Зніміть позначки з готових робіт. Мінімальна сума діє на весь виїзд.",
-    "Desmarca lo que ya está hecho. El mínimo se aplica una sola vez por visita."
-  ],
   "kits.media": [
     "ТВ-зона",
     "ТВ-зона",
@@ -352,21 +342,6 @@ const locales = {
     "Як проходить цей день",
     "Cómo es ese día"
   ],
-  "kits.nursery": [
-    "Детская: сборка",
-    "Дитяча: збирання",
-    "Cuarto del bebé: armado"
-  ],
-  "kits.use": [
-    "В план",
-    "До плану",
-    "Añadir al plan"
-  ],
-  "kits.edit": [
-    "Открыть план",
-    "Відкрити план",
-    "Ver el plan"
-  ],
   "kits.total": [
     "Итого за выезд",
     "Разом за виїзд",
@@ -422,15 +397,80 @@ const locales = {
     "Кріплення від перекидання",
     "Anclaje antivuelco"
   ],
+  "plan.go": [
+    "Дальше",
+    "Далі",
+    "Continuar"
+  ],
+  "room.nursery": [
+    "Детская",
+    "Дитяча",
+    "Cuarto del bebé"
+  ],
+  "room.note": [
+    "Комнаты для примера, это не фото наших работ.",
+    "Кімнати для прикладу, це не фото наших робіт.",
+    "Habitaciones de ejemplo, no son fotos de nuestros trabajos."
+  ],
+  "room.also": [
+    "В тот же выезд",
+    "У той самий виїзд",
+    "En la misma visita"
+  ],
+  "room.all": [
+    "Показать все цены",
+    "Показати всі ціни",
+    "Ver todos los precios"
+  ],
+  "form.more": [
+    "Добавить здание или комментарий",
+    "Додати будівлю або коментар",
+    "Añadir edificio o comentario"
+  ],
+  "tag.tv": [
+    "Телевизор",
+    "Телевізор",
+    "TV"
+  ],
+  "tag.sound": [
+    "Саундбар",
+    "Саундбар",
+    "Barra de sonido"
+  ],
+  "tag.cover": [
+    "Кабель-канал",
+    "Кабель-канал",
+    "Canaleta"
+  ],
+  "tag.console": [
+    "Тумба под ТВ",
+    "Тумба під ТВ",
+    "Mueble de TV"
+  ],
+  "tag.crib": [
+    "Кроватка",
+    "Ліжечко",
+    "Cuna"
+  ],
+  "tag.dresser": [
+    "Комод",
+    "Комод",
+    "Cómoda"
+  ],
+  "tag.anchor": [
+    "Крепление к стене",
+    "Кріплення до стіни",
+    "Fijación a la pared"
+  ],
   "plan.title": [
     "Один выезд, одна цена",
     "Один виїзд, одна ціна",
     "Una visita, un precio"
   ],
   "plan.help": [
-    "Выберите работы. До выезда подтвердим полную стоимость по SMS.",
-    "Виберіть роботи. До виїзду підтвердимо повну вартість у SMS.",
-    "Elige las tareas. Confirmaremos el precio total por mensaje antes de ir."
+    "Выберите комнату и коснитесь того, что нужно. Цена сложится сама.",
+    "Виберіть кімнату й торкніться того, що потрібно. Ціна складеться сама.",
+    "Elige una habitación y toca lo que necesitas. El precio se suma solo."
   ],
   "plan.other": [
     "Другая задача",
@@ -508,9 +548,9 @@ const locales = {
     "Tipo de pared"
   ],
   "plan.note": [
-    "Добавьте работу или опишите задачу ниже.",
-    "Додайте роботу або опишіть завдання нижче.",
-    "Añade una tarea o cuéntanos qué necesitas abajo."
+    "Коснитесь предмета в комнате. До выезда подтвердим полную стоимость по SMS.",
+    "Торкніться предмета в кімнаті. До виїзду підтвердимо повну вартість у SMS.",
+    "Toca un objeto de la habitación. Confirmamos el precio total por mensaje antes de ir."
   ],
   "plan.checkNote": [
     "Проверим список и пришлём итоговую цену.",
@@ -523,9 +563,9 @@ const locales = {
     "Acorta tus comentarios para que quepa el plan completo."
   ],
   "quote.title": [
-    "Узнайте цену",
-    "Дізнайтеся ціну",
-    "Recibe tu precio"
+    "Куда и когда приехать",
+    "Куди й коли приїхати",
+    "Dónde y cuándo"
   ],
   "quote.multi": [
     "Несколько услуг",
@@ -551,16 +591,6 @@ const locales = {
     "Наверх ↑",
     "Вгору ↑",
     "Volver arriba ↑"
-  ],
-  "plan.edit": [
-    "Изменить услуги в плане ↑",
-    "Змінити послуги в плані ↑",
-    "Editar servicios en el plan ↑"
-  ],
-  "kits.surcharge": [
-    "В плане учтём доплату $[W1a] за тип стены.",
-    "У плані врахуємо доплату $[W1a] за тип стіни.",
-    "Tu tipo de pared añade $[W1a] al plan."
   ],
   "hi": [
     "Здравствуйте, Double Duty Crew!",
@@ -980,7 +1010,6 @@ function setLanguage(code) {
   for (const button of all('[data-lang-switch]')) button.setAttribute('aria-pressed', String(button.dataset.langSwitch === code));
   if(form.elements.phone.validity.customError) form.elements.phone.setCustomValidity(text('phoneErr'));
   updatePlan();
-  for (const kit of kits) updateKit(kit);
 }
 for (const b of all('[data-lang-switch]')) b.addEventListener('click', () => {
   if (b.dataset.langSwitch === language) return;
@@ -989,7 +1018,7 @@ for (const b of all('[data-lang-switch]')) b.addEventListener('click', () => {
   location.href = b.dataset.href + (low ? '#plan' : '');
 });
 
-// Reuse the small encoded photos for local previews and kits.
+// Reuse the small encoded photos for local previews.
 const gallery = gallerySources();
 for (const img of all('[data-asset]')) {
   img.srcset=gallery[img.dataset.asset]+' 1x';
@@ -1118,60 +1147,87 @@ function put(input,n) {
 }
 let planned = '';
 let activeServices = [];
-// Keep a room ledger. Two rooms can both need a dresser, but tapping
-// the same room twice must never bill for a second copy.
-let allocations = {};
-const unitsElsewhere = (key,room) => Object.entries(allocations)
-  .reduce((sum,[name,units])=>sum+(name===room ? 0 : units[key]||0),0);
-function commitRoom(kit){
-  const room=kit.dataset.kit;
-  const next=kitLines(kit);
-  const prev=allocations[room]||{};
-  for(const key of new Set([...Object.keys(prev),...Object.keys(next)])){
-    const manual=Math.max(0,selected(fields[key])-unitsElsewhere(key,room)-(prev[key]||0));
-    const extra = Math.max(0,manual-Math.max(0,(next[key]||0)-(prev[key]||0)));
-    put(fields[key],unitsElsewhere(key,room)+(next[key]||0)+extra);
-  }
-  allocations[room]=next;
+// The rooms are a picture of the plan: a thing stands in the room while its line is in the plan.
+// Two rooms can both need a dresser, so a line of two fills two rooms.
+const tags = all('.v2-room input[data-task]');
+const tagsOf = key => tags.filter(t=>t.dataset.task===key);
+// The count each picture was last drawn for. A room fills by itself only when a count grows elsewhere,
+// so a thing taken out of the picture stays out while more of the same are in the plan.
+let drawn = {};
+function tapTag(tag){
+  const field=fields[tag.dataset.task];
+  put(field, selected(field)+(tag.checked ? 1 : -1));
+  drawn[tag.dataset.task]=selected(field);
   changePlan();
 }
-function reconcileRooms(){
-  const available=Object.fromEntries(Object.entries(fields).map(([key,input])=>[key,selected(input)]));
-  for(const room of Object.keys(allocations)){
-    const old=allocations[room];
-    for(const key of Object.keys(old)){
-      if(!fields[key]){delete old[key];continue;}
-      const count=Math.min(available[key],old[key]);
-      available[key]-=count;
-      if(count!==old[key]){
-        const kit=kits.find(k=>k.dataset.kit===room);
-        all('input[data-task="'+key+'"]',kit).forEach((input,i)=>input.checked=i<count);
-        old[key]=count;
-      }
-    }
-    if(!Object.values(old).some(Boolean))delete allocations[room];
+function furnishRooms(){
+  for(const key of new Set(tags.map(t=>t.dataset.task))){
+    const row=tagsOf(key), count=selected(fields[key]);
+    let on=row.filter(t=>t.checked).length;
+    for(const t of [...row].reverse()) if(on>count && t.checked){t.checked=false;on--;}
+    let grew=count-(drawn[key]||0);
+    for(const t of row) if(grew>0 && on<count && !t.checked){t.checked=true;on++;grew--;}
+    drawn[key]=count;
   }
+  for(const tab of all('[data-tab]')){
+    const n=all('input:checked',kits.find(k=>k.dataset.kit===tab.dataset.tab)).length;
+    const badge=$('[data-count]',tab);
+    badge.hidden=!n;
+    badge.textContent=n||'';
+  }
+}
+function showRoom(name){
+  for(const kit of kits)kit.hidden=kit.dataset.kit!==name;
+  for(const tab of all('[data-tab]'))tab.setAttribute('aria-pressed',String(tab.dataset.tab===name));
+}
+// The lines of the visit under the room: the same fields as in the full list, so either place can change them.
+function drawPicked(rows){
+  const list=$('[data-visit-lines]');
+  const held=list.contains(document.activeElement) ? document.activeElement.dataset : null;
+  list.hidden=list.parentNode.hidden=!rows.length;
+  list.replaceChildren(...rows.map(({key,label,quantity,cost,many})=>{
+    const li=document.createElement('li');
+    const name=document.createElement('span');
+    name.textContent=label;
+    const price=document.createElement('b');
+    price.textContent=cost;
+    const button=(step,sign,hint)=>{
+      const b=document.createElement('button');
+      b.type='button';
+      b.dataset.line=key;
+      b.dataset.by=step;
+      b.dataset.ev='line';
+      b.textContent=sign;
+      b.setAttribute('aria-label',text(hint)+': '+label);
+      return b;
+    };
+    const tools=document.createElement('span');
+    tools.className='v2-line-tools';
+    if(many){
+      const n=document.createElement('span');
+      n.textContent=quantity;
+      tools.append(button(-1,'−','plan.less'),n,button(1,'+','plan.more'));
+    } else tools.append(button(-1,'×','plan.less'));
+    li.append(name,price,tools);
+    return li;
+  }));
+  if(held?.line) ($('[data-line="'+held.line+'"][data-by="'+held.by+'"]',list) || $('button',list))?.focus({preventScroll:true});
 }
 function planSnapshot(){
   const values = {};
   for(const [k,input] of Object.entries(fields)) if(selected(input)) values[k]=selected(input);
-  const rooms={};
-  for(const kit of kits)rooms[kit.dataset.kit]={added:!!allocations[kit.dataset.kit],checks:all('input',kit).map(input=>input.checked)};
-  return {values,wall:getWall().value,rooms};
+  return {values,wall:getWall().value,tags:tags.map(t=>Number(t.checked))};
 }
 function restorePlan(data) {
-  allocations={};
-  for(const kit of kits){
-    const state=data?.rooms?.[kit.dataset.kit];
-    all('input',kit).forEach((input,i)=>input.checked=state?.checks?.[i]??true);
-    if(state?.added)allocations[kit.dataset.kit]=kitLines(kit);
-  }
+  // A draft from before the rooms has no tags: the rooms are then furnished from its values.
+  tags.forEach((t,i)=>{t.checked=!!data?.tags?.[i];});
   for(const [k,input] of Object.entries(fields)) put(input,Number(data?.values?.[k])||0);
+  drawn = {};
+  if(data?.tags) for(const [k,input] of Object.entries(fields)) drawn[k]=selected(input);
   const wall = all('input[name=wall]',builder).find(el=>el.value===data?.wall) || $('input[name=wall]',builder);
   wall.checked = true;
   document.dispatchEvent(new CustomEvent('v2setwall',{detail:wall.value}));
   updatePlan();
-  for(const item of kits)updateKit(item);
 }
 function resetPlan(){
   service.selectedIndex=0;
@@ -1184,14 +1240,15 @@ function validateNotes(){
   const long=planDetails().length>600;
   $('[data-i18n="plan.limit"]').hidden=!long;
   notes.setCustomValidity(long?text('plan.limit'):'');
+  if(long) $('.v2-more-info').open=true;     // the browser cannot point at a field in a closed fold
 }
 function show(root,key,on){$('[data-i18n="'+key+'"]',root).hidden=!on;}
 function updatePlan(sync=false) {
   const wall = getWall();
   fields.second.disabled = !fields.tv.checked;
   if (fields.second.disabled) fields.second.checked=false;
-  reconcileRooms();
-  const costs=[], lines=[];
+  furnishRooms();
+  const costs=[], lines=[], rows=[];
   activeServices=[];
   let check=false, pieces=0, assembly=0;
   for (const [i,group] of groups.entries()){
@@ -1206,6 +1263,7 @@ function updatePlan(sync=false) {
       if (!quantity) continue;
       let amount = quantity * Number(item.dataset.u ?? item.dataset.p);
       let label=text($('[data-i18n]',item.closest('.v2-line')).dataset.i18n);
+      const name=label;     // the wall is chosen right under the lines, so the line itself stays short
       if(item===fields.tv || item===fields.second){
         amount=Number(fields.tv.dataset.p)+Number(wall.dataset.p)-(item.hasAttribute('data-second') ? Number(builder.dataset.off) : 0);
         if (item===fields.tv) label+=' ('+text('how.'+wall.value+'Wall')+')';
@@ -1215,6 +1273,7 @@ function updatePlan(sync=false) {
       cost+=amount;
       count+=quantity;
       lines.push(label+(quantity>1?' ×'+quantity:'')+(amount?' '+usd(amount):''));
+      rows.push({key:item.dataset.key,label:name,quantity,cost:amount?usd(amount):'',many:item.type==='number'});
     }
     if(count) activeServices.push(i+1);
     costs.push(cost);
@@ -1230,7 +1289,11 @@ function updatePlan(sync=false) {
   const total=subtotal ? Math.max(floor,subtotal) : 0;
   const hasTasks=!!activeServices.length;
   const summary=$('.v2-summary');
-  $('[data-edit-plan]').hidden=!activeServices.length;
+  drawPicked(rows);
+  $('[data-wall-pick]').hidden=!fields.tv.checked;
+  // The rooms already say which service it is.
+  $('.v2-service',form).hidden=hasTasks;
+  for(const chip of all('[data-chip]')) chip.setAttribute('aria-pressed',String(!!selected(fields[chip.dataset.chip])));
   for (const o of service.options) if(o.index) o.disabled=activeServices.length>0 && o.index!==service.selectedIndex;
   const quoteOnly=!hasTasks && !!service.value;
   check ||= quoteOnly;
@@ -1249,42 +1312,28 @@ function updatePlan(sync=false) {
 }
 function changePlan(sync=true){
   updatePlan(sync);
-  for (const kit of kits)updateKit(kit);
   $('#v2-sent').hidden=true;
   saveDraft();
 }
-function kitLines(kit){
-  const units={};
-  for(const item of all('input:checked',kit))units[item.dataset.task]=(units[item.dataset.task]||0)+1;
-  return units;
-}
-function updateKit(kit) {
-  const built=all('input:checked',kit).filter(input=>PIECES.includes(input.dataset.task));
-  const assembly=built.reduce((sum,input)=>sum+Number(input.dataset.p),0);
-  const saved=volume(built.length,assembly);
-  const raw=all('input:checked',kit).reduce((sum,input)=>sum+Number(input.dataset.p),0)-saved.off;
-  showVolume(kit,assembly,saved);
-  const floor=Number(built.length ? kit.dataset.minFurniture : kit.dataset.min);
-  const included=raw && allocations[kit.dataset.kit];
-  if(kit.dataset.kit==='media')show(kit,'kits.surcharge',Number(getWall().dataset.p)&&kitLines(kit).tv);
-  $('[data-total]',kit).value=usd(raw ? Math.max(floor,raw) : 0);
-  show(kit,'kits.minimum',raw>0 && raw<floor);
-  show(kit,'kits.edit',included);
-  show(kit,'kits.use',!included);
-  const action=$('[data-add]',kit);
-  if(raw) action.removeAttribute('aria-disabled'); else action.setAttribute('aria-disabled','true');
-}
-for (const kit of kits){
-  kit.addEventListener('change',()=>{
-    if(allocations[kit.dataset.kit])commitRoom(kit);
-    else { updateKit(kit); saveDraft(); }
-  });
-  $('[data-add]',kit).addEventListener('click',e=>{
-    if(!all('input:checked',kit).length){e.preventDefault();return;}
-    commitRoom(kit);
-    groups.forEach((group,i)=>group.open=activeServices.includes(i+1));
-  });
-}
+for(const tab of all('[data-tab]')) tab.addEventListener('click',()=>showRoom(tab.dataset.tab));
+for(const chip of all('[data-chip]')) chip.addEventListener('click',()=>{
+  const field=fields[chip.dataset.chip];
+  put(field,selected(field)?0:1);
+  if(field===fields.first && !field.checked) put(fields.extra,0);
+  changePlan();
+  // Another task has no price without words, so its field opens at once.
+  if(field===fields.other && field.checked){
+    $('.v2-more-info').open=true;
+    notes.focus();
+  }
+});
+$('[data-visit-lines]').addEventListener('click',e=>{
+  const b=e.target.closest('[data-line]');
+  if(!b) return;
+  const field=fields[b.dataset.line];
+  put(field,selected(field)+Number(b.dataset.by));
+  field.dispatchEvent(new Event('input',{bubbles:true}));
+});
 for(const btn of all('[data-pick]')) btn.addEventListener('click',()=>{
   const key=btn.dataset.pick;
   const index=groups.findIndex(g=>g.dataset.group===key);
@@ -1292,6 +1341,7 @@ for(const btn of all('[data-pick]')) btn.addEventListener('click',()=>{
   if(initial) fields[initial].checked=true;
   else if(!activeServices.length)service.selectedIndex=index+1;
   groups.forEach((g,i)=>g.open=i===index);
+  showRoom(key==='furniture'?'bed':'media');
   changePlan(!!initial);
 });
 builder.addEventListener('click',e=>{
@@ -1303,6 +1353,7 @@ builder.addEventListener('click',e=>{
 });
 builder.addEventListener('input',e=>{
   const input=e.target;
+  if(input.dataset.task) return tapTag(input);
   if(input.type==='number' && input.value!=='') put(input,selected(input));
   if(input===fields.extra && selected(input)) fields.first.checked=true;
   if(input===fields.first && !input.checked) put(fields.extra,0);
@@ -1311,7 +1362,6 @@ builder.addEventListener('input',e=>{
 });
 builder.addEventListener('focusout',e=>{if(e.target.type==='number')put(e.target,selected(e.target));});
 $('[data-clear]').addEventListener('click',()=>{
-  allocations={};
   for(const item of Object.values(fields))put(item,0);
   changePlan();
 });
@@ -1382,6 +1432,7 @@ function saveDraft() {
     else if (draft.cityName) [...c.options].forEach((o, i) => { if (i && o.value === draft.cityName) c.selectedIndex = i; });
     phone.setCustomValidity('');
     restorePlan(draft.plan ?? null);
+    if (draft.details || draft.building) $('.v2-more-info').open = true;
   }
   // The board in coast.js reads the city from the form; a restored draft sets it without a change event.
   const restored = () => { loadDraft(); document.dispatchEvent(new CustomEvent('v2draft')); };
