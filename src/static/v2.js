@@ -1151,10 +1151,13 @@ let activeServices = [];
 // Two rooms can both need a dresser, so a line of two fills two rooms.
 const tags = all('.v2-room input[data-task]');
 const tagsOf = key => tags.filter(t=>t.dataset.task===key);
+// The count each picture was last drawn for. A room fills by itself only when a count grows elsewhere,
+// so a thing taken out of the picture stays out while more of the same are in the plan.
+let drawn = {};
 function tapTag(tag){
   const field=fields[tag.dataset.task];
-  const others=tagsOf(tag.dataset.task).filter(t=>t!==tag && t.checked).length;
-  put(field, tag.checked ? selected(field)+1 : others);
+  put(field, selected(field)+(tag.checked ? 1 : -1));
+  drawn[tag.dataset.task]=selected(field);
   changePlan();
 }
 function furnishRooms(){
@@ -1162,7 +1165,9 @@ function furnishRooms(){
     const row=tagsOf(key), count=selected(fields[key]);
     let on=row.filter(t=>t.checked).length;
     for(const t of [...row].reverse()) if(on>count && t.checked){t.checked=false;on--;}
-    for(const t of row) if(on<count && !t.checked){t.checked=true;on++;}
+    let grew=count-(drawn[key]||0);
+    for(const t of row) if(grew>0 && on<count && !t.checked){t.checked=true;on++;grew--;}
+    drawn[key]=count;
   }
   for(const tab of all('[data-tab]')){
     const n=all('input:checked',kits.find(k=>k.dataset.kit===tab.dataset.tab)).length;
@@ -1217,6 +1222,8 @@ function restorePlan(data) {
   // A draft from before the rooms has no tags: the rooms are then furnished from its values.
   tags.forEach((t,i)=>{t.checked=!!data?.tags?.[i];});
   for(const [k,input] of Object.entries(fields)) put(input,Number(data?.values?.[k])||0);
+  drawn = {};
+  if(data?.tags) for(const [k,input] of Object.entries(fields)) drawn[k]=selected(input);
   const wall = all('input[name=wall]',builder).find(el=>el.value===data?.wall) || $('input[name=wall]',builder);
   wall.checked = true;
   document.dispatchEvent(new CustomEvent('v2setwall',{detail:wall.value}));
