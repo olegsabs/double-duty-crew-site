@@ -1218,11 +1218,13 @@ def home_v2(lang):
 
     # Prices live in the template as numbers; they must be the menu's. A menu change fails the build here.
     fp = dict(FURN_P)
-    menu = {"tv": TV_P["base"], "cover": TV_P["cord"], "sound": TV_P["soundbar"], "bed": fp["kingbed"], "night": fp["nightstand"], "console": fp["desk"],
+    menu = {"tv": TV_P["base"], "cover": TV_P["cord"], "sound": TV_P["soundbar"], "bed": fp["bed"], "night": fp["nightstand"], "console": fp["desk"],
             "dresser": fp["dresser"], "crib": fp["crib"], "anchor": fp["antitip"]}
     for key, price in menu.items():
         found = set(re.findall(rf'data-(?:key|task)="{key}" data-[pu]="(\d+)"', body))
         assert found == {str(price)}, (key, found, price)
+    for key, codes in {"bed": ("bed", "kingbed", "storagebed"), "dresser": ("dresser", "dresser5", "dresser7")}.items():
+        assert re.search(rf'data-key="{key}" data-u="\d+" data-kinds="{",".join(str(fp[c]) for c in codes)}"', body), key
     assert f'data-calc data-min="{VM}" data-min-furniture="{FVM}" data-off="{TV_P["second_off"]}"' in body
     assert body.count(f'data-min="{VM}" data-min-furniture="{FVM}"') == 1
     assert set(re.findall(r'name="wall" value="(?:metal|concrete)" data-core data-p="(\d+)"', body)) == {str(TV_P["hard"])}
