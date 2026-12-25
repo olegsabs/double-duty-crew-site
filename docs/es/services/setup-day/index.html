@@ -65,8 +65,8 @@
   </figure>
   </div>
 </div></section>
-<link rel="stylesheet" href="/film.css?v=6e9912a5">
-<link rel="stylesheet" href="/film-service.css?v=6e9912a5">
+<link rel="stylesheet" href="/film.css?v=c7fc73b3">
+<link rel="stylesheet" href="/film-service.css?v=c7fc73b3">
 <script>(function(h){var c=navigator.connection||{},t="deviceMemory" in navigator;var s=c.saveData||/2g$/.test(c.effectiveType||"")||(t&&(navigator.deviceMemory<=2||navigator.hardwareConcurrency<=2));h.classList.add(matchMedia("(prefers-reduced-motion: reduce)").matches?"film-calm":s?"film-ask":"film-on")})(document.documentElement)</script>
 <section class="v2-film-track" id="film" data-film="/film/dd01-56ec106a/home/" data-room="stage" data-told="4,6,7" data-pace="0,141,290,440,586,700,803,938,1085,1217,1335,1477,1626,1776,1925,2075,2225,2374,2523,2646,2741,2874,3023,3173,3322,3470,3618,3768,3918,4067,4215,4343,4454,4585,4733,4883,5033,5182,5325,5470,5617,5756,5897,6028,6130,6235,6380,6539,6699,6855,6976,7068,7162,7266,7390,7541,7691,7841,7991,8140,8290,8440,8589,8739,8888,9038,9188,9337,9482,9604,9685,9746,9813,9884,9950,10000" style="--screens:5.99;--hold:0.4" aria-label="Película: Setup Day: su casa en un día">
   <div class="v2-film-stage">
@@ -85,7 +85,7 @@
   </div>
 </section>
 <script>(function(){var t=document.getElementById("film"),h=document.documentElement,done=false;if(!t)return;
-function go(){if(done)return;done=true;var s=document.createElement("script");s.src="/film.js?v=6e9912a5";s.onload=function(){window.ddcHomeFilm=ddcFilm.mount(t)};s.onerror=function(){h.classList.remove("film-on")};document.head.appendChild(s)}
+function go(){if(done)return;done=true;var s=document.createElement("script");s.src="/film.js?v=c7fc73b3";s.onload=function(){window.ddcHomeFilm=ddcFilm.mount(t)};s.onerror=function(){h.classList.remove("film-on")};document.head.appendChild(s)}
 function near(){h.classList.add("film-font");if(h.classList.contains("film-on"))go()}
 if("IntersectionObserver" in window)new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();near()}},{rootMargin:"150% 0px"}).observe(t);else near()
 var a=t.querySelector(".v2-film-ask");if(a)a.addEventListener("click",function(){h.classList.remove("film-ask","film-calm");h.classList.add("film-on","film-font");go();t.scrollIntoView()})})()</script>
