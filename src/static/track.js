@@ -31,6 +31,11 @@
       if (d.ev === 'film_room') tag('film_room', d.room);
     }
     if (!d.name || d.name === d.ev) return;
+    // app.js and v2.js send Google and Meta only real contacts. Every other tap (rooms, price chips,
+    // menu, calculator) goes to Google from here as tap_<name>. The film reports itself through `ev`.
+    if (!/^(lead|call|sms|email|film_.*)$/.test(d.name)) {
+      try { if (window.gtag) gtag('event', 'tap_' + d.name, { page_type: kind }); } catch (err) {}
+    }
     try {
       if (window.clarity) {
         clarity('event', d.name);
