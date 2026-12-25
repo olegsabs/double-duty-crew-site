@@ -50,6 +50,9 @@ dialog{border:0;border-radius:18px;padding:18px;width:min(560px,calc(100vw - 24p
 .rows{display:flex;margin:0 0 12px;border-bottom:1px solid var(--line)}.rows button{flex:1 1 auto;border:0;border-radius:0;padding:0 2px;color:var(--muted);font-size:15px;white-space:nowrap;border-bottom:3px solid transparent}.rows [aria-pressed=true]{color:var(--ink);font-weight:700;border-color:var(--teal)}
 .chips{display:flex;gap:8px;overflow-x:auto;margin:0 -16px 14px;padding:2px 16px;scrollbar-width:none}.chips button{flex:none;font-size:15px;color:var(--muted)}.chips [aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:600}
 .fuel{display:flex;align-items:center;gap:8px;margin:10px 0 0;font-size:14px;color:var(--muted)}.fuel svg{width:46px;height:27px;flex:none}.fuel.hot{color:var(--coral);font-weight:650}.fuel.warm{color:#7d5a00;font-weight:600}
+.goal{margin:12px 0 0;font-size:14px}.goal .top>:last-child{font-weight:650}.track{height:8px;border-radius:4px;background:var(--line);margin:5px 0;overflow:hidden}.track i{display:block;height:100%;border-radius:4px;background:var(--teal)}
+.fact{margin:8px 0 0;font-size:15px}details:not([open]) .fact{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.say{display:flex;gap:8px;align-items:flex-end;margin-top:12px}.say label{flex:1;margin:0}
 #door{max-width:420px;margin:8vh auto 0}
 </style>
 </head>
@@ -69,10 +72,11 @@ ru: { hq: "Double Duty HQ", oleg: "Олег", vova: "Вова", both: "Оба", 
  load: "Открываю штаб…", net: "Нет связи. Показываю последнее, что загрузилось. Твои нажатия не пропадут.", upd: "Обновлено {t}", stale: "Штаб молчит с {t}. Данные могли устареть.", empty: "Штаб ещё не прислал данные. Загляни через пару минут.", sending: "Отправляю: {n}",
  who: "Кто ты?", pass: "Пароль", enter: "Войти", make: "Придумай пароль, {n}", makep: "Не короче 8 знаков. Его знаешь только ты: восстановить его нельзя, можно только получить новую ссылку.", again: "Ещё раз", save: "Сохранить и войти", short: "Пароль короче 8 знаков", differ: "Пароли не совпали", wrong: "Не подошло. Проверь пароль. Если забыл, попроси новую ссылку.", used: "Пароль уже придуман? Введи его. Если ещё нет, ссылка устарела или не успела дойти: подожди минуту и открой её снова.", knock: "Открыть ссылку снова", wait: "Слишком много попыток. Подожди 15 минут.", offline: "Нет связи. Попробуй ещё раз.", face: "Войти по {f}", faceoff: "Не вышло. Введи пароль, потом включи вход по {f} заново.", faceask: "Входить по {f}?", facehelp: "Один раз подтвердишь, и пароль больше не понадобится. Он останется запасным.", faceon: "Включить {f}", facelater: "Не сейчас", facedone: "Готово, дальше вход по {f}.", faceno: "Этот телефон или браузер так не умеет. Пароль работает как раньше.", facepass: "Чтобы включить {f}, введи пароль ещё раз", facehere: "Вход по Face ID здесь не работает. Открой doubledutycrew.com/hq в Chrome или Safari, там он есть.", bio: "отпечатку или лицу", out: "Выйти", outall: "Выйти на всех телефонах", account: "Твой вход", close: "Закрыть",
  t_tasks: "Задачи", t_dec: "Решения", t_money: "Деньги", t_work: "Claude",
- add: "Новая задача", all: "Все", mine: "Мои", nothing: "Пусто", s_open: "Сделать", s_doing: "В работе", s_waiting: "Ждём", s_done: "Готово", s_dropped: "Убрано", s_ask: "Ещё нужно?", askh: "Просрочено больше трёх дней. Назначь новый срок или убери. Без ответа за неделю задача уйдёт в «Убрано» сама. Деньги, документы и клиентов штаб сам не убирает.", need: "Новый срок", auto: "убрал штаб: срок прошёл, ответа не было", hold: "Ждём", holdq: "Чего или кого ждём?",
+ add: "Новая задача", all: "Все", mine: "Мои", nothing: "Пусто", s_open: "Сделать", s_doing: "В работе", s_waiting: "Ждём", s_done: "Готово", s_dropped: "Убрано", auto: "убрал штаб: срок прошёл, никто не написал", leaves: "Если никто не напишет, {d} штаб уберёт её сам.", stays: "Срок прошёл. Деньги, документы и клиентов штаб сам не убирает.",
+ opens: "Откроет", next: "Следующий уровень", taken: "Уровень взят", of: "{n} из {m}", say: "Напиши, что изменилось", sayh: "Например: «готово», «не нужно», «перенеси на пятницу». Штаб прочитает и сам закроет, уберёт или перенесёт.", did: { wait: "штаб читает", none: "штаб прочитал, задача осталась как была", done: "штаб закрыл задачу", dropped: "штаб убрал задачу", doing: "штаб отметил: в работе", waiting: "штаб отметил: ждём", open: "штаб вернул задачу", due: "штаб перенёс на {d}" },
  topic: "Тема", topicown: "Или своя тема", none: "без темы", topics: { clients: "Клиенты", money: "Деньги", docs: "Документы", reviews: "Отзывы", ads: "Реклама", tools: "Инструмент" }, mins: "Сколько займёт сама работа", mlist: { "": "не знаю", 30: "полчаса", 60: "час", 120: "2 часа", 240: "полдня", 480: "день", 1440: "3 дня" }, left: "осталось {t}", over: "просрочено {t}", d: ["день", "дня", "дней"], h: ["час", "часа", "часов"],
- what: "Что сделать", why: "Зачем", lead: "Кто ведёт", due: "Срок", nodue: "без срока", late: "просрочено, было {d}", till: "до {d}", cost: "Стоимость, $", costh: "Пусто, если цена не известна. 0, если бесплатно.", per: "Как платим", once: "один раз", month: "в месяц", year: "в год", unknown: "цена не известна", free0: "бесплатно",
- start: "Взяли в работу", done: "Готово", reopen: "Вернуть", edit: "Изменить", drop: "Убрать", note: "Написать", spend: "Предложить трату", send: "Отправить", pend: "записываю", nowhy: "Зачем: пока не написано",
+ what: "Что сделать", why: "Зачем", lead: "Кто ведёт", due: "Срок", nodue: "без срока", till: "до {d}", cost: "Стоимость, $", costh: "Пусто, если цена не известна. 0, если бесплатно.", per: "Как платим", once: "один раз", month: "в месяц", year: "в год", unknown: "цена не известна", free0: "бесплатно",
+ reopen: "Вернуть", edit: "Изменить", note: "Написать", send: "Отправить", pend: "записываю",
  dadd: "Предложить трату", dhelp: "Трата из общих денег идёт только после «да» от обоих. Новая сумма снова спрашивает обоих.", title: "На что", gives: "Что даёт", risk: "Чем рискуем", yes: "Да", no: "Нет", later: "Отложить", by: "Предложил: {n}", noans: "ещё не ответил", v_yes: "да", v_no: "нет", v_later: "отложить", price: "Изменить сумму", paid: "Я оплатил", withdraw: "Убрать", whyno: "Что не так? Напиши партнёру", whylater: "До чего откладываем?", needprice: "Сначала узнаем цену, потом решаем.", paidh: "Сумма попадёт в учёт бригады как расход, который оплатил ты.", paids: "Сколько заплатил, $",
  g_me: "Ждут твоего ответа", g_other: "Ждут партнёра или цены", g_agreed: "Решили оба, ещё не оплачено", g_later: "Отложено", g_closed: "История", st_declined: "не делаем", st_paid: "оплачено {d}", st_withdrawn: "убрано",
  free: "Свободно в кассе", cash: "Касса бригады", reserve: "Резерв", agreed: "Решили потратить", ahead: "Что впереди", asked: "На решении у вас", intasks: "Цена открытых задач без решения", unk: "Ещё без цены: {n}", since: "С {d}", earned: "Заработали", spent: "Расходы и лиды", profit: "Прибыль", book: "Открыть весь учёт", moneyh: "Числа из учёта бригады, второго учёта нет.",
@@ -82,10 +86,11 @@ uk: { hq: "Double Duty HQ", oleg: "Олег", vova: "Вова", both: "Обид�
  load: "Відкриваю штаб…", net: "Немає зв'язку. Показую останнє, що завантажилося. Твої натискання не зникнуть.", upd: "Оновлено {t}", stale: "Штаб мовчить з {t}. Дані могли застаріти.", empty: "Штаб ще не надіслав дані. Зазирни за кілька хвилин.", sending: "Надсилаю: {n}",
  who: "Хто ти?", pass: "Пароль", enter: "Увійти", make: "Придумай пароль, {n}", makep: "Не коротше 8 знаків. Його знаєш тільки ти: відновити його не можна, можна лише отримати нове посилання.", again: "Ще раз", save: "Зберегти й увійти", short: "Пароль коротший за 8 знаків", differ: "Паролі не збіглися", wrong: "Не підійшло. Перевір пароль. Якщо забув, попроси нове посилання.", used: "Пароль уже придумано? Введи його. Якщо ще ні, посилання застаріло або не встигло дійти: зачекай хвилину і відкрий його знову.", knock: "Відкрити посилання знову", wait: "Забагато спроб. Зачекай 15 хвилин.", offline: "Немає зв'язку. Спробуй ще раз.", face: "Увійти через {f}", faceoff: "Не вийшло. Введи пароль, потім увімкни вхід через {f} знову.", faceask: "Входити через {f}?", facehelp: "Один раз підтвердиш, і пароль більше не знадобиться. Він лишиться запасним.", faceon: "Увімкнути {f}", facelater: "Не зараз", facedone: "Готово, далі вхід через {f}.", faceno: "Цей телефон або браузер так не вміє. Пароль працює як раніше.", facepass: "Щоб увімкнути {f}, введи пароль ще раз", facehere: "Вхід через Face ID тут не працює. Відкрий doubledutycrew.com/hq у Chrome або Safari, там він є.", bio: "відбиток або обличчя", out: "Вийти", outall: "Вийти на всіх телефонах", account: "Твій вхід", close: "Закрити",
  t_tasks: "Задачі", t_dec: "Рішення", t_money: "Гроші", t_work: "Claude",
- add: "Нова задача", all: "Усі", mine: "Мої", nothing: "Порожньо", s_open: "Зробити", s_doing: "У роботі", s_waiting: "Чекаємо", s_done: "Готово", s_dropped: "Прибрано", s_ask: "Ще потрібно?", askh: "Прострочено більше трьох днів. Признач новий термін або прибери. Без відповіді за тиждень задача піде в «Прибрано» сама. Гроші, документи і клієнтів штаб сам не прибирає.", need: "Новий термін", auto: "прибрав штаб: термін минув, відповіді не було", hold: "Чекаємо", holdq: "Чого або кого чекаємо?",
+ add: "Нова задача", all: "Усі", mine: "Мої", nothing: "Порожньо", s_open: "Зробити", s_doing: "У роботі", s_waiting: "Чекаємо", s_done: "Готово", s_dropped: "Прибрано", auto: "прибрав штаб: термін минув, ніхто не написав", leaves: "Якщо ніхто не напише, {d} штаб прибере її сам.", stays: "Термін минув. Гроші, документи і клієнтів штаб сам не прибирає.",
+ opens: "Відкриє", next: "Наступний рівень", taken: "Рівень узято", of: "{n} з {m}", say: "Напиши, що змінилося", sayh: "Наприклад: «готово», «не треба», «перенеси на п'ятницю». Штаб прочитає і сам закриє, прибере або перенесе.", did: { wait: "штаб читає", none: "штаб прочитав, задача лишилася як була", done: "штаб закрив задачу", dropped: "штаб прибрав задачу", doing: "штаб відзначив: у роботі", waiting: "штаб відзначив: чекаємо", open: "штаб повернув задачу", due: "штаб переніс на {d}" },
  topic: "Тема", topicown: "Або своя тема", none: "без теми", topics: { clients: "Клієнти", money: "Гроші", docs: "Документи", reviews: "Відгуки", ads: "Реклама", tools: "Інструмент" }, mins: "Скільки займе сама робота", mlist: { "": "не знаю", 30: "пів години", 60: "година", 120: "2 години", 240: "пів дня", 480: "день", 1440: "3 дні" }, left: "ще {t}", over: "прострочено {t}", d: ["день", "дні", "днів"], h: ["година", "години", "годин"],
- what: "Що зробити", why: "Навіщо", lead: "Хто веде", due: "Термін", nodue: "без терміну", late: "прострочено, було {d}", till: "до {d}", cost: "Вартість, $", costh: "Порожньо, якщо ціна не відома. 0, якщо безкоштовно.", per: "Як платимо", once: "один раз", month: "на місяць", year: "на рік", unknown: "ціна не відома", free0: "безкоштовно",
- start: "Взяли в роботу", done: "Готово", reopen: "Повернути", edit: "Змінити", drop: "Прибрати", note: "Написати", spend: "Запропонувати витрату", send: "Надіслати", pend: "записую", nowhy: "Навіщо: поки не написано",
+ what: "Що зробити", why: "Навіщо", lead: "Хто веде", due: "Термін", nodue: "без терміну", till: "до {d}", cost: "Вартість, $", costh: "Порожньо, якщо ціна не відома. 0, якщо безкоштовно.", per: "Як платимо", once: "один раз", month: "на місяць", year: "на рік", unknown: "ціна не відома", free0: "безкоштовно",
+ reopen: "Повернути", edit: "Змінити", note: "Написати", send: "Надіслати", pend: "записую",
  dadd: "Запропонувати витрату", dhelp: "Витрата зі спільних грошей іде лише після «так» від обох. Нова сума знову питає обох.", title: "На що", gives: "Що дає", risk: "Чим ризикуємо", yes: "Так", no: "Ні", later: "Відкласти", by: "Запропонував: {n}", noans: "ще не відповів", v_yes: "так", v_no: "ні", v_later: "відкласти", price: "Змінити суму", paid: "Я оплатив", withdraw: "Прибрати", whyno: "Що не так? Напиши партнеру", whylater: "До чого відкладаємо?", needprice: "Спочатку дізнаємося ціну, потім вирішуємо.", paidh: "Сума потрапить в облік бригади як витрата, яку оплатив ти.", paids: "Скільки заплатив, $",
  g_me: "Чекають твоєї відповіді", g_other: "Чекають партнера або ціни", g_agreed: "Вирішили обидва, ще не оплачено", g_later: "Відкладено", g_closed: "Історія", st_declined: "не робимо", st_paid: "оплачено {d}", st_withdrawn: "прибрано",
  free: "Вільно в касі", cash: "Каса бригади", reserve: "Резерв", agreed: "Вирішили витратити", ahead: "Що попереду", asked: "На вашому рішенні", intasks: "Ціна відкритих задач без рішення", unk: "Ще без ціни: {n}", since: "З {d}", earned: "Заробили", spent: "Витрати й ліди", profit: "Прибуток", book: "Відкрити весь облік", moneyh: "Числа з обліку бригади, другого обліку немає.",
@@ -106,7 +111,7 @@ const day = (s) => s ? s.slice(8, 10) + "." + s.slice(5, 7) : "";
 const time = (s) => new Date(s).toLocaleString(lang, { timeZone: "America/New_York", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
 const name = (w) => w === who ? t("you") : t(w);
 // everything a person typed goes in as text, never as markup
-function el(tag, cls, ...kids) { const e = document.createElement(tag); if (cls) e.className = cls; e.append(...kids.flat().filter((k) => k !== null && k !== undefined && k !== "" && k !== false)); return e; }
+function el(tag, cls, ...kids) { const e = document.createElement(tag); if (cls) e.className = cls; e.append(...kids.flat(2).filter((k) => k !== null && k !== undefined && k !== "" && k !== false)); return e; }
 function btn(text, on, cls = "") { const b = el("button", cls, text); b.type = "button"; b.onclick = on; return b; }
 const row = (a, b, cls = "", note = "") => el("div", "row " + cls, el("span", "", a, note ? el("small", "", note) : null), el("span", "", b));
 
@@ -299,9 +304,10 @@ function view() {
     else if (x) {
       x.pend = true;
       if (b.kind === "task.set") for (const k of ["text", "why", "owner", "due", "cost", "period", "topic", "minutes"]) if (k in b) x[k] = b[k];
-      if (b.kind === "task.set" && "due" in b) { x.asked = null; x.deadline = b.due ? ends(b.due) : null; }
-      if (b.kind === "task.state") { x.state = b.to; x.asked = null; x.auto = false; }
+      if (b.kind === "task.set" && "due" in b) { x.asked = x.leaves = null; x.deadline = b.due ? ends(b.due) : null; }
+      if (b.kind === "task.state") { x.state = b.to; x.asked = x.leaves = null; x.auto = false; }
       if (b.kind === "dec.vote") x.votes[who] = { vote: b.vote, at };
+      if (b.kind === "note") x.leaves = null;
       if (b.kind === "note" || b.text && b.kind === "dec.vote") x.notes.push({ who, text: b.text, at });
     }
   }
@@ -351,9 +357,9 @@ function taskForm(x) {
       if (Object.keys(diff).length) act("task.set", { id: x.id, ...diff });
     });
 }
-function decForm(task) {
-  ask(t("dadd"), [{ key: "title", label: t("title"), need: true, max: 200, value: task && task.text.slice(0, 200) }, ...pay(task || { cost: null, period: "once" }), { key: "gives", label: t("gives"), long: true, max: 600, value: task && task.why }, { key: "risk", label: t("risk"), long: true, max: 600 }],
-    (v) => { tab = "dec"; act("dec.add", { ...v, ...(task ? { task: task.id } : {}) }); }, t("dhelp"));
+function decForm() {
+  ask(t("dadd"), [{ key: "title", label: t("title"), need: true, max: 200 }, ...pay({ cost: null, period: "once" }), { key: "gives", label: t("gives"), long: true, max: 600 }, { key: "risk", label: t("risk"), long: true, max: 600 }],
+    (v) => { tab = "dec"; act("dec.add", v); }, t("dhelp"));
 }
 const say = (x) => ask(t("note"), [{ key: "text", label: t("note"), long: true, need: true, max: 1000 }], (v) => act("note", { id: x.id, text: v.text }));
 
@@ -379,20 +385,34 @@ function gauge(x) {
   put(arc(.02, .3), "#3f7d4e", 5, h === "cool" ? 1 : .3); put(arc(.38, .62), "#c08a12", 5, h === "warm" ? 1 : .3); put(arc(.7, .98), "#b54731", 5, h === "hot" ? 1 : .3); put(`M23 23L${at(f, 13)}`, "#14201f", 2.5, 1);
   return el("div", "fuel " + h, svg, el("span", "", t(left < 0 ? "over" : "left", { t: span(Math.abs(left)) }) + ", " + t("till", { d: day(x.due) })));
 }
+// what HQ did after it read a partner's words
+function answer(n) {
+  if (!["oleg", "vova"].includes(n.who)) return null;
+  const w = T[lang].did, all = n.did ? n.did.split(",") : ["wait"];
+  return el("small", "muted", all.map((k) => Object.hasOwn(w, k) ? w[k] : w.due.replace("{d}", day(k))).join(", "));
+}
+function level(g) {
+  const part = g.need ? Math.min(1, g.have / g.need) : 0, bar = el("i"); bar.style.width = part * 100 + "%";
+  return el("div", "goal", el("div", "top", el("span", "", t(part < 1 ? "next" : "taken") + ": " + g.title), el("span", "", t("of", { n: g.have, m: g.need }))), el("div", "track", bar), el("div", "muted", t("opens") + ": " + g.gives));
+}
+const drafts = new Map();  // half-typed words survive a redraw
+function sayForm(x) {
+  const [l, i] = field(t("say"), "input", { maxLength: 1000, value: drafts.get(x.id) || "", enterKeyHint: "send" }), form = el("form", "say", l, el("button", "main", t("send")));
+  i.dataset.say = x.id; i.oninput = () => drafts.set(x.id, i.value);
+  form.onsubmit = (e) => { e.preventDefault(); const text = i.value.trim(); if (!text) return i.focus(); drafts.delete(x.id); i.blur(); act("note", { id: x.id, text }); };
+  return [form, el("p", "muted small", t("sayh"))];
+}
+// No action buttons (Oleg, 12-25): the partners write what changed, HQ closes, drops or moves it
 function taskCard(x) {
-  const live = !["done", "dropped"].includes(x.state), timed = live && x.deadline && x.state !== "waiting" && !x.asked, late = live && x.due && x.due < data.today;
-  const when = timed ? "" : x.state === "dropped" && x.auto ? t("auto") : !live ? day(x.done) : !x.due ? t("nodue") : late && x.state !== "waiting" ? t("late", { d: day(x.due) }) : t("till", { d: day(x.due) });
+  const live = !["done", "dropped"].includes(x.state), timed = live && x.deadline && x.state !== "waiting", g = live && x.goal && data.goals && data.goals[x.goal];
+  const when = timed ? "" : x.state === "dropped" && x.auto ? t("auto") : !live ? day(x.done) : !x.due ? t("nodue") : t("till", { d: day(x.due) });
+  const fact = (k, v) => v ? el("p", "fact", el("b", "", t(k) + ": "), v) : null;
   const box = el("details", "card", el("summary", "", el("div", "top", el("h3", "", x.text), cost(x)),
-    el("p", "meta", [t(x.owner), x.topic ? topicName(x.topic) : "", when, x.notes.length ? "💬 " + x.notes.length : ""].filter(Boolean).join(", "), x.pend ? " " : "", pend(x)), timed ? gauge(x) : null));
-  const to = (s) => () => act("task.state", { id: x.id, to: s });
-  const wait = () => ask(t("hold"), [{ key: "text", label: t("holdq"), long: true, max: 1000 }], (v) => { if (v.text) act("note", { id: x.id, text: v.text }); act("task.state", { id: x.id, to: "waiting" }); });
-  const ask1 = x.asked && live ? el("div", "acts", btn(t("need"), () => ask(t("need"), [{ key: "due", label: t("due"), date: true, need: true }], (v) => act("task.set", { id: x.id, due: v.due })), "main"), btn(t("done"), to("done")), btn(t("drop"), to("dropped"))) : null;
-  const acts = x.fresh ? null : !live ? el("div", "acts", btn(t("reopen"), to("open"))) : el("div", "acts",
-    ask1 ? null : btn(t("done"), to("done"), "main"), x.state !== "doing" ? btn(t("start"), to("doing")) : null, x.state !== "waiting" ? btn(t("hold"), wait) : null, x.state !== "open" ? btn(t("s_open"), to("open")) : null,
-    btn(t("edit"), () => taskForm(x)), btn(t("note"), () => say(x)), btn(t("spend"), () => decForm(x)), ask1 ? null : btn(t("drop"), to("dropped"), "quiet"));
-  if (ask1) { ask1.onclick = (e) => e.preventDefault(); box.firstChild.append(ask1); }  // a tap here does not unfold the card
-  box.append(el("div", "more", x.why ? el("p", "", x.why) : el("p", "muted", t("nowhy")), notes(x), acts));
-  box.open = opened.has(x.id); box.addEventListener("toggle", () => box.open ? opened.add(x.id) : opened.delete(x.id));
+    el("p", "meta", [t(x.owner), x.topic ? topicName(x.topic) : "", when, x.notes.length ? "💬 " + x.notes.length : ""].filter(Boolean).join(", "), x.pend ? " " : "", pend(x)), timed ? gauge(x) : null,
+    timed && x.asked ? el("p", "fact muted", x.leaves ? t("leaves", { d: day(x.leaves) }) : t("stays")) : null, live ? [fact("why", x.why), fact("opens", x.opens)] : null, g ? level(g) : null));
+  box.append(el("div", "more", live ? null : [fact("why", x.why), fact("opens", x.opens)], x.notes.map((n) => el("div", "note", el("small", "muted", name(n.who) + ", " + time(n.at)), el("p", "", n.text), answer(n))),
+    x.fresh ? null : live ? [sayForm(x), btn(t("edit"), () => taskForm(x), "quiet")] : el("div", "acts", btn(t("reopen"), () => act("task.state", { id: x.id, to: "open" })))));
+  box.open = opened.has(x.id); box.firstChild.onclick = () => box.open ? opened.delete(x.id) : opened.add(x.id);  // before it turns: a redraw may come at once
   return box;
 }
 const press = (label, on, pick, cls = "") => { const b = btn(label, pick, cls); b.setAttribute("aria-pressed", on); return b; };
@@ -409,9 +429,9 @@ function tasksPage(d, page) {
   if (topics.length) page.append(el("div", "chips", topics.map((k) => press(topicName(k), about === k, () => { about = about === k ? null : k; draw(); }))));
   const list = own.filter((x) => !about || x.topic === about), of = (s) => list.filter((x) => x.state === s);
   page.append(el("div", "rows", ["open", "doing", "waiting", "done"].map((s) => press(t("s_" + s) + (s !== "done" && of(s).length ? " " + of(s).length : ""), line === s, () => { line = s; draw(); }))));
-  const some = of(line).sort((a, b) => line === "done" ? (b.done || "").localeCompare(a.done || "") : slack(a) - slack(b)), asked = some.filter((x) => x.asked && line !== "waiting"), rest = some.filter((x) => !asked.includes(x)), gone = line === "done" ? of("dropped") : [];
-  page.append(...rest.map(taskCard));
-  if (asked.length) page.append(el("h2", "", t("s_ask") + " " + asked.length), el("p", "muted small", t("askh")), ...asked.map(taskCard));
+  // the hottest on top; what HQ is about to put away itself is at the end
+  const some = of(line).sort((a, b) => line === "done" ? (b.done || "").localeCompare(a.done || "") : !!a.leaves - !!b.leaves || slack(a) - slack(b)), gone = line === "done" ? of("dropped") : [];
+  page.append(...some.map(taskCard));
   if (gone.length) page.append(el("h2", "", t("s_dropped")), ...gone.map(taskCard));
   if (!some.length && !gone.length) page.append(el("p", "muted", t("nothing")));
 }
@@ -467,7 +487,9 @@ function draw() {
   const d = view(), page = el("div"), n = d.decisions.filter(mineToAnswer).length;
   ({ tasks: tasksPage, dec: decPage, money: moneyPage, work: workPage })[tab](d, page);
   $("refused").replaceChildren(...refused.map((c, i) => el("div", "refused", t("not", { w: T[lang].r[c] || T[lang].r.unknown }), btn(t("ok"), () => { refused.splice(i, 1); draw(); }))));
+  const was = document.activeElement, on = was && was.dataset.say, from = on && was.selectionStart;
   $("page").replaceChildren(page);
+  if (on) { const i = [...page.querySelectorAll("[data-say]")].find((y) => y.dataset.say === on); if (i) { i.focus({ preventScroll: true }); i.setSelectionRange(from, from); } }
   $("nav").hidden = false;
   $("nav").replaceChildren(...["tasks", "dec", "money", "work"].map((k) => { const b = btn("", () => { tab = k; draw(); scrollTo(0, 0); }); b.append(t("t_" + k)); if (k === "dec" && n) b.append(el("i", "", String(n))); if (k === tab) b.setAttribute("aria-current", "page"); return b; }));
 }
