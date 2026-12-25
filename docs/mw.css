@@ -40,6 +40,7 @@
 .mw-sw-oak{border-color:#b98a57}
 .mw-sw-gold{border-color:#d9b765 #b8923e #a47f30 #c9a44f}
 .mw-sw-canvas{border:0;padding:0;box-shadow:2px 3px 5px #0005}
+.mw-sk{display:block;width:100%;height:46px;margin-bottom:5px;fill:var(--ink);opacity:.82}
 .mw-walls .mw-opt span{justify-items:center;padding:4px 0;background:none;box-shadow:none;text-align:center}
 .mw-walls .mw-opt b{font-size:12px;font-weight:500}
 .mw-dot{width:42px;height:42px;border-radius:50%;box-shadow:inset 0 0 0 1px #0002}
