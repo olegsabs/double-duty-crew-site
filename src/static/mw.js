@@ -39,8 +39,10 @@
     if (!own) return;
     var n = +val('set'), have = mine.slice(0, n).filter(Boolean).length;
     tag.textContent = 'Your photos: ' + have + ' of ' + n;
-    tryB.textContent = have < n ? 'Add ' + (n - have) + ' more' : 'Start again with other photos';
-    tryS.textContent = 'Tap a photo, then another frame, and they swap. Nothing is uploaded.';
+    tryB.textContent = picked >= 0 ? 'Replace this photo' : have < n ? 'Add ' + (n - have) + ' more' : 'Change a photo';
+    tryS.textContent = picked >= 0 ? 'Pick a new one here, or tap another frame to move it there.'
+      : have < n ? 'Tap a photo, then another frame, and they swap. Nothing is uploaded.'
+      : 'Tap the photo on the wall first, then pick a new one here.';
   }
   // Frame and mat are inches too, so they follow the width of the room.
   function scale() {
@@ -85,7 +87,7 @@
   }
   // The first batch picks the size of the wall. Later photos go into the empty frames; a full wall starts again.
   function add(files) {
-    var first = !own, total = files.length, tapped = startAt;
+    var first = !own, total = files.length, tapped = startAt, chosen = picked;
     startAt = -1;
     Promise.all(files.slice(0, SAMPLES).map(measure)).then(function (photos) {
       photos = photos.filter(Boolean);
@@ -100,10 +102,11 @@
       }
       var n = +val('set'), free = [], j;
       for (j = 0; j < n; j++) if (!mine[j]) free.push(j);
-      if (!free.length) {
-        mine.forEach(function (p) { if (p) URL.revokeObjectURL(p.u); });
-        mine = [];
-        for (j = 0; j < n; j++) free.push(j);
+      // A photo that is picked on the wall is the one to replace. Nothing else is ever thrown away.
+      if (chosen >= 0 && mine[chosen]) { URL.revokeObjectURL(mine[chosen].u); mine[chosen] = photos.shift(); }
+      else if (!free.length) {
+        fit.hidden = false;
+        fit.innerHTML = '<b>The wall is full.</b> Tap the photo you want to change, then pick a new one.';
       }
       photos.splice(free.length).forEach(function (p) { URL.revokeObjectURL(p.u); });
       if (tapped >= 0 && !mine[tapped]) { mine[tapped] = photos.shift(); free.splice(free.indexOf(tapped), 1); }
