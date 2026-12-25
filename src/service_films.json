@@ -1089,7 +1089,7 @@
  "storm": {
   "slug": "home-setup",
   "last": 590,
-  "screens": 8,
+  "screens": 8, "ranges": {"detail": [0, 80], "precise": [80, 150]},
   "text": {
    "en": {
     "cta": "Get my price",
