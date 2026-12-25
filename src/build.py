@@ -1068,7 +1068,7 @@ def film_block(lang):
     if f.get("cut") == "home2":      # version two, the console and the TV: cards and marks as the film team handed them over (film/take_player.py)
         h, t = FILM_HOME, FILM_HOME[lang]
         return film_markup(base=f'/film/{f["version"]}/{f["set"]}/', room=f["room"], told=h["told"], screens=h["screens"], label=t["label"],
-                           skip=t["skip"], skip_href="#kits", ask=t["ask"], more=FILM_T[lang]["more"], done_alt=t["done_alt"], cards=t["cards"], marks=h["marks"], skip_shown=True, rooms=film_rooms(lang), cut=f.get("cut_frame"))
+                           skip=t["skip"], skip_href="#setup-day", ask=t["ask"], more=FILM_T[lang]["more"], done_alt=t["done_alt"], cards=t["cards"], marks=h["marks"], skip_shown=True, rooms=film_rooms(lang), cut=f.get("cut_frame"))
     cards = ""
     names = ("bolt", "dock", "cam", "cap", "carcass", "legs", "done")      # the home cut's cards, as its meta.json names them
     assert len(t["cards"]) == len(names)
@@ -1076,7 +1076,7 @@ def film_block(lang):
         more = f'<a href="#plan" data-ev="film_cta">{escape(t["cta"])}</a>' if i == len(t["cards"]) else ""
         cards += f'<li data-card="{names[i - 1]}"><span class="v2-film-step">{i:02d} · {escape(step)}</span><h3>{escape(h)}</h3><p>{escape(p)}</p>{more}</li>'
     return film_markup(base=f'/film/{f["version"]}/{f["set"]}/', room=f["room"], told=f["told"], screens=f["screens"], label=t["label"],
-                       skip=t["skip"], skip_href="#kits", ask=t["ask"], more=FILM_T[lang]["more"], done_alt=t["done_alt"], cards=cards, skip_shown=True)
+                       skip=t["skip"], skip_href="#setup-day", ask=t["ask"], more=FILM_T[lang]["more"], done_alt=t["done_alt"], cards=cards, skip_shown=True)
 
 
 # The cities on the coast board, by county, north to south: its pins, its labels and the list beside it are all this table.
@@ -1224,7 +1224,7 @@ def home_v2(lang):
         found = set(re.findall(rf'data-(?:key|task)="{key}" data-[pu]="(\d+)"', body))
         assert found == {str(price)}, (key, found, price)
     assert f'data-calc data-min="{VM}" data-min-furniture="{FVM}" data-off="{TV_P["second_off"]}"' in body
-    assert body.count(f'data-min="{VM}" data-min-furniture="{FVM}"') == 4
+    assert body.count(f'data-min="{VM}" data-min-furniture="{FVM}"') == 1
     assert set(re.findall(r'name="wall" value="(?:metal|concrete)" data-core data-p="(\d+)"', body)) == {str(TV_P["hard"])}
 
     # Texts. An element with data-i18n holds text only, so everything up to the next tag is its text.
@@ -2743,6 +2743,7 @@ def main(out):
         shutil.copy(os.path.join(here, "static", f), os.path.join(out, f))
     shutil.copytree(os.path.join(here, "static", "work"), os.path.join(out, "work"), dirs_exist_ok=True)
     shutil.copytree(os.path.join(here, "static", "lp"), os.path.join(out, "lp"), dirs_exist_ok=True)  # stock photos of the ad pages, sources in src/lp_photos.json
+    shutil.copytree(os.path.join(here, "static", "rooms"), os.path.join(out, "rooms"), dirs_exist_ok=True)  # the rooms of the home plan: empty room + one layer per thing
     shutil.copytree(os.path.join(here, "static", "mw"), os.path.join(out, "mw"), dirs_exist_ok=True)  # the memory wall's room and sample photos
     os.makedirs(os.path.join(out, "coast"))
     for f in COAST_PICS:
