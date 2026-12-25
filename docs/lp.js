@@ -73,6 +73,17 @@
       });
     }
   }
+  // The strip of cards sways once when it comes into view, so it is clear that it slides. Not if it was already moved.
+  var strip = document.querySelector('.lp-strip');
+  if (strip && 'IntersectionObserver' in window) {
+    var sway = new IntersectionObserver(function (e) {
+      if (!e[0].isIntersecting) return;
+      sway.disconnect();
+      if (strip.scrollLeft < 4 && strip.scrollWidth > strip.clientWidth + 4) strip.classList.add('sway');
+    }, { threshold: .6 });
+    sway.observe(strip);
+  }
+
   if (ask) steps(ask);
   paint();
 

@@ -235,3 +235,5 @@
 .lp-sizes span{width:34px;text-align:center}
 .lp-sizes .on{font-weight:700;color:var(--ink)}
 .lp-stage[data-size] .lp-tv{transition:width .35s var(--ease)}
+.lp-strip.sway li{animation:lp-sway 1.5s .35s var(--ease)}
+@keyframes lp-sway{0%,100%{transform:none}28%{transform:translateX(-46px)}52%{transform:translateX(6px)}74%{transform:translateX(-18px)}}
