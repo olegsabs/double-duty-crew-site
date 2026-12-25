@@ -38,6 +38,7 @@ ul{margin:0 0 24px;padding-left:20px}li{margin:4px 0}
 .btn:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
 .code{text-align:center;margin:12px 0 0;font-size:14px}
 .code b{font-family:ui-monospace,Menlo,monospace;letter-spacing:.04em}
+.thanks{margin:0 0 22px}
 .fine{margin-top:26px;font-size:14px;color:var(--muted)}
 .fine p + p{margin-top:8px}
 footer{margin-top:36px;text-align:center;font-size:14px;color:var(--muted)}footer a{color:inherit;display:inline-block;padding:10px 4px}
@@ -54,6 +55,8 @@ footer{margin-top:36px;text-align:center;font-size:14px;color:var(--muted)}foote
 <div class="tier"><span>Jobs from $__SMALL_MIN__</span><b>−$__SMALL__</b></div>
 <div class="tier"><span>Jobs from $__BIG_MIN__</span><b>−$__BIG__</b></div>
 </div>
+<!-- FTC: the client who shares can earn a thank-you, so say it next to the offer, not in the fine print. -->
+<p class="thanks" id="thanks">Your friend may get a thank-you gift from us when friends they send book and pay for a job.</p>
 <ul>
 <li>TV mounting, furniture assembly, shelves, curtains, pictures, small repairs</li>
 <li>One fixed price before we start, no hourly surprises</li>
@@ -64,7 +67,6 @@ footer{margin-top:36px;text-align:center;font-size:14px;color:var(--muted)}foote
 <a class="btn line" href="tel:+17542310767">Or call (754) 231-0767</a>
 <div class="fine">
 <p>For a first job with Double Duty Crew, one gift per household. Valid for __DAYS__ days after you text us. If a bundle discount gives you more, you get the bigger one; they don't add up. Not exchangeable for cash.</p>
-<p id="nothing">Your friend gets nothing for sharing this. It's simply their gift to you.</p>
 </div>
 <footer><a href="/">doubledutycrew.com</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">SMS terms</a></footer>
 </main>
@@ -77,7 +79,7 @@ footer{margin-top:36px;text-align:center;font-size:14px;color:var(--muted)}foote
   if(!code&&name)code=name.toUpperCase().replace(/[^A-Z]/g,'').slice(0,10)+'-GIFT';
   if(name){
     document.getElementById('from').textContent=name+' sent you a gift';
-    document.getElementById('nothing').textContent=name+' gets nothing for sharing this. It\u2019s simply their gift to you.';
+    document.getElementById('thanks').textContent=name+' may get a thank-you gift from us when friends they send book and pay for a job.';
     document.title=name+'\u2019s gift | Double Duty Crew';
   }
   var body='Hi! '+(name?name+' sent me a gift':'A friend sent me a gift')+(code?'. Code '+code:'')+'. I need help with: ';
