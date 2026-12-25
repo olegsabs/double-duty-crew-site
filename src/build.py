@@ -1751,6 +1751,11 @@ def ads_window(w):
 """
 
 
+def by_model(code):
+    """Assembly is priced by the model (menu rule): until a photo of the box label its price is a "from". A11 is taking the boxes out, a firm price."""
+    return bool(re.fullmatch(r"A\d+[a-z]*", code)) and code != "A11"
+
+
 def ads_tile(x):
     """A picture that puts a thing on the list; its counter appears once it is there. The numbers live in inputs of the price builder:
     "of" = one input per size of the thing, "first" + "extra" = one price for the first "free" pieces and another for each next one,
@@ -1759,7 +1764,7 @@ def ads_tile(x):
     def amount(v):
         return fill(v).lstrip("$").replace(",", "")
     def num(it, more=""):
-        return (f'<input class="ask-raw" type="number" min="0" max="20" value="0" data-u="{amount(it[1])}" data-code="{it[2]}" data-label="{escape(it[0])}" aria-label="{escape(it[0])}"{" data-from" if x.get("from") else ""}{more}>')
+        return (f'<input class="ask-raw" type="number" min="0" max="20" value="0" data-u="{amount(it[1])}" data-code="{it[2]}" data-label="{escape(it[0])}" aria-label="{escape(it[0])}"{" data-from" if x.get("from") or by_model(it[2]) else ""}{more}>')
     raw = "".join(num(it, f' data-piece="{x["piece"]}"' if x.get("piece") else "") for it in x.get("of", []))
     if x.get("first"):
         n, v, c = x["first"]
@@ -1791,7 +1796,7 @@ def ads_steps(t, a, name):
         second = price == "second"
         num = "" if second else f' data-p="{fill(price).lstrip("$")}"'
         pic = f'<img src="/lp/{img}.webp" width="480" height="360" alt="" loading="lazy" decoding="async">' if img else '<i class="ask-q" aria-hidden="true">?</i>'
-        return (f'<label class="ask-tile{"" if img else " wide"}"><input type="{kind}" name="{group}"{num}{" data-second" if second else ""} data-code="{code}" data-label="{escape(label)}"{" checked" if on else ""}>'
+        return (f'<label class="ask-tile{"" if img else " wide"}"><input type="{kind}" name="{group}"{num}{" data-second" if second else ""}{" data-from" if by_model(code) else ""} data-code="{code}" data-label="{escape(label)}"{" checked" if on else ""}>'
                 f'{pic}<span><b>{escape(h)}</b>{f"<small>{escape(p)}</small>" if p else ""}<em>{escape(tag)}</em></span></label>')
     P = TV_P
     is_tv = a["slug"] == "tv-mounting"
@@ -1833,7 +1838,7 @@ def ads_steps(t, a, name):
         <p class="ask-sum"><span data-sum></span> <button type="button" data-goto="1">{escape(v['change'])}</button></p>
         <label class="ask-field">{escape(t['f_phone'])}<input name="phone" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" required></label>
         <label class="ask-field">{t['f_name']} (optional)<input name="name" maxlength="60" autocomplete="given-name"></label>
-        <details class="ask-more"><summary data-other-h="{escape(v.get('other_h', ''))}">{escape(v['note_h'])}</summary><textarea data-note rows="3" maxlength="400" aria-label="{escape(v['note_h'])}"></textarea></details>
+        <details class="ask-more"><summary data-note-h="{escape(v['note_h'])}" data-other-h="{escape(v.get('other_h', ''))}">{escape(v['note_h'])}</summary><textarea data-note rows="3" maxlength="400" aria-label="{escape(v['note_h'])}"></textarea></details>
         <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
         <label class="optin"><input type="checkbox" name="optin" value="yes"><span>{escape(t['optin'])} <a href="/privacy/">{escape(t['pp'])}</a> · <a href="/terms/">{escape(t['terms'])}</a></span></label>
         <div class="ts" data-ts></div>
@@ -1904,7 +1909,7 @@ def ads_sets(v):
             # "v" as a list: the first window has one price, the next ones another; "lump": one price for all of them.
             lump = isinstance(x.get("v"), list) or x.get("lump")
             one = TV_P["base"] if x.get("core") else sum(int(price(c).replace(",", "")) for c in (x["v"] if isinstance(x["v"], list) else [x["v"]]))
-            starts = "from " if x.get("from") else ""
+            starts = "from " if x.get("from") or any(by_model(c.strip("$[]")) for c in (x["v"] if isinstance(x.get("v"), list) else [x.get("v", "")])) else ""
             anyfrom = anyfrom or starts
             cost = one if lump else one * n
             total += cost

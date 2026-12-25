@@ -165,7 +165,7 @@
       Object.keys(c).forEach(function (k) { wall.classList.toggle(k, c[k]); });
       wall.style.setProperty('--inch', inch);
       q('[data-ask-inch]').textContent = inch + '″ TV';
-      return out.textContent;
+      return starts() + out.textContent;
     }
 
     function drawBag() {
@@ -192,7 +192,7 @@
         var t = things.filter(function (x) { return x.key === g.dataset.for; })[0];
         g.hidden = !t.count();
         g.querySelectorAll('input')[t.size()].checked = true;
-        [].forEach.call(g.querySelectorAll('[data-of]'), function (e) { e.textContent = '$' + t.of[+e.dataset.of].dataset.u; });
+        [].forEach.call(g.querySelectorAll('[data-of]'), function (e) { var i = t.of[+e.dataset.of]; e.textContent = (i.hasAttribute('data-from') ? 'from $' : '$') + i.dataset.u; });
       });
       say.textContent = !sum ? (photo ? say.dataset.photo : say.dataset.empty)
         : saving && !saving.hidden ? 'You save $' + saving.textContent.split('$').pop() + '. ' + (pieces < 5 ? say.dataset.five : '')
@@ -241,7 +241,7 @@
       if (head.dataset.otherH && list[now].dataset.id === 'phone') {
         var words = none || things.some(function (t) { return t.other && t.count(); });
         if (words && !told.note) { told.note = 1; head.parentNode.open = true; }
-        head.textContent = words ? (none ? 'What do you need done?' : head.dataset.otherH) : 'Add a note';
+        head.textContent = words ? (none ? 'What do you need done?' : head.dataset.otherH) : head.dataset.noteH;
       }
     }
 
