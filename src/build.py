@@ -958,7 +958,7 @@ def v2_text(lang, key, en):
 FILM_V = _h.sha1(b"".join(open(os.path.join(_STATIC, f), "rb").read() for f in ("film.css", "film.js", "film-service.css"))).hexdigest()[:8]
 FILM_T = {
     "en": {"label": "Film: the DD-01 walnut console is assembled from the first bolt to the finished piece on brass legs.",
-           "skip": "Skip the film", "ask": "Show the film", "done_alt": "The assembled DD-01 console: walnut, brass handles and legs", "cta": "Get my price",
+           "skip": "Skip the film", "ask": "Show the film", "more": "Keep scrolling", "done_alt": "The assembled DD-01 console: walnut, brass handles and legs", "cta": "Get my price",
            "cards": [("Bolt", "The bolt goes into the side panel", "Four turns, 3 mm thread pitch."),
                      ("Docking", "The side panel meets the base", "The dowel finds its hole and the bolt head slides into the channel."),
                      ("Cam lock", "Half a turn and the gap is closed", "The cam takes the bolt by its head and pulls the panels together."),
@@ -967,7 +967,7 @@ FILM_T = {
                      ("Legs", "The legs meet the floor", "Four legs, each on its own plate."),
                      ("Done", "This is how we assemble yours", "Every fitting seated, every gap closed, nothing left on the floor.")]},
     "ru": {"label": "Фильм: ореховая тумба DD-01 собирается от первого болта до готового изделия на латунных ножках.",
-           "skip": "Пропустить фильм", "ask": "Показать фильм", "done_alt": "Собранная тумба DD-01: орех, латунные ручки и ножки", "cta": "Узнать цену",
+           "skip": "Пропустить фильм", "ask": "Показать фильм", "more": "Листайте дальше", "done_alt": "Собранная тумба DD-01: орех, латунные ручки и ножки", "cta": "Узнать цену",
            "cards": [("Болт", "Болт входит в боковину", "Четыре оборота, шаг резьбы 3 мм."),
                      ("Стыковка", "Боковина идёт к основанию", "Шкант находит гнездо, головка болта уходит в канал."),
                      ("Эксцентрик", "Пол-оборота, и щель закрыта", "Эксцентрик берёт болт за головку и тянет панели друг к другу."),
@@ -976,7 +976,7 @@ FILM_T = {
                      ("Ножки", "Ножки встают на пол", "Четыре ножки, каждая на своей пластине."),
                      ("Готово", "Так мы собираем и вашу мебель", "Каждая стяжка на месте, каждая щель закрыта, на полу ничего не осталось.")]},
     "uk": {"label": "Фільм: горіхова тумба DD-01 збирається від першого болта до готового виробу на латунних ніжках.",
-           "skip": "Пропустити фільм", "ask": "Показати фільм", "done_alt": "Зібрана тумба DD-01: горіх, латунні ручки та ніжки", "cta": "Дізнатися ціну",
+           "skip": "Пропустити фільм", "ask": "Показати фільм", "more": "Гортайте далі", "done_alt": "Зібрана тумба DD-01: горіх, латунні ручки та ніжки", "cta": "Дізнатися ціну",
            "cards": [("Болт", "Болт входить у боковину", "Чотири оберти, крок різьби 3 мм."),
                      ("Стикування", "Боковина йде до основи", "Шкант знаходить гніздо, головка болта заходить у канал."),
                      ("Ексцентрик", "Пів оберта, і щілина закрита", "Ексцентрик бере болт за головку і стягує панелі одну до одної."),
@@ -985,7 +985,7 @@ FILM_T = {
                      ("Ніжки", "Ніжки стають на підлогу", "Чотири ніжки, кожна на своїй пластині."),
                      ("Готово", "Так ми збираємо і ваші меблі", "Кожна стяжка на місці, кожна щілина закрита, на підлозі нічого не лишилося.")]},
     "es": {"label": "Película: la consola de nogal DD-01 se arma desde el primer perno hasta la pieza terminada sobre patas de latón.",
-           "skip": "Saltar la película", "ask": "Ver la película", "done_alt": "La consola DD-01 armada: nogal, tiradores y patas de latón", "cta": "Ver mi precio",
+           "skip": "Saltar la película", "ask": "Ver la película", "more": "Siga bajando", "done_alt": "La consola DD-01 armada: nogal, tiradores y patas de latón", "cta": "Ver mi precio",
            "cards": [("Perno", "El perno entra en el panel lateral", "Cuatro vueltas, paso de rosca de 3 mm."),
                      ("Unión", "El lateral se une a la base", "La espiga encuentra su orificio y la cabeza del perno entra en el canal."),
                      ("Excéntrica", "Media vuelta y la junta se cierra", "La excéntrica toma el perno por la cabeza y junta los paneles."),
@@ -994,22 +994,29 @@ FILM_T = {
                      ("Patas", "Las patas tocan el piso", "Cuatro patas, cada una en su placa."),
                      ("Listo", "Así armamos también sus muebles", "Cada herraje en su lugar, cada junta cerrada, nada en el piso.")]},
 }
+# "<version>/<take>" -> {"screens", "hold", "pace"}: written by film/pace.py; a film without a row runs evenly
+FILM_PACE = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "film_pace.json"), encoding="utf-8"))
 # Before the first paint: film-on turns the list of cards into the film, so the page has its full length at once.
 FILM_HEAD = """<script>(function(h){var c=navigator.connection||{},t="deviceMemory" in navigator;var s=c.saveData||/2g$/.test(c.effectiveType||"")||(t&&(navigator.deviceMemory<=2||navigator.hardwareConcurrency<=2));h.classList.add(matchMedia("(prefers-reduced-motion: reduce)").matches?"film-calm":s?"film-ask":"film-on")})(document.documentElement)</script>
 """
 
 
-def film_markup(*, base, room, told, screens, label, skip, skip_href, ask, done_alt, cards, marks=None, skip_shown=False, rooms="", cut=None):
+def film_markup(*, base, room, told, screens, label, skip, skip_href, ask, more, done_alt, cards, marks=None, skip_shown=False, rooms="", cut=None):
     """The scroll film as its own section: a still and a list of cards until its script mounts the player.
     `skip_shown`: the way past the film stays in sight on the stage.
     `rooms`: the ready switch between two rooms of the same film; the page opens in `room`, the other loads on a tap.
+    `more`: the word of the nudge that shows at rest: the film goes on with the scroll.
     `cut`: the frame of the film's one hard cut; from there the player marks the track with data-after-cut.
     `cards` is the ready <li data-card> list; the player takes each card's frames from the package's meta.json."""
     r = base + room + "/"
+    # how the scroll runs through this film (film/pace.py): shorter where the picture hardly moves
+    way = FILM_PACE.get(base.removeprefix("/film/").rstrip("/"))
+    size = f"--screens:{way['screens']};--hold:{way['hold']}" if way else f"--screens:{screens}"
+    pace = f' data-pace="{",".join(map(str, way["pace"]))}"' if way else ""
     marks = f' data-marks="{escape(json.dumps(marks))}"' if marks else ""      # film frames with a name, for the words that move with it
     after = f' data-cut="{cut}"' if cut is not None else ""
     past = f'  <a class="v2-film-skip{" v2-film-skip-shown" if skip_shown else ""}" href="{skip_href}" data-ev="film_skip">{escape(skip)}</a>\n'
-    return f"""<section class="v2-film-track" id="film" data-film="{base}"{after} data-room="{room}" data-told="{told}"{marks} style="--screens:{screens}" aria-label="{escape(label)}">
+    return f"""<section class="v2-film-track" id="film" data-film="{base}"{after} data-room="{room}" data-told="{told}"{marks}{pace} style="{size}" aria-label="{escape(label)}">
 {"" if skip_shown else past}  <div class="v2-film-stage">
 {past if skip_shown else ""}    <div class="v2-film-load"></div>
 {rooms}    <div class="v2-film-pic">
@@ -1020,6 +1027,8 @@ def film_markup(*, base, room, told, screens, label, skip, skip_href, ask, done_
     <picture class="v2-film-done"><source media="(orientation: portrait)" srcset="{r}done-s.webp"><img src="{r}done-w.webp" alt="{escape(done_alt)}" loading="lazy" decoding="async"></picture>
     <ol class="v2-film-beats">{cards}</ol>
     <button class="v2-film-ask" type="button">{escape(ask)}</button>
+    <button class="v2-film-more" type="button" tabindex="-1" aria-hidden="true"><span>{escape(more)}</span><svg viewBox="0 0 16 16"><path d="M3 5.5l5 5 5-5"/></svg></button>
+    <i class="v2-film-line"></i>
   </div>
 </section>
 <script>(function(){{var t=document.getElementById("film"),h=document.documentElement,done=false;if(!t)return;
@@ -1058,7 +1067,7 @@ def film_block(lang):
     if f.get("cut") == "home2":      # version two, the console and the TV: cards and marks as the film team handed them over (film/take_player.py)
         h, t = FILM_HOME, FILM_HOME[lang]
         return film_markup(base=f'/film/{f["version"]}/{f["set"]}/', room=f["room"], told=h["told"], screens=h["screens"], label=t["label"],
-                           skip=t["skip"], skip_href="#kits", ask=t["ask"], done_alt=t["done_alt"], cards=t["cards"], marks=h["marks"], skip_shown=True, rooms=film_rooms(lang), cut=f.get("cut_frame"))
+                           skip=t["skip"], skip_href="#kits", ask=t["ask"], more=FILM_T[lang]["more"], done_alt=t["done_alt"], cards=t["cards"], marks=h["marks"], skip_shown=True, rooms=film_rooms(lang), cut=f.get("cut_frame"))
     cards = ""
     names = ("bolt", "dock", "cam", "cap", "carcass", "legs", "done")      # the home cut's cards, as its meta.json names them
     assert len(t["cards"]) == len(names)
@@ -1066,7 +1075,7 @@ def film_block(lang):
         more = f'<a href="#plan" data-ev="film_cta">{escape(t["cta"])}</a>' if i == len(t["cards"]) else ""
         cards += f'<li data-card="{names[i - 1]}"><span class="v2-film-step">{i:02d} · {escape(step)}</span><h3>{escape(h)}</h3><p>{escape(p)}</p>{more}</li>'
     return film_markup(base=f'/film/{f["version"]}/{f["set"]}/', room=f["room"], told=f["told"], screens=f["screens"], label=t["label"],
-                       skip=t["skip"], skip_href="#kits", ask=t["ask"], done_alt=t["done_alt"], cards=cards, skip_shown=True)
+                       skip=t["skip"], skip_href="#kits", ask=t["ask"], more=FILM_T[lang]["more"], done_alt=t["done_alt"], cards=cards, skip_shown=True)
 
 
 # The cities on the coast board, by county, north to south: its pins, its labels and the list beside it are all this table.
@@ -1530,7 +1539,7 @@ def service_film(s, lang):
         h, tp, t = FILM_PAGES[f["page"]], FILM_PAGES[f["page"]][lang], FILM_T[lang]
         return (f'<link rel="stylesheet" href="/film.css?v={FILM_V}">\n' + FILM_HEAD
                 + film_markup(base=f'/film/{f["version"]}/{f["take"]}/', room=f.get("room", "stage"), told=h["told"], screens=h["screens"], label=tp["label"],
-                              skip=tp["skip"], skip_href="#film-end", ask=tp["ask"], done_alt=tp["done_alt"], cards=tp["cards"], marks=h["marks"], skip_shown=True)
+                              skip=tp["skip"], skip_href="#film-end", ask=tp["ask"], more=FILM_T[lang]["more"], done_alt=tp["done_alt"], cards=tp["cards"], marks=h["marks"], skip_shown=True)
                 + SERVICE_FILM_BAR + '<div id="film-end"></div>\n')
     scene, t = SERVICE_FILM_CARDS[f["take"]], FILM_T[lang]
     assert scene["slug"] == s["slug"], (f["take"], s["slug"])
@@ -1552,7 +1561,7 @@ def service_film(s, lang):
     label = f'{FILM_WORD[lang]}: {s[lang]["name"]}'
     return (f'<link rel="stylesheet" href="/film.css?v={FILM_V}">\n<link rel="stylesheet" href="/film-service.css?v={FILM_V}">\n' + FILM_HEAD
             + film_markup(base=f'/film/{f["version"]}/{f["take"]}/', room=f.get("room", "stage"), told=f.get("told", ""), screens=f.get("screens", scene["screens"]),
-                          label=label, skip=t["skip"], skip_href="#calc" if built else "#film-end", ask=t["ask"], done_alt=text["cards"][-1]["h"], cards=cards, skip_shown=True)
+                          label=label, skip=t["skip"], skip_href="#calc" if built else "#film-end", ask=t["ask"], more=FILM_T[lang]["more"], done_alt=text["cards"][-1]["h"], cards=cards, skip_shown=True)
             + SERVICE_FILM_BAR + ("" if built else '<div id="film-end"></div>\n'))
 
 
