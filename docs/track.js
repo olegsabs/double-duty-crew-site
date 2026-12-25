@@ -46,15 +46,18 @@
   });
 
   // Quote form funnel: started, each field reached, send pressed, blocked by an empty field.
+  // On the home page the price builder sits inside the same form, so only the request's own fields count.
+  // The name is quote_start because GA4 sends its own automatic form_start, also for builder taps.
   var q = document.getElementById('qform');
   if (q) {
     var started = false, seen = {};
-    q.addEventListener('focusin', function () {
-      if (!started) { started = true; send('form_start', { page_type: kind }, 'FormStart'); }
+    var own = function (el) { return !!(el && el.name && el.name !== 'website' && el.name !== 'wall'); };
+    q.addEventListener('focusin', function (e) {
+      if (!started && own(e.target)) { started = true; send('quote_start', { page_type: kind }, 'FormStart'); }
     });
     q.addEventListener('change', function (e) {
       var n = e.target && e.target.name;
-      if (n && !seen[n] && n !== 'website') { seen[n] = true; send('form_field', { field: n }); }
+      if (own(e.target) && !seen[n]) { seen[n] = true; send('form_field', { field: n }); }
     });
     q.addEventListener('submit', function () { send('form_send_try', { fields: Object.keys(seen).length }); }, true);
     q.addEventListener('invalid', function (e) {
