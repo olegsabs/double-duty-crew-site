@@ -9,6 +9,7 @@
   var ask = document.querySelector('[data-ask]');
   if (box) box.addEventListener('input', function () { own = box.value !== ''; });
 
+  var byTile = null;   // the pages with tiles set it: a pin of the first screen then works through its tile
   function find(label) { return inputs.filter(function (i) { return i.dataset.label === label; })[0]; }
   function isOn(i) { return i.type === 'number' ? +i.value > 0 : i.checked; }
   function lines() {
@@ -33,6 +34,7 @@
   picks.forEach(function (b) {
     b.addEventListener('click', function () {
       var i = find(b.dataset.pick), on = isOn(i);
+      if (byTile && byTile(i)) return;
       if (i.type === 'number') i.value = on ? 0 : 1;
       else if (i.type === 'radio' && on) { i = inputs.filter(function (x) { return x.name === i.name; })[0]; i.checked = true; }
       else i.checked = !on;
@@ -98,11 +100,20 @@
     var SIZES = dial ? dial.dataset.sizes.split(' ').map(Number) : [], now = 0, inch = 65, wait = 0, told = {};
     var cityAt = list.map(function (s) { return s.dataset.id; }).indexOf('city');
     var things = all('[data-tile]').map(thing), sets = [];
+    // A pin switches its thing off, puts it on the list, or changes the size of the one that is there; never a second price next to it.
+    byTile = function (i) {
+      var el = i.closest('[data-tile]'), t = el && things.filter(function (x) { return x.el === el; })[0];
+      if (!t) return false;
+      var k = Math.max(0, t.of.indexOf(i)), n = t.count();
+      t.set(n && (!t.of.length || t.size() === k) ? 0 : n || +el.dataset.free, k);
+      return true;
+    };
 
     function tell(ev) { if (!told[ev]) { told[ev] = 1; document.dispatchEvent(new CustomEvent('ddc:track', { detail: { ev: ev } })); } }
     function on(label) { var i = find(label); return !!i && i.checked; }
 
-    function covers(el, key) { return (el.dataset.covers || '').split(' ').indexOf(key) > -1; }
+    // "covers" works both ways; "clears" only when the package is taken: more of the same can be added to it later.
+    function covers(el, key, how) { return (el.dataset[how || 'covers'] || '').split(' ').indexOf(key) > -1; }
     // The price of some things depends on the model: with one of them on the list the sum is a "from".
     function starts() { return inputs.some(function (i) { return isOn(i) && i.hasAttribute('data-from'); }) ? 'from ' : ''; }
 
@@ -124,7 +135,7 @@
         n = Math.max(0, Math.min(20, n));
         // A package does the work of other lines: it takes their place, and a line it already does takes the package off.
         if (n) things.forEach(function (o) {
-          if (o !== me && o.count() && (covers(el, o.key) || covers(o.el, me.key))) o.set(0);
+          if (o !== me && o.count() && (covers(el, o.key) || covers(o.el, me.key) || (!me.count() && covers(el, o.key, 'clears')))) o.set(0);
         });
         if (first) { first.checked = n >= free; if (extra) extra.value = Math.max(0, n - free); changed(first); return; }
         if (k === undefined) k = me.size();
@@ -266,8 +277,9 @@
           if (r.dataset.piece) { pieces += n; built += p * n; }
         });
         if (rows.length) {
-          var off = Math.round(built * (pieces >= 5 ? 10 : pieces >= 3 ? 5 : 0) / 100), text = from + '$' + (sum - off);
-          if (save) { save.hidden = !off; save.textContent = pieces + ' pieces in one visit: $' + off + ' off'; }
+          var off = Math.round(built * (pieces >= 5 ? 10 : pieces >= 3 ? 5 : 0) / 100), floor = +calc.dataset.min || 0;
+          var low = sum > 0 && sum - off < floor, text = from + '$' + (low ? floor : sum - off);   // the visit minimum, as in the list below
+          if (save) { save.hidden = !off && !low; save.textContent = low ? 'Visits start at $' + floor : pieces + ' pieces in one visit: $' + off + ' off'; }
           if (total.textContent !== text) { total.textContent = text; total.classList.remove('up'); void total.offsetWidth; total.classList.add('up'); }
           go.disabled = !sum;
         }

@@ -1750,7 +1750,8 @@ def ads_window(w):
 def ads_tile(x):
     """A picture that puts a thing on the list; its counter appears once it is there. The numbers live in inputs of the price builder:
     "of" = one input per size of the thing, "first" + "extra" = one price for the first "free" pieces and another for each next one,
-    "from" = the price depends on the model, so the sum says "from", "covers" = a package that does the work of those tiles."""
+    "from" = the price depends on the model, so the sum says "from", "covers" = a package that does the work of those tiles (either one replaces the other),
+    "clears" = those tiles go off when the package is taken, but more of them can be added after."""
     def amount(v):
         return fill(v).lstrip("$").replace(",", "")
     def num(it, more=""):
@@ -1767,7 +1768,7 @@ def ads_tile(x):
     tag = f'<em>{escape(x["tag"])}</em>' if x.get("tag") else ""
     count = "" if one else (f'<span class="ask-n"><button type="button" data-less aria-label="One less: {escape(x["t"])}">&minus;</button><b data-n>0</b>'
                             f'<button type="button" data-plus aria-label="One more: {escape(x["t"])}">+</button></span>')
-    return (f'<div class="ask-tile ask-pick{" wide row" if x.get("row") else "" if x.get("img") else " half" if x.get("half") else " wide"}" data-tile="{x["k"]}" data-free="{x.get("free", 1)}"{f' data-name="{escape(x["name"])}"' if x.get("name") else ""}{f' data-covers="{" ".join(x["covers"])}"' if x.get("covers") else ""}{one}>'
+    return (f'<div class="ask-tile ask-pick{" wide row" if x.get("row") else "" if x.get("img") else " half" if x.get("half") else " wide"}" data-tile="{x["k"]}" data-free="{x.get("free", 1)}"{f' data-name="{escape(x["name"])}"' if x.get("name") else ""}{f' data-covers="{" ".join(x["covers"])}"' if x.get("covers") else ""}{f' data-clears="{" ".join(x["clears"])}"' if x.get("clears") else ""}{one}>'
             f'<button type="button" class="ask-add" data-add aria-pressed="false">{pic}<span><b>{escape(x["t"])}</b>{sub}{tag}</span></button>{count}{raw}</div>')
 
 
@@ -1920,7 +1921,7 @@ def ads_sets(v):
         else:
             pic = f'<div class="set-pic"><img src="/lp/{c["img"]}.webp" width="960" height="720" alt="{escape(c["alt"])}" loading="lazy" decoding="async"></div>'
         fix = f' data-fixed="{fixed["for"]}"' if fixed else ""
-        save = '<p class="set-save" data-save hidden></p>' if built else ""   # the words come from lp.js
+        save = '<p class="set-save" data-save hidden></p>' if not fixed else ""   # the words come from lp.js
         return (f'<article class="set" data-set-id="{c["id"]}" data-name="{escape(c["name"])}"{fix}>{pic}<div class="set-say"><h3>{escape(c["name"])}</h3><output class="w-price" data-set-total aria-live="polite">{anyfrom}${total:,}</output>'
                 f'<ul>{rows}</ul>{save}<button type="button" class="btn btn-accent btn-wide" data-take data-all="{escape(c["go"][0])}" data-some="{escape(c["go"][1])}" data-done="{escape(c["done"])}">{escape(c["go"][0])}</button></div></article>')
     z = v["sets"]
