@@ -1,39 +1,46 @@
-/* The memory wall: size, look, wall color and the visitor's own photos, drawn on the room. Photos are shown from the phone's memory and never sent. */
+/* The memory wall: size, layout, look, wall color and the visitor's own photos, drawn on the room. Photos are shown from the phone's memory and never sent. */
 (function () {
   var lab = document.querySelector('[data-mw]');
   if (!lab) return;
   var cfg = JSON.parse(lab.dataset.mw), box = lab.querySelector('.mw-frames'), paint = lab.querySelector('.mw-paint');
   var totalEl = lab.querySelector('.mw-total'), bar = document.querySelector('[data-mw-bar]'), file = lab.querySelector('input[type=file]');
+  var tag = lab.querySelector('.mw-tag'), tryB = lab.querySelector('.mw-try b'), tryS = lab.querySelector('.mw-try small'), big = lab.querySelector('.mw-big'), fit = lab.querySelector('.mw-fit');
   var details = document.querySelector('#quote textarea[name=details]');
   var SAMPLES = 15, ROOM_W = 132, ROOM_H = 132 * 1466 / 1600, MIDDLE = 41.5, GAP = cfg.gap;
   // Outer sizes in inches come from the page (memory_wall.py). A lower-case letter is the same frame on its side.
   function size(k) { var s = cfg.size[k.toUpperCase()]; return k === k.toUpperCase() ? s : [s[1], s[0]]; }
-  var mine = [];
+  // The visitor's photos by frame number, each as {u: address in the phone's memory, w, h}. Until the first one arrives the wall shows samples; after it, every frame without a photo is an empty one with a plus.
+  var mine = [], own = false, picked = -1, startAt = -1;
 
   function val(n) { return lab.querySelector('input[name=mw-' + n + ']:checked').value; }
   function label(n) { return lab.querySelector('input[name=mw-' + n + ']:checked').parentNode.querySelector('b').textContent; }
 
-  function hang() {
+  function hang(quiet) {
     var cols = cfg.layouts[val('layout')][val('set')], i = 0;
     var width = cols.reduce(function (w, c) { return w + Math.max.apply(null, c.split('').map(function (k) { return size(k)[0]; })); }, GAP * (cols.length - 1));
     var x = (ROOM_W - width) / 2;
     box.textContent = '';
-    box.className = 'mw-frames mw-' + val('style');
+    box.className = 'mw-frames mw-' + val('style') + (own ? ' mw-own' : '');
     cols.forEach(function (c) {
       var keys = c.split(''), w = Math.max.apply(null, keys.map(function (k) { return size(k)[0]; }));
       var h = keys.reduce(function (s, k) { return s + size(k)[1]; }, GAP * (keys.length - 1)), y = MIDDLE - h / 2;
       keys.forEach(function (k) {
-        var s = size(k), f = document.createElement('span'), im = new Image();
-        f.className = 'mw-f';
-        f.style.cssText = 'left:' + (x + (w - s[0]) / 2) / ROOM_W * 100 + '%;top:' + y / ROOM_H * 100 + '%;width:' + s[0] / ROOM_W * 100 + '%;height:' + s[1] / ROOM_H * 100 + '%;--i:' + i;
-        im.alt = '';
-        im.src = mine.length ? mine[i % mine.length] : '/mw/p' + (i % SAMPLES + 1) + '.webp';
-        f.appendChild(im); box.appendChild(f);
+        var s = size(k), f = document.createElement(own ? 'button' : 'span'), src = own ? mine[i] && mine[i].u : '/mw/p' + (i % SAMPLES + 1) + '.webp';
+        f.className = 'mw-f' + (src ? '' : ' mw-empty') + (i === picked ? ' mw-picked' : '');
+        f.style.cssText = 'left:' + (x + (w - s[0]) / 2) / ROOM_W * 100 + '%;top:' + y / ROOM_H * 100 + '%;width:' + s[0] / ROOM_W * 100 + '%;height:' + s[1] / ROOM_H * 100 + '%;--i:' + i + (quiet ? ';animation:none' : '');
+        if (own) { f.type = 'button'; f.dataset.i = i; f.setAttribute('aria-label', src ? 'Photo ' + (i + 1) + ', tap to move it' : 'Empty frame ' + (i + 1) + ', tap to add a photo'); }
+        if (src) { var im = new Image(); im.alt = ''; im.src = src; f.appendChild(im); }
+        box.appendChild(f);
         y += s[1] + GAP; i++;
       });
       x += w + GAP;
     });
     scale();
+    if (!own) return;
+    var n = +val('set'), have = mine.slice(0, n).filter(Boolean).length;
+    tag.textContent = 'Your photos: ' + have + ' of ' + n;
+    tryB.textContent = have < n ? 'Add ' + (n - have) + ' more' : 'Start again with other photos';
+    tryS.textContent = 'Tap a photo, then another frame, and they swap. Nothing is uploaded.';
   }
   // Frame and mat are inches too, so they follow the width of the room.
   function scale() {
@@ -42,26 +49,97 @@
     box.style.setProperty('--m', Math.max(1.5, inch * 1.9) + 'px');
   }
   function sum() {
-    var wall = val('wall'), n = cfg.prices[val('set')] + (wall === 'none' ? 0 : cfg.prices.paint), usd = '$' + n.toLocaleString('en-US');
-    totalEl.textContent = usd;
-    if (bar) bar.textContent = 'I want this wall, ' + usd;
+    var wall = val('wall'), painted = wall !== 'none', byPhoto = painted && val('size') === 'big';
+    var usd = '$' + (cfg.prices[val('set')] + (painted && !byPhoto ? cfg.prices.paint : 0)).toLocaleString('en-US');
+    big.hidden = !painted;
+    totalEl.textContent = usd + (byPhoto ? ' + paint' : '');
+    if (bar) bar.textContent = 'I want this wall, ' + usd + (byPhoto ? ' + paint' : '');
     paint.style.backgroundColor = cfg.walls[wall];
     if (!details) return;
     // Our three lines lead the text; whatever the visitor typed after them stays.
     var note = details.value.replace(/^Memory wall: .*\n.*\nTotal: .* before sales tax\n?/, '');
-    details.value = 'Memory wall: ' + label('set') + ', ' + label('layout') + ', ' + label('style') + '\n' + (wall === 'none' ? 'Wall stays as it is' : 'Paint one wall: ' + label('wall')) + '\nTotal: ' + usd + ' before sales tax' + (note ? '\n' + note : '');
+    details.value = 'Memory wall: ' + label('set') + ', ' + label('layout') + ', ' + label('style') + '\n'
+      + (painted ? 'Paint one wall: ' + label('wall') + (byPhoto ? ', a bigger wall, price by photo' : ', regular size') : 'Wall stays as it is')
+      + '\nTotal: ' + usd + (byPhoto ? ' plus paint,' : '') + ' before sales tax' + (note ? '\n' + note : '');
   }
+  function keys() { return cfg.layouts[val('layout')][val('set')].join('').split(''); }
+  // Which photo suits which frame: wide photos into wide frames, and the sharpest ones into the biggest frames.
+  function place(photos, free) {
+    var ks = keys(), rank = { S: 1, M: 2, L: 3 }, left = [];
+    free.slice().sort(function (a, b) { return rank[ks[b].toUpperCase()] - rank[ks[a].toUpperCase()]; }).forEach(function (i) {
+      var wide = ks[i] !== ks[i].toUpperCase(), best = -1;
+      photos.forEach(function (p, k) { if (p && (p.w > p.h) === wide && (best < 0 || p.w * p.h > photos[best].w * photos[best].h)) best = k; });
+      if (best < 0) return left.push(i);
+      mine[i] = photos[best]; photos[best] = null;
+    });
+    photos = photos.filter(Boolean);
+    left.sort(function (a, b) { return a - b; }).forEach(function (i) { if (photos.length) mine[i] = photos.shift(); });
+  }
+  function measure(f) {
+    return new Promise(function (done) {
+      var u = URL.createObjectURL(f), im = new Image();
+      im.onload = function () { done({ u: u, w: im.naturalWidth, h: im.naturalHeight }); };
+      im.onerror = function () { URL.revokeObjectURL(u); done(null); };
+      im.src = u;
+    });
+  }
+  // The first batch picks the size of the wall. Later photos go into the empty frames; a full wall starts again.
+  function add(files) {
+    var first = !own, total = files.length, tapped = startAt;
+    startAt = -1;
+    Promise.all(files.slice(0, SAMPLES).map(measure)).then(function (photos) {
+      photos = photos.filter(Boolean);
+      if (!photos.length) return;
+      if (first) {
+        var want = photos.length <= 5 ? 5 : photos.length <= 10 ? 10 : 15;
+        lab.querySelector('input[name=mw-set][value="' + want + '"]').checked = true;
+        fit.hidden = false;
+        fit.innerHTML = '<b>' + (total === 1 ? '1 photo' : total + ' photos') + ':</b> ' + (total > SAMPLES
+          ? 'the wall shows the first 15. For a bigger wall, say so in the request and we plan it with you.'
+          : 'a ' + want + '-frame wall fits.' + (photos.length < want ? ' Fill the empty frames, or keep them for later.' : ''));
+      }
+      var n = +val('set'), free = [], j;
+      for (j = 0; j < n; j++) if (!mine[j]) free.push(j);
+      if (!free.length) {
+        mine.forEach(function (p) { if (p) URL.revokeObjectURL(p.u); });
+        mine = [];
+        for (j = 0; j < n; j++) free.push(j);
+      }
+      photos.splice(free.length).forEach(function (p) { URL.revokeObjectURL(p.u); });
+      if (tapped >= 0 && !mine[tapped]) { mine[tapped] = photos.shift(); free.splice(free.indexOf(tapped), 1); }
+      place(photos, free);
+      own = true; picked = -1;
+      hang(!first); sum();
+      lab.querySelector('.mw-room').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    });
+  }
+  box.addEventListener('click', function (e) {
+    var f = e.target.closest('.mw-f');
+    if (!own || !f) return;
+    var i = +f.dataset.i, t;
+    if (picked < 0) {
+      if (!mine[i]) { startAt = i; file.click(); return; }
+      picked = i;
+    } else {
+      if (i !== picked) { t = mine[i]; mine[i] = mine[picked]; mine[picked] = t; }
+      picked = -1;
+    }
+    hang(true);
+  });
   lab.addEventListener('change', function (e) {
     if (e.target === file) {
-      if (!file.files.length) return;
-      mine.forEach(function (u) { URL.revokeObjectURL(u); });
-      mine = [].slice.call(file.files, 0, SAMPLES).map(function (f) { return URL.createObjectURL(f); });
-      lab.querySelector('.mw-tag').textContent = 'Your photos, example room';
-      hang();
-      lab.querySelector('.mw-room').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      var files = [].slice.call(file.files);
+      file.value = '';
+      if (files.length) add(files);
       return;
     }
-    if (e.target.name !== 'mw-wall') hang();
+    if (e.target.name === 'mw-set') {
+      // A smaller wall keeps the photos: the ones from frames that are gone move into the empty frames that are left.
+      var n = +val('set'), rest = mine.slice(n).filter(Boolean);
+      for (var j = 0; j < n && rest.length; j++) if (!mine[j]) mine[j] = rest.shift();
+      mine = mine.slice(0, n).concat(rest);
+    }
+    if (/^mw-(set|layout|style)$/.test(e.target.name)) { picked = -1; hang(); }
     sum();
   });
   window.addEventListener('resize', scale);
