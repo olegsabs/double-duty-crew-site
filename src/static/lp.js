@@ -102,6 +102,10 @@
     function tell(ev) { if (!told[ev]) { told[ev] = 1; document.dispatchEvent(new CustomEvent('ddc:track', { detail: { ev: ev } })); } }
     function on(label) { var i = find(label); return !!i && i.checked; }
 
+    function covers(el, key) { return (el.dataset.covers || '').split(' ').indexOf(key) > -1; }
+    // The price of some things depends on the model: with one of them on the list the sum is a "from".
+    function starts() { return inputs.some(function (i) { return isOn(i) && i.hasAttribute('data-from'); }) ? 'from ' : ''; }
+
     // A thing of the list. Its count is kept in the inputs of the price builder and nowhere else.
     function thing(el) {
       var first = el.querySelector('[data-first]'), extra = el.querySelector('[data-extra]'), free = +el.dataset.free;
@@ -118,6 +122,10 @@
       me.size = function () { of.forEach(function (i, k) { if (+i.value > 0) last = k; }); return last; };
       me.set = function (n, k) {
         n = Math.max(0, Math.min(20, n));
+        // A package does the work of other lines: it takes their place, and a line it already does takes the package off.
+        if (n) things.forEach(function (o) {
+          if (o !== me && o.count() && (covers(el, o.key) || covers(o.el, me.key))) o.set(0);
+        });
         if (first) { first.checked = n >= free; if (extra) extra.value = Math.max(0, n - free); changed(first); return; }
         if (k === undefined) k = me.size();
         last = k;
@@ -180,7 +188,7 @@
         : sum < +calc.dataset.min ? say.dataset.floor
         : pieces === 2 && say.dataset.more ? say.dataset.more
         : photo ? say.dataset.photo : '';
-      return sum ? out.textContent + (photo ? ' + photo' : '') : photo ? 'Price by photo' : price.dataset.from;
+      return sum ? starts() + out.textContent + (photo ? ' + photo' : '') : photo ? 'Price by photo' : price.dataset.from;
     }
 
     function draw() {
@@ -247,17 +255,18 @@
       }
       var me = { name: el.dataset.name, whole: whole };
       me.draw = function () {
-        var sum = 0, pieces = 0, built = 0, all = true;
+        var sum = 0, pieces = 0, built = 0, all = true, from = '';
         rows.forEach(function (r) {
-          var n = +(r.dataset.n || 1), p = r.hasAttribute('data-tv') ? +calc.querySelector('[data-core]:checked').dataset.p : +r.dataset.p;
+          var n = r.hasAttribute('data-lump') ? 1 : +(r.dataset.n || 1), p = r.hasAttribute('data-tv') ? +calc.querySelector('[data-core]:checked').dataset.p : +r.dataset.p;
           if (r.hasAttribute('data-tv')) { r.querySelector('em').textContent = '$' + p; r.querySelector('b').textContent = inch + '″ TV on the wall'; }
           if (pic) pic.classList.toggle('no-' + r.dataset.show, !has(r));
           if (!has(r)) { all = false; return; }
           sum += p * n;
+          if (r.hasAttribute('data-from')) from = 'from ';
           if (r.dataset.piece) { pieces += n; built += p * n; }
         });
         if (rows.length) {
-          var off = Math.round(built * (pieces >= 5 ? 10 : pieces >= 3 ? 5 : 0) / 100), text = '$' + (sum - off);
+          var off = Math.round(built * (pieces >= 5 ? 10 : pieces >= 3 ? 5 : 0) / 100), text = from + '$' + (sum - off);
           if (save) { save.hidden = !off; save.textContent = pieces + ' pieces in one visit: $' + off + ' off'; }
           if (total.textContent !== text) { total.textContent = text; total.classList.remove('up'); void total.offsetWidth; total.classList.add('up'); }
           go.disabled = !sum;
