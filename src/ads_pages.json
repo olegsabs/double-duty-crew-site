@@ -320,22 +320,19 @@
    "skip": "Skip",
    "talk": "Rather talk?",
    "back": "Back",
-   "how_h": "Three steps. That is all.",
+   "how_h": "How we work",
    "how": [
     [
-     "",
-     "We text you one price",
-     "Within the hour, 8 am to 8 pm."
+     "Show us the wall",
+     "One photo and your city. Write in any language."
     ],
     [
-     "how-hang",
-     "Two of us hang it",
-     "One holds, one levels. Most TVs take under an hour."
+     "Get one price",
+     "By text, within the hour, 8 am to 8 pm."
     ],
     [
-     "how-done",
-     "You look, then you pay",
-     "Card, Zelle or cash."
+     "We hang it, you look, you pay",
+     "Pay after the job: card, Zelle or cash."
     ]
    ],
    "chat": [
@@ -380,7 +377,9 @@
      800,
      640
     ]
-   ]
+   ],
+   "photo": "Send a photo",
+   "sms": "Hi! TV mounting. Here is a photo of my wall. My city: "
   }
  },
  "furniture-assembly": {
@@ -503,7 +502,7 @@
    "skip": "Skip",
    "talk": "Rather talk?",
    "back": "Back",
-   "how_h": "Three steps. That is all.",
+   "how_h": "How we work",
    "lead": "One flat price for everything in the boxes. You know it before we come.",
    "taps": "Tap your boxes, see the price",
    "win": {
@@ -809,19 +808,16 @@
    ],
    "how": [
     [
-     "",
-     "We text you one price",
-     "Within the hour, 8 am to 8 pm."
+     "Show us the boxes",
+     "One photo and your city. Write in any language."
     ],
     [
-     "how-build",
-     "Two of us put it together",
-     "Our tools. The boxes go to your trash room."
+     "Get one price",
+     "By text, within the hour, 8 am to 8 pm."
     ],
     [
-     "how-built",
-     "You open every drawer, then you pay",
-     "Card, Zelle or cash."
+     "We build it, you check, you pay",
+     "Pay after the job: card, Zelle or cash."
     ]
    ],
    "chat": [
@@ -866,7 +862,9 @@
      800,
      640
     ]
-   ]
+   ],
+   "photo": "Send a photo",
+   "sms": "Hi! Furniture assembly. Here is a photo of the boxes. My city: "
   }
  },
  "handyman": {
@@ -1040,7 +1038,7 @@
    "skip": "Skip",
    "talk": "Rather talk?",
    "back": "Back",
-   "how_h": "Three steps. That is all.",
+   "how_h": "How we work",
    "lead": "Your whole list in one visit. One flat price before we come.",
    "taps": "Tap your list, see the price",
    "win": {
@@ -1277,19 +1275,16 @@
    ],
    "how": [
     [
-     "",
-     "We text you one price",
-     "Within the hour, 8 am to 8 pm."
+     "Show us the job",
+     "One photo and your city. Write in any language."
     ],
     [
-     "how-paint",
-     "Two of us work down your list",
-     "Our tools. Your floors stay covered."
+     "Get one price",
+     "By text, within the hour, 8 am to 8 pm."
     ],
     [
-     "how-room",
-     "You check it, then you pay",
-     "Card, Zelle or cash."
+     "We fix it, you check, you pay",
+     "Pay after the job: card, Zelle or cash."
     ]
    ],
    "chat": [
@@ -1334,7 +1329,9 @@
      800,
      640
     ]
-   ]
+   ],
+   "photo": "Send a photo",
+   "sms": "Hi! Handyman visit. Here is a photo. My city: "
   }
  }
 }
