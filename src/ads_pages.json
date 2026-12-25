@@ -679,7 +679,7 @@
    "ask_h": "What is in your boxes?",
    "msg": "Furniture assembly, picked on the ad page:",
    "min": "$[MINF]",
-   "from": "from $[A3n]",
+   "from": "from $[MINF]",
    "say": {
     "empty": "Tap a picture. The price adds up here.",
     "min": "Visits start at $[MINF], so there is room for one more.",
@@ -1415,6 +1415,11 @@
         "Move-in set: TV up to 65 inches, curtains on 2 windows, up to 5 small or medium pictures",
         "$[P4]",
         "P4"
+       ],
+       "clears": [
+        "tv",
+        "curtains",
+        "picture"
        ]
       },
       {
@@ -1428,6 +1433,13 @@
         "Setup Half Day: two people, up to 4 hours on site",
         "$[B4h]",
         "B4h"
+       ],
+       "covers": [
+        "movein",
+        "tv",
+        "curtains",
+        "picture",
+        "shelves"
        ]
       }
      ]
