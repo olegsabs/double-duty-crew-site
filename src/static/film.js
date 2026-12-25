@@ -526,6 +526,7 @@ function mount(track, { onset, onframe, onrest } = {}) {
     if (wanted !== room || dead) return;           // another one was tapped meanwhile
     if (!metas[room]) { press((coming || store).room); return; }
     begin();
+    lineRest = lineFails = 0;
     use(room, kindNow());
     try { sessionStorage.setItem("ddc-film-room", room); } catch (e) { /* a frame that may not: nothing is remembered */ }
     tell("room", { room });
@@ -634,6 +635,8 @@ function mount(track, { onset, onframe, onrest } = {}) {
       if (resting && seen) coming.early(rest);
       if (!near || coming.small(q) || coming.pic.has(Math.round(q)) || (resting && coming.sharpUrl.has(rest))) take();
       else if (coming.idle() && performance.now() >= lineRest) use(store.room, store.kind);      // it cannot be had: stay in this one
+      /* another room, and three requests in a row lost: say so. The switch goes back to the room that is on screen; a tap asks again */
+      else if (coming.room !== store.room && coming.idle() && lineFails >= 3) use(store.room, store.kind);
     }
 
     // where the playhead should be: on the scroll position, or on the nearest picture once the hand rests
