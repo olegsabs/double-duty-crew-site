@@ -1675,6 +1675,52 @@ def ads_form(t, a, name):
     return sec(escape(a["form_h"]), body, escape(a["form_p"]), "quote", "quote")
 
 
+LP_V = _h.sha1(b"".join(open(os.path.join(_STATIC, f), "rb").read() for f in ("lp.css", "lp.js"))).hexdigest()[:8]
+
+
+def ads_builder(a):
+    """The price builder of the handyman page: its price list as ticks, with the visit minimum as the floor."""
+    rows = ""
+    for x, v in a["prices"]:
+        n = int(fill(v).strip("$").replace(",", ""))
+        if x.startswith("Each extra"):
+            rows += (f'<label class="opt qty"><span>{escape(x)}</span><b>{escape(v)}</b><input type="number" inputmode="numeric" min="0" max="20" value="0" '
+                     f'data-u="{n}" data-label="{escape(x)}" aria-label="{escape(x)}"></label>')
+        else:
+            rows += f'<label class="opt"><input type="checkbox" data-p="{n}" data-label="{escape(x)}"><span>{escape(x)}</span><b>{escape(v)}</b></label>'
+    return f"""<form class="calc" data-calc data-off="0" data-msg="{escape(a['msg'])}" data-total-label="{escape(a['total'])}" data-service="{escape(a['service'])}" data-min="{VM}">
+    <fieldset>{rows}</fieldset>
+    <div class="calc-total"><span>{escape(a['total'])}</span><output data-total>$0</output></div>
+    <button class="btn btn-accent btn-wide" type="submit">{escape(a['send'])}{icon("right")}</button>
+  </form>"""
+
+
+def ads_hero(a):
+    """The picture of the first screen. TV: a wall and a TV that takes the size of the slider. Others: a room with price pins."""
+    pic = (f'<img class="lp-room" src="/lp/{a["hero"]}-800.webp" srcset="/lp/{a["hero"]}-800.webp 800w, /lp/{a["hero"]}-1600.webp 1600w" '
+           f'sizes="(min-width:900px) 62vw, 100vw" width="1600" height="1067" alt="{escape(a["hero_alt"])}" fetchpriority="high">')
+    if a["slug"] == "tv-mounting":
+        return f"""<div class="lp-stage" data-size>
+    <div class="lp-pic">{pic}<div class="lp-tv" aria-hidden="true"><img src="/lp/screen-640.webp" width="640" height="360" alt=""></div></div>
+    <div class="lp-dial"><label for="lp-inch">{escape(a['size_h'])}</label><output for="lp-inch"><b data-inch>65&Prime;</b> <span data-inch-price>$[W1]</span></output>
+      <input id="lp-inch" type="range" min="43" max="85" step="1" value="65" data-base="$[W1]" data-big="$[W2]" aria-describedby="lp-scale"><small id="lp-scale">{escape(a['size_note'])}</small></div>
+  </div>"""
+    pins = "".join(f'<button type="button" class="lp-pin" data-pick="{escape(k)}" aria-pressed="false" style="--x:{x}%;--y:{y}%"><i aria-hidden="true"></i>{escape(n)} <b>{escape(v)}</b></button>'
+                   for k, n, v, x, y in a["pins"])
+    return f'<div class="lp-stage"><div class="lp-pic">{pic}{pins}</div><p class="lp-hintline">{escape(a["pins_h"])}</p></div>'
+
+
+def ads_picks(a, body):
+    """The picture strip. A card ticks the line of the price builder that has the same label, so there is one sum on the page."""
+    cards = ""
+    for img, key, h, p, v in a["picks"]:
+        assert f'data-label="{escape(key)}"' in body, (a["slug"], key)
+        cards += (f'<li><button type="button" class="lp-card" data-pick="{escape(key)}" aria-pressed="false"><img src="/lp/{img}-640.webp" width="640" height="800" alt="" loading="lazy" decoding="async">'
+                  f'<span class="lp-price">{escape(v)}</span><span class="lp-add" aria-hidden="true"></span><span class="lp-cap"><b>{escape(h)}</b><span>{escape(p)}</span></span></button></li>')
+    return (f'<section class="lp-picks" id="picks"><div class="wrap"><h2>{escape(a["picks_h"])}</h2><p class="sub">{escape(a["picks_p"])}</p></div>'
+            f'<ul class="lp-strip">{cards}</ul></section>')
+
+
 def ads_page(a):
     t, path = T["en"], ads_url(a["slug"])
     s = SVC_BY_SLUG.get(a["service"])
@@ -1682,44 +1728,47 @@ def ads_page(a):
     name = s["en"]["name"] if s else a["service"]
     html = head(t, a["title"], a["desc"], path, {l: path for l in LANGS})
     html = re.sub(r'<link rel="alternate" hreflang=[^>]*>\n', "", html[:html.index('<div class="rvbar">')])
-    html = html.replace("</head>", '<meta name="robots" content="noindex">\n</head>', 1)
+    html = html.replace("</head>", f'<meta name="robots" content="noindex">\n<link rel="stylesheet" href="/lp.css?v={LP_V}">\n</head>', 1)
     call = f'href="tel:{SITE["phone_e164"]}" data-ev="call"'
     reviews = REVIEW_PICKS[s["slug"] if s else "small-repairs"]
     quote_one = next(q for q, n, _ in REVIEWS if n == reviews[0])
     points = "".join(f"<li>{escape(x)}</li>" for x in a["points"])
-    alt = a.get("photo_alt") or L["caps"][0]
     if s:
-        middle = sec(escape(L["calc_h"]), price_builder(t, s, s["en"], L), escape(L["calc_p"]), sid="calc")
+        build = price_builder(t, s, s["en"], L)
+        calc = sec(escape(L["calc_h"]), build, escape(L["calc_p"]), sid="calc")
         steps, promise, dont, faq = L["steps"], (L["g_h"], L["g_p"]), s["en"].get("dont", []), s["en"]["faq"]
     else:
-        rows = "".join(f"<li><span>{escape(x)}</span><b>{escape(v)}</b></li>" for x, v in a["prices"])
-        middle = sec(escape(a["prices_h"]), f'<div class="rate"><ul>{rows}</ul></div>', escape(a["prices_p"]))
+        build = ads_builder(a)
+        calc = sec(escape(a["calc_h"]), build, escape(a["prices_p"]), sid="calc")
         steps, promise, dont, faq = t["how"], (t["guarantee_h"], t["guarantee_p"]), a["dont"], a["faq"]
+    film = service_film(SVC_BY_SLUG[a["film"]], "en")
+    ask = calc + ads_form(t, a, name)
+    middle = ask + film if a.get("film_last") else film + ask
     how = "".join(f"<li><b>{escape(x)}</b><span>{escape(y)}</span></li>" for x, y in steps)
     no = sec(escape(t["excludes"]), '<ul class="crosses">' + "".join(f"<li>{escape(x)}</li>" for x in dont) + "</ul>") if dont else ""
-    # webp copies exist only for the photos that open a service page
-    webp = os.path.exists(os.path.join(_STATIC, "work", f'{a["photo"]}-640.webp'))
-    source = (f'<source type="image/webp" srcset="/work/{a["photo"]}-640.webp 640w, /work/{a["photo"]}-1200.webp 1200w" sizes="(min-width:900px) 46vw, 92vw">' if webp else "")
+    own = "".join(f'<figure><img src="/work/{n}-640.jpg" srcset="/work/{n}-640.jpg 640w, /work/{n}-1200.jpg 1200w" sizes="(min-width:900px) 30vw, 92vw" width="1200" height="900" '
+                  f'loading="lazy" decoding="async" alt="{escape(cap)}"><figcaption>{escape(cap)}</figcaption></figure>' for n, cap in a["own"])
     return html + f"""<header class="top"><div class="wrap top-in">
   <span class="logo">{logo()}</span>
   <a class="btn btn-sm btn-light lp-tel" {call}>{icon("phone")}{SITE['phone_display']}</a>
 </div></header>
 <main id="main" class="lp">
-<section class="hero land"><div class="wrap land-grid">
-  <div>
-    <p class="lp-where">{escape(ADS_CITIES)}</p>
+<section class="hero lp-hero">
+  {ads_hero(a)}
+  <div class="lp-say">
     <h1>{escape(a['h1'])}</h1>
     <p class="lead">{escape(a['lead'])}</p>
-    <ul class="ticks">{points}</ul>
     <div class="cta"><a class="btn btn-accent" href="#quote">Get my price{icon("right")}</a><a class="btn btn-light" {call}>{icon("phone")}Call us</a></div>
+    <p class="lp-where">{escape(ADS_CITIES)}</p>
+    <ul class="ticks">{points}</ul>
     <figure class="lp-rv"><blockquote>“{escape(quote_one)}”</blockquote><figcaption>{escape(reviews[0])} · Thumbtack</figcaption></figure>
   </div>
-  <div><figure class="shot"><picture>{source}<img src="/work/{a['photo']}-640.jpg" srcset="/work/{a['photo']}-640.jpg 640w, /work/{a['photo']}-1200.jpg 1200w" sizes="(min-width:900px) 46vw, 92vw" width="1200" height="900" alt="{escape(alt)}"></picture></figure><p class="hint">{escape(alt)}</p></div>
-</div></section>
+</section>
+{ads_picks(a, build)}
 {middle}
-{ads_form(t, a, name)}
+<section class="lp-band"><img src="/lp/{a['band']}-800.webp" srcset="/lp/{a['band']}-800.webp 800w, /lp/{a['band']}-1600.webp 1600w" sizes="(max-width:899px) 178vw, 100vw" width="1600" height="900" alt="" loading="lazy" decoding="async"><div class="wrap"><h2>{escape(promise[0].replace('-', chr(0x2011)))}</h2><p>{escape(promise[1])}</p></div></section>
 {sec(escape(t['how_h']), f'<ol class="how">{how}</ol>')}
-<section class="sec alt guarantee"><div class="wrap g-in">{MARK}<div><h2>{escape(promise[0])}</h2><p>{escape(promise[1])}</p></div></div></section>
+{sec("From our own jobs", f'<div class="lp-own">{own}</div>')}
 {reviews_sec("en", s["slug"] if s else "small-repairs", slice(1, None))}
 {no}
 {faq_html(t, faq)}
@@ -1727,10 +1776,11 @@ def ads_page(a):
 <footer class="foot"><div class="wrap">
   <div class="row"><span class="logo">{logo()}</span><span class="place">{escape(t['footer_area'])}</span><a {call}>{SITE['phone_display']}</a><a href="mailto:{SITE['email']}" data-ev="email">{SITE['email']}</a></div>
   <div class="row"><span>{escape(SITE['hours_en'])}</span><a class="push" href="/privacy/">{escape(t['pp'])}</a><a href="/terms/">{escape(t['terms'])}</a></div>
-  <p class="fine">{escape(t['fine'])}</p>
+  <p class="fine">{escape(t['fine'])} Room photos are stock pictures, except where we say the job is ours.</p>
 </div></footer>
-<div class="sticky" data-sticky><a class="btn btn-accent" href="#quote">Get my price</a><a class="btn btn-light" {call}>Call</a></div>
+<div class="sticky" data-sticky><a class="btn btn-accent" href="#quote" data-bar>Get my price</a><a class="btn btn-light" {call}>Call</a></div>
 <script src="/app.js?v={ASSET_V}" defer></script>
+<script src="/lp.js?v={LP_V}" defer></script>
 </body>
 </html>
 """
@@ -2444,9 +2494,10 @@ def main(out):
     with open(os.path.join(out, "three.module.min.js"), "wb") as f:
         f.write(lic.replace("Embedded fallback for a three-file preview. ", "").replace("ESM, gzip.", "ESM.").encode() + gzip.decompress(base64.b64decode(packed)))
     write(out, "/v2.js", v2[:v2.rindex("/*", 0, i)] + "function packedThree(){return ''}" + v2[j + 2:])  # its texts name prices
-    for f in ("styles.css", "app.js", "track.js", "v2.css", "film.css", "film.js", "film-service.css", "film-fraunces.woff2", "film-fraunces-OFL.txt", "coast.css", "coast.js", "favicon.svg", "og.png", "apple-touch-icon.png"):
+    for f in ("styles.css", "app.js", "track.js", "lp.css", "lp.js", "v2.css", "film.css", "film.js", "film-service.css", "film-fraunces.woff2", "film-fraunces-OFL.txt", "coast.css", "coast.js", "favicon.svg", "og.png", "apple-touch-icon.png"):
         shutil.copy(os.path.join(here, "static", f), os.path.join(out, f))
     shutil.copytree(os.path.join(here, "static", "work"), os.path.join(out, "work"), dirs_exist_ok=True)
+    shutil.copytree(os.path.join(here, "static", "lp"), os.path.join(out, "lp"), dirs_exist_ok=True)  # stock photos of the ad pages, sources in src/lp_photos.json
     os.makedirs(os.path.join(out, "coast"))
     for f in COAST_PICS:
         shutil.copy(os.path.join(_COAST_DIR, f), os.path.join(out, "coast", f))

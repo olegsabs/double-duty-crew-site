@@ -5,14 +5,74 @@
   "desc": "TV mounting from $[W1] in Hallandale Beach, Aventura, Sunny Isles and Hollywood. Concrete condo walls are fine. One flat price before we come.",
   "h1": "TV mounting from $[W1]",
   "lead": "Flat price, agreed before we come.",
-  "points": ["Up to 65 inches on your mount: $[W1]. Bigger: $[W2].", "Concrete, block or metal-stud condo wall: +$[W1a].", "Two of us, tools and anchors included."],
+  "points": [
+   "Up to 65 inches on your mount: $[W1]. Bigger: $[W2].",
+   "Concrete, block or metal-stud condo wall: +$[W1a].",
+   "Two of us, tools and anchors included."
+  ],
   "form_h": "Get your flat price",
   "form_p": "Tell us the TV size and the wall. We text back one total within the hour, 8 am to 8 pm.",
   "details": "TV size, wall, anything else",
-  "photo": "tv-mount",
-  "photo_alt": "Our work: a full-motion mount, bolted into solid framing. Delray Beach, December 2026.",
   "service": "tv-mounting",
-  "more": "See everything else we do"
+  "more": "See everything else we do",
+  "hero": "wall",
+  "hero_alt": "A white wall above a wooden bench",
+  "film": "tv-mounting",
+  "size_h": "Drag to your size",
+  "size_note": "Drawn about to scale. The bench is about 9 feet long.",
+  "picks_h": "What is on your wall?",
+  "picks_p": "Tap what fits. The price follows.",
+  "picks": [
+   [
+    "tower",
+    "Concrete, block or metal studs",
+    "Concrete tower?",
+    "Most towers here are. We bring the right drill and anchors.",
+    "+$[W1a]"
+   ],
+   [
+    "cord",
+    "Cord cover on the wall",
+    "Hide that cord",
+    "A slim cover down the wall, ready to paint.",
+    "+$[W1d]"
+   ],
+   [
+    "arm",
+    "Full-motion arm",
+    "Turn it to the couch",
+    "A full-motion arm. This one is our own job.",
+    "+$[W1b]"
+   ],
+   [
+    "soundbar",
+    "Mount a soundbar",
+    "Soundbar under it",
+    "Centered and level with the screen.",
+    "+$[W1c]"
+   ],
+   [
+    "oldtv",
+    "Take down the old TV",
+    "Old TV still up?",
+    "We take it down before the new one goes on.",
+    "+$[W1f]"
+   ],
+   [
+    "second",
+    "Second TV in the same visit",
+    "And the bedroom",
+    "A second TV in the same visit costs less.",
+    "$[W1g] off"
+   ]
+  ],
+  "band": "band-tv",
+  "own": [
+   [
+    "tv-mount",
+    "A full-motion mount, bolted into solid framing. Delray Beach, December 2026."
+   ]
+  ]
  },
  "furniture-assembly": {
   "slug": "furniture-assembly",
@@ -20,13 +80,101 @@
   "desc": "Furniture assembly with a flat price per piece: bed $[A1], desk $[A5], IKEA PAX $[A4] a section. Hallandale Beach, Aventura, Sunny Isles, Hollywood.",
   "h1": "Furniture assembly, flat price per piece",
   "lead": "No hourly meter. One total before we come.",
-  "points": ["Bed frame $[A1], dresser from $[A3], crib $[A6].", "Desk or table $[A5], IKEA PAX $[A4] a section.", "Visit minimum $[MINF]. Boxes go to your trash room."],
+  "points": [
+   "Bed frame $[A1], dresser from $[A3], crib $[A6].",
+   "Desk or table $[A5], IKEA PAX $[A4] a section.",
+   "Visit minimum $[MINF]. Boxes go to your trash room."
+  ],
   "form_h": "Get your flat price",
   "form_p": "Tell us what is in the boxes. We text back one total within the hour, 8 am to 8 pm.",
   "details": "What needs assembling: brand, model or link",
-  "photo": "end-tables",
   "service": "furniture-assembly",
-  "more": "See everything else we do"
+  "more": "See everything else we do",
+  "hero": "bedroom",
+  "hero_alt": "A bedroom with a bed, a dresser and a nightstand",
+  "film": "furniture-assembly",
+  "film_last": true,
+  "pins": [
+   [
+    "Bed frame, up to queen",
+    "Bed",
+    "$[A1]",
+    46,
+    59
+   ],
+   [
+    "Dresser, 5-6 drawers",
+    "Dresser",
+    "$[A3m]",
+    20,
+    44
+   ],
+   [
+    "Nightstand",
+    "Nightstand",
+    "$[A3n]",
+    79,
+    83
+   ]
+  ],
+  "pins_h": "Tap what is still in the box",
+  "picks_h": "What came in the boxes?",
+  "picks_p": "Tap a piece and the price adds up. Three pieces or more, and it drops.",
+  "picks": [
+   [
+    "bed",
+    "Bed frame, up to queen",
+    "Bed",
+    "Up to queen size, assembled where you sleep.",
+    "$[A1]"
+   ],
+   [
+    "dresser",
+    "Dresser, up to 4 drawers",
+    "Dresser",
+    "Up to 4 drawers, all of them sliding straight.",
+    "$[A3]"
+   ],
+   [
+    "pax",
+    "IKEA PAX wardrobe, per section",
+    "IKEA PAX",
+    "Per section, doors lined up.",
+    "$[A4]"
+   ],
+   [
+    "crib",
+    "Crib",
+    "Crib",
+    "Assembled in the room where it stays.",
+    "$[A6]"
+   ],
+   [
+    "desk",
+    "Desk, table or TV stand",
+    "Desk",
+    "Or a table, or a TV stand.",
+    "$[A5]"
+   ],
+   [
+    "nightstand",
+    "Nightstand",
+    "Nightstand",
+    "Get the pair done in one visit.",
+    "$[A3n]"
+   ]
+  ],
+  "band": "band-furniture",
+  "own": [
+   [
+    "end-tables",
+    "End tables, Delray Beach, December 2026."
+   ],
+   [
+    "nightstand",
+    "A nightstand, Delray Beach, December 2026."
+   ]
+  ]
  },
  "handyman": {
   "slug": "handyman",
@@ -34,31 +182,151 @@
   "desc": "Handyman visits from $[MIN] in Hallandale Beach, Aventura, Sunny Isles and Bal Harbour. Your whole list in one visit, one flat price before we come.",
   "h1": "Handyman visits from $[MIN]",
   "lead": "Your whole list in one visit. One total before we come.",
-  "points": ["Shelves, art, curtains, TVs and small fixes.", "Two of us, with our own tools.", "Floors protected, your building's rules followed."],
+  "points": [
+   "Shelves, art, curtains, TVs and small fixes.",
+   "Two of us, with our own tools.",
+   "Floors protected, your building's rules followed."
+  ],
   "form_h": "Send your list",
   "form_p": "Write it the way you would text a friend. We text back one total within the hour, 8 am to 8 pm.",
   "details": "Your list",
-  "photo": "art",
-  "photo_alt": "Art hung level with the window blind, Delray Beach, December 2026.",
   "service": "Handyman visit",
   "more": "See everything else we do",
   "prices_h": "What things cost",
   "prices_p": "The visit minimum is $[MIN]. Put a few things together and it fills up fast.",
   "prices": [
-   ["First small fix: hinge, handle, towel bar", "$[R1]"],
-   ["Each extra small fix", "$[R1x]"],
-   ["Floating shelves, up to 2", "$[W6]"],
-   ["Medium picture or mirror", "$[W3M]"],
-   ["Curtain rod and curtains, one window", "$[W5]"],
-   ["Door that rubs or won't latch", "$[R5]"],
-   ["Drywall patch", "$[R3]"],
-   ["TV on the wall, up to 65 inches", "$[W1]"]
+   [
+    "First small fix: hinge, handle, towel bar",
+    "$[R1]"
+   ],
+   [
+    "Each extra small fix",
+    "$[R1x]"
+   ],
+   [
+    "Floating shelves, up to 2",
+    "$[W6]"
+   ],
+   [
+    "Medium picture or mirror",
+    "$[W3M]"
+   ],
+   [
+    "Curtain rod and curtains, one window",
+    "$[W5]"
+   ],
+   [
+    "Door that rubs or won't latch",
+    "$[R5]"
+   ],
+   [
+    "Drywall patch",
+    "$[R3]"
+   ],
+   [
+    "TV on the wall, up to 65 inches",
+    "$[W1]"
+   ]
   ],
-  "dont": ["Electrical work", "Plumbing work", "Jobs over $2,500 or anything that needs a permit"],
+  "dont": [
+   "Electrical work",
+   "Plumbing work",
+   "Jobs over $2,500 or anything that needs a permit"
+  ],
   "faq": [
-   ["Can you do several small things in one visit?", "Yes, that is the best way to use us. Send the list, with photos if you have them, and you get one total."],
-   ["Do you work in condo buildings?", "Yes. Tell us your building's work hours and elevator rules, and we follow them."],
-   ["When do I pay?", "After the job, once you have checked it. Card, Zelle or cash."]
-  ]
+   [
+    "Can you do several small things in one visit?",
+    "Yes, that is the best way to use us. Send the list, with photos if you have them, and you get one total."
+   ],
+   [
+    "Do you work in condo buildings?",
+    "Yes. Tell us your building's work hours and elevator rules, and we follow them."
+   ],
+   [
+    "When do I pay?",
+    "After the job, once you have checked it. Card, Zelle or cash."
+   ]
+  ],
+  "hero": "living",
+  "hero_alt": "A living room with curtains and a framed picture",
+  "film": "small-repairs",
+  "pins": [
+   [
+    "Medium picture or mirror",
+    "Picture",
+    "$[W3M]",
+    44,
+    43
+   ],
+   [
+    "Curtain rod and curtains, one window",
+    "Curtains",
+    "$[W5]",
+    22,
+    24
+   ]
+  ],
+  "pins_h": "Tap what you need up",
+  "picks_h": "What is on your list?",
+  "picks_p": "Tap it and the price adds up.",
+  "picks": [
+   [
+    "shelves",
+    "Floating shelves, up to 2",
+    "Floating shelves",
+    "Up to 2, level, on the right anchors.",
+    "$[W6]"
+   ],
+   [
+    "pictures",
+    "Medium picture or mirror",
+    "Art and mirrors",
+    "Medium size. Bring the whole wall.",
+    "$[W3M]"
+   ],
+   [
+    "curtains",
+    "Curtain rod and curtains, one window",
+    "Curtains",
+    "Rod and curtains, one window.",
+    "$[W5]"
+   ],
+   [
+    "door",
+    "Door that rubs or won't latch",
+    "The door that sticks",
+    "It rubs or will not latch. We fix it.",
+    "$[R5]"
+   ],
+   [
+    "handles",
+    "First small fix: hinge, handle, towel bar",
+    "Small fixes",
+    "Hinge, handle, towel bar. Each extra one is $[R1x].",
+    "$[R1]"
+   ],
+   [
+    "tv",
+    "TV on the wall, up to 65 inches",
+    "TV on the wall",
+    "Up to 65 inches, on your mount.",
+    "$[W1]"
+   ]
+  ],
+  "band": "band-handyman",
+  "own": [
+   [
+    "art",
+    "Art hung level with the window blind, Delray Beach, December 2026."
+   ],
+   [
+    "bedroom-curtains",
+    "Bedroom curtains, Delray Beach, December 2026."
+   ]
+  ],
+  "calc_h": "Build your price",
+  "msg": "Handyman visit from the price builder:",
+  "total": "Your price",
+  "send": "Send me this price"
  }
 }
