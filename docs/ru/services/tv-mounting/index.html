@@ -65,10 +65,10 @@
   </figure>
   </div>
 </div></section>
-<link rel="stylesheet" href="/film.css?v=6e74115c">
-<link rel="stylesheet" href="/film-service.css?v=6e74115c">
+<link rel="stylesheet" href="/film.css?v=6e9912a5">
+<link rel="stylesheet" href="/film-service.css?v=6e9912a5">
 <script>(function(h){var c=navigator.connection||{},t="deviceMemory" in navigator;var s=c.saveData||/2g$/.test(c.effectiveType||"")||(t&&(navigator.deviceMemory<=2||navigator.hardwareConcurrency<=2));h.classList.add(matchMedia("(prefers-reduced-motion: reduce)").matches?"film-calm":s?"film-ask":"film-on")})(document.documentElement)</script>
-<section class="v2-film-track" id="film" data-film="/film/dd01-06479980/tvwall/" data-room="stage" data-told="3,4,6" style="--screens:8" aria-label="Фильм: Монтаж ТВ и навеска">
+<section class="v2-film-track" id="film" data-film="/film/dd01-06479980/tvwall/" data-room="stage" data-told="3,4,6" data-pace="0,127,251,373,545,766,992,1211,1430,1656,1882,2092,2296,2487,2694,2920,3147,3366,3531,3656,3776,3891,4005,4175,4398,4625,4852,5096,5367,5590,5838,6136,6394,6622,6843,7070,7291,7462,7580,7687,7807,7990,8215,8442,8659,8851,9040,9210,9348,9484,9643,9779,9873,9943,10000" style="--screens:5.48;--hold:0.4" aria-label="Фильм: Монтаж ТВ и навеска">
   <div class="v2-film-stage">
   <a class="v2-film-skip v2-film-skip-shown" href="#calc" data-ev="film_skip">Пропустить фильм</a>
     <div class="v2-film-load"></div>
@@ -80,10 +80,12 @@
     <picture class="v2-film-done"><source media="(orientation: portrait)" srcset="/film/dd01-06479980/tvwall/stage/done-s.webp"><img src="/film/dd01-06479980/tvwall/stage/done-w.webp" alt="Висит как надо." loading="lazy" decoding="async"></picture>
     <ol class="v2-film-beats"><li data-card="look" data-motion="rise" data-side="left" data-veil><h2 class="v2-film-big"><span class="v2-film-whole">Смотрим.</span> <span class="v2-film-whole">Потом сверлим.</span></h2></li><li data-card="level" data-motion="rise" data-side="right" data-veil><h2 class="v2-film-big"><span class="v2-film-whole">Ровно.</span> <span class="v2-film-whole">По пузырьку.</span></h2></li><li data-card="framing" data-motion="rise" data-side="right" data-veil><h2 class="v2-film-big"><span class="v2-film-whole">В каркас.</span> <span class="v2-film-whole">Не в гипсокартон.</span></h2></li><li data-card="two" data-motion="rise" data-side="left" data-veil><h2 class="v2-film-big"><span class="v2-film-whole">2 пары рук.</span> <span class="v2-film-whole">Один экран.</span></h2></li><li data-card="numbers" data-motion="rise" data-side="right" data-from="262" data-to="343" data-veil><h2 class="v2-film-big"><span class="v2-film-row">2 стойки.</span> <span class="v2-film-row">4 болта.</span> <span class="v2-film-row">2 планки.</span></h2><p class="v2-film-small">Гарантия 12 месяцев.</p></li><li data-card="done" data-motion="rise" data-side="left" data-from="352" data-to="432" data-veil><h2 class="v2-film-big">Висит как надо.</h2><p class="v2-film-small">От $199. Саундбар и короб отдельно.</p><p><a class="btn btn-accent v2-film-cta" href="#calc" data-ev="film_cta">Узнать мою цену</a></p></li></ol>
     <button class="v2-film-ask" type="button">Показать фильм</button>
+    <button class="v2-film-more" type="button" tabindex="-1" aria-hidden="true"><span>Листайте дальше</span><svg viewBox="0 0 16 16"><path d="M3 5.5l5 5 5-5"/></svg></button>
+    <i class="v2-film-line"></i>
   </div>
 </section>
 <script>(function(){var t=document.getElementById("film"),h=document.documentElement,done=false;if(!t)return;
-function go(){if(done)return;done=true;var s=document.createElement("script");s.src="/film.js?v=6e74115c";s.onload=function(){window.ddcHomeFilm=ddcFilm.mount(t)};s.onerror=function(){h.classList.remove("film-on")};document.head.appendChild(s)}
+function go(){if(done)return;done=true;var s=document.createElement("script");s.src="/film.js?v=6e9912a5";s.onload=function(){window.ddcHomeFilm=ddcFilm.mount(t)};s.onerror=function(){h.classList.remove("film-on")};document.head.appendChild(s)}
 function near(){h.classList.add("film-font");if(h.classList.contains("film-on"))go()}
 if("IntersectionObserver" in window)new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();near()}},{rootMargin:"150% 0px"}).observe(t);else near()
 var a=t.querySelector(".v2-film-ask");if(a)a.addEventListener("click",function(){h.classList.remove("film-ask","film-calm");h.classList.add("film-on","film-font");go();t.scrollIntoView()})})()</script>

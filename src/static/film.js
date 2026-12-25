@@ -42,6 +42,12 @@
      on a line       data-mark-show="punch": comes at the mark
      on the glyph    data-mark="body": is in its place at this mark, not after the card's first 12 %;
                      data-click="two": a small beat at this one
+   The pace: data-pace="0,310,…,10000" on the track says how far the scroll is (in ten-thousandths) at evenly spaced
+   film times, first picture to last. A stretch where next to nothing moves then takes a short scroll instead of a dead
+   one. Made by film/pace.py from the pictures themselves; without it the scroll and the film run evenly.
+   The nudge: a button .v2-film-more says that the scroll goes on, whenever the hand rests before the last card, and
+   takes the film to the next card when tapped (film_more); .v2-film-line shows how far the film is.
+
    Marks are film frames with a name: meta.marks, or data-marks='{"panels": 500}' on the track (the set's own win). */
 (function () {
 
@@ -61,6 +67,7 @@ const FADE = 8;               // film frames in which a card comes and goes
 const IN = 0.12, LATER = 0.03, OUT = 0.08;      // shares of a card with data-motion: it comes, its small line follows, it goes
 const COUNT = 36, SHOW = 8, CLICK = 8;          // film frames: a number counts, a line comes at its mark, the glyph's beat dies away
 const LEAP = 3;               // screens: a scroll position further off than this in one step is a jump (a link, the End key), not a scroll
+const NUDGE = 700, NUDGE_LATER = 2500;      // ms at rest before the nudge shows: in the first half of the film, and after it
 const NEAR = "100% 0px";      // nothing is fetched or decoded while the film is further than this from the window
 const TOLD = [4, 8, 13];      // the cards that are reported when they are first reached, unless the track names its own (data-told)
 
@@ -165,6 +172,9 @@ function mount(track, { onset, onframe, onrest } = {}) {
      data-after-cut, so that a card standing across the cut can change its colours with the picture; scrolled back, it goes */
   const cut = parseFloat(track.dataset.cut);
   let past = false;
+  const pace = (track.dataset.pace || "").split(",").map((x) => +x / 10000);
+  const paced = pace.length > 1 && pace[0] === 0 && pace[pace.length - 1] === 1 && pace.every((x, i) => !i || x > pace[i - 1]);
+  const more = part("more"), ran = part("line");
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
   const upright = matchMedia("(orientation: portrait)");      // the same question the poster and player.css ask
   const net = navigator.connection || {};
@@ -191,7 +201,7 @@ function mount(track, { onset, onframe, onrest } = {}) {
   let sharpTurn = 0, sharpStop = null;
   const smooth = { frames: 0, time: 0, worst: 0, blend: 0, whole: 0, near: 0, small: 0, none: 0, decodes: 0, sharp: 0, sharpMs: 0 };
 
-  function tell(ev, more) { document.dispatchEvent(new CustomEvent("ddc:track", { detail: Object.assign({ ev: "film_" + ev }, more) })); }
+  function tell(ev, extra) { document.dispatchEvent(new CustomEvent("ddc:track", { detail: Object.assign({ ev: "film_" + ev }, extra) })); }
   function begin() {
     if (begun) return;
     begun = true;
@@ -402,8 +412,8 @@ function mount(track, { onset, onframe, onrest } = {}) {
       }
       let from = place - FIRST + 1, to = place + FIRST - 1;
       if (begun) {
-        const screen = (this.t[this.n - 1] - this.t[0]) / screens, up = vel < 0;      // film time in one screen of scroll
-        from = this.place(film - screen * (up ? AHEAD : BEHIND)); to = this.place(film + screen * (up ? BEHIND : AHEAD));
+        const at = shareAt(this, film), up = vel < 0;
+        from = this.place(timeAt(this, at - (up ? AHEAD : BEHIND) / screens)); to = this.place(timeAt(this, at + (up ? BEHIND : AHEAD) / screens));
       }
       /* a pack asked for where the playhead is now arrives where it was: aim ahead by the time one takes */
       const aim = clamp(place + vel * this.took, from, to);
@@ -516,6 +526,7 @@ function mount(track, { onset, onframe, onrest } = {}) {
     film = old ? clamp(film, store.t[0], store.t[store.n - 1]) : target;      // opened in the middle (a reload, Back): be there, do not run there
     p = store.place(film); lastPlace = store.place(target);
     drawn = ""; dirty = true;
+    rests();
     if (onset) onset({ meta: store.meta, set: store.set, kind: store.kind, room: store.room, first: store.t[0], last: store.t[store.n - 1] });
   }
   function press(room) { for (const b of pills) b.setAttribute("aria-pressed", String(b.dataset.room === room)); }
@@ -602,10 +613,70 @@ function mount(track, { onset, onframe, onrest } = {}) {
       for (const n in put) c.el.style.setProperty("--film-rect-" + n, put[n].toFixed(1) + "px");
     }
   }
+  /* the scroll and the film: which film time stands at a share of the scroll, and the other way round (data-pace) */
+  function timeAt(s, share) {
+    const t0 = s.t[0], t1 = s.t[s.n - 1], x = clamp(share, 0, 1);
+    if (!paced) return t0 + x * (t1 - t0);
+    let a = 0, b = pace.length - 1;
+    while (b - a > 1) { const m = (a + b) >> 1; if (pace[m] <= x) a = m; else b = m; }
+    return x >= 1 ? t1 : t0 + (a + (x - pace[a]) / (pace[b] - pace[a])) / (pace.length - 1) * (t1 - t0);
+  }
+  function shareAt(s, time) {
+    const t0 = s.t[0], x = clamp((time - t0) / (s.t[s.n - 1] - t0), 0, 1);
+    if (!paced) return x;
+    const i = Math.min(pace.length - 2, Math.floor(x * (pace.length - 1)));
+    return pace[i] + (x * (pace.length - 1) - i) * (pace[i + 1] - pace[i]);
+  }
   /* bring the scroll to a film time */
-  function go(time) {
-    const t0 = store.t[0], t1 = store.t[store.n - 1];
-    jump(document.scrollingElement.scrollTop + track.getBoundingClientRect().top + travel * (clamp(time, t0, t1) - t0) / (t1 - t0));
+  function placeOf(time) { return document.scrollingElement.scrollTop + track.getBoundingClientRect().top + travel * shareAt(store, time); }
+  function go(time) { jump(placeOf(time)); }
+
+  /* ---------------------------------------------------------------- the nudge */
+  /* A picture that stands still in a full window looks like a clip that is over. So at rest, until the last card, the
+     nudge says that there is more below; it goes as soon as the page moves, and comes later once the reader has shown
+     that he knows. */
+  let nudgeAt = 0;
+  /* It never lies on the words: in the middle where there is room, else at the right margin, else there without its word, last of all higher up that margin.
+     Measured when it is about to show, while the page rests */
+  function nudge(yes) {
+    if (!more) return;
+    if (yes) {
+      const words = [], range = document.createRange();
+      for (const c of cards) if (c.shown > 0) for (const e of c.el.children) { range.selectNodeContents(e); words.push(...range.getClientRects()); }
+      for (const at of ["", "right", "bare", 60, 110, 160, 210]) {
+        more.dataset.at = at > 0 ? "bare" : at;
+        more.style.setProperty("--up", (at > 0 ? at : 0) + "px");
+        const m = more.getBoundingClientRect();      // hidden, it stands 8 px lower than it will
+        if (!words.some((w) => w.width && w.left < m.right + 6 && w.right > m.left - 6 && w.top < m.bottom && w.bottom > m.top - 10)) break;
+      }
+    }
+    more.classList.toggle("on", yes);
+  }
+  function rests() {
+    clearTimeout(nudgeAt); nudge(false);
+    const end = cards.length ? cards[cards.length - 1].from : NaN;
+    if (!more || !store || dead || !(top < innerHeight * .4 && top + high > innerHeight) || !(target < end)) return;
+    nudgeAt = setTimeout(() => nudge(!dead && seen), shareAt(store, target) < .5 ? NUDGE : NUDGE_LATER);
+  }
+  /* a tap on it plays the film on to the next card, at the pace of a calm hand; any touch, wheel or key takes over */
+  let gliding = 0;
+  function halt() { gliding++; }
+  function glide() {
+    if (!store) return;
+    const mid = (c) => (Math.max(c.from, store.t[0]) * .55 + Math.min(c.to, store.t[store.n - 1]) * .45);
+    const next = cards.find((c) => c.to > c.from && mid(c) > film + 4);
+    if (!next) return;
+    const y0 = document.scrollingElement.scrollTop, y1 = placeOf(mid(next)), ms = clamp(700 + 1300 * Math.abs(y1 - y0) / innerHeight, 900, 3200);
+    const turn = ++gliding, t0 = performance.now();
+    tell("more", { frame: Math.round(film) });
+    if (calm.matches) { jump(y1); return; }
+    const step = (now) => {
+      if (turn !== gliding || dead) return;
+      const x = clamp((now - t0) / ms, 0, 1);
+      jump(y0 + (y1 - y0) * x * x * (3 - 2 * x));
+      if (x < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
   }
   /* The film takes --screens windows of scroll; for the last --hold of them the last picture stands. Where the track is
      is asked every time: what stands above it may grow (a late picture, an opened answer) and no event tells of it */
@@ -616,8 +687,8 @@ function mount(track, { onset, onframe, onrest } = {}) {
     seen = y < innerHeight && y + high > 0;
     if (was && !seen && begun) for (const s of [store, coming]) if (s) s.halt();      // out of the window: what is on its way is not worth its bytes
     if (!store) return;
-    const t0 = store.t[0], t1 = store.t[store.n - 1];
-    const t = t0 + clamp(-y / travel, 0, 1) * (t1 - t0);
+    const t0 = store.t[0];
+    const t = timeAt(store, -y / travel);
     if (t !== target) { target = t; lastMove = performance.now(); if (t > t0 && seen) begin(); }
   }
 
@@ -646,7 +717,7 @@ function mount(track, { onset, onframe, onrest } = {}) {
     // where the playhead should be: on the scroll position, or on the nearest picture once the hand rests
     const place = store.place(target);
     const goal = resting ? store.t[Math.round(place)] : target;
-    const before = film, leap = Math.abs(goal - film) > LEAP * (store.t[store.n - 1] - store.t[0]) / screens;
+    const before = film, leap = Math.abs(shareAt(store, goal) - shareAt(store, film)) > LEAP / screens;
     if (leap) { store.halt(); vel = 0; lastPlace = place; }       // be there at once: the film in between is neither shown nor fetched
     film = seen && !leap ? film + (goal - film) * (1 - Math.exp(-dt / TAU)) : goal;
     if (Math.abs(goal - film) < (resting ? 0.03 : 0.004)) film = goal;      // draw() shows one whole picture from 0.03 on
@@ -673,6 +744,7 @@ function mount(track, { onset, onframe, onrest } = {}) {
     if (dirty) draw();
     if (begun && !live && (drawn || sharpOn >= 0)) { live = true; stage.classList.add("v2-film-live"); }      // the poster has done its work
     says();
+    if (ran && film !== before) ran.style.setProperty("--ran", shareAt(store, film).toFixed(4));
     if (onframe && film !== before) onframe(film);
     if (line) {      // the thin line at the top: only while a stand-in is on screen and the real picture is on its way
       const s = coming || store;
@@ -844,6 +916,7 @@ function mount(track, { onset, onframe, onrest } = {}) {
     if (dead) return;
     dead = true;
     life.abort(); eye.disconnect(); if (size) size.disconnect();
+    clearTimeout(nudgeAt); nudge(false);
     if (sharpStop) sharpStop.abort();
     for (const s of Object.values(stores)) { s.halt(); s.drop(); for (const url of s.sharpUrl.values()) URL.revokeObjectURL(url); }
     sharpEl.remove(); stage.classList.remove("v2-film-live"); track.removeAttribute("data-after-cut");
@@ -873,8 +946,12 @@ function mount(track, { onset, onframe, onrest } = {}) {
   /* back on the page, back on the line, a canvas the browser had emptied: draw, and ask at once for what is missing */
   function again() { lineRest = lineFails = 0; dirty = true; wake(); }
   for (const [who, what] of [[window, "online"], [window, "pageshow"], [document, "visibilitychange"], [canvas, "contextrestored"]]) on(who, what, again);
-  on(window, "scroll", () => { read(); if (seen && store) begin(); if (near) wake(); }, { passive: true });
+  on(window, "scroll", () => { read(); if (seen && store) begin(); if (near) { rests(); wake(); } }, { passive: true });
   on(window, "resize", measure);
+  if (more) {
+    on(more, "click", glide);
+    for (const what of ["wheel", "touchstart", "pointerdown", "keydown"]) on(window, what, halt, { passive: true });
+  }
   on(calm, "change", () => { for (const c of cards) if (c.moves) { c.moves.rest(); c.shown = -1; } frameRects(); if (near) wake(); });
   for (const b of pills) on(b, "click", () => choose(b.dataset.room));
 

@@ -359,3 +359,22 @@ html:not(.film-on) .v2-film-skip-shown:not(:focus) { width: 1px; height: 1px; pa
 /* the site's: the switch is as high as the skip link, and on the narrowest phones the two stand apart in every language */
 .film-on .v2-film-rooms { padding: 2px; }
 @media (max-width: 374px) { .film-on .v2-film-stage:has(.v2-film-rooms) .v2-film-skip-shown { padding: 0 10px; font-size: 13px; } }
+
+/* The nudge at the foot of the stage (film.js): a word and a chevron at rest, "there is more below", and under it a thin
+   line that runs with the scroll, so that a hand sees its own movement even where the picture stands. */
+.v2-film-more, .v2-film-line { display: none; }
+.film-on .v2-film-more, .film-on .v2-film-line { --foot: calc(12px + env(safe-area-inset-bottom, 0px)); position: absolute; z-index: 3; left: 50%; bottom: var(--foot); }
+.film-on .v2-film-line { display: block; width: 112px; height: 3px; margin-left: -56px; border-radius: 2px; overflow: hidden; pointer-events: none; background: var(--film-line); }
+.film-on .v2-film-line::after { content: ""; display: block; height: 100%; border-radius: 2px; background: var(--film-brass); transform: scaleX(var(--ran, 0)); transform-origin: 0 50%; }
+.film-on .v2-film-more { display: inline-flex; width: max-content; align-items: center; gap: 10px; bottom: calc(var(--foot) + 11px); min-height: 44px; padding: 0 18px 0 20px; white-space: nowrap; cursor: pointer;
+  font: inherit; font-size: 17px; font-weight: 500; line-height: 1; color: var(--film-ink); border: 1px solid var(--film-line); border-radius: 999px; background: rgba(var(--film-scrim), .78);
+  opacity: 0; visibility: hidden; translate: -50% 0; transform: translateY(8px); transition: opacity .25s ease, visibility 0s .25s; }
+.film-on .v2-film-more[data-at="right"], .film-on .v2-film-more[data-at="bare"] { left: auto; translate: none; right: max(16px, env(safe-area-inset-right, 0px)); bottom: var(--foot); }
+.film-on .v2-film-more[data-at="bare"] { bottom: calc(var(--foot) + var(--up, 0px)); width: 44px; gap: 0; padding: 0; justify-content: center; }
+.film-on .v2-film-more[data-at="bare"] span { display: none; }
+.film-on .v2-film-more.on { opacity: 1; visibility: visible; transform: none; transition: opacity .5s ease, transform .5s cubic-bezier(.2, .7, .2, 1); }
+.v2-film-more svg { flex: none; width: 16px; height: 16px; fill: none; stroke: var(--film-brass); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.v2-film-more.on svg { animation: v2-film-nod 1.8s ease-in-out infinite; }
+@media (max-height: 480px) and (min-aspect-ratio: 5/4) { .film-on .v2-film-line { display: none; } .film-on .v2-film-more { bottom: var(--foot); } }      /* a phone on its side: the captions need the foot */
+@keyframes v2-film-nod { 0%, 55%, 100% { transform: translateY(-2px); } 28% { transform: translateY(4px); } }
+@media (prefers-reduced-motion: reduce) { .v2-film-more.on svg { animation: none; } }

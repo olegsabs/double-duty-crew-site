@@ -65,10 +65,10 @@
   </figure>
   </div>
 </div></section>
-<link rel="stylesheet" href="/film.css?v=6e74115c">
-<link rel="stylesheet" href="/film-service.css?v=6e74115c">
+<link rel="stylesheet" href="/film.css?v=6e9912a5">
+<link rel="stylesheet" href="/film-service.css?v=6e9912a5">
 <script>(function(h){var c=navigator.connection||{},t="deviceMemory" in navigator;var s=c.saveData||/2g$/.test(c.effectiveType||"")||(t&&(navigator.deviceMemory<=2||navigator.hardwareConcurrency<=2));h.classList.add(matchMedia("(prefers-reduced-motion: reduce)").matches?"film-calm":s?"film-ask":"film-on")})(document.documentElement)</script>
-<section class="v2-film-track" id="film" data-film="/film/dd01-56ec106a/home/" data-room="stage" data-told="4,6,7" style="--screens:8" aria-label="Фильм: Setup Day: дом за один день">
+<section class="v2-film-track" id="film" data-film="/film/dd01-56ec106a/home/" data-room="stage" data-told="4,6,7" data-pace="0,141,290,440,586,700,803,938,1085,1217,1335,1477,1626,1776,1925,2075,2225,2374,2523,2646,2741,2874,3023,3173,3322,3470,3618,3768,3918,4067,4215,4343,4454,4585,4733,4883,5033,5182,5325,5470,5617,5756,5897,6028,6130,6235,6380,6539,6699,6855,6976,7068,7162,7266,7390,7541,7691,7841,7991,8140,8290,8440,8589,8739,8888,9038,9188,9337,9482,9604,9685,9746,9813,9884,9950,10000" style="--screens:5.99;--hold:0.4" aria-label="Фильм: Setup Day: дом за один день">
   <div class="v2-film-stage">
   <a class="v2-film-skip v2-film-skip-shown" href="#calc" data-ev="film_skip">Пропустить фильм</a>
     <div class="v2-film-load"></div>
@@ -80,10 +80,12 @@
     <picture class="v2-film-done"><source media="(orientation: portrait)" srcset="/film/dd01-56ec106a/home/stage/done-s.webp"><img src="/film/dd01-56ec106a/home/stage/done-w.webp" alt="Дом готов. Живите." loading="lazy" decoding="async"></picture>
     <ol class="v2-film-beats"><li data-card="care" data-motion="rise" data-side="left" data-veil><h2 class="v2-film-big">Сначала защищаем пол.</h2></li><li data-card="living" data-motion="rise" data-side="left" data-veil><h2 class="v2-film-big"><span class="v2-film-row">Собрано.</span> <span class="v2-film-row">Висит.</span> <span class="v2-film-row">Ровно.</span></h2></li><li data-card="bed" data-motion="rise" data-side="left" data-veil><h2 class="v2-film-big">Затянуто и там, где не видно.</h2></li><li data-card="dining" data-motion="rise" data-side="left" data-veil><h2 class="v2-film-big"><span class="v2-film-whole">Нас двое.</span> <span class="v2-film-whole">От начала до конца.</span></h2></li><li data-card="numbers" data-motion="rise" data-side="left" data-veil><h2 class="v2-film-big"><span class="v2-film-row">3 комнаты.</span> <span class="v2-film-row">1 день.</span> <span class="v2-film-row">0 коробок.</span></h2><p class="v2-film-small">Объём согласуем заранее.</p></li><li data-card="price" data-motion="rise" data-side="left" data-veil><h2 class="v2-film-big"><span class="v2-film-whole">Один день.</span> <span class="v2-film-whole">Одна цена.</span></h2><p class="v2-film-small">Полдня $790. День $1,490.</p></li><li data-card="done" data-motion="rise" data-side="left" data-veil><h2 class="v2-film-big"><span class="v2-film-whole">Дом готов.</span> <span class="v2-film-whole">Живите.</span></h2><p><a class="btn btn-accent v2-film-cta" href="#calc" data-ev="film_cta">Выбрать Setup Day</a></p></li></ol>
     <button class="v2-film-ask" type="button">Показать фильм</button>
+    <button class="v2-film-more" type="button" tabindex="-1" aria-hidden="true"><span>Листайте дальше</span><svg viewBox="0 0 16 16"><path d="M3 5.5l5 5 5-5"/></svg></button>
+    <i class="v2-film-line"></i>
   </div>
 </section>
 <script>(function(){var t=document.getElementById("film"),h=document.documentElement,done=false;if(!t)return;
-function go(){if(done)return;done=true;var s=document.createElement("script");s.src="/film.js?v=6e74115c";s.onload=function(){window.ddcHomeFilm=ddcFilm.mount(t)};s.onerror=function(){h.classList.remove("film-on")};document.head.appendChild(s)}
+function go(){if(done)return;done=true;var s=document.createElement("script");s.src="/film.js?v=6e9912a5";s.onload=function(){window.ddcHomeFilm=ddcFilm.mount(t)};s.onerror=function(){h.classList.remove("film-on")};document.head.appendChild(s)}
 function near(){h.classList.add("film-font");if(h.classList.contains("film-on"))go()}
 if("IntersectionObserver" in window)new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();near()}},{rootMargin:"150% 0px"}).observe(t);else near()
 var a=t.querySelector(".v2-film-ask");if(a)a.addEventListener("click",function(){h.classList.remove("film-ask","film-calm");h.classList.add("film-on","film-font");go();t.scrollIntoView()})})()</script>
