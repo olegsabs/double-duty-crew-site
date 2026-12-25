@@ -313,7 +313,7 @@ T = {
         "min": f"{MH}-hour minimum",
         "services_h": "What we do", "more": "Details",
         "how_h": "How it works",
-        "how": [("Text a photo", "Send a photo of the job and your city. Russian or English."), ("Get a price", "We reply with a flat price and a time slot, usually within an hour."), ("Done and cleaned up", "We finish, clean up, take an after photo, and you pay when you're happy.")],
+        "how": [("Text a photo", "Send a photo of the job and your city. Write in any language."), ("Get a price", "We reply with a flat price and a time slot, usually within an hour."), ("Done and cleaned up", "We finish, clean up, take an after photo, and you pay when you're happy.")],
         "areas_h": "Where we work",
         "areas_p": f"All of Southeast Florida: Miami-Dade, Broward and Palm Beach counties. We are based in {SITE['base_city']}.",
         "promise_h": "How we work in your home",
@@ -373,7 +373,7 @@ T = {
         "min": f"минимум {MH} часа",
         "services_h": "Что делаем", "more": "Подробнее",
         "how_h": "Как это работает",
-        "how": [("Фото задачи", "Пришлите фото и город. По-русски или по-английски."), ("Цена и время", "Ответим фиксированной ценой и окном, обычно в течение часа."), ("Сделано и убрано", "Делаем, убираем, фото результата. Оплата, когда всё нравится.")],
+        "how": [("Фото задачи", "Пришлите фото и город. Пишите на любом языке."), ("Цена и время", "Ответим фиксированной ценой и окном, обычно в течение часа."), ("Сделано и убрано", "Делаем, убираем, фото результата. Оплата, когда всё нравится.")],
         "areas_h": "Где работаем",
         "areas_p": f"Вся юго-восточная Флорида: округа Miami-Dade, Broward и Palm Beach. Наша база в {SITE['base_city']}.",
         "promise_h": "Как мы работаем у вас дома",
@@ -572,6 +572,7 @@ def tracking():
 
 # One hand for every icon: 24 px grid, 1.65 px stroke, round caps, no fills (the stroke is set in CSS).
 ICONS = {
+    "camera": '<path d="M4 8h3l2-3h6l2 3h3v11H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.4" fill="none" stroke="currentColor" stroke-width="1.8"/>',
     "box": '<rect x="4" y="4" width="16" height="13" rx="1.5"/><path d="M4 10.5h16M10.5 7.3h3M10.5 13.8h3M6.5 17v3M17.5 17v3"/>',
     "tv": '<rect x="3" y="5" width="18" height="11.5" rx="1.5"/><path d="M12 16.5V20M8 20h8"/>',
     "lift": '<rect x="5" y="10" width="14" height="10" rx="1.5"/><path d="M5 14.5h14M12 7V2.8M9.5 5.2 12 2.7l2.5 2.5"/>',
@@ -1853,12 +1854,21 @@ def ads_steps(t, a, name):
 """
 
 
+HOW_PACKS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "lp_how.json"), encoding="utf-8"))   # sizes of the frames in static/lp/how-N.bin
+
+
 def ads_how(v):
-    """What happens after the request, in three pictures: a drawn text message, then two frames of our 3D scene."""
-    chat = f'<div class="how-chat" aria-hidden="true"><p>{escape(v["chat"][0])}</p><p>{escape(v["chat"][1])}</p></div>'
-    cards = "".join(f'<li>{f"""<img src="/lp/{img}.webp" width="720" height="540" alt="" loading="lazy" decoding="async">""" if img else chat}<b>{escape(h)}</b><span>{escape(p)}</span></li>'
-                    for img, h, p in v["how"])
-    return f'<section class="lp-how"><div class="wrap"><h2>{escape(v["how_h"])}</h2><ol>{cards}</ol></div></section>'
+    """How we work: three walnut boards. Their brass numbers land as the page scrolls (the same frames-in-one-file as ads_window),
+    and the first step already works: it opens a text message to us, ready for a photo."""
+    sms = sms_href(quote(v["sms"]))
+    act = (f'<div class="how-act"><a class="btn btn-accent" href="{sms}" data-ev="sms">{icon("camera")}{escape(v["photo"])}</a>'
+           f'<p class="how-desk">Text it to <b>{SITE["phone_display"]}</b></p></div>')
+    chat = f'<div class="how-chat"><p>{escape(v["chat"][0])}</p><p>{escape(v["chat"][1])}</p></div>'
+    get = f'<a class="how-link" href="#quote">{escape(v["taps"])}{icon("right")}</a>'
+    cards = "".join(f"""<li><div class="how-pic" data-name="lp_how{i}" data-win="/lp/how-{i}.bin?v={LP_V}" data-sizes="{' '.join(map(str, HOW_PACKS[i - 1]))}" role="img" aria-label="Step {i}">
+      <img src="/lp/how-{i}-last.webp" width="640" height="480" alt="" loading="lazy" decoding="async"></div>
+      <div class="how-say"><b>{escape(h)}</b><span>{escape(p)}</span>{[act, chat, get][i - 1]}</div></li>""" for i, (h, p) in enumerate(v["how"], 1))
+    return f'<section class="lp-how" id="how"><div class="wrap"><h2>{escape(v["how_h"])}</h2><ol>{cards}</ol></div></section>'
 
 
 def ads_looks(v):

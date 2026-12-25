@@ -205,15 +205,25 @@
 }
 
 /* after the request, in three pictures; then rooms to look at */
-.lp-how{padding-block:clamp(44px,6vw,96px);background:var(--ink);color:#fffcf7}
+.lp-how{padding-block:clamp(48px,6vw,104px);background:#0b0a09;color:#efe6d4}
 .lp-how h2{color:inherit}
-.lp-how ol{display:grid;gap:30px;margin:24px 0 0;padding:0;list-style:none}
-.lp-how li{display:grid;gap:4px;font-size:17px;line-height:1.4;color:#d9ded6}
-.lp-how li b{margin-top:12px;font:500 28px/1.1 Fraunces,Georgia,serif;letter-spacing:-.035em;color:#fff}
-.lp-how :is(img,.how-chat){display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:18px}
-.how-chat{display:flex!important;flex-direction:column;justify-content:center;gap:12px;padding:22px;background:var(--teal)}
-.how-chat p{max-width:84%;margin:0;padding:14px 18px;border-radius:20px 20px 20px 5px;background:#fffdf8;color:var(--ink);font-size:19px;line-height:1.35;font-weight:500}
-.how-chat p+p{align-self:flex-end;border-radius:20px 20px 5px;background:var(--coral-fill);color:#fff}
+.lp-how ol{display:grid;gap:44px;margin:22px 0 0;padding:0;list-style:none}
+.how-pic{position:relative;margin-inline:calc(50% - 50vw);aspect-ratio:4/3;overflow:hidden;background:#0b0a09;-webkit-mask:linear-gradient(#0000,#000 14%,#000 80%,#0000);mask:linear-gradient(#0000,#000 14%,#000 80%,#0000)}
+.how-pic :is(img,canvas){position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+.how-say{display:grid;gap:6px;position:relative;margin-top:-14px;font-size:18px;line-height:1.4;color:#c9bfac}
+.how-say>b{font:500 32px/1.08 Fraunces,Georgia,serif;letter-spacing:-.035em;color:#fffaf0}
+.how-act{margin-top:12px}
+.how-act .btn{width:100%;min-height:58px;font-size:18px}
+.how-desk{display:none;font-size:18px;color:#efe6d4}
+.how-link{display:inline-flex;align-items:center;gap:8px;min-height:48px;color:#e9c47c;font-weight:600}
+.how-chat{display:grid;gap:10px;margin-top:12px}
+.how-chat p{max-width:84%;margin:0;padding:13px 17px;border-radius:20px 20px 20px 5px;background:#fffdf8;color:var(--ink);line-height:1.35;font-weight:500}
+.how-chat p+p{justify-self:end;border-radius:20px 20px 5px;background:var(--coral-fill);color:#fff}
+@supports (animation-timeline:view()){@media(prefers-reduced-motion:no-preference){
+  .how-chat p{animation:how-in both linear;animation-timeline:view();animation-range:entry 20% cover 26%}
+  .how-chat p+p{animation-range:entry 60% cover 34%}
+}}
+@keyframes how-in{0%{opacity:0;transform:translateY(26px) scale(.92)}}
 .lp-looks{padding-block:clamp(44px,6vw,96px)}
 .lp-looks .sub{margin-top:8px;color:var(--muted)}
 .looks{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0 24px}
@@ -223,7 +233,9 @@
 .looks figcaption{position:absolute;inset:auto 0 0;padding:44px 14px 13px;background:linear-gradient(#0c151400,#0c1514cc);color:#fff;font-size:15px;font-weight:600;line-height:1.2}
 .lp-looks .btn{width:100%}
 @media(min-width:900px){
-  .lp-how ol{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:36px}
+  .lp-how ol{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,48px);margin-top:36px}
+  .how-pic{margin-inline:0}
+  .how-act .btn{display:none}.how-desk{display:block}
   .looks{grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:18px}
   .looks figure:first-child{grid-column:1;grid-row:1/3}
   .looks figcaption{font-size:18px;padding:60px 20px 18px}
