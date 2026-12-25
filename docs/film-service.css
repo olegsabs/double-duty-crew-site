@@ -50,6 +50,8 @@
   .film-on .v2-film-track[data-ink="dark"] .v2-film-beats li[data-motion]:is([data-card="detail"], [data-card="precise"], [data-card="numbers"]) { align-self: end; margin-bottom: calc(var(--film-h) * .12 - var(--pad)); }
   /* and the door begins where a long line would end */
   .film-on .v2-film-track[data-ink="dark"] .v2-film-beats li[data-motion][data-card="two"] .v2-film-whole { display: block; }
+  /* its longer line (Russian, Ukrainian, Spanish) reaches the casing, so the words stand above the hinge, not on it */
+  .film-on .v2-film-track[data-ink="dark"] .v2-film-beats li[data-motion][data-card="two"] { align-self: start; margin-top: calc(var(--film-h) * .34 - var(--pad)); }
 }
 /* a phone on its side: the hinge comes level with the end of the longer line, so the words stand above it; three rows end closer to the edge, clear of the tap */
 @media (max-height: 480px) and (min-aspect-ratio: 5/4) {
@@ -60,7 +62,7 @@
 @media (min-aspect-ratio: 5/4) and (max-aspect-ratio: 3/2), (min-aspect-ratio: 5/4) and (max-width: 760px) {
   .film-on .v2-film-track[data-ink="dark"] .v2-film-beats li[data-motion][data-card="two"] .v2-film-big { font-size: calc(var(--big) * .82); }
 }
-@media (min-aspect-ratio: 5/4) and (max-width: 640px) {
+@media (min-aspect-ratio: 5/4) and (max-width: 700px) {
   .film-on .v2-film-track[data-ink="dark"] .v2-film-beats li[data-motion][data-card="price"] .v2-film-big { font-size: calc(var(--big) * .8); }
 }
 @media (max-height: 480px) and (min-aspect-ratio: 5/4) {
