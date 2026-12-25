@@ -367,15 +367,140 @@ const locales = {
     "Монтаж саундбара",
     "Montaje de barra de sonido"
   ],
+  "task.shelf": [
+    "Книжный шкаф или открытый стеллаж",
+    "Книжкова шафа або відкритий стелаж",
+    "Librero o estantería abierta"
+  ],
+  "task.hooks": [
+    "Планка с крючками или вешалка на стену",
+    "Планка з гачками або вішак на стіну",
+    "Perchero de pared"
+  ],
+  "task.track": [
+    "Карниз-трек на потолок из гипсокартона, до 3 м",
+    "Карниз-трек на стелю з гіпсокартону, до 3 м",
+    "Riel de cortina en techo de drywall, hasta 3 m"
+  ],
+  "task.lights": [
+    "Ваши гирлянды на патио, до 15 м, розетка рядом",
+    "Ваші гірлянди на патіо, до 15 м, розетка поруч",
+    "Tus luces de patio, hasta 15 m, con enchufe cerca"
+  ],
+  "from.A1": [
+    "от $[A1]",
+    "від $[A1]",
+    "desde $[A1]"
+  ],
+  "from.A3n": [
+    "от $[A3n]",
+    "від $[A3n]",
+    "desde $[A3n]"
+  ],
+  "from.A3": [
+    "от $[A3]",
+    "від $[A3]",
+    "desde $[A3]"
+  ],
+  "from.A5": [
+    "от $[A5]",
+    "від $[A5]",
+    "desde $[A5]"
+  ],
+  "from.A5b": [
+    "от $[A5b]",
+    "від $[A5b]",
+    "desde $[A5b]"
+  ],
+  "from.A5v": [
+    "от $[A5v]",
+    "від $[A5v]",
+    "desde $[A5v]"
+  ],
+  "from.A6": [
+    "от $[A6]",
+    "від $[A6]",
+    "desde $[A6]"
+  ],
+  "plan.from": [
+    "от",
+    "від",
+    "desde"
+  ],
+  "kind.bed0": [
+    "До Queen",
+    "До Queen",
+    "Hasta queen"
+  ],
+  "kind.bed1": [
+    "King",
+    "King",
+    "King"
+  ],
+  "kind.bed2": [
+    "С ящиками, двухъярусная",
+    "З ящиками, двоярусна",
+    "Con cajones o litera"
+  ],
+  "kind.dresser0": [
+    "До 4 ящиков",
+    "До 4 шухляд",
+    "Hasta 4 cajones"
+  ],
+  "kind.dresser1": [
+    "5–6",
+    "5–6",
+    "5 o 6"
+  ],
+  "kind.dresser2": [
+    "7 и больше",
+    "7 і більше",
+    "7 o más"
+  ],
+  "make.line": [
+    "Бренд",
+    "Бренд",
+    "Marca"
+  ],
+  "make.ask": [
+    "Бренд или модель мебели, если знаете",
+    "Бренд або модель меблів, якщо знаєте",
+    "Marca o modelo del mueble, si lo sabes"
+  ],
+  "make.note": [
+    "Точную цену назовём до выезда по фото этикетки с коробки.",
+    "Точну ціну назвемо до виїзду за фото етикетки з коробки.",
+    "Damos el precio final antes de ir, con una foto de la etiqueta de la caja."
+  ],
+  "task.vanity": [
+    "Туалетный столик, зеркало с подсветкой",
+    "Туалетний столик, дзеркало з підсвіткою",
+    "Tocador con espejo iluminado"
+  ],
+  "task.art": [
+    "Картина, 60–120 см",
+    "Картина, 60–120 см",
+    "Cuadro, de 60 a 120 cm"
+  ],
+  "task.mirror": [
+    "Зеркало на стену, 60–120 см",
+    "Дзеркало на стіну, 60–120 см",
+    "Espejo de pared, de 60 a 120 cm"
+  ],
+  "task.curtain": [
+    "Карниз и шторы, одно окно",
+    "Карниз і штори, одне вікно",
+    "Barra y cortinas, una ventana"
+  ],
   "task.console": [
     "Сборка тумбы под ТВ",
     "Збирання тумби під ТВ",
     "Armado de mueble de TV"
   ],
   "task.bed": [
-    "Кровать King",
-    "Ліжко King",
-    "Cama king"
+    "Кровать",
+    "Ліжко",
+    "Cama"
   ],
   "task.night": [
     "Тумбочка",
@@ -383,9 +508,9 @@ const locales = {
     "Mesa de noche"
   ],
   "task.dresser": [
-    "Комод до 4 ящиков",
-    "Комод до 4 шухляд",
-    "Cómoda de hasta 4 cajones"
+    "Комод",
+    "Комод",
+    "Cómoda"
   ],
   "task.crib": [
     "Детская кроватка",
@@ -1128,7 +1253,16 @@ const notes = form.elements.details;
 const groups = all('[data-group]',builder);
 const usd = n=>'$'+n;
 // Furniture volume discount: 3-4 pieces 5% off the assembly lines, 5 or more 10%, rounded to a dollar.
-const PIECES = ['bed','night','dresser','console','crib'];
+const PIECES = ['bed','night','dresser','console','shelf','vanity','crib'];
+// Assembly is priced by the model, so its prices read "from" until the box label is seen.
+// What changes the price most is one tap under the line: the size of the bed, the drawers of the dresser.
+let kinds = {};
+const make = $('#v2-make');
+function unit(item){
+  const list=item.dataset.kinds?.split(',');
+  return Number(list ? list[kinds[item.dataset.key]||0] : item.dataset.u ?? item.dataset.p);
+}
+const kindName = key => fields[key].dataset.kinds ? text('kind.'+key+(kinds[key]||0)) : '';
 function volume(pieces,sum){
   const rate = pieces>=5 ? 10 : pieces>=3 ? 5 : 0;
   return {rate, off: Math.round(sum*rate/100)};
@@ -1163,6 +1297,7 @@ function tapTag(tag){
 function furnishRooms(){
   for(const key of new Set(tags.map(t=>t.dataset.task))){
     const row=tagsOf(key), count=selected(fields[key]);
+    if(fields[key].dataset.kinds) for(const t of row) $('b',t.closest('label')).textContent=text('plan.from')+' '+usd(unit(fields[key]));
     let on=row.filter(t=>t.checked).length;
     for(const t of [...row].reverse()) if(on>count && t.checked){t.checked=false;on--;}
     let grew=count-(drawn[key]||0);
@@ -1185,7 +1320,7 @@ function drawPicked(rows){
   const list=$('[data-visit-lines]');
   const held=list.contains(document.activeElement) ? document.activeElement.dataset : null;
   list.hidden=list.parentNode.hidden=!rows.length;
-  list.replaceChildren(...rows.map(({key,label,quantity,cost,many})=>{
+  list.replaceChildren(...rows.map(({key,label,quantity,cost,many,kinds:choices})=>{
     const li=document.createElement('li');
     const name=document.createElement('span');
     name.textContent=label;
@@ -1209,6 +1344,23 @@ function drawPicked(rows){
       tools.append(button(-1,'−','plan.less'),n,button(1,'+','plan.more'));
     } else tools.append(button(-1,'×','plan.less'));
     li.append(name,price,tools);
+    if(choices){
+      const row=document.createElement('span');
+      row.className='v2-kinds';
+      row.role='group';
+      row.setAttribute('aria-label',label);
+      for(let i=0;i<choices;i++){
+        const b=document.createElement('button');
+        b.type='button';
+        b.dataset.line=key;
+        b.dataset.by='k'+i;
+        b.dataset.ev='kind';
+        b.setAttribute('aria-pressed',String(i===(kinds[key]||0)));
+        b.textContent=text('kind.'+key+i);
+        row.append(b);
+      }
+      li.append(row);
+    }
     return li;
   }));
   if(held?.line) ($('[data-line="'+held.line+'"][data-by="'+held.by+'"]',list) || $('button',list))?.focus({preventScroll:true});
@@ -1216,12 +1368,17 @@ function drawPicked(rows){
 function planSnapshot(){
   const values = {};
   for(const [k,input] of Object.entries(fields)) if(selected(input)) values[k]=selected(input);
-  return {values,wall:getWall().value,tags:tags.map(t=>Number(t.checked))};
+  return {values,kinds:{...kinds},make:make.value,wall:getWall().value,tags:tags.map(t=>Number(t.checked))};
 }
 function restorePlan(data) {
   // A draft from before the rooms has no tags: the rooms are then furnished from its values.
   tags.forEach((t,i)=>{t.checked=!!data?.tags?.[i];});
   for(const [k,input] of Object.entries(fields)) put(input,Number(data?.values?.[k])||0);
+  // Before the sizes the bed was a king, so an older draft keeps it.
+  const saved = data?.kinds || {bed:data?.values?.bed ? 1 : 0};
+  kinds = {};
+  for(const [k,input] of Object.entries(fields)) if(input.dataset.kinds?.split(',')[saved[k]]) kinds[k]=Number(saved[k]);
+  make.value = typeof data?.make==='string' ? data.make.slice(0,80) : '';
   drawn = {};
   if(data?.tags) for(const [k,input] of Object.entries(fields)) drawn[k]=selected(input);
   const wall = all('input[name=wall]',builder).find(el=>el.value===data?.wall) || $('input[name=wall]',builder);
@@ -1261,7 +1418,9 @@ function updatePlan(sync=false) {
         buttons[1].disabled=quantity>=20;
       }
       if (!quantity) continue;
-      let amount = quantity * Number(item.dataset.u ?? item.dataset.p);
+      const next=item.dataset.next;     // each one after the first can cost less
+      const from=PIECES.includes(item.dataset.key);
+      let amount = next ? unit(item)+(quantity-1)*Number(next) : quantity * unit(item);
       let label=text($('[data-i18n]',item.closest('.v2-line')).dataset.i18n);
       const name=label;     // the wall is chosen right under the lines, so the line itself stays short
       if(item===fields.tv || item===fields.second){
@@ -1269,11 +1428,13 @@ function updatePlan(sync=false) {
         if (item===fields.tv) label+=' ('+text('how.'+wall.value+'Wall')+')';
       }
       if (item===fields.home || item===fields.other) uncertain=true;
-      if(PIECES.includes(item.dataset.key)){pieces+=quantity;assembly+=amount;}
+      if(from){pieces+=quantity;assembly+=amount;}
+      if(item.dataset.kinds) label+=', '+kindName(item.dataset.key).replace(/^(?!King)./,c=>c.toLowerCase());
       cost+=amount;
       count+=quantity;
-      lines.push(label+(quantity>1?' ×'+quantity:'')+(amount?' '+usd(amount):''));
-      rows.push({key:item.dataset.key,label:name,quantity,cost:amount?usd(amount):'',many:item.type==='number'});
+      const price=amount ? (from?text('plan.from')+' ':'')+usd(amount) : '';
+      lines.push(label+(quantity>1?' ×'+quantity:'')+(price?' '+price:''));
+      rows.push({key:item.dataset.key,label:name,quantity,cost:price,many:item.type==='number',kinds:item.dataset.kinds?.split(',').length});
     }
     if(count) activeServices.push(i+1);
     costs.push(cost);
@@ -1300,6 +1461,8 @@ function updatePlan(sync=false) {
   const amount=$('[data-total]',summary);
   amount.hidden=check||!hasTasks;
   amount.value=usd(total);
+  show(summary,'plan.from',!amount.hidden && pieces>0);
+  $('[data-make]').hidden=!pieces;
   show(summary,'plan.check',check);
   show(summary,'plan.empty',!hasTasks&&!check);
   show(summary,'plan.note',!hasTasks&&!check);
@@ -1307,7 +1470,7 @@ function updatePlan(sync=false) {
   show(summary,'kits.minimum',!check && subtotal>0 && subtotal<floor);
   showVolume(summary,assembly,check ? {off:0} : saved);
   $('[data-clear]',builder).hidden=!hasTasks&&!check;
-  planned=hasTasks ? [text('plan.kicker'),...lines,check?text('plan.check'):text('kits.total')+' '+usd(total)].join('\n') : '';
+  planned=hasTasks ? [text('plan.kicker'),...lines,pieces&&make.value.trim()?text('make.line')+': '+make.value.trim():'',check?text('plan.check'):text('kits.total')+' '+(pieces?text('plan.from')+' ':'')+usd(total)].filter(Boolean).join('\n') : '';
   validateNotes();
 }
 function changePlan(sync=true){
@@ -1331,6 +1494,10 @@ $('[data-visit-lines]').addEventListener('click',e=>{
   const b=e.target.closest('[data-line]');
   if(!b) return;
   const field=fields[b.dataset.line];
+  if(b.dataset.by[0]==='k'){
+    kinds[b.dataset.line]=Number(b.dataset.by[1]);
+    return changePlan();
+  }
   put(field,selected(field)+Number(b.dataset.by));
   field.dispatchEvent(new Event('input',{bubbles:true}));
 });
@@ -1355,6 +1522,7 @@ builder.addEventListener('input',e=>{
   const input=e.target;
   if(input.dataset.task) return tapTag(input);
   if(input.type==='number' && input.value!=='') put(input,selected(input));
+  if(input===make) return changePlan(false);
   if(input===fields.extra && selected(input)) fields.first.checked=true;
   if(input===fields.first && !input.checked) put(fields.extra,0);
   if(input.name==='wall')document.dispatchEvent(new CustomEvent('v2setwall',{detail:input.value}));
@@ -1363,6 +1531,8 @@ builder.addEventListener('input',e=>{
 builder.addEventListener('focusout',e=>{if(e.target.type==='number')put(e.target,selected(e.target));});
 $('[data-clear]').addEventListener('click',()=>{
   for(const item of Object.values(fields))put(item,0);
+  kinds={};
+  make.value='';
   changePlan();
 });
 notes.addEventListener('input',validateNotes);
