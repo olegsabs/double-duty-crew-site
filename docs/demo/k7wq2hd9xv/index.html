@@ -90,7 +90,7 @@ h4{margin:0;font:500 21px/1.2 var(--serif);letter-spacing:-.03em}
 <aside id="strip" aria-label="Demo"><p id="line" aria-live="polite"></p><div><button id="lang"></button><button id="bk"></button><span id="n"></span><button class="nx" id="nx"></button></div></aside>
 <script>
 {
-const HOME='';
+const HOME='home/';
 const $=s=>document.querySelector(s),I={wall:'/lp/wall-800.webp',screen:'/lp/screen-640.webp',back:'/lp/oldtv-640.webp',under:'/lp/cord-640.webp'};
 const store={get(){try{return localStorage.getItem('ddc-demo-lang')}catch(e){return null}},set(v){try{localStorage.setItem('ddc-demo-lang',v)}catch(e){}}};
 let L=store.get()||((navigator.language||'').startsWith('ru')?'ru':'en');if(L!=='ru')L='en';

@@ -2524,10 +2524,10 @@ def llms_txt():
     return "\n".join(lines) + "\n"
 
 
-def gift_page():
+def gift_page(page="gift.html"):
     g = SITE["gift"]
     assert 0 < g["small_usd"] < g["big_usd"] and g["small_min_usd"] < g["big_min_usd"] and g["small_usd"] < g["small_min_usd"]
-    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "static", "gift.html"), encoding="utf-8") as f:
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "static", page), encoding="utf-8") as f:
         html = f.read()
     for key, val in (("__SMALL_MIN__", g["small_min_usd"]), ("__BIG_MIN__", g["big_min_usd"]),
                      ("__SMALL__", g["small_usd"]), ("__BIG__", g["big_usd"]), ("__DAYS__", g["valid_days"])):
@@ -2547,7 +2547,7 @@ def demo_pages():
         path = os.path.join(src, name)
         if os.path.exists(path):
             with open(path, encoding="utf-8") as f:
-                pages[rel] = fill(f.read())
+                pages[rel] = fill(f.read()) if name == "index.html" else gift_page("demo/" + name)  # home.html names no menu price, only the friend's gift
     pages[DEMO] = pages[DEMO].replace("__HOME__", "home/" if DEMO + "home/" in pages else "")
     return pages
 
