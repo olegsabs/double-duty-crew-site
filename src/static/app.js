@@ -8,6 +8,8 @@
   // its id is the event id, so the Pixel and the Worker's server-side Lead are counted as one.
   function track(name, id) {
     try { document.dispatchEvent(new CustomEvent('ddc:track', { detail: { name: name, id: id } })); } catch (e) {}
+    // Only real contact actions count as contacts in Google and Meta; track.js reports the other taps.
+    if (!/^(lead|call|sms|email)$/.test(name)) return;
     try {
       var ads = window.ddcAds || {};
       if (window.gtag) {

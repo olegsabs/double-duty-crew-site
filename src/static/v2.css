@@ -170,7 +170,7 @@ h1 span{display:block}
  .v2-more figure+figure::before{left:2vw}
 }
 /* Five chapters, with a shared photo plane on larger screens. */
-#services,#kits,#plan{padding-block:var(--space)}
+#services,#plan{padding-block:var(--space)}
 #services{background:var(--sand-2)}
 .v2-chapters{margin-top:36px}
 .v2-gallery{display:none}
@@ -192,25 +192,11 @@ h1 span{display:block}
  .v2-chapter{min-height:clamp(440px,71svh,705px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:40px 0}
  .v2-chapter+.v2-chapter{margin:0;border-top:1px solid #cec7b9}
 }
-/* Room kits */
-#kits{background:var(--ink);color:var(--sand)}
 .v2-caption{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:0 22px;margin-bottom:clamp(34px,4vw,65px)}
-#kits .v2-caption>p,#kits .v2-min{color:#d6ddd6}
-#kits .v2-eyebrow{color:#a6cfc4}
-.v2-cards{display:grid;gap:26px}
-.v2-kit{display:flex;flex-direction:column;border-radius:16px;overflow:hidden;color:var(--ink);background:var(--sand)}
-.v2-kit img{width:100%;height:auto;aspect-ratio:1.86;object-position:64% 50%}
-.v2-kit>div{display:flex;flex:1;flex-direction:column;padding:clamp(20px,2.25vw,38px)}
-.v2-kit h3{margin-bottom:18px;font-size:clamp(30px,2.6vw,42px)}
 .v2-line,.v2-material label{display:flex;align-items:center;gap:11px;min-height:50px;cursor:pointer;font-size:clamp(14px,1.1vw,17px);line-height:1.3;padding-block:6px}
 .v2-line b,.v2-material b{margin-left:auto;font-weight:550;font-variant-numeric:tabular-nums}
 .v2-line:has(input[type=checkbox]:not(:checked)) span{color:#606760}
 input:is([type=checkbox],[type=radio]){accent-color:var(--teal);flex:none;width:20px;height:20px;margin:0;cursor:pointer}
-.v2-bill{border-top:1px solid #c9c4b9;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;font-weight:550;padding-block:20px;margin-top:auto}
-.v2-bill small{display:block;color:var(--teal)}
-.v2-bill output{font:500 33px/1.16 var(--headline);letter-spacing:-.045em;color:var(--text-coral)}
-#kits .v2-min{text-align:center;margin-top:24px}
-@media(min-width:880px){.v2-cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,1.8vw,36px)}}
 
 /* Six steps and wall cross-section */
 .v2-how { padding-block: clamp(64px, 8vw, 124px); background: var(--sand); color: var(--ink); }
@@ -283,7 +269,78 @@ input:is([type=checkbox],[type=radio]){accent-color:var(--teal);flex:none;width:
 
 /* Task selection, visit price and the single contact form */
 #plan{background:var(--sand-2)}
-.v2-builder{align-self:start;min-width:0}
+/* One card: the room on the left, the visit and the request on the right. The builder has no box of its own,
+   so its two halves and the request are laid out by the form. */
+#qform{background:var(--sand);border-radius:18px}
+.v2-builder{display:contents}
+.v2-stage,.v2-picked,.v2-summary,#quote{min-width:0;padding-inline:clamp(16px,2.6vw,38px)}
+.v2-stage{padding-block:clamp(16px,2.6vw,38px) 8px}
+.v2-rooms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.v2-rooms button{position:relative;display:grid;gap:7px;text-align:left;font-size:clamp(13px,1.1vw,16px);font-weight:600;line-height:1.25;padding-bottom:9px;border-bottom:2px solid transparent;color:var(--muted);transition:color .22s,border-color .22s}
+.v2-rooms img{width:100%;height:auto;aspect-ratio:2;border-radius:9px;opacity:.72;transition:opacity .22s}
+.v2-rooms [aria-pressed=true]{color:var(--ink);border-color:var(--coral)}
+.v2-rooms [aria-pressed=true] img{opacity:1}
+.v2-rooms b{position:absolute;top:6px;right:6px;min-width:24px;height:24px;padding:0 6px;border-radius:100px;background:var(--ink);color:#fff;font-size:13px;line-height:24px;text-align:center}
+.v2-room{overflow:hidden;border-radius:16px;aspect-ratio:6/5;position:relative;background:var(--sand-2)}
+.v2-room-pic{position:absolute;left:50%;top:0;height:100%;aspect-ratio:4/3;transform:translateX(-50%)}
+.v2-room-pic>:is(img,[data-layer]){position:absolute;inset:0;width:100%;height:100%;max-width:none}
+.v2-room-pic>[data-layer]{opacity:0;transform:translateY(-2.5%);transition:opacity .3s ease,transform .38s cubic-bezier(.2,.8,.2,1)}
+.v2-room:has([data-task=tv]:checked) [data-layer=tv],
+.v2-room:has([data-task=sound]:checked) [data-layer=bar],
+.v2-room:has([data-task=console]:checked) [data-layer=stand],
+.v2-room:has([data-task=bed]:checked) :is([data-layer=bed],[data-layer=shade]),
+.v2-room:has([data-task=night]:checked) [data-layer=night],
+.v2-room:has([data-task=dresser]:checked) [data-layer=dresser],
+[data-kit=nursery]:has([data-task=dresser]:checked) [data-layer=shade],
+.v2-room:has([data-task=crib]:checked) [data-layer=crib],
+.v2-room:has([data-task=cover]:checked) [data-layer=cord],
+[data-kit=media]:has([data-task=tv]:checked) [data-layer=cord],
+[data-kit=nursery]:has([data-task=dresser]:checked):has([data-task=anchor]:checked) [data-layer=strap]{opacity:1;transform:none}
+/* The cord hangs from a new TV until its cover is on. */
+.v2-room-pic>[data-layer=cord]{inset:46% auto 25% 45.1%;width:.7%;height:auto;border-radius:4px;background:#15191a}
+.v2-room:has([data-task=cover]:checked) [data-layer=cord]{width:2.2%;left:44.4%;border-radius:2px;background:#f4ecdc;box-shadow:0 0 0 1px #14201f1f,2px 1px 4px #14201f33}
+.v2-room:has([data-task=sound]:checked) [data-layer=cord]{top:51.5%}
+.v2-room:has([data-task=console]:checked) [data-layer=cord]{bottom:37.4%}
+.v2-room-pic>[data-layer=strap]{inset:35% auto auto 48.6%;width:1.6%;height:5.4%;border-radius:2px;background:linear-gradient(90deg,#a98445,#e0c382 45%,#b08a48);box-shadow:1px 1px 3px #14201f4d}
+/* --x runs over the part of the picture a phone shows; the tag hangs by the same share of its own width, so no language pushes it out. */
+.v2-tag{position:absolute;left:calc(5% + var(--x)*.9%);top:var(--y);transform:translate(calc(var(--x)*-1%),-50%);display:flex;align-items:center;gap:8px;min-height:44px;padding:5px 13px 5px 6px;border-radius:100px;background:#fffcf7;color:var(--ink);box-shadow:0 6px 20px -6px #14201f66,0 0 0 1px #14201f14;font-size:13px;font-weight:600;line-height:1.16;letter-spacing:-.01em;white-space:nowrap;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:background .22s,color .22s}
+.v2-tag i{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:50%;background:var(--ink);color:#fff}
+.v2-tag b{display:block;font-weight:600;color:var(--text-coral);font-variant-numeric:tabular-nums}
+.v2-tag .v2-ic,.v2-chips .v2-ic{stroke-width:2.2}
+:is(.v2-tag:not(:has(:checked)),.v2-chips [aria-pressed=false]) .v2-ic+.v2-ic,:is(.v2-tag:has(:checked),.v2-chips [aria-pressed=true]) .v2-ic:first-child{display:none}
+.v2-tag:has(:checked){background:var(--ink);color:#fff;box-shadow:0 6px 20px -6px #14201f66,0 0 0 1px #ffffff52}
+.v2-tag:has(:checked) b{color:#fff}
+.v2-tag:has(:checked) i{background:var(--teal)}
+/* A chosen thing is in the picture already: its tag keeps the price and gets out of the way. */
+.v2-tag:has(:checked) span>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.v2-tag:has(:focus-visible){outline:3px solid var(--teal);outline-offset:3px}
+.v2-room-note{margin-top:9px;font-size:13px;line-height:1.4;color:var(--muted)}
+.v2-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.v2-chips p{flex-basis:100%;font-size:14px;font-weight:600}
+.v2-chips button{display:flex;align-items:center;gap:7px;padding:7px 15px 7px 11px;border:1px solid #938f85;border-radius:100px;font-size:14px;font-weight:550;line-height:1.2;text-align:left;transition:background .22s,color .22s}
+.v2-chips b{font-weight:600;color:var(--text-coral);white-space:nowrap}
+.v2-chips [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.v2-chips [aria-pressed=true] b{color:#fff}
+.v2-builder .v2-all{margin-top:18px}
+.v2-builder .v2-all>summary,.v2-more-info summary{min-height:56px;padding:8px 0;font-size:15px;font-weight:600;letter-spacing:-.02em;justify-content:flex-start}
+.v2-builder .v2-all>summary .v2-ic{margin-left:0;transform:none}
+.v2-builder .v2-all[open]>summary .v2-ic{transform:rotate(180deg)}
+.v2-builder .v2-all details:not([open]) summary .v2-ic{transform:none}
+.v2-more-info summary{display:flex;align-items:center;gap:8px;list-style:none;cursor:pointer;color:var(--teal);min-height:48px}
+.v2-more-info summary::-webkit-details-marker{display:none}
+.v2-more-info summary .v2-ic{width:20px;transition:transform .2s}
+.v2-more-info[open] summary .v2-ic{transform:rotate(180deg)}
+.v2-more-info .v2-field+.v2-field{margin-top:17px}
+.v2-picked{padding-top:14px;border-top:1px solid #cbc5b7}
+[data-visit-lines]{list-style:none;margin:0;padding:0}
+[data-visit-lines] li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:4px 12px;min-height:48px;font-size:15px;line-height:1.3;border-top:1px solid var(--line)}
+[data-visit-lines] li:first-child{border-top:0}
+[data-visit-lines] b{font-weight:600;font-variant-numeric:tabular-nums}
+.v2-line-tools{display:flex;align-items:center;justify-content:flex-end;min-width:112px;font-weight:600;font-variant-numeric:tabular-nums}
+.v2-line-tools button{width:44px;min-height:44px;font-size:20px;line-height:1;color:var(--ink)}
+[data-wall-pick]{border-top:1px solid var(--line)}
+[data-wall-pick] .v2-material{margin:8px 0 0;padding:4px 0 8px}
+[data-wall-pick] .v2-material label{min-height:44px}
 .v2-builder details{border-top:1px solid #cbc5b7}
 .v2-builder summary{display:flex;align-items:center;gap:8px;list-style:none;min-height:70px;padding:16px 0;cursor:pointer;font-size:clamp(18px,1.54vw,25px);font-weight:550;line-height:1.24;letter-spacing:-.04em}
 .v2-builder summary::-webkit-details-marker{display:none}
@@ -303,7 +360,7 @@ input:is([type=checkbox],[type=radio]){accent-color:var(--teal);flex:none;width:
 .v2-material label{font-size:14px;min-height:48px;border:none}
 .v2-material legend{padding:0;font-weight:600;font-size:14px;color:var(--teal)}
 .v2-line:has(:disabled[type=checkbox]){color:#5e675f;cursor:default}
-.v2-summary{padding-top:24px;border-top:1px solid #97998c;margin-bottom:32px}
+.v2-summary{padding-block:18px 24px;border-top:1px solid #cbc5b7}
 .v2-summary>div:first-child,.v2-next{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .v2-summary h3{font:600 17px/1.4 Inter,sans-serif;letter-spacing:-.025em}
 .v2-summary button{color:var(--muted);font-size:14px}
@@ -311,8 +368,9 @@ input:is([type=checkbox],[type=radio]){accent-color:var(--teal);flex:none;width:
 .v2-amount output{font-size:1.3em;color:var(--text-coral)}
 .v2-summary p{margin-top:12px;line-height:1.4;color:var(--muted)}
 .v2-next{margin-top:22px;font-size:14px;flex-wrap:wrap}
-#quote,#v2-sent{background:var(--sand);padding:clamp(23px,3.4vw,54px);border-radius:18px;min-width:0;scroll-margin-top:24px}
-.v2-intake h2{font-size:clamp(34px,3.1vw,49px)}
+#quote{padding-block:26px clamp(23px,3.4vw,44px);border-top:1px solid #cbc5b7;scroll-margin-top:24px}
+#v2-sent{background:var(--sand);padding:clamp(23px,3.4vw,54px);border-radius:18px;scroll-margin-top:24px}
+.v2-intake h2{font-size:clamp(28px,2.3vw,36px)}
 .v2-intake p{margin:10px 0 26px;font-size:16px}
 .v2-fields{display:grid;gap:17px}
 .v2-fields>*{min-width:0}
@@ -336,21 +394,29 @@ footer .v2-wrap>div{display:flex;align-items:center;gap:0 28px;flex-wrap:wrap;pa
 footer .v2-wrap>div:first-child{flex-direction:column;align-items:flex-start}
 footer .v2-wrap>div+div{border-top:1px solid #ffffff35;font-size:13px;color:#d9ded6}
 footer .v2-wrap>div>span{margin:10px 0}
-@media(min-width:580px){
+@media(min-width:360px){
  .v2-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
  .v2-fields>*{grid-column:1/-1}
  .v2-fields :is(.v2-city,.v2-when,.v2-name,.v2-phone){grid-column:auto}
+}
+@media(min-width:580px){
  footer .v2-wrap>div:first-child{flex-direction:row;align-items:center}
  footer .v2-wrap>div>span{margin-right:auto}
 }
 @media(min-width:940px){
- #qform{display:grid;grid-template-columns:1fr 1.05fr;gap:8%;align-items:start}
- #quote{grid-area:1/2}
+ #qform{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);grid-template-rows:auto auto 1fr;align-items:start}
+ .v2-stage{grid-area:1/1/4/2;position:sticky;top:0}
+ .v2-stage:has(.v2-all[open]){position:static}
+ .v2-picked{grid-area:1/2;border-top:0;padding-top:clamp(12px,1.8vw,26px)}
+ .v2-summary{grid-area:2/2}
+ .v2-picked[hidden]+.v2-summary{border-top:0;padding-top:clamp(16px,2.6vw,38px)}
+ #quote{grid-area:3/2}
+ .v2-picked,.v2-summary,#quote{align-self:stretch;border-left:1px solid #cbc5b7}
  .v2-next .v2-btn{display:none}
- .v2-builder{position:sticky;top:18px}
+ .v2-room{aspect-ratio:4/3}
+ .v2-tag{font-size:15px;min-height:52px;padding-right:17px}
+ .v2-tag i{width:38px;height:38px}
 }
-.v2-edit{display:flex;align-items:center;color:var(--teal);font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
-.v2-kit [data-i18n="kits.surcharge"]{margin-block:-10px 14px;color:var(--teal);font-weight:550}
 
 @media(min-width:760px){
  .v2-chip-tv i{height:clamp(68px,5.65vw,99px)}
@@ -399,16 +465,26 @@ footer .v2-wrap>div>span{margin:10px 0}
 }
 @media(max-width:939px){
  .v2-summary:has([data-total]:not([hidden])),.v2-summary:has([data-i18n="plan.check"]:not([hidden])){
-   position:sticky;bottom:0;z-index:2;background:var(--sand-2);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 12px;padding:10px 0 calc(10px + env(safe-area-inset-bottom));box-shadow:0 -15px 15px -15px #14201f1a
+   position:sticky;bottom:0;z-index:2;background:var(--sand);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 12px;padding-block:10px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -15px 15px -15px #14201f1a
  }
  .v2-summary:has([data-total]:not([hidden])) .v2-next,.v2-summary:has([data-i18n="plan.check"]:not([hidden])) .v2-next{grid-column:2;grid-row:1/3;display:block;text-align:center;margin-top:0}
  .v2-summary:has([data-total]:not([hidden])) .v2-next>span,.v2-summary:has([data-i18n="plan.check"]:not([hidden])) .v2-next>span{display:none}
  .v2-summary .v2-next a{padding-inline:14px;font-size:14px;gap:7px;min-height:48px}
+ .v2-summary:has([data-i18n="plan.empty"]:not([hidden])) .v2-next a{display:none}
  .v2-summary>div:first-child{gap:6px}
  .v2-summary h3,.v2-summary button{font-size:13px}
  .v2-summary .v2-amount{margin-top:0;font-size:23px}
  .v2-summary p{grid-column:1/-1;margin:0;font-size:13px}
  .v2-builder :is(summary,input,button){scroll-margin-bottom:155px}
+}
+/* A phone on its side: the whole room and the total fit one screen. */
+@media(max-height:500px) and (max-width:939px){
+ .v2-room{width:min(100%,86svh);margin-inline:auto}
+ .v2-rooms img{aspect-ratio:3.4}
+ .v2-summary:has([data-total]:not([hidden])){padding-block:4px calc(4px + env(safe-area-inset-bottom));grid-template-columns:auto minmax(0,1fr) auto}
+ .v2-summary:has([data-total]:not([hidden]))>div:first-child{grid-area:1/2}
+ .v2-summary:has([data-total]:not([hidden])) .v2-amount{grid-area:1/1}
+ .v2-summary:has([data-total]:not([hidden])) .v2-next{grid-area:1/3}
 }
 .v2-header nav .v2-link>span{width:100%}
 
