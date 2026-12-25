@@ -44,33 +44,33 @@
   if (stage) {
     var dial = stage.querySelector('input'), label = stage.querySelector('[data-inch]'), cost = stage.querySelector('[data-inch-price]');
     var sizes = inputs.filter(function (i) { return i.name === 'size'; });
-    var show = function (n) {
-      n = Math.round(n * 10) / 10;
+    // The slider counts places in the row of sizes that stores sell, not inches.
+    var row = dial.dataset.sizes.split(' ').map(Number), marks = [].slice.call(stage.querySelectorAll('.lp-sizes span')), mid = +dial.value;
+    var show = function (i) {
+      var n = row[i];
       stage.style.setProperty('--inch', n);
-      label.textContent = Math.round(n) + '″';
-      cost.textContent = Math.round(n) > 65 ? dial.dataset.big : dial.dataset.base;
+      label.textContent = n + '″';
+      dial.setAttribute('aria-valuetext', n + ' inches');
+      cost.textContent = n > 65 ? dial.dataset.big : dial.dataset.base;
+      marks.forEach(function (m, k) { m.className = k === i ? 'on' : ''; });
     };
     var moved = false;
+    show(mid);
     dial.addEventListener('input', function () {
       moved = true;
       show(+dial.value);
-      var want = sizes[+dial.value > 65 ? 1 : 0];
+      var want = sizes[row[+dial.value] > 65 ? 1 : 0];
       if (!want.checked) { want.checked = true; changed(want); }
     });
     calc.addEventListener('change', function (e) {
       if (e.target.name !== 'size' || !e.isTrusted) return;
-      dial.value = e.target === sizes[1] ? 75 : 65; show(+dial.value);
+      dial.value = e.target === sizes[1] ? mid + 1 : mid; show(+dial.value);
     });
     // One look at what the slider does, for eyes that allow motion.
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      var t0 = 0, step = function (t) {
-        if (moved) return;
-        t0 = t0 || t;
-        var k = Math.min(1, (t - t0) / 1600), n = 65 + 20 * Math.sin(Math.PI * k);
-        dial.value = n; show(k < 1 ? n : 65);
-        if (k < 1) requestAnimationFrame(step); else dial.value = 65;
-      };
-      setTimeout(function () { requestAnimationFrame(step); }, 900);
+      [mid + 1, mid + 2, mid].forEach(function (to, k) {
+        setTimeout(function () { if (!moved) { dial.value = to; show(to); } }, 900 + k * 650);
+      });
     }
   }
   if (ask) steps(ask);
@@ -82,8 +82,8 @@
     function all(s) { return [].slice.call(ask.querySelectorAll(s)); }
     var list = all('[data-step]'), dots = all('.ask-nav li'), wall = q('[data-wall]'), price = q('[data-price]');
     var back = q('[data-back]'), skip = q('[data-skip]'), note = q('[data-note]'), more = q('[data-more-city]'), other = q('[data-other]');
-    var dial = document.getElementById('lp-inch'), hero = document.querySelector('[data-size]');
-    var SIZES = [43, 50, 55, 65, 75, 85], now = 0, inch = 65, wait = 0, told = {};
+    var dial = document.getElementById('lp-inch');
+    var SIZES = dial.dataset.sizes.split(' ').map(Number), now = 0, inch = 65, wait = 0, told = {};
 
     function tell(ev) { if (!told[ev]) { told[ev] = 1; document.dispatchEvent(new CustomEvent('ddc:track', { detail: { ev: ev } })); } }
     function on(label) { var i = find(label); return !!i && i.checked; }
@@ -164,12 +164,10 @@
     calc.addEventListener('submit', function (e) { e.preventDefault(); e.stopImmediatePropagation(); }, true);
 
     // The size: the slider of the first screen and these two buttons are one thing.
-    dial.addEventListener('input', function () { inch = Math.round(+dial.value); draw(); });
+    dial.addEventListener('input', function () { inch = SIZES[+dial.value]; draw(); });
     all('[data-inch-step]').forEach(function (b) {
       b.addEventListener('click', function () {
-        var up = +b.dataset.inchStep > 0, to = SIZES.filter(function (n) { return up ? n > inch : n < inch; });
-        if (!to.length) return;
-        dial.value = up ? to[0] : to[to.length - 1];
+        dial.value = +dial.value + +b.dataset.inchStep;
         dial.dispatchEvent(new Event('input', { bubbles: true }));
       });
     });

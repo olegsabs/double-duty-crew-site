@@ -230,3 +230,8 @@
   .lp-looks .btn{width:auto}
 }
 .ask-tile.wide>span{padding-right:50px}
+/* the sizes under the slider: each stands under its stop (the knob is 34 px wide) */
+.lp-dial .lp-sizes{grid-column:1/-1;display:flex;justify-content:space-between;margin:-8px 0 6px;font-size:15px;font-variant-numeric:tabular-nums;color:var(--muted)}
+.lp-sizes span{width:34px;text-align:center}
+.lp-sizes .on{font-weight:700;color:var(--ink)}
+.lp-stage[data-size] .lp-tv{transition:width .35s var(--ease)}

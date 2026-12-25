@@ -1695,6 +1695,9 @@ def ads_builder(a):
   </form>"""
 
 
+TV_SIZES = (43, 50, 55, 65, 75, 85)   # the sizes stores sell; the slider stops only on them
+
+
 def ads_hero(a):
     """The picture of the first screen. TV: a wall and a TV that takes the size of the slider. Others: a room with price pins."""
     pic = (f'<img class="lp-room" src="/lp/{a["hero"]}-800.webp" srcset="/lp/{a["hero"]}-800.webp 800w, /lp/{a["hero"]}-1600.webp 1600w" '
@@ -1703,7 +1706,7 @@ def ads_hero(a):
         return f"""<div class="lp-stage" data-size>
     <div class="lp-pic">{pic}<div class="lp-tv" aria-hidden="true"><img src="/lp/screen-640.webp" width="640" height="360" alt=""></div></div>
     <div class="lp-dial"><label for="lp-inch">{escape(a.get('steps', a)['size_h'])}</label><output for="lp-inch"><b data-inch>65&Prime;</b> <span data-inch-price>$[W1]</span></output>
-      <input id="lp-inch" type="range" min="43" max="85" step="1" value="65" data-base="$[W1]" data-big="$[W2]" aria-describedby="lp-scale"><small id="lp-scale">{escape(a['size_note'])}</small></div>
+      <input id="lp-inch" type="range" min="0" max="{len(TV_SIZES) - 1}" step="1" value="{TV_SIZES.index(65)}" data-sizes="{' '.join(map(str, TV_SIZES))}" aria-valuetext="65 inches" data-base="$[W1]" data-big="$[W2]" aria-describedby="lp-scale"><p class="lp-sizes" aria-hidden="true">{''.join(f'<span>{n}</span>' for n in TV_SIZES)}</p><small id="lp-scale">{escape(a['size_note'])}</small></div>
   </div>"""
     pins = "".join(f'<button type="button" class="lp-pin" data-pick="{escape(k)}" aria-pressed="false" style="--x:{x}%;--y:{y}%"><i aria-hidden="true"></i>{escape(n)} <b>{escape(v)}</b></button>'
                    for k, n, v, x, y in a["pins"])
