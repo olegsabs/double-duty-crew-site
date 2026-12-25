@@ -40,3 +40,35 @@
   .film-on .v2-film-beats li[data-motion][data-side] { width: 100%; }
   .film-on .v2-film-beats li[data-motion]:has(.v2-film-cta) .v2-film-whole { display: block; }      /* the last card reads the same on every phone */
 }
+
+/* A light room (data-ink="dark", "ink" in SERVICE_FILM): where the words stand on the picture they are dark and the room
+   keeps its light, no shade over half of it. An upright phone has them under the picture, on the page's own dark. */
+@media (min-aspect-ratio: 5/4) {
+  .film-on .v2-film-track[data-ink="dark"] .v2-film-beats li[data-motion][data-veil]::before { display: none; }
+  .film-on .v2-film-track[data-ink="dark"] .v2-film-beats li[data-motion] :is(.v2-film-big, .v2-film-small) { color: #101c1c; text-shadow: none; }
+  /* small repairs: the knife's handle and the tap come to the middle of the left side, so these three stand low */
+  .film-on .v2-film-track[data-ink="dark"] .v2-film-beats li[data-motion]:is([data-card="detail"], [data-card="precise"], [data-card="numbers"]) { align-self: end; margin-bottom: calc(var(--film-h) * .12 - var(--pad)); }
+  /* and the door begins where a long line would end */
+  .film-on .v2-film-track[data-ink="dark"] .v2-film-beats li[data-motion][data-card="two"] .v2-film-whole { display: block; }
+}
+/* a phone on its side: the hinge comes level with the end of the longer line, so the words stand above it; three rows end closer to the edge, clear of the tap */
+@media (max-height: 480px) and (min-aspect-ratio: 5/4) {
+  .film-on .v2-film-track[data-ink="dark"] .v2-film-beats li[data-motion][data-card="two"] { align-self: start; margin-top: calc(var(--film-h) * .26 - var(--pad)); }
+  .film-on .v2-film-track[data-ink="dark"] .v2-film-beats li[data-motion][data-card="numbers"] { margin-bottom: calc(var(--film-h) * .06 - var(--pad)); }
+}
+/* a narrow or a small window: the longer line would run onto the dark door, and the small lines onto the plant */
+@media (min-aspect-ratio: 5/4) and (max-aspect-ratio: 3/2), (min-aspect-ratio: 5/4) and (max-width: 760px) {
+  .film-on .v2-film-track[data-ink="dark"] .v2-film-beats li[data-motion][data-card="two"] .v2-film-big { font-size: calc(var(--big) * .82); }
+}
+@media (min-aspect-ratio: 5/4) and (max-width: 640px) {
+  .film-on .v2-film-track[data-ink="dark"] .v2-film-beats li[data-motion][data-card="price"] .v2-film-big { font-size: calc(var(--big) * .8); }
+}
+@media (max-height: 480px) and (min-aspect-ratio: 5/4) {
+  .film-on .v2-film-track[data-ink="dark"] .v2-film-beats li[data-motion][data-card="price"] { align-self: start; margin-top: calc(var(--film-h) * .2 - var(--pad)); }
+  .film-on .v2-film-track[data-ink="dark"] .v2-film-beats li[data-motion][data-card="done"] { align-self: start; margin-top: calc(var(--film-h) * .15 - var(--pad)); }
+  .film-on .v2-film-track[data-ink="dark"] .v2-film-beats li[data-motion][data-card="done"] .v2-film-small { max-width: 9.6em; }      /* in two rows, clear of the door */
+}
+/* an upright phone with a short window: the last button keeps clear of the progress line */
+@media (max-aspect-ratio: 5/4) and (max-width: 520px) and (max-height: 720px) {
+  .film-on .v2-film-track[data-ink="dark"] .v2-film-beats li[data-motion][data-card="done"] { margin-top: -14px; }
+}
