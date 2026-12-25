@@ -494,7 +494,7 @@ function askCard(x) {
   if (!open) c.append(el("p", "", el("b", "", x.status === "answered" ? t("q_by", { n: name(q.who), o: word(q.choice) }) : t("q_auto", { o: word(q.default) }))), el("p", "meta", time(q.at || q.applied_at)));
   else if (left <= 0) c.append(el("p", "", el("b", "", t("q_wait", { o: word(q.default) }))));
   else c.append(el("p", "", el("b", "", t("q_till", { t: time(q.deadline), l: t("left", { t: left < 2 * HOUR ? Math.ceil(left / 60e3) + (lang === "uk" ? " хв" : " мин") : span(left) }) }))), el("p", "", t("q_def", { o: word(q.default) })),
-    el("div", "acts", q.options.map((o) => btn(o.text, () => act("dec.answer", { id: x.id, version: x.version, option: o.id }), "main"))), el("p", "muted small", t("q_one")));
+    el("div", "acts", q.options.map((o) => btn(o.text, () => Date.parse(q.deadline) > Date.now() ? act("dec.answer", { id: x.id, version: x.version, option: o.id }) : draw(), "main"))), el("p", "muted small", t("q_one")));
   if (q.link && open) { const a = el("a", "", t("q_open")); a.href = q.link; a.style.color = "var(--teal)"; a.target = "_blank"; a.rel = "noopener"; c.append(el("p", "", a)); }
   return c;
 }
@@ -600,6 +600,8 @@ function draw() {
   $("nav").hidden = false;
   $("nav").replaceChildren(...["tasks", "dec", "money", "biz", "work"].map((k) => { const b = btn("", () => { tab = k; draw(); scrollTo(0, 0); }); b.append(t("t_" + k)); if (k === "dec" && n) b.append(el("i", "", String(n))); if (k === tab) b.setAttribute("aria-current", "page"); return b; }));
 }
+// the countdown runs, and at the deadline the answers go, also with no news from HQ
+setInterval(() => { if (key && data && tab === "dec" && data.decisions.some((x) => x.question && x.status === "open")) draw(); }, 15000);
 async function load() {
   if (!key) return;
   if (!data) draw();
