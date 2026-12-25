@@ -11,7 +11,7 @@ import shutil
 import sys
 
 _STATIC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "static")
-ASSET_V = _h.sha1(b"".join(open(os.path.join(_STATIC, f), "rb").read() for f in ("styles.css", "app.js", "track.js"))).hexdigest()[:8]
+ASSET_V = _h.sha1(b"".join(open(os.path.join(_STATIC, f), "rb").read() for f in ("styles.css", "app.js", "track.js", "photos.js", "photos.css"))).hexdigest()[:8]
 from html import escape, unescape
 from urllib.parse import quote
 import datetime
@@ -2447,7 +2447,10 @@ def privacy_page():
     if SITE["turnstile_sitekey"]:
         form_text = ("When you send the quote form, what you typed goes to our own server and from there to our phone,"
                      " so we can call or text you back. If that fails, the form prepares a text message or an email on your device"
-                     f" instead, and you decide whether to send it to {SITE['phone_display']} or {SITE['email']}.")
+                     f" instead, and you decide whether to send it to {SITE['phone_display']} or {SITE['email']}."
+                     " Photos you send from a page also go to our own server. We cut the location and camera data out of them, open them"
+                     " to price and do your job, and never publish them without your permission. They are deleted from that server"
+                     " 90 days after your request, or after 14 days if you send no request.")
     else:
         form_text = ("The form does not send anything to this website. It only prepares a text message or an email on your own device,"
                      f" and you decide whether to send it. What you send reaches our phone ({SITE['phone_display']}) or our mailbox ({SITE['email']}).")
@@ -2648,7 +2651,7 @@ def main(out):
     with open(os.path.join(out, "three.module.min.js"), "wb") as f:
         f.write(lic.replace("Embedded fallback for a three-file preview. ", "").replace("ESM, gzip.", "ESM.").encode() + gzip.decompress(base64.b64decode(packed)))
     write(out, "/v2.js", v2[:v2.rindex("/*", 0, i)] + "function packedThree(){return ''}" + v2[j + 2:])  # its texts name prices
-    for f in ("styles.css", "app.js", "track.js", "lp.css", "lp.js", "v2.css", "film.css", "film.js", "film-service.css", "film-fraunces.woff2", "film-fraunces-OFL.txt", "coast.css", "coast.js", "favicon.svg", "og.png", "apple-touch-icon.png"):
+    for f in ("styles.css", "app.js", "track.js", "photos.js", "photos.css", "lp.css", "lp.js", "v2.css", "film.css", "film.js", "film-service.css", "film-fraunces.woff2", "film-fraunces-OFL.txt", "coast.css", "coast.js", "favicon.svg", "og.png", "apple-touch-icon.png"):
         shutil.copy(os.path.join(here, "static", f), os.path.join(out, f))
     shutil.copytree(os.path.join(here, "static", "work"), os.path.join(out, "work"), dirs_exist_ok=True)
     shutil.copytree(os.path.join(here, "static", "lp"), os.path.join(out, "lp"), dirs_exist_ok=True)  # stock photos of the ad pages, sources in src/lp_photos.json

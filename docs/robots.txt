@@ -7,6 +7,7 @@ Disallow: /j/
 Disallow: /pay/
 Disallow: /money/
 Disallow: /hq/
+Disallow: /lens/
 Disallow: /gift/
 
 User-agent: GPTBot

@@ -27,6 +27,17 @@ npx wrangler secret put TURNSTILE_SECRET   # and LEADS_PULL_KEY, optionally TG_B
 npx wrangler deploy
 ```
 
+## Photos from the page
+
+`src/photos.js`. The visitor picks up to 6 photos (`../src/static/photos.js` shrinks them in the browser), they go to
+`/api/photos` and the quote form then carries the album. The lead's details start with a link to a plain page with the
+photos; the link is long and random, noindex, and opens without a sign-in. Camera data and GPS position are cut out on
+the server. Each album is a Durable Object that deletes itself: 14 days without a request, 90 days with one.
+Limits: 4 albums an hour per address, 60 a day in total, 900 KB a photo.
+
+To put the button on a page: `<div data-photos></div>` on a page that has `#qform` and `app.js`. After each change the
+page gets a `ddc:photos` event on `document` with `detail.count`.
+
 ## Card payment with a tip
 
 `doubledutycrew.com/pay/#<id>` shows the price and asks for a tip: 10, 20 or 30 percent in dollars, an own amount, or

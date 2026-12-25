@@ -1,5 +1,6 @@
 // Lead intake for doubledutycrew.com.
 // POST /api/lead   the site form: Turnstile check, limits, raw save to KV, then a notice to the crew.
+// /api/photos*     photos a visitor sends from the page, see photos.js.
 // /api/pay*        card payment with a tip, see pay.js.
 // /api/money       the crew's sealed money snapshot, see money.js.
 // /api/hq*         the partners' shared HQ, sealed, behind their own passwords, see hq.js.
@@ -13,6 +14,9 @@
 import { handleHq } from './hq.js';
 import { handleMoney } from './money.js';
 import { handlePay } from './pay.js';
+import { claimPhotos, handlePhotos } from './photos.js';
+
+export { PhotoAlbum } from './photos.js';
 
 const VERIFY_URL = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
 const MAX_BODY = 6000;
@@ -165,6 +169,15 @@ async function postLead(request, env, ctx, fetcher) {
   lead.id = lead.at.replace(/\D/g, '').slice(0, 17) + '-' + crypto.randomUUID().slice(0, 8);
   lead.country = (request.cf && request.cf.country) || '';
 
+  // The link goes first: the crew's card shows only the beginning of the details. Photos never hold up a lead.
+  try {
+    const photos = await claimPhotos(env, body.photos, lead.id, SITE_URL);
+    if (photos) {
+      lead.photos = photos;
+      lead.details = ('Photos (' + photos.count + '): ' + photos.url + '\n' + lead.details).trim();
+    }
+  } catch (e) { console.error('photos', e && e.message); }
+
   // Saved first, with the body exactly as it arrived. Kept 90 days.
   await kv.put('lead:' + lead.id, JSON.stringify({ lead, raw: rawText }), { expirationTtl: 90 * 86400 });
   // Only a hint for the pull: without it the lead shows up at the next full look.
@@ -218,6 +231,8 @@ export async function handle(request, env, ctx, fetcher = fetch, now = new Date(
   const path = new URL(request.url).pathname;
   if (path === '/api/lead' && request.method === 'POST') return postLead(request, env, ctx, fetcher);
   if (path === '/api/leads' && request.method === 'GET') return listLeads(request, env, now);
+  const photos = await handlePhotos(request, env, (token, ip) => verifyTurnstile(env, token, ip, fetcher));
+  if (photos) return photos;
   const pay = await handlePay(request, env, fetcher);
   if (pay) return pay;
   const money = await handleMoney(request, env);
