@@ -283,7 +283,7 @@
        "A5",
        "Build the TV stand",
        "",
-       "+$[A5]",
+       "from $[A5]",
        "stand-tile",
        ""
       ],
@@ -432,19 +432,19 @@
       ]
      }
     ],
-    "note": "The picture shows the idea, not our job."
+    "note": "The TV stand is a \"from\": a photo of its box label makes it firm before we come. The picture shows the idea, not our job."
    }
   }
  },
  "furniture-assembly": {
   "slug": "furniture-assembly",
-  "title": "Furniture Assembly, Flat Price per Piece | Double Duty Crew",
-  "desc": "Furniture assembly with a flat price per piece: bed $[A1], desk $[A5], IKEA PAX $[A4] a section. Hallandale Beach, Aventura, Sunny Isles, Hollywood.",
-  "h1": "Furniture assembly, flat price per piece",
+  "title": "Furniture Assembly from $[MINF], Flat Price | Double Duty Crew",
+  "desc": "Furniture assembly: bed from $[A1], desk from $[A5], IKEA PAX from $[A4] a section. One flat price before we come. Hallandale Beach, Aventura, Sunny Isles, Hollywood.",
+  "h1": "Furniture assembly from $[MINF]",
   "lead": "No hourly meter. One total before we come.",
   "points": [
-   "Bed frame $[A1], dresser from $[A3], crib $[A6].",
-   "Desk or table $[A5], IKEA PAX $[A4] a section.",
+   "Bed frame from $[A1], dresser from $[A3], crib from $[A6].",
+   "Desk or table from $[A5], IKEA PAX from $[A4] a section.",
    "Visit minimum $[MINF]. Boxes go to your trash room."
   ],
   "form_h": "Get your flat price",
@@ -460,23 +460,23 @@
    [
     "Bed frame, up to queen",
     "Bed",
-    "$[A1]",
-    46,
-    59
+    "from $[A1]",
+    48,
+    62
    ],
    [
     "Dresser, 5-6 drawers",
     "Dresser",
-    "$[A3m]",
-    20,
-    44
+    "from $[A3m]",
+    26,
+    38
    ],
    [
     "Nightstand",
     "Nightstand",
-    "$[A3n]",
-    79,
-    83
+    "from $[A3n]",
+    71,
+    85
    ]
   ],
   "pins_h": "Tap what is still in the box",
@@ -549,7 +549,7 @@
    "when_h": "When is good?",
    "when_note": "Evenings and Sundays add $[EVENING].",
    "phone_h": "Where do we text your price?",
-   "note_h": "Add a note",
+   "note_h": "Brand or model, if you know it",
    "change": "Change",
    "send": "Text me my price",
    "after": "One total by text within the hour, 8 am to 8 pm. Pay after the job: card, Zelle or cash.",
@@ -557,7 +557,7 @@
    "talk": "Rather talk?",
    "back": "Back",
    "how_h": "How we work",
-   "lead": "One flat price for everything in the boxes. You know it before we come.",
+   "lead": "Send a photo of the box label. You get one flat price before we come.",
    "taps": "Tap your boxes, see the price",
    "win": {
     "h": "Will it wobble?",
@@ -748,7 +748,7 @@
       {
        "k": "nightstand",
        "t": "Nightstand",
-       "tag": "$[A3n]",
+       "tag": "from $[A3n]",
        "img": "nightstand-tile",
        "piece": "n",
        "of": [
@@ -762,7 +762,7 @@
       {
        "k": "desk",
        "t": "Desk, table or TV stand",
-       "tag": "$[A5]",
+       "tag": "from $[A5]",
        "img": "desk-tile",
        "piece": "n",
        "of": [
@@ -776,7 +776,7 @@
       {
        "k": "pax",
        "t": "IKEA PAX wardrobe",
-       "tag": "$[A4] a section",
+       "tag": "from $[A4] a section",
        "img": "pax-tile",
        "piece": "one",
        "of": [
@@ -790,7 +790,7 @@
       {
        "k": "crib",
        "t": "Crib",
-       "tag": "$[A6]",
+       "tag": "from $[A6]",
        "img": "crib-tile",
        "piece": "n",
        "of": [
@@ -832,7 +832,8 @@
         "7 drawers or more"
        ]
       ]
-     ]
+     ],
+     "note": "Some models take longer to build. A photo of the box label makes the price firm before we come."
     },
     {
      "id": "anchor",
@@ -863,7 +864,7 @@
    "how": [
     [
      "Show us the boxes",
-     "One photo and your city. Write in any language."
+     "A photo of the label on each box, and your city. Any language."
     ],
     [
      "Get one price",
@@ -921,7 +922,7 @@
    "sms": "Hi! Furniture assembly. Here is a photo of the boxes. My city: ",
    "sets": {
     "h": "Do the whole room at once",
-    "p": "One visit, one price. Already have a piece done? Tap it off.",
+    "p": "One visit. Already have a piece done? Tap it off.",
     "cards": [
      {
       "id": "bedroom",
@@ -997,7 +998,7 @@
       ]
      }
     ],
-    "note": "Another size? You change it in the next step. The pictures show the idea, not our jobs."
+    "note": "\"From\" becomes one firm price from a photo of the box labels. Another size? You change it in the next step. The pictures show the idea, not our jobs."
    }
   }
  },
@@ -2292,7 +2293,7 @@
    [
     "Outdoor set, table and 4 chairs",
     "Table and 4 chairs",
-    "$[A7]",
+    "from $[A7]",
     44,
     52
    ]
@@ -2306,8 +2307,8 @@
   ],
   "faq": [
    [
-    "Why is it \"from\" for gym equipment?",
-    "A bike and a full rack are different work. Send the model or a link, and you get one firm price before we come."
+    "Why is the price a \"from\"?",
+    "A bike and a full rack are different work, and so are two patio sets. Send a photo of the box label or a link, and you get one firm price before we come."
    ],
    [
     "Can you take the boxes away?",
@@ -2335,7 +2336,7 @@
    "when_h": "When is good?",
    "when_note": "Evenings and Sundays add $[EVENING].",
    "phone_h": "Where do we text your price?",
-   "note_h": "Add a note",
+   "note_h": "Brand or model, if you know it",
    "change": "Change",
    "send": "Text me my price",
    "after": "One total by text within the hour, 8 am to 8 pm. Pay after the job: card, Zelle or cash.",
@@ -2352,7 +2353,7 @@
     "alt": "Loose boards become a wooden armchair with cushions, then a side table and an umbrella open on a deck by the sea",
     "say": "Every bolt in, every leg on the ground.",
     "keep": "If something we assembled loosens or sticks within 90 days, we come back and fix it free.",
-    "small": "A drawn example. Table and 4 chairs: $[A7]. Grill or umbrella: from $[A9].",
+    "small": "A drawn example. Table and 4 chairs: from $[A7]. Grill or umbrella: from $[A9].",
     "sizes": [
      8272,
      8174,
@@ -2469,7 +2470,7 @@
       {
        "k": "patio",
        "t": "Table and 4 chairs",
-       "tag": "$[A7]",
+       "tag": "from $[A7]",
        "img": "patio-tile",
        "of": [
         [
@@ -2526,7 +2527,8 @@
        "other": "Something else, priced from a photo",
        "half": true
       }
-     ]
+     ],
+     "note": "Some models take longer to build. A photo of the box label makes the price firm before we come."
     }
    ],
    "how": [
@@ -2664,7 +2666,7 @@
       ]
      }
     ],
-    "note": "\"From\" becomes one firm price once we see the model. The photos show the idea, not our jobs."
+    "note": "\"From\" becomes one firm price from a photo of the box label. The photos show the idea, not our jobs."
    }
   }
  },
@@ -2681,23 +2683,23 @@
    [
     "Bed frame, up to queen",
     "A bed?",
-    "$[A1]",
+    "from $[A1]",
     40,
     76
    ],
    [
     "Nightstand",
     "Nightstand?",
-    "$[A3n]",
-    24,
-    24
+    "from $[A3n]",
+    29,
+    22
    ],
    [
     "Dresser, up to 4 drawers",
     "A dresser?",
-    "$[A3]",
-    74,
-    44
+    "from $[A3]",
+    70,
+    46
    ]
   ],
   "pins_h": "Tap a box. What is inside?",
@@ -2739,7 +2741,7 @@
    "when_h": "When is good?",
    "when_note": "Evenings and Sundays add $[EVENING].",
    "phone_h": "Where do we text your price?",
-   "note_h": "Add a note",
+   "note_h": "Brand or model, if you know it",
    "change": "Change",
    "send": "Text me my price",
    "after": "One total by text within the hour, 8 am to 8 pm. Pay after the job: card, Zelle or cash.",
@@ -2934,7 +2936,7 @@
       {
        "k": "nightstand",
        "t": "Nightstand",
-       "tag": "$[A3n]",
+       "tag": "from $[A3n]",
        "img": "nightstand-tile",
        "piece": "n",
        "of": [
@@ -2948,7 +2950,7 @@
       {
        "k": "desk",
        "t": "Desk, table or TV stand",
-       "tag": "$[A5]",
+       "tag": "from $[A5]",
        "img": "desk-tile",
        "piece": "n",
        "of": [
@@ -3064,7 +3066,8 @@
         "7 drawers or more"
        ]
       ]
-     ]
+     ],
+     "note": "Some models take longer to build. A photo of the box label makes the price firm before we come."
     }
    ],
    "how": [
