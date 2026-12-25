@@ -6,5 +6,7 @@
  "bed": 36411723, "dresser": 34977671, "crib": 7937988, "desk": 6636251, "pax": 6580395, "nightstand": 27164979,
  "shelves": 19109111, "pictures": 5905067, "curtains": 28098308, "door": 9788371, "handles": 25525670, "tv": 39338464,
  "band-tv": 14614673, "band-furniture": 7535012, "band-handyman": 5673447,
+ "arm-tile": 8089078, "look-marble": 6636297, "look-dusk": 8089078, "look-oak": 6934267, "look-white": 6782368, "look-green": 7546648,
+ "win-tv, studs-480, how-hang, how-done": "frames of our own 3D scene of the TV wall (package dd01-06479980, square, 1080)", "*-tile": "crops of the picture of the same name",
  "arm": "our own photo, src/static/work/tv-mount-1200.jpg"
 }
