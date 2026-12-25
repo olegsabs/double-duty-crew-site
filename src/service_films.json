@@ -1301,8 +1301,8 @@
      {
       "id": "done",
       "side": "left",
-      "h": "Vuelve. Su casa está lista.",
-      "big": "<span class=\"v2-film-whole\">Vuelve.</span> Su casa está lista.",
+      "h": "Vuelve. Casa lista.",
+      "big": "<span class=\"v2-film-whole\">Vuelve.</span> <span class=\"v2-film-whole\">Casa lista.</span>",
       "p": ""
      }
     ]
