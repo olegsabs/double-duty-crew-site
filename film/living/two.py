@@ -24,7 +24,7 @@ R = dict(
     sr_fly=Run((140, 0), (157, 1.0), (176, 1.0), (200, 0), dist=2300.0), sr_dn=Run((204, 0), (208, 1.0), (215, 0.8), (220, 0.15), dist=150.0),
     mt_fly=Run((190, 0), (211, 1.0), (234, 1.0), (264, 0), dist=2700.0), mt_dn=Run((268, 0), (273, 1.0), (282, 0.8), (288, 0.15), dist=200.0),
 )
-LINEN = 362                                                  # the owners' own linen is on from here; the bed is out of the picture then, the sun gone and no lamp lit yet
+LINEN = 366                                                  # the owners' own linen is on from here: the bed is out of the picture, and the first lamp comes on in the same moment
 
 
 def check_motion():
@@ -78,7 +78,7 @@ def quilted(name, cell=0.150):
     p = g.add("ShaderNodeTexCoord").outputs["Object"]
     x, y, z = g.sep(p)
     _nx, _ny, nz = g.sep(g.add("ShaderNodeNewGeometry").outputs["True Normal"])
-    top = g.maprange(nz, 0.90, 0.99, smooth=True)
+    top = g.maprange(nz, 0.45, 0.80, smooth=True)
     arc = lambda v: g.math("ABSOLUTE", g.math("SINE", g.math("MULTIPLY", v, math.pi / cell)))            # noqa: E731
     puff = g.math("POWER", g.math("MULTIPLY", arc(g.math("ADD", x, g.math("MULTIPLY", y, 0.72))), arc(g.math("SUBTRACT", x, g.math("MULTIPLY", y, 0.72)))), 0.42)
     pucker = g.math("MULTIPLY", g.noise(p, 55.0, 3.0, 0.55), g.math("SUBTRACT", 1.0, g.math("MULTIPLY", puff, 0.7)))
@@ -100,6 +100,7 @@ class Two(B.Base):
     WALL = (0.60, 0.545, 0.47)
     END = 455
     SUNSET = (318, 360)
+    SUNCOLOR, SUNLIGHT = (1.0, 0.86, 0.70), 6.0          # walnut in a yellower sun turns orange
     KEYS = ([dict(K1, f=0)] + planb._move(36, K1, 78, K2, 1) + over(planb._move(118, K2, 160, K3, 1), 330) + over(planb._move(290, K3, 332, KL, 1), 60) + planb._move(374, KL, 440, K9, 2) + [dict(K9, w=4.57, f=END)])
     TALL = ([0, 36, 78, 118, 160, 290, 332, 374, 440, END], [0.55, 0.55, 0.55, 0.55, 0.88, 0.88, 0.62, 0.62, 0.90, 0.90])
 

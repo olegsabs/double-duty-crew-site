@@ -79,9 +79,17 @@ def framed(H, name, M, w, h, ix, iy, frame="oak", seed=0.0):
     return o
 
 
+def clay_foot():
+    """A thrown clay foot: the same waist and belly, but one curve, not a chain of cones."""
+    P = [(62, 4), (78, 40), (84, 88), (74, 132), (46, 166), (22, 186), (14, 200), (14, 236)]
+    r, z = (takes.pchip(list(range(len(P))), [p[i] for p in P]) for i in (0, 1))
+    n = 12 * (len(P) - 1)
+    return geo.lathe([(0, 0), (58, 0), (60.6, 1.2)] + [(float(r(i / 12)), float(z(i / 12))) for i in range(n + 1)] + [(0, 236)], 160)
+
+
 def table_lamp(H, name, x, y, z, body):
     """A clay foot and a linen shade; returns the bulb (its power is the room's to set)."""
-    H.ob(name, [(geo.lathe([(0, 0), (58, 0), (62, 4), (78, 40), (84, 88), (74, 132), (46, 166), (22, 186), (14, 200), (14, 236), (0, 236)], 96), 0), (cyl(0, 0, 230, 262, 9), 1)], [body, "brassy"], (x, y, z), smooth=60)
+    H.ob(name, [(clay_foot(), 0), (cyl(0, 0, 230, 262, 9), 1)], [body, "brassy"], (x, y, z), smooth=60)
     H.ob(name + "_SH", [(geo.lathe([(150, 236), (116, 420), (114.6, 420), (148.6, 236)], 128, closed=True), 0)], ["lshade"], (x, y, z), smooth=60)
     H.ob(name + "_RIM", [(geo.lathe([(148, 234.5), (151.3, 234.5), (151.3, 238.5), (148, 238.5)], 128, closed=True), 0), (geo.lathe([(114, 417.5), (117.3, 417.5), (117.3, 421.5), (114, 421.5)], 128, closed=True), 0)], ["linenc"], (x, y, z), smooth=40)
     return H.lamp((x, y, z + 320), 0.0, 28, (1.0, 0.60, 0.30))
@@ -214,6 +222,7 @@ class Base:
     WIN = (-1900.0, -700.0, 650.0, 2250.0)
     DOOR = (180.0, 1080.0, 2080.0)
     SUN = Vector((0.90, 0.40, -0.17)).normalized()
+    SUNCOLOR = (1.0, 0.76, 0.50)
     WALL = (0.52, 0.475, 0.41)
     END, KEYS, TALL = 0, [], ([0, 1], [0.5, 0.5])
     TALL_SIDE = ([0, 1], [0.0, 0.0])       # upright: the picture slid sideways, in shares of its width (+ shows more on the right)
@@ -299,7 +308,7 @@ class Base:
         H.tree.location = self.tree_home + Vector((0, 0.020 * f / self.END, 0.004 * math.sin(f / 60)))
         q = self.dusk(f)
         s = self.sun.data
-        s.energy, s.color = 1e-4 + self.SUNLIGHT * q["sun"] ** 1.3, Vector((1.0, 0.76, 0.50)).lerp(Vector((1.0, 0.45, 0.22)), q["warm"])
+        s.energy, s.color = 1e-4 + self.SUNLIGHT * q["sun"] ** 1.3, Vector(self.SUNCOLOR).lerp(Vector((1.0, 0.45, 0.22)), q["warm"])
         self.win.data.energy = self.WINLIGHT * q["sky"]
         self.back.data.energy = self.BACKLIGHT * (0.03 + 0.97 * q["hall"])
         H.hall["on"] = float(q["hall"])

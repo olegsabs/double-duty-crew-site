@@ -292,7 +292,7 @@ class Nursery(B.Base):
         parts.append(O("DR_LEGS", [(cyl(a * (w / 2 - 60), -d / 2 + c * (d / 2 - 60), 0, 143, 11, 17), 0) for a in (-1, 1) for c in (-1, 1)], ["brassy"], (x, -4, 0)))
         # on it: lamp, vase, two books
         lx, ly = x + 390, -250.0
-        parts.append(O("DLAMP", [(geo.lathe([(0, 0), (58, 0), (62, 4), (78, 40), (84, 88), (74, 132), (46, 166), (22, 186), (14, 200), (14, 236), (0, 236)], 96), 0), (cyl(0, 0, 230, 262, 9), 1)], ["clayp", "brassy"], (lx, ly, h), smooth=60))
+        parts.append(O("DLAMP", [(B.clay_foot(), 0), (cyl(0, 0, 230, 262, 9), 1)], ["clayp", "brassy"], (lx, ly, h), smooth=60))
         sh = O("SHADE", [(geo.lathe([(150, 236), (116, 420), (114.6, 420), (148.6, 236)], 128, closed=True), 0)], ["lshade"], (lx, ly, h), smooth=60)
         parts += [sh, O("SHADERIM", [(geo.lathe([(148, 234.5), (151.3, 234.5), (151.3, 238.5), (148, 238.5)], 128, closed=True), 0), (geo.lathe([(114, 417.5), (117.3, 417.5), (117.3, 421.5), (114, 421.5)], 128, closed=True), 0)], ["linenc"], (lx, ly, h), smooth=40)]
         self.lamp = H.lamp((lx, ly, h + 320), 0.0, 28, (1.0, 0.60, 0.30))
