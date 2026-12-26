@@ -60,6 +60,51 @@ def text(s, size):
     return bm
 
 
+def over(keys, up):
+    """The same camera move, its middle keys lifted: the lens goes over things, not through them."""
+    for k in keys[1:-1]:
+        x, y, z = k["at"][1]
+        k["at"] = room(x, y, z + up)
+    return keys
+
+
+def framed(H, name, M, w, h, ix, iy, frame="oak"):
+    """A picture: a frame, a mat with a window, the painting set back. ix, iy: the window's share of the size."""
+    d, f = 30.0, 22.0
+    fr = [(bx(a, b, 2.5), 0) for a, b in (((-w / 2, -d, h / 2 - f), (w / 2, 0, h / 2)), ((-w / 2, -d, -h / 2), (w / 2, 0, -h / 2 + f)), ((-w / 2, -d + 0.4, -h / 2 + f - 1), (-w / 2 + f, 0, h / 2 - f + 1)), ((w / 2 - f, -d + 0.4, -h / 2 + f - 1), (w / 2, 0, h / 2 - f + 1)))]
+    iw, ih = w * ix / 2, h * iy / 2
+    mat = [(geo.box(a, b), 1) for a, b in (((-w / 2 + 4, -18, ih), (w / 2 - 4, -14, h / 2 - 4)), ((-w / 2 + 4, -18, -h / 2 + 4), (w / 2 - 4, -14, -ih)), ((-w / 2 + 4, -18, -ih), (-iw, -14, ih)), ((iw, -18, -ih), (w / 2 - 4, -14, ih)))]
+    return H.put(name, fr + mat + [(geo.box((-iw - 3, -14, -ih - 3), (iw + 3, -11, ih + 3)), 2)], [frame, "paper", "art"], M)
+
+
+def table_lamp(H, name, x, y, z, body):
+    """A clay foot and a linen shade; returns the bulb (its power is the room's to set)."""
+    H.ob(name, [(geo.lathe([(0, 0), (58, 0), (62, 4), (78, 40), (84, 88), (74, 132), (46, 166), (22, 186), (14, 200), (14, 236), (0, 236)], 96), 0), (cyl(0, 0, 230, 262, 9), 1)], [body, "brassy"], (x, y, z), smooth=60)
+    H.ob(name + "_SH", [(geo.lathe([(150, 236), (116, 420), (114.6, 420), (148.6, 236)], 128, closed=True), 0)], ["lshade"], (x, y, z), smooth=60)
+    H.ob(name + "_RIM", [(geo.lathe([(148, 234.5), (151.3, 234.5), (151.3, 238.5), (148, 238.5)], 128, closed=True), 0), (geo.lathe([(114, 417.5), (117.3, 417.5), (117.3, 421.5), (114, 421.5)], 128, closed=True), 0)], ["linenc"], (x, y, z), smooth=40)
+    return H.lamp((x, y, z + 320), 0.0, 28, (1.0, 0.60, 0.30))
+
+
+def drawers(H, name, M, w, d, h, body, foot=140.0, nx=2, ny=2):
+    """A chest standing on brass legs: carcass, fronts with a shadow gap, bar pulls."""
+    b = [(bx((-w / 2, -d, foot), (w / 2, 0, h), 6, 4), 0)]
+    W, Z = (w - 32) / nx, (h - foot - 32) / ny
+    for i in range(nx):
+        for j in range(ny):
+            x0, z0 = -w / 2 + 16 + i * W + 2, foot + 16 + j * Z + 2
+            b.append((bx((x0, -d - 14, z0), (x0 + W - 4, -d + 4, z0 + Z - 4), 2.5, 3), 0))
+            xm, zm = x0 + W / 2 - 2, z0 + Z / 2 - 2
+            r = min(70.0, W * 0.22)
+            b.append((C.tube([(xm - r, -d - 36, zm), (xm + r, -d - 36, zm)], 5), 1))
+            for s in (-1, 1):
+                q = geo.cylinder(4, 0, 26, 24)
+                geo.transform(q, Matrix.Rotation(math.radians(90), 4, "X"))
+                b.append((T._moved(q, (xm + s * (r - 18), -d - 12, zm)), 1))
+    o = H.put(name, b, [body, "brassy"], M)
+    H.put(name + "_LEGS", [(cyl(a * (w / 2 - 50), -d / 2 + c * (d / 2 - 50), 0, foot + 3, 10, 16), 0) for a in (-1, 1) for c in (-1, 1)], ["brassy"], M)
+    return o
+
+
 class Shell(house.House):
     def __init__(self, sc, cfg):
         self.cfg = cfg
@@ -83,7 +128,7 @@ class Shell(house.House):
         LV.woven("linenc", (0.52, 0.46, 0.36), (0.66, 0.60, 0.49), 1300.0)
         LV.hall("hall")
         LV.pages("pages")
-        materials.simple("brassy", (0.66, 0.44, 0.19), 0.30, metallic=1.0, bump=0.3, bump_scale=900.0, rough_var=0.05)
+        materials.simple("brassy", (0.66, 0.44, 0.19), 0.30, metallic=1.0, rough_var=0.0)
         w = 130.0
         O("WALL_TV", [(geo.box((XL - w, 0, 0), (XR + w, w, HT)), 0)], ["plaster"])
         y0, y1, z0, z1 = c.WIN
@@ -169,7 +214,7 @@ class Base:
         studio.render_setup(sc, gpu=gpu, transparent=False)
         cy = sc.cycles
         cy.transparent_max_bounces, cy.diffuse_bounces, cy.max_bounces = 12, 5, 9
-        cy.sample_clamp_indirect = 6.0
+        cy.sample_clamp_indirect = 40.0                                       # light through a lampshade counts as indirect: clamped low, the shade goes grey and gets a seam
         sc.view_settings.look = "AgX - Medium High Contrast"
         sc.view_settings.exposure = float(os.environ.get("DD_EV") or 0.45)
         sc.render.use_motion_blur, sc.render.motion_blur_shutter = blur, 0.5

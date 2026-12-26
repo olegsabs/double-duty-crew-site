@@ -8,7 +8,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import roombase as B
-from roombase import MM, C, LV, T, Matrix, Vector, at, bx, cyl, geo, materials, opal, planb, room, rotz, studio
+from roombase import MM, C, LV, T, Matrix, Vector, at, bx, cyl, geo, materials, opal, over, planb, room, rotz, studio
 import bmesh
 import bpy
 from mathutils import Euler
@@ -135,7 +135,7 @@ JOINT = dict(TF=(YF, ZT), TB=(YB, ZT), BF=(YF, ZB), BB=(YB, ZB))
 K1a = dict(at=room(-1700, -770, 914), az=28.0, el=14.0, w=0.22, lens=90, fstop=18)
 K1b = dict(K1a, w=0.13)
 K2 = dict(at=room(1180, -30, 880), az=75.0, el=22.0, w=0.70, lens=50, fstop=11)
-K9 = dict(at=room(-50, -150, 850), az=-2.0, el=7.0, w=4.45, lens=35, fstop=8)
+K9 = dict(at=room(-50, -150, 800), az=-2.0, el=7.5, w=4.55, lens=35, fstop=8)
 K8 = dict(K9, w=3.6)
 
 
@@ -154,21 +154,13 @@ def along_x(bm, x, y, z):
     return T._moved(bm, (x, y, z))
 
 
-def over(keys, up):
-    """The same move, its middle keys lifted: the lens goes over the crib, not along its rail."""
-    for k in keys[1:-1]:
-        x, y, z = k["at"][1]
-        k["at"] = room(x, y, z + up)
-    return keys
-
-
 class Nursery(B.Base):
     NAME = "nursery"
     XL, XR = -2100.0, 2050.0
     WALL = (0.63, 0.55, 0.40)
     END = 435
     SUNSET = (350, 392)
-    KEYS = ([dict(K1a, f=0)] + planb._move(30, K1a, 60, K1b, 0) + over(planb._move(122, K1b, 190, K2, 2), 170) + planb._move(298, K2, 354, K8, 2) + [dict(K9, f=414), dict(K9, w=4.42, f=END)])
+    KEYS = ([dict(K1a, f=0)] + planb._move(30, K1a, 60, K1b, 0) + over(planb._move(122, K1b, 190, K2, 2), 170) + planb._move(298, K2, 354, K8, 2) + [dict(K9, f=414), dict(K9, w=4.52, f=END)])
     TALL = ([0, 30, 60, 122, 190, 298, 354, END], [0.86, 0.80, 0.56, 0.50, 0.62, 0.62, 0.90, 0.90])
     BENDS = ("STRAP0", "STRAP1")
 
@@ -185,7 +177,7 @@ class Nursery(B.Base):
         LV.speckled("speck")
         opal("opal")
         materials.simple("lacq", (0.62, 0.59, 0.53), 0.32, bump=0.25, bump_scale=60.0, rough_var=0.05)
-        materials.simple("boltz", (0.62, 0.61, 0.58), 0.26, metallic=1.0, bump=0.2, bump_scale=800.0, rough_var=0.06)
+        materials.simple("boltz", (0.62, 0.61, 0.58), 0.26, metallic=1.0, rough_var=0.0)
         materials.simple("dark", (0.02, 0.018, 0.016), 0.5)
         materials.simple("bead", (0.015, 0.013, 0.012), 0.12)
         materials.simple("clayp", (0.36, 0.15, 0.085), 0.8, bump=0.5, bump_scale=300.0, rough_var=0.06)
@@ -487,7 +479,7 @@ class Nursery(B.Base):
             o.rotation_euler = (0, 0, math.radians(deg + 25))
             out += [(o, "location"), (o, "rotation_euler")]
         self.dr.location = (0, -R["dresser"].left(f) * MM, 0)
-        self.lamp.data.energy = 1e-4 + 26.0 * C.span(f, 394, 400)
+        self.lamp.data.energy = 1e-4 + 14.0 * C.span(f, 394, 400)
         self.night["on"] = 0.30 * float(C.span(f, 403, 409))
         self.box.data.energy = 1.6 * (1 - C.span(f, 124, 150)) + 1e-6
         return out + [(self.dr, "location"), (self.lamp.data, "energy"), (self.night, '["on"]'), (self.box.data, "energy")]

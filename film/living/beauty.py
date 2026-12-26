@@ -93,7 +93,7 @@ class Beauty(B.Base):
         materials.simple("silver", (0.88, 0.89, 0.89), 0.015, metallic=1.0)
         materials.simple("mdf", (0.30, 0.205, 0.125), 0.85, bump=0.5, bump_scale=900.0)
         materials.simple("felt", (0.10, 0.095, 0.09), 1.0, bump=1.0, bump_scale=1500.0)
-        materials.simple("capbrass", (0.72, 0.52, 0.25), 0.24, metallic=1.0, bump=0.2, bump_scale=700.0, rough_var=0.06)
+        materials.simple("capbrass", (0.72, 0.52, 0.25), 0.24, metallic=1.0, rough_var=0.0)
         materials.simple("ink", (0.07, 0.07, 0.08), 0.6)
         materials.simple("dark", (0.02, 0.018, 0.016), 0.5)
         materials.simple("screwz", (0.62, 0.60, 0.55), 0.28, metallic=1.0)

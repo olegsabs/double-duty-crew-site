@@ -69,7 +69,7 @@ if "hit" in sys.argv:
                 lo, hi = box(o)
                 t = None
                 for k in sc.objects:
-                    if k.type != "MESH" or k in g or k.name in SKIP:
+                    if k.type != "MESH" or k.hide_render or k in g or k.name in SKIP:
                         continue
                     l2, h2 = box(k)
                     if any(l2[i] > hi[i] or h2[i] < lo[i] for i in range(3)):
