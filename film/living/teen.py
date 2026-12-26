@@ -13,12 +13,13 @@ import bpy
 from mathutils import Euler, noise
 
 import house
+import takes
 from house import cloth, pillow
 from physics import FPS, G, Run
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TAPER = 30.0                                                  # so much of the piston's cone is in the socket when it wedges
-SWING0, SWING_T, SWING_D, SWING_A = 246, 29.9, 30.0, 3.5      # hung at this frame; period and decay in frames; degrees
+SWING0, SWING_T, SWING_D, SWING_A = 246, 29.9, 34.0, 5.5      # hung at this frame; period and decay in frames; degrees
 
 R = dict(
     seat=Run((3, 0), (8, 1.0), (16, 1.0), (20, 0.5), (27, 0.35), dist=45.0),   # 15 mm free, 30 on the cone, steel wedges on steel
@@ -75,6 +76,24 @@ def soft(a, b, c, n=3.4, seed=0, sub=6, wide=0.08, lump=0.012):
     return bm
 
 
+def cloth_life(bm, w, h, amp=13.0):
+    """Folds pressed into a stuffed canvas body, a seam down each side of its front."""
+    bm.normal_update()
+    mv = []
+    for v in bm.verts:
+        x, y, z = v.co
+        q = noise.noise(Vector((x * 0.009 + z * 0.006, y * 0.012, z * 0.021 - abs(x) * 0.008 + 3.1)))
+        fold = (1 - min(1.0, abs(q) * 4.0)) ** 2                                                   # a crease is narrow, the cloth between two is wide
+        k = (0.55 + 0.45 * min(1.0, abs(z) / h)) * (0.55 + 0.45 * min(1.0, abs(x) / w))
+        d = -amp * fold * k + 2.6 * noise.noise(Vector((x * 0.017, y * 0.02, z * 0.013 + 9)))
+        if y < 0:
+            d -= 2.8 * math.exp(-((abs(x) - w * 0.62 - 0.03 * z) / 3.4) ** 2)
+        mv.append((v, v.co + v.normal * d))
+    for v, p in mv:
+        v.co = p
+    return bm
+
+
 def rim(a, c, n=3.4, wide=0.08, y=0.0, m=120, part=(0.0, 1.0)):
     """The outline of that body seen from the front, for a zip or a piping."""
     out = []
@@ -119,6 +138,10 @@ class Teen(B.Base):
     TALL = ([0, 29, 78, 90, 148, 172, 212, 272, 332, END], [0.60, 0.60, 0.66, 0.66, 0.55, 0.55, 0.64, 0.64, 0.90, 0.90])
     TALL_SIDE = ([0, 272, 332, END], [0.0, 0.0, -0.02, -0.02])
 
+    def dusk(self, f):
+        q = super().dusk(f)                                                                      # the evening keeps more of the sky and the hall: the bed and the shelves stay readable
+        return dict(q, sky=1 - 0.52 * (1 - q["sky"]) / 0.70, hall=1 - 0.40 * (1 - q["hall"]) / 0.66)
+
     def build(self):
         H = self.H
         LV.woven("rugo", (0.34, 0.285, 0.215), (0.50, 0.43, 0.335), 150.0, 0.0060, 0.2)
@@ -127,6 +150,10 @@ class Teen(B.Base):
         LV.woven("mustw", (0.37, 0.195, 0.035), (0.54, 0.315, 0.085), 1100.0, 0.0008)
         LV.woven("coralw", (0.40, 0.115, 0.06), (0.56, 0.20, 0.115), 1000.0)
         LV.woven("tealw", (0.020, 0.070, 0.066), (0.045, 0.125, 0.118), 900.0)
+        LV.woven("tealc", (0.016, 0.062, 0.058), (0.052, 0.145, 0.135), 700.0, 0.0012, 0.15)
+        LV.woven("canvasm", (0.31, 0.155, 0.026), (0.56, 0.325, 0.090), 520.0, 0.0024, 0.10)
+        LV.woven("canvasn", (0.018, 0.032, 0.058), (0.060, 0.094, 0.142), 520.0, 0.0024, 0.10)
+        materials.simple("thread", (0.42, 0.40, 0.34), 0.8)
         LV.woven("cot", (0.68, 0.655, 0.61), (0.78, 0.755, 0.71), 2600.0, 0.0004, 0.15)
         LV.woven("oatw", (0.38, 0.32, 0.245), (0.54, 0.47, 0.375), 900.0)
         LV.speckled("speck")
@@ -278,17 +305,64 @@ class Teen(B.Base):
             r = geo.lathe([(9, 0), (17, 0), (17, 2), (15.5, 3.2), (9, 3.2)], 64, closed=True)
             geo.transform(r, Matrix.Rotation(math.radians(90), 4, "X"))
             H.put(f"ROSE{i}", [(r, 0)], ["brassy"], at(FACE, y, RZ - 8) @ rotz(-90), 40)
-        # a cap on the first peg
-        c = geo.lathe([(0, 96), (26, 94), (52, 86), (76, 68), (91, 44), (98, 14), (99, 0), (97, 0), (95, 14), (88, 42), (73, 65), (50, 83), (24, 91), (0, 93)], 96)
-        v0 = bmesh.new()
-        n, rows = 24, []
-        for r0, dz in ((96, 1.5), (120, -2), (150, -9), (163, -14)):
-            rows.append([v0.verts.new((((96 + (r0 - 96) * math.cos(math.pi * (j / n - 0.5)) ** 0.7) if 0 < j < n else 96) * math.sin(math.pi * (j / n - 0.5) * 0.72), -((96 + (r0 - 96) * math.cos(math.pi * (j / n - 0.5)) ** 0.7) if 0 < j < n else 96) * math.cos(math.pi * (j / n - 0.5) * 0.72), dz)) for j in range(n + 1)])
+        self.cap()
+
+    def cap(self):
+        """A six-panel cap hung from inside its crown on the first peg: taller in front, seams, a stitched brim."""
+        prof = takes.pchip([0, 26, 52, 76, 91, 98, 99], [97, 95.5, 88, 70, 46, 14, 0])
+
+        def skin(rr, a, up=0.0):
+            """A point of the crown: rr 0 at the button, 99 at the rim; a = 0 is the front."""
+            z = float(prof(rr)) + up
+            front = max(0.0, math.cos(a)) ** 2
+            sag = 5.0 * noise.noise(Vector((math.sin(a) * 1.9, math.cos(a) * 1.9, z * 0.022 + 4))) * min(1.0, rr / 40)
+            seam = -1.6 * math.exp(-((((a / (math.pi / 3)) + 0.5) % 1 - 0.5) * math.pi / 3 * rr / 3.2) ** 2) * min(1.0, rr / 20)
+            r = rr * (1 + 0.05 * front * math.sin(math.pi * min(1.0, z / 97))) + sag + seam + up * (rr / 99)
+            return Vector((r * math.sin(a), -r * math.cos(a) * 1.06, z * (1 + 0.09 * front * rr / 99)))
+        n, radii = 240, [2, 6, 12, 19, 26, 33, 40, 46, 52, 58, 64, 70, 76, 81, 85, 88, 91, 93.5, 95.5, 97, 98, 98.6, 99]
+        c = bmesh.new()
+        rows = [[c.verts.new(skin(r, math.tau * i / n)) for i in range(n)] for r in radii]
+        c.faces.new(rows[0][::-1])
         for a, b in zip(rows, rows[1:]):
-            for j in range(n):
-                v0.faces.new((a[j], a[j + 1], b[j + 1], b[j]))
-        o = H.put("CAP", [(c, 0), (v0, 0), (geo.lathe([(0, 95), (7, 95), (7, 98), (4, 100), (0, 100)], 32), 0)], ["tealw"], at(FACE - 44, CAPY, RZ - 72) @ rotz(-90) @ Matrix.Rotation(math.radians(82), 4, "X"), 70)
-        o.modifiers.new("t", "SOLIDIFY").thickness = 0.0022
+            for i in range(n):
+                c.faces.new((a[i], b[i], b[(i + 1) % n], a[(i + 1) % n]))
+        bmesh.ops.recalc_face_normals(c, faces=c.faces)
+        eps = [r for r in radii if 5 < r < 99]
+        st = []                                                                                  # two rows of thread along every seam
+        for k in range(6):
+            for s in (-1, 1):
+                st.append((C.tube([tuple(skin(r, math.pi / 3 * k + s * 4.2 / max(r, 12), 0.4)) for r in eps], 0.42, 6), 0))
+        eye = []
+        for k in range(6):
+            p = [skin(52 + 4.2 * math.cos(math.tau * i / 20), math.pi / 3 * (k + 0.5) + 4.2 * math.sin(math.tau * i / 20) / 52, 0.6) for i in range(20)]
+            eye.append((C.tube([tuple(q) for q in p + p[:1]], 1.2, 8), 0))
+
+        def brim(u, v, up=0.0):
+            """u -1..1 across, v 0 at the crown .. 1 at the edge: a curved peak."""
+            a = u * math.radians(66)
+            ln = 72.0 * math.cos(u * math.pi / 2) ** 0.55 if abs(u) < 1 else 0.0
+            p = skin(99, a)
+            q = Vector((p.x * 0.985, p.y * 0.985 - ln * v, 1.0))
+            q.z += -5.0 * v - 0.0021 * q.x * q.x * (0.35 + 0.65 * v) + up
+            return q
+        v0, m, rw = bmesh.new(), 64, []
+        for j in range(15):
+            rw.append([v0.verts.new(brim(2 * i / m - 1, j / 14)) for i in range(m + 1)])
+        for a, b in zip(rw, rw[1:]):
+            for i in range(m):
+                v0.faces.new((a[i], a[i + 1], b[i + 1], b[i]))
+        bmesh.ops.remove_doubles(v0, verts=v0.verts, dist=0.05)
+        bmesh.ops.recalc_face_normals(v0, faces=v0.faces)
+        rowsb = [(C.tube([tuple(brim(2 * i / m - 1, v, up)) for i in range(2, m - 1)], 0.36, 6), 0) for v in (0.22, 0.40, 0.58, 0.76, 0.93) for up in (2.4,)]
+        M = at(FACE - 60, CAPY, RZ - 72) @ rotz(-90) @ Matrix.Rotation(math.radians(58), 4, "X")
+        put = self.H.put
+        o = put("CAP", [(c, 0)], ["tealc"], M, 70)
+        o.modifiers.new("t", "SOLIDIFY").thickness = 0.0018
+        o = put("CAP_BRIM", [(v0, 0)], ["navyw"], M, 70)
+        o.modifiers.new("t", "SOLIDIFY").thickness = 0.0034
+        o.modifiers["t"].offset = 0.0
+        put("CAP_ST", st + rowsb, ["thread"], M, 70)
+        put("CAP_EYE", eye + [(geo.lathe([(0, 94), (8, 95.5), (8.6, 98), (6, 101), (0, 102)], 40), 0)], ["navyw"], M, 70)
 
     def bag(self):
         """One stiff body for the swing; the empty it hangs from sits on the peg's axis."""
@@ -299,10 +373,10 @@ class Teen(B.Base):
         self.bag_home = at(FACE - 40, BAGY, RZ + 4) @ rotz(-90)
         w, d, h = 165.0, 88.0, 225.0
         zc, yc = -335.0, -70.0
-        body = soft(w, d, h, 3.6, 1)
-        o = [H.put("BAG_B", [(T._moved(body, (0, yc, zc)), 0)], ["mustw"], Matrix(), 80)]
-        pk = soft(128, 40, 100, 3.4, 5)
-        o.append(H.put("BAG_P", [(T._moved(pk, (0, yc - 82, zc - 92)), 0)], ["navyw"], Matrix(), 80))
+        body = cloth_life(soft(w, d, h, 3.6, 1, sub=7), w, h)
+        o = [H.put("BAG_B", [(T._moved(body, (0, yc, zc)), 0)], ["canvasm"], Matrix(), 80)]
+        pk = cloth_life(soft(128, 40, 100, 3.4, 5, sub=7), 200.0, 100, 4.0)
+        o.append(H.put("BAG_P", [(T._moved(pk, (0, yc - 82, zc - 92)), 0)], ["canvasn"], Matrix(), 80))
         z1 = [Vector(p) + Vector((0, yc - 22, zc)) for p in rim(w + 1.5, h + 1.5, 3.6, part=(-0.36, 0.36))]
         z2 = [Vector(p) + Vector((0, yc - 104, zc - 92)) for p in rim(118, 91, 3.4, part=(-0.27, 0.27))]
         seam = [Vector(p) + Vector((0, yc + 34, zc)) for p in rim(w - 0.5, h - 0.5, 3.6)]
