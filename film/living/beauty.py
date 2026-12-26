@@ -87,6 +87,7 @@ class Beauty(B.Base):
         LV.woven("rugoat", (0.34, 0.285, 0.215), (0.50, 0.43, 0.335), 150.0, 0.0060, 0.2)
         LV.woven("rose", (0.36, 0.165, 0.135), (0.50, 0.265, 0.215), 900.0)
         LV.woven("sage", (0.105, 0.150, 0.115), (0.255, 0.32, 0.262), 380.0, 0.0032, 0.45)
+        LV.woven("bouclec", (0.46, 0.40, 0.31), (0.70, 0.64, 0.53), 420.0, 0.0030, 0.45)
         LV.speckled("speck")
         opal("opal")
         materials.simple("lacq", (0.62, 0.575, 0.52), 0.30, bump=0.25, bump_scale=60.0, rough_var=0.05)
@@ -123,13 +124,13 @@ class Beauty(B.Base):
         ch += [(bx((k * 345 - 62, -350, 250), (k * 345 + 62, 378, 598), 58, 8), 0) for k in (-1, 1)]
         H.put("CHAIR", ch, ["sage"], M, 70)
         H.put("CHAIR_L", [(cyl(a * 300, b * 300, 0, 182, 12, 18), 0) for a in (-1, 1) for b in (-1, 1)], ["walnut_z"], M)
-        H.put("CUSHION", [(pillow(430, 300, 150, 4, 40), 0)], ["linenc"], M @ at(20, 118, 602) @ Euler((math.radians(66), 0, math.radians(5))).to_matrix().to_4x4(), 80)
+        H.put("CUSHION", [(pillow(430, 300, 150, 4, 40), 0)], ["bouclec"], M @ at(20, 118, 602) @ Euler((math.radians(66), 0, math.radians(5))).to_matrix().to_4x4(), 80)
         # a picture: oak frame, a mat with a bevelled window, paint on paper
         w, h, d, f = 560.0, 760.0, 30.0, 22.0
         fr = [(bx(a, b, 2.5), 0) for a, b in (((-w / 2, -d, h / 2 - f), (w / 2, 0, h / 2)), ((-w / 2, -d, -h / 2), (w / 2, 0, -h / 2 + f)), ((-w / 2, -d + 0.4, -h / 2 + f - 1), (-w / 2 + f, 0, h / 2 - f + 1)), ((w / 2 - f, -d + 0.4, -h / 2 + f - 1), (w / 2, 0, h / 2 - f + 1)))]
         iw, ih = w * 0.72 / 2, h * 0.76 / 2
         mat = [(geo.box(a, b), 1) for a, b in (((-w / 2 + 4, -18, ih), (w / 2 - 4, -14, h / 2 - 4)), ((-w / 2 + 4, -18, -h / 2 + 4), (w / 2 - 4, -14, -ih)), ((-w / 2 + 4, -18, -ih), (-iw, -14, ih)), ((iw, -18, -ih), (w / 2 - 4, -14, ih)))]
-        H.put("ART", fr + mat + [(geo.box((-iw - 3, -14, -ih - 3), (iw + 3, -11, ih + 3)), 2)], ["oak", "paper", "art"], at(1430, -2, 1500))
+        H.put("ART", fr + mat + [(geo.box((-iw - 3, -14, -ih - 3), (iw + 3, -11, ih + 3)), 2)], ["oak", "paper", "art"], at(1430, -2, 1500))["seed"] = 1.7
 
     def mirror(self):
         O = self.H.ob
@@ -237,7 +238,7 @@ class Beauty(B.Base):
             self.bulbs.append(q)
             if i == i0:
                 self.bulb, self.bulb_home, self.bulb_rot = o, o.location.copy(), o.rotation_euler.copy()
-                t = text("DDC  40 W  120 V  E26", 5.2)                                          # the maker's print goes round the glass, so the eye sees it turn
+                t = text("DDC   40 W   120 V   E26   \u2022   DDC   40 W   120 V   E26   \u2022", 5.2)          # the maker's print goes all the way round the glass, so the eye always sees it turn
                 rr = 25.06
                 for v in t.verts:
                     a, e = v.co.x / 22.0, math.radians(-20) + v.co.y / rr

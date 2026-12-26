@@ -428,7 +428,7 @@ class Nursery(B.Base):
         fr = [(bx(a, b, 2.5), 0) for a, b in (((-aw / 2, -dd, ah / 2 - f), (aw / 2, 0, ah / 2)), ((-aw / 2, -dd, -ah / 2), (aw / 2, 0, -ah / 2 + f)), ((-aw / 2, -dd + 0.4, -ah / 2 + f - 1), (-aw / 2 + f, 0, ah / 2 - f + 1)), ((aw / 2 - f, -dd + 0.4, -ah / 2 + f - 1), (aw / 2, 0, ah / 2 - f + 1)))]
         iw, ih = aw * 0.78 / 2, ah * 0.72 / 2
         mat = [(geo.box(a, b), 1) for a, b in (((-aw / 2 + 4, -18, ih), (aw / 2 - 4, -14, ah / 2 - 4)), ((-aw / 2 + 4, -18, -ah / 2 + 4), (aw / 2 - 4, -14, -ih)), ((-aw / 2 + 4, -18, -ih), (-iw, -14, ih)), ((iw, -18, -ih), (aw / 2 - 4, -14, ih)))]
-        H.put("ART", fr + mat + [(geo.box((-iw - 3, -14, -ih - 3), (iw + 3, -11, ih + 3)), 2)], ["oak_x", "paper", "art"], at(1230, -2, 1590))
+        H.put("ART", fr + mat + [(geo.box((-iw - 3, -14, -ih - 3), (iw + 3, -11, ih + 3)), 2)], ["oak_x", "paper", "art"], at(1230, -2, 1590))["seed"] = 11.6
         # toys on the floor
         k, bx0, by0, bz0 = 1.15, 330.0, -1500.0, 21.0
 

@@ -137,7 +137,7 @@ class Two(B.Base):
         for i, (w, d, h, a, c) in enumerate(((250, 176, 26, 12, "cv_a"), (226, 160, 22, 5, "cv_b"))):
             H.put(f"DBOOK{i}", [(q, [c, "pages"].index(m)) for q, m in LV.book(w, d, h, c)], [c, "pages"], M @ at(-360, -235, z) @ rotz(a))
             z += h
-        framed(H, "ART", at(CX, -2, 1690), 1100.0, 700.0, 0.80, 0.74)
+        framed(H, "ART", at(CX, -2, 1690), 1100.0, 700.0, 0.80, 0.74, seed=7.3)
         H.put("RUG", [(bx((-1250, -950, 0.5), (1250, 950, 13), 6, 3), 0)] + [(C.tube([(s * 1248, y, 6), (s * 1275, y + 3 * math.sin(y), 3), (s * 1296, y + 5 * math.sin(y * 2), 2)], 2.4, 6), 0) for s in (-1, 1) for y in range(-940, 945, 11)], ["rugb"], at(CX, -1800, 0))
 
     # -------------------------------------------------- the bed

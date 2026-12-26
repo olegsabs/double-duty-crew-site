@@ -109,7 +109,8 @@ def glow(name):
         g.set(b, "Emission Color", g.mix(on, day, eve))
         g.set(b, "Emission Strength", g.math("SUBTRACT", 2.6, g.math("MULTIPLY", on, 1.9)))
     else:
-        n = g.noise(g.comb(g.math("MULTIPLY", x, 1.6), g.math("MULTIPLY", z, 2.6), 2.2), 1.3, 2.0, 0.4)
+        seed = g.add("ShaderNodeAttribute", {"attribute_type": "OBJECT", "attribute_name": "seed"}).outputs["Fac"]    # none: 0
+        n = g.noise(g.comb(g.math("MULTIPLY", x, 1.6), g.math("MULTIPLY", z, 2.6), g.math("ADD", seed, 2.2)), 1.3, 2.0, 0.4)
         c = g.mix(g.math("GREATER_THAN", n, 0.56), (0.62, 0.55, 0.44, 1.0), (0.03, 0.12, 0.115, 1.0))
         c = g.mix(g.math("GREATER_THAN", n, 0.65), c, (0.56, 0.13, 0.06, 1.0))
         c = g.mix(g.math("LESS_THAN", n, 0.38), c, (0.20, 0.11, 0.06, 1.0))

@@ -68,13 +68,15 @@ def over(keys, up):
     return keys
 
 
-def framed(H, name, M, w, h, ix, iy, frame="oak"):
+def framed(H, name, M, w, h, ix, iy, frame="oak", seed=0.0):
     """A picture: a frame, a mat with a window, the painting set back. ix, iy: the window's share of the size."""
     d, f = 30.0, 22.0
     fr = [(bx(a, b, 2.5), 0) for a, b in (((-w / 2, -d, h / 2 - f), (w / 2, 0, h / 2)), ((-w / 2, -d, -h / 2), (w / 2, 0, -h / 2 + f)), ((-w / 2, -d + 0.4, -h / 2 + f - 1), (-w / 2 + f, 0, h / 2 - f + 1)), ((w / 2 - f, -d + 0.4, -h / 2 + f - 1), (w / 2, 0, h / 2 - f + 1)))]
     iw, ih = w * ix / 2, h * iy / 2
     mat = [(geo.box(a, b), 1) for a, b in (((-w / 2 + 4, -18, ih), (w / 2 - 4, -14, h / 2 - 4)), ((-w / 2 + 4, -18, -h / 2 + 4), (w / 2 - 4, -14, -ih)), ((-w / 2 + 4, -18, -ih), (-iw, -14, ih)), ((iw, -18, -ih), (w / 2 - 4, -14, ih)))]
-    return H.put(name, fr + mat + [(geo.box((-iw - 3, -14, -ih - 3), (iw + 3, -11, ih + 3)), 2)], [frame, "paper", "art"], M)
+    o = H.put(name, fr + mat + [(geo.box((-iw - 3, -14, -ih - 3), (iw + 3, -11, ih + 3)), 2)], [frame, "paper", "art"], M)
+    o["seed"] = seed                      # another number, another painting
+    return o
 
 
 def table_lamp(H, name, x, y, z, body):
@@ -97,7 +99,7 @@ def hall_room(H, cfg):
     H.ob("HALL_C", [(geo.box((a, yb, HT), (b, cfg.YB - 100, HT + 50)), 0)], ["ceilw"])
     H.ob("HALL_SK", [(bx((a, yb, 0), (b, yb + 15, 136), 4), 0)], ["trim"])
     drawers(H, "HALL_CHEST", at(xm, yb + 16, 0) @ rotz(180), 1000, 380, 800, "walnut_x")
-    framed(H, "HALL_ART", at(xm + 90, yb + 1, 1560) @ rotz(180), 520, 680, 0.74, 0.78)
+    framed(H, "HALL_ART", at(xm + 90, yb + 1, 1560) @ rotz(180), 520, 680, 0.74, 0.78, seed=4.1)
     lamp = table_lamp(H, "HALL_LAMP", xm - 280, yb + 200, 800, "linenc")
     lamp.data.energy = 14.0
     top = studio.area("HallTop", (xm * MM, (yb + 800) * MM, (HT - 60) * MM), (xm * MM, (yb + 500) * MM, 0), 1.2, 16, (1.0, 0.86, 0.68), size_y=0.8, spread=170, collection=cfg.col)
