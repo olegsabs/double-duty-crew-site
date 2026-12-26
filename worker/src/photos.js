@@ -1,6 +1,8 @@
 // Photos a visitor sends from the site, before or together with the quote form.
 // POST   /api/photos            Turnstile check, limits; answers a new album {id, key}
-// PUT    /api/photos/<id>/<n>   one JPEG into slot n (0-5); needs the album's key
+//                              {"kind":"wall"} opens an album for a memory wall: more slots, and a crop for each photo
+// PUT    /api/photos/<id>/<n>   one JPEG into slot n (from 0, see KINDS); needs the album's key
+// PUT    /api/photos/<id>/meta  a wall album's crops, {"items":[{slot,frame,size,x,y,zoom}]}; needs the album's key
 // DELETE /api/photos/<id>/<n>   the visitor takes a photo back; needs the album's key
 // GET    /api/photos/<id>       a plain page with the photos, for the crew; the id is the secret
 // GET    /api/photos/<id>/<n>   one photo
@@ -11,9 +13,11 @@
 // The id and the key are signed with TURNSTILE_SECRET, so a made-up id never creates an object.
 // Changing that secret makes old photo links stop working.
 
-export const SLOTS = 6;
+// writes: per album, taken-back photos included
+export const KINDS = { job: { slots: 6, writes: 20 }, wall: { slots: 16, writes: 40 } };
 export const MAX_PHOTO = 900 * 1024;
-const MAX_WRITES = 20; // per album, taken-back photos included
+const MAX_META = 4096;
+const MAX_META_WRITES = 60;
 const LIMITS = { ipHour: 4, allDay: 60 };
 const DAY = 864e5;
 const HIDDEN = { 'cache-control': 'private, no-store', 'x-robots-tag': 'noindex, nofollow', 'referrer-policy': 'no-referrer', 'x-content-type-options': 'nosniff' };
@@ -67,6 +71,25 @@ export function cleanJpeg(buf) {
   return null;
 }
 
+// Keeps only what a crop is made of, so nothing a visitor types can reach the crew's page. Null when it is not a list of crops.
+// x and y are the crop's center (0-1 of the photo), zoom 1 is the largest crop that fits the frame.
+export function cleanMeta(text) {
+  let items;
+  try { items = JSON.parse(text).items; } catch (e) { return null; }
+  if (!Array.isArray(items) || items.length > KINDS.wall.slots) return null;
+  const seen = new Set(), out = [];
+  for (const i of items) {
+    const { slot, frame, size, x, y, zoom } = i || {};
+    const whole = (v, max) => Number.isInteger(v) && v >= 0 && v <= max;
+    const within = (v, min, max) => typeof v === 'number' && v >= min && v <= max;
+    if (!whole(slot, KINDS.wall.slots - 1) || seen.has(slot) || !whole(frame, 99) || !['S', 'M', 'L'].includes(size)) return null;
+    if (!within(x, 0, 1) || !within(y, 0, 1) || !within(zoom, 1, 10)) return null;
+    seen.add(slot);
+    out.push({ slot, frame, size, x, y, zoom });
+  }
+  return out;
+}
+
 export class PhotoAlbum {
   constructor(ctx) { this.store = ctx.storage; }
 
@@ -79,8 +102,23 @@ export class PhotoAlbum {
       await s.setAlarm(Date.now() + 90 * DAY);
       return Response.json({ count: slots.length });
     }
-    if (path === '') return Response.json({ slots });
+    if (path === '') return Response.json({ slots, meta: (await s.get('meta')) || [] });
+    const kind = (await s.get('kind')) || 'job';
+    if (path === 'kind') {
+      await s.put('kind', await request.text());
+      if (!(await s.getAlarm())) await s.setAlarm(Date.now() + 14 * DAY);
+      return Response.json({});
+    }
+    if (path === 'meta') {
+      if (kind !== 'wall') return new Response(null, { status: 404 });
+      const edits = ((await s.get('edits')) || 0) + 1;
+      if (edits > MAX_META_WRITES) return new Response(null, { status: 429 });
+      await s.put('edits', edits);
+      await s.put('meta', await request.json());
+      return Response.json({ count: slots.length });
+    }
     const n = Number(path);
+    if (n >= KINDS[kind].slots) return new Response(null, { status: 404 });
     if (request.method === 'GET') {
       const photo = slots.includes(n) ? await s.get('photo' + n) : null;
       return photo ? new Response(photo) : new Response(null, { status: 404 });
@@ -93,10 +131,10 @@ export class PhotoAlbum {
     }
     if (slots.includes(n)) return new Response(null, { status: 409 });
     const writes = ((await s.get('writes')) || 0) + 1;
-    if (writes > MAX_WRITES) return new Response(null, { status: 429 });
+    if (writes > KINDS[kind].writes) return new Response(null, { status: 429 });
     await s.put('writes', writes);
     await s.put('photo' + n, await request.arrayBuffer());
-    const now = [...slots, n].sort();
+    const now = [...slots, n].sort((a, b) => a - b);
     await s.put('slots', now);
     if (!(await s.getAlarm())) await s.setAlarm(Date.now() + 14 * DAY);
     return Response.json({ count: now.length });
@@ -132,11 +170,17 @@ async function open(request, env, human) {
   await kv.put(kAll, String(all + 1), { expirationTtl: 86400 });
   const rnd = crypto.randomUUID().replace(/-/g, '');
   const id = rnd + (await sign(env, 'id:' + rnd));
-  return json(200, { ok: true, id, key: await sign(env, 'key:' + id), max: SLOTS });
+  const kind = body && body.kind === 'wall' ? 'wall' : 'job';
+  if (kind !== 'job') await album(env, id).fetch('https://album/kind', { method: 'POST', body: kind });
+  return json(200, { ok: true, id, key: await sign(env, 'key:' + id), max: KINDS[kind].slots });
 }
 
-function page(id, slots) {
-  const pics = slots.map((n) => `<a href="/api/photos/${id}/${n}"><img src="/api/photos/${id}/${n}" alt="Photo ${n + 1}"></a>`).join('');
+function page(id, { slots, meta }) {
+  const crop = (n) => {
+    const m = meta.find((x) => x.slot === n);
+    return m ? `<p>Frame ${m.frame}, size ${m.size}. Crop center ${Math.round(m.x * 100)}% from the left, ${Math.round(m.y * 100)}% from the top, zoom ${m.zoom.toFixed(2)}.</p>` : '';
+  };
+  const pics = slots.map((n) => `<a href="/api/photos/${id}/${n}"><img src="/api/photos/${id}/${n}" alt="Photo ${n + 1}"></a>${crop(n)}`).join('');
   const html = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Job photos</title>
 <style>body{margin:0;padding:16px;background:#f6f2ea;color:#14201f;font:16px/1.5 system-ui,sans-serif}main{max-width:900px;margin:auto}h1{font-size:22px}img{display:block;width:100%;border-radius:12px;margin:0 0 12px}</style></head>
 <body><main><h1>Job photos: ${slots.length}</h1>${pics || '<p>No photos here yet, or they were deleted.</p>'}</main></body></html>`;
@@ -156,8 +200,9 @@ export async function handlePhotos(request, env, human) {
   if (!id) return request.method === 'POST' ? open(request, env, human) : json(404, { ok: false, error: 'not_found' });
   if (!(await goodId(env, id))) return json(404, { ok: false, error: 'not_found' });
   const box = album(env, id);
-  if (slot === undefined) return read ? page(id, (await (await box.fetch('https://album/')).json()).slots) : json(405, { ok: false, error: 'method' });
-  if (!/^\d$/.test(slot) || Number(slot) >= SLOTS) return json(404, { ok: false, error: 'not_found' });
+  if (slot === undefined) return read ? page(id, await (await box.fetch('https://album/')).json()) : json(405, { ok: false, error: 'method' });
+  const crops = slot === 'meta' && request.method === 'PUT';
+  if (!crops && !/^\d{1,2}$/.test(slot)) return json(404, { ok: false, error: 'not_found' });
   if (read) {
     const r = await box.fetch('https://album/' + slot);
     return r.ok ? new Response(r.body, { headers: { 'content-type': 'image/jpeg', ...HIDDEN } }) : json(404, { ok: false, error: 'not_found' });
@@ -165,7 +210,13 @@ export async function handlePhotos(request, env, human) {
   if (!['PUT', 'DELETE'].includes(request.method)) return json(405, { ok: false, error: 'method' });
   if (!same(request.headers.get('x-photo-key') || '', await sign(env, 'key:' + id))) return json(403, { ok: false, error: 'key' });
   const init = { method: request.method };
-  if (request.method === 'PUT') {
+  if (crops) {
+    const text = await request.text();
+    if (text.length > MAX_META) return json(413, { ok: false, error: 'too_large' });
+    const items = cleanMeta(text);
+    if (!items) return json(400, { ok: false, error: 'meta' });
+    init.body = JSON.stringify(items);
+  } else if (request.method === 'PUT') {
     if (Number(request.headers.get('content-length')) > MAX_PHOTO) return json(413, { ok: false, error: 'too_large' });
     const raw = await request.arrayBuffer();
     if (raw.byteLength > MAX_PHOTO) return json(413, { ok: false, error: 'too_large' });
@@ -173,6 +224,6 @@ export async function handlePhotos(request, env, human) {
     if (!init.body) return json(415, { ok: false, error: 'not_jpeg' });
   }
   const r = await box.fetch('https://album/' + slot, init);
-  if (!r.ok) return json(r.status, { ok: false, error: r.status === 409 ? 'taken' : 'limit' });
+  if (!r.ok) return json(r.status, { ok: false, error: { 404: 'not_found', 409: 'taken' }[r.status] || 'limit' });
   return json(200, { ok: true, count: (await r.json()).count });
 }
