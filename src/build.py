@@ -2792,6 +2792,7 @@ def main(out):
     write(out, "/gift/", gift_page())  # friend gift, unlisted
     for rel, page in demo_pages().items():
         write(out, rel, page)  # unlisted demo
+    shutil.copytree(os.path.join(here, "static", "probe"), os.path.join(out, "demo", "probe"))  # what the browser of display glasses can do: a test page for the owner, unlisted
     os.makedirs(os.path.join(out, "pay"))  # card payment with a tip; talks to worker/src/pay.js
     shutil.copy(os.path.join(here, "static", "pay.html"), os.path.join(out, "pay", "index.html"))
     os.makedirs(os.path.join(out, "money"))  # the crew's sealed money page; worker/src/money.js

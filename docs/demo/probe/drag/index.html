@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Протяжка</title>
+<style>
+*{box-sizing:border-box}
+html{background:#000;color:#f4f4f4;font:24px/1.25 system-ui,-apple-system,sans-serif}
+/* The glasses read touch-action once, from the first stylesheet: this is what turns pinch-drag into pointer events. */
+body{margin:0 auto;max-width:600px;height:100vh;height:100dvh;padding:12px 20px;display:flex;flex-direction:column;align-items:center;gap:10px;touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden}
+p{margin:0;width:100%}
+#area{position:relative;flex:1;min-height:0;width:100%;max-width:430px;border:2px solid #f4f4f4;border-radius:16px}
+#dot{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px;border-radius:50%;background:#5cf2a6}
+#log{min-height:60px;color:#5cf2a6}
+</style>
+</head>
+<body>
+<p>Сведи пальцы, тяни и отпусти. Потом жест «назад».</p>
+<div id="area"><div id="dot"></div></div>
+<p id="log">Событий пока нет</p>
+<script>
+(function () {
+  "use strict";
+  var area = document.getElementById("area"), dot = document.getElementById("dot"), log = document.getElementById("log");
+  // The wizard reads this record when the wearer comes back.
+  var seen = { pointer: 0, moves: 0, arrows: false };
+  var last = "нет", key = "нет", x = 0, y = 0, from = null;
+
+  function save() { try { localStorage.setItem("probe-drag", JSON.stringify(seen)); } catch (e) {} }
+  function show() {
+    log.textContent = "Событие: " + last + ", всего " + seen.pointer + ". Клавиша: " + key;
+  }
+  function clamp(v, max) { return Math.max(-max, Math.min(max, v)); }
+
+  function onPointer(e) {
+    seen.pointer++;
+    last = e.type.replace("pointer", "") + " " + Math.round(e.clientX) + "," + Math.round(e.clientY);
+    if (e.type === "pointerdown") {
+      from = { id: e.pointerId, px: e.clientX, py: e.clientY, x: x, y: y };
+      try { area.setPointerCapture(e.pointerId); } catch (err) {}
+    } else if (e.type === "pointermove") {
+      // The dot moves by the distance travelled, so it works wherever the glasses place the pointer.
+      if (from && from.id === e.pointerId) {
+        seen.moves++;
+        x = clamp(from.x + e.clientX - from.px, area.clientWidth / 2 - 22);
+        y = clamp(from.y + e.clientY - from.py, area.clientHeight / 2 - 22);
+        dot.style.transform = "translate(" + x + "px," + y + "px)";
+      }
+    } else {
+      from = null;
+    }
+    if (e.type !== "pointermove" || seen.moves === 1) save();
+    show();
+  }
+  ["pointerdown", "pointermove", "pointerup", "pointercancel"].forEach(function (t) { window.addEventListener(t, onPointer); });
+
+  // Only listens: the browser keeps its own behaviour for every key.
+  window.addEventListener("keydown", function (e) {
+    key = e.key;
+    if (e.key.indexOf("Arrow") === 0) seen.arrows = true;
+    save();
+    show();
+  });
+  window.addEventListener("pagehide", save);
+  save();
+})();
+</script>
+</body>
+</html>

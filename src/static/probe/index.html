@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Проба очков</title>
+<style>
+*{box-sizing:border-box}
+html{background:#000;color:#f4f4f4;font:24px/1.25 system-ui,-apple-system,sans-serif}
+body{margin:0}
+main{margin:0 auto;max-width:600px;min-height:100vh;min-height:100dvh;padding:12px 20px;display:flex;flex-direction:column;gap:12px;position:relative}
+p,h1{margin:0}
+h1{font-size:34px;line-height:1.15;font-weight:600}
+.dim{color:#a8a8a8}
+button,a,textarea{display:block;width:100%;min-height:88px;margin:0;padding:12px 16px;border:2px solid #f4f4f4;border-radius:16px;background:#000;color:#f4f4f4;font:600 30px/1.2 system-ui,-apple-system,sans-serif;text-align:center;text-decoration:none;outline:0}
+a{display:grid;place-items:center}
+textarea{height:96px;font-size:24px;font-weight:400;text-align:left;resize:none}
+textarea::placeholder{color:inherit;opacity:.8}
+button:focus,a:focus,textarea:focus{background:#5cf2a6;border-color:#5cf2a6;color:#000}
+.status{color:#5cf2a6;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:6;overflow:hidden}
+.row{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.heard{font-size:34px;line-height:1.2;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+.deg{font-size:72px;line-height:1;font-weight:600;text-align:center}
+.bar{position:relative;height:36px;border:2px solid #f4f4f4;border-radius:18px}
+.bar::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:#a8a8a8}
+.bar i{position:absolute;left:50%;top:-6px;width:20px;height:44px;margin-left:-10px;border-radius:10px;background:#5cf2a6}
+/* Picture screen: the picture keeps the full width, the answers cover its bottom. */
+.pic{height:100vh;height:100dvh;max-height:760px;overflow:hidden;padding:12px 0}
+.pic>p,.pic>h1{padding:0 20px}
+.pic img{display:block;width:100%;height:auto;flex:none}
+.pic .row{position:absolute;left:0;right:0;bottom:0;padding:12px 20px;background:#000}
+.list{display:grid;gap:4px;overflow-wrap:anywhere}
+.list b{font-weight:600}
+@media(max-width:480px){h1{font-size:28px}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+(function () {
+  "use strict";
+  var KEY = "probe", DRAG = "probe-drag";
+  var app = document.getElementById("app");
+  var leave = null;      // stops the sound or the sensor of the screen being left
+  var state = load(KEY) || { step: 0, yes: {}, fact: {} };
+
+  function load(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+  function fact(id, text) { state.fact[id] = text; save(); }
+  function errName(e) { return (e && e.name) || "ошибка"; }
+
+  function el(tag, text, cls) {
+    var n = document.createElement(tag);
+    if (text) n.textContent = text;
+    if (cls) n.className = cls;
+    return n;
+  }
+  function button(text, run) {
+    var b = el("button", text);
+    b.type = "button";
+    b.addEventListener("click", run);
+    return b;
+  }
+
+  // ---------- 1. Speech ----------
+  function voice(add) {
+    var synth = window.speechSynthesis, status, said = null, timer = 0;
+    var act = add(button("Сказать", say));
+    status = add(el("p", "", "status"));
+
+    function voices() {
+      var v = synth ? synth.getVoices() : [];
+      if (!v.length) return "голосов в списке нет";
+      var ru = v.filter(function (x) { return /^ru/i.test(x.lang); });
+      return "голосов " + v.length + ": " + (ru.length ? ru : v).slice(0, 2).map(function (x) { return x.name + " " + x.lang; }).join(", ");
+    }
+    function lang() {
+      var v = synth.getVoices(), ru = v.filter(function (x) { return /^ru/i.test(x.lang); })[0];
+      return ru ? ru.lang : v[0] ? "голос " + v[0].lang : "нет голосов";
+    }
+    function report(line) {
+      status.textContent = line + "; " + voices();
+      fact("voice", line + ", " + lang());
+    }
+    function say() {
+      if (!synth || !window.SpeechSynthesisUtterance) {
+        status.textContent = "Браузер не умеет говорить: speechSynthesis нет";
+        return fact("voice", "нет speechSynthesis");
+      }
+      clearTimeout(timer);
+      if (synth.speaking || synth.pending) synth.cancel();
+      var u = said = new SpeechSynthesisUtterance("Проверка. Раз, два, три. Это русский голос очков."), log = [];
+      u.lang = "ru-RU";
+      function on(name) {
+        if (u !== said) return;   // an older attempt that this press has cancelled
+        clearTimeout(timer);
+        log.push(name);
+        report(log.join(", "));
+      }
+      u.addEventListener("start", function () { on("start"); });
+      u.addEventListener("end", function () { on("end"); });
+      u.addEventListener("error", function (e) { on("error " + e.error); });
+      report("жду");
+      timer = setTimeout(function () { on("6 с без событий"); }, 6000);
+      synth.speak(u);
+    }
+    status.textContent = synth ? voices() : "speechSynthesis нет";
+    leave = function () { said = null; clearTimeout(timer); if (synth) synth.cancel(); };
+    return act;
+  }
+
+  // ---------- 2. Sound: a file, then the same notes from Web Audio ----------
+  function soundFile(add) {
+    var audio = add(el("audio")), status, log = [], tries = 0;
+    audio.src = "tone.mp3";
+    audio.preload = "auto";
+    var act = add(button("Играть", play));
+    status = add(el("p", "Ещё не играл", "status"));
+
+    function on(line, short) {
+      log.push(line);
+      status.textContent = log.join(", ");
+      if (short) fact("file", short);
+    }
+    function play() {
+      var mine = ++tries, p;
+      log = [];
+      on("play()", "жду");
+      audio.currentTime = 0;
+      p = audio.play();
+      if (p) p.then(function () { if (mine === tries) on("разрешено", "играет"); },
+                    function (e) { if (mine === tries) on("отказ " + errName(e), errName(e)); });
+    }
+    audio.addEventListener("playing", function () { on("playing"); });
+    audio.addEventListener("ended", function () { on("ended", "доиграл"); });
+    audio.addEventListener("error", function () { on("ошибка файла " + (audio.error ? audio.error.code : "?"), "ошибка файла"); });
+    leave = function () { tries++; audio.pause(); };
+    return act;
+  }
+
+  function soundSynth(add) {
+    var ctx = null, status, log = [];
+    var act = add(button("Играть иначе", play));
+    status = add(el("p", "Ещё не играл", "status"));
+
+    function on(line, short) {
+      log.push(line);
+      status.textContent = log.join(", ");
+      if (short) fact("synth", short);
+    }
+    function stop() { if (ctx) { ctx.close().catch(function () {}); ctx = null; } }
+    function play() {
+      stop();
+      log = [];
+      var c;
+      try { c = ctx = new AudioContext(); } catch (e) { return on("AudioContext: " + errName(e), errName(e)); }
+      on("AudioContext " + c.state, "жду");
+      c.resume().then(function () {
+        if (c !== ctx) return;
+        on("resume разрешён, " + c.state, c.state);
+        [523, 659, 784].forEach(function (f, i) {
+          var t = c.currentTime + 0.05 + i * 0.6, o = c.createOscillator(), g = c.createGain();
+          o.frequency.value = f;
+          g.gain.setValueAtTime(0, t);
+          g.gain.linearRampToValueAtTime(0.4, t + 0.02);
+          g.gain.setValueAtTime(0.4, t + 0.5);
+          g.gain.linearRampToValueAtTime(0, t + 0.6);
+          o.connect(g).connect(c.destination);
+          o.start(t);
+          o.stop(t + 0.6);
+          if (i === 2) o.onended = function () { if (c === ctx) on("ended", "доиграл"); };
+        });
+      }).catch(function (e) { if (c === ctx) on("отказ " + errName(e), errName(e)); });
+    }
+    leave = stop;
+    return act;
+  }
+
+  // ---------- 3. Dictation ----------
+  function dictation(add) {
+    var box = add(el("textarea")), status = add(el("p", "Текста пока нет", "status")), heard = add(el("p", "", "heard"));
+    var n = { input: 0, change: 0 };
+    box.placeholder = "Сведи пальцы здесь и скажи: привет, это проверка";
+    box.lang = "ru";
+    function got(e) {
+      n[e.type]++;
+      heard.textContent = box.value;
+      status.textContent = "input: " + n.input + ", change: " + n.change + ", букв: " + box.value.length;
+      fact("text", box.value ? "«" + box.value.trim().slice(0, 28) + "»" : "пусто");
+    }
+    box.addEventListener("input", got);
+    box.addEventListener("change", got);
+    return box;
+  }
+
+  // ---------- 4. Picture ----------
+  function picture(add) {
+    var img = el("img");
+    app.className = "pic";
+    img.alt = "Снимок главной страницы сайта";
+    img.addEventListener("load", function () {
+      fact("shot", img.naturalWidth + " точек в " + Math.round(img.clientWidth) + ", плотность " + window.devicePixelRatio);
+    });
+    img.addEventListener("error", function () { fact("shot", "картинка не загрузилась"); });
+    add(img);
+    img.src = "shot.png";
+    return null;
+  }
+
+  // ---------- 5. Wrist ----------
+  function wrist(add) {
+    var act = add(button("Включить", start)), deg = add(el("p", "0°", "deg")), bar = add(el("div", "", "bar"));
+    var mark = bar.appendChild(el("i")), status = add(el("p", "Датчик выключен", "status"));
+    var run = 0, sensor = null, tick = 0;
+
+    function marked() { return !!(window.RelativeOrientationSensor && window.RelativeOrientationSensor.__imuQuatWrapped); }
+    function stop() {
+      run++;
+      clearInterval(tick);
+      if (sensor) { try { sensor.stop(); } catch (e) {} sensor = null; }
+    }
+    function sleep(ms) { return new Promise(function (ok) { setTimeout(ok, ms); }); }
+
+    async function start() {
+      stop();
+      var mine = run, perm = "не спрашивали", wrapped, ref = null, n = 0, lastN = 0, lo = 0, hi = 0;
+      function say(line, short) { if (mine === run) { status.textContent = line; fact("wrist", short); } }
+
+      var D = window.DeviceOrientationEvent;
+      if (D && D.requestPermission) {
+        try { perm = await D.requestPermission(); } catch (e) { perm = errName(e); }
+      }
+      if (mine !== run) return;
+      say("Доступ: " + perm + ". Ищу датчик запястья", "ответил до поиска датчика");
+      for (var i = 0; i < 25 && !marked(); i++) { await sleep(200); if (mine !== run) return; }
+      wrapped = marked();
+      if (!window.RelativeOrientationSensor) return say("Доступ: " + perm + ". Датчика в браузере нет", "нет датчика");
+
+      var head = "Доступ: " + perm + ". Метка запястья: " + (wrapped ? "есть" : "НЕТ, это может быть другой датчик") + ". ";
+      function failed(e) {
+        clearInterval(tick);
+        say(head + errName(e), errName(e) + (wrapped ? "" : ", метки нет"));
+      }
+      try {
+        sensor = new RelativeOrientationSensor({ sensorId: "emg-wrist" });
+        sensor.addEventListener("error", function (e) { failed(e.error); });
+        sensor.addEventListener("reading", function () {
+          if (mine !== run || !this.quaternion) return;
+          if (++n <= 10) return;                      // the first readings are still settling
+          var q = this.quaternion;
+          if (!wrapped) q = [q[3], q[0], q[1], q[2]]; // the plain web sensor puts w last
+          if (!ref) ref = Array.from(q);
+          // The part of conj(ref) * q that turns about the forearm axis [0,1,0].
+          var w = ref[0] * q[0] + ref[1] * q[1] + ref[2] * q[2] + ref[3] * q[3];
+          var y = ref[0] * q[2] - ref[2] * q[0] + ref[1] * q[3] - ref[3] * q[1];
+          var a = 2 * Math.atan2(y, w) * 180 / Math.PI;
+          if (a > 180) a -= 360; else if (a < -180) a += 360;
+          lo = Math.min(lo, a);
+          hi = Math.max(hi, a);
+          deg.textContent = Math.round(a) + "°";
+          mark.style.left = 50 + Math.max(-90, Math.min(90, a)) / 90 * 48 + "%";
+        });
+        sensor.start();
+      } catch (e) { return failed(e); }
+      say(head + "Жду показания", "нет показаний" + (wrapped ? "" : ", метки нет"));
+      tick = setInterval(function () {
+        var rate = n - lastN;
+        lastN = n;
+        say(head + "Показаний в секунду: " + rate,
+            n ? (rate + "/с, ход " + Math.round(hi - lo) + "°" + (wrapped ? "" : ", метки нет")) : "нет показаний" + (wrapped ? "" : ", метки нет"));
+      }, 1000);
+    }
+    leave = stop;
+    return act;
+  }
+
+  // ---------- 6. Pinch-drag, on a page of its own ----------
+  function drag(add, title) {
+    var link = add(el("a", "Открыть пробу")), status = add(el("p", "", "status")), d = load(DRAG);
+    link.href = "drag/";
+    if (d) {
+      title.textContent = "Точка ехала за пальцем?";
+      status.textContent = "Указатель: " + (d.pointer ? "да, событий " + d.pointer + ", движений " + d.moves : "нет") + ". Стрелки: " + (d.arrows ? "да" : "нет");
+      fact("drag", (d.pointer ? "движений " + d.moves : "нет указателя") + ", стрелки " + (d.arrows ? "да" : "нет"));
+    } else {
+      status.textContent = "Пробу ещё не открывал";
+    }
+    return link;
+  }
+
+  var STEPS = [
+    { id: "voice", no: 1, title: "Нажми «Сказать». Слышал понятную русскую речь?", draw: voice },
+    { id: "file", no: 2, part: ", звук 1 из 2", title: "Нажми «Играть». Слышал три ноты?", draw: soundFile },
+    { id: "synth", no: 2, part: ", звук 2 из 2", title: "Теперь «Играть иначе». Слышал три ноты?", draw: soundSynth },
+    { id: "text", no: 3, title: "Продиктуй фразу. Текст русский и верный?", draw: dictation },
+    { id: "shot", no: 4, title: "Мелкий текст читается?", draw: picture },
+    { id: "wrist", no: 5, title: "Включи и крути кисть. Полоса идёт за поворотом?", draw: wrist },
+    { id: "drag", no: 6, title: "Открой пробу, потом вернись жестом «назад»", draw: drag }
+  ];
+
+  function answer(id, yes) {
+    if (leave) leave();
+    leave = null;
+    state.yes[id] = yes;
+    state.step++;
+    save();
+    render();
+  }
+
+  function sign(id) { return state.yes[id] ? "✓" : "✗"; }
+
+  function result() {
+    var list = el("div", "", "list"), shown = Date.now();
+    function line(name, mark, text) {
+      var p = el("p");
+      p.append(el("b", name + " " + mark), " " + text);
+      list.append(p);
+    }
+    function f(id) { return state.fact[id] || "не запускал"; }
+    line("Голос", sign("voice"), f("voice"));
+    line("Звук", state.yes.file || state.yes.synth ? "✓" : "✗",
+         "файл " + sign("file") + " " + f("file") + ", синтез " + sign("synth") + " " + f("synth"));
+    line("Диктовка", sign("text"), f("text"));
+    line("Картинка", sign("shot"), f("shot"));
+    line("Запястье", sign("wrist"), f("wrist"));
+    line("Протяжка", sign("drag"), f("drag"));
+    app.append(el("h1", "Итог"), el("p", "Скажи Клоду, что здесь написано, или сними экран."), list,
+               el("p", navigator.userAgent.slice(0, 80) + " " + innerWidth + "×" + innerHeight, "dim"));
+    var again = button("Пройти заново", function () {
+      if (Date.now() - shown < 1500) return;   // a second pinch right after the last answer must not erase everything
+      try { localStorage.removeItem(DRAG); } catch (e) {}
+      state = { step: 0, yes: {}, fact: {} };
+      save();
+      render();
+    });
+    again.style.marginTop = "auto";
+    app.append(again);
+    again.focus();
+  }
+
+  function render() {
+    var s = STEPS[state.step];
+    app.textContent = "";
+    app.className = "";
+    if (!s) return result();
+    var title = el("h1", s.title);
+    app.append(el("p", "Проба " + s.no + " из 6" + (s.part || ""), "dim"), title);
+    var act = s.draw(function (n) { app.append(n); return n; }, title);
+    var row = el("div", "", "row"), yes = button("Да", function () { answer(s.id, true); });
+    row.append(yes, button("Нет", function () { answer(s.id, false); }));
+    app.append(row);
+    (act || yes).focus();
+  }
+
+  // A held pinch repeats Enter: one pinch must answer one screen.
+  document.addEventListener("keydown", function (e) { if (e.key === "Enter" && e.repeat) e.preventDefault(); });
+  // Back from the drag page may restore this page as it was: read the record again.
+  window.addEventListener("pageshow", function (e) { if (e.persisted) render(); });
+  window.addEventListener("pagehide", function () { if (leave) leave(); });
+  render();
+})();
+</script>
+</body>
+</html>
