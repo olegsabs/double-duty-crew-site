@@ -78,7 +78,7 @@ class Beauty(B.Base):
     SUNLIGHT, WINLIGHT = 13.0, 46.0
     END = 389
     SUNSET = (308, 350)
-    KEYS = (planb._move(0, K0, 26, K1, 0) + planb._move(52, K1, 108, K2, 2) + planb._move(130, K2, 178, K3, 1) + planb._move(228, K3, 292, K8, 2) + [dict(K9, f=364), dict(K9, w=4.27, f=END)])
+    KEYS = (planb._move(0, K0, 26, K1, 0) + planb._move(52, K1, 108, K2, 2) + B.swing(planb._move(130, K2, 178, K3, 2), (-330, BX + 90)) + B.swing(planb._move(228, K3, 292, K8, 2), (BX + 130, 60)) + [dict(K9, f=364), dict(K9, w=4.27, f=END)])
     TALL = ([0, 52, 108, 130, 178, 228, 292, END], [0.50, 0.50, 0.62, 0.62, 0.50, 0.50, 0.86, 0.86])
 
     # -------------------------------------------------- things
@@ -86,7 +86,7 @@ class Beauty(B.Base):
         H, O = self.H, self.H.ob
         LV.woven("rugoat", (0.34, 0.285, 0.215), (0.50, 0.43, 0.335), 150.0, 0.0060, 0.2)
         LV.woven("rose", (0.36, 0.165, 0.135), (0.50, 0.265, 0.215), 900.0)
-        LV.woven("sage", (0.135, 0.185, 0.145), (0.225, 0.29, 0.235), 1000.0)
+        LV.woven("sage", (0.105, 0.150, 0.115), (0.255, 0.32, 0.262), 380.0, 0.0032, 0.45)
         LV.speckled("speck")
         opal("opal")
         materials.simple("lacq", (0.62, 0.575, 0.52), 0.30, bump=0.25, bump_scale=60.0, rough_var=0.05)
@@ -100,6 +100,7 @@ class Beauty(B.Base):
         materials.simple("bristle", (0.09, 0.055, 0.035), 0.9, bump=1.0, bump_scale=2500.0)
         self.mirror()
         self.vanity()
+        B.hall_room(H, self)
         H.put("RUG", [(bx((-1350, -850, 0.5), (1350, 850, 13), 6, 3), 0)] + [(C.tube([(s * 1348, y, 6), (s * 1375, y + 3 * math.sin(y), 3), (s * 1396, y + 5 * math.sin(y * 2), 2)], 2.4, 6), 0) for s in (-1, 1) for y in range(-840, 845, 11)], ["rugoat"], at(-250, -1700, 0))
         # pouf
         x, y = 330.0, -830.0

@@ -85,6 +85,32 @@ def table_lamp(H, name, x, y, z, body):
     return H.lamp((x, y, z + 320), 0.0, 28, (1.0, 0.60, 0.30))
 
 
+def hall_room(H, cfg):
+    """What a mirror sees through the back door: a real hall with a wall, a console, a picture and a lit lamp.
+    The glowing panel stays for the light it gives, the mirrors look through it."""
+    y0, (dx0, dx1, _), HT = cfg.YB - 130, cfg.DOOR, cfg.HT
+    xm, yb, a, b = (dx0 + dx1) / 2, cfg.YB - 1750, dx0 - 1100, dx1 + 1100
+    LV.linen_shade("lshade")
+    H.hall.visible_glossy = False
+    H.ob("HALL_W", [(geo.box((a, yb - 100, 0), (b, yb, HT)), 0), (geo.box((a - 100, yb, 0), (a, y0, HT)), 0), (geo.box((b, yb, 0), (b + 100, y0, HT)), 0)], ["plaster"], smooth=0)
+    H.ob("HALL_F", [(geo.box((a, yb, -20), (b, cfg.YB - 800, 0)), 0)], ["planks"])
+    H.ob("HALL_C", [(geo.box((a, yb, HT), (b, cfg.YB - 100, HT + 50)), 0)], ["ceilw"])
+    H.ob("HALL_SK", [(bx((a, yb, 0), (b, yb + 15, 136), 4), 0)], ["trim"])
+    drawers(H, "HALL_CHEST", at(xm, yb + 16, 0) @ rotz(180), 1000, 380, 800, "walnut_x")
+    framed(H, "HALL_ART", at(xm + 90, yb + 1, 1560) @ rotz(180), 520, 680, 0.74, 0.78)
+    lamp = table_lamp(H, "HALL_LAMP", xm - 280, yb + 200, 800, "linenc")
+    lamp.data.energy = 14.0
+    top = studio.area("HallTop", (xm * MM, (yb + 800) * MM, (HT - 60) * MM), (xm * MM, (yb + 500) * MM, 0), 1.2, 16, (1.0, 0.86, 0.68), size_y=0.8, spread=170, collection=cfg.col)
+    top.visible_camera = top.visible_glossy = False
+
+
+def swing(keys, xs):
+    """The same camera move, but its middle keys look at these x (millimetres): the picture is never a bare wall."""
+    for k, x in zip(keys[1:-1], xs):
+        k["at"] = ("WORLD", (x * MM, *k["at"][1][1:]))
+    return keys
+
+
 def drawers(H, name, M, w, d, h, body, foot=140.0, nx=2, ny=2):
     """A chest standing on brass legs: carcass, fronts with a shadow gap, bar pulls."""
     b = [(bx((-w / 2, -d, foot), (w / 2, 0, h), 6, 4), 0)]
@@ -274,7 +300,7 @@ class Base:
         self.win.data.energy = self.WINLIGHT * q["sky"]
         self.back.data.energy = self.BACKLIGHT * (0.03 + 0.97 * q["hall"])
         H.hall["on"] = float(q["hall"])
-        a, b = Vector((0.55, 0.74, 1.0)), Vector((0.10, 0.20, 0.55))
+        a, b = Vector((0.55, 0.74, 1.0)), Vector((0.17, 0.25, 0.46))
         self.bg.inputs[0].default_value = (*a.lerp(b, 1 - (q["sky"] - 0.30) / 0.70), 1)
         self.bg.inputs[1].default_value = 1.4 * q["sky"]
         out += [(H.tree, "location"), (s, "energy"), (s, "color"), (self.win.data, "energy"), (self.back.data, "energy"), (H.hall, '["on"]'), (self.bg.inputs[0], "default_value"), (self.bg.inputs[1], "default_value")]
