@@ -2,8 +2,12 @@
 python3 beauty.py <out> <frames> [w h spp] [gpu] [redo] [jpg] [noblur] [tall]      see roombase.main"""
 import math
 
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import roombase as B
-from roombase import MM, C, LV, T, Matrix, Vector, at, bx, cyl, geo, materials, planb, room, rotz, studio
+from roombase import MM, C, LV, T, Matrix, Vector, at, bx, cyl, geo, materials, opal, planb, room, rotz, studio, text
 import bmesh
 import bpy
 from mathutils import Euler
@@ -42,6 +46,7 @@ VX, VY, VH = 330.0, -20.0, 760.0
 FACE = -80.0                                               # front of the vanity mirror's board
 BX, BZ = VX - 407.0, VH + 30 + 60 + 2 * 128.0              # the bulb that is screwed in
 
+K0 = dict(at=room(-862, -48, 1893), az=-84.0, el=9.0, w=0.40, lens=90, fstop=20)     # what it is: a mirror on its way to a strip of oak on the wall
 K1 = dict(at=room(-860, -30, 1880), az=-89.6, el=4.0, w=0.21, lens=90, fstop=18)
 K2 = dict(at=room(-1130, -40, 1250), az=-28.0, el=4.0, w=3.05, lens=40, fstop=8)
 K3 = dict(at=room(BX, -112, BZ), az=80.0, el=6.0, w=0.16, lens=90, fstop=18)
@@ -65,35 +70,6 @@ def edison(r0, r1, z0, z1, n=64, step=0.3):
     return bm
 
 
-def opal(name):
-    """Opal glass: white in daylight, with a clear skin; the object's "on" lights it from inside."""
-    m, g, b = materials._new(name)
-    on = g.add("ShaderNodeAttribute", {"attribute_type": "OBJECT", "attribute_name": "on"}).outputs["Fac"]
-    g.set(b, "Base Color", (0.80, 0.78, 0.74, 1))
-    g.set(b, "Roughness", 0.45)
-    g.set(b, "Coat Weight", 1.0)
-    g.set(b, "Coat Roughness", 0.04)
-    g.set(b, "Emission Color", (1.0, 0.60, 0.28, 1))
-    g.set(b, "Emission Strength", g.math("MULTIPLY", on, 18.0))
-    materials._made[name] = m
-
-
-def text(s, size):
-    """Printed letters as a flat mesh in x, y (millimetres), middle at 0."""
-    cu = bpy.data.curves.new("t", "FONT")
-    cu.body, cu.size, cu.align_x, cu.align_y = s, size, "CENTER", "CENTER"
-    o = bpy.data.objects.new("t", cu)
-    bpy.context.scene.collection.objects.link(o)
-    bpy.context.view_layer.update()
-    me = o.evaluated_get(bpy.context.evaluated_depsgraph_get()).to_mesh()
-    bm = bmesh.new()
-    bm.from_mesh(me)
-    bpy.data.objects.remove(o)
-    bmesh.ops.triangulate(bm, faces=bm.faces)
-    bmesh.ops.subdivide_edges(bm, edges=[e for e in bm.edges if e.calc_length() > 1.2], cuts=2)
-    return bm
-
-
 class Beauty(B.Base):
     NAME = "beauty"
     XL, XR = -2050.0, 1950.0
@@ -102,7 +78,7 @@ class Beauty(B.Base):
     SUNLIGHT, WINLIGHT = 13.0, 46.0
     END = 389
     SUNSET = (308, 350)
-    KEYS = ([dict(K1, f=0)] + planb._move(52, K1, 108, K2, 2) + planb._move(130, K2, 178, K3, 1) + planb._move(228, K3, 292, K8, 2) + [dict(K9, f=364), dict(K9, w=4.27, f=END)])
+    KEYS = (planb._move(0, K0, 26, K1, 0) + planb._move(52, K1, 108, K2, 2) + planb._move(130, K2, 178, K3, 1) + planb._move(228, K3, 292, K8, 2) + [dict(K9, f=364), dict(K9, w=4.27, f=END)])
     TALL = ([0, 52, 108, 130, 178, 228, 292, END], [0.50, 0.50, 0.62, 0.62, 0.50, 0.50, 0.86, 0.86])
 
     # -------------------------------------------------- things

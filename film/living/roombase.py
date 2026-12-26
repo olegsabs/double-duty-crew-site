@@ -9,6 +9,7 @@ import random
 import sys
 import time
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import living as LV                       # sets the search paths and the shared stuffs
 import bpy
 import bmesh
@@ -28,6 +29,35 @@ MM = 0.001
 room = LV.room
 rotz = lambda d: Matrix.Rotation(math.radians(d), 4, "Z")                    # noqa: E731
 at = lambda *p: Matrix.Translation(Vector(p) * MM)                           # noqa: E731
+
+
+def opal(name):
+    """Opal glass: white in daylight, with a clear skin; the object's "on" lights it from inside."""
+    m, g, b = materials._new(name)
+    on = g.add("ShaderNodeAttribute", {"attribute_type": "OBJECT", "attribute_name": "on"}).outputs["Fac"]
+    g.set(b, "Base Color", (0.80, 0.78, 0.74, 1))
+    g.set(b, "Roughness", 0.45)
+    g.set(b, "Coat Weight", 1.0)
+    g.set(b, "Coat Roughness", 0.04)
+    g.set(b, "Emission Color", (1.0, 0.60, 0.28, 1))
+    g.set(b, "Emission Strength", g.math("MULTIPLY", on, 18.0))
+    materials._made[name] = m
+
+
+def text(s, size):
+    """Printed letters as a flat mesh in x, y (millimetres), middle at 0."""
+    cu = bpy.data.curves.new("t", "FONT")
+    cu.body, cu.size, cu.align_x, cu.align_y = s, size, "CENTER", "CENTER"
+    o = bpy.data.objects.new("t", cu)
+    bpy.context.scene.collection.objects.link(o)
+    bpy.context.view_layer.update()
+    me = o.evaluated_get(bpy.context.evaluated_depsgraph_get()).to_mesh()
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    bpy.data.objects.remove(o)
+    bmesh.ops.triangulate(bm, faces=bm.faces)
+    bmesh.ops.subdivide_edges(bm, edges=[e for e in bm.edges if e.calc_length() > 1.2], cuts=2)
+    return bm
 
 
 class Shell(house.House):
