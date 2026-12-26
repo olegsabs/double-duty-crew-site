@@ -369,6 +369,11 @@
     all('[data-next]').forEach(function (b) { b.addEventListener('click', function () { next(); }); });
     back.addEventListener('click', function () { go(near(now - 1, -1)); });
     skip.addEventListener('click', function () { tell('lp_skip'); go(cityAt); });
+    // The photos have arrived: they say what the job is, so only the city, the day and the number are left.
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest('[data-photos] a[href="#quote"]')) return;
+      e.preventDefault(); tell('lp_photos'); go(cityAt);
+    });
     q('[data-goto]').addEventListener('click', function () { go(0); });
     all('[data-set]').forEach(function (b) {
       b.addEventListener('click', function () {
