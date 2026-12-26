@@ -325,7 +325,7 @@ input:is([type=checkbox],[type=radio]){accent-color:var(--teal);flex:none;width:
 .v2-styles button{position:relative;flex:1 1 auto;min-height:44px;padding:5px 12px;border:1px solid #938f85;border-radius:100px;font-size:14px;font-weight:550;line-height:1.15;transition:background .22s,color .22s}
 .v2-styles button:nth-child(odd){white-space:nowrap}
 .v2-styles [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
-.v2-styles b{position:absolute;top:-7px;right:4px;min-width:20px;height:20px;padding:0 5px;border-radius:100px;background:var(--teal);color:#fff;font-size:12px;font-weight:600;line-height:20px}
+.v2-styles b{position:absolute;top:-11px;right:-3px;min-width:20px;height:20px;padding:0 5px;border-radius:100px;background:var(--teal);color:#fff;font-size:12px;font-weight:600;line-height:20px}
 .v2-room-note{margin-top:9px;font-size:13px;line-height:1.4;color:var(--muted)}
 .v2-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
 .v2-chips p{flex-basis:100%;font-size:14px;font-weight:600}
