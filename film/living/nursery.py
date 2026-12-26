@@ -154,14 +154,22 @@ def along_x(bm, x, y, z):
     return T._moved(bm, (x, y, z))
 
 
+def over(keys, up):
+    """The same move, its middle keys lifted: the lens goes over the crib, not along its rail."""
+    for k in keys[1:-1]:
+        x, y, z = k["at"][1]
+        k["at"] = room(x, y, z + up)
+    return keys
+
+
 class Nursery(B.Base):
     NAME = "nursery"
     XL, XR = -2100.0, 2050.0
     WALL = (0.63, 0.55, 0.40)
     END = 435
     SUNSET = (350, 392)
-    KEYS = ([dict(K1a, f=0)] + planb._move(30, K1a, 60, K1b, 0) + planb._move(122, K1b, 190, K2, 2) + planb._move(298, K2, 354, K8, 2) + [dict(K9, f=414), dict(K9, w=4.42, f=END)])
-    TALL = ([0, 30, 60, 122, 190, 298, 354, END], [0.55, 0.55, 0.50, 0.50, 0.62, 0.62, 0.90, 0.90])
+    KEYS = ([dict(K1a, f=0)] + planb._move(30, K1a, 60, K1b, 0) + over(planb._move(122, K1b, 190, K2, 2), 170) + planb._move(298, K2, 354, K8, 2) + [dict(K9, f=414), dict(K9, w=4.42, f=END)])
+    TALL = ([0, 30, 60, 122, 190, 298, 354, END], [0.86, 0.80, 0.56, 0.50, 0.62, 0.62, 0.90, 0.90])
     BENDS = ("STRAP0", "STRAP1")
 
     def build(self):
