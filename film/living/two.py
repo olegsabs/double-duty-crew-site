@@ -72,6 +72,28 @@ def pocket(x, y, z):
     return geo.temp_object(geo.box((x - 5, y - 5, z - 68), (x + 5, y + 20, z + 43)), "pocket")
 
 
+def quilted(name, cell=0.150):
+    """A mattress cover: knitted cloth stitched in diamonds, puffed between the seams (on the top only)."""
+    m, g, b = materials._new(name)
+    p = g.add("ShaderNodeTexCoord").outputs["Object"]
+    x, y, z = g.sep(p)
+    _nx, _ny, nz = g.sep(g.add("ShaderNodeNewGeometry").outputs["True Normal"])
+    top = g.maprange(nz, 0.90, 0.99, smooth=True)
+    arc = lambda v: g.math("ABSOLUTE", g.math("SINE", g.math("MULTIPLY", v, math.pi / cell)))            # noqa: E731
+    puff = g.math("POWER", g.math("MULTIPLY", arc(g.math("ADD", x, g.math("MULTIPLY", y, 0.72))), arc(g.math("SUBTRACT", x, g.math("MULTIPLY", y, 0.72)))), 0.42)
+    pucker = g.math("MULTIPLY", g.noise(p, 55.0, 3.0, 0.55), g.math("SUBTRACT", 1.0, g.math("MULTIPLY", puff, 0.7)))
+    h = g.math("MULTIPLY", g.math("ADD", puff, g.math("MULTIPLY", pucker, 0.32)), top)
+    knit = g.math("MULTIPLY", g.math("SINE", g.math("MULTIPLY", g.math("ADD", x, z), 1500.0)), g.math("SINE", g.math("MULTIPLY", g.math("ADD", y, z), 1500.0)))
+    n1 = g.add("ShaderNodeBump", Strength=1.0, Distance=0.016, Height=h).outputs[0]
+    n2 = g.add("ShaderNodeBump", Strength=0.6, Distance=0.0009, Height=knit, Normal=n1).outputs[0]
+    seam = g.math("MULTIPLY", g.math("SUBTRACT", 1.0, g.maprange(puff, 0.10, 0.42, smooth=True)), top)
+    g.set(b, "Base Color", g.mix(seam, (0.66, 0.635, 0.59, 1), (0.46, 0.435, 0.39, 1)))
+    g.set(b, "Roughness", 1.0)
+    g.set(b, "Sheen Weight", 0.25)
+    g.set(b, "Normal", n2)
+    materials._made[name] = m
+
+
 class Two(B.Base):
     NAME = "two"
     XL, XR = -2000.0, 2150.0
@@ -88,7 +110,7 @@ class Two(B.Base):
         LV.woven("tealw", (0.020, 0.070, 0.066), (0.045, 0.125, 0.118), 500.0, 0.0020)
         LV.woven("cot", (0.68, 0.655, 0.61), (0.78, 0.755, 0.71), 2600.0, 0.0004, 0.15)
         LV.woven("coralw", (0.38, 0.115, 0.06), (0.54, 0.20, 0.115), 800.0)
-        LV.woven("tick", (0.60, 0.58, 0.54), (0.72, 0.70, 0.66), 700.0, 0.0012, 0.2)
+        quilted("tick")
         LV.woven("tickg", (0.20, 0.20, 0.195), (0.30, 0.30, 0.29), 900.0, 0.0012, 0.2)
         LV.linen_shade("lshade")
         LV.speckled("speck")
@@ -202,7 +224,7 @@ class Two(B.Base):
             return p
         band = geo.extrude_z(outline(-2.0), zb + 12, zb + 218)
         pipe = [C.tube([(*q, z) for q in (lambda o: o + o[:1])(outline(1.0))], 6, 10) for z in (zb + 14, zb + 216)]
-        self.matt = self.group("MATT_G", [O("MATT_T", [(bx((x0 + 2, y0 + 2, zb), (x1 - 2, y1 - 2, zb + 232), 48, 10), 0)] + [(p, 0) for p in pipe], ["tick"], smooth=80), O("MATT_B", [(band, 0)], ["tickg"], smooth=60)])
+        self.matt = self.group("MATT_G", [O("MATT_T", [(bx((x0 + 7, y0 + 7, zb), (x1 - 7, y1 - 7, zb + 232), 48, 10), 0)] + [(p, 0) for p in pipe], ["tick"], smooth=80), O("MATT_B", [(band, 0)], ["tickg"], smooth=60)])
         self.mtop = zb + 232
 
     def linen(self):

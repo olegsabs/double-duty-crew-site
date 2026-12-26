@@ -101,6 +101,13 @@ def picture(name, file, w, h):
     materials._made[name] = m
 
 
+def above_cap(keys):
+    """On its way to the plug the lens comes in high and looks at the rail early: the cap stays below, not in its face."""
+    keys[-3].update(f=110, at=room(1420, -1120, 860), w=1.55)
+    keys[-2].update(f=130, at=room(FACE - 60, PLUGY + 40, RZ + 70), el=19.0, w=0.62)
+    return keys
+
+
 class Teen(B.Base):
     NAME = "teen"
     XL, XR = -2150.0, XR
@@ -108,8 +115,8 @@ class Teen(B.Base):
     SUN = Vector((0.985, 0.075, -0.115)).normalized()
     END = 419
     SUNSET = (334, 374)
-    KEYS = ([dict(K1, f=0)] + planb._move(29, K1, 78, K2, 1) + planb._move(96, K2, 148, K3, 1) + planb._move(172, K3, 212, K4, 1) + planb._move(272, K4, 332, K8, 2) + [dict(K9, f=396), dict(K9, w=4.57, f=END)])
-    TALL = ([0, 29, 78, 96, 148, 172, 212, 272, 332, END], [0.60, 0.60, 0.66, 0.66, 0.55, 0.55, 0.64, 0.64, 0.90, 0.90])
+    KEYS = ([dict(K1, f=0)] + planb._move(29, K1, 78, K2, 1) + above_cap(planb._move(90, K2, 148, K3, 2)) + planb._move(172, K3, 212, K4, 1) + planb._move(272, K4, 332, K8, 2) + [dict(K9, f=396), dict(K9, w=4.57, f=END)])
+    TALL = ([0, 29, 78, 90, 148, 172, 212, 272, 332, END], [0.60, 0.60, 0.66, 0.66, 0.55, 0.55, 0.64, 0.64, 0.90, 0.90])
 
     def build(self):
         H = self.H
