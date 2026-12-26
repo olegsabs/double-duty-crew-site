@@ -216,6 +216,7 @@ class Base:
     SUN = Vector((0.90, 0.40, -0.17)).normalized()
     WALL = (0.52, 0.475, 0.41)
     END, KEYS, TALL = 0, [], ([0, 1], [0.5, 0.5])
+    TALL_SIDE = ([0, 1], [0.0, 0.0])       # upright: the picture slid sideways, in shares of its width (+ shows more on the right)
     SUNSET = (0, 40)                       # first and last frame of the sun's going
 
     def __init__(self, gpu=False, blur=True, tall=False):
@@ -226,7 +227,7 @@ class Base:
         sc["mood"] = "stage"
         sc.render.fps = 24
         self.path = takes.Path(dict(glide=True, keys=self.KEYS), {})
-        self.share = takes.pchip(*self.TALL)
+        self.share, self.side = takes.pchip(*self.TALL), takes.pchip(*self.TALL_SIDE)
         self.H = Shell(sc, self)
         self.col = self.H.col
         self.build()
@@ -313,7 +314,8 @@ class Base:
         cd = self.cam.data
         k = self.share(f) if self.tall else 1.0
         cd.lens, cd.dof.focus_distance, cd.dof.aperture_fstop = c["lens"] / k, c["focus"], c["fstop"] / k
-        out += [(self.cam, "location"), (self.cam, "rotation_euler"), (cd, "lens"), (cd.dof, "focus_distance"), (cd.dof, "aperture_fstop")]
+        cd.shift_x = float(self.side(f)) if self.tall else 0.0
+        out += [(cd, "shift_x"), (self.cam, "location"), (self.cam, "rotation_euler"), (cd, "lens"), (cd.dof, "focus_distance"), (cd.dof, "aperture_fstop")]
         return out
 
     def bake(self):
