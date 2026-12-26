@@ -142,9 +142,13 @@ test('a wall album has 16 places and a crop for each photo, a job album does not
   const html = await (await go('GET', '/api/photos/' + wall.id)).text();
   assert.match(html, /Frame 4, size M\. Crop center 40% from the left, 55% from the top, zoom 1\.25/);
   assert.ok(!html.includes('<script>'));
+  for (const [wide, says] of [[true, 'on its side'], [false, 'upright']]) {
+    assert.equal((await meta(wall, { items: [{ ...item, wide }] })).status, 200);
+    assert.match(await (await go('GET', '/api/photos/' + wall.id)).text(), new RegExp('size M, ' + says));
+  }
   assert.equal((await meta(job, { items: [item] })).status, 404);
   assert.equal((await meta(wall, { items: [item] }, 'x')).status, 403);
-  for (const bad of ['no', '{}', { items: [item, item] }, { items: [{ ...item, size: '<b>' }] }, { items: [{ ...item, x: 2 }] }, { items: [null] }]) assert.equal((await meta(wall, bad)).status, 400);
+  for (const bad of ['no', '{}', { items: [item, item] }, { items: [{ ...item, size: '<b>' }] }, { items: [{ ...item, x: 2 }] }, { items: [{ ...item, wide: 'yes' }] }, { items: [null] }]) assert.equal((await meta(wall, bad)).status, 400);
   assert.equal((await meta(wall, ' '.repeat(5000))).status, 413);
   assert.equal((await go('GET', `/api/photos/${wall.id}/meta`)).status, 404);
 });
