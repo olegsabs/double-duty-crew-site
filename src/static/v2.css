@@ -326,7 +326,25 @@ input:is([type=checkbox],[type=radio]){accent-color:var(--teal);flex:none;width:
 .v2-styles button:nth-child(odd){white-space:nowrap}
 .v2-styles [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
 .v2-styles b{position:absolute;top:-11px;right:-3px;min-width:20px;height:20px;padding:0 5px;border-radius:100px;background:var(--teal);color:#fff;font-size:12px;font-weight:600;line-height:20px}
-.v2-room-note{margin-top:9px;font-size:13px;line-height:1.4;color:var(--muted)}
+.v2-under{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 16px;margin-top:6px}
+.v2-room-note{font-size:13px;line-height:1.4;color:var(--muted)}
+.v2-watch{display:inline-flex;align-items:center;gap:7px;min-height:44px;font-size:15px;font-weight:600;color:var(--teal)}
+.v2-watch .v2-ic{fill:currentColor}
+.v2-reel{margin:auto;--shape:16/9;width:min(1120px,calc(100vw - 24px),calc((100dvh - 176px)*var(--shape)));max-width:none;max-height:none;padding:0;border:0;border-radius:18px;overflow:hidden;background:var(--ink);color:#fff}
+.v2-reel::backdrop{background:rgb(10 16 15/.78)}
+.v2-reel video{display:block;width:100%;height:auto;aspect-ratio:var(--shape);background:var(--ink)}
+.v2-reel-top,.v2-reel-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:6px 8px 6px 18px}
+.v2-reel-top p{font-size:17px;font-weight:600}
+.v2-reel-top button{display:grid;place-items:center;width:48px;height:48px;flex:none;border-radius:50%}
+.v2-reel-foot{flex-wrap:wrap;padding:12px 18px 14px}
+.v2-reel-foot p{flex:1 1 200px;font-size:13px;line-height:1.4;color:#c9cfcc}
+.v2-reel-foot .v2-btn{min-height:48px;background:#fff;color:var(--ink)}
+.v2-reel button:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+.v2-reel .v2-btn:focus-visible{outline-offset:3px}
+html:has(.v2-reel[open]){overflow:hidden}
+@media(max-height:480px){.v2-reel{width:min(calc(100vw - 24px),calc((100dvh - 124px)*var(--shape)));min-width:min(420px,calc(100vw - 24px))}.v2-reel-top{padding-block:0}.v2-reel-foot{padding-block:6px}}
+.v2-reel.tall{--shape:4/5}
+.v2-watch[hidden]{display:none}
 .v2-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
 .v2-chips p{flex-basis:100%;font-size:14px;font-weight:600}
 .v2-chips button{display:flex;align-items:center;gap:7px;padding:7px 15px 7px 11px;border:1px solid #938f85;border-radius:100px;font-size:14px;font-weight:550;line-height:1.2;text-align:left;transition:background .22s,color .22s}
