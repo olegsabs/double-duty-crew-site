@@ -412,7 +412,7 @@
     mine.slice(0, +val('set')).forEach(function (p, i) {
       if (!p || !p.up) return;
       var v = crop(p, ks[i]);
-      items.push({ slot: p.slot, frame: i + 1, size: ks[i].toUpperCase(), x: +v.cx.toFixed(4), y: +v.cy.toFixed(4), zoom: +(p.manual ? p.z : 1).toFixed(3) });
+      items.push({ slot: p.slot, frame: i + 1, size: ks[i].toUpperCase(), x: +v.cx.toFixed(4), y: +v.cy.toFixed(4), zoom: +(p.manual ? p.z : 1).toFixed(3), wide: ks[i] !== ks[i].toUpperCase() });
     });
     return JSON.stringify({ items: items });
   }
