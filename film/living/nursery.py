@@ -46,7 +46,7 @@ R = dict(
 FREE = 215.0                                # strap between its brackets before it is pulled
 ANCH_W = (-7.0, 930.0)                      # y, z where it leaves the wall bracket
 ANCH_D = (-23.0, 829.0)                     # and where it enters the buckle, dresser home
-TAIL0 = 46.0                                # what hangs out of the buckle at first
+TAIL0 = 24.0                                # what hangs out of the buckle at first
 STRAPS = (1180.0, 1420.0)
 
 
@@ -154,13 +154,20 @@ def along_x(bm, x, y, z):
     return T._moved(bm, (x, y, z))
 
 
+def across(keys):
+    """From the bolt to the dresser: the lens draws back, sees the crib and the shelf, and comes in again. Close all the way it would be a blur of bars."""
+    keys[1].update(f=142, at=room(-1180, -420, 860), w=1.25, az=14.0, el=13.0, lens=62)
+    keys[2].update(f=166, at=room(330, -180, 860), w=1.55, az=36.0, el=17.0, lens=54)
+    return keys
+
+
 class Nursery(B.Base):
     NAME = "nursery"
     XL, XR = -2100.0, 2050.0
     WALL = (0.63, 0.55, 0.40)
     END = 435
     SUNSET = (350, 392)
-    KEYS = ([dict(K1a, f=0)] + planb._move(30, K1a, 60, K1b, 0) + over(planb._move(122, K1b, 190, K2, 2), 170) + planb._move(298, K2, 354, K8, 2) + [dict(K9, f=414), dict(K9, w=4.52, f=END)])
+    KEYS = ([dict(K1a, f=0)] + planb._move(30, K1a, 60, K1b, 0) + across(planb._move(122, K1b, 190, K2, 2)) + planb._move(298, K2, 354, K8, 2) + [dict(K9, f=414), dict(K9, w=4.52, f=END)])
     TALL = ([0, 30, 60, 122, 190, 298, 354, END], [0.86, 0.80, 0.56, 0.50, 0.62, 0.62, 0.90, 0.90])
     TALL_SIDE = ([0, 300, 360, END], [0.0, 0.0, 0.045, 0.045])
     BENDS = ("STRAP0", "STRAP1")
@@ -187,7 +194,9 @@ class Nursery(B.Base):
             house.PAL["cv_" + k] = (c, 0.72)
         for a, p in (("x", "xyz"), ("y", "yxz"), ("z", "zxy")):
             materials.wood("oak_" + a, p, a, {**materials.BIRCH, "seed": 5.0})
+        before = set(bpy.data.objects)
         self.crib()
+        self.cribs = [o for o in bpy.data.objects if o not in before and o.type == "MESH"]
         self.dresser()
         self.others()
 
@@ -431,12 +440,27 @@ class Nursery(B.Base):
         mat = [(geo.box(a, b), 1) for a, b in (((-aw / 2 + 4, -18, ih), (aw / 2 - 4, -14, ah / 2 - 4)), ((-aw / 2 + 4, -18, -ah / 2 + 4), (aw / 2 - 4, -14, -ih)), ((-aw / 2 + 4, -18, -ih), (-iw, -14, ih)), ((iw, -18, -ih), (aw / 2 - 4, -14, ih)))]
         H.put("ART", fr + mat + [(geo.box((-iw - 3, -14, -ih - 3), (iw + 3, -11, ih + 3)), 2)], ["oak_x", "paper", "art"], at(1230, -2, 1590))["seed"] = 11.6
         # toys on the floor
-        k, bx0, by0, bz0 = 1.15, 330.0, -1500.0, 21.0
+        k, bx0, by0, bz0 = 1.15, 330.0, -1230.0, 21.0
 
         def ball(name, p, r, m, sc=(1, 1, 1)):
             q = bmesh.new()
             bmesh.ops.create_icosphere(q, subdivisions=5, radius=r * k)
             geo.transform(q, Matrix.Diagonal((*sc, 1)))
+            if m in ("fur", "furl"):                                                              # short pile: thousands of thin tapered hairs, combed a little down
+                rnd = random.Random(name)
+                area = sum(fc.calc_area() for fc in q.faces)
+                per = min(5200, int(area / 9.0)) / area
+                q.faces.ensure_lookup_table()
+                for fc in list(q.faces):
+                    want = fc.calc_area() * per
+                    for _ in range(int(want) + (rnd.random() < want % 1)):
+                        u, v = sorted((rnd.random(), rnd.random()))
+                        a, b, c = (w.co for w in fc.verts)
+                        root = a * u + b * (v - u) + c * (1 - v)
+                        d = (fc.normal + Vector((rnd.gauss(0, 0.28), rnd.gauss(0, 0.28), rnd.gauss(-0.35, 0.28)))).normalized()
+                        side = d.cross(Vector((rnd.random() - 0.5, rnd.random() - 0.5, rnd.random() - 0.5))).normalized() * 0.55
+                        tip = root + d * rnd.uniform(5.0, 9.0) * (1.0 if m == "fur" else 0.7)
+                        q.faces.new((q.verts.new(root - side), q.verts.new(root + side), q.verts.new(tip)))
             O(name, [(q, 0)], [m], (bx0 + p[0] * k, by0 + p[1] * k, bz0 + p[2] * k), 80)
         ball("BEAR0", (0, 0, 102), 95, "fur", (1, 0.85, 1.08))
         ball("BEAR1", (0, -12, 252), 76, "fur", (1.04, 0.95, 0.96))
@@ -451,8 +475,8 @@ class Nursery(B.Base):
         ball("BEARM", (0, -72, 236), 30, "furl", (1.1, 0.9, 0.85))
         ball("BEARN", (0, -99, 246), 9, "bead", (1.3, 0.8, 0.9))
         for i, (r, m) in enumerate(((95, "teal"), (82, "must"), (69, "coral"), (56, "oat"))):
-            O(f"RING{i}", [(geo.lathe([(16, 2), (r - 18, 0), (r - 7, 4), (r, 14), (r, 31), (r - 7, 41), (r - 18, 45), (16, 43)], 96, closed=True), 0)], ["paint_" + m], (-420, -1900, 21 + i * 45), smooth=60)
-        O("RINGPEG", [(geo.lathe([(0, 0), (14.5, 0), (14.5, 190), (20, 196), (24, 210), (20, 224), (0, 231)], 48), 0)], ["oak_z"], (-420, -1900, 21), smooth=60)
+            O(f"RING{i}", [(geo.lathe([(16, 2), (r - 18, 0), (r - 7, 4), (r, 14), (r, 31), (r - 7, 41), (r - 18, 45), (16, 43)], 96, closed=True), 0)], ["paint_" + m], (-420, -2090, 21 + i * 45), smooth=60)
+        O("RINGPEG", [(geo.lathe([(0, 0), (14.5, 0), (14.5, 190), (20, 196), (24, 210), (20, 224), (0, 231)], 48), 0)], ["oak_z"], (-420, -2090, 21), smooth=60)
         n = 26                                                                                  # a basket of rope laid in rings
         prof = [(188 + 44 * math.sin(math.pi / 2 * min(1.0, j / 14)), 8 + j * 11.4) for j in range(n)]
         O("BASKET", [(geo.lathe([(r + 7.0 * math.cos(math.tau * i / 10), z + 6.6 * math.sin(math.tau * i / 10)) for i in range(10)], 96, closed=True), 0) for r, z in prof] + [(geo.cylinder(190, 2, 12, 96), 0)], ["rope"], (1720, -1500, 0), smooth=80)
@@ -465,6 +489,11 @@ class Nursery(B.Base):
         self.box = studio.area("Metal", (-2.0, -1.5, 1.5), ((X0 - 5) * MM, YF * MM, ZT * MM), 0.4, 1, (1.0, 0.96, 0.90), size_y=0.4, collection=self.col)
         self.box.visible_camera = False
         self.only(self.box, [o for k in self.bolts for o in (self.bolts[k], bpy.data.objects["WASHER_" + k])], "Metal")
+
+        # the evening light of the room reaches the crib too: soft, from the lamps' side, on the crib alone
+        self.eve = studio.area("Eve", (0.15, -1.9, 1.75), (CX * MM, -0.40, 0.55), 0.9, 0, (1.0, 0.74, 0.50), size_y=0.9, collection=self.col)
+        self.eve.visible_camera = self.eve.visible_glossy = False
+        self.only(self.eve, self.cribs, "Eve")
 
     def groups(self):
         return dict(END=(2, 30, [self.endp]), DRESSER=(210, 242, [self.dr]))
@@ -483,7 +512,8 @@ class Nursery(B.Base):
         self.lamp.data.energy = 1e-4 + 14.0 * C.span(f, 394, 400)
         self.night["on"] = 0.30 * float(C.span(f, 403, 409))
         self.box.data.energy = 1.6 * (1 - C.span(f, 124, 150)) + 1e-6
-        return out + [(self.dr, "location"), (self.lamp.data, "energy"), (self.night, '["on"]'), (self.box.data, "energy")]
+        self.eve.data.energy = 1e-6 + 7.0 * C.span(f, 394, 410)
+        return out + [(self.eve.data, "energy"), (self.dr, "location"), (self.lamp.data, "energy"), (self.night, '["on"]'), (self.box.data, "energy")]
 
 
 if __name__ == "__main__":
