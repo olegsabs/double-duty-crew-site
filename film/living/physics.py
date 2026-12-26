@@ -66,21 +66,21 @@ def bolt(t0):
 R = dict(
     LAG4=bolt(1), LAG2=bolt(3),
     # 65 in television, about 23 kg, two pairs of hands: off, across the room, slower and slower, a wait at arm's length of the wall
-    tv_fly=Run((30, 0), (46, 1.0), (62, 1.0), (98, 0), dist=1500.0),
-    tv_in=Run((104, 0), (109, 1.0), (117, 0.8), (124, 0), dist=120.0),
-    tv_hook=Run((129, 0), (133, 1.0), (138, 0.7), (140, 0.35), dist=18.0),         # let down, not dropped: 18 mm in half a second
+    tv_fly=Run((42, 0), (58, 1.0), (74, 1.0), (108, 0), dist=1500.0),
+    tv_in=Run((124, 0), (129, 1.0), (137, 0.8), (144, 0), dist=120.0),
+    tv_hook=Run((147, 0), (151, 1.0), (156, 0.7), (158, 0.35), dist=18.0),         # let down, not dropped: 18 mm in half a second
     # a walnut shelf, about 4 kg with its bores: a snug fit on the rods, so the push is even and it ends on the wall
-    lo_fly=Run((140, 0), (156, 1.0), (172, 1.0), (198, 0), dist=1700.0),
-    lo_in=Run((203, 0), (206, 1.0), (216, 0.9), (220, 0.4), dist=150.0),
-    hi_fly=Run((156, 0), (172, 1.0), (188, 1.0), (214, 0), dist=1700.0),
-    hi_in=Run((219, 0), (222, 1.0), (232, 0.9), (236, 0.4), dist=150.0),
-    vase_fly=Run((216, 0), (226, 1.0), (232, 1.0), (249, 0), dist=900.0),
-    vase_down=Run((249, 0), (252, 1.0), (257, 0.35), (259, 0.12), dist=50.0),
-    books_fly=Run((216, 0), (228, 1.0), (236, 1.0), (253, 0), dist=1150.0),
-    books_down=Run((253, 0), (256, 1.0), (261, 0.35), (263, 0.15), dist=50.0),
+    lo_fly=Run((158, 0), (174, 1.0), (190, 1.0), (216, 0), dist=1700.0),
+    lo_in=Run((221, 0), (224, 1.0), (234, 0.9), (238, 0.4), dist=150.0),
+    hi_fly=Run((174, 0), (190, 1.0), (206, 1.0), (232, 0), dist=1700.0),
+    hi_in=Run((237, 0), (240, 1.0), (250, 0.9), (254, 0.4), dist=150.0),
+    vase_fly=Run((234, 0), (244, 1.0), (250, 1.0), (267, 0), dist=900.0),
+    vase_down=Run((267, 0), (270, 1.0), (275, 0.35), (277, 0.12), dist=50.0),
+    books_fly=Run((234, 0), (246, 1.0), (254, 1.0), (271, 0), dist=1150.0),
+    books_down=Run((271, 0), (274, 1.0), (279, 0.35), (281, 0.15), dist=50.0),
     # a push of the hand, the slides roll on, the last 45 mm are the damper's: it takes most of the speed away at once, the rest slowly
-    drawer=Run((312, 0), (317, 1.0), (327, 0.80), (331, 0.30), (338, 0.14), (344, 0.05), dist=300.0),
-    door=Run((326, 0), (333, 1.0), (343, 0.95), (349, 0.32), (358, 0.08), dist=95.0),
+    drawer=Run((330, 0), (335, 1.0), (345, 0.80), (349, 0.30), (356, 0.14), (362, 0.05), dist=300.0),
+    door=Run((344, 0), (351, 1.0), (361, 0.95), (367, 0.32), (376, 0.08), dist=95.0),
 )
 
 

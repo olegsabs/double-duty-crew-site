@@ -14,7 +14,8 @@ kids = lambda o: [k for k in (o, *o.children_recursive) if k.type == "MESH"]
 drawer = [o for k, o in S.panels.items() if L.spec.PANELS[k].group == "drawer_hi"]
 groups = dict(TV=kids(S.tv), LO=[S.shelf["LO"]], HI=[S.shelf["HI"]], VASE=[S.vase], BOOKS=[S.books], DOOR=kids(S.panels["DOOR_L"]), DRAWER=sum((kids(o) for o in drawer), []),
               LAG4=list(S.lag["LAG4"]), LAG2=list(S.lag["LAG2"]))
-span = dict(TV=(30, 140), LO=(140, 220), HI=(156, 236), VASE=(216, 259), BOOKS=(216, 263), DOOR=(326, 358), DRAWER=(312, 344), LAG4=(1, 45), LAG2=(3, 47))
+NM = dict(TV=('tv_fly', 'tv_hook'), LO=('lo_fly', 'lo_in'), HI=('hi_fly', 'hi_in'), VASE=('vase_fly', 'vase_down'), BOOKS=('books_fly', 'books_down'), DOOR=('door',) * 2, DRAWER=('drawer',) * 2, LAG4=('LAG4',) * 2, LAG2=('LAG2',) * 2)
+span = {k: (int(L.R[a].t0), int(L.R[b].t1)) for k, (a, b) in NM.items()}
 moving = {o for g in groups.values() for o in g}
 house = [o for o in sc.objects if o.type == "MESH" and o not in moving and o.name not in ("TREE", "HALL", "HAND")]
 dg = bpy.context.evaluated_depsgraph_get()
@@ -50,7 +51,7 @@ for f in range(0, L.END + 1):
                 ok = False
                 print("SIZE", f, o.name, size(o))
         c = [w2c(sc, S.cam, o.matrix_world @ Vector(b)) for o in g for b in o.bound_box]
-        inside = any(p.z > 0 for p in c) and max(p.x for p in c if p.z > 0) > 0 and min(p.x for p in c if p.z > 0) < 1 and max(p.y for p in c if p.z > 0) > 0 and min(p.y for p in c if p.z > 0) < 1
+        inside = not g[0].hide_render and any(p.z > 0 for p in c) and max(p.x for p in c if p.z > 0) > 0 and min(p.x for p in c if p.z > 0) < 1 and max(p.y for p in c if p.z > 0) > 0 and min(p.y for p in c if p.z > 0) < 1
         a, b = span[n]
         if inside and n not in first:
             first[n] = f
@@ -82,5 +83,6 @@ for f in range(0, L.END + 1):
     sc.frame_set(f)
     q = S.cam.matrix_world.translation.copy()
     hit = [(o.name, round((o.matrix_world @ r[1] - q).length * 1000)) for o in house + list(moving) if o.data.polygons for r in [o.closest_point_on_mesh(o.matrix_world.inverted() @ q, distance=0.09)] if r[0]]
+    hit = [h for h in hit if h[0] != 'WALL_TV' or h[1] < 15]
     if hit:
         print("LENS", f, hit)

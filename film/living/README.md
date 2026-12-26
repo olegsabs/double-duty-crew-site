@@ -1,7 +1,7 @@
 # Living room film v2
 
 Replaces the room films in `film/rooms/` (rejected 2026-12-26: parts fell from the ceiling in one flat view).
-One take, 414 frames at 24 fps. Storyboard: shared folder `handyman/rooms-film/v2/storyboard.md`.
+One take, 432 frames at 24 fps. Storyboard: shared folder `handyman/rooms-film/v2/storyboard.md`.
 
 - `physics.py`: how every part moves (speed curves, bolt pitch and turns, stops). Plain Python; run it to print the table and check the laws.
 - `living.py`: the room, the parts, the light, the camera. `python3 living.py <out> <a:b:step> [w h spp] [gpu] [jpg]`

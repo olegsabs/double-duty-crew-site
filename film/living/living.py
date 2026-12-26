@@ -36,7 +36,7 @@ from house import bx, cyl, pillow
 from physics import LAG_TRAVEL, R
 
 MM = 0.001
-END = 413
+END = 431
 WY, PZ = planb.WALL_Y, planb.PLATE_Z
 XL, XR, YB, HT = -2400.0, 2400.0, -5500.0, 2650.0
 WIN = (-1700.0, -500.0, 900.0, 2400.0)                    # in the left wall: y0 y1 z0 z1
@@ -56,13 +56,13 @@ def room(x, y, z):
 
 
 K1 = dict(at=room(175, 222, 1139), az=-80.0, el=5.0, w=0.16, lens=90, fstop=18)
-K3 = dict(at=room(150, 219, 1405), az=-90.0, el=1.5, w=0.56, lens=70, fstop=18)      # through the slit itself: hooks and rail stand against the light
-K4 = dict(K3, at=room(150, 219, 1398), w=0.42)                                             # it leans in while the television comes, and stands still when the hooks drop
+K2 = dict(at=room(230, 150, 1290), az=-64.0, el=9.0, w=2.35, lens=35, fstop=11)       # the whole television on its way: its back and brackets, its edge, then its face
+K4 = dict(at=room(150, 219, 1398), az=-90.0, el=1.5, w=0.42, lens=70, fstop=18)       # down the slit: the hooks go over the rail
 K5 = dict(at=room(1450, 140, 1450), az=-38.0, el=28.0, w=1.60, lens=35, fstop=8)
 K7 = dict(at=room(230, -50, 930), az=-15.0, el=10.0, w=4.15, lens=35, fstop=8)
 K9 = dict(at=room(150, 0, 900), az=-12.0, el=9.0, w=4.80, lens=35, fstop=8)
-TAKE = dict(glide=True, keys=[dict(K1, f=0)] + planb._move(48, K1, 97, K3, 2) + planb._move(106, K3, 127, K4, 0) + planb._move(142, K4, 197, K5, 1)
-            + planb._move(263, K5, 312, K7, 2) + planb._move(358, K7, 402, K9, 1) + [dict(K9, w=4.76, f=END)])
+TAKE = dict(glide=True, keys=[dict(K1, f=0)] + planb._move(48, K1, 84, K2, 1) + planb._move(100, dict(K2, w=2.30), 134, K4, 1)
+            + planb._move(160, K4, 215, K5, 1) + planb._move(281, K5, 330, K7, 2) + planb._move(376, K7, 420, K9, 1) + [dict(K9, w=4.76, f=END)])
 PATH = takes.Path(TAKE, {})
 
 
@@ -404,7 +404,7 @@ class Scene:
     @staticmethod
     def dusk(f):
         e = lambda a, b: C.span(f, a, b)                                                       # noqa: E731
-        return dict(sun=1 - e(352, 392), sky=1 - 0.80 * e(354, 396), lamp=e(367, 373), tv=e(385, 397), hall=1 - 0.93 * e(354, 384), warm=e(352, 388))
+        return dict(sun=1 - e(370, 410), sky=1 - 0.80 * e(372, 414), lamp=e(385, 391), tv=e(403, 415), hall=1 - 0.93 * e(372, 402), warm=e(370, 406))
 
     def pose(self, f):
         """Writes the pose; returns the (object, data path) pairs that change over the film."""
@@ -422,7 +422,9 @@ class Scene:
             out.append((o, "location"))
         self.vase.location = (Vector((1640, 130, SZ["LO"])) + self.off("vase", f)) * MM
         self.books.location = (Vector((1255, 128, SZ["HI"])) + self.off("books", f)) * MM
-        out += [(self.vase, "location"), (self.books, "location")]
+        for o in (self.vase, self.books):                                                      # they wait out of the picture; before that the lens passes over the place
+            o.hide_render = f < 172
+        out += [(o, p) for o in (self.vase, self.books) for p in ("location", "hide_render")]
         d = R["drawer"].left(f)
         for k, o in self.panels.items():
             if spec.PANELS[k].group == "drawer_hi":
@@ -449,7 +451,7 @@ class Scene:
         self.bulb.data.energy = 1e-4 + 62.0 * q["lamp"]
         for a in self.box:
             a.data.energy = 9.0 * (0.12 + 0.88 * q["sky"])
-        self.slit.data.energy = 1e-6 + 7.0 * C.span(f, 102, 122) * (1 - C.span(f, 142, 156))
+        self.slit.data.energy = 1e-6 + 7.0 * C.span(f, 118, 138) * (1 - C.span(f, 160, 174))
         self.glass["on"], self.hall["on"] = 0.62 * float(q["tv"]), float(q["hall"])
         a, b = Vector((0.55, 0.74, 1.0)), Vector((0.10, 0.20, 0.55))
         self.bg.inputs[0].default_value = (*a.lerp(b, 1 - (q["sky"] - 0.20) / 0.80), 1)
