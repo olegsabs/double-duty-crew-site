@@ -7,7 +7,7 @@
   var tag = lab.querySelector('.mw-tag'), tryB = lab.querySelector('.mw-try b'), tryS = lab.querySelector('.mw-try small'), big = lab.querySelector('.mw-big'), fit = lab.querySelector('.mw-fit');
   var details = document.querySelector('#quote textarea[name=details]'), note = document.querySelector('[data-mw-note]');
   var mini = document.querySelector('[data-mw-mini]'), chips = document.querySelector('[data-mw-chips]'), total2 = document.querySelector('[data-mw-total]');
-  var room = lab.querySelector('.mw-room');
+  var room = lab.querySelector('.mw-room'), peek = document.querySelector('[data-mw-peek]'), panel = lab.querySelector('.mw-panel');
   var SAMPLES = 15, ROOM_W = 132, ROOM_H = 132 * 1466 / 1600, MIDDLE = 41.5, GAP = cfg.gap;
   // Outer sizes in inches come from the page (memory_wall.py). A lower-case letter is the same frame on its side.
   function size(k) { var s = cfg.size[k.toUpperCase()]; return k === k.toUpperCase() ? s : [s[1], s[0]]; }
@@ -89,17 +89,32 @@
       im.src = u;
     });
   }
-  // The ticket by the form: the same wall in small, and the choices as chips instead of text in a field.
-  function ticket(price, wall) {
-    if (!mini) return;
-    var n = +val('set'), have = own ? mine.slice(0, n).filter(Boolean).length : 0, copy = room.cloneNode(true);
+  // The same wall in small: on the ticket by the form, and at the top of a phone screen while the choices below it are being made.
+  function small(into) {
+    if (!into) return;
+    var copy = room.cloneNode(true), tag = copy.querySelector('.mw-tag'), frames = copy.querySelector('.mw-frames'), inch = (into.clientWidth || room.clientWidth) / ROOM_W;
     copy.removeAttribute('role'); copy.removeAttribute('aria-label');
     [].forEach.call(copy.querySelectorAll('.mw-picked'), function (f) { f.classList.remove('mw-picked'); });
-    var tag = copy.querySelector('.mw-tag'), frames = copy.querySelector('.mw-frames'), inch = mini.clientWidth / ROOM_W;
     if (tag) tag.remove();
     frames.style.setProperty('--b', Math.max(1, inch * (val('style') === 'gallery' ? .6 : 1)) + 'px');
     frames.style.setProperty('--m', Math.max(1, inch * 1.9) + 'px');
-    mini.textContent = ''; mini.appendChild(copy);
+    into.textContent = ''; into.appendChild(copy);
+  }
+  // On a phone the big wall scrolls away above the choices, so the small one comes down while they are on screen.
+  var phone = window.matchMedia('(max-width:899px)'), waiting = false;
+  function peeking() {
+    waiting = false;
+    if (!peek) return;
+    var r = room.getBoundingClientRect(), p = panel.getBoundingClientRect();
+    peek.classList.toggle('is-on', phone.matches && r.top + r.height * .62 < 0 && p.bottom > peek.offsetHeight + 150);
+  }
+  window.addEventListener('scroll', function () { if (!waiting) { waiting = true; requestAnimationFrame(peeking); } }, { passive: true });
+  // The ticket by the form: the same wall in small, and the choices as chips instead of text in a field.
+  function ticket(price, wall) {
+    small(peek);
+    if (!mini) return;
+    var n = +val('set'), have = own ? mine.slice(0, n).filter(Boolean).length : 0;
+    small(mini);
     total2.textContent = price;
     chips.textContent = '';
     [label('set'), label('layout'), label('style'), wall].concat(have ? ['Your photos: ' + have + ' of ' + n] : []).forEach(function (t) {
