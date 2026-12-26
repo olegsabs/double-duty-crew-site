@@ -14,6 +14,7 @@ ORDER = dict(two=['curtain', 'night2', 'bed', 'art', 'night', 'dresser'], beauty
              nursery=['curtain', 'crib', 'shelf', 'dresser', 'anchor', 'art'])
 UNIT = {('teen', 'hooks'), ('nursery', 'anchor'), ('nursery', 'art')}                     # these travel whole
 SPLIT = {'CR', 'KX', 'SH', 'DR', 'CN', 'DK', 'VAN', 'HEAD'}                              # furniture that comes in parts
+STACK = {('teen', 'shelf'), ('nursery', 'shelf'), ('living', 'shelves')}              # layer on layer: nothing may overtake the board under or over it
 END = dict(two=-.06, beauty=.10, teen=.95, living=-.15, nursery=-.45)                   # where the upright picture comes to rest, m
 A0, A1, FALL, DROP = 16, 196, 30, 3.3
 E0, E1 = 204, 264
@@ -100,7 +101,7 @@ class Film:
             xs = [middle(o) for o in obs]
             x0, wide = min(xs), max(.4, max(xs) - min(xs))
             for o, z, x in zip(obs, low, xs):
-                f0 = A0 + i * slot + gap * steps.index(round(z, 2)) + (0 if (name, k) in UNIT else 5 * (x - x0) / wide)
+                f0 = A0 + i * slot + gap * steps.index(round(z, 2)) + (0 if (name, k) in UNIT else (min(5, .7 * gap) if (name, k) in STACK else 5) * (0 if (name, k) in STACK and o.dimensions.x > .3 else (x - x0) / wide))
                 s.pieces.append((o, o.matrix_world.copy(), f0))
         for k, obs in s.R.items.items():
             for o in obs:

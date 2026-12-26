@@ -31,11 +31,11 @@ class Room(House):
         O('RIGHT',[(geo.box((X1,-D,-20),(X1+130,0,HT)),0)],[s.wall])
         O('CEIL',[(geo.box((X0,-D,HT),(X1,0,HT+100)),0)],['snow'])
         O('FLOOR',[(geo.box((X0,-D,-20),(X1,0,0)),0)],['planks'])
-        O('SKIRT',[(bx((X0,-16,0),(X1,0,110),3),0),(bx((X0,-D,0),(X0+16,0,110),3),0),(bx((X1-16,-D,0),(X1,0,110),3),0)],['snow'])
+        O('SKIRT',[(bx((X0,-16,0),(X1,0,110),3),0),(bx((X0,-D,0),(X0+16,-16,110),3),0),(bx((X1-16,-D,0),(X1,-16,110),3),0)],['snow'])
         f=55;b=[]
-        for a in (((y0,z0),(y1,z0+f)),((y0,z1-f),(y1,z1)),((y0,z0),(y0+f,z1)),((y1-f,z0),(y1,z1)),(((y0+y1)/2-f/2,z0),((y0+y1)/2+f/2,z1))):
+        for a in (((y0+f,z0),(y1-f,z0+f)),((y0+f,z1-f),(y1-f,z1)),((y0,z0),(y0+f,z1)),((y1-f,z0),(y1,z1)),(((y0+y1)/2-f/2,z0+f),((y0+y1)/2+f/2,z1-f))):
             b.append((bx((X0-90,a[0][0],a[0][1]),(X0-30,a[1][0],a[1][1]),3),0))
-        b.append((bx((X0-30,y0-40,z0-40),(X0+70,y1+40,z0),4),0))
+        b.append((bx((X0-30,y0-40,z0-40),(X0+70,y1+40,z0+3),4),0))
         O('WIN',b,['snow'])
         O('SKY',[(geo.box((X0-900,y0-2500,-600),(X0-890,y1+2500,4200)),0)],['daysky'])
     def lights(s):
@@ -58,7 +58,7 @@ class Room(House):
         for i,y in enumerate((c-L/2+230,c+L/2-230)):
             o=s.put(f'CURT{i}',[(curtain(430,2405,8,44),0)],[m],at(x,y,2420)@rotz(90),80);o.modifiers.new('t','SOLIDIFY').thickness=.004
     def art(s,name,M,w,h,m='art',fr='oak'):
-        d,f=30,22;r=[(bx(a,b,3),0) for a,b in(((-w/2,-d,h/2-f),(w/2,0,h/2)),((-w/2,-d,-h/2),(w/2,0,-h/2+f)),((-w/2,-d,-h/2),(-w/2+f,0,h/2)),((w/2-f,-d,-h/2),(w/2,0,h/2)))]
+        d,f=30,22;r=[(bx(a,b,3),0) for a,b in(((-w/2,-d,h/2-f),(w/2,0,h/2)),((-w/2,-d,-h/2),(w/2,0,-h/2+f)),((-w/2,-d,-h/2+f),(-w/2+f,0,h/2-f)),((w/2-f,-d,-h/2+f),(w/2,0,h/2-f)))]
         r+=[(geo.box((-w/2+4,-18,-h/2+4),(w/2-4,-4,h/2-4)),2),(geo.box((-w/2+w*.14,-19,-h/2+h*.12),(w/2-w*.14,-17,h/2-h*.12)),1)]
         s.put(name,r,[fr,m,'paper'],M)
     def lampset(s,x,y,z,k=1.,body='clay'):
@@ -290,9 +290,9 @@ class Nursery(Room):
         q=bmesh.new();bmesh.ops.create_icosphere(q,subdivisions=4,radius=110);s.ob('BLL',[(q,0)],['coral'],(1690,-1530,300),80);q=bmesh.new();bmesh.ops.create_icosphere(q,subdivisions=4,radius=85);s.ob('BLL2',[(q,0)],['teal'],(1800,-1440,290),80)
         s.cur='curtain';s.curtains()
         s.cur='art';s.art('ART',at(1230,-2,1560),900,620)
-        s.cur='crib';s.crib(-980);s.put('BLK',[(bx((-150,-16,-300),(150,14,12),10,4),0)],['sage'],at(-560,-25-760+22,955))
+        s.cur='crib';s.crib(-980);s.put('BLK',[(bx((-150,-24,-300),(150,22,12),10,4),0)],['sage'],at(-560,-25-760+22,955))
         s.cur='shelf';w,h,d=760.,820.,300.;x=290
-        b=[(bx((k*(w/2)-(22 if k>0 else 0),-d,0),(k*(w/2)+(0 if k>0 else 22),0,h),3),0) for k in(-1,1)]+[(bx((-w/2+20,-d+4,z),(w/2-20,-4,z+22),2),0) for z in(40,410,h-22)]+[(bx((-11,-d+4,60),(11,-6,h-20),2),0),(geo.box((-w/2+10,-6,40),(w/2-10,-1,h-10)),0)]
+        b=[(bx((k*(w/2)-(22 if k>0 else 0),-d,0),(k*(w/2)+(0 if k>0 else 22),0,h),3),0) for k in(-1,1)]+[(bx((-w/2+20,-d+4,z),(w/2-20,-4,z+22),2),0) for z in(40,410,h-22)]+[(bx((-11,-d+8,60),(11,-6,h-20),2),0),(geo.box((-w/2+10,-6,40),(w/2-10,-1,h-10)),0)]
         s.ob('KX',b,['oak'],(x,-2,0))
         for n,(k,m) in enumerate(((-1,'coral'),(1,'sage'))):s.ob(f'KB{n}',[(bx((k*183-160,-d+14,64),(k*183+160,-30,330),16,3),0)],[m],(x,-2,0))
         import random;R=random.Random(12);q=-w/2+30;by={}
