@@ -1220,7 +1220,7 @@ def home_v2(lang):
     # Prices live in the template as numbers; they must be the menu's. A menu change fails the build here.
     fp = dict(FURN_P)
     menu = {"tv": TV_P["base"], "cover": TV_P["cord"], "sound": TV_P["soundbar"], "bed": fp["bed"], "night": fp["nightstand"], "console": fp["desk"],
-            "dresser": fp["dresser"], "crib": fp["crib"], "anchor": fp["antitip"], "floats": P["W6"], "curtain": P["W5"], "art": P["W3M"], "shelf": P["A5b"]}
+            "dresser": fp["dresser"], "crib": fp["crib"], "anchor": fp["antitip"], "floats": P["W6"], "curtain": P["W5"], "art": P["W3M"], "shelf": P["A5b"], "chair": P["A5c"]}
     for key, price in menu.items():
         found = set(re.findall(rf'data-(?:key|task)="{key}" data-[pu]="(\d+)"', body))
         assert found == {str(price)}, (key, found, price)

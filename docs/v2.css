@@ -295,6 +295,7 @@ input:is([type=checkbox],[type=radio]){accent-color:var(--teal);flex:none;width:
 .v2-room:has([data-task=twin]:checked) [data-layer=twin],
 .v2-room:has([data-task=night]:checked) [data-layer=night],
 .v2-room:has([data-task=side]:checked) [data-layer=side],
+.v2-room:has([data-task=chair]:checked) [data-layer=chair],
 .v2-room:has([data-task=dresser]:checked) [data-layer=dresser],
 .v2-room:has([data-task=desk]:checked) [data-layer=desk],
 .v2-room:has([data-task=shelf]:checked) [data-layer=shelf],
