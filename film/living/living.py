@@ -20,6 +20,7 @@ import bpy
 import bmesh  # after bpy: it lives inside it
 from mathutils import Euler, Matrix, Vector
 
+import tvmodel as T  # first: corner.py puts the home film's folder ahead, and its television has the old bolt pitch
 import build
 import corner as C
 import geo
@@ -30,7 +31,6 @@ import sceneb
 import spec
 import studio
 import takes
-import tvmodel as T
 from common import plant
 from house import bx, cyl, pillow
 from physics import LAG_TRAVEL, R
@@ -55,8 +55,8 @@ def room(x, y, z):
     return ("WORLD", (x, y, z))
 
 
-K1 = dict(at=room(175, 222, 1139), az=-80.0, el=5.0, w=0.16, lens=90, fstop=16)
-K3 = dict(at=room(150, 219, 1405), az=-90.0, el=1.5, w=0.56, lens=70, fstop=11)      # through the slit itself: hooks and rail stand against the light
+K1 = dict(at=room(175, 222, 1139), az=-80.0, el=5.0, w=0.16, lens=90, fstop=18)
+K3 = dict(at=room(150, 219, 1405), az=-90.0, el=1.5, w=0.56, lens=70, fstop=18)      # through the slit itself: hooks and rail stand against the light
 K4 = dict(K3, at=room(150, 219, 1398), w=0.42)                                             # it leans in while the television comes, and stands still when the hooks drop
 K5 = dict(at=room(1450, 140, 1450), az=-38.0, el=28.0, w=1.60, lens=35, fstop=8)
 K7 = dict(at=room(230, -50, 930), az=-15.0, el=10.0, w=4.15, lens=35, fstop=8)
@@ -151,6 +151,9 @@ def book(w, d, h, cov):
             (bx((-w / 2 + 3.5, -d / 2 + 2, t - 0.1), (w / 2 - 3.5, d / 2 - 4, h - t + 0.1), 0.6, 1), "pages")]
 
 
+assert T.__file__.startswith(HERE), T.__file__
+
+
 class Living(house.House):
     """Only the helpers of House (ob, lamp); the room is its own."""
 
@@ -159,7 +162,7 @@ class Living(house.House):
         plaster("plaster", WALL)
         C.brushed("trim", (0.66, 0.635, 0.58), 0.34)
         C.leafy("leaf")
-        woven("wool", (0.20, 0.165, 0.125), (0.33, 0.28, 0.215), 520.0, 0.0030, 0.2)
+        woven("wool", (0.20, 0.165, 0.125), (0.33, 0.28, 0.215), 150.0, 0.0060, 0.2)
         woven("chair", (0.020, 0.050, 0.046), (0.038, 0.082, 0.074), 1100.0)
         woven("linenc", (0.52, 0.46, 0.36), (0.66, 0.60, 0.49), 1300.0)
         linen_shade("lshade")
@@ -246,7 +249,7 @@ class Scene:
         cy.transparent_max_bounces, cy.diffuse_bounces, cy.max_bounces = 12, 5, 9
         cy.sample_clamp_indirect = 6.0
         sc.view_settings.look = "AgX - Medium High Contrast"
-        sc.view_settings.exposure = float(os.environ.get("DD_EV") or 0.0)
+        sc.view_settings.exposure = float(os.environ.get("DD_EV") or 0.45)
         sc.render.use_motion_blur, sc.render.motion_blur_shutter = blur, 0.5
         sc.render.use_persistent_data = True
         sc.frame_start, sc.frame_end = 0, END
@@ -336,6 +339,7 @@ class Scene:
         self.bulb = self.H.lamp((lx, ly, 1430), 0.0, 32, (1.0, 0.60, 0.30))
         p = plant(self.H, 1.0, 8)
         p.matrix_world = Matrix.Translation(Vector((-1930, -270, 0)) * MM)
+        p.modifiers.new("soft", "SUBSURF").render_levels = 2
         rug = O("RUG", [(bx((-1250, -850, 0.5), (1250, 850, 13), 6, 3), 0)] + [(C.tube([(s * 1248, y, 6), (s * 1275, y + 3 * math.sin(y), 3), (s * 1296, y + 5 * math.sin(y * 2), 2)], 2.4, 6), 0) for s in (-1, 1) for y in range(-840, 845, 11)], ["wool"], (100, -1250, 0))
         self.rug = rug
         M = Matrix.Translation(Vector((1720, -1500, 13)) * MM) @ Matrix.Rotation(math.radians(-128), 4, "Z")
