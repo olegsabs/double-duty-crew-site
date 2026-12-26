@@ -87,7 +87,7 @@ class Film:
         bpy.ops.wm.read_factory_settings(use_empty=True)
         s.sc = bpy.context.scene
         s.sc['mood'] = 'stage'
-        RM.daysky(); RM.bulb(); RM.backs(); RM.game(); RM.S('glassy', (.55, .42, .32), .12)
+        RM.daysky(); RM.bulb(); RM.backs(RM.PAL['wall2'][0]); RM.game(); RM.S('glassy', (.55, .42, .32), .12)
         s.R = RM.ROOMS[name](s.sc)
         lamps(s.R, name)
         for k in ORDER[name]:
@@ -127,6 +127,9 @@ class Film:
         s.day = {n: (L[n].energy, tuple(L[n].color)) for n in ('Win', 'Front', 'Sun')}
         s.sky = next(n for n in bpy.data.materials['daysky'].node_tree.nodes if n.type == 'BSDF_PRINCIPLED').inputs['Emission Strength']
 
+        # the wall seen in the mirrors: it dims at dusk in the wall colour stills only (the finished films were rendered without it)
+        s.behind = []
+
     def pose(s, f, day=False):
         landed = {}
         for o, m, f0 in s.pieces:
@@ -148,6 +151,8 @@ class Film:
             L[n].energy = p * (1 + (k - 1) * e)
             L[n].color = [a + (b - a) * e for a, b in zip(day, c)]
         s.sky.default_value = 2.2 * (1 - .88 * e)
+        for k in s.behind:
+            k.default_value = .75 * (1 - .5 * e)
         s.sc.world.node_tree.nodes['Background'].inputs[1].default_value = .25 * (1 - .6 * e)
         p, t, l = s.R.cam
         g = smooth(f / 287)
@@ -174,6 +179,8 @@ def main():
     if len(a) > 8:
         RM.PAL[RM.ROOMS[name].wall] = (tuple(float(v) for v in a[8].split(',')), .85)
     q = Film(name, fmt)
+    if len(a) > 8:
+        q.behind = [n.inputs['Emission Strength'] for k in ('back1', 'back2', 'back3') for n in bpy.data.materials[k].node_tree.nodes if n.type == 'BSDF_PRINCIPLED']
     sc = q.sc
     studio.render_setup(sc, res=(int(w), int(h)), samples=int(spp), gpu=dev == 'gpu', transparent=False)
     if dev == 'gpu' and sc.cycles.device != 'GPU':

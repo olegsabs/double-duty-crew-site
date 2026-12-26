@@ -145,8 +145,8 @@ class Room(House):
 def daysky():
     m,g,b=materials._new('daysky');x,y,z=g.sep(g.add('ShaderNodeTexCoord').outputs['Object'])
     g.set(b,'Base Color',(0,0,0,1));g.set(b,'Emission Color',g.mix(g.maprange(z,.2,2.6,0.,1.),(1.,.93,.80,1),(.72,.86,.98,1)));g.set(b,'Emission Strength',2.2);materials._made['daysky']=m
-def backs():
-    for n,c in(('back1',(.60,.47,.41,1)),('back2',(.80,.74,.67,1)),('back3',(.72,.66,.59,1))):
+def backs(paint=(.60,.50,.45)):         # the wall behind the viewer wears the room's own paint
+    for n,c in(('back1',(paint[0],paint[1]*.94,paint[2]*.911,1)),('back2',(.80,.74,.67,1)),('back3',(.72,.66,.59,1))):
         m,g,b=materials._new(n);x,y,z=g.sep(g.add('ShaderNodeTexCoord').outputs['Object'])
         g.set(b,'Base Color',(0,0,0,1));g.set(b,'Emission Color',g.mix(g.maprange(x,-2.2,2.2,0.,1.),c,tuple(k*.62 for k in c[:3])+(1,)));g.set(b,'Emission Strength',.75);materials._made[n]=m
 def bulb():
