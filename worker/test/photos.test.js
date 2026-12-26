@@ -127,3 +127,39 @@ test('a lead is saved when its photos are broken, forged or the store is down', 
   env.PHOTOS.get = () => { throw new Error('down'); };
   assert.equal((await lead({ id: a.id, key: a.key }, '3')).status, 200);
 });
+
+test('a wall album has 16 places and a crop for each photo, a job album does not', async () => {
+  const { env, go, open } = setup();
+  const job = await open();
+  const wall = await open({ body: '{"token":"t","kind":"wall"}' });
+  assert.deepEqual([job.max, wall.max], [6, 16]);
+  for (const n of [15, 2, 10]) assert.equal((await put(go, wall, n)).status, 200);
+  assert.equal((await put(go, wall, 16)).status, 404);
+  assert.deepEqual(await env.PHOTOS.albums.get(wall.id).s.get('slots'), [2, 10, 15]);
+  const item = { slot: 10, frame: 4, size: 'M', x: 0.4, y: 0.55, zoom: 1.25 };
+  const meta = (a, body, key = a.key) => go('PUT', `/api/photos/${a.id}/meta`, { body: typeof body === 'string' ? body : JSON.stringify(body), headers: { 'x-photo-key': key } });
+  assert.equal((await meta(wall, { items: [{ ...item, note: '<script>' }] })).status, 200);
+  const html = await (await go('GET', '/api/photos/' + wall.id)).text();
+  assert.match(html, /Frame 4, size M\. Crop center 40% from the left, 55% from the top, zoom 1\.25/);
+  assert.ok(!html.includes('<script>'));
+  for (const [wide, says] of [[true, 'on its side'], [false, 'upright']]) {
+    assert.equal((await meta(wall, { items: [{ ...item, wide }] })).status, 200);
+    assert.match(await (await go('GET', '/api/photos/' + wall.id)).text(), new RegExp('size M, ' + says));
+  }
+  assert.equal((await meta(job, { items: [item] })).status, 404);
+  assert.equal((await meta(wall, { items: [item] }, 'x')).status, 403);
+  for (const bad of ['no', '{}', { items: [item, item] }, { items: [{ ...item, size: '<b>' }] }, { items: [{ ...item, x: 2 }] }, { items: [{ ...item, wide: 'yes' }] }, { items: [null] }]) assert.equal((await meta(wall, bad)).status, 400);
+  assert.equal((await meta(wall, ' '.repeat(5000))).status, 413);
+  assert.equal((await go('GET', `/api/photos/${wall.id}/meta`)).status, 404);
+});
+
+test('a wall album takes 40 writes and an unused one is deleted after 14 days', async () => {
+  const { env, go, open } = setup();
+  const a = await open({ body: '{"token":"t","kind":"wall"}' });
+  assert.equal(Math.round(((await env.PHOTOS.albums.get(a.id).s.getAlarm()) - Date.now()) / 864e5), 14);
+  for (let i = 0; i < 40; i++) {
+    assert.equal((await put(go, a, 0)).status, 200);
+    await go('DELETE', `/api/photos/${a.id}/0`, { headers: { 'x-photo-key': a.key } });
+  }
+  assert.equal((await put(go, a, 0)).status, 429);
+});

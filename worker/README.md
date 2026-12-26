@@ -35,6 +35,10 @@ photos; the link is long and random, noindex, and opens without a sign-in. Camer
 the server. Each album is a Durable Object that deletes itself: 14 days without a request, 90 days with one.
 Limits: 4 albums an hour per address, 60 a day in total, 900 KB a photo.
 
+A memory wall opens its album with `{"token", "kind": "wall"}`: 16 photos, 40 writes, and `PUT /api/photos/<id>/meta` with
+`{"items": [{"slot", "frame", "size": "S|M|L", "x", "y", "zoom", "wide"}]}` (4 KB at most, the whole list each time; `x`, `y` are the crop's center
+from 0 to 1, `zoom` from 1 to 10, `wide` is optional: true when the frame hangs on its side). The crew's page prints the crop under each photo. Both kinds are deleted 90 days after the request.
+
 To put the button on a page: `<div data-photos></div>` on a page that has `#qform` and `app.js`. After each change the
 page gets a `ddc:photos` event on `document` with `detail.count`.
 
