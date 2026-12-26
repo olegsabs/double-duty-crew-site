@@ -390,7 +390,6 @@
      640
     ]
    ],
-   "photo": "Send a photo",
    "sms": "Hi! TV mounting. Here is a photo of my wall. My city: ",
    "sets": {
     "h": "Do the whole wall at once",
@@ -918,7 +917,6 @@
      640
     ]
    ],
-   "photo": "Send a photo",
    "sms": "Hi! Furniture assembly. Here is a photo of the boxes. My city: ",
    "sets": {
     "h": "Do the whole room at once",
@@ -1503,7 +1501,6 @@
      640
     ]
    ],
-   "photo": "Send a photo",
    "sms": "Hi! Handyman visit. Here is a photo. My city: ",
    "sets": {
     "h": "Just moved in? Do it all at once",
@@ -1835,7 +1832,6 @@
      640
     ]
    ],
-   "photo": "Send a photo",
    "sms": "Hi! Curtains or blinds. Here is a photo of the window. My city: ",
    "sets": {
     "h": "Do every window at once",
@@ -2213,7 +2209,6 @@
      640
     ]
    ],
-   "photo": "Send a photo",
    "sms": "Hi! Something to hang. Here is a photo. My city: ",
    "sets": {
     "h": "Do the whole wall at once",
@@ -2588,7 +2583,6 @@
      640
     ]
    ],
-   "photo": "Send a photo",
    "sms": "Hi! Something to assemble. Here is a photo of the boxes. My city: ",
    "sets": {
     "h": "Do it all in one visit",
@@ -3127,7 +3121,6 @@
      640
     ]
    ],
-   "photo": "Send a photo",
    "sms": "Hi! New home setup. Here is a photo of the boxes. My city: ",
    "sets": {
     "h": "Do it all at once",

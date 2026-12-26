@@ -1883,10 +1883,9 @@ HOW_PACKS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__
 
 def ads_how(v):
     """How we work: three walnut boards. Their brass numbers land as the page scrolls (the same frames-in-one-file as ads_window),
-    and the first step already works: it opens a text message to us, ready for a photo."""
-    sms = sms_href(quote(v["sms"]))
-    act = (f'<div class="how-act"><a class="btn btn-accent" href="{sms}" data-ev="sms">{icon("camera")}{escape(v["photo"])}</a>'
-           f'<p class="how-desk">Text it to <b>{SITE["phone_display"]}</b></p></div>')
+    and the first step already works: photos.js puts its button there, the photos travel with the request. A text message stays as the second way."""
+    act = (f'<div class="how-act" data-photos></div>'
+           f'<a class="how-link how-text" href="{sms_href(quote(v["sms"]))}" data-ev="sms">Or text it to {SITE["phone_display"]}</a>')
     chat = f'<div class="how-chat"><p>{escape(v["chat"][0])}</p><p>{escape(v["chat"][1])}</p></div>'
     get = f'<a class="how-link" href="#quote">{escape(v["taps"])}{icon("right")}</a>'
     cards = "".join(f"""<li><div class="how-pic" data-name="lp_how{i}" data-win="/lp/how-{i}.bin?v={LP_V}" data-sizes="{' '.join(map(str, HOW_PACKS[i - 1]))}" role="img" aria-label="Step {i}">
