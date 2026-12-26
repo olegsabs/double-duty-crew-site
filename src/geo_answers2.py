@@ -155,7 +155,7 @@ ANSWERS2 = [
                       "We check for hidden wiring before drilling and set the brackets level across the whole width.",
                       "Long rods over sliding doors get a center support so they do not sag.",
                       "Curtains are hung and adjusted, and the dust is vacuumed."],
-            "note": "Motorized shades that need wiring to power are electrical work; we install only battery or manual ones.",
+            "note": "Motorized shades that need wiring to power are electrical work; we install only battery or manual ones. A battery-motor shade is $[W7m] for the first window and $[W7mx] for each extra one.",
         },
         "ru": {
             "q": "Сколько стоит установить карнизы или жалюзи в бетонном кондо?",
@@ -165,7 +165,7 @@ ANSWERS2 = [
                       "Перед сверлением проверяем стену на скрытую проводку и выставляем кронштейны по уровню на всю ширину.",
                       "Длинному карнизу над раздвижной дверью ставим промежуточную опору, чтобы не провисал.",
                       "Вешаем и поправляем шторы, пыль убираем пылесосом."],
-            "note": "Электрокарнизы с подключением к сети — работа электрика; мы ставим только на батарейках или ручные.",
+            "note": "Электрокарнизы с подключением к сети — работа электрика; мы ставим только на батарейках или ручные. Штора с мотором на батарее — $[W7m] за первое окно и $[W7mx] за каждое следующее.",
         },
         "uk": {
             "q": "Скільки коштує встановити карнизи чи жалюзі в бетонному кондо?",
@@ -175,7 +175,7 @@ ANSWERS2 = [
                       "Перед свердлінням перевіряємо стіну на приховану проводку і виставляємо кронштейни за рівнем на всю ширину.",
                       "Довгому карнизу над розсувними дверима ставимо проміжну опору, щоб не провисав.",
                       "Вішаємо й поправляємо штори, пил прибираємо пилососом."],
-            "note": "Електрокарнизи з підключенням до мережі — робота електрика; ми ставимо лише на батарейках або ручні.",
+            "note": "Електрокарнизи з підключенням до мережі — робота електрика; ми ставимо лише на батарейках або ручні. Штора з мотором на батареї — $[W7m] за перше вікно і $[W7mx] за кожне наступне.",
         },
         "es": {
             "q": "¿Cuánto cuesta instalar barras de cortina o persianas en un condominio de concreto?",
@@ -185,7 +185,7 @@ ANSWERS2 = [
                       "Revisamos que no haya cables ocultos antes de perforar y nivelamos los soportes en todo el ancho.",
                       "Las barras largas sobre puertas corredizas llevan un soporte central para que no se doblen.",
                       "Colgamos y ajustamos las cortinas y aspiramos el polvo."],
-            "note": "Las cortinas motorizadas que se conectan a la corriente son trabajo eléctrico; solo instalamos las de batería o manuales.",
+            "note": "Las cortinas motorizadas que se conectan a la corriente son trabajo eléctrico; solo instalamos las de batería o manuales. Una cortina con motor a batería cuesta $[W7m] por la primera ventana y $[W7mx] por cada adicional.",
         },
     },
     # 5. Airbnb / rental setup (P1, P2)
