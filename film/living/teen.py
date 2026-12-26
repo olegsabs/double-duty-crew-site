@@ -117,6 +117,7 @@ class Teen(B.Base):
     SUNSET = (334, 374)
     KEYS = ([dict(K1, f=0)] + planb._move(29, K1, 78, K2, 1) + above_cap(planb._move(90, K2, 148, K3, 2)) + planb._move(172, K3, 212, K4, 1) + planb._move(272, K4, 332, K8, 2) + [dict(K9, f=396), dict(K9, w=4.57, f=END)])
     TALL = ([0, 29, 78, 90, 148, 172, 212, 272, 332, END], [0.60, 0.60, 0.66, 0.66, 0.55, 0.55, 0.64, 0.64, 0.90, 0.90])
+    TALL_SIDE = ([0, 272, 332, END], [0.0, 0.0, -0.02, -0.02])
 
     def build(self):
         H = self.H
