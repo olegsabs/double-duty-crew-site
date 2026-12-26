@@ -43,7 +43,7 @@ R = dict(
     S0=Run((250, 0), (256, 1.0), (264, 1.0), (270, 0.15), dist=1.0),
     S1=Run((274, 0), (280, 1.0), (288, 1.0), (294, 0.15), dist=1.0),
 )
-FREE = 215.0                                # strap between its brackets before it is pulled
+FREE = 178.0                                # strap between its brackets before it is pulled
 ANCH_W = (-7.0, 930.0)                      # y, z where it leaves the wall bracket
 ANCH_D = (-23.0, 829.0)                     # and where it enters the buckle, dresser home
 TAIL0 = 24.0                                # what hangs out of the buckle at first
@@ -168,8 +168,8 @@ class Nursery(B.Base):
     END = 435
     SUNSET = (350, 392)
     KEYS = ([dict(K1a, f=0)] + planb._move(30, K1a, 60, K1b, 0) + across(planb._move(122, K1b, 190, K2, 2)) + planb._move(298, K2, 354, K8, 2) + [dict(K9, f=414), dict(K9, w=4.52, f=END)])
-    TALL = ([0, 30, 60, 122, 190, 298, 354, END], [0.86, 0.80, 0.56, 0.50, 0.62, 0.62, 0.90, 0.90])
-    TALL_SIDE = ([0, 300, 360, END], [0.0, 0.0, 0.045, 0.045])
+    TALL = ([0, 30, 60, 122, 190, 298, 354, END], [0.86, 0.80, 0.56, 0.50, 0.62, 0.62, 1.04, 1.08])
+    TALL_SIDE = ([0, 300, 360, END], [0.0, 0.0, 0.0, 0.0])
     BENDS = ("STRAP0", "STRAP1")
 
     def build(self):
