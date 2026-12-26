@@ -31,6 +31,10 @@ TICK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=
 # Outer size of a frame in inches: the print, a 2 inch mat and the frame. A lower-case letter is the same frame on its side.
 SIZE = {"S": (13.75, 15.75), "M": (16.75, 19.75), "L": (21.75, 25.75)}
 GAP = 2.2
+# The print inside each frame, in inches: what the visitor's photo is cropped to, and what "too small to print" is measured against.
+PRINT = {"S": (8, 10), "M": (11, 14), "L": (16, 20)}
+# The face finder runs in the visitor's browser and is fetched only after they pick photos (static/mw/face, see README).
+FACE_V = "1.7.15"
 
 
 def boxes(cols):
@@ -67,13 +71,14 @@ def designer():
     sizes = (_pick("size", "std", f'<b>Regular wall</b><em>+{usd(p["paint"])}</em><small>up to 12 ft wide, 9 ft high</small>', True)
              + _pick("size", "big", "<b>Bigger wall or hallway</b><em>by photo</em><small>you get the price before you decide</small>", False))
     data = escape(json.dumps({"prices": p, "walls": {w["id"]: w["hex"] for w in W["walls"]},
-                               "size": SIZE, "gap": GAP, "layouts": {l["id"]: l["cols"] for l in W["layouts"]}}))
+                               "size": SIZE, "print": PRINT, "face": FACE_V, "gap": GAP, "layouts": {l["id"]: l["cols"] for l in W["layouts"]}}))
     return f"""<section class="mw-lab" id="wall" data-mw="{data}">
   <div class="mw-room" role="img" aria-label="Example of a memory wall over a wooden bench">
     <img src="/mw/room-900.webp" srcset="/mw/room-900.webp 900w, /mw/room-1600.webp 1600w" sizes="(min-width:900px) 60vw, 100vw" width="1600" height="1466" alt="" fetchpriority="high">
     <div class="mw-paint"></div>
     <div class="mw-frames"></div>
     <span class="mw-tag">Example, stock photos</span>
+    <div class="mw-act" hidden><button type="button" data-act="edit">Move &amp; zoom</button><button type="button" data-act="swap">Replace</button><button type="button" data-act="done">Done</button></div>
   </div>
   <div class="mw-panel">
     <label class="mw-try"><input type="file" accept="image/*" multiple>{{camera}}<span><b>Start with your photos</b><small>Add them all at once and the wall sizes itself to fit. They stay on your phone.</small></span></label>
@@ -85,6 +90,13 @@ def designer():
     <fieldset class="mw-big" hidden><legend>How big is the wall?</legend><div class="mw-row mw-two">{sizes}</div></fieldset>
     <div class="mw-sum"><p><output class="mw-total">{usd(p["10"])}</output><small>Prints, frames, delivery and hanging. Before sales tax.</small></p><a class="btn btn-accent" href="#quote">I want this wall</a></div>
   </div>
+  <dialog class="mw-ed" data-mw-ed aria-label="Move and zoom the photo"><div class="mw-ed-in">
+  <div class="mw-ed-stage" data-mw-stage><img alt=""></div>
+  <p class="mw-ed-tip">Drag the photo to move it. Pinch or slide to zoom.</p>
+  <input type="range" min="1" max="3" step="0.01" value="1" aria-label="Zoom">
+  <p class="mw-ed-q" hidden></p>
+  <div class="mw-ed-row"><button type="button" class="btn btn-light" data-ed="auto">Reset</button><button type="button" class="btn btn-accent" data-ed="ok">Done</button></div>
+</div></dialog>
 </section>"""
 
 

@@ -1,4 +1,5 @@
-/* The memory wall: size, layout, look, wall color and the visitor's own photos, drawn on the room. Photos are shown from the phone's memory and never sent. */
+/* The memory wall: size, layout, look, wall color and the visitor's own photos, drawn on the room. Photos are shown from the phone's memory and never sent:
+   the face finder that picks the crop runs on the phone too. */
 (function () {
   var lab = document.querySelector('[data-mw]');
   if (!lab) return;
@@ -12,7 +13,45 @@
   // Outer sizes in inches come from the page (memory_wall.py). A lower-case letter is the same frame on its side.
   function size(k) { var s = cfg.size[k.toUpperCase()]; return k === k.toUpperCase() ? s : [s[1], s[0]]; }
   // The visitor's photos by frame number, each as {u: address in the phone's memory, w, h}. Until the first one arrives the wall shows samples; after it, every frame without a photo is an empty one with a plus.
+  // A photo also carries f: the faces found in it, as [x, y, w, h] in shares of the picture (undefined until it has been looked at),
+  // and, once the visitor has moved it by hand, manual: true with mx, my (the middle of what shows) and z (zoom).
   var mine = [], own = false, picked = -1, startAt = -1;
+  var act = lab.querySelector('.mw-act'), ed = lab.querySelector('[data-mw-ed]');
+  // Dots per inch of print: under SMALL the editor says the photo is small for its frame, under TINY the frame on the wall gets a mark too.
+  var SMALL = 100, TINY = 72;
+
+  // The print inside frame k, in inches, turned with the frame.
+  function print(k) { var s = cfg.print[k.toUpperCase()]; return k === k.toUpperCase() ? s : [s[1], s[0]]; }
+  function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+  // What shows of photo p in frame k: a window of vw by vh around cx, cy, all in shares of the picture.
+  // By hand if the visitor moved it; otherwise around the faces; with no faces, a little above the middle.
+  function crop(p, k) {
+    var P = print(k), a = P[0] / P[1], ia = p.w / p.h, z = p.manual ? p.z : 1;
+    var vw = (ia > a ? a / ia : 1) / z, vh = (ia > a ? 1 : ia / a) / z, cx = .5, cy = vh / 2 + (1 - vh) * .28, cut = false, f = p.f;
+    if (f && f.length) {
+      var x0 = 1, y0 = 1, x1 = 0, y1 = 0;
+      f.forEach(function (b) { x0 = Math.min(x0, b[0]); y0 = Math.min(y0, b[1]); x1 = Math.max(x1, b[0] + b[2]); y1 = Math.max(y1, b[1] + b[3]); });
+      if (!p.manual) {
+        // Room for hair above and a chin below, then keep every face inside if the window is big enough for them.
+        var h = (y1 - y0) / (f.length > 1 ? 2 : 1), w = (x1 - x0) / (f.length > 1 ? 2 : 1);
+        var px0 = x0 - w * .25, px1 = x1 + w * .25, py0 = y0 - h * .45, py1 = y1 + h * .3;
+        cx = (x0 + x1) / 2; cy = (y0 + y1) / 2 + vh * .06;
+        if (px1 - px0 <= vw) cx = clamp(cx, px1 - vw / 2, px0 + vw / 2);
+        if (py1 - py0 <= vh) cy = clamp(cy, py1 - vh / 2, py0 + vh / 2);
+      }
+    }
+    if (p.manual) { cx = p.mx; cy = p.my; }
+    cx = clamp(cx, vw / 2, 1 - vw / 2); cy = clamp(cy, vh / 2, 1 - vh / 2);
+    if (f && f.length) cut = f.some(function (b) {
+      var mx = b[0] + b[2] / 2, my = b[1] + b[3] / 2;
+      return Math.abs(mx - cx) > vw / 2 - b[2] * .25 || Math.abs(my - cy) > vh / 2 - b[3] * .25;
+    });
+    var dpi = vw * p.w / P[0];
+    return { vw: vw, vh: vh, cx: cx, cy: cy, cut: cut, small: dpi < SMALL, tiny: dpi < TINY };
+  }
+  function put(im, v) {
+    im.style.cssText = 'width:' + 100 / v.vw + '%;height:' + 100 / v.vh + '%;left:' + -(v.cx - v.vw / 2) / v.vw * 100 + '%;top:' + -(v.cy - v.vh / 2) / v.vh * 100 + '%';
+  }
 
   function val(n) { return lab.querySelector('input[name=mw-' + n + ']:checked').value; }
   function label(n) { return lab.querySelector('input[name=mw-' + n + ']:checked').parentNode.querySelector('b').textContent; }
@@ -31,21 +70,31 @@
         f.className = 'mw-f' + (src ? '' : ' mw-empty') + (i === picked ? ' mw-picked' : '');
         f.style.cssText = 'left:' + (x + (w - s[0]) / 2) / ROOM_W * 100 + '%;top:' + y / ROOM_H * 100 + '%;width:' + s[0] / ROOM_W * 100 + '%;height:' + s[1] / ROOM_H * 100 + '%;--i:' + i + (quiet ? ';animation:none' : '');
         if (own) { f.type = 'button'; f.dataset.i = i; f.setAttribute('aria-label', src ? 'Photo ' + (i + 1) + ', tap to move it' : 'Empty frame ' + (i + 1) + ', tap to add a photo'); }
-        if (src) { var im = new Image(); im.alt = ''; im.src = src; f.appendChild(im); }
+        if (src) {
+          var im = new Image(); im.alt = ''; im.src = src;
+          if (own) {
+            var ph = document.createElement('span'), v = crop(mine[i], k);
+            ph.className = 'mw-ph'; put(im, v); ph.appendChild(im); f.appendChild(ph);
+            if (v.tiny || v.cut) f.classList.add('mw-warn');
+          } else f.appendChild(im);
+        }
         box.appendChild(f);
         y += s[1] + GAP; i++;
       });
       x += w + GAP;
     });
     scale();
+    if (act) act.hidden = picked < 0 || !mine[picked];
+    room.classList.toggle('is-picked', picked >= 0);
+    if (act && !(ed && ed.showModal)) act.firstChild.hidden = true;
     if (mini && mini.firstChild) sum();
     if (!own) return;
     var n = +val('set'), have = mine.slice(0, n).filter(Boolean).length;
     tag.textContent = 'Your photos: ' + have + ' of ' + n;
     tryB.textContent = picked >= 0 ? 'Replace this photo' : have < n ? 'Add ' + (n - have) + ' more' : 'Change a photo';
-    tryS.textContent = picked >= 0 ? 'Pick a new one here, or tap another frame to move it there.'
-      : have < n ? 'Tap a photo, then another frame, and they swap. Nothing is uploaded.'
-      : 'Tap the photo on the wall first, then pick a new one here.';
+    tryS.textContent = picked >= 0 ? 'Or tap another frame and the two swap places.'
+      : have < n ? 'Tap a photo to move it, zoom it or swap it. Nothing is uploaded.'
+      : 'Tap a photo on the wall to move it, zoom it or change it.';
   }
   // Frame and mat are inches too, so they follow the width of the room.
   function scale() {
@@ -96,6 +145,8 @@
     copy.removeAttribute('role'); copy.removeAttribute('aria-label');
     [].forEach.call(copy.querySelectorAll('.mw-picked'), function (f) { f.classList.remove('mw-picked'); });
     if (tag) tag.remove();
+    [].forEach.call(copy.querySelectorAll('.mw-act'), function (x) { x.remove(); });
+    copy.classList.remove('is-picked');
     frames.style.setProperty('--b', Math.max(1, inch * (val('style') === 'gallery' ? .6 : 1)) + 'px');
     frames.style.setProperty('--m', Math.max(1, inch * 1.9) + 'px');
     into.textContent = ''; into.appendChild(copy);
@@ -121,9 +172,129 @@
       var li = document.createElement('li'); li.textContent = t; chips.appendChild(li);
     });
   }
+  // Faces are found on the phone itself, so the photos still go nowhere. The finder is 1.5 MB and is fetched only once photos are picked.
+  var FACE = '/mw/face/', finder = null, queue = [], busy = false, found = 0, base = '';
+  function detector() {
+    return finder || (finder = new Promise(function (ok, no) {
+      var s = document.createElement('script');
+      s.src = FACE + 'face-api.js?v=' + cfg.face;
+      s.onload = function () { window.faceapi.nets.tinyFaceDetector.loadFromUri(FACE).then(ok, no); };
+      s.onerror = no;
+      document.head.appendChild(s);
+    }));
+  }
+  // The finder looks at a copy no wider than 1024 px, at two sizes: the smaller one is better with big faces, the bigger one with small ones.
+  function look(p) {
+    return new Promise(function (done) {
+      var im = new Image();
+      im.onerror = function () { done([]); };
+      im.onload = function () {
+        var k = Math.min(1, 1024 / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas'), fa = window.faceapi, all = [];
+        c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k);
+        c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+        function pass(n) { return fa.detectAllFaces(c, new fa.TinyFaceDetectorOptions({ inputSize: n, scoreThreshold: .4 })); }
+        pass(416).then(function (a) { return pass(608).then(function (b) { return a.concat(b); }); }).then(function (ds) {
+          ds.sort(function (a, b) { return b.score - a.score; }).forEach(function (d) {
+            var b = [d.box.x / c.width, d.box.y / c.height, d.box.width / c.width, d.box.height / c.height];
+            var twice = all.some(function (o) {
+              var ix = Math.max(0, Math.min(o[0] + o[2], b[0] + b[2]) - Math.max(o[0], b[0])), iy = Math.max(0, Math.min(o[1] + o[3], b[1] + b[3]) - Math.max(o[1], b[1]));
+              return ix * iy > .3 * Math.min(o[2] * o[3], b[2] * b[3]);
+            });
+            if (!twice) all.push(b);
+          });
+          done(all);
+        }, function () { done([]); });
+      };
+      im.src = p.u;
+    });
+  }
+  function note2() {
+    fit.hidden = false;
+    fit.innerHTML = base + (queue.length || busy ? ' Finding the faces…' : found ? ' <b>Faces are kept in the frame.</b> Tap a photo to move or zoom it.' : ' Tap a photo to move or zoom it.');
+  }
+  function next() {
+    if (busy || !queue.length) return note2();
+    busy = true;
+    var p = queue.shift();
+    detector().then(function () { return look(p); }).then(function (f) { p.f = f; }, function () { p.f = []; }).then(function () {
+      busy = false;
+      if (p.f.length) found++;
+      if (mine.indexOf(p) >= 0 && !p.manual) { hang(true); if (edI >= 0) draw(); }
+      next();
+    });
+  }
+  // The editor: one photo, big, in the shape of its frame. Drag moves it, pinch, wheel or the slider zooms.
+  var stage = ed && ed.querySelector('[data-mw-stage]'), edIm = stage && stage.querySelector('img'), zoom = ed && ed.querySelector('input[type=range]'), edQ = ed && ed.querySelector('.mw-ed-q');
+  var edI = -1, pts = {}, pinch = 0;
+  function draw() {
+    var p = mine[edI];
+    if (!p) return;
+    var v = crop(p, keys()[edI]);
+    put(edIm, v);
+    zoom.value = p.manual ? p.z : 1;
+    edQ.hidden = !(v.cut || v.small);
+    edQ.textContent = v.cut ? 'A face is cut off. Drag it back in, zoom out, or move the photo to another frame.'
+      : v.small ? 'This photo is small for this frame and can print soft. Zoom out or use a smaller frame. We check every photo before printing.' : '';
+  }
+  // The first touch takes the photo over from the automatic crop, starting from what it shows now.
+  function hold() {
+    var p = mine[edI];
+    if (!p.manual) { var v = crop(p, keys()[edI]); p.mx = v.cx; p.my = v.cy; p.z = 1; p.manual = true; }
+    return p;
+  }
+  function settle(p) { var v = crop(p, keys()[edI]); p.mx = v.cx; p.my = v.cy; draw(); }
+  function edit(i) {
+    if (!ed || !ed.showModal || !mine[i]) return;
+    var P = print(keys()[i]);
+    edI = i;
+    stage.style.aspectRatio = P[0] + ' / ' + P[1];
+    stage.style.width = 'min(100vw - 110px, 400px, ' + 52 * P[0] / P[1] + 'vh)';
+    edIm.src = mine[i].u;
+    draw();
+    ed.showModal();
+  }
+  if (ed && ed.showModal) {
+    stage.addEventListener('pointerdown', function (e) { stage.setPointerCapture(e.pointerId); pts[e.pointerId] = [e.clientX, e.clientY]; pinch = 0; });
+    stage.addEventListener('pointermove', function (e) {
+      var o = pts[e.pointerId], ids = Object.keys(pts);
+      if (!o || edI < 0) return;
+      var p = hold();
+      if (ids.length === 1) {
+        var v = crop(p, keys()[edI]), r = stage.getBoundingClientRect();
+        p.mx = v.cx - (e.clientX - o[0]) / r.width * v.vw; p.my = v.cy - (e.clientY - o[1]) / r.height * v.vh;
+        pts[e.pointerId] = [e.clientX, e.clientY];
+      } else {
+        pts[e.pointerId] = [e.clientX, e.clientY];
+        var a = pts[ids[0]], b = pts[ids[1]], d = Math.hypot(a[0] - b[0], a[1] - b[1]);
+        if (pinch) p.z = clamp(p.z * d / pinch, 1, 3);
+        pinch = d;
+      }
+      settle(p);
+    });
+    ['pointerup', 'pointercancel'].forEach(function (n) { stage.addEventListener(n, function (e) { delete pts[e.pointerId]; pinch = 0; }); });
+    stage.addEventListener('wheel', function (e) { e.preventDefault(); var p = hold(); p.z = clamp(p.z * (e.deltaY < 0 ? 1.08 : 1 / 1.08), 1, 3); settle(p); }, { passive: false });
+    zoom.addEventListener('input', function () { var p = hold(); p.z = +zoom.value; settle(p); });
+    ed.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-ed]');
+      if (e.target === ed || (b && b.dataset.ed === 'ok')) return ed.close();
+      if (b && mine[edI]) { mine[edI].manual = false; draw(); }
+    });
+    ed.addEventListener('close', function () { edI = -1; picked = -1; pts = {}; hang(true); sum(); });
+  }
+  if (act) act.addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.act === 'edit') return edit(picked);
+    if (b.dataset.act === 'swap') return file.click();
+    picked = -1; hang(true);
+  });
+  var tryL = lab.querySelector('.mw-try');
+  if (tryL) tryL.addEventListener('pointerdown', function () { detector().catch(function () {}); });
+
   // The first batch picks the size of the wall. Later photos go into the empty frames; a full wall starts again.
   function add(files) {
     var first = !own, total = files.length, tapped = startAt, chosen = picked;
+    if (!first) base = '';
     startAt = -1;
     Promise.all(files.slice(0, SAMPLES).map(measure)).then(function (photos) {
       photos = photos.filter(Boolean);
@@ -131,8 +302,7 @@
       if (first) {
         var want = photos.length <= 5 ? 5 : photos.length <= 10 ? 10 : 15;
         lab.querySelector('input[name=mw-set][value="' + want + '"]').checked = true;
-        fit.hidden = false;
-        fit.innerHTML = '<b>' + (total === 1 ? '1 photo' : total + ' photos') + ':</b> ' + (total > SAMPLES
+        base = '<b>' + (total === 1 ? '1 photo' : total + ' photos') + ':</b> ' + (total > SAMPLES
           ? 'the wall shows the first 15. For a bigger wall, say so in the request and we plan it with you.'
           : 'a ' + want + '-frame wall fits.' + (photos.length < want ? ' Fill the empty frames, or keep them for later.' : ''));
       }
@@ -140,15 +310,13 @@
       for (j = 0; j < n; j++) if (!mine[j]) free.push(j);
       // A photo that is picked on the wall is the one to replace. Nothing else is ever thrown away.
       if (chosen >= 0 && mine[chosen]) { URL.revokeObjectURL(mine[chosen].u); mine[chosen] = photos.shift(); }
-      else if (!free.length) {
-        fit.hidden = false;
-        fit.innerHTML = '<b>The wall is full.</b> Tap the photo you want to change, then pick a new one.';
-      }
+      else if (!free.length) base = '<b>The wall is full.</b> Tap the photo you want to change, then pick a new one.';
       photos.splice(free.length).forEach(function (p) { URL.revokeObjectURL(p.u); });
+      queue = queue.concat(mine[chosen] && mine[chosen].f === undefined ? [mine[chosen]] : [], photos);
       if (tapped >= 0 && !mine[tapped]) { mine[tapped] = photos.shift(); free.splice(free.indexOf(tapped), 1); }
       place(photos, free);
       own = true; picked = -1;
-      hang(!first); sum();
+      hang(!first); sum(); next();
       lab.querySelector('.mw-room').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     });
   }
