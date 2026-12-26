@@ -6,9 +6,10 @@ from bpy_extras.object_utils import world_to_camera_view as w2c
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 
-S = L.Scene(blur=False)
+TALL = "tall" in sys.argv
+S = L.Scene(blur=False, tall=TALL)
 sc = S.sc
-sc.render.resolution_x, sc.render.resolution_y = 1920, 1080
+sc.render.resolution_x, sc.render.resolution_y = (864, 1080) if TALL else (1920, 1080)
 O = bpy.data.objects
 kids = lambda o: [k for k in (o, *o.children_recursive) if k.type == "MESH"]
 drawer = [o for k, o in S.panels.items() if L.spec.PANELS[k].group == "drawer_hi"]

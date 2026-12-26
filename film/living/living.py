@@ -58,12 +58,16 @@ def room(x, y, z):
 K1 = dict(at=room(175, 222, 1139), az=-80.0, el=5.0, w=0.16, lens=90, fstop=18)
 K2 = dict(at=room(230, 150, 1290), az=-57.0, el=9.0, w=2.50, lens=35, fstop=11)       # the whole television on its way: its back and brackets, its edge, then its face
 K4 = dict(at=room(150, 219, 1396), az=-90.0, el=1.5, w=0.35, lens=70, fstop=18)       # down the slit: the hooks go over the rail
+KM = dict(at=room(930, 236, 1500), az=-60.0, el=13.0, w=0.95, lens=50, fstop=11)       # straight out past the edge of the screen to the sunlit wall and its rods
 K5 = dict(at=room(1450, 140, 1450), az=-38.0, el=28.0, w=1.60, lens=35, fstop=8)
 K7 = dict(at=room(230, -50, 930), az=-15.0, el=10.0, w=4.15, lens=35, fstop=8)
 K9 = dict(at=room(150, 0, 900), az=-12.0, el=9.0, w=4.80, lens=35, fstop=8)
 TAKE = dict(glide=True, keys=[dict(K1, f=0)] + planb._move(48, K1, 84, K2, 1) + planb._move(106, dict(K2, w=2.44), 136, K4, 1)
-            + planb._move(160, K4, 207, K5, 1) + planb._move(284, K5, 326, K7, 2) + planb._move(370, K7, 414, K9, 1) + [dict(K9, w=4.76, f=END)])
+            + planb._move(160, K4, 179, KM, 0)[:1] + [dict(KM, f=179)] + [dict(K5, f=207)] + planb._move(284, K5, 326, K7, 2) + planb._move(370, K7, 414, K9, 1) + [dict(K9, w=4.76, f=END)])
 PATH = takes.Path(TAKE, {})
+# The upright picture (864 x 1080) is taken from the very same places: only the lens is longer, so its width is this
+# share of the wide picture's. 0.45 would be a plain crop; the room at the end needs more of the wall and gets it.
+TALL = takes.pchip([0, 48, 84, 106, 136, 160, 207, 284, 326, END], [0.50, 0.50, 0.58, 0.58, 0.47, 0.47, 0.62, 0.62, 0.86, 0.86])
 
 
 # ------------------------------------------------------------------ stuffs
@@ -246,6 +250,7 @@ class Living(house.House):
 
 class Scene:
     def __init__(self, gpu=False, blur=True, tall=False):
+        self.tall = tall
         bpy.ops.wm.read_factory_settings(use_empty=True)
         self.sc = sc = bpy.context.scene
         sc["mood"] = "stage"
@@ -263,6 +268,7 @@ class Scene:
         self.col.objects.link(self.cam)
         sc.camera = self.cam
         cd.dof.use_dof = True
+        cd.sensor_fit = "HORIZONTAL"
         studio.render_setup(sc, gpu=gpu, transparent=False)
         cy = sc.cycles
         cy.transparent_max_bounces, cy.diffuse_bounces, cy.max_bounces = 12, 5, 9
@@ -497,7 +503,8 @@ class Scene:
         self.cam.location = pos
         self.cam.rotation_euler = (tgt - pos).to_track_quat("-Z", "Y").to_euler("XYZ", self.cam.rotation_euler)
         cd = self.cam.data
-        cd.lens, cd.dof.focus_distance, cd.dof.aperture_fstop = c["lens"], c["focus"], c["fstop"]
+        k = TALL(f) if self.tall else 1.0
+        cd.lens, cd.dof.focus_distance, cd.dof.aperture_fstop = c["lens"] / k, c["focus"], c["fstop"] / k      # the same opening in millimetres: the same blur
         out += [(self.cam, "location"), (self.cam, "rotation_euler"), (cd, "lens"), (cd.dof, "focus_distance"), (cd.dof, "aperture_fstop")]
         return out
 
@@ -528,7 +535,7 @@ def main():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
     out, fr = argv[:2]
     w, h, spp = (int(v) for v in argv[2:5]) if len(argv) > 4 and argv[2].isdigit() else (960, 540, 32)
-    S = Scene(gpu="gpu" in argv, blur="noblur" not in argv)
+    S = Scene(gpu="gpu" in argv, blur="noblur" not in argv, tall="tall" in argv)
     sc = S.sc
     if "blend" in argv:
         bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(out) + ".blend")
