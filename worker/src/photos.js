@@ -2,7 +2,7 @@
 // POST   /api/photos            Turnstile check, limits; answers a new album {id, key}
 //                              {"kind":"wall"} opens an album for a memory wall: more slots, and a crop for each photo
 // PUT    /api/photos/<id>/<n>   one JPEG into slot n (from 0, see KINDS); needs the album's key
-// PUT    /api/photos/<id>/meta  a wall album's crops, {"items":[{slot,frame,size,x,y,zoom}]}; needs the album's key
+// PUT    /api/photos/<id>/meta  a wall album's crops, {"items":[{slot,frame,size,x,y,zoom,wide}]}; needs the album's key
 // DELETE /api/photos/<id>/<n>   the visitor takes a photo back; needs the album's key
 // GET    /api/photos/<id>       a plain page with the photos, for the crew; the id is the secret
 // GET    /api/photos/<id>/<n>   one photo
@@ -79,13 +79,14 @@ export function cleanMeta(text) {
   if (!Array.isArray(items) || items.length > KINDS.wall.slots) return null;
   const seen = new Set(), out = [];
   for (const i of items) {
-    const { slot, frame, size, x, y, zoom } = i || {};
+    const { slot, frame, size, x, y, zoom, wide } = i || {};
     const whole = (v, max) => Number.isInteger(v) && v >= 0 && v <= max;
     const within = (v, min, max) => typeof v === 'number' && v >= min && v <= max;
     if (!whole(slot, KINDS.wall.slots - 1) || seen.has(slot) || !whole(frame, 99) || !['S', 'M', 'L'].includes(size)) return null;
     if (!within(x, 0, 1) || !within(y, 0, 1) || !within(zoom, 1, 10)) return null;
+    if (wide !== undefined && typeof wide !== 'boolean') return null;
     seen.add(slot);
-    out.push({ slot, frame, size, x, y, zoom });
+    out.push({ slot, frame, size, x, y, zoom, wide });
   }
   return out;
 }
@@ -178,7 +179,7 @@ async function open(request, env, human) {
 function page(id, { slots, meta }) {
   const crop = (n) => {
     const m = meta.find((x) => x.slot === n);
-    return m ? `<p>Frame ${m.frame}, size ${m.size}. Crop center ${Math.round(m.x * 100)}% from the left, ${Math.round(m.y * 100)}% from the top, zoom ${m.zoom.toFixed(2)}.</p>` : '';
+    return m ? `<p>Frame ${m.frame}, size ${m.size}${m.wide === undefined ? '' : m.wide ? ', on its side' : ', upright'}. Crop center ${Math.round(m.x * 100)}% from the left, ${Math.round(m.y * 100)}% from the top, zoom ${m.zoom.toFixed(2)}.</p>` : '';
   };
   const pics = slots.map((n) => `<a href="/api/photos/${id}/${n}"><img src="/api/photos/${id}/${n}" alt="Photo ${n + 1}"></a>${crop(n)}`).join('');
   const html = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Job photos</title>
