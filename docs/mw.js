@@ -1,5 +1,6 @@
-/* The memory wall: size, layout, look, wall color and the visitor's own photos, drawn on the room. Photos are shown from the phone's memory and never sent:
-   the face finder that picks the crop runs on the phone too. */
+/* The memory wall: size, layout, look, wall color and the visitor's own photos, drawn on the room. Photos are shown from the phone's memory, and the face finder that picks the crop runs on the phone too.
+   Nothing is sent while the visitor plays. Once they start filling in the request form, small copies of the photos on the wall and the crop of each go to /api/photos,
+   and the form (app.js) attaches that album to the request. On the closed page there is no form to fill in, so nothing is ever sent. */
 (function () {
   var lab = document.querySelector('[data-mw]');
   if (!lab) return;
@@ -93,7 +94,7 @@
     tag.textContent = 'Your photos: ' + have + ' of ' + n;
     tryB.textContent = picked >= 0 ? 'Replace this photo' : have < n ? 'Add ' + (n - have) + ' more' : 'Change a photo';
     tryS.textContent = picked >= 0 ? 'Or tap another frame and the two swap places.'
-      : have < n ? 'Tap a photo to move it, zoom it or swap it. Nothing is uploaded.'
+      : have < n ? 'Tap a photo to move it, zoom it or swap it.'
       : 'Tap a photo on the wall to move it, zoom it or change it.';
   }
   // Frame and mat are inches too, so they follow the width of the room.
@@ -110,6 +111,7 @@
     if (bar) bar.textContent = 'I want this wall, ' + usd + (byPhoto ? ' + paint' : '');
     paint.style.backgroundColor = cfg.walls[wall];
     ticket(usd + (byPhoto ? ' + paint' : ''), painted ? label('wall') + ' wall' + (byPhoto ? ', price by photo' : '') : 'Wall stays as it is');
+    touch();
     if (!details) return;
     // The request carries our three lines and then the visitor's own note.
     var extra = note ? note.value.trim() : '';
@@ -351,6 +353,129 @@
   });
   window.addEventListener('resize', function () { scale(); sum(); });
   if (note) note.addEventListener('input', sum);
+  // ---- The photos travel with the request ----
+  // Works only next to a live request form. A copy of each photo on the wall (1600 px at most, the server's limit) goes into a wall album,
+  // and one list says which frame each is in and what part of it shows. Print-size originals are asked for later.
+  var qform = document.getElementById('qform'), sentEl = document.querySelector('[data-mw-sent]');
+  var API = '/api/photos', SIDE = 1600, BYTES = 880 * 1024, SLOTS = 16;
+  var album = null, started = false, busy = false, again = false, failed = false, waiters = [], lastMeta = '', timer = 0;
+  function onWall() { return own ? mine.slice(0, +val('set')).filter(Boolean) : []; }
+  function arrived() { return onWall().filter(function (p) { return p.up; }).length; }
+  function say() {
+    if (!sentEl) return;
+    var n = onWall().length, got = arrived();
+    sentEl.hidden = !qform || !n;
+    sentEl.textContent = failed ? 'Your photos did not go through. Send the request anyway, we will ask for them by text.'
+      : !started ? 'Your ' + (n === 1 ? 'photo goes' : n + ' photos go') + ' with the request, framed the way you set ' + (n === 1 ? 'it' : 'them') + '.'
+      : got < n ? 'Sending your photos: ' + got + ' of ' + n + '…'
+      : 'Your ' + (n === 1 ? 'photo is' : n + ' photos are') + ' with us, framed the way you set ' + (n === 1 ? 'it' : 'them') + '.';
+  }
+  function shrink(p) {
+    return new Promise(function (ok, no) {
+      var im = new Image();
+      im.onerror = no;
+      im.onload = function () {
+        var k = Math.min(1, SIDE / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas'), g;
+        c.width = Math.max(1, Math.round(im.naturalWidth * k)); c.height = Math.max(1, Math.round(im.naturalHeight * k));
+        g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height);
+        (function press(q) {
+          c.toBlob(function (b) {
+            if (b && b.size > BYTES && q > .35) return press(q - .15);
+            b && b.size <= BYTES ? ok(b) : no();
+          }, 'image/jpeg', q);
+        })(.82);
+      };
+      im.src = p.u;
+    });
+  }
+  function call(method, path, body, headers) {
+    var ac = window.AbortController ? new AbortController() : null, t = setTimeout(function () { if (ac) ac.abort(); }, 30000);
+    return fetch(API + path, { method: method, body: body, headers: headers || {}, signal: ac ? ac.signal : undefined })
+      .then(function (r) { return r.json(); }).then(function (o) { clearTimeout(t); return o; }, function (e) { clearTimeout(t); throw e; });
+  }
+  function openAlbum() {
+    if (album) return Promise.resolve();
+    return new Promise(function (ok, no) {
+      if (!window.ddcHuman) return no();
+      window.ddcHuman(function (token) {
+        if (!token) return no();
+        call('POST', '', JSON.stringify({ token: token, kind: 'wall' }), { 'content-type': 'application/json' }).then(function (o) {
+          // A server that does not know wall albums answers with a small one: better no photos than six of ten.
+          if (!o.ok || !(o.max >= SLOTS)) return no();
+          album = { id: o.id, key: o.key, slots: {} }; ok();
+        }, no);
+      });
+    });
+  }
+  function meta() {
+    var ks = keys(), items = [];
+    mine.slice(0, +val('set')).forEach(function (p, i) {
+      if (!p || !p.up) return;
+      var v = crop(p, ks[i]);
+      items.push({ slot: p.slot, frame: i + 1, size: ks[i].toUpperCase(), x: +v.cx.toFixed(4), y: +v.cy.toFixed(4), zoom: +(p.manual ? p.z : 1).toFixed(3) });
+    });
+    return JSON.stringify({ items: items });
+  }
+  // One step at a time: take back what left the wall, send what is new, then the list of crops.
+  function step() {
+    var wall = onWall(), key = { 'x-photo-key': album.key }, gone = -1, next = null, slot = 0, m;
+    Object.keys(album.slots).forEach(function (n) { if (gone < 0 && wall.indexOf(album.slots[n]) < 0) gone = +n; });
+    if (gone >= 0) return call('DELETE', '/' + album.id + '/' + gone, undefined, key).then(function (o) {
+      if (!o.ok) throw 0;
+      album.slots[gone].up = false; delete album.slots[gone]; return step();
+    });
+    next = wall.filter(function (p) { return !p.up; })[0];
+    if (next) {
+      while (album.slots[slot]) slot += 1;
+      if (slot >= SLOTS) throw 0;
+      return shrink(next).then(function (blob) {
+        function put() { return call('PUT', '/' + album.id + '/' + slot, blob, { 'content-type': 'image/jpeg', 'x-photo-key': album.key }); }
+        // "taken": the first try did arrive and only its answer was lost.
+        return put().catch(put).then(function (o) { if (!o.ok && o.error !== 'taken') throw 0; });
+      }).then(function () { next.slot = slot; next.up = true; album.slots[slot] = next; say(); return step(); });
+    }
+    m = meta();
+    if (m === lastMeta) return Promise.resolve();
+    return call('PUT', '/' + album.id + '/meta', m, { 'content-type': 'application/json', 'x-photo-key': album.key }).then(function (o) {
+      if (!o.ok) throw 0;
+      lastMeta = m;
+    });
+  }
+  function sync() {
+    if (!started || failed) return finish();
+    if (busy) { again = true; return; }
+    if (!album && !onWall().length) return finish();
+    busy = true; again = false; say();
+    openAlbum().then(step).then(function () {
+      busy = false; say();
+      if (again) sync(); else finish();
+    }, function () { busy = false; failed = true; say(); finish(); });
+  }
+  function finish() { waiters.splice(0).forEach(function (f) { f(); }); }
+  // Called after every change on the wall; once the visitor is in the form, the album follows the wall.
+  function touch() {
+    say();
+    if (!started) return;
+    clearTimeout(timer); timer = setTimeout(sync, 600);
+  }
+  if (qform && qform.dataset.api) {
+    qform.addEventListener('focusin', function () { if (!started) { started = true; sync(); } });
+    window.ddcPhotos = {
+      ref: function () { return album && arrived() ? { id: album.id, key: album.key } : undefined; },
+      url: function () { return album && arrived() ? location.origin + API + '/' + album.id : ''; },
+      settled: function (ms, cb) {
+        var done = false;
+        function once() { if (!done) { done = true; cb(); } }
+        clearTimeout(timer); started = true; waiters.push(once); setTimeout(once, ms); sync();
+      },
+      // The request has gone with its album: a second request from the same page starts a new one.
+      sent: function () {
+        if (album) Object.keys(album.slots).forEach(function (n) { album.slots[n].up = false; });
+        album = null; lastMeta = ''; started = false; failed = false; say();
+      }
+    };
+  }
+
   hang(); sum();
   // The request form restores an earlier draft of its text on "pageshow"; what is chosen on the wall is newer.
   window.addEventListener('pageshow', function () { setTimeout(sum, 0); });

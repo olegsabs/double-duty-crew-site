@@ -81,7 +81,7 @@ def designer():
     <div class="mw-act" hidden><button type="button" data-act="edit">Move &amp; zoom</button><button type="button" data-act="swap">Replace</button><button type="button" data-act="done">Done</button></div>
   </div>
   <div class="mw-panel">
-    <label class="mw-try"><input type="file" accept="image/*" multiple>{{camera}}<span><b>Start with your photos</b><small>Add them all at once and the wall sizes itself to fit. They stay on your phone.</small></span></label>
+    <label class="mw-try"><input type="file" accept="image/*" multiple>{{camera}}<span><b>Start with your photos</b><small>Add them all at once and the wall sizes itself to fit. They stay on your phone until you send a request.</small></span></label>
     <p class="mw-fit" hidden></p>
     <fieldset><legend>How many?</legend><div class="mw-row">{sets}</div></fieldset>
     <fieldset><legend>Which layout?</legend><div class="mw-row">{layouts}</div></fieldset>
@@ -125,6 +125,7 @@ def page(b):
         <p class="mw-tprice"><output data-mw-total>{usd(W["prices"]["10"])}</output><small>Prints, frames, delivery and hanging. Before sales tax.</small></p>
         <ul class="mw-chips" data-mw-chips></ul>
         <a class="mw-change" href="#wall">Change something</a>
+        <p class="mw-sent" data-mw-sent role="status" hidden></p>
       </div>
       <ul class="mw-promise"><li>{TICK}Pay nothing today</li><li>{TICK}You see your wall first</li><li>{TICK}Two rounds of changes included</li></ul>
     </div>"""

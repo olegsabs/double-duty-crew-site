@@ -102,6 +102,7 @@
 .mw-tprice small{font-size:14px;color:var(--muted)}
 .mw-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
 .mw-chips li{padding:5px 11px;border-radius:100px;background:var(--sand-2);font-size:14px;font-weight:500}
+.mw-sent{margin:0;font-size:14px;opacity:.78}
 .mw-change{justify-self:start;font-size:14px;color:var(--teal);text-underline-offset:3px}
 .mw-promise{display:grid;gap:6px;margin:10px 0 0;padding:14px 18px 16px;list-style:none;border-top:1px dashed var(--rule);font-size:15px;font-weight:500}
 .mw-promise li{display:flex;align-items:center;gap:8px}
