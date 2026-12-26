@@ -67,7 +67,7 @@ TAKE = dict(glide=True, keys=[dict(K1, f=0)] + planb._move(48, K1, 84, K2, 1) + 
 PATH = takes.Path(TAKE, {})
 # The upright picture (864 x 1080) is taken from the very same places: only the lens is longer, so its width is this
 # share of the wide picture's. 0.45 would be a plain crop; the room at the end needs more of the wall and gets it.
-TALL = takes.pchip([0, 48, 84, 106, 136, 160, 207, 284, 326, END], [0.50, 0.50, 0.58, 0.58, 0.47, 0.47, 0.62, 0.62, 0.86, 0.86])
+TALL = takes.pchip([0, 48, 84, 106, 136, 160, 207, 284, 326, 370, END], [0.50, 0.50, 0.58, 0.58, 0.47, 0.47, 0.62, 0.62, 0.97, 0.97, 0.88])
 
 
 # ------------------------------------------------------------------ stuffs
