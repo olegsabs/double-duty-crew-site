@@ -36,7 +36,7 @@ from house import bx, cyl, pillow
 from physics import LAG_TRAVEL, R
 
 MM = 0.001
-END = 431
+END = 425
 WY, PZ = planb.WALL_Y, planb.PLATE_Z
 XL, XR, YB, HT = -2400.0, 2400.0, -5500.0, 2650.0
 WIN = (-1700.0, -500.0, 900.0, 2400.0)                    # in the left wall: y0 y1 z0 z1
@@ -56,13 +56,13 @@ def room(x, y, z):
 
 
 K1 = dict(at=room(175, 222, 1139), az=-80.0, el=5.0, w=0.16, lens=90, fstop=18)
-K2 = dict(at=room(230, 150, 1290), az=-64.0, el=9.0, w=2.35, lens=35, fstop=11)       # the whole television on its way: its back and brackets, its edge, then its face
-K4 = dict(at=room(150, 219, 1398), az=-90.0, el=1.5, w=0.42, lens=70, fstop=18)       # down the slit: the hooks go over the rail
+K2 = dict(at=room(230, 150, 1290), az=-57.0, el=9.0, w=2.50, lens=35, fstop=11)       # the whole television on its way: its back and brackets, its edge, then its face
+K4 = dict(at=room(150, 219, 1396), az=-90.0, el=1.5, w=0.35, lens=70, fstop=18)       # down the slit: the hooks go over the rail
 K5 = dict(at=room(1450, 140, 1450), az=-38.0, el=28.0, w=1.60, lens=35, fstop=8)
 K7 = dict(at=room(230, -50, 930), az=-15.0, el=10.0, w=4.15, lens=35, fstop=8)
 K9 = dict(at=room(150, 0, 900), az=-12.0, el=9.0, w=4.80, lens=35, fstop=8)
-TAKE = dict(glide=True, keys=[dict(K1, f=0)] + planb._move(48, K1, 84, K2, 1) + planb._move(100, dict(K2, w=2.30), 134, K4, 1)
-            + planb._move(160, K4, 215, K5, 1) + planb._move(281, K5, 330, K7, 2) + planb._move(376, K7, 420, K9, 1) + [dict(K9, w=4.76, f=END)])
+TAKE = dict(glide=True, keys=[dict(K1, f=0)] + planb._move(48, K1, 84, K2, 1) + planb._move(106, dict(K2, w=2.44), 136, K4, 1)
+            + planb._move(160, K4, 207, K5, 1) + planb._move(284, K5, 326, K7, 2) + planb._move(370, K7, 414, K9, 1) + [dict(K9, w=4.76, f=END)])
 PATH = takes.Path(TAKE, {})
 
 
@@ -118,6 +118,21 @@ def linen_shade(name):
     materials._made[name] = m
 
 
+def speckled(name):
+    """Thrown stoneware: iron specks, throwing rings, a dry glaze."""
+    m, g, b = materials._new(name)
+    p = g.add("ShaderNodeTexCoord").outputs["Object"]
+    _x, _y, z = g.sep(p)
+    sp = g.maprange(g.noise(p, 420.0, 2.0, 0.5), 0.70, 0.76, 0.0, 0.75)
+    cloud = g.noise(p, 14.0, 3.0, 0.6)
+    ring = g.math("SINE", g.math("ADD", g.math("MULTIPLY", z, 900.0), g.math("MULTIPLY", cloud, 5.0)))
+    g.set(b, "Base Color", g.mix(sp, g.mix(cloud, (0.36, 0.32, 0.265, 1), (0.50, 0.455, 0.385, 1)), (0.07, 0.045, 0.03, 1)))
+    g.set(b, "Roughness", g.maprange(cloud, 0.3, 0.7, 0.55, 0.8))
+    h = g.math("ADD", g.math("MULTIPLY", ring, 0.5), g.noise(p, 700.0, 3.0, 0.6))
+    g.set(b, "Normal", g.add("ShaderNodeBump", Strength=0.35, Distance=0.0005, Height=h).outputs[0])
+    materials._made[name] = m
+
+
 def pages(name):
     m, g, b = materials._new(name)
     x, y, z = g.sep(g.add("ShaderNodeTexCoord").outputs["Object"])
@@ -162,6 +177,10 @@ class Living(house.House):
         plaster("plaster", WALL)
         C.brushed("trim", (0.66, 0.635, 0.58), 0.34)
         C.leafy("leaf")
+        for n in materials._made["leaf"].node_tree.nodes:                                     # leaves are half matt; a hard sheen is plastic
+            if n.type == "BSDF_PRINCIPLED":
+                n.inputs["Roughness"].default_value = 0.52
+                n.inputs["Specular IOR Level"].default_value = 0.35
         woven("wool", (0.20, 0.165, 0.125), (0.33, 0.28, 0.215), 150.0, 0.0060, 0.2)
         woven("chair", (0.020, 0.050, 0.046), (0.038, 0.082, 0.074), 1100.0)
         woven("linenc", (0.52, 0.46, 0.36), (0.66, 0.60, 0.49), 1300.0)
@@ -290,6 +309,10 @@ class Scene:
         build._attach(tv["root"], a, Matrix.Translation(origin))
         self.tv, self.glass = tv["root"], tv["glass"]
         self.glass["on"] = 0.0
+        for n in T.mat("screen").node_tree.nodes:                                              # a semi-matt panel: the room in it is soft, never a second window
+            if n.type == "BSDF_PRINCIPLED":
+                n.inputs["Roughness"].default_value = 0.27
+                n.inputs["Specular IOR Level"].default_value = 0.30
         self.steel = [bpy.data.objects["PLATE"], tv["brackets"], *[o for p in self.lag.values() for o in p]]
 
     def shelves(self):
@@ -318,6 +341,9 @@ class Scene:
         v = sceneb._vase(self.col)
         v.matrix_world = Matrix.Translation(Vector((1640, 130, SZ["LO"])) * MM) @ Matrix.Rotation(0.7, 4, "Z")
         self.vase = v
+        speckled("speck")
+        v.data.materials.clear()
+        v.data.materials.append(materials._made["speck"])
         z, bk = 0.0, []
         mats = ["cover1", "cover2", "cover3", "pages"]
         for i, (w, d, h, a) in enumerate(((244, 172, 27, 0), (232, 164, 21, 3), (212, 150, 24, -4))):
@@ -376,11 +402,17 @@ class Scene:
             self.box.append(a)
         # one more looks down the slit behind the television while it is hung: the hooks and the rail get a lit side
         self.slit = studio.area("Slit", (1.45, 0.216, 1.50), (0.15, 0.225, 1.40), 0.05, 0, (1.0, 0.95, 0.88), size_y=0.16, spread=120, collection=col)
-        self.slit.visible_camera = self.slit.visible_glossy = False
+        self.slit.visible_camera = False
         deep = bpy.data.collections.new("Slit")
         for o in (*self.steel, bpy.data.objects["FRAME"], bpy.data.objects["WALL_TV"]):
             deep.objects.link(o)
         self.slit.light_linking.receiver_collection = deep
+        # and the wall beside them is lifted out of black, as a white card held next to the lens would do
+        self.card = studio.area("Card", (1.75, -0.35, 1.55), (0.62, 0.24, 1.40), 0.5, 0, (1.0, 0.93, 0.84), size_y=0.5, spread=140, collection=col)
+        self.card.visible_camera = self.card.visible_glossy = False
+        only = bpy.data.collections.new("Card")
+        only.objects.link(bpy.data.objects["WALL_TV"])
+        self.card.light_linking.receiver_collection = only
         w = bpy.data.worlds.new("Sky")
         w.use_nodes = True
         self.sc.world = w
@@ -404,7 +436,7 @@ class Scene:
     @staticmethod
     def dusk(f):
         e = lambda a, b: C.span(f, a, b)                                                       # noqa: E731
-        return dict(sun=1 - e(370, 410), sky=1 - 0.80 * e(372, 414), lamp=e(385, 391), tv=e(403, 415), hall=1 - 0.93 * e(372, 402), warm=e(370, 406))
+        return dict(sun=1 - e(364, 404), sky=1 - 0.70 * e(366, 408), lamp=e(379, 385), tv=e(397, 409), hall=1 - 0.66 * e(366, 396), warm=e(364, 400))
 
     def pose(self, f):
         """Writes the pose; returns the (object, data path) pairs that change over the film."""
@@ -451,12 +483,13 @@ class Scene:
         self.bulb.data.energy = 1e-4 + 62.0 * q["lamp"]
         for a in self.box:
             a.data.energy = 9.0 * (0.12 + 0.88 * q["sky"])
-        self.slit.data.energy = 1e-6 + 7.0 * C.span(f, 118, 138) * (1 - C.span(f, 160, 174))
+        self.slit.data.energy = 1e-6 + 0.26 * C.span(f, 118, 138) * (1 - C.span(f, 159, 167))
+        self.card.data.energy = 1e-6 + 2.2 * C.span(f, 118, 138) * (1 - C.span(f, 159, 178))
         self.glass["on"], self.hall["on"] = 0.62 * float(q["tv"]), float(q["hall"])
         a, b = Vector((0.55, 0.74, 1.0)), Vector((0.10, 0.20, 0.55))
-        self.bg.inputs[0].default_value = (*a.lerp(b, 1 - (q["sky"] - 0.20) / 0.80), 1)
+        self.bg.inputs[0].default_value = (*a.lerp(b, 1 - (q["sky"] - 0.30) / 0.70), 1)
         self.bg.inputs[1].default_value = 1.4 * q["sky"]
-        out += [(s, "energy"), (s, "color"), (self.win.data, "energy"), (self.back.data, "energy"), (self.bulb.data, "energy"), *[(a_.data, "energy") for a_ in (*self.box, self.slit)],
+        out += [(s, "energy"), (s, "color"), (self.win.data, "energy"), (self.back.data, "energy"), (self.bulb.data, "energy"), *[(a_.data, "energy") for a_ in (*self.box, self.slit, self.card)],
                 (self.glass, '["on"]'), (self.hall, '["on"]'), (self.bg.inputs[0], "default_value"), (self.bg.inputs[1], "default_value")]
         # camera
         c = PATH.at(f)
