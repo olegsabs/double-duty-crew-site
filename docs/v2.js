@@ -397,6 +397,11 @@ const locales = {
     "від $149",
     "desde $149"
   ],
+  "from.A5c": [
+    "от $69",
+    "від $69",
+    "desde $69"
+  ],
   "from.A3n": [
     "от $69",
     "від $69",
@@ -482,6 +487,11 @@ const locales = {
     "Дзеркало",
     "Espejo"
   ],
+  "tag.chair": [
+    "Кресло",
+    "Крісло",
+    "Sillón"
+  ],
   "tag.vanity": [
     "Туалетный столик",
     "Туалетний столик",
@@ -496,6 +506,11 @@ const locales = {
     "Стеллаж",
     "Стелаж",
     "Estantería"
+  ],
+  "task.chair": [
+    "Кресло",
+    "Крісло",
+    "Sillón"
   ],
   "task.side": [
     "Маленький приставной столик",
@@ -1343,7 +1358,7 @@ const notes = form.elements.details;
 const groups = all('[data-group]',builder);
 const usd = n=>'$'+n;
 // Furniture volume discount: 3-4 pieces 5% off the assembly lines, 5 or more 10%, rounded to a dollar.
-const PIECES = ['bed','twin','night','side','dresser','desk','console','shelf','vanity','crib'];
+const PIECES = ['bed','twin','night','side','chair','dresser','desk','console','shelf','vanity','crib'];
 // Assembly is priced by the model, so its prices read "from" until the box label is seen.
 // What changes the price most is one tap under the line: the size of the bed, the drawers of the dresser.
 let kinds = {};
