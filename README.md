@@ -30,6 +30,8 @@ A page of its own: 5, 10 or 15 of the visitor's photos printed, framed and hung 
 - `"on": false` (now): an unlisted preview address, noindex, no ad tags, a form that cannot send. The build fails if the closed page could send a request.
 - `"on": true`: the page moves to `/lp/memory-wall/` with the ad tags and the live form.
 
+The visitor's photos never leave the phone. Each one is cropped to the print of its frame (8x10, 11x14, 16x20): around the faces if there are any, and the visitor can move and zoom it by hand. The faces are found in the browser by `@vladmandic/face-api` 1.7.15 (MIT, its tiny face detector), kept in `src/static/mw/face/` and fetched only after photos are picked. A photo under 100 dots per inch of print gets a mark. None of this travels with the request yet: the real photos arrive later, by the private upload link.
+
 Before `"on": true`: the LLC and its bank account, the accountant's answer on sales tax and the registration for it, one test order from the printer, a private upload link for client photos with deletion after 30 days, Oleg's yes to the prices. After it: one test request from the live page, then the ads go to review, then Oleg's yes to the date and the cap.
 
 ## Seasons (`src/seasons.py`, `src/seasons.json`)
