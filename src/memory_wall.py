@@ -148,6 +148,7 @@ def page(b):
   <div class="row"><span>{escape(SITE['hours_en'])}</span><a class="push" href="/privacy/">{escape(t['pp'])}</a><a href="/terms/">{escape(t['terms'])}</a></div>
   <p class="fine">{escape(t['fine'])} The room and the photos in it are stock pictures, not our job. Frame sizes on the wall are approximate.</p>
 </div></footer>
+<div class="mw-peek" data-mw-peek inert aria-hidden="true"></div>
 <div class="sticky" data-sticky><a class="btn btn-accent" href="#quote" data-mw-bar>I want this wall</a><a class="btn btn-light" {call}>Call</a></div>
 <script src="/app.js?v={b.ASSET_V}" defer></script>
 <script src="/mw.js?v={V}" defer></script>
