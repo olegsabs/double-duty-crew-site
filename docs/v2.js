@@ -637,6 +637,21 @@ const locales = {
     "Дитяча",
     "Cuarto del bebé"
   ],
+  "film.watch": [
+    "Смотреть, как собирается",
+    "Дивитися, як збирається",
+    "Ver cómo se arma"
+  ],
+  "film.close": [
+    "Закрыть",
+    "Закрити",
+    "Cerrar"
+  ],
+  "film.build": [
+    "Собрать эту комнату",
+    "Зібрати цю кімнату",
+    "Armar esta habitación"
+  ],
   "room.note": [
     "Комнаты для примера, это не фото наших работ.",
     "Кімнати для прикладу, це не фото наших робіт.",
@@ -1433,6 +1448,7 @@ function showRoom(name,style=seen[name]){
   seen[name]=open.dataset.kit;
   for(const kit of kits)kit.hidden=kit!==open;
   $('.v2-styles').hidden=row.length<2;
+  $('.v2-watch').hidden=!open.dataset.film;
   for(const b of all('[data-style]'))b.setAttribute('aria-pressed',String(b.dataset.style===open.dataset.kit));
   for(const tab of all('[data-tab]'))tab.setAttribute('aria-pressed',String(tab.dataset.tab===name));
 }
@@ -1602,6 +1618,23 @@ function changePlan(sync=true){
 }
 for(const tab of all('[data-tab]')) tab.addEventListener('click',()=>showRoom(tab.dataset.tab));
 for(const b of all('[data-style]')) b.addEventListener('click',()=>showRoom('bed',b.dataset.style));
+// The film of the open room: nothing is fetched before the tap, and closing drops the download.
+const reel=$('#v2-reel'), screen=$('video',reel);
+$('.v2-watch').addEventListener('click',()=>{
+  const kit=kits.find(k=>!k.hidden);
+  // A phone held upright gets the 4:5 cut once the room has one (data-tall).
+  const tall='tall' in kit.dataset && matchMedia('(max-width:640px) and (orientation:portrait)').matches;
+  const src='/rooms/film/'+kit.dataset.film+(tall?'-tall':'-wide');
+  $('#v2-reel-title').textContent=$('[data-tab][aria-pressed=true] [data-i18n]').textContent;
+  reel.classList.toggle('tall',tall);
+  screen.poster=src+'.webp';
+  screen.src=src+'.mp4';
+  reel.showModal();
+  if(!motionOff.matches) screen.play().catch(()=>{});
+});
+for(const b of all('[data-film-close]')) b.addEventListener('click',()=>reel.close());
+reel.addEventListener('click',event=>{ if(event.target===reel) reel.close(); });
+reel.addEventListener('close',()=>{ screen.pause(); screen.removeAttribute('src'); screen.load(); });
 for(const chip of all('[data-chip]')) chip.addEventListener('click',()=>{
   const field=fields[chip.dataset.chip];
   put(field,selected(field)?0:1);
