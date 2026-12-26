@@ -68,6 +68,20 @@ def lamps(R, name):
         R.glow((x, y, 1400), 9., 60)
 
 
+def layer(o):
+    """The height that decides who lands first. Cloth hangs lower than what it lies on, and a plant's leaves come together."""
+    n = o.name
+    if n.startswith('DUVET'):
+        return .33                              # over the mattress (.30), under the throw
+    if n.startswith('THROW'):
+        return .36
+    if n.startswith('BT') and n[2:3].isdigit() or n.startswith('BR') and n[2:3].isdigit():
+        return .84                              # bottles and brushes after the vanity's top
+    if n.startswith(('LF', 'SLF')):
+        return 1.62 if n.startswith('LF') else 1.75
+    return bottom(o)
+
+
 class Film:
     def __init__(s, name, fmt):
         bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -94,14 +108,14 @@ class Film:
         order = ORDER[name]
         slot = (A1 - A0 - FALL) / len(order)
         for i, k in enumerate(order):
-            obs = sorted(s.R.items[k], key=bottom)
-            low = [0.0 if (name, k) in UNIT else bottom(o) for o in obs]
+            obs = sorted(s.R.items[k], key=layer)
+            low = [0.0 if (name, k) in UNIT else layer(o) for o in obs]
             steps = sorted(set(round(z, 2) for z in low))
             gap = min(3.0, slot * .85 / max(1, len(steps) - 1))
             xs = [middle(o) for o in obs]
             x0, wide = min(xs), max(.4, max(xs) - min(xs))
             for o, z, x in zip(obs, low, xs):
-                f0 = A0 + i * slot + gap * steps.index(round(z, 2)) + (0 if (name, k) in UNIT else (min(5, .7 * gap) if (name, k) in STACK else 5) * (0 if (name, k) in STACK and o.dimensions.x > .3 else (x - x0) / wide))
+                f0 = A0 + i * slot + gap * steps.index(round(z, 2)) + (0 if (name, k) in UNIT or o.name.startswith(('LF', 'SLF')) else (min(5, .7 * gap) if (name, k) in STACK else 5) * (0 if (name, k) in STACK and o.dimensions.x > .3 else (x - x0) / wide))
                 s.pieces.append((o, o.matrix_world.copy(), f0))
         for k, obs in s.R.items.items():
             for o in obs:
