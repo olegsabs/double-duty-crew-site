@@ -11,3 +11,6 @@ One take, 414 frames at 24 fps. Storyboard: shared folder `handyman/rooms-film/v
 Needs the home film's sources, `DD_SRC` (v2.1 `src/`), and the walnut scans, `DD_TEX`. Not part of the site build.
 
 `tall` renders the upright picture for phones (864 x 1080) from the same camera places with a longer lens; `python3 check.py tall` checks it.
+
+Other rooms: `roombase.py` is the shared room (walls, window, sun, dusk, camera, command line), one file per room on top of it
+(`beauty.py`), `python3 check_room.py beauty hit` checks a room.
