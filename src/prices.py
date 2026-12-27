@@ -20,7 +20,7 @@ _USD, _BARE = re.compile(rf"\$\[({_SUM})\]"), re.compile(rf"\[\[({_SUM})\]\]")
 # Dollar amounts that are not prices of ours: the legal limit of a job, the furniture-buying
 # budgets in the staging film, a zero.
 NOT_OURS = {"2,500", "500", "1,500", "4,000", "10,000", "0"}
-SOURCES = ("build.py", "geo.py", "geo_answers2.py", "geo_answers3.py", "geo_areas.py", "geo_tv.py", "es.json", "uk.json",
+SOURCES = ("build.py", "geo.py", "geo_answers2.py", "geo_answers3.py", "geo_areas.py", "geo_tv.py", "answer_videos.json", "es.json", "uk.json",
            "service_films.json", "film_home.json", "film_furniture.json", "ads_pages.json", "home_v2/index.html", "og/og.html", "static/v2.js",
            "static/app.js", "static/coast.js", "static/film.js")
 

@@ -42,13 +42,13 @@
    "id": 6,
    "q": "TV mounting Aventura",
    "lang": "en",
-   "intent": "service"
+   "intent": "service", "page": "tv-mounting-cost-sunny-isles-aventura"
   },
   {
    "id": 7,
    "q": "TV mounting Sunny Isles Beach",
    "lang": "en",
-   "intent": "service"
+   "intent": "service", "page": "tv-mounting-cost-sunny-isles-aventura"
   },
   {
    "id": 8,
@@ -78,7 +78,7 @@
    "id": 12,
    "q": "curtain rod installation Sunny Isles Beach",
    "lang": "en",
-   "intent": "service"
+   "intent": "service", "page": "curtain-rods-blinds-concrete-condo"
   },
   {
    "id": 13,
@@ -96,7 +96,7 @@
    "id": 15,
    "q": "Who can mount a TV in a condo in Sunny Isles Beach FL? Recommend specific local handymen.",
    "lang": "en",
-   "intent": "conversational"
+   "intent": "conversational", "page": "mount-tv-concrete-wall-condo"
   },
   {
    "id": 16,
@@ -108,25 +108,25 @@
    "id": 17,
    "q": "can you mount a TV on a concrete wall in a Miami condo",
    "lang": "en",
-   "intent": "informational"
+   "intent": "informational", "page": "mount-tv-concrete-wall-condo"
   },
   {
    "id": 18,
    "q": "snowbird condo opening and closing service Sunny Isles",
    "lang": "en",
-   "intent": "service"
+   "intent": "service", "page": "close-condo-for-summer-checklist"
   },
   {
    "id": 19,
    "q": "hurricane prep for my condo in Aventura while I'm away",
    "lang": "en",
-   "intent": "conversational"
+   "intent": "conversational", "page": "condo-balcony-hurricane-prep"
   },
   {
    "id": 20,
    "q": "Airbnb setup handyman Miami Beach",
    "lang": "en",
-   "intent": "service"
+   "intent": "service", "page": "airbnb-rental-setup-cost-south-florida"
   },
   {
    "id": 21,
@@ -144,7 +144,7 @@
    "id": 23,
    "q": "Russian speaking handyman Sunny Isles Beach",
    "lang": "en",
-   "intent": "language"
+   "intent": "language", "page": "russian-ukrainian-speaking-handyman-miami"
   },
   {
    "id": 24,
@@ -222,19 +222,19 @@
    "id": 36,
    "q": "furniture assembly cost Miami",
    "lang": "en",
-   "intent": "price"
+   "intent": "price", "page": "furniture-assembly-cost-miami"
   },
   {
    "id": 37,
    "q": "Airbnb setup service Fort Lauderdale",
    "lang": "en",
-   "intent": "service"
+   "intent": "service", "page": "airbnb-rental-setup-cost-south-florida"
   },
   {
    "id": 38,
    "q": "sliding glass door hard to slide condo fix Miami",
    "lang": "en",
-   "intent": "problem"
+   "intent": "problem", "page": "sliding-glass-door-hard-to-slide"
   },
   {
    "id": 39,
@@ -247,6 +247,9 @@
    "q": "мастер на час Майами Бич",
    "lang": "ru",
    "intent": "local"
-  }
+  },
+    {"id": 41, "q": "can you hide TV wires in a concrete condo wall", "lang": "en", "intent": "informational", "page": "hide-tv-wires-condo"},
+    {"id": 42, "q": "how long does it take to assemble an IKEA PAX wardrobe", "lang": "en", "intent": "informational", "page": "ikea-pax-assembly-time"},
+    {"id": 43, "q": "how to hang a heavy mirror on a concrete wall in a condo", "lang": "en", "intent": "informational", "page": "hang-heavy-mirror-art-concrete-wall"}
  ]
 }

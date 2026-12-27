@@ -2327,8 +2327,10 @@ def area_page(lang, a):
 
 # ---- GEO / AEO pages (content in geo.py; owned by the GEO loop, see geo/README.md) ----
 import geo as G  # noqa: E402
+import answer_videos as AV  # noqa: E402
 
 SVC_BY_SLUG = {s["slug"]: s for s in SERVICES}
+AV_V = _h.sha1(b"".join(open(os.path.join(_STATIC, f), "rb").read() for f in ("av.css", "av.js"))).hexdigest()[:8]
 
 
 def answer_url(lang, slug=""):
@@ -2353,6 +2355,8 @@ def answer_page(lang, a):
     t, at, c = T[lang], G.ANSWER_T[lang], a[lang]
     path, paths = answer_url(lang, a["slug"]), {l: answer_url(l, a["slug"]) for l in LANGS}
     url = SITE["domain"] + path
+    video = AV.block(lang, a["slug"])
+    video_sec = sec(*video) + "\n" if video else ""
     steps = "".join(f"<li>{escape(x)}</li>" for x in c["steps"])
     note = f'<p class="from">{escape(c["note"])}</p>' if c["note"] else ""
     rel = link_list([(SVC_BY_SLUG[s][lang]["name"], svc_url(lang, s)) for s in a["services"]])
@@ -2363,7 +2367,9 @@ def answer_page(lang, a):
              "mainEntity": [{"@type": "Question", "name": c["q"], "acceptedAnswer": {"@type": "Answer", "text": c["a"] + " " + " ".join(c["steps"])}}]}
     howto = {"@context": "https://schema.org", "@type": "HowTo", "name": c["q"], "inLanguage": lang,
              "step": [{"@type": "HowToStep", "position": i + 1, "text": x} for i, x in enumerate(c["steps"])]}
-    html = head(t, f'{c["q"]} | {SITE["name"]}', brief(c["a"]), path, paths, [qa_ld, howto])
+    html = head(t, f'{c["q"]} | {SITE["name"]}', brief(c["a"]), path, paths, [qa_ld, howto] + ([AV.video_ld(lang, a["slug"], SITE["domain"], url)] if video else []))
+    if video:
+        html = html.replace("</head>", f'<link rel="stylesheet" href="/av.css?v={AV_V}">\n<script src="/av.js?v={AV_V}" defer></script>\n</head>', 1)
     html += f"""<main id="main">
 <article>
 <section class="hero hero-text"><div class="wrap">
@@ -2373,7 +2379,7 @@ def answer_page(lang, a):
   <p class="from">{escape(at['updated'])}: <time datetime="{a['updated']}">{a['updated']}</time> · {SITE['name']} · <a href="tel:{SITE['phone_e164']}">{SITE['phone_display']}</a></p>
   <div class="cta"><a class="btn btn-accent" href="#quote">{t['quote_btn']}{icon("right")}</a><a class="btn btn-light" href="{sms_href()}" data-ev="sms">{t['text_btn']}</a></div>
 </div></section>
-{sec(escape(at['steps']), f'<ol class="steps">{steps}</ol>{note}')}
+{video_sec}{sec(escape(at['steps']), f'<ol class="steps">{steps}</ol>{note}')}
 {sec(escape(at['related']), rel)}
 </article>
 {form(t)}
@@ -2557,6 +2563,8 @@ def privacy_page():
         third.append("the Meta Pixel, to measure our Facebook and Instagram ads")
     track = ("We use " + ("; ".join(third[:-1]) + "; and " + third[-1] if len(third) > 1 else third[0]) + ". These services set cookies and receive your IP address and device details."
              if third else "This site sets no cookies and runs no advertising trackers.")
+    if AV.shown():
+        track += AV.PRIVACY
     if SITE["cf_web_analytics"]:
         track += (" Cloudflare Web Analytics counts page views and measures how fast pages load for visitors;"
                   " it sets no cookies and does not follow you across sites.")
@@ -2746,6 +2754,7 @@ def check_page():
 
 def main(out):
     check_sources()
+    AV.check({a["slug"] for a in G.ANSWERS})
     here = os.path.dirname(os.path.abspath(__file__))
     if os.path.exists(out):
         shutil.rmtree(out)
@@ -2802,6 +2811,12 @@ def main(out):
     os.makedirs(os.path.join(out, "coast"))
     for f in COAST_PICS:
         shutil.copy(os.path.join(_COAST_DIR, f), os.path.join(out, "coast", f))
+    if AV.shown():  # the files of the answer videos ship only when a page needs them
+        for f in ("av.css", "av.js"):
+            shutil.copy(os.path.join(here, "static", f), os.path.join(out, f))
+        os.makedirs(os.path.join(out, "av"))
+        for v in AV.shown():
+            shutil.copy(os.path.join(AV.POSTERS, v["code"] + ".webp"), os.path.join(out, "av"))
     shutil.copytree(os.path.join(here, "static", "fonts"), os.path.join(out, "fonts"), dirs_exist_ok=True)
     write(out, "/llms.txt", llms_txt())
     write(out, "/robots.txt", "User-agent: *\nAllow: /\nDisallow: /review/\nDisallow: /ru/review/\nDisallow: /uk/review/\nDisallow: /j/\nDisallow: /pay/\nDisallow: /money/\nDisallow: /hq/\nDisallow: /lens/\nDisallow: /gift/\nDisallow: /demo/\n\n"
@@ -2851,3 +2866,6 @@ def main(out):
 
 if __name__ == "__main__":
     main(sys.argv[1])
+    # The question list for the content factory stays in the repository, not on the site: geo/ANSWER-LAYER.md
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "geo", "questions.json"), "w", encoding="utf-8") as f:
+        f.write(fill(json.dumps(AV.questions(G.ANSWERS, SITE["domain"]), ensure_ascii=False, indent=1)) + "\n")
