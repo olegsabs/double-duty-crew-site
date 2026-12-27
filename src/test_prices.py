@@ -43,7 +43,7 @@ for _u in (memory_wall.W["preview"], memory_wall.W["live"], seasons.URL):
 
 # A review names the store's price of the piece, dated in the text.
 for _r in furniture_reviews.REVIEWS:
-    STORE[os.path.join("furniture-reviews", _r["slug"], "index.html")] = {_r["store_price"]}
+    STORE[os.path.join("furniture-reviews", _r["slug"], "index.html")] = {_r[k] for k in ("store_price", "store_other") if k in _r}
 
 
 def amounts(root):

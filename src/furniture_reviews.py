@@ -4,10 +4,10 @@ One entry of furniture_reviews.json is one piece that the crew assembled. The ru
 - only our own hands: the hours, the faults and the advice come from that job, never from other reviews;
 - our own photos only, cropped to the piece, with the owner's yes: no faces, no client name or address. A store's or a brand's picture needs its permission;
 - the store's price is dated and lives in "store_price"; our own price is a menu code in "work";
-- plain links to stores, and the page says who paid."""
+- no links to stores or brands (Oleg, December 26, 2026): the store and the date of its price are named in words, and the page says who paid;
+- three readers, three next steps (choosing, bought, stuck): a button names the thing and the price, a photo is asked for only with the reason."""
 import json
 import os
-import re
 from html import escape
 
 from prices import P
@@ -32,22 +32,49 @@ def work_price(r):
 
 def money(r, text):
     work = work_price(r)
-    return (text.replace("{store}", f'${r["store_price"]:,}').replace("{work}", f"${work:,}")
+    return (text.replace("{store}", f'${r["store_price"]:,}').replace("{work}", f"${work:,}").replace("{other}", f'${r.get("store_other", 0):,}')
             .replace("{total}", f'${r["store_price"] + work:,}'))
 
 
 def rich(r, text):
-    """Escaped text with [words](name of a link)."""
-    return re.sub(r"\[([^\]]+)\]\((\w+)\)", lambda m: f'<a href="{escape(r["links"][m[2]])}" rel="noopener" data-ev="store_out">{m[1]}</a>',
-                  escape(money(r, text)))
+    return escape(money(r, text))
+
+
+def after(b, r, c):
+    """What next: one step for the reader who is choosing, who has bought, who is stuck."""
+    cards = "".join(f'<li><h3>{escape(h)}</h3><p>{rich(r, p)}</p>' + (f'<a class="btn btn-accent" href="#quote">{escape(go)}</a>' if how == "form"
+                    else f'<a class="btn btn-light" href="{b.sms_href()}" data-ev="sms">{escape(go)}</a>') + "</li>" for h, p, go, how in c["next"])
+    return (f'<section class="sec" id="next"><div class="wrap"><h2>{escape(c["next_h"])}</h2><ul class="fr-next-steps">{cards}</ul>'
+            f'<p class="fr-cap">{escape(c["next_p"])}</p></div></section>')
+
+
+def order(b, t, r, c, svc):
+    """The site's own form that already knows the piece and the price."""
+    own = {**t, "form_h": escape(c["form_h"]), "form_p": rich(r, c["form_p"]), "api_p": rich(r, c["form_p"]), "f_photo": c["form_photo"],
+           "f_when_opts": [*t["f_when_opts"], c["form_when"]]}
+    html, box = b.form(own, None, svc), 'name="details" rows="3" maxlength="600">'
+    assert html.count(box) == 1, "the form has changed: the review's request must still name the piece"
+    return html.replace(box, box + escape(r["product"]))
 
 
 def photo(r, c, name, eager=False):
     w, h = r["photos"][name]
     f = f'/furniture-reviews/{r["slug"]}-{name}'
+    more = "".join(f"{f}-{x}.webp {x}w, " for x in (1440, 2400) if x < w and name == "cover")
     cap = escape(c["caps"][name])
-    return (f'<figure><img src="{f}-720.webp" srcset="{f}-720.webp 720w, {f}-{w}.webp {w}w" sizes="(min-width:900px) 46vw, 92vw" width="{w}" height="{h}" '
+    return (f'<figure><img src="{f}-720.webp" srcset="{f}-720.webp 720w, {more}{f}-{w}.webp {w}w" sizes="(min-width:900px) 46vw, 92vw" width="{w}" height="{h}" '
             + ('fetchpriority="high"' if eager else 'loading="lazy"') + f' decoding="async" alt="{escape(r["product"])}. {cap}"><figcaption>{cap}</figcaption></figure>')
+
+
+def live(r, c):
+    """The 3D model to open and turn: nothing of it is loaded before the visitor asks for it (a mouse: when it comes into view)."""
+    f = f'/furniture-reviews/{r["slug"]}'
+    return (f'<section class="sec" id="model"><div class="wrap"><h2>{escape(c["live_h"])}</h2><p class="fr-how">{escape(c["live_p"])}</p>'
+            f'<div class="fr-live" data-live="{f}-3d/" data-err="{escape(c["live_err"])}" data-wait="{escape(c["live_wait"])}" data-name="{escape(r["product"])}. {escape(c["live_cap"])}">'
+            f'<img src="{f}-model-1200.webp" width="1200" height="750" loading="lazy" decoding="async" alt="">'
+            f'<button class="btn btn-accent" type="button">{escape(c["live_go"])}</button><p class="fr-note" role="status"></p></div>'
+            f'<div class="fr-keys" hidden><button class="btn btn-light" type="button" data-all="{escape(c["live_all"])}" data-shut="{escape(c["live_shut"])}">{escape(c["live_all"])}</button></div>'
+            f'<p class="fr-cap">{escape(c["live_cap"])}</p></div></section>\n<script type="module" src="/furniture-reviews/3d/page.js"></script>')
 
 
 def drawing(r, p):
@@ -96,7 +123,8 @@ def page(b, lang, r):
     bars = "".join(f'<li class="fr-{k}"><span>{escape(name)}</span><b>{escape(val)}</b><i style="width:{h / top * 100:.0f}%"></i></li>'
                    for k, h, (name, val) in zip(("guess", "real", "next"), r["hours"], c["bars"]))
     facts = "".join(f"<li><b>{escape(n)}</b><span>{escape(x)}</span></li>" for n, x in c["facts"])
-    html = b.head(t, f'{c["h1"]} | {b.SITE["name"]}', c["desc"], path, paths, [ld]).replace("</head>", f"<style>{CSS}</style>\n</head>", 1)
+    ask = money(r, c["ask"])
+    html = b.head({**t, "quote_btn": escape(ask)}, f'{c["h1"]} | {b.SITE["name"]}', c["desc"], path, paths, [ld]).replace('top-cta" href="#quote"', 'top-cta" href="#next"').replace("</head>", f"<style>{CSS}</style>\n</head>", 1)
     html += f"""<main id="main">
 <article>
 <section class="hero hero-text"><div class="wrap">
@@ -106,20 +134,22 @@ def page(b, lang, r):
   <h1>{escape(c['h1'])}</h1>
   <p class="lead">{escape(c['lead'])}</p>
   <p class="from">{escape(c['meta'])}</p>
-  <div class="cta"><a class="btn btn-accent" href="#quote">{t['quote_btn']}{b.icon("right")}</a></div>
-  </div>{photo(r, c, 'open', True)}</div>
+  <div class="cta"><a class="btn btn-accent" href="#next">{escape(ask)}{b.icon("right")}</a></div>
+  </div>{photo(r, c, 'cover' if r.get("model") else 'open', True)}</div>
   <ul class="fr-facts">{facts}</ul>
 </div></section>
+{live(r, c) if r.get("model") else ""}
 {b.sec(escape(c['time_h']), f'<ul class="fr-bars">{bars}</ul>', escape(c['time_p']))}
-<section class="sec"><div class="wrap"><h2>{escape(c['shots_h'])}</h2><div class="fr-shots">{photo(r, c, 'closed')}{photo(r, c, 'drawers')}<figure>{drawing(r, c['pic'])}<figcaption>{escape(c['caps']['size'])}</figcaption></figure>{photo(r, c, 'boxes')}</div></div></section>
+<section class="sec"><div class="wrap"><h2>{escape(c['shots_h'])}</h2><div class="fr-shots">{photo(r, c, "open") if r.get("model") else ""}{photo(r, c, 'closed')}{photo(r, c, 'drawers')}<figure>{drawing(r, c['pic'])}<figcaption>{escape(c['caps']['size'])}</figcaption></figure>{photo(r, c, 'boxes')}</div></div></section>
 {b.sec(escape(c['minus_h']), f'<ol class="steps fr-list">{points(c["minus"])}</ol>')}
 {b.sec(escape(c['diy_h']), f'<ol class="steps fr-list">{points(c["diy"])}</ol>')}
 {b.sec(escape(c['cost_h']), f'<p>{rich(r, c["cost"])}</p>')}
 {b.sec(escape(c['yes_h']), f'<ul class="ticks">{plain(c["yes"])}</ul><h2>{escape(c["no_h"])}</h2><ul class="crosses">{plain(c["no"])}</ul>')}
 <section class="sec"><div class="wrap"><div class="fr-say"><h2>{escape(money(r, c['say_h']))}</h2><p>{escape(c['say'])}</p></div></div></section>
+{after(b, r, c)}
 {b.sec(escape(c['paid_h']), f'<p>{escape(c["paid"])}</p><p class="from">{escape(c["src"])}</p>')}
 </article>
-{b.form(t, None, svc)}
+{order(b, t, r, c, svc)}
 </main>
 """
-    return html + b.footer({**t, "sticky_text": False})
+    return html + b.footer({**t, "sticky_ask": money(r, c["bar"])})
