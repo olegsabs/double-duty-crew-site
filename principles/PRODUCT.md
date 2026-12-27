@@ -8,5 +8,6 @@
 6. **We never claim a status we do not have.** We are a handyman service: not licensed, not a contractor, not movers. "Insured" appears only through the `insured` flag in `src/build.py`, once the policy is active. No electrical or plumbing services; for those we send people to a licensed pro.
 7. **Four languages, one site.** English, Russian, Ukrainian and Spanish change together. Clients may write in any language.
 8. **Tools before articles.** A page earns its place by giving the visitor a result: a price, a plan, a preview.
+9. **A link answers the next question.** It stands in the sentence where the question comes up and its words are that question or a fact. Two or three on a page, one of them a step closer to the request; no "read more" lists, no links to stores. `src/links.json` holds them, `src/links.py` stops the build when a rule breaks.
 
 Before merging, ask: can a first-time visitor on a phone say what we do, what it costs and what to press, without scrolling back?
