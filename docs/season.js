@@ -20,6 +20,12 @@
     asked = false;
   }, true);
 
+  // The bar at the bottom repeats the button of the first screen, so it waits until that button is gone.
+  var act = document.querySelector('.sn-act');
+  if (act && window.IntersectionObserver) new IntersectionObserver(function (e) {
+    document.documentElement.classList.toggle('sn-first', e[e.length - 1].isIntersecting);
+  }).observe(act);
+
   // The hunt: each photo found is one frame, and the wall below takes the size that fits.
   var list = document.querySelector('[data-sn-hunt]'), out = document.querySelector('[data-sn-count]');
   if (list) {

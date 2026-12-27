@@ -1,4 +1,4 @@
-// Which season it is, by the calendar of New York. Runs inside the page, right after the first screen, so only one picture loads and nothing jumps.
+// Which season it is, by the calendar of New York. Runs inside the page, right after the first screen, so the words are right from the first paint.
 (function (root) {
   var DAY = 864e5;
   function utc(y, m, d) { return Date.UTC(y, m - 1, d); }
@@ -45,14 +45,6 @@
     cfg.seasons.forEach(function (x) { if (x.id === want) s = x; });
   } catch (e) { s = cfg.base; }
   cfg.now = now; cfg.shown = s;
-  var im = el('scene'), pr = el('print');
-  im.alt = s.alt;
-  if (s.pos) im.style.objectPosition = s.pos;
-  if (s.up) im.parentNode.className += ' sn-up';
-  im.sizes = '(min-width:900px) 560px, 100vw';
-  im.srcset = '/seasons/' + s.id + '-800.webp 800w, /seasons/' + s.id + '-1200.webp 1200w';
-  im.src = '/seasons/' + s.id + '-800.webp';
-  pr.src = '/seasons/s-' + s.story + '-240.webp';
   document.documentElement.style.setProperty('--season', s.tint);
   el('eyebrow').textContent = s.eyebrow;
   if (s.line) { el('line').textContent = s.line; el('line').hidden = false; }
@@ -60,4 +52,23 @@
     var by = orderBy(cfg, s, t);
     if (by) { el('order').textContent = s.order_by.text_template.replace('{date}', new Date(by).toLocaleDateString('en-US', { timeZone: 'UTC', month: 'long', day: 'numeric' })); el('order').hidden = false; }
   } catch (e) {}
+
+  // The film: one size only, and only where it is welcome. Otherwise the first frame stays as a picture.
+  var top = document.querySelector('[data-sn-film]'), v = top.querySelector('video'), pause = top.querySelector('.sn-pause'), net = navigator.connection || {}, off = false;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || net.saveData || /2g/.test(net.effectiveType || '')) return;
+  function play() { var p = v.play(); if (p) p.catch(function () {}); }
+  v.muted = true;
+  v.addEventListener('playing', function () { top.classList.add('sn-on'); pause.hidden = false; });
+  pause.addEventListener('click', function () {
+    off = !off;
+    if (off) v.pause(); else play();
+    top.classList.toggle('sn-off', off);
+    pause.setAttribute('aria-label', off ? 'Play the film' : 'Pause the film');
+  });
+  function start() {
+    v.src = top.dataset.snFilm + (matchMedia('(min-width:700px)').matches ? '-wide.mp4' : '-tall.mp4');
+    if (!root.IntersectionObserver) return play();
+    new IntersectionObserver(function (e) { if (off) return; if (e[e.length - 1].isIntersecting) play(); else v.pause(); }).observe(top);
+  }
+  if (document.readyState === 'complete') start(); else root.addEventListener('load', start);
 })(this);
