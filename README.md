@@ -17,6 +17,17 @@ price and checks that all pages follow, in all four languages.
 
 Rules: no "moving"/"movers" wording (trademark), never claim "licensed"/"contractor", no electrical or plumbing services, no fake reviews.
 
+## Answer videos (`src/answer_videos.json`)
+
+A short video can sit on a page of `/answers/`, between the direct answer and the steps. A page without an entry is built as before.
+To add one, put the poster (the video's own frame, WebP) at `src/static/av/<slug>.webp` and an entry keyed by the page's slug:
+
+- `youtube`: the 11-character id; `date`: publishing day; `seconds`: length; `size`: `[width, height]`; `lang`: the spoken language (`en`, `uk`, `ru`);
+- `title` and `transcript` (a list of paragraphs) in all four languages, prices as menu codes.
+
+The build stops if anything is missing. YouTube is contacted only after the visitor presses play, and `/privacy/` gains a line about it.
+Film a client's home only with the client's consent. `python3 src/test_answer_videos.py` checks both states.
+
 ## Paths served by other Workers
 
 `doubledutycrew.com/lens*` belongs to the Worker `hq-lens` in the private HQ repository (its spec 103),

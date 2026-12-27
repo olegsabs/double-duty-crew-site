@@ -1,0 +1,68 @@
+"""Short videos on the answer pages. One video answers one question, see README.md, "Answer videos".
+
+A page with no entry in answer_videos.json is built exactly as before. An entry that misses
+something stops the build, so a half-ready video never reaches a page."""
+import json
+import os
+import re
+from html import escape
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+POSTERS = os.path.join(HERE, "static", "av")
+VIDEOS = json.load(open(os.path.join(HERE, "answer_videos.json"), encoding="utf-8"))
+LANGS = ("en", "ru", "uk", "es")
+
+UI = {
+    "en": {"play": "Play video", "text": "Video transcript", "yt": "The video opens from YouTube when you press play.", "other": "The video is in {l}."},
+    "ru": {"play": "Смотреть видео", "text": "Расшифровка видео", "yt": "Видео загрузится с YouTube, когда вы нажмёте на кнопку.", "other": "Видео {l}."},
+    "uk": {"play": "Дивитися відео", "text": "Розшифровка відео", "yt": "Відео завантажиться з YouTube, коли ви натиснете кнопку.", "other": "Відео {l}."},
+    "es": {"play": "Ver el video", "text": "Transcripción del video", "yt": "El video se carga desde YouTube cuando pulsa el botón.", "other": "El video está en {l}."},
+}
+SPOKEN = {"en": {"en": "English", "ru": "на английском", "uk": "англійською", "es": "inglés"},
+          "uk": {"en": "Ukrainian", "ru": "на украинском", "uk": "українською", "es": "ucraniano"},
+          "ru": {"en": "Russian", "ru": "на русском", "uk": "російською", "es": "ruso"}}
+PRIVACY = (" Some pages have a video from YouTube. Nothing is loaded from YouTube until you press play; after that YouTube (Google)"
+           " receives your IP address and device details and may store data on your device.")
+
+
+def check(slugs):
+    """Stops the build on an entry that is not ready to be shown."""
+    for slug, v in VIDEOS.items():
+        def need(ok, what):
+            if not ok:
+                raise SystemExit(f"answer_videos.json, {slug}: {what}")
+        need(slug in slugs, "no such answer page")
+        need(re.fullmatch(r"[\w-]{11}", v.get("youtube", "")), "youtube must be the 11-character video id")
+        need(re.fullmatch(r"\d{4}-\d\d-\d\d", v.get("date", "")), "date must be the publishing day, YYYY-MM-DD")
+        need(v.get("lang") in SPOKEN, f"lang must be one of {', '.join(SPOKEN)}")
+        need(isinstance(v.get("seconds"), int) and v["seconds"] > 0, "seconds must be the length of the video")
+        need(len(v.get("size", [])) == 2 and all(isinstance(n, int) and n > 0 for n in v["size"]), "size must be [width, height]")
+        for lang in LANGS:
+            need(v.get("title", {}).get(lang), f"no title in {lang}")
+            need(v.get("transcript", {}).get(lang), f"no transcript in {lang}")
+        need(os.path.exists(os.path.join(POSTERS, slug + ".webp")), f"no poster static/av/{slug}.webp")
+
+
+def block(lang, slug):
+    """(title, body) of the page section, or None when the page has no video."""
+    v = VIDEOS.get(slug)
+    if not v:
+        return None
+    u, (w, h), title = UI[lang], v["size"], v["title"][lang]
+    note = (u["other"].format(l=SPOKEN[v["lang"]][lang]) + " " if v["lang"] != lang else "") + u["yt"]
+    text = "".join(f"<p>{escape(p)}</p>" for p in v["transcript"][lang])
+    return escape(title), (
+        f'<div class="av{" av-tall" if h > w else ""}" style="aspect-ratio:{w}/{h}">'
+        f'<img src="/av/{slug}.webp" width="{w}" height="{h}" alt="" loading="lazy" decoding="async">'
+        f'<a class="av-play" href="https://www.youtube.com/watch?v={v["youtube"]}" data-av="{v["youtube"]}" data-title="{escape(title)}" '
+        f'aria-label="{escape(u["play"] + ": " + title)}"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></a></div>'
+        f'<p class="av-note">{escape(note)}</p>'
+        f'<div class="faq"><details><summary>{escape(u["text"])}</summary>{text}</details></div>')
+
+
+def video_ld(lang, slug, domain, page_url):
+    v = VIDEOS[slug]
+    return {"@context": "https://schema.org", "@type": "VideoObject", "@id": page_url + "#video", "name": v["title"][lang],
+            "description": v["transcript"][lang][0], "thumbnailUrl": [f"{domain}/av/{slug}.webp"], "uploadDate": v["date"],
+            "duration": f"PT{v['seconds']}S", "embedUrl": f"https://www.youtube-nocookie.com/embed/{v['youtube']}",
+            "inLanguage": v["lang"], "transcript": " ".join(v["transcript"][lang]), "publisher": {"@id": domain + "/#business"}}
