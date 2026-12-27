@@ -46,7 +46,7 @@ ANSWERS = [
         "services": ["tv-mounting"],
         "en": {
             "q": "How much does TV mounting cost in Sunny Isles Beach, Aventura and Hallandale Beach?",
-            "a": "At Double Duty Crew, mounting one TV up to 65 inches on your bracket costs $[W1] on drywall with wood studs; concrete, block or metal-stud walls add $[W1a]. A cord cover on the wall is $[W1d], a soundbar $[W1c], and a second TV in the same visit is $[W1g] off. TVs of 66 to 85 inches are $[W2].",
+            "a": "At Double Duty Crew, mounting one TV up to 65 inches on your bracket costs $[W1] on drywall with wood studs; concrete, block or metal-stud walls add $[W1a]. Hiding the cords under a wall cover is $[W1d] for the work, and you buy the cover; a soundbar $[W1c], and a second TV in the same visit is $[W1g] off. TVs of 66 to 85 inches are $[W2].",
             "steps": ["The price depends on TV size, wall type and the bracket (full-motion takes longer).",
                       "A second TV in the same visit costs less than a separate trip.",
                       "We can buy a bracket for you at store price, or install yours.",
@@ -55,7 +55,7 @@ ANSWERS = [
         },
         "ru": {
             "q": "Сколько стоит повесить телевизор в Sunny Isles Beach, Aventura и Hallandale Beach?",
-            "a": "В Double Duty Crew монтаж одного телевизора до 65 дюймов на ваш кронштейн стоит $[W1] на гипсокартон с деревянными стойками; бетон, блок или металлические стойки +$[W1a]. Кабель-канал по стене $[W1d], саундбар $[W1c], второй телевизор за тот же приезд на $[W1g] дешевле. ТВ 66–85 дюймов — $[W2].",
+            "a": "В Double Duty Crew монтаж одного телевизора до 65 дюймов на ваш кронштейн стоит $[W1] на гипсокартон с деревянными стойками; бетон, блок или металлические стойки +$[W1a]. Спрятать провода в кабель-канал по стене $[W1d] за работу, сам короб покупаете вы; саундбар $[W1c], второй телевизор за тот же приезд на $[W1g] дешевле. ТВ 66–85 дюймов — $[W2].",
             "steps": ["Цена зависит от размера ТВ, типа стены и кронштейна (поворотный дольше).",
                       "Второй телевизор за тот же приезд дешевле отдельного выезда.",
                       "Кронштейн можем купить по цене магазина или повесить ваш.",
@@ -64,7 +64,7 @@ ANSWERS = [
         },
         "uk": {
             "q": "Скільки коштує повісити телевізор у Sunny Isles Beach, Aventura та Hallandale Beach?",
-            "a": "У Double Duty Crew монтаж одного телевізора до 65 дюймів на ваш кронштейн коштує $[W1] на гіпсокартон із дерев'яними стійками; бетон, блок або металеві стійки +$[W1a]. Кабель-канал по стіні $[W1d], саундбар $[W1c], другий телевізор за той самий приїзд на $[W1g] дешевше. ТВ 66–85 дюймів: $[W2].",
+            "a": "У Double Duty Crew монтаж одного телевізора до 65 дюймів на ваш кронштейн коштує $[W1] на гіпсокартон із дерев'яними стійками; бетон, блок або металеві стійки +$[W1a]. Сховати дроти в кабель-канал по стіні $[W1d] за роботу, сам короб купуєте ви; саундбар $[W1c], другий телевізор за той самий приїзд на $[W1g] дешевше. ТВ 66–85 дюймів: $[W2].",
             "steps": ["Ціна залежить від розміру ТВ, типу стіни та кронштейна (поворотний довше).",
                       "Другий телевізор за той самий приїзд дешевший за окремий виїзд.",
                       "Кронштейн можемо купити за ціною магазину або повісити ваш.",
@@ -322,16 +322,16 @@ CITY_SERVICES = ["tv-mounting", "furniture-assembly"]
 CS_T = {
     "tv-mounting": {
         "en": {"h1": "TV mounting in {c}", "title": "TV mounting in {c}, FL — from $[W1], concrete walls | Double Duty Crew",
-               "lead": "TV mounting in {c} starts at $[W1] for one TV up to 65 inches on your bracket; concrete or metal-stud walls add $[W1a], a cord cover is $[W1d]. We are based in Hallandale Beach, {d}.",
-               "q1": "How much is TV mounting in {c}?", "a1": "$[W1] for one TV up to 65 inches on your bracket, plus $[W1a] on concrete or metal studs. A second TV in the same visit is $[W1g] off; a soundbar or a cord cover is $[W1c] each.",
+               "lead": "TV mounting in {c} starts at $[W1] for one TV up to 65 inches on your bracket; concrete or metal-stud walls add $[W1a], hiding the cords is $[W1d] for the work (you buy the cover). We are based in Hallandale Beach, {d}.",
+               "q1": "How much is TV mounting in {c}?", "a1": "$[W1] for one TV up to 65 inches on your bracket, plus $[W1a] on concrete or metal studs. A second TV in the same visit is $[W1g] off; a soundbar is $[W1c], and hiding the cords is $[W1d] for the work (you buy the cover).",
                "q2": "Can you drill the concrete walls in {c} condos?", "a2": "Yes. We bring a hammer drill and concrete anchors rated for the TV weight, and check for wiring and pipes before drilling."},
         "ru": {"h1": "Повесить телевизор в {c}", "title": "Монтаж ТВ в {c}, FL — от $[W1], бетонные стены | Double Duty Crew",
-               "lead": "Монтаж телевизора в {c} — от $[W1] за один ТВ до 65 дюймов на ваш кронштейн; бетон или металлические стойки +$[W1a], кабель-канал $[W1d]. Наша база в Hallandale Beach, {d}.",
-               "q1": "Сколько стоит повесить телевизор в {c}?", "a1": "$[W1] за один ТВ до 65 дюймов на ваш кронштейн, бетон или металлические стойки +$[W1a]. Второй ТВ за тот же приезд на $[W1g] дешевле; саундбар или кабель-канал по $[W1c].",
+               "lead": "Монтаж телевизора в {c} — от $[W1] за один ТВ до 65 дюймов на ваш кронштейн; бетон или металлические стойки +$[W1a], спрятать провода $[W1d] за работу (короб ваш). Наша база в Hallandale Beach, {d}.",
+               "q1": "Сколько стоит повесить телевизор в {c}?", "a1": "$[W1] за один ТВ до 65 дюймов на ваш кронштейн, бетон или металлические стойки +$[W1a]. Второй ТВ за тот же приезд на $[W1g] дешевле; саундбар $[W1c], спрятать провода $[W1d] за работу (короб ваш).",
                "q2": "Сверлите бетонные стены в кондо {c}?", "a2": "Да. Привозим перфоратор и анкеры по бетону под вес телевизора, перед сверлением проверяем стену на проводку и трубы."},
         "uk": {"h1": "Повісити телевізор у {c}", "title": "Монтаж ТВ у {c}, FL — від $[W1], бетонні стіни | Double Duty Crew",
-               "lead": "Монтаж телевізора в {c} — від $[W1] за один ТВ до 65 дюймів на ваш кронштейн; бетон або металеві стійки +$[W1a], кабель-канал $[W1d]. Наша база в Hallandale Beach, {d}.",
-               "q1": "Скільки коштує повісити телевізор у {c}?", "a1": "$[W1] за один ТВ до 65 дюймів на ваш кронштейн, бетон або металеві стійки +$[W1a]. Другий ТВ за той самий приїзд на $[W1g] дешевше; саундбар або кабель-канал по $[W1c].",
+               "lead": "Монтаж телевізора в {c} — від $[W1] за один ТВ до 65 дюймів на ваш кронштейн; бетон або металеві стійки +$[W1a], сховати дроти $[W1d] за роботу (короб ваш). Наша база в Hallandale Beach, {d}.",
+               "q1": "Скільки коштує повісити телевізор у {c}?", "a1": "$[W1] за один ТВ до 65 дюймів на ваш кронштейн, бетон або металеві стійки +$[W1a]. Другий ТВ за той самий приїзд на $[W1g] дешевше; саундбар $[W1c], сховати дроти $[W1d] за роботу (короб ваш).",
                "q2": "Свердлите бетонні стіни в кондо {c}?", "a2": "Так. Привозимо перфоратор і анкери по бетону під вагу телевізора, перед свердлінням перевіряємо стіну на проводку і труби."},
     },
     "furniture-assembly": {
@@ -371,7 +371,7 @@ _ES = {
         "note": "Reubicar un tomacorriente o pasar electricidad por dentro de la pared es trabajo de un electricista con licencia; no lo hacemos."},
     "tv-mounting-cost-sunny-isles-aventura": {
         "q": "¿Cuánto cuesta montar un TV en Sunny Isles Beach, Aventura y Hallandale Beach?",
-        "a": "En Double Duty Crew, montar un TV de hasta 65 pulgadas en su soporte cuesta $[W1] en drywall con montantes de madera; en concreto, bloque o montantes metálicos se suman $[W1a]. La canaleta para cables cuesta $[W1d], la barra de sonido $[W1c] y un segundo TV en la misma visita tiene $[W1g] de descuento. Los TV de 66 a 85 pulgadas cuestan $[W2].",
+        "a": "En Double Duty Crew, montar un TV de hasta 65 pulgadas en su soporte cuesta $[W1] en drywall con montantes de madera; en concreto, bloque o montantes metálicos se suman $[W1a]. Ocultar los cables en una canaleta cuesta $[W1d] por el trabajo y usted compra la canaleta; la barra de sonido $[W1c] y un segundo TV en la misma visita tiene $[W1g] de descuento. Los TV de 66 a 85 pulgadas cuestan $[W2].",
         "steps": ["El precio depende del tamaño del TV, el tipo de pared y el soporte (el articulado toma más tiempo).",
                   "Un segundo TV en la misma visita cuesta menos que otro viaje.",
                   "Podemos comprarle el soporte a precio de tienda o instalar el suyo.",
@@ -444,8 +444,8 @@ ANSWER_T["es"] = {"hub_h": "Respuestas directas", "hub_p": "Respuestas cortas y 
                   "steps": "Paso a paso", "updated": "Actualizado", "related": "Servicio relacionado", "more": "Más respuestas", "hub_title": "Respuestas de handyman para dueños de condominios en el sur de Florida"}
 
 CS_T["tv-mounting"]["es"] = {"h1": "Montaje de TV en {c}", "title": "Montaje de TV en {c}, FL — desde $[W1], paredes de concreto | Double Duty Crew",
-    "lead": "El montaje de TV en {c} empieza en $[W1] por un TV de hasta 65 pulgadas en su soporte; en concreto o montantes metálicos se suman $[W1a] y la canaleta cuesta $[W1d]. Nuestra base está en Hallandale Beach, {d}.",
-    "q1": "¿Cuánto cuesta montar un TV en {c}?", "a1": "$[W1] por un TV de hasta 65 pulgadas en su soporte, más $[W1a] en concreto o montantes metálicos. Un segundo TV en la misma visita tiene $[W1g] de descuento; la barra de sonido o la canaleta cuestan $[W1c] cada una.",
+    "lead": "El montaje de TV en {c} empieza en $[W1] por un TV de hasta 65 pulgadas en su soporte; en concreto o montantes metálicos se suman $[W1a] y ocultar los cables cuesta $[W1d] por el trabajo (la canaleta la compra usted). Nuestra base está en Hallandale Beach, {d}.",
+    "q1": "¿Cuánto cuesta montar un TV en {c}?", "a1": "$[W1] por un TV de hasta 65 pulgadas en su soporte, más $[W1a] en concreto o montantes metálicos. Un segundo TV en la misma visita tiene $[W1g] de descuento; la barra de sonido cuesta $[W1c] y ocultar los cables, $[W1d] por el trabajo (la canaleta la compra usted).",
     "q2": "¿Pueden perforar las paredes de concreto de los condominios de {c}?", "a2": "Sí. Traemos rotomartillo y anclajes para concreto según el peso del TV, y revisamos cables y tuberías antes de perforar."}
 CS_T["furniture-assembly"]["es"] = {"h1": "Armado de muebles en {c}", "title": "Armado de muebles en {c}, FL — IKEA, Wayfair, precio fijo | Double Duty Crew",
     "lead": "El armado de muebles en {c} se cotiza según el modelo: base de cama hasta queen desde $[A1] (king desde $[A1k]), cómoda desde $[A3], escritorio desde $[A5], IKEA PAX desde $[A4] por sección, visita mínima con muebles de $[MINF]. Armamos IKEA, Wayfair, Amazon, camas, clósets, cunas y muebles de patio. Nuestra base está en Hallandale Beach, {d}.",
