@@ -6,6 +6,7 @@ One entry of furniture_reviews.json is one piece that the crew assembled. The ru
 - the store's price is dated and lives in "store_price"; our own price is a menu code in "work";
 - no links to stores or brands (Oleg, December 26, 2026): the store and the date of its price are named in words, and the page says who paid;
 - three readers, three next steps (choosing, bought, stuck): a button names the thing and the price, a photo is asked for only with the reason."""
+import hashlib
 import json
 import os
 from html import escape
@@ -65,15 +66,25 @@ def photo(r, c, name, eager=False):
             + ('fetchpriority="high"' if eager else 'loading="lazy"') + f' decoding="async" alt="{escape(r["product"])}. {cap}"><figcaption>{cap}</figcaption></figure>')
 
 
+def version(slug):
+    """Browsers keep these files for hours: a new address for every change, or a new page would meet an old viewer."""
+    base, h = os.path.join(HERE, "static", "furniture-reviews"), hashlib.sha1()
+    for folder in ("3d", f"{slug}-3d"):
+        for name in sorted(os.listdir(os.path.join(base, folder))):
+            with open(os.path.join(base, folder, name), "rb") as f:
+                h.update(f.read())
+    return h.hexdigest()[:8]
+
+
 def live(r, c):
     """The 3D model to open and turn, first thing in the article. The picture stands in until the model has loaded, after the page itself."""
-    f = f'/furniture-reviews/{r["slug"]}'
+    f, v = f'/furniture-reviews/{r["slug"]}', version(r["slug"])
     return (f'<div class="fr-model" id="model">'
-            f'<div class="fr-live" data-live="{f}-3d/" data-err="{escape(c["live_err"])}" data-wait="{escape(c["live_wait"])}" data-name="{escape(r["product"])}. {escape(c["live_cap"])}">'
+            f'<div class="fr-live" data-live="{f}-3d/" data-v="{v}" data-err="{escape(c["live_err"])}" data-wait="{escape(c["live_wait"])}" data-name="{escape(r["product"])}. {escape(c["live_cap"])}">'
             f'<picture><source media="(max-width:699px)" srcset="{f}-model-tall-1000.webp" width="1000" height="1000"><img src="{f}-model-wide-2400.webp" srcset="{f}-model-wide-1300.webp 1300w, {f}-model-wide-2400.webp 2400w" sizes="(min-width:1400px) 1290px, 92vw" width="2400" height="1200" fetchpriority="high" decoding="async" alt="{escape(r["product"])}. {escape(c["live_cap"])}"></picture>'
             f'<button class="btn btn-accent" type="button">{escape(c["live_go"])}</button><p class="fr-note" role="status"></p></div>'
             f'<div class="fr-keys" hidden><button class="btn btn-light" type="button" data-all="{escape(c["live_all"])}" data-shut="{escape(c["live_shut"])}">{escape(c["live_all"])}</button></div>'
-            f'<p class="fr-cap">{escape(c["live_p"])} {escape(c["live_cap"])}</p></div>\n<script type="module" src="/furniture-reviews/3d/page.js"></script>')
+            f'<p class="fr-cap">{escape(c["live_p"])} {escape(c["live_cap"])}</p></div>\n<script type="module" src="/furniture-reviews/3d/page.js?v={v}"></script>')
 
 
 def drawing(r, p):

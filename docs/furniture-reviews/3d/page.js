@@ -9,8 +9,8 @@ if (box) {
     begun = true;
     box.classList.add('busy'); note.textContent = box.dataset.wait;
     try {
-      const { start } = await import('./viewer.js');
-      model = await start(box, box.dataset.live, box.dataset.name);
+      const { start } = await import(`./viewer.js?v=${box.dataset.v}`);
+      model = await start(box, box.dataset.live, box.dataset.name, `?v=${box.dataset.v}`);
       note.textContent = ''; box.classList.add('on'); keys.hidden = false;
     } catch (e) { fail(); }
   };
