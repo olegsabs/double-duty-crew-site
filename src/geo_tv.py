@@ -8,10 +8,11 @@ TV_HUB = {
     "en": {
         "h1": "Double Duty TV",
         "title": "Double Duty TV: TV mounting in Miami, Broward, Palm Beach",
-        "lead": "Double Duty TV is the TV-mounting side of Double Duty Crew, a two-person crew from Hallandale Beach serving Miami-Dade, Broward and Palm Beach. One TV up to 65 inches is $[W1] on wood studs with your mount, 66-85 inches is $[W2], and 86 inches and up, over a fireplace or on tile, stone or brick starts at $[W2X] by photo. You pay after the job, and wall mounting has a 12-month guarantee.",
+        "lead": "Double Duty TV is the TV-mounting side of Double Duty Crew, a two-person crew from Hallandale Beach serving Miami-Dade, Broward and Palm Beach. One TV up to 55 inches is $[W1] on wood studs with your mount, 56-65 inches is $[W1L], 66-85 inches is $[W2], and 86 inches and up, over a fireplace or on tile, stone or brick starts at $[W2X] by photo. You pay after the job, and wall mounting has a 12-month guarantee.",
         "price_h": "TV mounting prices",
         "prices": [
-            ("One TV up to 65 inches (wood studs, your mount)", "$[W1]"),
+            ("One TV up to 55 inches (wood studs, your mount)", "$[W1]"),
+            ("One TV 56-65 inches (wood studs, your mount)", "$[W1L]"),
             ("One TV 66-85 inches", "$[W2]"),
             ("TV 86 inches and up, over a fireplace, or on tile, stone or brick", "from $[W2X], by photo"),
             ("Concrete, block or metal-stud wall", "+$[W1a]"),
@@ -45,10 +46,11 @@ TV_HUB = {
     "ru": {
         "h1": "Double Duty TV",
         "title": "Double Duty TV: монтаж телевизоров в Майами, Броварде, Палм-Бич",
-        "lead": "Double Duty TV — направление Double Duty Crew по монтажу телевизоров: команда из двух человек из Халландейл-Бич, работаем в Майами-Дейд, Броварде и Палм-Бич. Один телевизор до 65 дюймов — $[W1] на деревянный каркас с вашим кронштейном, 66–85 дюймов — $[W2], от 86 дюймов, над камином или на плитку, камень и кирпич — от $[W2X] по фото. Оплата после работы, на монтаж на стену гарантия 12 месяцев.",
+        "lead": "Double Duty TV — направление Double Duty Crew по монтажу телевизоров: команда из двух человек из Халландейл-Бич, работаем в Майами-Дейд, Броварде и Палм-Бич. Один телевизор до 55 дюймов — $[W1] на деревянный каркас с вашим кронштейном, 56–65 дюймов — $[W1L], 66–85 дюймов — $[W2], от 86 дюймов, над камином или на плитку, камень и кирпич — от $[W2X] по фото. Оплата после работы, на монтаж на стену гарантия 12 месяцев.",
         "price_h": "Цены на монтаж телевизора",
         "prices": [
-            ("Один телевизор до 65 дюймов (деревянный каркас, ваш кронштейн)", "$[W1]"),
+            ("Один телевизор до 55 дюймов (деревянный каркас, ваш кронштейн)", "$[W1]"),
+            ("Один телевизор 56–65 дюймов (деревянный каркас, ваш кронштейн)", "$[W1L]"),
             ("Один телевизор 66–85 дюймов", "$[W2]"),
             ("Телевизор от 86 дюймов, над камином, на плитку, камень или кирпич", "от $[W2X], по фото"),
             ("Бетон, блок или стена на металлическом профиле", "+$[W1a]"),
@@ -82,10 +84,11 @@ TV_HUB = {
     "uk": {
         "h1": "Double Duty TV",
         "title": "Double Duty TV: монтаж телевізорів у Маямі, Броварді, Палм-Біч",
-        "lead": "Double Duty TV — напрям Double Duty Crew з монтажу телевізорів: команда з двох людей із Галландейл-Біч, працюємо в Маямі-Дейд, Броварді та Палм-Біч. Один телевізор до 65 дюймів — $[W1] на дерев'яний каркас із вашим кронштейном, 66–85 дюймів — $[W2], від 86 дюймів, над каміном або на плитку, камінь і цеглу — від $[W2X] за фото. Оплата після роботи, на монтаж на стіну гарантія 12 місяців.",
+        "lead": "Double Duty TV — напрям Double Duty Crew з монтажу телевізорів: команда з двох людей із Галландейл-Біч, працюємо в Маямі-Дейд, Броварді та Палм-Біч. Один телевізор до 55 дюймів — $[W1] на дерев'яний каркас із вашим кронштейном, 56–65 дюймів — $[W1L], 66–85 дюймів — $[W2], від 86 дюймів, над каміном або на плитку, камінь і цеглу — від $[W2X] за фото. Оплата після роботи, на монтаж на стіну гарантія 12 місяців.",
         "price_h": "Ціни на монтаж телевізора",
         "prices": [
-            ("Один телевізор до 65 дюймів (дерев'яний каркас, ваш кронштейн)", "$[W1]"),
+            ("Один телевізор до 55 дюймів (дерев'яний каркас, ваш кронштейн)", "$[W1]"),
+            ("Один телевізор 56–65 дюймів (дерев'яний каркас, ваш кронштейн)", "$[W1L]"),
             ("Один телевізор 66–85 дюймів", "$[W2]"),
             ("Телевізор від 86 дюймів, над каміном, на плитку, камінь або цеглу", "від $[W2X], за фото"),
             ("Бетон, блок або стіна на металевому профілі", "+$[W1a]"),
@@ -119,10 +122,11 @@ TV_HUB = {
     "es": {
         "h1": "Double Duty TV",
         "title": "Double Duty TV: montaje de TV en Miami, Broward y Palm Beach",
-        "lead": "Double Duty TV es el área de montaje de televisores de Double Duty Crew, un equipo de dos personas de Hallandale Beach que trabaja en Miami-Dade, Broward y Palm Beach. Un TV de hasta 65 pulgadas cuesta $[W1] en montantes de madera con su soporte, de 66 a 85 pulgadas $[W2], y de 86 pulgadas o más, sobre una chimenea o en cerámica, piedra o ladrillo, desde $[W2X] por foto. Paga después del trabajo, y el montaje en pared tiene 12 meses de garantía.",
+        "lead": "Double Duty TV es el área de montaje de televisores de Double Duty Crew, un equipo de dos personas de Hallandale Beach que trabaja en Miami-Dade, Broward y Palm Beach. Un TV de hasta 55 pulgadas cuesta $[W1] en montantes de madera con su soporte, de 56 a 65 pulgadas $[W1L], de 66 a 85 pulgadas $[W2], y de 86 pulgadas o más, sobre una chimenea o en cerámica, piedra o ladrillo, desde $[W2X] por foto. Paga después del trabajo, y el montaje en pared tiene 12 meses de garantía.",
         "price_h": "Precios de montaje de TV",
         "prices": [
-            ("Un TV de hasta 65 pulgadas (montantes de madera, su soporte)", "$[W1]"),
+            ("Un TV de hasta 55 pulgadas (montantes de madera, su soporte)", "$[W1]"),
+            ("Un TV de 56 a 65 pulgadas (montantes de madera, su soporte)", "$[W1L]"),
             ("Un TV de 66 a 85 pulgadas", "$[W2]"),
             ("TV de 86 pulgadas o más, sobre chimenea, o en cerámica, piedra o ladrillo", "desde $[W2X], por foto"),
             ("Pared de concreto, bloque o montantes metálicos", "+$[W1a]"),
@@ -163,7 +167,7 @@ TV_ARTICLES = [
         "updated": "2026-12-24",
         "en": {
             "q": "Which TV wall mount should I choose: fixed, tilting or full-motion?",
-            "a": "Choose a fixed mount when you sit straight in front of the TV at about eye level, a tilting mount when the TV goes higher (a bedroom or over a fireplace), and a full-motion arm when you watch from different angles or the TV sits in a corner. Samsung The Frame and other art-style TVs use their own slim mount kit and sit flat. At Double Duty Crew mounting one TV up to 65 inches is $[W1], a full-motion mount adds $[W1b], and a concrete, block or metal-stud wall adds $[W1a].",
+            "a": "Choose a fixed mount when you sit straight in front of the TV at about eye level, a tilting mount when the TV goes higher (a bedroom or over a fireplace), and a full-motion arm when you watch from different angles or the TV sits in a corner. Samsung The Frame and other art-style TVs use their own slim mount kit and sit flat. At Double Duty Crew mounting one TV up to 55 inches is $[W1], 56-65 inches is $[W1L], a full-motion mount adds $[W1b], and a concrete, block or metal-stud wall adds $[W1a].",
             "steps": ["Find the VESA pattern (the hole spacing on the back of the TV) and the TV's weight in the manual or on the label.",
                       "Pick a mount that lists that VESA pattern and a weight rating well above the TV's weight; for a full-motion arm, the extra leverage matters too.",
                       "Tell us the wall type: wood studs, concrete or block, or drywall on metal studs, as in most high-rise condo inner walls.",
@@ -179,7 +183,7 @@ TV_ARTICLES = [
         },
         "ru": {
             "q": "Какой кронштейн для телевизора выбрать: фиксированный, наклонный или поворотный?",
-            "a": "Фиксированный — если сидите прямо перед телевизором примерно на уровне глаз; наклонный — если телевизор висит выше (спальня или над камином); поворотный выдвижной — если смотрите с разных мест или телевизор в углу. Samsung The Frame и другие ТВ-картины ставятся на свой тонкий комплект крепления и висят вплотную к стене. В Double Duty Crew монтаж одного телевизора до 65 дюймов стоит $[W1], поворотный кронштейн +$[W1b], бетон, блок или металлический профиль +$[W1a].",
+            "a": "Фиксированный — если сидите прямо перед телевизором примерно на уровне глаз; наклонный — если телевизор висит выше (спальня или над камином); поворотный выдвижной — если смотрите с разных мест или телевизор в углу. Samsung The Frame и другие ТВ-картины ставятся на свой тонкий комплект крепления и висят вплотную к стене. В Double Duty Crew монтаж одного телевизора до 55 дюймов стоит $[W1], 56–65 дюймов — $[W1L], поворотный кронштейн +$[W1b], бетон, блок или металлический профиль +$[W1a].",
             "steps": ["Найдите стандарт VESA (расстояние между отверстиями на задней панели) и вес телевизора в инструкции или на наклейке.",
                       "Выберите кронштейн с этим VESA и допустимым весом с большим запасом; для поворотной руки важен ещё и рычаг.",
                       "Скажите нам, какая стена: деревянный каркас, бетон или блок, или гипсокартон на металлическом профиле, как в большинстве внутренних стен кондо в высотках.",
@@ -195,7 +199,7 @@ TV_ARTICLES = [
         },
         "uk": {
             "q": "Який кронштейн для телевізора обрати: фіксований, похилий чи поворотний?",
-            "a": "Фіксований — якщо сидите просто перед телевізором приблизно на рівні очей; похилий — якщо телевізор висить вище (спальня або над каміном); поворотний висувний — якщо дивитеся з різних місць або телевізор у куті. Samsung The Frame та інші ТВ-картини ставляться на власний тонкий комплект кріплення і висять впритул до стіни. У Double Duty Crew монтаж одного телевізора до 65 дюймів коштує $[W1], поворотний кронштейн +$[W1b], бетон, блок або металевий профіль +$[W1a].",
+            "a": "Фіксований — якщо сидите просто перед телевізором приблизно на рівні очей; похилий — якщо телевізор висить вище (спальня або над каміном); поворотний висувний — якщо дивитеся з різних місць або телевізор у куті. Samsung The Frame та інші ТВ-картини ставляться на власний тонкий комплект кріплення і висять впритул до стіни. У Double Duty Crew монтаж одного телевізора до 55 дюймів коштує $[W1], 56–65 дюймів — $[W1L], поворотний кронштейн +$[W1b], бетон, блок або металевий профіль +$[W1a].",
             "steps": ["Знайдіть стандарт VESA (відстань між отворами на задній панелі) і вагу телевізора в інструкції або на наліпці.",
                       "Оберіть кронштейн із цим VESA і допустимою вагою з великим запасом; для поворотної руки важить ще й важіль.",
                       "Скажіть нам, яка стіна: дерев'яний каркас, бетон чи блок, або гіпсокартон на металевому профілі, як у більшості внутрішніх стін кондо у висотках.",
@@ -211,7 +215,7 @@ TV_ARTICLES = [
         },
         "es": {
             "q": "¿Qué soporte de pared para TV conviene: fijo, inclinable o articulado?",
-            "a": "Elija un soporte fijo si se sienta justo frente al TV más o menos a la altura de los ojos, uno inclinable si el TV va más alto (un dormitorio o sobre una chimenea) y un brazo articulado si mira desde distintos ángulos o el TV va en una esquina. Samsung The Frame y otros TV tipo cuadro usan su propio kit de montaje delgado y quedan planos. En Double Duty Crew montar un TV de hasta 65 pulgadas cuesta $[W1], el soporte articulado suma $[W1b], y una pared de concreto, bloque o montantes metálicos suma $[W1a].",
+            "a": "Elija un soporte fijo si se sienta justo frente al TV más o menos a la altura de los ojos, uno inclinable si el TV va más alto (un dormitorio o sobre una chimenea) y un brazo articulado si mira desde distintos ángulos o el TV va en una esquina. Samsung The Frame y otros TV tipo cuadro usan su propio kit de montaje delgado y quedan planos. En Double Duty Crew montar un TV de hasta 55 pulgadas cuesta $[W1], de 56 a 65 pulgadas $[W1L], el soporte articulado suma $[W1b], y una pared de concreto, bloque o montantes metálicos suma $[W1a].",
             "steps": ["Busque el patrón VESA (la distancia entre los agujeros de la parte trasera) y el peso del TV en el manual o en la etiqueta.",
                       "Elija un soporte que indique ese patrón VESA y una capacidad de peso muy por encima de la del TV; en un brazo articulado también cuenta la palanca.",
                       "Díganos qué pared es: montantes de madera, concreto o bloque, o drywall sobre montantes metálicos, como la mayoría de las paredes interiores de los condominios en torres.",
@@ -232,7 +236,7 @@ TV_ARTICLES = [
         "updated": "2026-12-24",
         "en": {
             "q": "Do you mount Samsung, LG, Sony and other premium TVs (OLED, The Frame, 85-inch and up)?",
-            "a": "Yes. Double Duty Crew mounts Samsung, LG, Sony and other TVs, including OLED panels, Samsung The Frame and screens of 85 inches and more. One TV up to 65 inches is $[W1], 66-85 inches is $[W2], and 86 inches and up starts at $[W2X] by photo. We are not affiliated with, endorsed by or authorized by any TV brand; brand names only describe the TVs we mount.",
+            "a": "Yes. Double Duty Crew mounts Samsung, LG, Sony and other TVs, including OLED panels, Samsung The Frame and screens of 85 inches and more. One TV up to 55 inches is $[W1], 56-65 inches is $[W1L], 66-85 inches is $[W2], and 86 inches and up starts at $[W2X] by photo. We are not affiliated with, endorsed by or authorized by any TV brand; brand names only describe the TVs we mount.",
             "steps": ["Send the exact model number, the screen size and a photo of the wall.",
                       "We check the manual for the VESA pattern, the weight and any mounting notes the maker gives for that model.",
                       "Two people lift the TV by the frame, never pressing on the screen, and set it on the mount.",
@@ -248,7 +252,7 @@ TV_ARTICLES = [
         },
         "ru": {
             "q": "Вешаете ли вы Samsung, LG, Sony и другие премиальные телевизоры (OLED, The Frame, от 85 дюймов)?",
-            "a": "Да. Double Duty Crew вешает телевизоры Samsung, LG, Sony и других марок, в том числе OLED, Samsung The Frame и экраны от 85 дюймов. Один телевизор до 65 дюймов — $[W1], 66–85 дюймов — $[W2], от 86 дюймов — от $[W2X] по фото. Мы не связаны ни с одним производителем телевизоров и не являемся их авторизованным партнёром; названия брендов только описывают телевизоры, которые мы вешаем.",
+            "a": "Да. Double Duty Crew вешает телевизоры Samsung, LG, Sony и других марок, в том числе OLED, Samsung The Frame и экраны от 85 дюймов. Один телевизор до 55 дюймов — $[W1], 56–65 дюймов — $[W1L], 66–85 дюймов — $[W2], от 86 дюймов — от $[W2X] по фото. Мы не связаны ни с одним производителем телевизоров и не являемся их авторизованным партнёром; названия брендов только описывают телевизоры, которые мы вешаем.",
             "steps": ["Пришлите точную модель, диагональ и фото стены.",
                       "Сверяем в инструкции VESA, вес и замечания производителя о креплении этой модели.",
                       "Поднимаем телевизор вдвоём за рамку, не нажимая на экран, и сажаем на кронштейн.",
@@ -264,7 +268,7 @@ TV_ARTICLES = [
         },
         "uk": {
             "q": "Чи вішаєте ви Samsung, LG, Sony та інші преміальні телевізори (OLED, The Frame, від 85 дюймів)?",
-            "a": "Так. Double Duty Crew вішає телевізори Samsung, LG, Sony та інших марок, зокрема OLED, Samsung The Frame та екрани від 85 дюймів. Один телевізор до 65 дюймів — $[W1], 66–85 дюймів — $[W2], від 86 дюймів — від $[W2X] за фото. Ми не пов'язані з жодним виробником телевізорів і не є їхнім авторизованим партнером; назви брендів лише описують телевізори, які ми вішаємо.",
+            "a": "Так. Double Duty Crew вішає телевізори Samsung, LG, Sony та інших марок, зокрема OLED, Samsung The Frame та екрани від 85 дюймів. Один телевізор до 55 дюймів — $[W1], 56–65 дюймів — $[W1L], 66–85 дюймів — $[W2], від 86 дюймів — від $[W2X] за фото. Ми не пов'язані з жодним виробником телевізорів і не є їхнім авторизованим партнером; назви брендів лише описують телевізори, які ми вішаємо.",
             "steps": ["Надішліть точну модель, діагональ і фото стіни.",
                       "Звіряємо в інструкції VESA, вагу та зауваження виробника щодо кріплення цієї моделі.",
                       "Піднімаємо телевізор удвох за рамку, не натискаючи на екран, і садимо на кронштейн.",
@@ -280,7 +284,7 @@ TV_ARTICLES = [
         },
         "es": {
             "q": "¿Montan televisores Samsung, LG, Sony y otros premium (OLED, The Frame, de 85 pulgadas o más)?",
-            "a": "Sí. Double Duty Crew monta televisores Samsung, LG, Sony y de otras marcas, incluidos paneles OLED, Samsung The Frame y pantallas de 85 pulgadas o más. Un TV de hasta 65 pulgadas cuesta $[W1], de 66 a 85 pulgadas $[W2], y de 86 pulgadas o más desde $[W2X] por foto. No estamos afiliados, respaldados ni autorizados por ninguna marca de televisores; los nombres de marcas solo describen los TV que montamos.",
+            "a": "Sí. Double Duty Crew monta televisores Samsung, LG, Sony y de otras marcas, incluidos paneles OLED, Samsung The Frame y pantallas de 85 pulgadas o más. Un TV de hasta 55 pulgadas cuesta $[W1], de 56 a 65 pulgadas $[W1L], de 66 a 85 pulgadas $[W2], y de 86 pulgadas o más desde $[W2X] por foto. No estamos afiliados, respaldados ni autorizados por ninguna marca de televisores; los nombres de marcas solo describen los TV que montamos.",
             "steps": ["Envíe el número de modelo exacto, el tamaño de la pantalla y una foto de la pared.",
                       "Revisamos en el manual el patrón VESA, el peso y las indicaciones de montaje del fabricante para ese modelo.",
                       "Dos personas levantan el TV tomándolo del marco, sin presionar la pantalla, y lo colocan en el soporte.",
@@ -450,7 +454,7 @@ TV_ARTICLES = [
                 ("Start from seated eye level", "Most people sit with their eyes roughly 40-45 inches (100-115 cm) above the floor on a typical sofa. Putting the center of the screen near that height keeps the neck relaxed during long viewing. A low sofa or a tall chair moves the number."),
                 ("Screen size and viewing distance", "A larger screen or a shorter distance usually means keeping the center lower, so the top of the image is not far above your eyes. With a small screen viewed from far away there is more freedom. Use the tape mock-up rather than a formula."),
                 ("Bedrooms and over a fireplace", "In a bedroom you often watch lying down, so the TV can sit higher with a downward tilt. Over a fireplace the TV usually ends up well above eye level; a tilting mount or a pull-down mount brings the picture closer to comfortable. A TV over a fireplace starts at $[W2X] by photo."),
-                ("Mark before drilling", "Painter's tape on the wall costs nothing and prevents holes in the wrong place. Mark the outline of the TV, check it from every seat, and then let us mount to the mark. One TV up to 65 inches is $[W1] and a full-motion mount adds $[W1b]."),
+                ("Mark before drilling", "Painter's tape on the wall costs nothing and prevents holes in the wrong place. Mark the outline of the TV, check it from every seat, and then let us mount to the mark. One TV up to 55 inches is $[W1], 56-65 inches is $[W1L], and a full-motion mount adds $[W1b]."),
             ],
         },
         "ru": {
@@ -466,7 +470,7 @@ TV_ARTICLES = [
                 ("Начните с уровня глаз сидя", "На обычном диване глаза у большинства людей примерно в 100–115 см (40–45 дюймов) от пола. Если центр экрана рядом с этой высотой, шея не устаёт за долгим просмотром. Низкий диван или высокое кресло сдвигают цифру."),
                 ("Диагональ и расстояние", "Чем больше экран или ближе диван, тем ниже обычно стоит держать центр, чтобы верх картинки не уходил далеко над глазами. С небольшим экраном издалека свободы больше. Ориентируйтесь на макет из скотча, а не на формулу."),
                 ("Спальня и над камином", "В спальне часто смотрят лёжа, поэтому телевизор можно повесить выше с наклоном вниз. Над камином телевизор обычно оказывается заметно выше уровня глаз; наклонный или опускающийся кронштейн делает картинку удобнее. Телевизор над камином — от $[W2X] по фото."),
-                ("Отметьте до сверления", "Малярный скотч на стене ничего не стоит и спасает от дырок не в том месте. Отметьте контур телевизора, проверьте со всех мест и дайте нам повесить по отметке. Один телевизор до 65 дюймов — $[W1], поворотный кронштейн +$[W1b]."),
+                ("Отметьте до сверления", "Малярный скотч на стене ничего не стоит и спасает от дырок не в том месте. Отметьте контур телевизора, проверьте со всех мест и дайте нам повесить по отметке. Один телевизор до 55 дюймов — $[W1], 56–65 дюймов — $[W1L], поворотный кронштейн +$[W1b]."),
             ],
         },
         "uk": {
@@ -482,7 +486,7 @@ TV_ARTICLES = [
                 ("Почніть із рівня очей сидячи", "На звичайному дивані очі в більшості людей приблизно на 100–115 см (40–45 дюймів) від підлоги. Якщо центр екрана біля цієї висоти, шия не втомлюється за довгим переглядом. Низький диван чи високе крісло зсувають цифру."),
                 ("Діагональ і відстань", "Що більший екран або ближчий диван, то нижче зазвичай варто тримати центр, щоб верх зображення не йшов далеко над очима. З невеликим екраном здалеку свободи більше. Орієнтуйтеся на макет зі скотчу, а не на формулу."),
                 ("Спальня та над каміном", "У спальні часто дивляться лежачи, тож телевізор можна повісити вище з нахилом донизу. Над каміном телевізор зазвичай опиняється помітно вище рівня очей; похилий або опускний кронштейн робить зображення зручнішим. Телевізор над каміном — від $[W2X] за фото."),
-                ("Позначте до свердління", "Малярний скотч на стіні нічого не коштує й рятує від дірок не в тому місці. Позначте контур телевізора, перевірте з усіх місць і дайте нам повісити за позначкою. Один телевізор до 65 дюймів — $[W1], поворотний кронштейн +$[W1b]."),
+                ("Позначте до свердління", "Малярний скотч на стіні нічого не коштує й рятує від дірок не в тому місці. Позначте контур телевізора, перевірте з усіх місць і дайте нам повісити за позначкою. Один телевізор до 55 дюймів — $[W1], 56–65 дюймів — $[W1L], поворотний кронштейн +$[W1b]."),
             ],
         },
         "es": {
@@ -498,7 +502,7 @@ TV_ARTICLES = [
                 ("Empiece por la altura de los ojos sentado", "En un sofá típico, la mayoría de las personas tiene los ojos a unas 40-45 pulgadas (100-115 cm) del piso. Si el centro de la pantalla queda cerca de esa altura, el cuello descansa durante sesiones largas. Un sofá bajo o una silla alta cambian el número."),
                 ("Tamaño de pantalla y distancia", "Con una pantalla más grande o una distancia más corta conviene en general bajar el centro, para que la parte de arriba de la imagen no quede muy por encima de los ojos. Con una pantalla pequeña vista de lejos hay más libertad. Guíese por la maqueta de cinta, no por una fórmula."),
                 ("Dormitorios y sobre la chimenea", "En un dormitorio se suele mirar acostado, así que el TV puede ir más alto con inclinación hacia abajo. Sobre una chimenea el TV casi siempre queda bastante por encima de los ojos; un soporte inclinable o desplegable hacia abajo hace la imagen más cómoda. Un TV sobre chimenea cuesta desde $[W2X] por foto."),
-                ("Marque antes de perforar", "La cinta de pintor en la pared no cuesta nada y evita agujeros en el lugar equivocado. Marque el contorno del TV, compruébelo desde cada asiento y deje que montemos en la marca. Un TV de hasta 65 pulgadas cuesta $[W1] y el soporte articulado suma $[W1b]."),
+                ("Marque antes de perforar", "La cinta de pintor en la pared no cuesta nada y evita agujeros en el lugar equivocado. Marque el contorno del TV, compruébelo desde cada asiento y deje que montemos en la marca. Un TV de hasta 55 pulgadas cuesta $[W1], de 56 a 65 pulgadas $[W1L], y el soporte articulado suma $[W1b]."),
             ],
         },
     },

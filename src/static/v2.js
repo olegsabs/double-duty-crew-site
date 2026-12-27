@@ -168,9 +168,9 @@ const locales = {
     "Montaje de TV"
   ],
   "services.tvInfo": [
-    "До 65″ на ваш кронштейн, на деревянный каркас. Спрячем провода за $[W1d], короб покупаете вы.",
-    "До 65″ на ваш кронштейн, на дерев’яний каркас. Сховаємо дроти за $[W1d], короб купуєте ви.",
-    "Hasta 65″ con tu soporte sobre montantes de madera. Ocultamos los cables por $[W1d]; usted compra la canaleta."
+    "До 55″ на ваш кронштейн, на деревянный каркас. Спрячем провода за $[W1d], короб покупаете вы.",
+    "До 55″ на ваш кронштейн, на дерев’яний каркас. Сховаємо дроти за $[W1d], короб купуєте ви.",
+    "Hasta 55″ con tu soporte sobre montantes de madera. Ocultamos los cables por $[W1d]; usted compra la canaleta."
   ],
   "services.lift": [
     "Перенос тяжестей",
@@ -542,6 +542,21 @@ const locales = {
     "Гачки",
     "Ganchos"
   ],
+  "kind.tv0": [
+    "До 55″",
+    "До 55″",
+    "Hasta 55″"
+  ],
+  "kind.tv1": [
+    "56–65″",
+    "56–65″",
+    "56 a 65″"
+  ],
+  "kind.tv2": [
+    "66–85″",
+    "66–85″",
+    "66 a 85″"
+  ],
   "kind.bed0": [
     "До Queen",
     "До Queen",
@@ -753,9 +768,9 @@ const locales = {
     "Tu visita"
   ],
   "plan.tvBase": [
-    "ТВ до 65″ на ваш кронштейн",
-    "ТВ до 65″ на ваш кронштейн",
-    "TV de hasta 65″ con tu soporte"
+    "ТВ на ваш кронштейн",
+    "ТВ на ваш кронштейн",
+    "TV con tu soporte"
   ],
   "plan.second": [
     "Второй такой же ТВ · скидка $[W1g]",
@@ -1592,7 +1607,7 @@ function updatePlan(sync=false) {
       let label=text($('[data-i18n]',item.closest('.v2-line')).dataset.i18n);
       const name=label;     // the wall is chosen right under the lines, so the line itself stays short
       if(item===fields.tv || item===fields.second){
-        amount=Number(fields.tv.dataset.p)+Number(wall.dataset.p)-(item.hasAttribute('data-second') ? Number(builder.dataset.off) : 0);
+        amount=unit(fields.tv)+Number(wall.dataset.p)-(item.hasAttribute('data-second') ? Number(builder.dataset.off) : 0);
         if (item===fields.tv) label+=' ('+text('how.'+wall.value+'Wall')+')';
       }
       if (item===fields.home || item===fields.other) uncertain=true;

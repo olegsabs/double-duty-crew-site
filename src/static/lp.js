@@ -42,19 +42,20 @@
     });
   });
 
-  // The TV on the wall takes the size of the slider; past 65 inches the builder moves to the bigger price.
+  // The TV on the wall takes the size of the slider; past 55 and past 65 inches the builder moves to the next price.
   var stage = document.querySelector('[data-size]');
   if (stage) {
     var dial = stage.querySelector('input'), label = stage.querySelector('[data-inch]'), cost = stage.querySelector('[data-inch-price]');
     var sizes = inputs.filter(function (i) { return i.name === 'size'; });
     // The slider counts places in the row of sizes that stores sell, not inches.
     var row = dial.dataset.sizes.split(' ').map(Number), marks = [].slice.call(stage.querySelectorAll('.lp-sizes span')), mid = +dial.value;
+    var step = function (n) { return n > 65 ? 2 : n > 55 ? 1 : 0; };
     var show = function (i) {
       var n = row[i];
       stage.style.setProperty('--inch', n);
       label.textContent = n + '″';
       dial.setAttribute('aria-valuetext', n + ' inches');
-      cost.textContent = n > 65 ? dial.dataset.big : dial.dataset.base;
+      cost.textContent = [dial.dataset.base, dial.dataset.mid, dial.dataset.big][step(n)];
       marks.forEach(function (m, k) { m.className = k === i ? 'on' : ''; });
     };
     var moved = false;
@@ -62,12 +63,12 @@
     dial.addEventListener('input', function () {
       moved = true;
       show(+dial.value);
-      var want = sizes[row[+dial.value] > 65 ? 1 : 0];
+      var want = sizes[step(row[+dial.value])];
       if (!want.checked) { want.checked = true; changed(want); }
     });
     calc.addEventListener('change', function (e) {
       if (e.target.name !== 'size' || !e.isTrusted) return;
-      dial.value = e.target === sizes[1] ? mid + 1 : mid; show(+dial.value);
+      dial.value = mid + sizes.indexOf(e.target); show(+dial.value);
     });
     // One look at what the slider does, for eyes that allow motion.
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -97,7 +98,7 @@
     var list = all('[data-step]'), dots = all('.ask-nav li'), wall = q('[data-wall]'), price = q('[data-price]');
     var back = q('[data-back]'), skip = q('[data-skip]'), note = q('[data-note]'), more = q('[data-more-city]'), other = q('[data-other]');
     var dial = document.getElementById('lp-inch'), slug = ask.dataset.ask;
-    var SIZES = dial ? dial.dataset.sizes.split(' ').map(Number) : [], now = 0, inch = 65, wait = 0, told = {};
+    var SIZES = dial ? dial.dataset.sizes.split(' ').map(Number) : [], now = 0, inch = 55, wait = 0, told = {};
     var cityAt = list.map(function (s) { return s.dataset.id; }).indexOf('city');
     var things = all('[data-tile]').map(thing), sets = [];
     // A pin switches its thing off, puts it on the list, or changes the size of the one that is there; never a second price next to it.
