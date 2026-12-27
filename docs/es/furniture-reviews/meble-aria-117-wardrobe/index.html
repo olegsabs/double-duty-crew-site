@@ -57,6 +57,7 @@
 .fr-top figcaption,.fr-shots figcaption{margin-top:10px;font-size:15px;line-height:1.4;color:var(--muted)}
 .fr-shots{display:grid;gap:28px;margin-top:clamp(20px,2.4vw,32px)}
 @media(min-width:700px){.fr-shots{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.fr-shots img{aspect-ratio:4/3;object-fit:cover}}
+.sticky .btn:only-child{grid-column:1/-1}
 </style>
 </head>
 <body>
@@ -118,7 +119,6 @@
   </div>
 </footer>
 <div class="sticky" data-sticky>
-  <a class="btn btn-accent" href="sms:+17542310767" data-ev="sms">Envíenos una foto</a>
   <a class="btn btn-light" href="tel:+17542310767" data-ev="call">Llamar</a>
 </div>
 <script src="/app.js?v=9379013d" defer></script>
