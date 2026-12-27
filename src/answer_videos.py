@@ -26,10 +26,14 @@ PRIVACY = (" Some pages have a video from YouTube. Nothing is loaded from YouTub
            " receives your IP address and device details and may store data on your device.")
 
 
-def current(slug):
+PRICED = re.compile(r"\$|\d\s?%|\bmenu price\b")
+
+
+def current(slug, cards=None):
     """The card the page shows: the last of its versions, or none when that one is withdrawn: an earlier version
     can show the same home. Earlier cards stay in the file for their results."""
-    last = VIDEOS[slug][-1] if slug in VIDEOS else None
+    cards = VIDEOS if cards is None else cards
+    last = cards[slug][-1] if slug in cards else None
     return None if last and "withdrawn" in last else last
 
 
@@ -100,11 +104,11 @@ def video_ld(lang, slug, domain, page_url):
 def spoken_facts(texts):
     """What may be said on camera: the page's own sentences without prices and discounts, which change."""
     sentences = [x for t in texts if t for x in re.split(r"(?<=[.!?])\s+(?=[A-Z])", t)]
-    return [x for x in sentences if not re.search(r"\$|\d\s?%|\bmenu price\b", x)]
+    return [x for x in sentences if not PRICED.search(x)]
 
 
 def effect(cells, day, until="9999"):
-    """What changed in the search after a video, up to the day the next version replaced it. Only cells (query + engine) measured both before the
+    """What changed in the search after a video or a carousel, up to the day the next card of the page came out. Only cells (query + engine) measured both before the
     publishing day and in two later runs count; it is a before/after comparison, not proof of the cause."""
     delta, compared = 0, 0
     for history in cells.values():
@@ -117,33 +121,39 @@ def effect(cells, day, until="9999"):
     return "up" if delta > 0 else "down" if delta < 0 else "same"
 
 
-def questions(answers, domain, geo=os.path.join(HERE, "..", "geo")):
+def questions(answers, domain, carousels=None, geo=os.path.join(HERE, "..", "geo")):
     """The list the content factory reads: every client question that has a page, what the page answers,
-    whether searches for it miss us, and what its video changed. See geo/ANSWER-LAYER.md."""
+    whether searches for it miss us, and what its video and its carousel changed. See geo/ANSWER-LAYER.md."""
     tracked = json.load(open(os.path.join(geo, "queries.json"), encoding="utf-8"))
     runs = [json.load(open(f, encoding="utf-8")) for f in sorted(glob.glob(os.path.join(geo, "runs", "*.json")))]
-    out = []
+    formats, out = {"video": VIDEOS, "carousel": carousels or {}}, []
     for a in answers:
-        qs, cells, cited = [q for q in tracked["queries"] if q.get("page") == a["slug"]], {}, []
+        qs, cells, cited = [q for q in tracked["queries"] if q.get("page") == a["slug"]], {}, {f: [] for f in formats}
         for run in runs:
             for q in qs:
                 r = run["results"].get(str(q["id"]), {})
-                cited += [run["date"]] * len(r.get("video_cited", []))
+                for f in formats:
+                    cited[f] += [run["date"]] * len(r.get(f + "_cited", []))
                 for e in tracked["engines"]:
                     if isinstance(r.get(e), int):
                         cells.setdefault((q["q"], e), []).append((run["date"], r[e]))
         found = {q for (q, _), history in cells.items() if history[-1][1]}
         lost = sorted({q for q, _ in cells} - found)
-        versions, url = VIDEOS.get(a["slug"], []), f"{domain}/answers/{a['slug']}/"
-        ends = [v["date"] for v in versions[1:]] + ["9999"]
-        videos = [{"code": v["code"], "youtube": v.get("youtube"), "date": v["date"], "withdrawn": v.get("withdrawn"), "effect": effect(cells, v["date"], min(end, v.get("withdrawn", end))),
-                   "cited": sum(v["date"] <= d < end for d in cited)} for v, end in zip(versions, ends)]
+        url = f"{domain}/answers/{a['slug']}/"
+        days = sorted(c["date"] for cards in formats.values() for c in cards.get(a["slug"], []))
+        results = {f: [] for f in formats}
+        for f, cards in formats.items():
+            for c in cards.get(a["slug"], []):
+                end = min([d for d in days if d > c["date"]] + [c.get("withdrawn", "9999")])
+                results[f].append({"code": c["code"], **({"youtube": c.get("youtube")} if f == "video" else {}), "date": c["date"], "withdrawn": c.get("withdrawn"),
+                                   "effect": effect(cells, c["date"], end), "cited": sum(c["date"] <= d < end for d in cited[f])})
         out.append({"id": a["slug"], "priority": 1 if lost else 3 if found else 2,
                     "question": {l: a[l]["q"] for l in LANGS}, "answer": a["en"]["a"], "steps": a["en"]["steps"], "limits": a["en"]["note"],
                     "spoken_facts": spoken_facts([a["en"]["a"], *a["en"]["steps"], a["en"]["note"]]),
                     "tracked_queries": [q["q"] for q in qs], "lost_queries": lost,
-                    "videos": videos,
-                    "page": url, "link": url + "?utm_source=youtube&utm_medium=video&utm_campaign=answers&utm_content={code}"})
-    out.sort(key=lambda q: (current(q["id"]) is not None, q["priority"]))
+                    "videos": results["video"], "carousels": results["carousel"],
+                    "page": url, "link": url + "?utm_source=youtube&utm_medium=video&utm_campaign=answers&utm_content={code}",
+                    "carousel_link": url + "?utm_source={platform}&utm_medium=social&utm_campaign=answers&utm_content={code}"})
+    out.sort(key=lambda q: (sum(current(q["id"], cards) is not None for cards in formats.values()), q["priority"]))
     return {"version": 1, "measured": runs[-1]["date"] if runs else None, "questions": out,
-            "about": "Client questions for answer videos. Priority 1: searches miss us, 2: not measured, 3: we are found. See geo/ANSWER-LAYER.md in the site's repository."}
+            "about": "Client questions for answer videos and carousels. Priority 1: searches miss us, 2: not measured, 3: we are found. See geo/ANSWER-LAYER.md in the site's repository."}

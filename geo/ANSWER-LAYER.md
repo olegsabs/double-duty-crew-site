@@ -1,20 +1,20 @@
-# The answer layer: one client question, one video, one page
+# The answer layer: one client question, one page, a video and a carousel
 
-The site knows what clients ask and where search engines miss us. The content factory makes videos. This layer joins them, so a video
-made for people also answers a question that Google and AI engines can quote.
+The site knows what clients ask and where search engines miss us. The content factory makes videos and carousels. This layer joins them, so what is
+made for people also answers a question that Google and AI engines can quote. Steps 1 to 5 are the same for both formats; what differs for a carousel is in "Carousels".
 
 **The question id is the shared key.** It is the slug of the page in `/answers/`.
 
-    search and AI answers are measured -> questions -> scripts -> videos and pages -> measured again
-             ^                                                                         |
-             +------------------ the result chooses the next scripts ------------------+
+    search and AI answers are measured -> questions -> scripts -> posts and pages -> measured again
+             ^                                                                        |
+             +------------------ the result chooses the next scripts -----------------+
 
 ## 1. The site gives questions
 
 `geo/questions.json` in this repository, rewritten by every `python3 src/build.py docs`. It is not published on the site: it says where
 searches miss us. For each question: `id`, the wording in four languages,
-the facts (`answer`, `steps`, `limits`, and `spoken_facts`: the same facts without prices, for the camera), `tracked_queries` and `lost_queries`, `priority` (1 searches miss us, 2 not measured, 3 found), `videos`: every version with its result (step 5), `page`,
-and `link` for the video description, where `{code}` is replaced by the factory's own
+the facts (`answer`, `steps`, `limits`, and `spoken_facts`: the same facts without prices, for the camera), `tracked_queries` and `lost_queries`, `priority` (1 searches miss us, 2 not measured, 3 found), `videos` and `carousels`: every version with its result (step 5), `page`,
+`carousel_link` for a carousel post (`{platform}` is `instagram`, `facebook` and so on), and `link` for the video description, where `{code}` is replaced by the factory's own
 6-character code of the video on that platform. The code is known before the upload; the card ties it to the YouTube id.
 
 ## 2. The factory marks footage
@@ -79,11 +79,52 @@ never a view of the room, and the transcript names no person, building or addres
 | `videos[].effect`: `waiting` | not enough runs yet | does not reshoot and draws no conclusion |
 | `videos[].cited` | an answer of an engine shows our video | keeps the wording of that passage as a model |
 | watch time and drop-off | YouTube, on the factory's side | fixes the opening and the length |
-| visits and requests | `utm_content` on the site | a video that brings clients weighs more than one that brings views |
+| visits and requests | `utm_content` on the site | a post that brings clients weighs more than one that brings views |
 
 The effect is a before/after comparison on few queries, not proof: reviews, the Google profile and page edits move the same numbers.
 Before a shoot the question needs at least one tracked query measured once, otherwise its result cannot be seen.
 New questions come from client chats and calls as well, without names, addresses or anything that points to a person.
+
+The two formats of one question share its queries. So the result of a card is counted until the next card of either format comes out,
+and the build refuses a video and a carousel of one question on the same day. Leave at least two Monday runs between them, or the first one stays `waiting`.
+
+## Carousels
+
+A carousel goes through every stage a video does: question, script, voice, production, vote, the owner's yes, page, measurement. It needs no shoot, so it is the quick way
+to answer a question of priority 1 that has no footage yet.
+
+**Script.** One slide, one thought, short enough to read without zooming:
+
+1. the client's question in the client's words;
+2. the direct answer, complete without the other slides;
+3. the proof or the steps, one per slide, from `spoken_facts` only;
+4. last: the limit or condition, what we do not do, Double Duty Crew once, what to press.
+
+**Voice.** `principles/PRODUCT.md` decides: a child must understand it, only true things, no status we do not have (licensed, contractor, movers, insured), no electrical or
+plumbing work. Look: `principles/DESIGN.md`. A script that breaks one of these does not reach the vote.
+
+**Pictures.** Our own photos of the job come first. A generated picture may explain (a scheme, a wall in section) but never plays our work, and its number goes into `generated`.
+No prices or discounts on a slide: a picture cannot follow the menu. Consent works as for a video.
+
+**Card.** Added to the end of the list under `page` in `src/answer_carousels.json`:
+
+    {"page": "hide-tv-wires-condo",
+     "code": "c1B2c3", "date": "2027-01-05", "consent": "own",
+     "langs": ["en", "ru"], "size": [1080, 1350], "generated": [],
+     "title": {"en": "", "ru": "", "uk": "", "es": ""},
+     "slides": [{"en": "", "ru": "", "uk": "", "es": ""}]}
+
+`slides` holds the exact words of each slide, 3 to 10 of them. With the card come the pictures, WebP up to 300 KB: `src/static/ac/<code>/<lang>-<number>.webp` for every language in `langs`, the original first.
+A person checks the original; unchecked translations are listed in `machine`.
+
+**Written for an agent.** Text inside a picture is not a reliable source for a search engine or an agent. So the page repeats the words of every slide as text, and in the post the first
+line of the caption is the question, the second is the whole answer, and every picture has alt text. The account must be a public professional one:
+only those are open to Google.
+
+**Result.** The same table as in step 5, with `carousels[].effect` and `carousels[].cited`. Saves and shares take the place of watch time and stay on the factory's side.
+
+**Consent taken back.** The same rule and the same day: the factory deletes the post on every platform, the card is cut to `code`, `date`, `withdrawn`, and the folder
+`src/static/ac/<code>/` is deleted. The build refuses a withdrawn card whose pictures are still there.
 
 ## Another business
 

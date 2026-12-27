@@ -1,0 +1,7 @@
+/* Carousel on an answer page: a strip that the finger, the wheel or the arrow keys move. Loaded only by pages that have one. */
+.ac{display:flex;gap:16px;margin:0;padding:0 0 14px;list-style:none;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:var(--rule) transparent}
+.ac:focus-visible{outline-offset:4px}
+.ac li{flex:none;width:min(78%,320px);scroll-snap-align:start}
+.ac img{width:100%;height:auto;border-radius:var(--r-card);background:var(--sand-2)}
+.ac p{margin:12px 0 0;font-size:16px}
+.ac-note{margin:12px 0 0;max-width:62ch;font-size:15px;color:var(--muted)}
