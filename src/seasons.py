@@ -1,4 +1,4 @@
-"""Seasons and family stories: a layer over a finished page. A silent film of a finished wall opens it; one line and the first story change with the date.
+"""Seasons and family stories: a layer over a finished page. A silent film of a finished wall opens it; the film, one line and the first story change with the date.
 
 Today it dresses one unlisted sample, a copy of the memory wall page, so the wall's own files stay untouched.
 "on": false in seasons.json gives the neutral version all year. ?season=<id> shows any season, ?season=base the neutral one.
@@ -14,7 +14,6 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 with open(os.path.join(HERE, "seasons.json"), encoding="utf-8") as _f:
     S = json.load(_f)
 URL = S["preview"]
-FILM = S["film"]["file"]  # a changed film gets a new name, the edge keeps old files under old names
 STORY = {s["id"]: s for s in S["stories"]}
 
 
@@ -32,24 +31,31 @@ def check():
     assert len(set(ids)) == len(ids), "two seasons share an id"
     for s in S["seasons"] + [dict(S["base"], id="base")]:
         assert s["lead_story"] in STORY, f'season {s["id"]}: no such story'
-    for name, limit in (("wide.mp4", 3_000_000), ("tall.mp4", 1_700_000), ("wide.webp", 160_000), ("tall.webp", 90_000)):
-        assert os.path.getsize(os.path.join(HERE, "static", "seasons", f"{FILM}-{name}")) < limit, f"the film is too heavy: {name}"
+        assert s["film"] in S["film"]["clips"], f'season {s["id"]}: no such film'
+    for film in S["film"]["clips"]:
+        for name, limit in (("wide.mp4", 3_000_000), ("tall.mp4", 1_700_000), ("wide.webp", 160_000), ("tall.webp", 90_000)):
+            assert os.path.getsize(os.path.join(HERE, "static", "seasons", f"{film}-{name}")) < limit, f"the film is too heavy: {film}-{name}"
 
 
 def config():
     keep = ("id", "rule", "eyebrow", "line", "tint", "prompt", "order_by")
-    base = {"id": "base", "eyebrow": S["base"]["eyebrow"], "line": "", "tint": S["base"]["tint"], "story": S["base"]["lead_story"]}
-    seasons = [{k: s[k] for k in keep if s.get(k)} | {"story": s["lead_story"]} for s in S["seasons"]]
+    base = {"id": "base", "eyebrow": S["base"]["eyebrow"], "line": "", "tint": S["base"]["tint"], "story": S["base"]["lead_story"], "film": S["base"]["film"]}
+    seasons = [{k: s[k] for k in keep if s.get(k)} | {"story": s["lead_story"], "film": s["film"]} for s in S["seasons"]]
     data = {"on": S["on"], "orders": S["orders_on"], "days": S["lead_days"], "base": base, "seasons": seasons}
     return json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
 
 
+def poster(film):
+    f = f"/seasons/{film}"
+    return f'<source media="(min-width:700px)" srcset="{f}-wide.webp" width="1600" height="900"><img src="{f}-tall.webp" alt="{escape(S["base"]["alt"])}" width="720" height="1120" fetchpriority="high">'
+
+
 def hero(price):
+    """The picture comes from the script, so a phone loads the first frame of this season's film only."""
     b = S["base"]
-    f = f"/seasons/{FILM}"
     h1 = escape(b["h1"]).replace(". ", ".<br>", 1).replace(". ", '. <br class="sn-br">', 1)
-    return f"""<section class="sn-top" data-sn-film="{f}">
-  <picture><source media="(min-width:700px)" srcset="{f}-wide.webp" width="1600" height="900"><img src="{f}-tall.webp" alt="{escape(b['alt'])}" width="720" height="1120" fetchpriority="high"></picture>
+    return f"""<section class="sn-top" data-sn-film>
+  <picture data-alt="{escape(b['alt'])}"></picture><noscript><picture>{poster(b['film'])}</picture></noscript>
   <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
   <div class="wrap sn-in">
     <p class="sn-eye" data-sn="eyebrow">{escape(b['eyebrow'])}</p>

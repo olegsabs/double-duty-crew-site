@@ -46,6 +46,16 @@
   } catch (e) { s = cfg.base; }
   cfg.now = now; cfg.shown = s;
   document.documentElement.style.setProperty('--season', s.tint);
+
+  // The first frame of this season's film.
+  var top = document.querySelector('[data-sn-film]'), pic = top.querySelector('picture'), film = '/seasons/' + s.film;
+  var wide = document.createElement('source'), img = document.createElement('img');
+  wide.media = '(min-width:700px)'; wide.srcset = film + '-wide.webp';
+  img.width = 720; img.height = 1120; img.alt = pic.dataset.alt;
+  img.setAttribute('fetchpriority', 'high');
+  pic.append(wide, img);
+  img.src = film + '-tall.webp';
+
   el('eyebrow').textContent = s.eyebrow;
   if (s.line) { el('line').textContent = s.line; el('line').hidden = false; }
   try {
@@ -55,7 +65,7 @@
 
   // The film: one size only, after the page. With reduced motion, a data saver or a phone that refuses to autoplay
   // (low power mode) the first frame stays as a picture with a Play button.
-  var top = document.querySelector('[data-sn-film]'), v = top.querySelector('video'), pause = top.querySelector('.sn-pause'), net = navigator.connection || {};
+  var v = top.querySelector('video'), pause = top.querySelector('.sn-pause'), net = navigator.connection || {};
   var off = matchMedia('(prefers-reduced-motion: reduce)').matches || !!net.saveData || /2g/.test(net.effectiveType || '');
   function show() {
     top.classList.toggle('sn-off', off);
@@ -63,7 +73,7 @@
     pause.hidden = false;
   }
   function play() {
-    if (!v.src) v.src = top.dataset.snFilm + (matchMedia('(min-width:700px)').matches ? '-wide.mp4' : '-tall.mp4');
+    if (!v.src) v.src = film + (matchMedia('(min-width:700px)').matches ? '-wide.mp4' : '-tall.mp4');
     var p = v.play();
     if (p) p.catch(function (e) { if (e.name === 'NotAllowedError') { off = true; show(); } });
   }
