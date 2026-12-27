@@ -79,6 +79,23 @@ def _set(s, each, step, prev):
             f'<em>{usd(W["prices"][str(n)])}</em><small class="mw-per">{usd(each[n])} a frame</small>{more}')
 
 
+def sizes():
+    """The three frames drawn to one scale, beside the small stick-on tile people know, so the size reads without a ruler."""
+    names = {"S": "Small", "M": "Medium", "L": "Large"}
+    tile = 8
+    total = sum(SIZE[k][0] for k in "LMS") + tile
+    out = legend = ""
+    for i, k in enumerate("LMS"):
+        (w, h), (pw, ph) = SIZE[k], PRINT[k]
+        out += (f'<figure style="--w:{w / total:.4f}"><div class="mw-sz-f" style="padding:{0.875 / w * 100:.2f}%"><div style="padding:{2 / (w - 1.75) * 100:.2f}%">'
+                f'<img src="/mw/p{(2, 5, 9)[i]}.webp" alt="" loading="lazy" style="aspect-ratio:{pw}/{ph}"></div></div><figcaption>{names[k]}</figcaption></figure>')
+        legend += f'<li><b>{names[k]}</b><span>{pw} × {ph} in print</span><span>{round(w)} × {round(h)} in framed</span></li>'
+    out += f'<figure style="--w:{tile / total:.4f}"><div class="mw-sz-t"></div><figcaption>Tile</figcaption></figure>'
+    legend += f'<li><b>Tile</b><span>a stick-on photo tile, {tile} × {tile} in</span><span>here only for scale</span></li>'
+    return (f'<div class="mw-sz">{out}</div><ul class="mw-sz-l">{legend}</ul><p class="mw-sz-note">Drawn to one scale. Every print sits behind a 2-inch white mat '
+            f'in a wood frame, so the large frame is nearly two feet wide and over two feet tall. Sizes are rounded to the inch.</p>')
+
+
 def designer():
     p = W["prices"]
     each, step = per_frame()
@@ -97,6 +114,7 @@ def designer():
     <img src="/mw/room-900.webp" srcset="/mw/room-900.webp 900w, /mw/room-1600.webp 1600w" sizes="(min-width:900px) 60vw, 100vw" width="1600" height="1466" alt="" fetchpriority="high">
     <div class="mw-paint"></div>
     <div class="mw-frames"></div>
+    <button type="button" class="mw-scale" data-mw-scale aria-pressed="false"></button>
     <span class="mw-tag">Example, stock photos</span>
     <div class="mw-own-wall" data-mw-wallbar hidden><label>Frame size<input type="range" min="0.5" max="2" step="0.01" value="1" aria-label="Size of the frames on your wall"></label><button type="button" data-wall="back">Sample room</button></div>
     <div class="mw-act" hidden><button type="button" data-act="edit">Move &amp; zoom</button><button type="button" data-act="swap">Replace</button><button type="button" data-act="done">Done</button></div>
@@ -173,6 +191,7 @@ def page(b):
 </div></section>
 {designer().replace("{camera}", icon("camera"))}
 <section class="mw-how"><div class="wrap"><h2>You send photos. We do the rest.</h2><ol>{steps}</ol></div></section>
+{b.sec("Real frames, real size", sizes(), cls="mw-szs")}
 {b.sec("All of this is in the price", f'<ul class="ticks mw-inc">{inc}</ul>')}
 {form}
 <section class="mw-priv"><div class="wrap"><h2>{escape(W['privacy'][0])}</h2><p>{escape(W['privacy'][1])}</p></div></section>

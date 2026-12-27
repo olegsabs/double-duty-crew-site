@@ -153,3 +153,23 @@
 .mw-ed-row{display:flex;gap:10px;width:100%}
 .mw-ed-row .btn{flex:1}
 @media(max-width:560px){.mw-ed{margin:auto 0 0;border-radius:22px 22px 0 0}}
+.mw-scale{position:absolute;left:10px;bottom:10px;z-index:2;display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border:0;border-radius:100px;background:#fffffff0;color:var(--ink);font:inherit;font-size:12px;font-weight:600;cursor:pointer;box-shadow:0 1px 3px #0003}
+.mw-scale::before{content:"";width:14px;height:7px;border:1.5px solid currentColor;border-top:0;background:linear-gradient(90deg,currentColor 1.5px,#0000 0) 3px 0/3.5px 4px repeat-x}
+.mw-scale::after{content:"· sizes";font-weight:500;color:var(--muted)}
+.mw-scale[aria-pressed=true]{background:var(--ink);color:#fff}
+.mw-scale[aria-pressed=true]::after{color:#fffc}
+.mw-room.is-picked .mw-scale{display:none}
+.mw-lab>.mw-room.is-sized .mw-f::after{content:attr(data-d);position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:2px 5px;border-radius:5px;background:#14201fd9;color:#fff;font:600 10px/1.2 Inter,system-ui,sans-serif;white-space:nowrap;pointer-events:none}
+.mw-sz{display:flex;align-items:flex-start;gap:12px}
+.mw-sz figure{display:flex;flex-direction:column;justify-content:flex-end;align-self:stretch}
+.mw-sz figure{flex:none;width:calc(var(--w)*(100% - 36px));margin:0}
+.mw-sz-f{background:linear-gradient(135deg,#b98a57,#9c6f40);box-shadow:0 1px 2px #0005,3px 8px 14px -4px #0006}
+.mw-sz-f>div{background:#fbfaf6}
+.mw-sz-f img{display:block;width:100%;object-fit:cover}
+.mw-sz-t{aspect-ratio:1;border:1.5px dashed var(--muted);border-radius:3px}
+.mw-sz figcaption{margin-top:8px;font-size:13px;font-weight:600}
+.mw-sz-l{display:grid;gap:6px;margin:18px 0 0;padding:14px 0 0;list-style:none;border-top:1px solid var(--rule);font-size:15px}
+.mw-sz-l li{display:grid;grid-template-columns:72px 1fr 1fr;gap:10px}
+.mw-sz-l span{color:var(--muted)}
+.mw-sz-note{max-width:58ch;margin:18px 0 0;color:var(--muted)}
+@media(min-width:700px){.mw-sz{gap:20px;max-width:620px}.mw-sz figure{width:calc(var(--w)*(100% - 60px))}.mw-sz-l{max-width:620px}}
