@@ -10,13 +10,13 @@
    "es": "Calculamos 4 horas para un armario de tres metros. Fueron más de 7"
   },
   {
-   "at": "s4",
-   "kind": "also",
-   "to": "/answers/baby-proofing-anchor-furniture-tv/",
-   "en": "Which pieces need an anchor, and what it costs",
-   "ru": "Что стоит закрепить к стене и сколько это стоит",
-   "uk": "Що варто закріпити до стіни і скільки це коштує",
-   "es": "Qué muebles conviene fijar y cuánto cuesta"
+   "at": "note",
+   "kind": "proof",
+   "to": "/furniture-reviews/hauoms-thacuok-lighted-vanity/",
+   "en": "We built two vanities with lights: 4 hours each, from $[A5v]",
+   "ru": "Собрали два столика с подсветкой: по 4 часа каждый, сборка от $[A5v]",
+   "uk": "Зібрали два столики з підсвіткою: по 4 години кожен, складання від $[A5v]",
+   "es": "Armamos dos tocadores con luces: 4 horas cada uno, desde $[A5v]"
   },
   {
    "at": "end",
@@ -1059,6 +1059,15 @@
   }
  ],
  "/services/setup-day/": [
+  {
+   "at": "steps",
+   "kind": "proof",
+   "to": "/furniture-reviews/hauoms-thacuok-lighted-vanity/",
+   "en": "A small vanity can take 4 hours, a queen bed one",
+   "ru": "Маленький столик может занять 4 часа, кровать queen один",
+   "uk": "Маленький столик може забрати 4 години, ліжко queen одну",
+   "es": "Un tocador pequeño puede llevar 4 horas; una cama queen, una"
+  },
   {
    "at": "do",
    "kind": "proof",
