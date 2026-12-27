@@ -311,6 +311,8 @@ p{text-wrap:pretty}
 .ask1 .more>div>*{grid-column:1/-1}
 @media(min-width:520px){.ask1 .more>div>.half{grid-column:auto}}
 .talk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding-top:18px;border-top:1px solid var(--line)}
+.talk>div{display:grid;gap:8px;align-content:start}
+.talk small{color:var(--muted);font-size:14px;line-height:1.35;text-align:center;text-wrap:balance}
 .talk p{grid-column:1/-1;text-align:center;font-size:15px;font-weight:550}
 .talk .btn{padding-inline:8px}
 @media(max-width:359px){.talk .btn{padding-inline:4px;font-size:14px;letter-spacing:-.02em}}

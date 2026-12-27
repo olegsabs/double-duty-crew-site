@@ -833,29 +833,38 @@ ASK = {
            "p": "Tap a picture and leave your number. We reply within the hour, 8 am to 8 pm, and ask the rest then.",
            "p1": "Leave your number. We reply within the hour, 8 am to 8 pm, and ask the rest then.",
            "more": "Add details, if you like", "or": "Or reach us right now", "name": "Your name",
+           "photo": ("Show us the job, and we name the exact price", "Snap the box label: the model gives you the exact price", "Snap the box label: we check it is the same model"), "call": "Ask your question and pick a day",
            "ok": "We reply within the hour between 8 am and 8 pm, and first thing in the morning after that. A photo gets you a price faster: text it to "},
     "ru": {"pick": "Что сделать?", "names": ("Мебель", "Телевизор на стену", "Картины, шторы, мелочи", "Поднять тяжёлое", "Целый список дел", "Другое"),
            "p": "Нажмите на картинку и оставьте номер. Ответим в течение часа, с 8:00 до 20:00, остальное спросим сами.",
            "p1": "Оставьте номер. Ответим в течение часа, с 8:00 до 20:00, остальное спросим сами.",
            "more": "Добавить детали, если хочется", "or": "Или прямо сейчас", "name": "Имя",
+           "photo": ("Покажите задачу, и мы назовём точную цену", "Снимите этикетку на коробке: по модели назовём точную цену", "Снимите этикетку на коробке: проверим, та ли это модель"), "call": "Спросите голосом и сразу выберите день",
            "ok": "С 8:00 до 20:00 ответим в течение часа, позже — утром. С фото назовём цену быстрее: отправьте его на "},
     "uk": {"pick": "Що зробити?", "names": ("Меблі", "Телевізор на стіну", "Картини, штори, дрібниці", "Підняти важке", "Цілий список справ", "Інше"),
            "p": "Натисніть на картинку і залиште номер. Відповімо протягом години, з 8:00 до 20:00, решту запитаємо самі.",
            "p1": "Залиште номер. Відповімо протягом години, з 8:00 до 20:00, решту запитаємо самі.",
            "more": "Додати деталі, якщо хочеться", "or": "Або просто зараз", "name": "Ім'я",
+           "photo": ("Покажіть завдання, і ми назвемо точну ціну", "Зніміть етикетку на коробці: за моделлю назвемо точну ціну", "Зніміть етикетку на коробці: перевіримо, чи це та модель"), "call": "Запитайте голосом і одразу оберіть день",
            "ok": "З 8:00 до 20:00 відповімо протягом години, пізніше — вранці. З фото назвемо ціну швидше: надішліть його на "},
     "es": {"pick": "¿Qué necesita?", "names": ("Muebles", "TV en la pared", "Cuadros, cortinas, arreglos", "Algo pesado", "Una lista entera", "Otra cosa"),
            "p": "Toque una imagen y deje su número. Respondemos en menos de una hora, de 8 am a 8 pm, y lo demás lo preguntamos nosotros.",
            "p1": "Deje su número. Respondemos en menos de una hora, de 8 am a 8 pm, y lo demás lo preguntamos nosotros.",
            "more": "Agregar detalles, si quiere", "or": "O contáctenos ahora mismo", "name": "Su nombre",
+           "photo": ("Muéstrenos el trabajo y le decimos el precio exacto", "Fotografíe la etiqueta de la caja: con el modelo le damos el precio exacto", "Fotografíe la etiqueta de la caja: confirmamos que es el mismo modelo"), "call": "Pregunte lo que quiera y elija el día",
            "ok": "Respondemos en menos de una hora entre 8 am y 8 pm, y a primera hora de la mañana fuera de ese horario. Con una foto le damos el precio más rápido: envíela al "},
 }
+
+
+SERVICES_BY = {s["slug"]: s for s in SERVICES}
 
 
 def form(t, city=None, service=None, sub=None):
     # Nothing is chosen for the visitor unless the page itself is about one service or one city.
     # data-i lets a saved draft survive a language switch.
     a = ASK[t["lang"]]
+    # What the photo is for: the exact price; on a review the price already stands, so only the model is checked.
+    why = a["photo"][2 if sub else 1 if service and service == SERVICES_BY["furniture-assembly"][t["lang"]]["name"] else 0]
     def opt(n, picked=None):
         return f"<option{' selected' if n == picked else ''}>{escape(n)}</option>"
     pick = f'<option value="" disabled hidden{{}}>{escape(t["f_pick"])}</option>'
@@ -889,7 +898,9 @@ def form(t, city=None, service=None, sub=None):
       <div class="ts" data-ts></div>
       <button class="btn btn-accent btn-wide" type="submit">{t['api_send']}</button>
       <p class="hint"><b>{f_min}</b> {t['api_hint']}</p>
-      <div class="talk"><p>{escape(a['or'])}</p><a class="btn btn-light" href="{sms_href()}" data-ev="sms">{escape(t['text_btn'])}</a><a class="btn btn-light" href="tel:{SITE['phone_e164']}" data-ev="call">{escape(t['call_btn'])}</a></div>
+      <div class="talk"><p>{escape(a['or'])}</p>
+      <div><a class="btn btn-light" href="{sms_href()}" data-ev="sms" aria-describedby="why-photo">{escape(t['text_btn'])}</a><small id="why-photo">{escape(why)}</small></div>
+      <div><a class="btn btn-light" href="tel:{SITE['phone_e164']}" data-ev="call" aria-describedby="why-call">{escape(t['call_btn'])}</a><small id="why-call">{escape(a['call'])}</small></div></div>
     </form>"""
     return sec(t["form_h"], body, sub or a["p1" if service else "p"], "quote", "quote")
 
