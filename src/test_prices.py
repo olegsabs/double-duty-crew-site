@@ -11,6 +11,7 @@ import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import furniture_reviews  # noqa: E402
 import memory_wall  # noqa: E402
 import seasons  # noqa: E402
 from prices import P  # noqa: E402
@@ -39,6 +40,10 @@ STORE = {os.path.join("services", "closets", "index.html"): {150, 340, 400, 1100
 for _u in (memory_wall.W["preview"], memory_wall.W["live"], seasons.URL):
     STORE[os.path.join(_u.strip("/"), "index.html")] = (set(memory_wall.W["prices"].values())
                                                         | {v for d in memory_wall.per_frame() for v in d.values()})
+
+# A review names the store's price of the piece, dated in the text.
+for _r in furniture_reviews.REVIEWS:
+    STORE[os.path.join("furniture-reviews", _r["slug"], "index.html")] = {_r["store_price"]}
 
 
 def amounts(root):
