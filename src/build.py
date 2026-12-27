@@ -2811,6 +2811,7 @@ def main(out):
     os.makedirs(os.path.join(out, "coast"))
     for f in COAST_PICS:
         shutil.copy(os.path.join(_COAST_DIR, f), os.path.join(out, "coast", f))
+    write(out, "/answers/questions.json", json.dumps(AV.questions(G.ANSWERS, SITE["domain"]), ensure_ascii=False, indent=1) + "\n")
     if AV.VIDEOS:  # the files of the answer videos ship only when a page needs them
         for f in ("av.css", "av.js"):
             shutil.copy(os.path.join(here, "static", f), os.path.join(out, f))

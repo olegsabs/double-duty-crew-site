@@ -23,10 +23,12 @@ A short video can sit on a page of `/answers/`, between the direct answer and th
 To add one, put the poster (the video's own frame, WebP) at `src/static/av/<slug>.webp` and an entry keyed by the page's slug:
 
 - `youtube`: the 11-character id; `date`: publishing day; `seconds`: length; `size`: `[width, height]`; `lang`: the spoken language (`en`, `uk`, `ru`);
+- `consent`: `client` (the client agreed to show the home) or `own` (no client's home in the frame); `start`: the second where the answer begins, for a long video;
 - `title` and `transcript` (a list of paragraphs) in all four languages, prices as menu codes.
 
 The build stops if anything is missing. YouTube is contacted only after the visitor presses play, and `/privacy/` gains a line about it.
 Film a client's home only with the client's consent. `python3 src/test_answer_videos.py` checks both states.
+How the content factory and the site work together: `geo/ANSWER-LAYER.md`.
 
 ## Paths served by other Workers
 

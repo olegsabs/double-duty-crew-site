@@ -5,7 +5,7 @@ document.addEventListener('click', function (e) {
   if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
   e.preventDefault();
   var f = document.createElement('iframe');
-  f.src = 'https://www.youtube-nocookie.com/embed/' + a.getAttribute('data-av') + '?autoplay=1&playsinline=1&rel=0';
+  f.src = 'https://www.youtube-nocookie.com/embed/' + a.getAttribute('data-av') + '?autoplay=1&playsinline=1&rel=0&start=' + (a.getAttribute('data-start') || 0);
   f.title = a.getAttribute('data-title');
   f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
   f.referrerPolicy = 'strict-origin-when-cross-origin';

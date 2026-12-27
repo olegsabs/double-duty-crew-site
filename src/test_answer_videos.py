@@ -15,7 +15,7 @@ import answer_videos as AV  # noqa: E402
 import build  # noqa: E402
 
 SLUG = "hide-tv-wires-condo"
-SAMPLE = {"youtube": "abcdefghijk", "date": "2027-01-05", "seconds": 45, "size": [1080, 1920], "lang": "en",
+SAMPLE = {"youtube": "abcdefghijk", "date": "2027-01-05", "seconds": 45, "size": [1080, 1920], "lang": "en", "consent": "own", "start": 12,
           "title": {l: f"Title {l}" for l in AV.LANGS}, "transcript": {l: [f"First {l}.", "From $[W1]."] for l in AV.LANGS}}
 
 
@@ -27,7 +27,7 @@ def built(videos):
         for d, _, files in os.walk(out):
             for f in files:
                 p = os.path.join(d, f)
-                pages[os.path.relpath(p, out)] = open(p, encoding="utf-8").read() if f.endswith((".html", ".css", ".js")) else ""
+                pages[os.path.relpath(p, out)] = open(p, encoding="utf-8").read() if f.endswith((".json", ".html", ".css", ".js")) else ""
         return pages
 
 
@@ -44,7 +44,11 @@ with tempfile.TemporaryDirectory() as posters:
     open(os.path.join(posters, SLUG + ".webp"), "wb").close()
     on = built({SLUG: SAMPLE})
     changed = {p for p in off if off[p] != on[p]}
-    assert changed == {page(l) for l in AV.LANGS} | {"privacy/index.html"}, changed
+    assert changed - {"answers/questions.json"} == {page(l) for l in AV.LANGS} | {"privacy/index.html"}, changed
+    feed = [json.loads(b["answers/questions.json"])["questions"] for b in (off, on)]
+    assert len(feed[0]) == len(build.G.ANSWERS) and not any(q["has_video"] for q in feed[0])
+    assert [q["id"] for q in feed[1] if q["has_video"]] == [SLUG] == [feed[1][-1]["id"]]
+    assert "$[" not in off["answers/questions.json"] and feed[0][0]["lost_queries"]
     assert set(on) - set(off) == {"av.js", "av.css", f"av/{SLUG}.webp"}
     for lang in AV.LANGS:
         t = on[page(lang)]
@@ -53,7 +57,7 @@ with tempfile.TemporaryDirectory() as posters:
         assert not re.search(r'(?:src|srcset)="[^"]*(?:youtu|ytimg)', t), "YouTube is contacted before the press"
         blocks = [json.loads(b) for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>', t, re.S)]
         assert [b["duration"] for b in blocks if b.get("@type") == "VideoObject"] == ["PT45S"]
-    for key in SAMPLE:
+    for key in set(SAMPLE) - {"start"}:
         broken = copy.deepcopy(SAMPLE)
         del broken[key]
         try:

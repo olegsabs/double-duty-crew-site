@@ -2,6 +2,7 @@
 
 A page with no entry in answer_videos.json is built exactly as before. An entry that misses
 something stops the build, so a half-ready video never reaches a page."""
+import glob
 import json
 import os
 import re
@@ -36,6 +37,8 @@ def check(slugs):
         need(re.fullmatch(r"\d{4}-\d\d-\d\d", v.get("date", "")), "date must be the publishing day, YYYY-MM-DD")
         need(v.get("lang") in SPOKEN, f"lang must be one of {', '.join(SPOKEN)}")
         need(isinstance(v.get("seconds"), int) and v["seconds"] > 0, "seconds must be the length of the video")
+        need(isinstance(v.get("start", 0), int) and v.get("start", 0) >= 0, "start must be the second where the answer begins")
+        need(v.get("consent") in ("client", "own"), "consent must be client (the client agreed) or own (no client's home in the frame)")
         need(len(v.get("size", [])) == 2 and all(isinstance(n, int) and n > 0 for n in v["size"]), "size must be [width, height]")
         for lang in LANGS:
             need(v.get("title", {}).get(lang), f"no title in {lang}")
@@ -49,12 +52,13 @@ def block(lang, slug):
     if not v:
         return None
     u, (w, h), title = UI[lang], v["size"], v["title"][lang]
+    start = v.get("start", 0)
     note = (u["other"].format(l=SPOKEN[v["lang"]][lang]) + " " if v["lang"] != lang else "") + u["yt"]
     text = "".join(f"<p>{escape(p)}</p>" for p in v["transcript"][lang])
     return escape(title), (
         f'<div class="av{" av-tall" if h > w else ""}" style="aspect-ratio:{w}/{h}">'
         f'<img src="/av/{slug}.webp" width="{w}" height="{h}" alt="" loading="lazy" decoding="async">'
-        f'<a class="av-play" href="https://www.youtube.com/watch?v={v["youtube"]}" data-av="{v["youtube"]}" data-title="{escape(title)}" '
+        f'<a class="av-play" href="https://www.youtube.com/watch?v={v["youtube"]}{f"&amp;t={start}s" if start else ""}" data-av="{v["youtube"]}" data-start="{start}" data-title="{escape(title)}" '
         f'aria-label="{escape(u["play"] + ": " + title)}"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></a></div>'
         f'<p class="av-note">{escape(note)}</p>'
         f'<div class="faq"><details><summary>{escape(u["text"])}</summary>{text}</details></div>')
@@ -66,3 +70,27 @@ def video_ld(lang, slug, domain, page_url):
             "description": v["transcript"][lang][0], "thumbnailUrl": [f"{domain}/av/{slug}.webp"], "uploadDate": v["date"],
             "duration": f"PT{v['seconds']}S", "embedUrl": f"https://www.youtube-nocookie.com/embed/{v['youtube']}",
             "inLanguage": v["lang"], "transcript": " ".join(v["transcript"][lang]), "publisher": {"@id": domain + "/#business"}}
+
+
+def questions(answers, domain):
+    """The list the content factory reads: every client question that has a page, what the page answers,
+    whether it already has a video and whether searches for it still miss us. See geo/ANSWER-LAYER.md."""
+    geo = os.path.join(HERE, "..", "geo")
+    engines_queries = json.load(open(os.path.join(geo, "queries.json"), encoding="utf-8"))
+    last = {}   # query id -> its newest measurement
+    for run in sorted(glob.glob(os.path.join(geo, "runs", "*.json"))):
+        last.update(json.load(open(run, encoding="utf-8"))["results"])
+    out = []
+    for a in answers:
+        lost, found = [], []
+        for q in engines_queries["queries"]:
+            seen = [n for e in engines_queries["engines"] if isinstance(n := last.get(str(q["id"]), {}).get(e), int)]
+            if q.get("page") == a["slug"] and seen:
+                (found if any(seen) else lost).append(q["q"])
+        url = f"{domain}/answers/{a['slug']}/"
+        out.append({"id": a["slug"], "priority": 1 if lost else 3 if found else 2, "has_video": a["slug"] in VIDEOS,
+                    "question": {l: a[l]["q"] for l in LANGS}, "answer": a["en"]["a"], "steps": a["en"]["steps"],
+                    "limits": a["en"]["note"], "lost_queries": lost, "page": url,
+                    "link": url + "?utm_source=youtube&utm_medium=video&utm_campaign=answers&utm_content={video}"})
+    out.sort(key=lambda q: (q["has_video"], q["priority"]))
+    return {"version": 1, "about": "Client questions for short answer videos. Priority 1: searches miss us, 2: not measured, 3: we are found.", "questions": out}
