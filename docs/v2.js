@@ -842,11 +842,6 @@ const locales = {
     "Текст заявки",
     "Detalles de la solicitud"
   ],
-  "foot.up": [
-    "Наверх ↑",
-    "Вгору ↑",
-    "Volver arriba ↑"
-  ],
   "hi": [
     "Здравствуйте, Double Duty Crew!",
     "Добрий день, Double Duty Crew!",

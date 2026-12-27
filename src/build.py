@@ -573,6 +573,7 @@ def tracking():
 
 # One hand for every icon: 24 px grid, 1.65 px stroke, round caps, no fills (the stroke is set in CSS).
 ICONS = {
+    "bulb": '<path d="M9.2 17.5h5.6M10 20.5h4M8.9 14.6a6.4 6.4 0 1 1 6.2 0c-.5.6-.7 1.3-.7 2.9H9.6c0-1.6-.2-2.3-.7-2.9Z"/>',
     "camera": '<path d="M4 8h3l2-3h6l2 3h3v11H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.4" fill="none" stroke="currentColor" stroke-width="1.8"/>',
     "box": '<rect x="4" y="4" width="16" height="13" rx="1.5"/><path d="M4 10.5h16M10.5 7.3h3M10.5 13.8h3M6.5 17v3M17.5 17v3"/>',
     "tv": '<rect x="3" y="5" width="18" height="11.5" rx="1.5"/><path d="M12 16.5V20M8 20h8"/>',
@@ -765,20 +766,41 @@ def sticky(t):
 </div>"""
 
 
-def footer(t, bar=True):
-    """The home footer, plus what the old one carried: hours, profiles and what we do not do."""
+FOOT_V = _h.sha1(open(os.path.join(_STATIC, "foot.css"), "rb").read()).hexdigest()[:8]
+# The lamp in the evening room: what the page says with the light on, with the light off, and on the switch.
+EVE = {
+    "en": ("Everything is in place. You can turn off the light.", "Good night. We are here from 8 am.", "Light off", "Light on", "Lamp in the picture", "Back to top"),
+    "ru": ("Всё на местах. Можно выключать свет.", "Спокойной ночи. Мы на связи с 8:00.", "Выключить", "Включить", "Лампа на картинке", "Наверх"),
+    "uk": ("Усе на місцях. Можна вимикати світло.", "На добраніч. Ми на зв'язку з 8:00.", "Вимкнути", "Увімкнути", "Лампа на картинці", "Вгору"),
+    "es": ("Todo está en su sitio. Ya puede apagar la luz.", "Buenas noches. Le atendemos desde las 8 am.", "Apagar", "Encender", "Lámpara de la imagen", "Volver arriba"),
+}
+
+
+def evening(t):
+    """The footer of the home page and of every inner page: our 3D room at night, the phone, all services."""
     lang = t["lang"]
-    links = "".join(f'<a href="{u}" rel="noopener"' + (f' data-ev="{e}"' if e else "") + f'>{n}</a>'
-                    for n, u, e in [(n, u, e) for n, u, e in messengers()] + [(n, u, "") for n, u in profiles()])
+    day, night, off, on, lamp, up = EVE[lang]
+    bulb = icon("bulb")
+    pic = lambda m, cls: (f'<picture><source media="(max-width:699px)" srcset="/rooms/eve/{m}-r1-s.webp"><img{cls} src="/rooms/eve/{m}-r1.webp" width="2400" height="744" alt="" loading="lazy" decoding="async"></picture>')
+    two = lambda s: "".join(f"<span>{escape(x)}</span> " for x in re.split(r"(?<=\.) ", s))  # one sentence, one line
     svcs = "".join(f'<a href="{svc_url(lang, s["slug"])}" data-ev="service_page">{escape(s[lang]["name"])}</a>' for s in SERVICES)
-    return f"""<footer class="foot">
-  <div class="wrap">
-    <div class="row"><a class="logo" href="{t['home']}" aria-label="Double Duty Crew">{logo()}</a><span class="place">{escape(t['footer_area'])}</span><a href="tel:{SITE['phone_e164']}" data-ev="call">{SITE['phone_display']}</a><a href="mailto:{SITE['email']}" data-ev="email">{SITE['email']}</a></div>
-    <div class="row"><span>{escape(SITE['hours_' + lang])}</span>{links}<a class="push" href="/privacy/">{escape(t['pp'])}</a><a href="/terms/">{escape(t['terms'])}</a></div>
-    <div class="row">{svcs}<a href="{answer_url(lang)}">{escape(G.ANSWER_T[lang]['hub_h'])}</a></div>
-    <p class="fine">{escape(t['fine'])}</p>
+    say = "".join(f'<a href="{u}" rel="noopener"' + (f' data-ev="{e}"' if e else "") + f">{n}</a>" for n, u, e in messengers() + [(n, u, "") for n, u in profiles()])
+    return f"""<footer class="eve"><link rel="stylesheet" href="/foot.css?v={FOOT_V}">
+  <div class="eve-room">{pic("on", "")}{pic("off", ' class="eve-off"')}
+    <label class="eve-sw"><input type="checkbox" aria-label="{escape(lamp)}: {escape(off.lower())}" data-ev="lamp" autocomplete="off"><span class="eve-a" aria-hidden="true">{bulb}{escape(off)}</span><span class="eve-b" aria-hidden="true">{bulb}{escape(on)}</span></label></div>
+  <div class="eve-in">
+    <div class="eve-who"><p class="eve-h"><span class="eve-day">{two(day)}</span><span class="eve-night">{two(night)}</span></p></div>
+    <div class="eve-who"><a class="eve-tel" href="tel:{SITE['phone_e164']}" data-ev="call">{SITE['phone_display']}</a><p>{escape(SITE['hours_' + lang])}</p><p>{escape(t['footer_area'])}</p>
+      <div class="eve-say"><a href="mailto:{SITE['email']}" data-ev="email">{SITE['email']}</a>{say}</div></div>
+    <nav class="eve-list" aria-label="{escape(t['f_service'])}">{svcs}<a href="{answer_url(lang)}">{escape(G.ANSWER_T[lang]['hub_h'])}</a></nav>
+    <div class="eve-end"><a class="eve-logo" href="{t['home']}" aria-label="Double Duty Crew">{logo()}</a><a href="/privacy/" data-ev="privacy">{escape(t['pp'])}</a><a href="/terms/" data-ev="terms">{escape(t['terms'])}</a><a class="eve-up" href="#top" data-ev="up">{escape(up)} ↑</a>
+      <p class="eve-fine">{escape(t['fine'])}</p></div>
   </div>
-</footer>
+</footer>"""
+
+
+def footer(t, bar=True):
+    return f"""{evening(t)}
 {sticky(t) if bar else ""}
 <script src="/app.js?v={ASSET_V}" defer></script>
 </body>
@@ -1257,10 +1279,8 @@ def home_v2(lang):
     groups = "".join(f'<optgroup label="{escape(county)}">' + "".join(f"<option>{escape(n)}</option>" for n in cs) + "</optgroup>" for county, cs in COUNTIES)
     body = body[:a] + pick + groups + other + body[a + len(old):]
 
-    # Footer: the service pages stay one click from the home page.
-    svc = "".join(f'<a href="{svc_url(lang, s["slug"])}" data-ev="service_page" class="v2-link">{escape(s[lang]["name"])}</a>' for s in SERVICES)
     once('href="/services/setup-day/" data-ev="setup_page"', f'href="{svc_url(lang, "setup-day")}" data-ev="setup_page"')
-    once("</div></footer>", f' <div class="v2-foot-services">{svc}</div>\n</div></footer>')
+    once("<!-- footer: written by evening() in build.py -->", evening(t))
     once("boot.src='./v2.js'", f"boot.src='/v2.js?v={V2_V}'")
     film_head = ""
     if SITE["film"]["on"]:
@@ -2816,7 +2836,7 @@ def main(out):
     with open(os.path.join(out, "three.module.min.js"), "wb") as f:
         f.write(lic.replace("Embedded fallback for a three-file preview. ", "").replace("ESM, gzip.", "ESM.").encode() + gzip.decompress(base64.b64decode(packed)))
     write(out, "/v2.js", v2[:v2.rindex("/*", 0, i)] + "function packedThree(){return ''}" + v2[j + 2:])  # its texts name prices
-    for f in ("styles.css", "app.js", "track.js", "photos.js", "photos.css", "lp.css", "lp.js", "mw.css", "mw.js", "season.css", "season.js", "v2.css", "film.css", "film.js", "film-service.css", "film-fraunces.woff2", "film-fraunces-OFL.txt", "coast.css", "coast.js", "favicon.svg", "og.png", "apple-touch-icon.png"):
+    for f in ("styles.css", "app.js", "track.js", "photos.js", "photos.css", "lp.css", "lp.js", "mw.css", "mw.js", "season.css", "season.js", "v2.css", "foot.css", "film.css", "film.js", "film-service.css", "film-fraunces.woff2", "film-fraunces-OFL.txt", "coast.css", "coast.js", "favicon.svg", "og.png", "apple-touch-icon.png"):
         shutil.copy(os.path.join(here, "static", f), os.path.join(out, f))
     shutil.copytree(os.path.join(here, "static", "work"), os.path.join(out, "work"), dirs_exist_ok=True)
     shutil.copytree(os.path.join(here, "static", "lp"), os.path.join(out, "lp"), dirs_exist_ok=True)  # stock photos of the ad pages, sources in src/lp_photos.json
