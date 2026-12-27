@@ -16,6 +16,10 @@ Order of work for a new piece:
 
 A door is a named part: `SIDEDOOR-1`, `SIDEDOOR1` swing, `MFRAME0..2`, `MIRROR0..2`, `MBACK0..2` slide.
 
+The vanity desk (`vanity_*`) goes the same way with its own scene, groups and viewer: `MOVE_D0..4` pull out, `MOVE_L`, `MOVE_R` swing, a tap on `MIRROR`
+turns its light on and off. The light is a sixth picture (`glow`): what the mirror alone adds to the desk, baked with every other light out. "model" in `furniture_reviews.json` names the viewer
+and the files of each review. Bake at full size only: in a quick bake at a quarter of the size the small parts of the rug and the plant come out black.
+
 `haptics.js`: the light ticks under the finger while a door moves. Android uses the Vibration API. An iPhone gives a page only the tick of its
 own switch, so unseen switches lie over the mirrors, the side cabinets and the button (drag method from the MIT package `vibration` by Ilyasse).
 They must be there before the finger comes. The first quarter of a second of a pull is silent. iOS mutes haptics while an app records sound, a call included:

@@ -689,7 +689,17 @@
    "share_h": "¿Conoce a alguien que busca armario?",
    "share_p": "Envíele esta reseña antes de la compra: las horas, los puntos débiles y el costo total con el armado."
   },
-  "model": true,
+  "model": {
+   "viewer": "viewer",
+   "files": [
+    "wardrobe.glb",
+    "floor.webp",
+    "shell.webp",
+    "things.webp",
+    "body.webp",
+    "front.webp"
+   ]
+  },
   "store_other": 2414,
   "links": [
    {
@@ -725,6 +735,866 @@
    "/services/closets/",
    "/answers/furniture-assembly-cost-miami/",
    "/answers/ikea-pax-assembly-time/"
-  ]
+  ],
+  "bars": [
+   "guess",
+   "real",
+   "next"
+  ],
+  "drawing": "wardrobe"
+ },
+ {
+  "photos": {
+   "hauoms": [
+    921,
+    1133
+   ],
+   "thacuok": [
+    1102,
+    1210
+   ],
+   "wires": [
+    739,
+    502
+   ],
+   "box": [
+    1300,
+    1125
+   ]
+  },
+  "slug": "hauoms-thacuok-lighted-vanity",
+  "product": "Vanity with mirror and lights",
+  "brand": "HAUOMS",
+  "built": "2026-12-21",
+  "updated": "2026-12-27",
+  "store_price": 269.99,
+  "store_delivery": 89.99,
+  "store_cb": 1999,
+  "work": "1*A5v",
+  "hours": [
+   4,
+   4,
+   2,
+   1.5,
+   1
+  ],
+  "bars": [
+   "real",
+   "real",
+   "guess",
+   "guess",
+   "guess"
+  ],
+  "drawing": "vanity",
+  "size": {
+   "width": 51.2,
+   "height": 52.8,
+   "mirror": 30.3
+  },
+  "model": {
+   "viewer": "vanity",
+   "files": [
+    "vanity.glb",
+    "floor.webp",
+    "shell.webp",
+    "things.webp",
+    "case.webp",
+    "glow.webp",
+    "inside.webp",
+    "front.webp"
+   ]
+  },
+  "links": [
+   {
+    "to": "/answers/hide-tv-wires-condo/",
+    "kind": "also",
+    "at": "wires",
+    "en": "The same problem under a TV: how the wires get hidden",
+    "ru": "Та же беда под телевизором: как прячут провода",
+    "uk": "Та сама біда під телевізором: як ховають дроти",
+    "es": "El mismo problema debajo de un TV: cómo se esconden los cables"
+   },
+   {
+    "to": "/answers/furniture-assembly-cost-miami/",
+    "kind": "price",
+    "at": "diy",
+    "en": "And the bed, the dresser and the desk: what does each cost to assemble?",
+    "ru": "А кровать, комод и стол: сколько стоит собрать каждую вещь?",
+    "uk": "А ліжко, комод і стіл: скільки коштує зібрати кожну річ?",
+    "es": "¿Y la cama, la cómoda y el escritorio: cuánto cuesta armar cada uno?"
+   },
+   {
+    "to": "/services/setup-day/",
+    "kind": "also",
+    "at": "choosing",
+    "en": "A bed and a dresser too? One day, one price",
+    "ru": "Ещё кровать и комод? Один день, одна цена",
+    "uk": "Ще ліжко і комод? Один день, одна ціна",
+    "es": "¿También una cama y una cómoda? Un día, un precio"
+   }
+  ],
+  "linked_from": [
+   "/services/furniture-assembly/"
+  ],
+  "en": {
+   "eyebrow": "Reviewed by the people who built them",
+   "h1": "A vanity with lights took four hours to build. The queen bed took one",
+   "desc": "An assembler's review of two lighted vanities, HAUOMS and Thacuok: about four hours each, what we didn't like, the full cost with assembly, and which of the two to buy.",
+   "lead": "In the store photo it is a small table with a mirror. In the box it is drawers, shelves, a mirror, lights and outlets, and all of it has to be put together. We built two different ones in one evening, and each took one assembler about four hours.",
+   "meta": "We review only what we put together ourselves. Assembled December 21, 2026, in Boynton Beach, one vanity of each model.",
+   "facts": [
+    [
+     "4 h",
+     "for one vanity, one assembler"
+    ],
+    [
+     "2 boxes",
+     "for the HAUOMS, 125 pounds together"
+    ],
+    [
+     "51 × 53 in",
+     "wide and tall for the HAUOMS, 16 inches deep"
+    ],
+    [
+     "5 drawers",
+     "in each of the two"
+    ]
+   ],
+   "time_h": "A vanity takes four times as long as a bed",
+   "time_p": "Pieces from one house, hours of one assembler. The times are as our assemblers remember them, without a stopwatch.",
+   "bars": [
+    [
+     "HAUOMS vanity with lights",
+     "4 h"
+    ],
+    [
+     "Thacuok vanity with lights",
+     "4 h"
+    ],
+    [
+     "King bed",
+     "2 h"
+    ],
+    [
+     "Five-drawer dresser",
+     "1½ h"
+    ],
+    [
+     "Queen bed",
+     "1 h"
+    ]
+   ],
+   "minus_h": "What we didn't like",
+   "minus": [
+    [
+     "So many small parts.",
+     "The build is clear, nothing in it makes you angry. But there are so many small parts and small catches that they eat the evening."
+    ],
+    [
+     "Thacuok: a bare cable hole.",
+     "The round opening next to the outlets came without a plastic insert. The desk is neat, and right in plain sight there is just a hole."
+    ],
+    [
+     "Thacuok: the wires hang.",
+     "The lights plug into a USB port on the desk itself, and the wires dangle at the side for everyone to see. This desk called for hidden wiring."
+    ],
+    [
+     "HAUOMS: the power supply is under the top.",
+     "It hangs in the leg space. You don't see it from across the room. Up close you do."
+    ]
+   ],
+   "diy_h": "If you build it yourself",
+   "diy": [
+    [
+     "Wait for both boxes.",
+     "The HAUOMS ships in two, A and B. Box B says so: if only one has come, the other is on its way."
+    ],
+    [
+     "Decide first whether you like it.",
+     "The Thacuok box says the item cannot be returned once assembled. Check the parts and the color before the first screw."
+    ],
+    [
+     "Set aside an evening.",
+     "Four hours is what it took people who assemble furniture for a living."
+    ]
+   ],
+   "cost_h": "What it really costs",
+   "cost": "The HAUOMS is {store} on the brand's website, a sale price as of December 27, 2026, plus {delivery} for delivery. We assemble a vanity like this from {work}. Together that is from {total} before delivery, so budget for it before you order. For comparison, the Cinema vanity at Crate & Barrel was {cb} the same day. There you pay for the material, a solid wood frame, and White Glove delivery brings furniture into the room, assembles it unless noted otherwise, and takes the packaging away. We give no price for the Thacuok because we could not verify it.",
+   "yes_h": "It makes sense if",
+   "yes": [
+    "you want lights, outlets and a lot of storage for small things in one piece",
+    "you have a free wall wider than 51 inches for the HAUOMS",
+    "you have a free evening, or someone to build it for you"
+   ],
+   "no_h": "Think twice if",
+   "no": [
+    "wires in plain sight bother you",
+    "you are not sure about the model yet: an assembled Thacuok can't go back"
+   ],
+   "say_h": "Which of the two? We would take the HAUOMS.",
+   "say": "It is calm and made more for adults. The Thacuok is good for a teenager: bulbs around the mirror, a cabinet with colored light, a soft stool. If the budget allows, though, we would pay more for a vanity that hides its wires.",
+   "versus_h": "How they differ",
+   "versus": [
+    [
+     "",
+     "HAUOMS",
+     "Thacuok HLG020-WH"
+    ],
+    [
+     "Light",
+     "A strip along the edge of the mirror, a button on the glass",
+     "Bulbs around the mirror"
+    ],
+    [
+     "Storage",
+     "Five drawers, two cabinets, open shelves",
+     "Five drawers, open shelves, a glass-door cabinet with colored light"
+    ],
+    [
+     "Outlets",
+     "Built in",
+     "Built in"
+    ],
+    [
+     "Stool",
+     "None",
+     "Included, padded"
+    ],
+    [
+     "Boxes",
+     "Two",
+     "One"
+    ]
+   ],
+   "paid_h": "Who paid for this review",
+   "paid": "Nobody. Our client bought the vanities and paid us to assemble them. HAUOMS and Thacuok did not pay us and have not seen this text. There are no store links on this page. Our interest is plain: we assemble furniture for a living. Double Duty Crew is not affiliated with HAUOMS, Thacuok or Crate & Barrel.",
+   "src": "We identified the HAUOMS model by the code on its box. Its size, weight and price are from the brand's website. The photos are ours. The drawing is ours too, to scale in width and height.",
+   "pic": {
+    "w": "51.2 in",
+    "h": "52.8 in",
+    "alt": "Front view of the HAUOMS vanity: a mirror with a strip of light, shelves on both sides, five drawers and two cabinets"
+   },
+   "link": "Two vanities with lights: our review after building them",
+   "shots_h": "How they came out",
+   "caps": {
+    "hauoms": "HAUOMS: the light runs along the edge of the mirror, the outlets are on the left.",
+    "thacuok": "Thacuok: bulbs around the mirror, a cabinet with blue light, and a stool.",
+    "wires": "The Thacuok's wires, and the round hole without an insert.",
+    "box": "The Thacuok box. In small print: items cannot be returned once assembled.",
+    "size": "HAUOMS, sizes from the brand's website. Depth 15.7 inches."
+   },
+   "live_p": "Tap a drawer or a door to open it. Tap the mirror to turn its light off and on. Drag the wall to look from another angle.",
+   "live_go": "Open the 3D model",
+   "live_all": "Open everything",
+   "live_shut": "Close everything",
+   "live_wait": "Loading the vanity",
+   "live_err": "The 3D model did not open on this device. The photos below show the same vanity.",
+   "live_cap": "A 3D model of the HAUOMS we made from the brand's sizes and our photos. The room is invented.",
+   "ask": "Vanity assembly: from {work}",
+   "next_h": "What next",
+   "next": [
+    [
+     "Still choosing.",
+     "Text us the link to the vanity and we will tell you the assembly price before you buy.",
+     "Text the link",
+     "sms"
+    ],
+    [
+     "Ordered it, or the boxes are home.",
+     "Leave your number and we will pick the day together. Assembly of a vanity with a mirror and lights starts at {work}. The model gives us the exact price.",
+     "Leave your number",
+     "form"
+    ],
+    [
+     "Started and got stuck.",
+     "Text us a photo of what is already built. From it we see how much is left and give you a price.",
+     "Text a photo",
+     "sms"
+    ]
+   ],
+   "next_p": "We assemble in Miami-Dade, Broward and Palm Beach. Live elsewhere? The tips above are yours.",
+   "form_h": "Book assembly of a vanity",
+   "form_p": "A vanity with a mirror and lights, from {work}. Leave your number. We answer within an hour, 8 AM to 8 PM, give you the exact price and pick the day together.",
+   "form_photo": "After the request, text a photo of the label on the box to [PH]. The model on it gives us the exact price.",
+   "form_when": "The vanity has not arrived yet",
+   "bar": "Book assembly, from {work}",
+   "card": [
+    "Assembler's review",
+    "4 hours",
+    "to build one vanity with lights. The queen bed took one"
+   ],
+   "share_h": "Know someone choosing a vanity?",
+   "share_p": "Send them this review before they buy: the hours, the weak spots and the full cost with assembly."
+  },
+  "ru": {
+   "eyebrow": "Обзор от тех, кто собирал",
+   "h1": "Туалетный столик с подсветкой: четыре часа сборки. Кровать queen заняла один",
+   "desc": "Обзор двух туалетных столиков с подсветкой, HAUOMS и Thacuok, от сборщиков: около четырёх часов на каждый, что не понравилось, полная цена со сборкой и какой из двух взять.",
+   "lead": "На фото в магазине это маленький столик с зеркалом. В коробке это ящики, полки, зеркало, свет и розетки, и всё надо собрать. Мы собрали два разных за один вечер, и каждый занял у одного сборщика около четырёх часов.",
+   "meta": "Пишем только о том, что собрали сами. Собраны 21 декабря 2026 года в Boynton Beach, по одному столику каждой модели.",
+   "facts": [
+    [
+     "4 ч",
+     "на один столик, один сборщик"
+    ],
+    [
+     "2 коробки",
+     "у HAUOMS, вместе 125 фунтов (57 кг)"
+    ],
+    [
+     "51 × 53 дюйма",
+     "ширина и высота HAUOMS (130 × 134 см), глубина 16 дюймов"
+    ],
+    [
+     "5 ящиков",
+     "у каждого из двух столиков"
+    ]
+   ],
+   "time_h": "Столик собирать вчетверо дольше, чем кровать",
+   "time_p": "Вещи из одного дома, часы одного сборщика. Время со слов сборщиков, без секундомера.",
+   "bars": [
+    [
+     "Столик HAUOMS с подсветкой",
+     "4 ч"
+    ],
+    [
+     "Столик Thacuok с подсветкой",
+     "4 ч"
+    ],
+    [
+     "Кровать king",
+     "2 ч"
+    ],
+    [
+     "Комод на пять ящиков",
+     "1,5 ч"
+    ],
+    [
+     "Кровать queen",
+     "1 ч"
+    ]
+   ],
+   "minus_h": "Что не понравилось",
+   "minus": [
+    [
+     "Очень много мелочей.",
+     "Собирать понятно, злиться не на что. Но мелких деталей и нюансов столько, что вечер уходит на них."
+    ],
+    [
+     "Thacuok: голая дырка под кабели.",
+     "Круглое отверстие рядом с розетками осталось без пластиковой вставки. Столик аккуратный, а на самом виду просто дырка."
+    ],
+    [
+     "Thacuok: провода висят.",
+     "Подсветка включается в USB на самом столике, и провода болтаются сбоку, у всех на глазах. Сюда просилась скрытая проводка."
+    ],
+    [
+     "HAUOMS: блок питания под столешницей.",
+     "Он висит в проёме для ног. Издалека не видно, вблизи видно."
+    ]
+   ],
+   "diy_h": "Если собираете сами",
+   "diy": [
+    [
+     "Дождитесь обеих коробок.",
+     "HAUOMS едет двумя, A и B. На коробке B так и написано: если пришла одна, вторая в пути."
+    ],
+    [
+     "Сначала решите, нравится ли он вам.",
+     "На коробке Thacuok напечатано, что собранную вещь вернуть нельзя. Проверьте детали и цвет до первого винта."
+    ],
+    [
+     "Заложите вечер.",
+     "Четыре часа ушло у тех, кто собирает мебель за деньги."
+    ]
+   ],
+   "cost_h": "Сколько это стоит на самом деле",
+   "cost": "HAUOMS стоит {store} на сайте бренда, это цена со скидкой на 27 декабря 2026 года, доставка отдельно {delivery}. Наша сборка такого столика стоит от {work}. Вместе от {total} без доставки, и считать это надо до заказа. Для сравнения: туалетный столик Cinema в Crate & Barrel в тот же день стоил {cb}. Там берут за материал, каркас из массива, а доставка White Glove заносит мебель в комнату, собирает её, если не указано иное, и забирает упаковку. Цену Thacuok не пишем: проверить её не смогли.",
+   "yes_h": "Есть смысл, если",
+   "yes": [
+    "нужны свет, розетки и много места для мелочей в одном предмете",
+    "есть свободная стена шире 51 дюйма (130 см) под HAUOMS",
+    "есть свободный вечер или тот, кто соберёт за вас"
+   ],
+   "no_h": "Подумайте дважды, если",
+   "no": [
+    "вас раздражают провода на виду",
+    "вы ещё не уверены в модели: собранный Thacuok вернуть нельзя"
+   ],
+   "say_h": "Какой из двух взять? Мы бы взяли HAUOMS.",
+   "say": "Он спокойный, сделан скорее для взрослых. Thacuok хорош подростку: лампочки вокруг зеркала, шкафчик с цветным светом, мягкий табурет. Но если бюджет позволяет, мы бы доплатили за столик, где провода спрятаны.",
+   "versus_h": "Чем они отличаются",
+   "versus": [
+    [
+     "",
+     "HAUOMS",
+     "Thacuok HLG020-WH"
+    ],
+    [
+     "Свет",
+     "Полоса по краю зеркала, кнопка на стекле",
+     "Лампочки вокруг зеркала"
+    ],
+    [
+     "Хранение",
+     "Пять ящиков, два шкафчика, открытые полки",
+     "Пять ящиков, открытые полки, шкафчик со стеклянной дверцей и цветным светом"
+    ],
+    [
+     "Розетки",
+     "Встроены",
+     "Встроены"
+    ],
+    [
+     "Табурет",
+     "Не было",
+     "Был, мягкий"
+    ],
+    [
+     "Коробки",
+     "Две",
+     "Одна"
+    ]
+   ],
+   "paid_h": "Кто заплатил за этот обзор",
+   "paid": "Никто. Столики купил наш клиент, он же заплатил за сборку. HAUOMS и Thacuok нам не платили и этого текста не видели. Ссылок на магазины здесь нет. Наш интерес простой: мы зарабатываем сборкой мебели. Double Duty Crew не связана ни с HAUOMS, ни с Thacuok, ни с Crate & Barrel.",
+   "src": "Модель HAUOMS определили по коду на коробке, её размеры, вес и цена с сайта бренда. Фото наши. Рисунок тоже наш, ширина и высота в масштабе.",
+   "pic": {
+    "w": "51,2 дюйма",
+    "h": "52,8″",
+    "alt": "Столик HAUOMS спереди: зеркало с полосой света, полки по бокам, пять ящиков и два шкафчика"
+   },
+   "link": "Два туалетных столика с подсветкой: наш обзор после сборки",
+   "shots_h": "Что получилось",
+   "caps": {
+    "hauoms": "HAUOMS: свет идёт полосой по краю зеркала, розетки слева.",
+    "thacuok": "Thacuok: лампочки вокруг зеркала, шкафчик с синим светом и табурет.",
+    "wires": "Те самые провода у Thacuok и круглая дырка без вставки.",
+    "box": "Коробка Thacuok. Мелким шрифтом: после сборки не возвращается.",
+    "size": "HAUOMS, размеры с сайта бренда. Глубина 15,7 дюйма."
+   },
+   "live_p": "Нажмите на ящик или дверцу, чтобы открыть. Нажмите на зеркало, чтобы погасить и включить свет. Проведите по стене, чтобы посмотреть с другой стороны.",
+   "live_go": "Открыть 3D-модель",
+   "live_all": "Открыть всё",
+   "live_shut": "Закрыть всё",
+   "live_wait": "Загружаем столик",
+   "live_err": "На этом устройстве 3D-модель не открылась. Тот же столик есть на фото ниже.",
+   "live_cap": "3D-модель HAUOMS, которую мы сделали по размерам бренда и своим фото. Комната придумана.",
+   "ask": "Сборка столика: от {work}",
+   "next_h": "Что дальше",
+   "next": [
+    [
+     "Ещё выбираете.",
+     "Пришлите ссылку на столик, и мы назовём цену сборки до покупки.",
+     "Прислать ссылку",
+     "sms"
+    ],
+    [
+     "Уже заказали или коробки дома.",
+     "Оставьте номер, день выберем вместе. Сборка столика с зеркалом и светом стоит от {work}, точную цену назовём по модели.",
+     "Оставить номер",
+     "form"
+    ],
+    [
+     "Начали и застряли.",
+     "Пришлите фото того, что уже собрано. По нему мы поймём, сколько осталось, и назовём цену.",
+     "Прислать фото",
+     "sms"
+    ]
+   ],
+   "next_p": "Собираем в Miami-Dade, Broward и Palm Beach. Живёте в другом месте? Советы выше ваши.",
+   "form_h": "Заказать сборку столика",
+   "form_p": "Столик с зеркалом и подсветкой, от {work}. Оставьте номер. Ответим в течение часа, с 8:00 до 20:00, назовём точную цену и вместе выберем день.",
+   "form_photo": "После заявки пришлите фото этикетки с коробки на [PH]. По модели на ней назовём точную цену.",
+   "form_when": "Столик ещё не привезли",
+   "bar": "Собрать от {work}",
+   "card": [
+    "Обзор от сборщиков",
+    "4 часа",
+    "на один столик с подсветкой. Кровать queen за час"
+   ],
+   "share_h": "Кто-то из ваших выбирает такой столик?",
+   "share_p": "Отправьте этот обзор до покупки: часы сборки, слабые места и полная цена вместе со сборкой."
+  },
+  "uk": {
+   "eyebrow": "Огляд від тих, хто збирав",
+   "h1": "Туалетний столик із підсвіткою: чотири години збирання. Ліжко queen забрало одну",
+   "desc": "Огляд двох туалетних столиків із підсвіткою, HAUOMS і Thacuok, від збирачів: близько чотирьох годин на кожен, що не сподобалося, повна ціна зі збиранням і який із двох узяти.",
+   "lead": "На фото в магазині це маленький столик із дзеркалом. У коробці це шухляди, полиці, дзеркало, світло і розетки, і все треба зібрати. Ми зібрали два різні за один вечір, і кожен забрав в одного збирача близько чотирьох годин.",
+   "meta": "Пишемо лише про те, що зібрали самі. Зібрані 21 грудня 2026 року в Boynton Beach, по одному столику кожної моделі.",
+   "facts": [
+    [
+     "4 год",
+     "на один столик, один збирач"
+    ],
+    [
+     "2 коробки",
+     "у HAUOMS, разом 125 фунтів (57 кг)"
+    ],
+    [
+     "51 × 53 дюйми",
+     "ширина і висота HAUOMS (130 × 134 см), глибина 16 дюймів"
+    ],
+    [
+     "5 шухляд",
+     "у кожного з двох столиків"
+    ]
+   ],
+   "time_h": "Столик збирати вчетверо довше, ніж ліжко",
+   "time_p": "Речі з одного дому, години одного збирача. Час зі слів збирачів, без секундоміра.",
+   "bars": [
+    [
+     "Столик HAUOMS із підсвіткою",
+     "4 год"
+    ],
+    [
+     "Столик Thacuok із підсвіткою",
+     "4 год"
+    ],
+    [
+     "Ліжко king",
+     "2 год"
+    ],
+    [
+     "Комод на п'ять шухляд",
+     "1,5 год"
+    ],
+    [
+     "Ліжко queen",
+     "1 год"
+    ]
+   ],
+   "minus_h": "Що не сподобалося",
+   "minus": [
+    [
+     "Дуже багато дрібниць.",
+     "Збирати зрозуміло, злитися нема на що. Але дрібних деталей і нюансів стільки, що вечір іде на них."
+    ],
+    [
+     "Thacuok: гола дірка під кабелі.",
+     "Круглий отвір поруч із розетками лишився без пластикової вставки. Столик акуратний, а на видноті просто дірка."
+    ],
+    [
+     "Thacuok: дроти висять.",
+     "Підсвітка вмикається в USB на самому столику, і дроти теліпаються збоку, у всіх на очах. Сюди просилася прихована проводка."
+    ],
+    [
+     "HAUOMS: блок живлення під стільницею.",
+     "Він висить у проміжку для ніг. Здалеку не видно, зблизька видно."
+    ]
+   ],
+   "diy_h": "Якщо збираєте самі",
+   "diy": [
+    [
+     "Дочекайтеся обох коробок.",
+     "HAUOMS їде двома, A і B. На коробці B так і написано: якщо прийшла одна, друга в дорозі."
+    ],
+    [
+     "Спершу вирішіть, чи він вам подобається.",
+     "На коробці Thacuok надруковано, що зібрану річ повернути не можна. Перевірте деталі й колір до першого гвинта."
+    ],
+    [
+     "Закладіть вечір.",
+     "Чотири години пішло в тих, хто збирає меблі за гроші."
+    ]
+   ],
+   "cost_h": "Скільки це коштує насправді",
+   "cost": "HAUOMS коштує {store} на сайті бренду, це ціна зі знижкою на 27 грудня 2026 року, доставка окремо {delivery}. Наше збирання такого столика коштує від {work}. Разом від {total} без доставки, і рахувати це треба до замовлення. Для порівняння: туалетний столик Cinema у Crate & Barrel того самого дня коштував {cb}. Там платять за матеріал, каркас із масиву, а доставка White Glove заносить меблі в кімнату, збирає їх, якщо не вказано інше, і забирає пакування. Ціну Thacuok не пишемо: перевірити її не змогли.",
+   "yes_h": "Є сенс, якщо",
+   "yes": [
+    "потрібні світло, розетки і багато місця для дрібниць в одному предметі",
+    "є вільна стіна ширша за 51 дюйм (130 см) під HAUOMS",
+    "є вільний вечір або той, хто збере за вас"
+   ],
+   "no_h": "Подумайте двічі, якщо",
+   "no": [
+    "вас дратують дроти на видноті",
+    "ви ще не певні щодо моделі: зібраний Thacuok повернути не можна"
+   ],
+   "say_h": "Який із двох узяти? Ми б узяли HAUOMS.",
+   "say": "Він спокійний, зроблений радше для дорослих. Thacuok добрий для підлітка: лампочки навколо дзеркала, шафка з кольоровим світлом, м'який табурет. Але якщо бюджет дозволяє, ми б доплатили за столик, де дроти сховані.",
+   "versus_h": "Чим вони відрізняються",
+   "versus": [
+    [
+     "",
+     "HAUOMS",
+     "Thacuok HLG020-WH"
+    ],
+    [
+     "Світло",
+     "Смуга по краю дзеркала, кнопка на склі",
+     "Лампочки навколо дзеркала"
+    ],
+    [
+     "Зберігання",
+     "П'ять шухляд, дві шафки, відкриті полиці",
+     "П'ять шухляд, відкриті полиці, шафка зі скляними дверцятами і кольоровим світлом"
+    ],
+    [
+     "Розетки",
+     "Вбудовані",
+     "Вбудовані"
+    ],
+    [
+     "Табурет",
+     "Не було",
+     "Був, м'який"
+    ],
+    [
+     "Коробки",
+     "Дві",
+     "Одна"
+    ]
+   ],
+   "paid_h": "Хто заплатив за цей огляд",
+   "paid": "Ніхто. Столики купив наш клієнт, він же заплатив за збирання. HAUOMS і Thacuok нам не платили і цього тексту не бачили. Посилань на магазини тут немає. Наш інтерес простий: ми заробляємо збиранням меблів. Double Duty Crew не пов'язана ні з HAUOMS, ні з Thacuok, ні з Crate & Barrel.",
+   "src": "Модель HAUOMS визначили за кодом на коробці, її розміри, вага і ціна з сайту бренду. Фото наші. Малюнок теж наш, ширина і висота в масштабі.",
+   "pic": {
+    "w": "51,2 дюйма",
+    "h": "52,8″",
+    "alt": "Столик HAUOMS спереду: дзеркало зі смугою світла, полиці з боків, п'ять шухляд і дві шафки"
+   },
+   "link": "Два туалетні столики з підсвіткою: наш огляд після збирання",
+   "shots_h": "Що вийшло",
+   "caps": {
+    "hauoms": "HAUOMS: світло йде смугою по краю дзеркала, розетки ліворуч.",
+    "thacuok": "Thacuok: лампочки навколо дзеркала, шафка із синім світлом і табурет.",
+    "wires": "Ті самі дроти Thacuok і кругла дірка без вставки.",
+    "box": "Коробка Thacuok. Дрібним шрифтом: після збирання не повертається.",
+    "size": "HAUOMS, розміри з сайту бренду. Глибина 15,7 дюйма."
+   },
+   "live_p": "Натисніть на шухляду або дверцята, щоб відчинити. Натисніть на дзеркало, щоб вимкнути й увімкнути світло. Проведіть по стіні, щоб подивитися з іншого боку.",
+   "live_go": "Відкрити 3D-модель",
+   "live_all": "Відчинити все",
+   "live_shut": "Зачинити все",
+   "live_wait": "Завантажуємо столик",
+   "live_err": "На цьому пристрої 3D-модель не відкрилася. Той самий столик є на фото нижче.",
+   "live_cap": "3D-модель HAUOMS, яку ми зробили за розмірами бренду і своїми фото. Кімната вигадана.",
+   "ask": "Збирання столика: від {work}",
+   "next_h": "Що далі",
+   "next": [
+    [
+     "Ще обираєте.",
+     "Надішліть посилання на столик, і ми назвемо ціну збирання до покупки.",
+     "Надіслати посилання",
+     "sms"
+    ],
+    [
+     "Вже замовили або коробки вдома.",
+     "Залиште номер, день оберемо разом. Збирання столика з дзеркалом і світлом коштує від {work}, точну ціну назвемо за моделлю.",
+     "Залишити номер",
+     "form"
+    ],
+    [
+     "Почали і застрягли.",
+     "Надішліть фото того, що вже зібрано. За ним ми зрозуміємо, скільки лишилося, і назвемо ціну.",
+     "Надіслати фото",
+     "sms"
+    ]
+   ],
+   "next_p": "Збираємо в Miami-Dade, Broward і Palm Beach. Живете в іншому місці? Поради вище ваші.",
+   "form_h": "Замовити збирання столика",
+   "form_p": "Столик із дзеркалом і підсвіткою, від {work}. Залиште номер. Відповімо протягом години, з 8:00 до 20:00, назвемо точну ціну і разом оберемо день.",
+   "form_photo": "Після заявки надішліть фото етикетки з коробки на [PH]. За моделлю на ній назвемо точну ціну.",
+   "form_when": "Столик ще не привезли",
+   "bar": "Зібрати від {work}",
+   "card": [
+    "Огляд від збирачів",
+    "4 години",
+    "на один столик із підсвіткою. Ліжко queen за годину"
+   ],
+   "share_h": "Хтось із ваших обирає такий столик?",
+   "share_p": "Надішліть цей огляд до покупки: години збирання, слабкі місця і повна ціна разом зі збиранням."
+  },
+  "es": {
+   "eyebrow": "Reseña de quienes los armaron",
+   "h1": "Un tocador con luces llevó cuatro horas de armado. La cama queen, una",
+   "desc": "Reseña de dos tocadores con luces, HAUOMS y Thacuok, hecha por armadores: unas cuatro horas cada uno, lo que no nos gustó, el costo total con armado y cuál de los dos comprar.",
+   "lead": "En la foto de la tienda es una mesita con espejo. En la caja son cajones, repisas, espejo, luces y tomas de corriente, y todo hay que armarlo. Armamos dos distintos en una noche, y cada uno le llevó a un armador unas cuatro horas.",
+   "meta": "Reseñamos solo lo que armamos nosotros. Armados el 21 de diciembre de 2026 en Boynton Beach, un tocador de cada modelo.",
+   "facts": [
+    [
+     "4 h",
+     "por tocador, un armador"
+    ],
+    [
+     "2 cajas",
+     "el HAUOMS, 125 libras en total (57 kg)"
+    ],
+    [
+     "51 × 53 in",
+     "ancho y alto del HAUOMS (130 × 134 cm), 16 pulgadas de fondo"
+    ],
+    [
+     "5 cajones",
+     "en cada uno de los dos"
+    ]
+   ],
+   "time_h": "Un tocador lleva cuatro veces más que una cama",
+   "time_p": "Muebles de una misma casa, horas de un solo armador. Los tiempos son los que recuerdan nuestros armadores, sin cronómetro.",
+   "bars": [
+    [
+     "Tocador HAUOMS con luces",
+     "4 h"
+    ],
+    [
+     "Tocador Thacuok con luces",
+     "4 h"
+    ],
+    [
+     "Cama king",
+     "2 h"
+    ],
+    [
+     "Cómoda de cinco cajones",
+     "1½ h"
+    ],
+    [
+     "Cama queen",
+     "1 h"
+    ]
+   ],
+   "minus_h": "Lo que no nos gustó",
+   "minus": [
+    [
+     "Demasiadas piezas pequeñas.",
+     "El armado se entiende, nada da rabia. Pero hay tantas piezas pequeñas y tantos detalles que se llevan la noche."
+    ],
+    [
+     "Thacuok: un agujero sin tapa para los cables.",
+     "La abertura redonda junto a las tomas vino sin el inserto de plástico. El mueble es prolijo, y a la vista queda un simple agujero."
+    ],
+    [
+     "Thacuok: los cables cuelgan.",
+     "Las luces se conectan a un puerto USB del propio tocador, y los cables cuelgan a un lado, a la vista de todos. Aquí hacía falta un cableado oculto."
+    ],
+    [
+     "HAUOMS: la fuente de alimentación va bajo la tapa.",
+     "Cuelga en el hueco para las piernas. De lejos no se ve, de cerca sí."
+    ]
+   ],
+   "diy_h": "Si lo arma usted",
+   "diy": [
+    [
+     "Espere las dos cajas.",
+     "El HAUOMS viene en dos, A y B. La caja B lo dice: si llegó solo una, la otra está en camino."
+    ],
+    [
+     "Primero decida si le gusta.",
+     "La caja del Thacuok dice que, una vez armado, no se puede devolver. Revise las piezas y el color antes del primer tornillo."
+    ],
+    [
+     "Reserve una noche.",
+     "Cuatro horas les llevó a personas que arman muebles para ganarse la vida."
+    ]
+   ],
+   "cost_h": "Lo que cuesta de verdad",
+   "cost": "El HAUOMS cuesta {store} en el sitio de la marca, precio con descuento al 27 de diciembre de 2026, más {delivery} de entrega. Nosotros armamos un tocador así desde {work}. En total, desde {total} sin la entrega: cuéntelo antes de pedir. Para comparar: el tocador Cinema de Crate & Barrel costaba {cb} ese mismo día. Ahí se paga el material, una estructura de madera maciza, y la entrega White Glove lleva los muebles a la habitación, los arma salvo que se indique lo contrario y retira el embalaje. No damos el precio del Thacuok porque no pudimos verificarlo.",
+   "yes_h": "Tiene sentido si",
+   "yes": [
+    "quiere luces, tomas de corriente y mucho espacio para cosas pequeñas en un solo mueble",
+    "tiene una pared libre de más de 51 pulgadas (130 cm) para el HAUOMS",
+    "tiene una noche libre o alguien que lo arme por usted"
+   ],
+   "no_h": "Piénselo dos veces si",
+   "no": [
+    "le molestan los cables a la vista",
+    "todavía no está seguro del modelo: un Thacuok armado no se devuelve"
+   ],
+   "say_h": "¿Cuál de los dos? Nosotros, el HAUOMS.",
+   "say": "Es sobrio, más bien para adultos. El Thacuok va bien para una adolescente o un adolescente: bombillas alrededor del espejo, un gabinete con luz de color, un taburete acolchado. Pero si el presupuesto alcanza, pagaríamos más por un tocador que esconda los cables.",
+   "versus_h": "En qué se diferencian",
+   "versus": [
+    [
+     "",
+     "HAUOMS",
+     "Thacuok HLG020-WH"
+    ],
+    [
+     "Luz",
+     "Una tira por el borde del espejo, botón en el vidrio",
+     "Bombillas alrededor del espejo"
+    ],
+    [
+     "Espacio",
+     "Cinco cajones, dos gabinetes, repisas abiertas",
+     "Cinco cajones, repisas abiertas, un gabinete con puerta de vidrio y luz de color"
+    ],
+    [
+     "Tomas",
+     "Integradas",
+     "Integradas"
+    ],
+    [
+     "Taburete",
+     "No traía",
+     "Incluido, acolchado"
+    ],
+    [
+     "Cajas",
+     "Dos",
+     "Una"
+    ]
+   ],
+   "paid_h": "Quién pagó esta reseña",
+   "paid": "Nadie. Nuestro cliente compró los tocadores y nos pagó por armarlos. HAUOMS y Thacuok no nos pagaron ni han visto este texto. En esta página no hay enlaces a tiendas. Nuestro interés es simple: vivimos de armar muebles. Double Duty Crew no está afiliada a HAUOMS, Thacuok ni Crate & Barrel.",
+   "src": "Identificamos el modelo HAUOMS por el código de su caja. Sus medidas, peso y precio son del sitio de la marca. Las fotos son nuestras. El dibujo también, a escala en ancho y alto.",
+   "pic": {
+    "w": "51,2 in",
+    "h": "52,8 in",
+    "alt": "El tocador HAUOMS de frente: espejo con una tira de luz, repisas a los lados, cinco cajones y dos gabinetes"
+   },
+   "link": "Dos tocadores con luces: nuestra reseña después de armarlos",
+   "shots_h": "Cómo quedaron",
+   "caps": {
+    "hauoms": "HAUOMS: la luz recorre el borde del espejo, las tomas están a la izquierda.",
+    "thacuok": "Thacuok: bombillas alrededor del espejo, un gabinete con luz azul y un taburete.",
+    "wires": "Los cables del Thacuok y el agujero redondo sin inserto.",
+    "box": "La caja del Thacuok. En letra pequeña: una vez armado, no se devuelve.",
+    "size": "HAUOMS, medidas del sitio de la marca. Fondo de 15,7 pulgadas."
+   },
+   "live_p": "Toque un cajón o una puerta para abrirlos. Toque el espejo para apagar y encender la luz. Arrastre la pared para mirar desde otro ángulo.",
+   "live_go": "Abrir el modelo 3D",
+   "live_all": "Abrir todo",
+   "live_shut": "Cerrar todo",
+   "live_wait": "Cargando el tocador",
+   "live_err": "El modelo 3D no se abrió en este dispositivo. Abajo están las fotos del mismo tocador.",
+   "live_cap": "Un modelo 3D del HAUOMS que hicimos con las medidas de la marca y nuestras fotos. La habitación es inventada.",
+   "ask": "Armado del tocador: desde {work}",
+   "next_h": "Qué sigue",
+   "next": [
+    [
+     "Todavía está eligiendo.",
+     "Mándenos el enlace del tocador y le diremos el precio del armado antes de que compre.",
+     "Enviar el enlace",
+     "sms"
+    ],
+    [
+     "Ya lo pidió o las cajas están en casa.",
+     "Deje su número y elegimos el día juntos. Armar un tocador con espejo y luces cuesta desde {work}; con el modelo le damos el precio exacto.",
+     "Dejar mi número",
+     "form"
+    ],
+    [
+     "Empezó y se atascó.",
+     "Mándenos una foto de lo que ya está armado. Con ella vemos cuánto falta y le damos un precio.",
+     "Enviar una foto",
+     "sms"
+    ]
+   ],
+   "next_p": "Armamos en Miami-Dade, Broward y Palm Beach. ¿Vive en otro lugar? Los consejos de arriba son suyos.",
+   "form_h": "Reservar el armado de un tocador",
+   "form_p": "Tocador con espejo y luces, desde {work}. Deje su número. Respondemos en menos de una hora, de 8 AM a 8 PM, le damos el precio exacto y elegimos el día juntos.",
+   "form_photo": "Después de la solicitud, envíe una foto de la etiqueta de la caja al [PH]. Con el modelo le damos el precio exacto.",
+   "form_when": "El tocador todavía no llegó",
+   "bar": "Armar desde {work}",
+   "card": [
+    "Reseña de armadores",
+    "4 horas",
+    "para armar un tocador con luces. La cama queen, una"
+   ],
+   "share_h": "¿Conoce a alguien que esté eligiendo un tocador?",
+   "share_p": "Envíele esta reseña antes de que compre: las horas, los puntos débiles y el costo total con armado."
+  }
  }
 ]

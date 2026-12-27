@@ -11,9 +11,9 @@ if (box) {
   const open = () => begun ||= (async () => {
     box.classList.add('busy'); note.textContent = box.dataset.wait;
     try {
-      const all = ['wardrobe.glb', 'floor.webp', 'shell.webp', 'things.webp', 'body.webp', 'front.webp'].map(file);
+      const all = box.dataset.files.split(' ').map(file);
       all.forEach((p) => p.catch(() => {}));
-      const { start } = await import(`./viewer.js${v}`);
+      const { start } = await import(`./${box.dataset.viewer}.js${v}`);
       model = await start(box, file, box.dataset.name);
       (await Promise.all(all)).forEach((u) => URL.revokeObjectURL(u));
       if (model.tapPad) model.tapPad(key.parentElement, doors);

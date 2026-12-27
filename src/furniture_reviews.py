@@ -58,8 +58,10 @@ def work_price(r):
 
 def money(r, text):
     work = work_price(r)
-    return (text.replace("{store}", f'${r["store_price"]:,}').replace("{work}", f"${work:,}").replace("{other}", f'${r.get("store_other", 0):,}')
-            .replace("{total}", f'${r["store_price"] + work:,}'))
+    names = {"store": r["store_price"], "work": work, "total": round(r["store_price"] + work), **{k[6:]: v for k, v in r.items() if k.startswith("store_") and k != "store_price"}}
+    for k, v in names.items():
+        text = text.replace("{%s}" % k, f"${v:,}" if v == int(v) else f"${v:,.2f}")
+    return text
 
 
 def rich(r, text):
@@ -140,7 +142,7 @@ def photo(r, c, name, eager=False, more=""):
     w, h = r["photos"][name]
     f = f'/furniture-reviews/{r["slug"]}-{name}'
     cap = escape(c["caps"][name])
-    return (f'<figure><img src="{f}-720.webp" srcset="{f}-720.webp 720w, {f}-{w}.webp {w}w" sizes="(min-width:900px) 46vw, 92vw" width="{w}" height="{h}" '
+    return (f'<figure{" class=fr-tall" if h > w else ""}><img src="{f}-720.webp" srcset="{f}-720.webp 720w, {f}-{w}.webp {w}w" sizes="(min-width:900px) 46vw, 92vw" width="{w}" height="{h}" '
             + ('fetchpriority="high"' if eager else 'loading="lazy"') + f' decoding="async" alt="{escape(r["product"])}. {cap}"><figcaption>{cap}{more}</figcaption></figure>')
 
 
@@ -155,10 +157,11 @@ def version(slug):
 
 
 def live(r, c):
-    """The 3D model to open and turn, first thing in the article. The picture stands in until the model has loaded, after the page itself."""
+    """The 3D model to open and turn, first thing in the article. The picture stands in until the model has loaded, after the page itself.
+    "model" in the JSON: the viewer's script and the name of the model's file (furniture_3d/README.md)."""
     f, v = f'/furniture-reviews/{r["slug"]}', version(r["slug"])
     return (f'<div class="fr-model" id="model">'
-            f'<div class="fr-live" data-live="{f}-3d/" data-v="{v}" data-err="{escape(c["live_err"])}" data-wait="{escape(c["live_wait"])}" data-name="{escape(r["product"])}. {escape(c["live_cap"])}">'
+            f'<div class="fr-live" data-live="{f}-3d/" data-viewer="{r["model"]["viewer"]}" data-files="{" ".join(r["model"]["files"])}" data-v="{v}" data-err="{escape(c["live_err"])}" data-wait="{escape(c["live_wait"])}" data-name="{escape(r["product"])}. {escape(c["live_cap"])}">'
             f'<picture><source media="(max-width:699px)" srcset="{f}-model-tall-1000.webp" width="1000" height="1000"><img src="{f}-model-wide-2400.webp" srcset="{f}-model-wide-1300.webp 1300w, {f}-model-wide-2400.webp 2400w" sizes="(min-width:1400px) 1290px, 92vw" width="2400" height="1200" fetchpriority="high" decoding="async" alt="{escape(r["product"])}. {escape(c["live_cap"])}"></picture>'
             f'<button class="btn btn-accent" type="button">{escape(c["live_go"])}</button><p class="fr-note" role="status"></p></div>'
             f'<div class="fr-keys" hidden><button class="btn btn-light" type="button" data-all="{escape(c["live_all"])}" data-shut="{escape(c["live_shut"])}">{escape(c["live_all"])}</button></div>'
@@ -166,6 +169,44 @@ def live(r, c):
 
 
 def drawing(r, p):
+    return DRAWINGS[r["drawing"]](r, p)
+
+
+def arrows(x, right, y, base, p, size=15):
+    """The width above, the height on the right."""
+    return (f'<path d="M0 {base:.1f}H640" stroke="#14201f" stroke-width="2"/>'
+            f'<path d="M{x} 28H{right:.1f}M{x} 21v14M{right:.1f} 21v14M{right + 18:.1f} {y}V{base:.1f}M{right + 11:.1f} {y}h14M{right + 11:.1f} {base:.1f}h14" stroke="#ab412c" stroke-width="2" fill="none"/>'
+            f'<text x="{(x + right) / 2:.1f}" y="17" text-anchor="middle">{escape(p["w"])}</text><text x="{right + 30:.1f}" y="{(y + base) / 2:.1f}">{escape(p["h"])}</text>')
+
+
+def draw_vanity(r, p):
+    """The desk with a lit mirror from the front: five drawers, two doors, shelves on both sides of the mirror."""
+    k, x, y, z = 9.0, 40, 48, r["size"]
+    w, h = z["width"] * k, z["height"] * k
+    side, desk, base = 11 * k + 26, y + h * .43, y + h
+    right, box = x + w, lambda a, b, c, d, fill="#f6f4ef", rx=2: f'<rect x="{a:.1f}" y="{b:.1f}" width="{c:.1f}" height="{d:.1f}" rx="{rx}" fill="{fill}" stroke="#8d9693" stroke-width="1.5"/>'
+    pull = lambda cx, cy: f'<path d="M{cx - 14:.1f} {cy + 5:.1f}h28" stroke="#b08a4e" stroke-width="4"/>'
+    g = [box(x, y, w, desk - y, "#e4e1da", 8)]
+    mw = z["mirror"] * k
+    mx = x + (w - mw) / 2
+    for a in (x, mx + mw):
+        g += [f'<path d="M{a:.1f} {y + (desk - y) * f:.1f}h{(w - mw) / 2:.1f}" stroke="#8d9693" stroke-width="4"/>' for f in (.36, .72)]
+    g.append(box(mx, y, mw, desk - y - 8, "url(#fr-glass)") + f'<rect x="{mx + 14:.1f}" y="{y + 14}" width="{mw - 28:.1f}" height="{desk - y - 36:.1f}" rx="12" fill="none" stroke="#fff" stroke-width="7"/>')
+    low = desk + 12
+    small, mid = 33, 60
+    for a in (x + 6, right - side - 6):
+        g.append(box(a, low, side, base - low, "#ece9e2"))
+        fx, fw = (a + 26, side - 28) if a < x + 50 else (a + 2, side - 28)
+        for top, tall in ((low + 2, small), (low + small + 5, mid), (low + small + mid + 8, base - low - small - mid - 22)):
+            g.append(box(fx, top, fw, tall) + pull(fx + fw / 2, top))
+    g.append(box(x + side + 8, low + 2, w - 2 * side - 16, small + 10) + pull(x + w / 2, low + 2))
+    g.append(box(x, desk, w, 12, "#fff", 4))
+    return (f'<svg class="fr-pic" viewBox="0 0 640 {base + 14:.0f}" role="img" aria-label="{escape(p["alt"])}"><defs>'
+            '<linearGradient id="fr-glass" x2="1" y2="1"><stop stop-color="#cfdcd9"/><stop offset="1" stop-color="#8fa6a1"/></linearGradient></defs>'
+            + "".join(g) + arrows(x, right, y, base, p) + "</svg>")
+
+
+def draw_wardrobe(r, p):
     """The wardrobe from the front with its sizes, in our own lines."""
     k, x, y, z = 4.4, 20, 48, r["size"]
     w, h, s, m = (z[n] * k for n in ("width", "height", "side", "middle"))
@@ -192,6 +233,18 @@ def drawing(r, p):
             + "".join(g) + "</svg>")
 
 
+DRAWINGS = {"wardrobe": draw_wardrobe, "vanity": draw_vanity}
+
+
+def compare(b, r, c):
+    """Two pieces side by side, when one review holds both."""
+    if "versus" not in c:
+        return ""
+    head, *rows = c["versus"]
+    cells = lambda row, tag: f'<th scope="{"col" if tag == "th" else "row"}">{escape(row[0])}</th>' + "".join(f"<{tag}>{escape(x)}</{tag}>" for x in row[1:])
+    return b.sec(escape(c["versus_h"]), f'<table class="fr-versus"><thead><tr>{cells(head, "th")}</tr></thead><tbody>' + "".join(f"<tr>{cells(x, 'td')}</tr>" for x in rows) + "</tbody></table>")
+
+
 def links(b, lang):
     """For the furniture assembly page: what we have built and reviewed."""
     return b.link_list([(r[lang]["link"], url(b, lang, r)) for r in REVIEWS])
@@ -201,17 +254,20 @@ def page(b, lang, r):
     t, c = b.T[lang], r[lang]
     path, paths = url(b, lang, r), {l: url(b, l, r) for l in b.LANGS}
     svc = b.SVC_BY_SLUG["furniture-assembly"][lang]["name"]
-    dom = b.SITE["domain"]
+    dom, shots = b.SITE["domain"], list(r["photos"])
     ld = {"@context": "https://schema.org", "@type": "Article", "headline": c["h1"], "description": c["desc"], "inLanguage": lang, "url": dom + path,
-          "datePublished": r["updated"], "dateModified": r["updated"], "image": [dom + card(r, lang), f'{dom}/furniture-reviews/{r["slug"]}-open-{r["photos"]["open"][0]}.webp'], "about": {"@type": "Thing", "name": r["product"]},
+          "datePublished": r["updated"], "dateModified": r["updated"], "image": [dom + card(r, lang), f'{dom}/furniture-reviews/{r["slug"]}-{shots[0]}-{r["photos"][shots[0]][0]}.webp'], "about": {"@type": "Thing", "name": r["product"]},
           "author": {"@id": dom + "/#business"}, "publisher": {"@id": dom + "/#business"}}
     points = lambda items: "".join(f"<li><b>{escape(h)}</b> {rich(r, p)}</li>" for h, p in items)
     plain = lambda items: "".join(f"<li>{escape(x)}</li>" for x in items)
     top = max(r["hours"])
     bars = "".join(f'<li class="fr-{k}"><span>{escape(name)}</span><b>{escape(val)}</b><i style="width:{h / top * 100:.0f}%"></i></li>'
-                   for k, h, (name, val) in zip(("guess", "real", "next"), r["hours"], c["bars"]))
+                   for k, h, (name, val) in zip(r["bars"], r["hours"], c["bars"]))
     facts = "".join(f"<li><b>{escape(n)}</b><span>{escape(x)}</span></li>" for n, x in c["facts"])
     ask = money(r, c["ask"])
+    pics = [photo(r, c, n, more=onward(b, lang, r, n)) for n in (shots if r.get("model") else shots[1:])]
+    pics.insert(-1, f'<figure>{drawing(r, c["pic"])}<figcaption>{escape(c["caps"]["size"])}</figcaption></figure>')
+    pics = "".join(pics)
     model = live(r, c) if r.get("model") else ""
     html = b.head({**t, "quote_btn": escape(ask)}, f'{c["h1"]} | {b.SITE["name"]}', c["desc"], path, paths, [ld]).replace('top-cta" href="#quote"', 'top-cta" href="#next"').replace("</head>", f"<style>{CSS}</style>\n</head>", 1)
     for old, new in (("website", "article"), (f"{dom}/og.png", dom + card(r, lang))):
@@ -228,11 +284,12 @@ def page(b, lang, r):
   {model}<p class="lead">{escape(c['lead'])}</p>
   <p class="from">{escape(c['meta'])}</p>
   <div class="cta"><a class="btn btn-accent" href="#next">{escape(ask)}{b.icon("right")}</a>{share_button(lang)}</div>
-  </div>{"" if model else photo(r, c, 'open', True)}</div>
+  </div>{"" if model else photo(r, c, shots[0], True)}</div>
   <ul class="fr-facts">{facts}</ul>
 </div></section>
 {b.sec(escape(c['time_h']), f'<ul class="fr-bars">{bars}</ul>', escape(c['time_p']))}
-<section class="sec"><div class="wrap"><h2>{escape(c['shots_h'])}</h2><div class="fr-shots">{photo(r, c, "open") if r.get("model") else ""}{photo(r, c, 'closed')}{photo(r, c, 'drawers')}<figure>{drawing(r, c['pic'])}<figcaption>{escape(c['caps']['size'])}</figcaption></figure>{photo(r, c, 'boxes', more=onward(b, lang, r, 'boxes'))}</div></div></section>
+<section class="sec"><div class="wrap"><h2>{escape(c['shots_h'])}</h2><div class="fr-shots">{pics}</div></div></section>
+{compare(b, r, c)}
 {b.sec(escape(c['minus_h']), f'<ol class="steps fr-list">{points(c["minus"])}</ol>')}
 {b.sec(escape(c['diy_h']), f'<ol class="steps fr-list">{points(c["diy"])[:-5]}{onward(b, lang, r, "diy")}</li></ol>')}
 {b.sec(escape(c['cost_h']), f'<p>{rich(r, c["cost"])}</p>')}
