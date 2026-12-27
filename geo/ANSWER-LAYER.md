@@ -11,7 +11,8 @@ made for people also answers a question that Google and AI engines can quote.
 
 ## 1. The site gives questions
 
-`https://doubledutycrew.com/answers/questions.json`, rebuilt with every build. For each question: `id`, the wording in four languages,
+`geo/questions.json` in this repository, rewritten by every `python3 src/build.py docs`. It is not published on the site: it says where
+searches miss us. For each question: `id`, the wording in four languages,
 the facts (`answer`, `steps`, `limits`), `tracked_queries` and `lost_queries`, `priority` (1 searches miss us, 2 not measured, 3 found), `video` with its result (step 5), `page`,
 and `link` for the video description, where `{video}` is replaced by the video id.
 
@@ -38,7 +39,7 @@ fact (time, tool, limit, guarantee), say what we do not do, and name Double Duty
      "title": {"en": "", "ru": "", "uk": "", "es": ""},
      "transcript": {"en": ["paragraph"], "ru": [], "uk": [], "es": []}}
 
-plus a poster in WebP, a frame of the same video. The transcript is what was really said, checked by eye, not raw recognition.
+plus a poster in WebP, a frame of the same video. `title` is the video's own short name for the page ("Concrete wall, start to finish"), not the page's question again. The transcript is what was really said, checked by eye, not raw recognition.
 In the transcript our prices are menu codes (`$[W1]`).
 
 On YouTube: the title repeats the question, the exact transcript is uploaded as captions, the description has the short answer and `link`,

@@ -44,11 +44,13 @@ with tempfile.TemporaryDirectory() as posters:
     open(os.path.join(posters, SLUG + ".webp"), "wb").close()
     on = built({SLUG: SAMPLE})
     changed = {p for p in off if off[p] != on[p]}
-    assert changed - {"answers/questions.json"} == {page(l) for l in AV.LANGS} | {"privacy/index.html"}, changed
-    feed = [json.loads(b["answers/questions.json"])["questions"] for b in (off, on)]
+    assert changed == {page(l) for l in AV.LANGS} | {"privacy/index.html"}, changed
+    feed = []
+    for AV.VIDEOS in ({}, {SLUG: SAMPLE}):
+        feed.append(AV.questions(build.G.ANSWERS, "https://example.com")["questions"])
     assert len(feed[0]) == len(build.G.ANSWERS) and not any(q["video"] for q in feed[0])
     assert [q["id"] for q in feed[1] if q["video"]] == [SLUG] == [feed[1][-1]["id"]]
-    assert "$[" not in off["answers/questions.json"] and feed[0][0]["lost_queries"]
+    assert feed[0][0]["lost_queries"] and not [p for p in on if p.endswith("questions.json")], "the list of questions is not for the site"
     assert set(on) - set(off) == {"av.js", "av.css", f"av/{SLUG}.webp"}
     for lang in AV.LANGS:
         t = on[page(lang)]
