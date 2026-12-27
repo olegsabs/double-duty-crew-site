@@ -11,7 +11,7 @@ import { iphone, tick as buzz, tapTick, dragSurface } from './haptics.js';
 const RANGE = 2, SWING = MathUtils.degToRad(104), HOME = { az: 16, el: 2 }, MID = new Vector3(0.05, 1.03, 0.35);
 const GLASS = 0.625;                       // the mirrors' plane, between the front and the back track
 
-export async function start(box, base, text) {
+export async function start(box, base, text, v = '') {
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const gl = new WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
   gl.toneMapping = AgXToneMapping;
@@ -24,12 +24,12 @@ export async function start(box, base, text) {
 
   const tl = new TextureLoader();
   const tex = async (n) => {
-    const t = await tl.loadAsync(`${base}${n}.webp`);
+    const t = await tl.loadAsync(`${base}${n}.webp${v}`);
     t.flipY = false; t.colorSpace = SRGBColorSpace; t.anisotropy = 8; t.minFilter = LinearMipmapLinearFilter; t.magFilter = LinearFilter;
     return t;
   };
   const names = ['floor', 'shell', 'things', 'body', 'front'];
-  const [gltf, ...pics] = await Promise.all([new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(`${base}wardrobe.glb`), ...names.map(tex)]);
+  const [gltf, ...pics] = await Promise.all([new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(`${base}wardrobe.glb${v}`), ...names.map(tex)]);
   const map = Object.fromEntries(names.map((n, i) => [n, pics[i]]));
 
   // ---- materials
