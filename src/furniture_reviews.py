@@ -64,7 +64,7 @@ def order(b, t, r, c, svc):
     """The site's own form that already knows the piece and the price."""
     own = {**t, "form_h": escape(c["form_h"]), "form_p": rich(r, c["form_p"]), "api_p": rich(r, c["form_p"]), "f_photo": c["form_photo"],
            "f_when_opts": [*t["f_when_opts"], c["form_when"]]}
-    html, box = b.form(own, None, svc), 'name="details" rows="3" maxlength="600">'
+    html, box = b.form(own, None, svc, own["api_p"]), 'name="details" rows="3" maxlength="600">'
     assert html.count(box) == 1, "the form has changed: the review's request must still name the piece"
     return html.replace(box, box + escape(r["product"]))
 
