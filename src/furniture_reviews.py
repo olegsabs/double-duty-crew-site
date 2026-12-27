@@ -10,6 +10,7 @@ import hashlib
 import json
 import os
 from html import escape
+from urllib.parse import quote
 
 from prices import P
 
@@ -20,6 +21,30 @@ with open(os.path.join(HERE, "static", "furniture-review.css"), encoding="utf-8"
     CSS = _f.read()
 
 HUB = {"en": "Furniture we built and reviewed", "ru": "Обзоры мебели, которую мы собрали", "uk": "Огляди меблів, які ми зібрали", "es": "Reseñas de muebles que armamos"}
+
+
+SHARE = {  # button, copy, copied, message app, mail, the link field
+    "en": ("Share", "Copy link", "Link copied", "Messages", "Email", "Link to this review"),
+    "ru": ("Поделиться", "Скопировать ссылку", "Ссылка скопирована", "Сообщение", "Почта", "Ссылка на обзор"),
+    "uk": ("Поділитися", "Скопіювати посилання", "Посилання скопійовано", "Повідомлення", "Пошта", "Посилання на огляд"),
+    "es": ("Compartir", "Copiar enlace", "Enlace copiado", "Mensaje", "Correo", "Enlace a la reseña"),
+}
+# Marks of the networks: simple-icons (CC0).
+MARKS = {
+    "whatsapp": "M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z",
+    "telegram": "M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z",
+    "facebook": "M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z",
+    "pinterest": "M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.55.535 6.607 0 11.985-5.365 11.985-11.987C23.97 5.39 18.592.026 11.985.026L12.017 0z",
+    "x": "M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z",
+}
+LINE = {
+    "nextdoor": '<path d="M3.5 11 12 4l8.5 7M5.5 9.5V20h13V9.5M10 20v-5.5h4V20"/>',  # its own mark is a word, unreadable this small
+    "share": '<path d="M12 15V3.5M7.5 7.5 12 3l4.5 4.5M7 11H5v9.5h14V11h-2"/>',
+    "sms": '<path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.4-4A8 8 0 1 1 20 11.5Z"/>',
+    "email": '<rect x="3.5" y="5.5" width="17" height="13" rx="1.5"/><path d="m4 7 8 6 8-6"/>',
+}
+with open(os.path.join(HERE, "static", "furniture-review-share.js"), encoding="utf-8") as _f:
+    SHARE_JS = _f.read()
 
 
 def url(b, lang, r):
@@ -52,10 +77,52 @@ def client(b, r, c):
     return b.sec(escape(c["client_h"]), f'<figure class="rv"><blockquote lang="en">{escape(quote)}</blockquote>{tr}<figcaption><b>{escape(who)}</b> · {escape(where)}</figcaption></figure>')
 
 
-def after(b, r, c):
+def onward(b, lang, r, at):
+    """A link in the place where the reader starts to wonder. "links" in the JSON: where to, of what kind, at which place, the words in four languages."""
+    return "".join(f' <a class="fr-on" href="{b.PREFIX[lang]}{x["to"]}" data-ev="link_{x["kind"]}">{escape(x[lang])}</a>' for x in r.get("links", ()) if x["at"] == at)
+
+
+def line(name):
+    return f'<svg class="ic" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">{LINE[name]}</svg>'
+
+
+def card(r, lang):
+    """The picture a messenger shows with the link (drawn by og/draw_reviews.py). A new address for every change: messengers keep the old one."""
+    name = f'{r["slug"]}-card-{lang}.jpg'
+    with open(os.path.join(HERE, "static", "furniture-reviews", name), "rb") as f:
+        return f"/furniture-reviews/{name}?v={hashlib.sha1(f.read()).hexdigest()[:8]}"
+
+
+def share_button(lang):
+    """Beside the title. A phone opens its own share sheet, where Instagram and the rest live; a computer goes to the block below."""
+    return f'<a class="btn btn-light fr-share-go" href="#share" data-ev="share_open">{line("share")}{SHARE[lang][0]}</a>'
+
+
+def share(b, lang, r, c):
+    """Send the review on: plain links, no scripts of the networks and nothing sent to them before a tap."""
+    go, copy, copied, sms, mail, field = SHARE[lang]
+    link, pic = b.SITE["domain"] + url(b, lang, r), b.SITE["domain"] + card(r, lang)
+    u, h, both = quote(link, safe=""), quote(c["h1"], safe=""), quote(f'{c["h1"]}\n{link}', safe="")
+    ways = [("whatsapp", "WhatsApp", f"https://wa.me/?text={both}"), ("telegram", "Telegram", f"https://t.me/share/url?url={u}&text={h}"),
+            ("facebook", "Facebook", f"https://www.facebook.com/sharer/sharer.php?u={u}"),
+            ("nextdoor", "Nextdoor", f"https://nextdoor.com/sharekit/?source=doubledutycrew&body={both}"),
+            ("pinterest", "Pinterest", f'https://www.pinterest.com/pin/create/button/?url={u}&media={quote(pic, safe="")}&description={h}'),
+            ("x", "X", f"https://x.com/intent/tweet?url={u}&text={h}"),
+            ("sms", sms, f"sms:?&body={both}"), ("email", mail, f"mailto:?subject={h}&body={both}")]
+    items = "".join(f'<li><a href="{escape(href)}" data-ev="share_{k}"' + (' target="_blank" rel="noopener"' if href.startswith("https") else "") + ">"
+                    + (f'<svg class="fr-mark" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="{MARKS[k]}"/></svg>' if k in MARKS else line(k))
+                    + f"<span>{escape(name)}</span></a></li>" for k, name, href in ways)
+    return (f'<section class="sec" id="share"><div class="wrap fr-share"><img src="{card(r, lang)}" width="1200" height="630" loading="lazy" decoding="async" alt="{escape(" ".join(c["card"]))}">'
+            f'<div><h2>{escape(c["share_h"])}</h2><p>{escape(c["share_p"])}</p>'
+            f'<ul class="fr-ways">{items}</ul>'
+            f'<div class="fr-copy"><input type="text" readonly value="{link}" aria-label="{field}"><button class="btn btn-dark" type="button" data-ev="share_copy" data-done="{copied}">{copy}</button></div>'
+            f'<p class="fr-copied" role="status"></p></div></div></section>\n<script>{SHARE_JS}</script>')
+
+
+def after(b, lang, r, c):
     """What next: one step for the reader who is choosing, who has bought, who is stuck."""
-    cards = "".join(f'<li><h3>{escape(h)}</h3><p>{rich(r, p)}</p>' + (f'<a class="btn btn-accent" href="#quote">{escape(go)}</a>' if how == "form"
-                    else f'<a class="btn btn-light" href="{b.sms_href()}" data-ev="sms">{escape(go)}</a>') + "</li>" for h, p, go, how in c["next"])
+    cards = "".join(f'<li><h3>{escape(h)}</h3><p>{rich(r, p)}{onward(b, lang, r, "choosing") if not i else ""}</p>' + (f'<a class="btn btn-accent" href="#quote">{escape(go)}</a>' if how == "form"
+                    else f'<a class="btn btn-light" href="{b.sms_href()}" data-ev="sms">{escape(go)}</a>') + "</li>" for i, (h, p, go, how) in enumerate(c["next"]))
     return (f'<section class="sec" id="next"><div class="wrap"><h2>{escape(c["next_h"])}</h2><ul class="fr-next-steps">{cards}</ul>'
             f'<p class="fr-cap">{escape(c["next_p"])}</p></div></section>')
 
@@ -69,12 +136,12 @@ def order(b, t, r, c, svc):
     return html.replace(box, box + escape(r["product"]))
 
 
-def photo(r, c, name, eager=False):
+def photo(r, c, name, eager=False, more=""):
     w, h = r["photos"][name]
     f = f'/furniture-reviews/{r["slug"]}-{name}'
     cap = escape(c["caps"][name])
     return (f'<figure><img src="{f}-720.webp" srcset="{f}-720.webp 720w, {f}-{w}.webp {w}w" sizes="(min-width:900px) 46vw, 92vw" width="{w}" height="{h}" '
-            + ('fetchpriority="high"' if eager else 'loading="lazy"') + f' decoding="async" alt="{escape(r["product"])}. {cap}"><figcaption>{cap}</figcaption></figure>')
+            + ('fetchpriority="high"' if eager else 'loading="lazy"') + f' decoding="async" alt="{escape(r["product"])}. {cap}"><figcaption>{cap}{more}</figcaption></figure>')
 
 
 def version(slug):
@@ -136,7 +203,7 @@ def page(b, lang, r):
     svc = b.SVC_BY_SLUG["furniture-assembly"][lang]["name"]
     dom = b.SITE["domain"]
     ld = {"@context": "https://schema.org", "@type": "Article", "headline": c["h1"], "description": c["desc"], "inLanguage": lang, "url": dom + path,
-          "datePublished": r["updated"], "dateModified": r["updated"], "image": f'{dom}/furniture-reviews/{r["slug"]}-open-{r["photos"]["open"][0]}.webp', "about": {"@type": "Thing", "name": r["product"]},
+          "datePublished": r["updated"], "dateModified": r["updated"], "image": [dom + card(r, lang), f'{dom}/furniture-reviews/{r["slug"]}-open-{r["photos"]["open"][0]}.webp'], "about": {"@type": "Thing", "name": r["product"]},
           "author": {"@id": dom + "/#business"}, "publisher": {"@id": dom + "/#business"}}
     points = lambda items: "".join(f"<li><b>{escape(h)}</b> {rich(r, p)}</li>" for h, p in items)
     plain = lambda items: "".join(f"<li>{escape(x)}</li>" for x in items)
@@ -147,6 +214,10 @@ def page(b, lang, r):
     ask = money(r, c["ask"])
     model = live(r, c) if r.get("model") else ""
     html = b.head({**t, "quote_btn": escape(ask)}, f'{c["h1"]} | {b.SITE["name"]}', c["desc"], path, paths, [ld]).replace('top-cta" href="#quote"', 'top-cta" href="#next"').replace("</head>", f"<style>{CSS}</style>\n</head>", 1)
+    for old, new in (("website", "article"), (f"{dom}/og.png", dom + card(r, lang))):
+        assert f'content="{old}"' in html, "the head has changed: a shared review must show its own card"
+        html = html.replace(f'content="{old}"', f'content="{new}"')
+    html = html.replace('<meta property="og:image:height" content="630">', f'<meta property="og:image:height" content="630">\n<meta property="og:image:alt" content="{escape(" ".join(c["card"]))}">', 1)
     html += f"""<main id="main">
 <article>
 <section class="hero hero-text"><div class="wrap">
@@ -156,20 +227,21 @@ def page(b, lang, r):
   <h1>{escape(c['h1'])}</h1>
   {model}<p class="lead">{escape(c['lead'])}</p>
   <p class="from">{escape(c['meta'])}</p>
-  <div class="cta"><a class="btn btn-accent" href="#next">{escape(ask)}{b.icon("right")}</a></div>
+  <div class="cta"><a class="btn btn-accent" href="#next">{escape(ask)}{b.icon("right")}</a>{share_button(lang)}</div>
   </div>{"" if model else photo(r, c, 'open', True)}</div>
   <ul class="fr-facts">{facts}</ul>
 </div></section>
 {b.sec(escape(c['time_h']), f'<ul class="fr-bars">{bars}</ul>', escape(c['time_p']))}
-<section class="sec"><div class="wrap"><h2>{escape(c['shots_h'])}</h2><div class="fr-shots">{photo(r, c, "open") if r.get("model") else ""}{photo(r, c, 'closed')}{photo(r, c, 'drawers')}<figure>{drawing(r, c['pic'])}<figcaption>{escape(c['caps']['size'])}</figcaption></figure>{photo(r, c, 'boxes')}</div></div></section>
+<section class="sec"><div class="wrap"><h2>{escape(c['shots_h'])}</h2><div class="fr-shots">{photo(r, c, "open") if r.get("model") else ""}{photo(r, c, 'closed')}{photo(r, c, 'drawers')}<figure>{drawing(r, c['pic'])}<figcaption>{escape(c['caps']['size'])}</figcaption></figure>{photo(r, c, 'boxes', more=onward(b, lang, r, 'boxes'))}</div></div></section>
 {b.sec(escape(c['minus_h']), f'<ol class="steps fr-list">{points(c["minus"])}</ol>')}
-{b.sec(escape(c['diy_h']), f'<ol class="steps fr-list">{points(c["diy"])}</ol>')}
+{b.sec(escape(c['diy_h']), f'<ol class="steps fr-list">{points(c["diy"])[:-5]}{onward(b, lang, r, "diy")}</li></ol>')}
 {b.sec(escape(c['cost_h']), f'<p>{rich(r, c["cost"])}</p>')}
 {b.sec(escape(c['yes_h']), f'<ul class="ticks">{plain(c["yes"])}</ul><h2>{escape(c["no_h"])}</h2><ul class="crosses">{plain(c["no"])}</ul>')}
 <section class="sec"><div class="wrap"><div class="fr-say"><h2>{escape(money(r, c['say_h']))}</h2><p>{escape(c['say'])}</p></div></div></section>
 {client(b, r, c)}
-{after(b, r, c)}
+{after(b, lang, r, c)}
 {b.sec(escape(c['paid_h']), f'<p>{escape(c["paid"])}</p><p class="from">{escape(c["src"])}</p>')}
+{share(b, lang, r, c)}
 </article>
 {order(b, t, r, c, svc)}
 </main>
