@@ -37,7 +37,8 @@ STORE = {os.path.join("services", "closets", "index.html"): {150, 340, 400, 1100
 
 # The memory wall is not in the menu until it goes on sale; its prices live in memory_wall.json.
 for _u in (memory_wall.W["preview"], memory_wall.W["live"], seasons.URL):
-    STORE[os.path.join(_u.strip("/"), "index.html")] = set(memory_wall.W["prices"].values())
+    STORE[os.path.join(_u.strip("/"), "index.html")] = (set(memory_wall.W["prices"].values())
+                                                        | {v for d in memory_wall.per_frame() for v in d.values()})
 
 
 def amounts(root):

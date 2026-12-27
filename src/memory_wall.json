@@ -16,17 +16,21 @@
   {
    "n": 5,
    "name": "5 frames",
-   "note": "over a sofa or a bed"
+   "note": "a hallway or a nook",
+   "title": "The Starter"
   },
   {
    "n": 10,
    "name": "10 frames",
-   "note": "a real family wall"
+   "note": "over a sofa",
+   "title": "The Family Wall",
+   "pick": "Our pick"
   },
   {
    "n": 15,
    "name": "15 frames",
-   "note": "the whole story"
+   "note": "a long wall",
+   "title": "The Whole Story"
   }
  ],
  "styles": [
@@ -220,5 +224,6 @@
     ]
    }
   }
- ]
+ ],
+ "in_price": "All of this is in the price: your layout, printing, frames with mats, delivery and hanging by the two of us."
 }
