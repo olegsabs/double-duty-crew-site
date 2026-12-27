@@ -2092,6 +2092,47 @@ def closets_guide(lang):
             sec(escape(g["measure_h"]), f'<div class="faq"><details><summary>{escape(g["measure_open"])}</summary><ol class="steps">{steps}</ol></details></div>', escape(g["measure_p"])))
 
 
+# Hanging what the client already owns: the same menu codes as any picture on a wall, labor only.
+HANG = {
+    "en": {"h": "We hang what you already bought",
+           "p": "Pictures, mirrors, canvases, photo sets. Photo tiles like Mixtiles came down? We put the whole set back, level.",
+           "rows": [("$[W4]", "Up to 5 pieces", "Small or medium, on one wall."), ("$[W4B]", "6 to 10 pieces", "Small or medium, on one wall."),
+                    ("+ $[W3S]", "Each piece after 10", "Up to 24 inches. From 24 to 48 inches it is $[W3M]. Larger ones start at $[W3L], priced from a photo.")],
+           "do": ["Layout agreed with you before the first piece goes up", "Laser marking, hanging and a level check", "The wall cleaned where the old tiles let go"],
+           "note": "New strips, magnets and special hooks are yours, or we bring them at cost. We do not repaint the wall. No one can promise how long a sticky strip will hold, so where the piece allows it we suggest hooks and screws.",
+           "ask": "Send a photo of the wall and of the back of one piece, how many there are and their size."},
+    "ru": {"h": "Повесим то, что вы уже купили",
+           "p": "Картины, зеркала, холсты, наборы фото. Отвалились фотоплитки вроде Mixtiles? Вернём весь набор на стену, ровно.",
+           "rows": [("$[W4]", "До 5 предметов", "Маленькие или средние, на одной стене."), ("$[W4B]", "От 6 до 10 предметов", "Маленькие или средние, на одной стене."),
+                    ("+ $[W3S]", "Каждый предмет после 10", "До 60 см. От 60 до 120 см: $[W3M]. Крупнее: от $[W3L], цена по фото.")],
+           "do": ["Раскладку согласуем с вами до первого предмета", "Разметка лазером, навеска и проверка по уровню", "Очистим стену там, где отвалились старые плитки"],
+           "note": "Новые липучки, магниты и особые крючки ваши, или привезём по себестоимости. Стену не перекрашиваем. Сколько продержится липучка, не может обещать никто, поэтому там, где можно, советуем крючки и шурупы.",
+           "ask": "Пришлите фото стены и обратной стороны одного предмета, количество и размер."},
+    "uk": {"h": "Повісимо те, що ви вже купили",
+           "p": "Картини, дзеркала, полотна, набори фото. Відпали фотоплитки на кшталт Mixtiles? Повернемо весь набір на стіну, рівно.",
+           "rows": [("$[W4]", "До 5 предметів", "Малі або середні, на одній стіні."), ("$[W4B]", "Від 6 до 10 предметів", "Малі або середні, на одній стіні."),
+                    ("+ $[W3S]", "Кожен предмет після 10", "До 60 см. Від 60 до 120 см: $[W3M]. Більші: від $[W3L], ціна за фото.")],
+           "do": ["Розкладку узгодимо з вами до першого предмета", "Розмітка лазером, навішування і перевірка за рівнем", "Очистимо стіну там, де відпали старі плитки"],
+           "note": "Нові липучки, магніти та особливі гачки ваші, або привеземо за собівартістю. Стіну не перефарбовуємо. Скільки протримається липучка, не може обіцяти ніхто, тому там, де можна, радимо гачки та шурупи.",
+           "ask": "Надішліть фото стіни та зворотного боку одного предмета, кількість і розмір."},
+    "es": {"h": "Colgamos lo que ya compró",
+           "p": "Cuadros, espejos, lienzos, juegos de fotos. ¿Se cayeron las fotos adhesivas tipo Mixtiles? Volvemos a poner todo el juego, a nivel.",
+           "rows": [("$[W4]", "Hasta 5 piezas", "Pequeñas o medianas, en una pared."), ("$[W4B]", "De 6 a 10 piezas", "Pequeñas o medianas, en una pared."),
+                    ("+ $[W3S]", "Cada pieza después de 10", "Hasta 60 cm. De 60 a 120 cm: $[W3M]. Las más grandes, desde $[W3L], con precio por foto.")],
+           "do": ["Acordamos la distribución con usted antes de la primera pieza", "Marcado con láser, colgado y revisión del nivel", "Limpiamos la pared donde se despegaron las fotos"],
+           "note": "Las tiras nuevas, los imanes y los ganchos especiales son suyos, o los llevamos al costo. No repintamos la pared. Nadie puede prometer cuánto aguanta una tira adhesiva, así que, donde la pieza lo permite, sugerimos ganchos y tornillos.",
+           "ask": "Envíe una foto de la pared y del reverso de una pieza, cuántas son y su tamaño."},
+}
+
+
+def hang_sec(lang):
+    h = HANG[lang]
+    rows = "".join(f"<li><b>{fill(a)}</b><div><h3>{escape(n)}</h3><p>{escape(fill(x))}</p></div></li>" for a, n, x in h["rows"])
+    do = "".join(f"<li>{escape(x)}</li>" for x in h["do"])
+    return sec(escape(h["h"]), f'<ul class="tiers">{rows}</ul><ul class="ticks">{do}</ul><p class="hint">{escape(h["note"])}</p>',
+               escape(h["p"] + " " + h["ask"]), sid="hang")
+
+
 def service_page(lang, s):
     t = T[lang]
     c = s[lang]
@@ -2121,7 +2162,7 @@ def service_page(lang, s):
   </div>{rate_card(lang, s)}</div>
 </div></section>
 {service_film(s, lang)}{guide}{sec(t['includes'], f'<ul class="ticks">{do}</ul>' + dont_block)}
-{reviews_sec(lang, s['slug'])}
+{hang_sec(lang) if s['slug'] == 'small-repairs' else ''}{reviews_sec(lang, s['slug'])}
 {measure}{faq_html(t, c['faq'])}
 {form(t, service=c['name'])}
 </main>

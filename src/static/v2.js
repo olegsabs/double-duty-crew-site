@@ -382,6 +382,16 @@ const locales = {
     "Карниз-трек на стелю з гіпсокартону, до 3 м",
     "Riel de cortina en techo de drywall, hasta 3 m"
   ],
+  "task.photos": [
+    "Ваши картины или фотоплитки, до 5 на одной стене",
+    "Ваші картини або фотоплитки, до 5 на одній стіні",
+    "Sus cuadros o fotos adhesivas, hasta 5 en una pared"
+  ],
+  "chip.photos": [
+    "Картины и фотоплитки",
+    "Картини та фотоплитки",
+    "Cuadros y fotos adhesivas"
+  ],
   "task.floats": [
     "Навесные полки, до 2 шт.",
     "Навісні полиці, до 2 шт.",

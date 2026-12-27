@@ -1932,6 +1932,10 @@
   ],
   "faq": [
    [
+    "My photo tiles came down. Can you put them back?",
+    "Yes. Photo tiles like Mixtiles, canvases, picture sets: we hang what you already bought. We clean the wall, mark the layout with a laser and put the whole set back, level. Up to 5 pieces on one wall are $[W4], 6 to 10 are $[W4B]. New strips are yours, or we bring them at cost."
+   ],
+   [
     "Will it hold on drywall?",
     "We pick the anchor for the wall and the weight. Heavy or very large pieces we price from a photo first."
    ],
@@ -2072,7 +2076,7 @@
       {
        "k": "gallery",
        "t": "Gallery wall",
-       "p": "Layout included.",
+       "p": "Photo tiles too. Layout included.",
        "tag": "from $[W4]",
        "img": "gallery-tile",
        "of": [
