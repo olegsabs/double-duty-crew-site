@@ -8,7 +8,7 @@
   var totalEl = lab.querySelector('.mw-total'), bar = document.querySelector('[data-mw-bar]'), file = lab.querySelector('input[type=file]');
   var tag = lab.querySelector('.mw-tag'), tryB = lab.querySelector('.mw-try b'), tryS = lab.querySelector('.mw-try small'), big = lab.querySelector('.mw-big'), fit = lab.querySelector('.mw-fit');
   var details = document.querySelector('#quote textarea[name=details]'), note = document.querySelector('[data-mw-note]');
-  var mini = document.querySelector('[data-mw-mini]'), chips = document.querySelector('[data-mw-chips]'), total2 = document.querySelector('[data-mw-total]');
+  var mini = document.querySelector('[data-mw-mini]'), chips = document.querySelector('[data-mw-chips]'), total2 = document.querySelector('[data-mw-total]'), per = document.querySelector('[data-mw-per]');
   var room = lab.querySelector('.mw-room'), peek = document.querySelector('[data-mw-peek]'), panel = lab.querySelector('.mw-panel');
   var SAMPLES = 15, ROOM_W = 132, ROOM_H = 132 * 1466 / 1600, MIDDLE = 41.5, GAP = cfg.gap;
   // Outer sizes in inches come from the page (memory_wall.py). A lower-case letter is the same frame on its side.
@@ -115,7 +115,7 @@
     if (!details) return;
     // The request carries our three lines and then the visitor's own note.
     var extra = note ? note.value.trim() : '';
-    details.value = 'Memory wall: ' + label('set') + ', ' + label('layout') + ', ' + label('style') + '\n'
+    details.value = 'Memory wall: ' + val('set') + ' frames, ' + label('layout') + ', ' + label('style') + '\n'
       + (painted ? 'Paint one wall: ' + label('wall') + (byPhoto ? ', a bigger wall, price by photo' : ', regular size') : 'Wall stays as it is')
       + '\nTotal: ' + usd + (byPhoto ? ' plus paint,' : '') + ' before sales tax' + (extra ? '\n' + extra : '');
   }
@@ -169,8 +169,9 @@
     var n = +val('set'), have = own ? mine.slice(0, n).filter(Boolean).length : 0;
     small(mini);
     total2.textContent = price;
+    if (per) per.textContent = '$' + Math.round(cfg.prices[n] / n) + ' a frame' + (val('wall') === 'none' ? '' : val('size') === 'big' ? ', paint priced by photo' : ' + $' + cfg.prices.paint + ' paint');
     chips.textContent = '';
-    [label('set'), label('layout'), label('style'), wall].concat(have ? ['Your photos: ' + have + ' of ' + n] : []).forEach(function (t) {
+    [val('set') + ' frames', label('layout'), label('style'), wall].concat(have ? ['Your photos: ' + have + ' of ' + n] : []).forEach(function (t) {
       var li = document.createElement('li'); li.textContent = t; chips.appendChild(li);
     });
   }

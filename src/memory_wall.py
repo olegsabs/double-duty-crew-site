@@ -60,9 +60,26 @@ def sketch(cols):
     return f'<svg class="mw-sk" viewBox="-2 {-(60 - h) / 2 - 2:.1f} {w + 4:.1f} 64" aria-hidden="true">{rects}</svg>'
 
 
+def per_frame():
+    """What one frame costs in each set, and what each of the five frames added by the next set costs. Whole dollars."""
+    p, ns = W["prices"], [s["n"] for s in W["sets"]]
+    each = {n: round(p[str(n)] / n) for n in ns}
+    step = {b: round((p[str(b)] - p[str(a)]) / (b - a)) for a, b in zip(ns, ns[1:])}
+    return each, step
+
+
+def _set(s, each, step, prev):
+    n = s["n"]
+    more = f'<small class="mw-next">next {n - prev} frames at {usd(step[n])} each</small>' if n in step else ""
+    pick = f'<i class="mw-pick">{escape(s["pick"])}</i>' if s.get("pick") else ""
+    return (f'{pick}<b>{escape(s["title"])}</b><small>{escape(s["name"])} · {escape(s["note"])}</small>'
+            f'<em>{usd(W["prices"][str(n)])}</em><small class="mw-per">{usd(each[n])} a frame</small>{more}')
+
+
 def designer():
     p = W["prices"]
-    sets = "".join(_pick("set", s["n"], f'<b>{escape(s["name"])}</b><em>{usd(p[str(s["n"])])}</em><small>{escape(s["note"])}</small>', s["n"] == 10) for s in W["sets"])
+    each, step = per_frame()
+    sets = "".join(_pick("set", s["n"], _set(s, each, step, W["sets"][i - 1]["n"] if i else 0), s["n"] == 10) for i, s in enumerate(W["sets"]))
     styles = "".join(_pick("style", s["id"], f'<i class="mw-sw mw-sw-{s["id"]}"></i><b>{escape(s["name"])}</b><small>{escape(s["note"])}</small>', s["id"] == "oak") for s in W["styles"])
     layouts = "".join(_pick("layout", l["id"], f'{sketch(l["cols"]["10"])}<b>{escape(l["name"])}</b><small>{escape(l["note"])}</small>', l["id"] == "mix") for l in W["layouts"])
     for l in W["layouts"]:
@@ -88,7 +105,7 @@ def designer():
     <fieldset><legend>How many?</legend><div class="mw-row">{sets}</div></fieldset>
     <fieldset><legend>Which layout?</legend><div class="mw-row">{layouts}</div></fieldset>
     <fieldset><legend>Which frame?</legend><div class="mw-row mw-four">{styles}</div></fieldset>
-    <fieldset><legend>Wall color? <span>We paint a regular wall for {usd(p["paint"])}</span></legend><div class="mw-row mw-walls">{walls}</div></fieldset>
+    <fieldset><legend>Paint the wall? <span>Optional, +{usd(p["paint"])} for a regular wall</span></legend><div class="mw-row mw-walls">{walls}</div></fieldset>
     <fieldset class="mw-big" hidden><legend>How big is the wall?</legend><div class="mw-row mw-two">{sizes}</div></fieldset>
     <div class="mw-sum"><p><output class="mw-total">{usd(p["10"])}</output><small>Prints, frames, delivery and hanging. Before sales tax.</small></p><a class="btn btn-accent" href="#quote">I want this wall</a></div>
   </div>
@@ -124,7 +141,7 @@ def page(b):
     ticket = f"""<div class="mw-ticket">
       <div class="mw-mini" data-mw-mini inert aria-hidden="true"></div>
       <div class="mw-tk">
-        <p class="mw-tprice"><output data-mw-total>{usd(W["prices"]["10"])}</output><small>Prints, frames, delivery and hanging. Before sales tax.</small></p>
+        <p class="mw-tprice"><output data-mw-total>{usd(W["prices"]["10"])}</output><small data-mw-per></small><small>{escape(W["in_price"])} Before sales tax.</small></p>
         <ul class="mw-chips" data-mw-chips></ul>
         <a class="mw-change" href="#wall">Change something</a>
         <p class="mw-sent" data-mw-sent role="status" hidden></p>

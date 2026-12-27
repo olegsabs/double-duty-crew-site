@@ -33,6 +33,9 @@
 .mw-opt b{font-size:15px;font-weight:600}
 .mw-opt em{font-style:normal;font-size:20px;font-weight:700;color:var(--text-coral);font-variant-numeric:tabular-nums}
 .mw-opt small{font-size:13px;color:var(--muted)}
+.mw-opt .mw-per{font-weight:600;color:var(--ink)}
+.mw-pick{position:absolute;top:-9px;right:8px;padding:2px 8px;border-radius:100px;background:var(--ink);color:var(--paper);font-style:normal;font-size:11px;font-weight:600;letter-spacing:.02em}
+.mw-tprice [data-mw-per]{display:block;font-weight:600;color:var(--ink)}
 .mw-four .mw-opt span{padding:9px 9px 10px}
 .mw-four .mw-opt b{font-size:14px}
 .mw-sw{display:block;width:100%;height:44px;margin-bottom:5px;border:5px solid;background:linear-gradient(#8fb0b8,#d9c9a8) content-box #fbfaf6;padding:4px}
