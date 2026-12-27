@@ -2,7 +2,7 @@
 
 What the page loads: `src/static/furniture-reviews/3d/` (`page.js` opens the model, `viewer.js` is the built viewer with three.js, MIT) and
 `src/static/furniture-reviews/<slug>-3d/` (one model, five pictures with the room's light). It stands first in the review, right under the title: a still poster shows at once,
-the model itself loads after the page is ready and in view (a phone waits for the first touch or 2.5 s), and never by itself when the visitor saves data.
+then the script, the model and its pictures load side by side, without waiting for the rest of the page. Never by itself when the visitor saves data.
 
 Order of work for a new piece:
 
@@ -16,6 +16,10 @@ Order of work for a new piece:
 
 A door is a named part: `SIDEDOOR-1`, `SIDEDOOR1` swing, `MFRAME0..2`, `MIRROR0..2`, `MBACK0..2` slide.
 
-`haptics.js`: the light ticks under the finger while a door moves. Android uses the Vibration API. Safari on iPhone has none, so there the finger
-moves an invisible system switch, which ticks by itself (method from the MIT package `vibration` by Ilyasse). It cannot be checked in a desktop browser: try a real iPhone.
-Ticks are off when the visitor asks for reduced motion.
+`haptics.js`: the light ticks under the finger while a door moves. Android uses the Vibration API. An iPhone gives a page only the tick of its
+own switch, so unseen switches lie over the mirrors, the side cabinets and the button (drag method from the MIT package `vibration` by Ilyasse).
+They must be there before the finger comes. The first quarter of a second of a pull is silent. iOS mutes haptics while an app records sound, a call included:
+check on a real iPhone, outside a call. A desktop browser cannot show it.
+
+Lab speed tests (Lighthouse) run without a graphics chip, so the model's first draw is counted as several seconds of blocking time and the phone score
+drops to about 68. The text and the poster are not affected (first paint 0.8 s, largest 1.4 s). Judge the model by real phones.
