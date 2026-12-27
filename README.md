@@ -40,6 +40,12 @@ How the content factory and the site work together: `geo/ANSWER-LAYER.md`.
 not to this site. Do not create pages under `/lens/`; the site only keeps it out of search
 (`robots.txt` in `src/build.py`).
 
+## Furniture reviews (`src/furniture_reviews.py`, `src/furniture_reviews.json`)
+
+`/furniture-reviews/<slug>/`: a review of one piece by the people who built it, in four languages. The rules stand at the top of the module:
+only what we assembled ourselves, our own photos (`src/static/furniture-reviews/`), no client name, a dated store price, a plain answer to "who paid".
+`hours` are the three bars: our guess, what it took, our estimate for the next one. `work` is our price as a menu code (`5*A4s`).
+
 ## Memory wall (`src/memory_wall.py`, `src/memory_wall.json`)
 
 A page of its own: 3, 5, 10 or 15 of the visitor's photos printed, framed and hung for one price. It is closed until the LLC exists.
