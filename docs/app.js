@@ -197,7 +197,15 @@
     var d;
     try { d = JSON.parse(localStorage.getItem(DRAFT) || 'null'); } catch (e) {}
     if (!d || !d.t || Date.now() - d.t > DRAFT_DAYS * 864e5) return;
-    ['details', 'building', 'name', 'phone'].forEach(function (n) { if (f.elements[n] && d[n]) f.elements[n].value = d[n]; });
+    ['details', 'building', 'name', 'phone'].forEach(function (n) {
+      var box = f.elements[n];
+      if (!box || !d[n]) return;
+      // A page about one piece names it in the details itself; notes from another page go under it.
+      var own = n === 'details' && box.defaultValue;
+      box.value = own && d[n].indexOf(own) < 0 ? own + '\n' + d[n] : d[n];
+      // Notes that travel with the request must be seen.
+      if (n === 'details' && box.value !== box.defaultValue) unfold(f);
+    });
     var c = f.elements.city, ci = 0;
     if (c && d.cityOther) ci = c.options.length - 1;
     else if (c && d.cityName) [].forEach.call(c.options, function (o, i) { if (i > 0 && o.value === d.cityName) ci = i; });
@@ -215,6 +223,32 @@
     });
     // The consent box is never restored: consent to texts is ticked by the person each time.
   }
+  function unfold(f) { var m = f.querySelector('[data-more]'); if (m) m.open = true; }
+  // The request form's pictures: a tap sets the service in the select behind them, a second tap takes it back.
+  function tiles(f) {
+    var box = f.querySelector('[data-pick]'), sel = f.elements.service;
+    if (!box || !sel) return;
+    var btns = [].slice.call(box.querySelectorAll('button'));
+    function paint() {
+      var o = sel.options[sel.selectedIndex], key = o && !o.disabled && o.getAttribute('data-key');
+      var seen = !key;
+      btns.forEach(function (b) { var on = b.dataset.key === key; seen = seen || on; b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+      // A service from a saved draft that has no picture stays visible in the select.
+      f.querySelector('[data-svc]').hidden = seen;
+    }
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var on = b.getAttribute('aria-pressed') === 'true';
+        [].forEach.call(sel.options, function (o, i) { if (on ? i === 0 : o.getAttribute('data-key') === b.dataset.key) sel.selectedIndex = i; });
+        sel.dispatchEvent(new Event('change', { bubbles: true }));
+      });
+    });
+    f.addEventListener('change', paint);
+    f.addEventListener('reset', function () { setTimeout(paint); });
+    window.addEventListener('pageshow', paint);
+    box.hidden = false;
+    paint();
+  }
   function draftClear() { try { localStorage.removeItem(DRAFT); } catch (e) {} }
 
   var q = document.getElementById('qform');
@@ -226,21 +260,21 @@
     // On Back the browser puts its own remembered form values in after this script ran, or shows
     // the page from its back/forward cache without running it at all. The saved draft is newer.
     window.addEventListener('pageshow', function () { draftLoad(q); });
+    tiles(q);
     if (api) q.addEventListener('focusin', function () { tsLoad(q); });
     q.addEventListener('submit', function (e) {
       e.preventDefault();
       var d = new FormData(q);
-      var where = d.get('city');
       var b = (d.get('building') || '').trim();
-      if (b) where += ', ' + b;
-      var lines = [q.dataset.hi, d.get('service') + ' — ' + where, d.get('when')];
+      var where = [d.get('city'), b].filter(Boolean).join(', ');
+      var lines = [q.dataset.hi, [d.get('service'), where].filter(Boolean).join(' — '), d.get('when')].filter(Boolean);
       var det = (d.get('details') || '').trim();
       if (det) lines.push(det);
       var name = (d.get('name') || '').trim();
       var phone = (d.get('phone') || '').trim();
       if (name || phone) lines.push('— ' + [name, phone].filter(Boolean).join(', '));
       if (d.get('optin') && q.dataset.optin) lines.push(q.dataset.optin);
-      var subject = 'Quote request: ' + d.get('service');
+      var subject = 'Quote request' + (d.get('service') ? ': ' + d.get('service') : '');
       var text = lines.join('\n');
       if (!api) return deliver(q, subject, text);
 
@@ -271,8 +305,8 @@
           signal: ac ? ac.signal : undefined,
           headers: { 'content-type': 'application/json' },
           body: JSON.stringify({
-            token: token, phone: phone, name: name, service: d.get('service'), city: d.get('city'), building: b,
-            when: d.get('when'), details: det, optin: !!d.get('optin'), website: d.get('website') || '',
+            token: token, phone: phone, name: name, service: d.get('service') || '', city: d.get('city') || '', building: b,
+            when: d.get('when') || '', details: det, optin: !!d.get('optin'), website: d.get('website') || '',
             lang: q.dataset.lang, page: location.pathname, attr: attr, photos: pics ? pics.ref() : undefined
           })
         }).then(function (r) { return r.ok ? r.json() : { ok: false }; }).then(function (out) {
@@ -326,9 +360,18 @@
       if (!qf) return;
       qf.elements.details.value = calc.dataset.msg + '\n' + r.parts.join('\n') + '\n' + calc.dataset.totalLabel + ': ' + (calc.dataset.from || '') + '$' + r.total.toLocaleString('en-US');
       [].forEach.call(qf.elements.service.options, function (o) { if (o.textContent === calc.dataset.service) o.selected = true; });
+      unfold(qf);
       draftSave(qf);
       track('calc');
-      document.getElementById('quote').scrollIntoView({ behavior: 'smooth' });
+      var quote = document.getElementById('quote');
+      quote.scrollIntoView({ behavior: 'smooth' });
+      // The film above can change its height while the page is moving; then the form is found again.
+      // Not after the visitor has touched the page.
+      var mine = true;
+      ['touchstart', 'wheel', 'keydown'].forEach(function (n) { window.addEventListener(n, function () { mine = false; }, { once: true, passive: true }); });
+      [1000, 1900].forEach(function (ms) {
+        setTimeout(function () { if (mine && Math.abs(quote.getBoundingClientRect().top - 24) > 40) quote.scrollIntoView({ behavior: 'smooth' }); }, ms);
+      });
       setTimeout(function () { (qf.elements.phone || qf.elements.name).focus({ preventScroll: true }); }, 500);
     });
   }

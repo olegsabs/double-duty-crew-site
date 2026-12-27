@@ -825,44 +825,73 @@ def sec(title, body, sub="", cls="", sid=""):
             f'<header><h2>{title}</h2>{sub}</header><div>{body}</div></div></section>')
 
 
-def form(t, city=None, service=None):
-    # Nothing is chosen for the visitor: a select starts on a "Choose…" line unless the page itself
-    # is about one service or one city. data-i lets a saved draft survive a language switch.
-    def opts(names, picked=None):
-        names = list(names)
-        head = f'<option value="" disabled hidden{"" if picked in names else " selected"}>{escape(t["f_pick"])}</option>'
-        return head + "".join(opt(n, picked) for n in names)
-    def opt(n, picked):
+# The request form asks for one tap and a phone number; the crew asks the rest in the conversation (principles/PRODUCT.md, 4).
+# Tiles name what people come for. Every service stays in the select behind them, which is also the way without scripts.
+PICK = ("furniture-assembly", "tv-mounting", "small-repairs", "heavy-lifting", "setup-day", "other")
+ASK = {
+    "en": {"pick": "What do you need?", "names": ("Furniture", "TV on the wall", "Pictures, curtains, small fixes", "Something heavy", "A whole list", "Something else"),
+           "p": "Tap a picture and leave your number. We reply within the hour, 8 am to 8 pm, and ask the rest then.",
+           "p1": "Leave your number. We reply within the hour, 8 am to 8 pm, and ask the rest then.",
+           "more": "Add details, if you like", "or": "Or reach us right now", "name": "Your name",
+           "ok": "We reply within the hour between 8 am and 8 pm, and first thing in the morning after that. A photo gets you a price faster: text it to "},
+    "ru": {"pick": "Что сделать?", "names": ("Мебель", "Телевизор на стену", "Картины, шторы, мелочи", "Поднять тяжёлое", "Целый список дел", "Другое"),
+           "p": "Нажмите на картинку и оставьте номер. Ответим в течение часа, с 8:00 до 20:00, остальное спросим сами.",
+           "p1": "Оставьте номер. Ответим в течение часа, с 8:00 до 20:00, остальное спросим сами.",
+           "more": "Добавить детали, если хочется", "or": "Или прямо сейчас", "name": "Имя",
+           "ok": "С 8:00 до 20:00 ответим в течение часа, позже — утром. С фото назовём цену быстрее: отправьте его на "},
+    "uk": {"pick": "Що зробити?", "names": ("Меблі", "Телевізор на стіну", "Картини, штори, дрібниці", "Підняти важке", "Цілий список справ", "Інше"),
+           "p": "Натисніть на картинку і залиште номер. Відповімо протягом години, з 8:00 до 20:00, решту запитаємо самі.",
+           "p1": "Залиште номер. Відповімо протягом години, з 8:00 до 20:00, решту запитаємо самі.",
+           "more": "Додати деталі, якщо хочеться", "or": "Або просто зараз", "name": "Ім'я",
+           "ok": "З 8:00 до 20:00 відповімо протягом години, пізніше — вранці. З фото назвемо ціну швидше: надішліть його на "},
+    "es": {"pick": "¿Qué necesita?", "names": ("Muebles", "TV en la pared", "Cuadros, cortinas, arreglos", "Algo pesado", "Una lista entera", "Otra cosa"),
+           "p": "Toque una imagen y deje su número. Respondemos en menos de una hora, de 8 am a 8 pm, y lo demás lo preguntamos nosotros.",
+           "p1": "Deje su número. Respondemos en menos de una hora, de 8 am a 8 pm, y lo demás lo preguntamos nosotros.",
+           "more": "Agregar detalles, si quiere", "or": "O contáctenos ahora mismo", "name": "Su nombre",
+           "ok": "Respondemos en menos de una hora entre 8 am y 8 pm, y a primera hora de la mañana fuera de ese horario. Con una foto le damos el precio más rápido: envíela al "},
+}
+
+
+def form(t, city=None, service=None, sub=None):
+    # Nothing is chosen for the visitor unless the page itself is about one service or one city.
+    # data-i lets a saved draft survive a language switch.
+    a = ASK[t["lang"]]
+    def opt(n, picked=None):
         return f"<option{' selected' if n == picked else ''}>{escape(n)}</option>"
+    pick = f'<option value="" disabled hidden{{}}>{escape(t["f_pick"])}</option>'
     # data-key names the service the same way here and in the home page's form, so a saved draft finds it in either list.
-    svc_opts = opts([], None) if service is None else f'<option value="" disabled hidden>{escape(t["f_pick"])}</option>'
+    svc_opts = pick.format("" if service else " selected")
     svc_opts += "".join(f'<option data-key="{k}"{" selected" if n == service else ""}>{escape(n)}</option>'
                         for k, n in [(s["slug"], s[t["lang"]]["name"]) for s in SERVICES] + [("other", t["f_other"])])
     # Cities come grouped by county; option order is the same in every language, so a draft keeps its place.
-    city_opts = (f'<option value="" disabled hidden{"" if city in ALL_CITIES else " selected"}>{escape(t["f_pick"])}</option>'
+    city_opts = (pick.format("" if city in ALL_CITIES else " selected")
                  + "".join(f'<optgroup label="{escape(county)}">' + "".join(opt(n, city) for n in cs) + "</optgroup>" for county, cs in COUNTIES)
                  + opt(t['f_other'], city))
-    when_opts = opts(t["f_when_opts"])
-    api = bool(SITE["turnstile_sitekey"])
-    form_p, f_send, f_hint = (t["api_p"], t["api_send"], t["api_hint"]) if api else (t["form_p"], t["f_send"], t["f_hint"])
-    # The visit minimum sits next to the button; the photo note only where the form cannot carry one.
+    when_opts = pick.format(" selected") + "".join(opt(n) for n in t["f_when_opts"])
     f_min = escape(t["f_min"].replace("[VM]", str(VM)))
-    f_photo = f'<small class="fnote">{escape(t["f_photo"].replace("[PH]", SITE["phone_display"]))}</small>' if api else ""
-    body = f"""<form id="qform" data-clarity-mask="True" {form_data(t)}>
-      <label>{t['f_service']}<select name="service" required>{svc_opts}</select></label>
-      <label class="half">{t['f_city']}<select name="city" required>{city_opts}</select></label>
-      <label class="half">{t['f_when']}<select name="when" required>{when_opts}</select></label>
-      <label>{t['f_details']}<textarea name="details" rows="3" maxlength="600"></textarea>{f_photo}</label>
-      <label>{escape(t['f_building'])}<input name="building" maxlength="80"></label>
-      <label class="half">{t['f_name']}<input name="name" maxlength="60" autocomplete="given-name"></label>
-      <label class="half">{escape(t['f_phone'])}<input name="phone" type="tel" inputmode="tel" maxlength="20" autocomplete="tel"{' required' if api else ''}></label>
+    f_photo = escape(t["f_photo"].replace("[PH]", SITE["phone_display"]))
+    tiles = "" if service else (
+        f'<fieldset class="pick" data-pick hidden><legend>{escape(a["pick"])}</legend><div>'
+        + "".join(f'<button type="button" data-key="{k}" aria-pressed="false" data-ev="pick"><img src="/pick/{k}-1.webp" width="400" height="340" alt="" loading="lazy" decoding="async"><span>{escape(n)}</span></button>'
+                  for k, n in zip(PICK, a["names"])) + "</div></fieldset>")
+    body = f"""<form id="qform" class="ask1" data-clarity-mask="True" {form_data({**t, "ok_p": a["ok"]})}>
+      {tiles}
+      <label{' hidden' if service else ''} data-svc>{t['f_service']}<select name="service">{svc_opts}</select></label>
+      <label class="tel">{escape(t['f_phone'])}<input name="phone" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" required></label>
+      <details class="more" data-more><summary data-ev="form_more">{escape(a['more'])}</summary><div>
+      <label>{t['f_details']}<textarea name="details" rows="3" maxlength="600"></textarea><small class="fnote">{f_photo}</small></label>
+      <label class="half">{t['f_city']}<select name="city">{city_opts}</select></label>
+      <label class="half">{t['f_when']}<select name="when">{when_opts}</select></label>
+      <label>{a['name']}<input name="name" maxlength="60" autocomplete="given-name"></label></div></details>
+      <input type="hidden" name="building">
       <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
       <label class="optin"><input type="checkbox" name="optin" value="yes"><span>{escape(t['optin'])} <a href="/privacy/">{escape(t['pp'])}</a> · <a href="/terms/">{escape(t['terms'])}</a></span></label>
       <div class="ts" data-ts></div>
-      <button class="btn btn-accent btn-wide" type="submit">{f_send}</button>
-      <p class="hint"><b>{f_min}</b> {f_hint}</p>
+      <button class="btn btn-accent btn-wide" type="submit">{t['api_send']}</button>
+      <p class="hint"><b>{f_min}</b> {t['api_hint']}</p>
+      <div class="talk"><p>{escape(a['or'])}</p><a class="btn btn-light" href="{sms_href()}" data-ev="sms">{escape(t['text_btn'])}</a><a class="btn btn-light" href="tel:{SITE['phone_e164']}" data-ev="call">{escape(t['call_btn'])}</a></div>
     </form>"""
-    return sec(t["form_h"], body, form_p, "quote", "quote")
+    return sec(t["form_h"], body, sub or a["p1" if service else "p"], "quote", "quote")
 
 
 def faq_html(t, pairs):
@@ -2842,6 +2871,7 @@ def main(out):
     shutil.copytree(os.path.join(here, "static", "lp"), os.path.join(out, "lp"), dirs_exist_ok=True)  # stock photos of the ad pages, sources in src/lp_photos.json
     shutil.copytree(os.path.join(here, "static", "furniture-reviews"), os.path.join(out, "furniture-reviews"), dirs_exist_ok=True)  # our own photos of the pieces we reviewed
     shutil.copytree(os.path.join(here, "static", "seasons"), os.path.join(out, "seasons"), dirs_exist_ok=True)  # scenes and stories, stock photos, sources in src/seasons.json
+    shutil.copytree(os.path.join(here, "static", "pick"), os.path.join(out, "pick"), dirs_exist_ok=True)  # pictures of the request form, our own 3D
     shutil.copytree(os.path.join(here, "static", "rooms"), os.path.join(out, "rooms"), dirs_exist_ok=True)  # the rooms of the home plan: empty room + one layer per thing
     shutil.copytree(os.path.join(here, "static", "mw"), os.path.join(out, "mw"), dirs_exist_ok=True)  # the memory wall's room and sample photos
     os.makedirs(os.path.join(out, "coast"))
