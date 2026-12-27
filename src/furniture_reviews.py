@@ -41,6 +41,17 @@ def rich(r, text):
     return escape(money(r, text))
 
 
+def client(b, r, c):
+    """The client's own review of this very job, word for word from the site's list and in its language, a translation under it.
+    Signed by the job, not by name: next to photos of a home a name says too much."""
+    if not r.get("client_review"):
+        return ""
+    quote = next(q for q, name, _ in b.REVIEWS if name == r["client_review"])
+    who, where = c["client_by"]
+    tr = f'<p class="fr-tr"><b>{escape(c["client_tr"][0])}</b> {escape(c["client_tr"][1])}</p>' if "client_tr" in c else ""
+    return b.sec(escape(c["client_h"]), f'<figure class="rv"><blockquote lang="en">{escape(quote)}</blockquote>{tr}<figcaption><b>{escape(who)}</b> · {escape(where)}</figcaption></figure>')
+
+
 def after(b, r, c):
     """What next: one step for the reader who is choosing, who has bought, who is stuck."""
     cards = "".join(f'<li><h3>{escape(h)}</h3><p>{rich(r, p)}</p>' + (f'<a class="btn btn-accent" href="#quote">{escape(go)}</a>' if how == "form"
@@ -156,6 +167,7 @@ def page(b, lang, r):
 {b.sec(escape(c['cost_h']), f'<p>{rich(r, c["cost"])}</p>')}
 {b.sec(escape(c['yes_h']), f'<ul class="ticks">{plain(c["yes"])}</ul><h2>{escape(c["no_h"])}</h2><ul class="crosses">{plain(c["no"])}</ul>')}
 <section class="sec"><div class="wrap"><div class="fr-say"><h2>{escape(money(r, c['say_h']))}</h2><p>{escape(c['say'])}</p></div></div></section>
+{client(b, r, c)}
 {after(b, r, c)}
 {b.sec(escape(c['paid_h']), f'<p>{escape(c["paid"])}</p><p class="from">{escape(c["src"])}</p>')}
 </article>
