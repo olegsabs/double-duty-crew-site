@@ -38,12 +38,16 @@ def current(slug, cards=None):
 
 
 def shown():
-    return [v for v in map(current, VIDEOS) if v]
+    """(page, card) of every video on the site."""
+    return [(slug, current(slug)) for slug in VIDEOS if current(slug)]
+
+
+def poster(slug, v):
+    return f"{v['code']}-{slug}.webp"
 
 
 def check(slugs):
     """Stops the build on an entry that is not ready to be shown."""
-    codes = [v.get("code") for versions in VIDEOS.values() for v in versions]
     for slug, versions in VIDEOS.items():
         def need(ok, what):
             if not ok:
@@ -52,11 +56,14 @@ def check(slugs):
         need(versions, "the list of versions is empty")
         for v in versions:
             need(re.fullmatch(r"[A-Za-z0-9]{6}", v.get("code", "")), "code must be the factory's 6 letters and digits")
-            need(codes.count(v["code"]) == 1, f"code {v['code']} is used twice")
+            need(sum(x.get("code") == v["code"] for x in versions) == 1, f"code {v['code']} is used twice on this page")
+            for other in (x for cards in VIDEOS.values() for x in cards if x.get("code") == v["code"]):   # one long video may answer the questions of several pages
+                need(("withdrawn" in other) == ("withdrawn" in v), f"code {v['code']} is withdrawn on one page only: withdraw all its cards")
+                need(all(other.get(k) == v.get(k) for k in ("youtube", "date", "seconds", "size", "lang", "consent", "withdrawn")), f"code {v['code']} stands on another page with other data of the video")
             if "withdrawn" in v:   # consent taken back: nothing of the video stays, only the fact that it was there
                 need(set(v) == {"code", "date", "withdrawn"}, f"withdrawn card {v['code']} keeps only code, date and withdrawn")
                 need(re.fullmatch(r"\d{4}-\d\d-\d\d", v["withdrawn"]), "withdrawn must be the day, YYYY-MM-DD")
-                need(not os.path.exists(os.path.join(POSTERS, v["code"] + ".webp")), f"delete the poster static/av/{v['code']}.webp")
+                need(not glob.glob(os.path.join(POSTERS, v["code"] + "*")), f"delete the posters static/av/{v['code']}-*.webp")
                 continue
             need(re.fullmatch(r"[\w-]{11}", v.get("youtube", "")), "youtube must be the 11-character video id")
             need(re.fullmatch(r"\d{4}-\d\d-\d\d", v.get("date", "")), "date must be the publishing day, YYYY-MM-DD")
@@ -71,7 +78,7 @@ def check(slugs):
                 need(v.get("title", {}).get(lang), f"no title in {lang}")
                 need(v.get("transcript", {}).get(lang), f"no transcript in {lang}")
         need([v["date"] for v in versions] == sorted({v["date"] for v in versions}), "versions go from the oldest to the newest, one a day")
-        need(not current(slug) or os.path.exists(os.path.join(POSTERS, versions[-1]["code"] + ".webp")), f"no poster static/av/{versions[-1]['code']}.webp")
+        need(not current(slug) or os.path.exists(os.path.join(POSTERS, poster(slug, versions[-1]))), f"no poster static/av/{poster(slug, versions[-1])}")
 
 
 def block(lang, slug):
@@ -86,7 +93,7 @@ def block(lang, slug):
     text = "".join(f"<p>{escape(p)}</p>" for p in v["transcript"][lang])
     return escape(title), (
         f'<div class="av{" av-tall" if h > w else ""}" style="aspect-ratio:{w}/{h}">'
-        f'<img src="/av/{v["code"]}.webp" width="{w}" height="{h}" alt="" loading="lazy" decoding="async">'
+        f'<img src="/av/{poster(slug, v)}" width="{w}" height="{h}" alt="" loading="lazy" decoding="async">'
         f'<a class="av-play" href="https://www.youtube.com/watch?v={v["youtube"]}{f"&amp;t={start}s" if start else ""}" data-av="{v["youtube"]}" data-start="{start}"{f" data-end={chr(34)}{end}{chr(34)}" if end else ""} data-title="{escape(title)}" '
         f'aria-label="{escape(u["play"] + ": " + title)}"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></a></div>'
         f'<p class="av-note">{escape(note)}</p>'
@@ -96,7 +103,7 @@ def block(lang, slug):
 def video_ld(lang, slug, domain, page_url):
     v = current(slug)
     return {"@context": "https://schema.org", "@type": "VideoObject", "@id": page_url + "#video", "name": v["title"][lang],
-            "description": v["transcript"][lang][0], "thumbnailUrl": [f"{domain}/av/{v["code"]}.webp"], "uploadDate": v["date"],
+            "description": v["transcript"][lang][0], "thumbnailUrl": [f"{domain}/av/{poster(slug, v)}"], "uploadDate": v["date"],
             "duration": f"PT{v['seconds']}S", "embedUrl": f"https://www.youtube-nocookie.com/embed/{v['youtube']}",
             "inLanguage": v["lang"], "transcript": " ".join(v["transcript"][lang]), "publisher": {"@id": domain + "/#business"}}
 

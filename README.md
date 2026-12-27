@@ -20,11 +20,12 @@ Rules: no "moving"/"movers" wording (trademark), never claim "licensed"/"contrac
 ## Answer videos (`src/answer_videos.json`)
 
 A short video can sit on a page of `/answers/`, between the direct answer and the steps. A page without an entry is built as before.
-To add one, put the poster (the video's own frame, WebP) at `src/static/av/<code>.webp` and a card at the end of the list under the page's slug.
+To add one, put the poster (the video's own frame, WebP) at `src/static/av/<code>-<page slug>.webp` and a card at the end of the list under the page's slug.
 The page shows the last card; earlier versions stay, so their results are not lost.
 
 
 - `code`: the factory's 6-character code of the video, the same as in `utm_content`; `youtube`: the 11-character id; `date`: publishing day; `seconds`: length of the whole video; `size`: `[width, height]`; `lang`: the spoken language (`en`, `uk`, `ru`);
+- one long video may answer several pages: the same `code` on each page with the same `youtube`, `date`, `seconds`, `size`, `lang` and `consent`, and its own `start`, `end`, poster, title and transcript;
 - `consent`: `client` (the client agreed to show the home) or `own` (no client's home in the frame); `start` and `end` (optional): the seconds of the answer inside a longer video;
 - `title` and `transcript` (a list of paragraphs) in all four languages, prices as menu codes; `machine`: the languages whose text no person has
   checked, the page marks them as machine translation (never the spoken language). The title is the video's own
