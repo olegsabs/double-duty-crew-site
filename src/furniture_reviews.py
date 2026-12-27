@@ -77,6 +77,11 @@ def client(b, r, c):
     return b.sec(escape(c["client_h"]), f'<figure class="rv"><blockquote lang="en">{escape(quote)}</blockquote>{tr}<figcaption><b>{escape(who)}</b> · {escape(where)}</figcaption></figure>')
 
 
+def onward(b, lang, r, at):
+    """A link in the place where the reader starts to wonder. "links" in the JSON: where to, of what kind, at which place, the words in four languages."""
+    return "".join(f' <a class="fr-on" href="{b.PREFIX[lang]}{x["to"]}" data-ev="link_{x["kind"]}">{escape(x[lang])}</a>' for x in r.get("links", ()) if x["at"] == at)
+
+
 def line(name):
     return f'<svg class="ic" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">{LINE[name]}</svg>'
 
@@ -114,10 +119,10 @@ def share(b, lang, r, c):
             f'<p class="fr-copied" role="status"></p></div></div></section>\n<script>{SHARE_JS}</script>')
 
 
-def after(b, r, c):
+def after(b, lang, r, c):
     """What next: one step for the reader who is choosing, who has bought, who is stuck."""
-    cards = "".join(f'<li><h3>{escape(h)}</h3><p>{rich(r, p)}</p>' + (f'<a class="btn btn-accent" href="#quote">{escape(go)}</a>' if how == "form"
-                    else f'<a class="btn btn-light" href="{b.sms_href()}" data-ev="sms">{escape(go)}</a>') + "</li>" for h, p, go, how in c["next"])
+    cards = "".join(f'<li><h3>{escape(h)}</h3><p>{rich(r, p)}{onward(b, lang, r, "choosing") if not i else ""}</p>' + (f'<a class="btn btn-accent" href="#quote">{escape(go)}</a>' if how == "form"
+                    else f'<a class="btn btn-light" href="{b.sms_href()}" data-ev="sms">{escape(go)}</a>') + "</li>" for i, (h, p, go, how) in enumerate(c["next"]))
     return (f'<section class="sec" id="next"><div class="wrap"><h2>{escape(c["next_h"])}</h2><ul class="fr-next-steps">{cards}</ul>'
             f'<p class="fr-cap">{escape(c["next_p"])}</p></div></section>')
 
@@ -131,12 +136,12 @@ def order(b, t, r, c, svc):
     return html.replace(box, box + escape(r["product"]))
 
 
-def photo(r, c, name, eager=False):
+def photo(r, c, name, eager=False, more=""):
     w, h = r["photos"][name]
     f = f'/furniture-reviews/{r["slug"]}-{name}'
     cap = escape(c["caps"][name])
     return (f'<figure><img src="{f}-720.webp" srcset="{f}-720.webp 720w, {f}-{w}.webp {w}w" sizes="(min-width:900px) 46vw, 92vw" width="{w}" height="{h}" '
-            + ('fetchpriority="high"' if eager else 'loading="lazy"') + f' decoding="async" alt="{escape(r["product"])}. {cap}"><figcaption>{cap}</figcaption></figure>')
+            + ('fetchpriority="high"' if eager else 'loading="lazy"') + f' decoding="async" alt="{escape(r["product"])}. {cap}"><figcaption>{cap}{more}</figcaption></figure>')
 
 
 def version(slug):
@@ -227,14 +232,14 @@ def page(b, lang, r):
   <ul class="fr-facts">{facts}</ul>
 </div></section>
 {b.sec(escape(c['time_h']), f'<ul class="fr-bars">{bars}</ul>', escape(c['time_p']))}
-<section class="sec"><div class="wrap"><h2>{escape(c['shots_h'])}</h2><div class="fr-shots">{photo(r, c, "open") if r.get("model") else ""}{photo(r, c, 'closed')}{photo(r, c, 'drawers')}<figure>{drawing(r, c['pic'])}<figcaption>{escape(c['caps']['size'])}</figcaption></figure>{photo(r, c, 'boxes')}</div></div></section>
+<section class="sec"><div class="wrap"><h2>{escape(c['shots_h'])}</h2><div class="fr-shots">{photo(r, c, "open") if r.get("model") else ""}{photo(r, c, 'closed')}{photo(r, c, 'drawers')}<figure>{drawing(r, c['pic'])}<figcaption>{escape(c['caps']['size'])}</figcaption></figure>{photo(r, c, 'boxes', more=onward(b, lang, r, 'boxes'))}</div></div></section>
 {b.sec(escape(c['minus_h']), f'<ol class="steps fr-list">{points(c["minus"])}</ol>')}
-{b.sec(escape(c['diy_h']), f'<ol class="steps fr-list">{points(c["diy"])}</ol>')}
+{b.sec(escape(c['diy_h']), f'<ol class="steps fr-list">{points(c["diy"])[:-5]}{onward(b, lang, r, "diy")}</li></ol>')}
 {b.sec(escape(c['cost_h']), f'<p>{rich(r, c["cost"])}</p>')}
 {b.sec(escape(c['yes_h']), f'<ul class="ticks">{plain(c["yes"])}</ul><h2>{escape(c["no_h"])}</h2><ul class="crosses">{plain(c["no"])}</ul>')}
 <section class="sec"><div class="wrap"><div class="fr-say"><h2>{escape(money(r, c['say_h']))}</h2><p>{escape(c['say'])}</p></div></div></section>
 {client(b, r, c)}
-{after(b, r, c)}
+{after(b, lang, r, c)}
 {b.sec(escape(c['paid_h']), f'<p>{escape(c["paid"])}</p><p class="from">{escape(c["src"])}</p>')}
 {share(b, lang, r, c)}
 </article>
