@@ -26,10 +26,10 @@ SITE = {
     "email": "doubledutycrew@gmail.com",
     "base_city": "Hallandale Beach",
     "region": "FL",
-    "hours_en": "Every day, 8 am – 8 pm. Same-day visits when the schedule allows.",
-    "hours_uk": "Щодня, 8:00–20:00. Того ж дня, якщо є вікно.",
-    "hours_es": "Todos los días, 8 am – 8 pm. Visitas el mismo día cuando la agenda lo permite.",
-    "hours_ru": "Каждый день, 8:00–20:00. В тот же день, если есть окно.",
+    "hours_en": "Every day, 8 am – 8 pm; Sunday visits from 1:30 pm. Same-day visits when the schedule allows.",
+    "hours_uk": "Щодня, 8:00–20:00; у неділю приїжджаємо з 13:30. Того ж дня, якщо є вікно.",
+    "hours_es": "Todos los días, 8 am – 8 pm; los domingos, visitas desde la 1:30 pm. Visitas el mismo día cuando la agenda lo permite.",
+    "hours_ru": "Каждый день, 8:00–20:00; в воскресенье приезжаем с 13:30. В тот же день, если есть окно.",
     "opening": "Mo-Su 08:00-20:00",
     # Fill in when known. Empty values are skipped everywhere.
     "google_review_url": "",  # from GBP after verification: "Ask for reviews" link
