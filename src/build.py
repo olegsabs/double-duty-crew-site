@@ -905,9 +905,9 @@ def form(t, city=None, service=None, sub=None):
     return sec(t["form_h"], body, sub or a["p1" if service else "p"], "quote", "quote")
 
 
-def faq_html(t, pairs):
+def faq_html(t, pairs, after=""):
     items = "".join(f"<details><summary>{escape(q)}</summary><p>{escape(a)}</p></details>" for q, a in pairs)
-    return sec(t["faq_h"], f'<div class="faq">{items}</div>')
+    return sec(t["faq_h"], f'<div class="faq">{items}</div>{after}')
 
 
 WORK = ("end-tables", "art", "bedroom-curtains", "french-door-curtains")
@@ -1692,6 +1692,7 @@ def landing(t, s, c, L):
     calc = price_builder(t, s, c, L) + f"""
   <div class="proof">{reviews_html(t['lang'], s['slug'], slice(1))}</div>"""
     included = f'<ul class="ticks">{do}</ul>' + (f'<h2>{t["excludes"]}</h2><ul class="crosses">{dont}</ul>' if dont else "")
+    me = f"/services/{s['slug']}/"
     return f"""<main id="main">
 <section class="hero land"><div class="wrap">
   <a class="back" href="{t['home']}#services">{t['back']}</a>
@@ -1709,11 +1710,11 @@ def landing(t, s, c, L):
 </div></section>
 {"" if after else film}{sec(escape(L['calc_h']), calc, escape(L['calc_p']), sid="calc")}
 {film if after else ""}{sec(escape(L['photos_h']), f'<div class="work-grid">{figs}</div>', cls="work") if figs else ""}
-{sec(escape(L['steps_h']), f'<ol class="how">{steps}</ol>')}
+{sec(escape(L['steps_h']), f'<ol class="how">{steps}</ol>' + LK.on(_ME, t['lang'], me, 'steps'))}
 <section class="sec alt guarantee"><div class="wrap g-in">{MARK}<div><h2>{escape(L['g_h'])}</h2><p>{escape(L['g_p'])}</p></div></div></section>
-{sec(t['includes'], included)}
+{sec(t['includes'], included + LK.on(_ME, t['lang'], me, 'do'))}
 {reviews_sec(t['lang'], s['slug'], slice(1, None))}
-{faq_html(t, c['faq'])}
+{faq_html(t, c['faq'], LK.on(_ME, t['lang'], me, 'faq'))}
 {tv_guides(t['lang']) if s['slug'] == 'tv-mounting' else ''}{sec(escape(FR.HUB[t['lang']]), FR.links(sys.modules[__name__], t['lang'])) if s['slug'] == 'furniture-assembly' else ''}
 {form(t, service=c['name'])}
 </main>
@@ -2224,9 +2225,9 @@ def service_page(lang, s):
   <div class="cta"><a class="btn btn-accent" href="#quote">{t['quote_btn']}{icon("right")}</a><a class="btn btn-light" href="{sms_href()}" data-ev="sms">{t['text_btn']}</a></div>
   </div>{rate_card(lang, s)}</div>
 </div></section>
-{service_film(s, lang)}{guide}{sec(t['includes'], f'<ul class="ticks">{do}</ul>' + dont_block)}
+{service_film(s, lang)}{guide}{sec(t['includes'], f'<ul class="ticks">{do}</ul>' + dont_block + LK.on(_ME, lang, f'/services/{s["slug"]}/', 'do'))}
 {hang_sec(lang) if s['slug'] == 'small-repairs' else ''}{reviews_sec(lang, s['slug'])}
-{measure}{faq_html(t, c['faq'])}
+{measure}{faq_html(t, c['faq'], LK.on(_ME, lang, f'/services/{s["slug"]}/', 'faq'))}
 {form(t, service=c['name'])}
 </main>
 """
@@ -2393,6 +2394,7 @@ import geo as G  # noqa: E402
 import answer_videos as AV  # noqa: E402
 import answer_carousels as AC  # noqa: E402
 import furniture_reviews as FR  # noqa: E402
+import links as LK  # noqa: E402
 
 SVC_BY_SLUG = {s["slug"]: s for s in SERVICES}
 AV_V = _h.sha1(b"".join(open(os.path.join(_STATIC, f), "rb").read() for f in ("av.css", "av.js"))).hexdigest()[:8]
@@ -2417,6 +2419,11 @@ def link_list(items, cols=False):
     return f'<ul class="links{" cols" if cols else ""}">' + "".join(f'<li><a href="{u}">{escape(n)}</a></li>' for n, u in items) + "</ul>"
 
 
+# Answers that are not about one kind of job: their form asks what is needed.
+ANY_JOB = ("condo-building-rules-handyman", "handyman-vs-licensed-pro-florida", "russian-ukrainian-speaking-handyman-miami", "handyman-pricing-visit-minimum-travel")
+_ME = sys.modules[__name__]
+
+
 def answer_page(lang, a):
     t, at, c = T[lang], G.ANSWER_T[lang], a[lang]
     path, paths = answer_url(lang, a["slug"]), {l: answer_url(l, a["slug"]) for l in LANGS}
@@ -2425,10 +2432,13 @@ def answer_page(lang, a):
     media_sec = sec(*video) + "\n" if video else ""
     carousel = AC.block(lang, a["slug"])
     media_sec += sec(*carousel) + "\n" if carousel else ""
-    steps = "".join(f"<li>{escape(x)}</li>" for x in c["steps"])
-    note = f'<p class="from">{escape(c["note"])}</p>' if c["note"] else ""
-    rel = link_list([(SVC_BY_SLUG[s][lang]["name"], svc_url(lang, s)) for s in a["services"]])
-    more = link_list([(o[lang]["q"], answer_url(lang, o["slug"])) for o in G.ANSWERS if o is not a][:4])
+    me = f"/answers/{a['slug']}/"
+    def on(at, tag="p"):
+        return LK.on(_ME, lang, me, at, tag)
+    steps = "".join(f"<li>{escape(x)}{on(f's{i + 1}', '')}</li>" for i, x in enumerate(c["steps"]))
+    note = (f'<p class="from">{escape(c["note"])}</p>' if c["note"] else "") + on("note")
+    # The form already knows the job when the answer is about one; the general answers keep the pictures.
+    known = None if a["slug"] in ANY_JOB else SVC_BY_SLUG[a["services"][0]][lang]["name"]
     qa_ld = {"@context": "https://schema.org", "@type": "FAQPage", "@id": url + "#faq", "inLanguage": lang,
              "dateModified": a["updated"], "url": url,
              "publisher": {"@id": SITE["domain"] + "/#business"}, "about": {"@id": SITE["domain"] + "/#business"},
@@ -2445,15 +2455,13 @@ def answer_page(lang, a):
 <section class="hero hero-text"><div class="wrap">
   <a class="back" href="{answer_url(lang)}">{escape(at['hub_h'])}</a>
   <h1>{escape(c['q'])}</h1>
-  <p class="lead">{escape(c['a'])}</p>
+  <p class="lead">{escape(c['a'])}</p>{on('a')}
   <p class="from">{escape(at['updated'])}: <time datetime="{a['updated']}">{a['updated']}</time> · {SITE['name']} · <a href="tel:{SITE['phone_e164']}">{SITE['phone_display']}</a></p>
   <div class="cta"><a class="btn btn-accent" href="#quote">{t['quote_btn']}{icon("right")}</a><a class="btn btn-light" href="{sms_href()}" data-ev="sms">{t['text_btn']}</a></div>
 </div></section>
-{media_sec}{sec(escape(at['steps']), f'<ol class="steps">{steps}</ol>{note}')}
-{sec(escape(at['related']), rel)}
+{media_sec}{sec(escape(at['steps']), f'<ol class="steps">{steps}</ol>{note}{on("end")}')}
 </article>
-{form(t)}
-{sec(escape(at['more']), more)}
+{form(t, service=known)}
 </main>
 """
     return html + footer(t)
@@ -2572,11 +2580,11 @@ def tv_article(lang, a):
     t, h, at, c = T[lang], G.TV_HUB[lang], G.ANSWER_T[lang], a[lang]
     path, paths = tv_url(lang, a["slug"]), {l: tv_url(l, a["slug"]) for l in LANGS}
     url = SITE["domain"] + path
-    steps = "".join(f"<li>{escape(x)}</li>" for x in c["steps"])
-    note = f'<p class="from">{escape(c["note"])}</p>' if c["note"] else ""
-    body = "".join(sec(escape(h2), f"<p>{escape(p)}</p>") for h2, p in c["sections"])
-    more = link_list([(o[lang]["q"], tv_url(lang, o["slug"])) for o in G.TV_ARTICLES if o is not a]
-                     + [(o[lang]["q"], answer_url(lang, o["slug"])) for o in TV_ANSWERS][:3])
+    def on(at, tag="p"):
+        return LK.on(_ME, lang, f"/tv/{a['slug']}/", at, tag)
+    steps = "".join(f"<li>{escape(x)}{on(f's{i + 1}', '')}</li>" for i, x in enumerate(c["steps"]))
+    note = (f'<p class="from">{escape(c["note"])}</p>' if c["note"] else "") + on("note")
+    body = "".join(sec(escape(h2), f"<p>{escape(p)}</p>{on(f'h{i}')}") for i, (h2, p) in enumerate(c["sections"]))
     art_ld = {"@context": "https://schema.org", "@type": "Article", "headline": c["q"], "inLanguage": lang, "url": url,
               "dateModified": a["updated"], "datePublished": a["updated"],
               "author": {"@id": SITE["domain"] + "/#business"}, "publisher": {"@id": SITE["domain"] + "/#business"}}
@@ -2593,10 +2601,9 @@ def tv_article(lang, a):
   <div class="cta"><a class="btn btn-accent" href="#quote">{t['quote_btn']}{icon("right")}</a><a class="btn btn-light" href="{sms_href()}" data-ev="sms">{t['text_btn']}</a></div>
 </div></section>
 {body}
-{sec(escape(at['steps']), f'<ol class="steps">{steps}</ol>{note}')}
+{sec(escape(at['steps']), f'<ol class="steps">{steps}</ol>{note}{on("end")}')}
 </article>
 {form(t, None, SVC_BY_SLUG['tv-mounting'][lang]['name'])}
-{sec(escape(at['more']), more)}
 </main>
 """
     return html + footer(t)
@@ -2876,6 +2883,7 @@ def main(out):
     with open(os.path.join(out, "three.module.min.js"), "wb") as f:
         f.write(lic.replace("Embedded fallback for a three-file preview. ", "").replace("ESM, gzip.", "ESM.").encode() + gzip.decompress(base64.b64decode(packed)))
     write(out, "/v2.js", v2[:v2.rindex("/*", 0, i)] + "function packedThree(){return ''}" + v2[j + 2:])  # its texts name prices
+    LK.check(_ME, set(urls), FR.REVIEWS, lambda r: FR.url(_ME, "en", r))
     for f in ("styles.css", "app.js", "track.js", "photos.js", "photos.css", "lp.css", "lp.js", "mw.css", "mw.js", "season.css", "season.js", "v2.css", "foot.css", "film.css", "film.js", "film-service.css", "film-fraunces.woff2", "film-fraunces-OFL.txt", "coast.css", "coast.js", "favicon.svg", "og.png", "apple-touch-icon.png"):
         shutil.copy(os.path.join(here, "static", f), os.path.join(out, f))
     shutil.copytree(os.path.join(here, "static", "work"), os.path.join(out, "work"), dirs_exist_ok=True)

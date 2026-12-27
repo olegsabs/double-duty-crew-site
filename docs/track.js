@@ -15,7 +15,7 @@
 
   var path = location.pathname;
   var lang = document.documentElement.lang || 'en';
-  var kind = /^\/lp\//.test(path) ? 'ad' : /\/services\//.test(path) ? 'landing' : /\/areas\//.test(path) ? 'city' : /\/answers\//.test(path) ? 'answer'
+  var kind = /^\/lp\//.test(path) ? 'ad' : /\/services\//.test(path) ? 'landing' : /\/areas\//.test(path) ? 'city' : /\/answers\//.test(path) ? 'answer' : /\/tv\/./.test(path) ? 'guide' : /\/furniture-reviews\//.test(path) ? 'piece'
     : /\/review\//.test(path) ? 'review' : /^\/(ru\/|uk\/|es\/)?$/.test(path) ? 'home' : 'other';
   tag('lang', lang);
   tag('page_type', kind);
