@@ -43,9 +43,9 @@
    "kind": "proof",
    "to": "/furniture-reviews/meble-aria-117-wardrobe/",
    "en": "How a day with a ten-foot wardrobe really goes: one box weighed 143 pounds",
-   "ru": "Как на деле проходит день с трёхметровым шкафом: одна коробка весила 65 кг",
-   "uk": "Як насправді минає день із триметровою шафою: одна коробка важила 65 кг",
-   "es": "Cómo es de verdad un día con un armario de tres metros: una caja pesaba 65 kg"
+   "ru": "Как на деле проходит день с трёхметровым шкафом: одна коробка весила 143 фунта (65 кг)",
+   "uk": "Як насправді минає день із триметровою шафою: одна коробка важила 143 фунти (65 кг)",
+   "es": "Cómo es de verdad un día con un armario de tres metros: una caja pesaba 143 libras (65 kg)"
   },
   {
    "at": "end",
@@ -790,9 +790,9 @@
    "kind": "proof",
    "to": "/furniture-reviews/meble-aria-117-wardrobe/",
    "en": "507 pounds of boxes in one day: how it went",
-   "ru": "230 кг коробок за один день: как это было",
-   "uk": "230 кг коробок за один день: як це було",
-   "es": "230 kg de cajas en un día: cómo fue"
+   "ru": "507 фунтов (230 кг) коробок за один день: как это было",
+   "uk": "507 фунтів (230 кг) коробок за один день: як це було",
+   "es": "507 libras (230 kg) de cajas en un día: cómo fue"
   },
   {
    "at": "end",

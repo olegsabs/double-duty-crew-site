@@ -27,7 +27,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/fraunces-500-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/v2.css?v=635abb29">
+<link rel="stylesheet" href="/v2.css?v=893c3285">
 <link rel="stylesheet" href="/film.css?v=c2e69543">
 <script>(function(h){var c=navigator.connection||{},t="deviceMemory" in navigator;var s=c.saveData||/2g$/.test(c.effectiveType||"")||(t&&(navigator.deviceMemory<=2||navigator.hardwareConcurrency<=2));h.classList.add(matchMedia("(prefers-reduced-motion: reduce)").matches?"film-calm":s?"film-ask":"film-on")})(document.documentElement)</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-NLW1N5JJJ5"></script>
@@ -406,9 +406,12 @@ var a=t.querySelector(".v2-film-ask");if(a)a.addEventListener("click",function()
    </div>
  </div>
  <section id="quote">
-   <div class="v2-intake"><h2 data-i18n="quote.title">Where and when</h2><p data-i18n="quote.help">We reply by text within the hour, 8 am to 8 pm.</p></div>
+   <div class="v2-intake"><h2 data-i18n="quote.title">Where to send the price</h2><p data-i18n="quote.help">Leave your number. We reply within the hour, 8 am to 8 pm, and ask the rest then.</p></div>
    <div class="v2-fields">
-    <label class="v2-field v2-service"><span data-i18n="form.service">Service</span><select name="service" required><option data-i18n="choose" value="" disabled selected hidden>Choose…</option>
+    <label class="v2-field v2-phone"><span data-i18n="form.phone">Mobile number</span><input name="phone" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" required></label>
+    <details class="v2-more-info"><summary data-ev="form_more"><span data-i18n="form.more">Add details, if you like</span><svg class="v2-ic" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <label class="v2-field v2-details"><span data-i18n="form.details">What needs doing</span><textarea name="details" maxlength="600" rows="3"></textarea><small data-i18n="plan.limit" hidden>Please shorten your notes so the full plan fits in your request.</small><small data-i18n="form.photo">Have a photo? Send this first, then text the photo to (754) 231-0767.</small></label>
+    <label class="v2-field v2-service"><span data-i18n="form.service">Service</span><select name="service"><option data-i18n="choose" value="" disabled selected hidden>Choose…</option>
 <option data-key="furniture-assembly" data-i18n="service1" value="Furniture assembly">Furniture assembly</option>
 <option data-key="tv-mounting" data-i18n="service2" value="TV &amp; wall mounting">TV &amp; wall mounting</option>
 <option data-key="heavy-lifting" data-i18n="service3" value="Heavy lifting &amp; rearranging">Heavy lifting &amp; rearranging</option>
@@ -417,21 +420,24 @@ var a=t.querySelector(".v2-film-ask");if(a)a.addEventListener("click",function()
 <option data-key="closets" data-i18n="service8" value="Closets and wardrobes, installed">Closets and wardrobes, installed</option>
 <option data-key="other" data-i18n="service6" value="Something else">Something else</option>
 <option data-key="setup-day" data-i18n="service7" value="Setup Day: your home in one day">Setup Day: your home in one day</option>
-<option data-key="several" data-i18n="quote.multi" value="Several services">Several services</option></select></label><label class="v2-field v2-city"><span data-i18n="form.city">City</span><select name="city" required><option data-i18n="choose" value="" disabled selected hidden>Choose…</option><optgroup label="Miami-Dade"><option>Aventura</option><option>Bal Harbour</option><option>Bay Harbor Islands</option><option>Coral Gables</option><option>Cutler Bay</option><option>Doral</option><option>Golden Beach</option><option>Hialeah</option><option>Homestead</option><option>Kendall</option><option>Key Biscayne</option><option>Miami</option><option>Miami Beach</option><option>Miami Gardens</option><option>Miami Lakes</option><option>Miami Shores</option><option>North Bay Village</option><option>North Miami</option><option>North Miami Beach</option><option>Palmetto Bay</option><option>Pinecrest</option><option>South Miami</option><option>Sunny Isles Beach</option><option>Surfside</option></optgroup><optgroup label="Broward"><option>Coconut Creek</option><option>Cooper City</option><option>Coral Springs</option><option>Dania Beach</option><option>Davie</option><option>Deerfield Beach</option><option>Fort Lauderdale</option><option>Hallandale Beach</option><option>Hollywood</option><option>Lauderdale-by-the-Sea</option><option>Lauderhill</option><option>Lighthouse Point</option><option>Margate</option><option>Miramar</option><option>Oakland Park</option><option>Parkland</option><option>Pembroke Pines</option><option>Plantation</option><option>Pompano Beach</option><option>Sunrise</option><option>Tamarac</option><option>Weston</option><option>Wilton Manors</option></optgroup><optgroup label="Palm Beach"><option>Boca Raton</option><option>Boynton Beach</option><option>Delray Beach</option><option>Highland Beach</option><option>Jupiter</option><option>Lake Worth Beach</option><option>Palm Beach</option><option>Palm Beach Gardens</option><option>Wellington</option><option>West Palm Beach</option></optgroup><option data-i18n="city13" value="Something else">Something else</option></select></label><label class="v2-field v2-when"><span data-i18n="form.when">When</span><select name="when" required><option data-i18n="choose" value="" disabled selected hidden>Choose…</option>
+<option data-key="several" data-i18n="quote.multi" value="Several services">Several services</option></select></label>
+    <label class="v2-field v2-city"><span data-i18n="form.city">City</span><select name="city"><option data-i18n="choose" value="" disabled selected hidden>Choose…</option><optgroup label="Miami-Dade"><option>Aventura</option><option>Bal Harbour</option><option>Bay Harbor Islands</option><option>Coral Gables</option><option>Cutler Bay</option><option>Doral</option><option>Golden Beach</option><option>Hialeah</option><option>Homestead</option><option>Kendall</option><option>Key Biscayne</option><option>Miami</option><option>Miami Beach</option><option>Miami Gardens</option><option>Miami Lakes</option><option>Miami Shores</option><option>North Bay Village</option><option>North Miami</option><option>North Miami Beach</option><option>Palmetto Bay</option><option>Pinecrest</option><option>South Miami</option><option>Sunny Isles Beach</option><option>Surfside</option></optgroup><optgroup label="Broward"><option>Coconut Creek</option><option>Cooper City</option><option>Coral Springs</option><option>Dania Beach</option><option>Davie</option><option>Deerfield Beach</option><option>Fort Lauderdale</option><option>Hallandale Beach</option><option>Hollywood</option><option>Lauderdale-by-the-Sea</option><option>Lauderhill</option><option>Lighthouse Point</option><option>Margate</option><option>Miramar</option><option>Oakland Park</option><option>Parkland</option><option>Pembroke Pines</option><option>Plantation</option><option>Pompano Beach</option><option>Sunrise</option><option>Tamarac</option><option>Weston</option><option>Wilton Manors</option></optgroup><optgroup label="Palm Beach"><option>Boca Raton</option><option>Boynton Beach</option><option>Delray Beach</option><option>Highland Beach</option><option>Jupiter</option><option>Lake Worth Beach</option><option>Palm Beach</option><option>Palm Beach Gardens</option><option>Wellington</option><option>West Palm Beach</option></optgroup><option data-i18n="city13" value="Something else">Something else</option></select></label>
+    <label class="v2-field v2-when"><span data-i18n="form.when">When</span><select name="when"><option data-i18n="choose" value="" disabled selected hidden>Choose…</option>
 <option data-i18n="when1" value="As soon as possible">As soon as possible</option>
 <option data-i18n="when2" value="This week">This week</option>
 <option data-i18n="when3" value="Next week">Next week</option>
 <option data-i18n="when4" value="Just pricing">Just pricing</option></select></label>
-    <label class="v2-field v2-name"><span data-i18n="form.name">Your name</span><input name="name" maxlength="60" autocomplete="given-name"></label><label class="v2-field v2-phone"><span data-i18n="form.phone">Mobile number</span><input name="phone" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" required></label>
-    <details class="v2-more-info"><summary data-ev="form_more"><span data-i18n="form.more">Add the building or a note</span><svg class="v2-ic" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <label class="v2-field v2-name"><span data-i18n="form.name">Your name</span><input name="name" maxlength="60" autocomplete="given-name"></label>
     <label class="v2-field v2-building"><span data-i18n="form.building">Building or condo name (optional)</span><input name="building" maxlength="80"></label>
-    <label class="v2-field v2-details"><span data-i18n="form.details">What needs doing</span><textarea name="details" maxlength="600" rows="3"></textarea><small data-i18n="plan.limit" hidden>Please shorten your notes so the full plan fits in your request.</small><small data-i18n="form.photo">Have a photo? Send this first, then text the photo to (754) 231-0767.</small></label>
     </details>
     <label hidden aria-hidden="true"><span data-i18n="form.website">Website</span><input name="website" tabindex="-1" autocomplete="off"></label>
     <div class="v2-consent"><label><input type="checkbox" name="optin" value="yes"><span data-i18n="form.optin">I agree to receive texts and calls (including from an AI assistant) from Double Duty Crew about my request. Msg frequency varies, msg &amp; data rates may apply. Reply STOP to opt out, HELP for help.</span></label><div><a href="/privacy/" data-ev="privacy" class="v2-link"><span data-i18n="form.privacy">Privacy Policy</span></a> <a href="/terms/" data-ev="terms" class="v2-link"><span data-i18n="form.terms">SMS Terms</span></a></div></div>
     <div data-ts></div>
     <button class="v2-btn v2-primary" type="submit" data-ev="request"><span data-i18n="form.submit" data-send-label>Send request</span><span data-i18n="sending" data-sending-label hidden>Sending…</span><svg class="v2-ic" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
     <p data-i18n="quote.note" class="v2-note">The price is agreed before we start. We use your number only for this request.</p>
+    <div class="v2-talk"><p data-i18n="talk.or">Or reach us right now</p>
+     <div><a href="sms:+17542310767" data-ev="sms" class="v2-btn v2-ghost" aria-describedby="v2-why-photo"><span data-i18n="talk.photo">Text us a photo</span></a><small id="v2-why-photo" data-i18n="talk.photoWhy">Show us the job, and we name the exact price</small></div>
+     <div><a href="tel:+17542310767" data-ev="call" class="v2-btn v2-ghost" aria-describedby="v2-why-call"><span data-i18n="talk.call">Call</span></a><small id="v2-why-call" data-i18n="talk.callWhy">Ask your question and pick a day</small></div></div>
    </div>
  <dialog class="v2-reel" id="v2-reel" aria-labelledby="v2-reel-title">
   <div class="v2-reel-top"><p id="v2-reel-title"></p><button type="button" data-film-close data-ev="film_close"><svg class="v2-ic" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span class="v2-sr" data-i18n="film.close">Close</span></button></div>
@@ -468,7 +474,7 @@ var a=t.querySelector(".v2-film-ask");if(a)a.addEventListener("click",function()
 {
   const boot=document.createElement('script');
   if(location.protocol!=='file:')boot.type='module';
-  boot.fetchPriority='low';boot.src='/v2.js?v=635abb29';
+  boot.fetchPriority='low';boot.src='/v2.js?v=893c3285';
   document.body.append(boot);
 }
 </script>
