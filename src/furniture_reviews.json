@@ -690,6 +690,41 @@
    "share_p": "Envíele esta reseña antes de la compra: las horas, los puntos débiles y el costo total con el armado."
   },
   "model": true,
-  "store_other": 2414
+  "store_other": 2414,
+  "links": [
+   {
+    "to": "/answers/condo-building-rules-handyman/",
+    "kind": "same",
+    "at": "boxes",
+    "en": "Five of the boxes weigh 507 pounds together: what to ask your building about the elevator",
+    "ru": "Пять коробок вместе весят 507 фунтов (230 кг): что спросить у здания про лифт",
+    "uk": "П'ять коробок разом важать 507 фунтів (230 кг): що запитати в будинку про ліфт",
+    "es": "Cinco de las cajas pesan juntas 507 libras (230 kg): qué preguntar en el edificio sobre el ascensor"
+   },
+   {
+    "to": "/answers/baby-proofing-anchor-furniture-tv/",
+    "kind": "also",
+    "at": "diy",
+    "en": "Why anchor a wardrobe 81 inches tall, and what holds it in a concrete wall?",
+    "ru": "Зачем крепить шкаф высотой 81 дюйм и что держит его в бетонной стене?",
+    "uk": "Навіщо кріпити шафу заввишки 81 дюйм і що тримає її в бетонній стіні?",
+    "es": "¿Por qué fijar un armario de 81 pulgadas de alto y qué lo sujeta en una pared de concreto?"
+   },
+   {
+    "to": "/services/setup-day/",
+    "kind": "also",
+    "at": "choosing",
+    "en": "More than a wardrobe to build? One day, one price",
+    "ru": "Собирать надо не только шкаф? Один день, одна цена",
+    "uk": "Збирати треба не лише шафу? Один день, одна ціна",
+    "es": "¿Hay más que armar además del armario? Un día, un precio"
+   }
+  ],
+  "linked_from": [
+   "/services/furniture-assembly/",
+   "/services/closets/",
+   "/answers/furniture-assembly-cost-miami/",
+   "/answers/ikea-pax-assembly-time/"
+  ]
  }
 ]
