@@ -1,4 +1,4 @@
-"""Seasons and family stories: a layer over a finished page. The scene and one line change with the date, the page itself does not.
+"""Seasons and family stories: a layer over a finished page. A silent film of a finished wall opens it; one line and the first story change with the date.
 
 Today it dresses one unlisted sample, a copy of the memory wall page, so the wall's own files stay untouched.
 "on": false in seasons.json gives the neutral version all year. ?season=<id> shows any season, ?season=base the neutral one.
@@ -14,6 +14,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 with open(os.path.join(HERE, "seasons.json"), encoding="utf-8") as _f:
     S = json.load(_f)
 URL = S["preview"]
+FILM = S["film"]["file"]  # a changed film gets a new name, the edge keeps old files under old names
 STORY = {s["id"]: s for s in S["stories"]}
 
 
@@ -31,44 +32,43 @@ def check():
     assert len(set(ids)) == len(ids), "two seasons share an id"
     for s in S["seasons"] + [dict(S["base"], id="base")]:
         assert s["lead_story"] in STORY, f'season {s["id"]}: no such story'
-        assert os.path.exists(os.path.join(HERE, "static", "seasons", f'{s["id"]}-800.webp')), f'season {s["id"]}: no picture'
-        assert os.path.getsize(os.path.join(HERE, "static", "seasons", f'{s["id"]}-800.webp')) < 62000, f'season {s["id"]}: the phone picture is too heavy'
+    for name, limit in (("wide.mp4", 3_000_000), ("tall.mp4", 1_700_000), ("wide.webp", 160_000), ("tall.webp", 90_000)):
+        assert os.path.getsize(os.path.join(HERE, "static", "seasons", f"{FILM}-{name}")) < limit, f"the film is too heavy: {name}"
 
 
 def config():
-    keep = ("id", "rule", "eyebrow", "line", "alt", "tint", "prompt", "order_by", "pos", "up")
-    base = {"id": "base", "eyebrow": S["base"]["eyebrow"], "line": "", "alt": S["base"]["alt"], "tint": S["base"]["tint"], "story": S["base"]["lead_story"]}
+    keep = ("id", "rule", "eyebrow", "line", "tint", "prompt", "order_by")
+    base = {"id": "base", "eyebrow": S["base"]["eyebrow"], "line": "", "tint": S["base"]["tint"], "story": S["base"]["lead_story"]}
     seasons = [{k: s[k] for k in keep if s.get(k)} | {"story": s["lead_story"]} for s in S["seasons"]]
-    data = {"on": S["on"], "orders": S["orders_on"], "days": S["lead_days"], "base": base, "seasons": seasons, "alts": {s["id"]: s["alt"] for s in S["stories"]}}
+    data = {"on": S["on"], "orders": S["orders_on"], "days": S["lead_days"], "base": base, "seasons": seasons}
     return json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
 
 
 def hero(price):
     b = S["base"]
-    pic = f"/seasons/base-800.webp"
-    return f"""<section class="sn-top"><div class="wrap sn-in">
-  <div class="sn-say">
+    f = f"/seasons/{FILM}"
+    h1 = escape(b["h1"]).replace(". ", ".<br>", 1).replace(". ", '. <br class="sn-br">', 1)
+    return f"""<section class="sn-top" data-sn-film="{f}">
+  <picture><source media="(min-width:700px)" srcset="{f}-wide.webp" width="1600" height="900"><img src="{f}-tall.webp" alt="{escape(b['alt'])}" width="720" height="1120" fetchpriority="high"></picture>
+  <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+  <div class="wrap sn-in">
     <p class="sn-eye" data-sn="eyebrow">{escape(b['eyebrow'])}</p>
-    <h1>{escape(b['h1'])}</h1>
+    <h1>{h1}</h1>
     <p class="sn-line" data-sn="line" hidden></p>
+    <p class="sn-order" data-sn="order" hidden></p>
+    <div class="sn-act"><button type="button" class="btn btn-accent" data-sn-add="hero">{escape(S['cta']['button'])}</button><p>5 frames, printed and hung<b>{wall.usd(price)}</b></p></div>
   </div>
-  <div class="sn-scene">
-    <img data-sn="scene" alt="" width="800" height="1000" fetchpriority="high">
-    <div class="sn-print"><p class="sn-tag">5 frames, hung <b>{wall.usd(price)}</b><i></i></p><span><img data-sn="print" alt="" width="240" height="300"></span></div>
-    <span class="mw-tag">Stock photos</span>
-    <noscript><style>.sn-scene>[data-sn],.sn-print{{display:none!important}}</style><img src="{pic}" alt="{escape(b['alt'])}" width="800" height="1000"></noscript>
-  </div>
-  <div class="sn-act"><p class="lead">{escape(b['lead'])}</p><p class="sn-order" data-sn="order" hidden></p><button type="button" class="btn btn-accent" data-sn-add="hero">{escape(S['cta']['button'])}</button><small>{escape(S['cta']['under'])}</small></div>
-</div></section>
+  <span class="mw-tag">3D room, stock footage</span>
+  <button type="button" class="sn-pause" aria-label="Pause the film" hidden><i></i></button>
+</section>
+<section class="sn-lead"><div class="wrap"><p>{escape(b['lead'])}</p><small>{escape(S['cta']['under'])}</small></div></section>
 <script>window.DDC_SEASONS={config()};
 {PICK}</script>"""
 
 
 def stories():
-    looks = ("oak", "gallery", "gold")
-    cards = "".join(f"""<li class="sn-card" data-story="{s['id']}"><span class="sn-frame sn-{looks[i % 3]}"><img src="/seasons/s-{s['id']}-640.webp" alt="{escape(s['alt'])}" width="640" height="800" loading="lazy" decoding="async"></span>
-<div><h3>{escape(s['title'])}</h3><p>{escape(s['text'])}</p><p class="sn-hint"><b>Look for:</b> {escape(s['hint'])}</p>
-<button type="button" class="sn-have" data-sn-add="{s['id']}">I have one like this</button></div></li>""" for i, s in enumerate(S["stories"]))
+    cards = "".join(f"""<li class="sn-card" data-story="{s['id']}"><img src="/seasons/f-{s['id']}-540.webp" srcset="/seasons/f-{s['id']}-540.webp 540w, /seasons/f-{s['id']}-900.webp 900w" sizes="(min-width:900px) 25vw, 78vw" alt="{escape(s['alt'])}" width="900" height="1125" loading="lazy" decoding="async">
+<h3>{escape(s['title'])}</h3><p>{escape(s['text'])}</p><button type="button" class="sn-have" data-sn-add="{s['id']}">I have one like this</button></li>""" for s in S["stories"])
     return f"""<section class="sn-stories"><div class="wrap"><h2>{escape(S['stories_intro']['h2'])}</h2><p class="lead">{escape(S['stories_intro']['p'])}</p></div>
 <ul class="sn-strip" tabindex="0" aria-label="Kinds of photos for a wall">{cards}</ul>
 <script>(function(l,c){{c=l.querySelector('[data-story="'+DDC_SEASONS.shown.story+'"]');if(c)l.insertBefore(c,l.firstChild)}})(document.querySelector('.sn-strip'))</script>

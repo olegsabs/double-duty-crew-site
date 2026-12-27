@@ -36,12 +36,13 @@ Before `"on": true`: the LLC and its bank account, the accountant's answer on sa
 
 ## Seasons (`src/seasons.py`, `src/seasons.json`)
 
-The memory wall with a scene and a line that follow the calendar in Florida, stories about kinds of photos, and a photo hunt.
+The memory wall opened by a silent film: a finished wall in a 3D living room, one print comes alive, four family moments, back to the wall, in a loop. A line and the order of the stories follow the calendar in Florida.
 For now this is a closed, unlisted sample at `/demo/wall-seasons-r7k2vq9tx4/`. The memory wall page itself does not change.
 
-- `"on": false` in `seasons.json`: no calendar, the page always shows the neutral `base` scene.
+- `"on": false` in `seasons.json`: no calendar, the page always shows the neutral `base` line.
 - `"orders_on": true`: shows the "order by" dates (`lead_days` before the holiday). Turn on only when sales start and the lead time is proven.
 - The first season whose dates match wins; no match shows `base`. Dates are the visitor's New York date, no rebuild needed.
 - Look at any season: `?season=<id>` or `?season=base`.
-- Pictures: `src/static/seasons/`, free Pexels photos, ids in `photos`. The page says they are stock. Never call these people our clients.
+- Film: `src/static/seasons/<film.file>-{wide,tall}.{mp4,webp}`; one size loads, after the page; no film with reduced motion or data saver, the first frame stays. A changed film gets a new name in `film.file`.
+- Footage: free Pexels videos, ids in `film.clips`. The page says the room is 3D and the people are stock models. Never call these people our clients.
 - Check the calendar: `node src/test_seasons.js`.
