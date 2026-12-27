@@ -82,10 +82,13 @@ def cloth_life(bm, w, h, amp=13.0):
     mv = []
     for v in bm.verts:
         x, y, z = v.co
-        q = noise.noise(Vector((x * 0.009 + z * 0.006, y * 0.012, z * 0.021 - abs(x) * 0.008 + 3.1)))
-        fold = (1 - min(1.0, abs(q) * 4.0)) ** 2                                                   # a crease is narrow, the cloth between two is wide
-        k = (0.55 + 0.45 * min(1.0, abs(z) / h)) * (0.55 + 0.45 * min(1.0, abs(x) / w))
-        d = -amp * fold * k + 2.6 * noise.noise(Vector((x * 0.017, y * 0.02, z * 0.013 + 9)))
+        u, t = x / w, z / h
+        d = 0.55 * amp * noise.noise(Vector((x * 0.0075, y * 0.008, z * 0.0085 + 3.1)))                # heavy canvas over books: broad and shallow
+        edge = min(1.0, max(0.0, (abs(u) - 0.55) / 0.35))                                          # short puckers where the panel is sewn to the piping, dying out inwards
+        d += 0.16 * amp * edge * math.sin(z * 0.115 + 1.6 * noise.noise(Vector((z * 0.02, 7.0, x * 0.01)))) * (0.6 + 0.8 * noise.noise(Vector((z * 0.013, 2.0, u))))
+        for a, c, k in ((-0.42, 0.05, 1.0), (0.38, 0.22, 0.8)):                                    # two sags that hang from the handle's ends
+            line = u - a * (1 - t) * 0.9 - c * (1 - t) ** 2
+            d -= 0.22 * amp * k * math.exp(-(line / 0.10) ** 2) * min(1.0, max(0.0, t + 0.15) * 1.6)
         if y < 0:
             d -= 2.8 * math.exp(-((abs(x) - w * 0.62 - 0.03 * z) / 3.4) ** 2)
         mv.append((v, v.co + v.normal * d))
@@ -151,8 +154,8 @@ class Teen(B.Base):
         LV.woven("coralw", (0.40, 0.115, 0.06), (0.56, 0.20, 0.115), 1000.0)
         LV.woven("tealw", (0.020, 0.070, 0.066), (0.045, 0.125, 0.118), 900.0)
         LV.woven("tealc", (0.016, 0.062, 0.058), (0.052, 0.145, 0.135), 700.0, 0.0012, 0.15)
-        LV.woven("canvasm", (0.31, 0.155, 0.026), (0.56, 0.325, 0.090), 520.0, 0.0024, 0.10)
-        LV.woven("canvasn", (0.018, 0.032, 0.058), (0.060, 0.094, 0.142), 520.0, 0.0024, 0.10)
+        LV.woven("canvasm", (0.43, 0.235, 0.050), (0.50, 0.280, 0.066), 520.0, 0.0024, 0.10)
+        LV.woven("canvasn", (0.028, 0.047, 0.080), (0.046, 0.073, 0.114), 520.0, 0.0024, 0.10)
         materials.simple("thread", (0.42, 0.40, 0.34), 0.8)
         LV.woven("cot", (0.68, 0.655, 0.61), (0.78, 0.755, 0.71), 2600.0, 0.0004, 0.15)
         LV.woven("oatw", (0.38, 0.32, 0.245), (0.54, 0.47, 0.375), 900.0)
