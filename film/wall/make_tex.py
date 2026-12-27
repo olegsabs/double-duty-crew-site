@@ -43,10 +43,10 @@ def photos(hero):
     for i in range(1, 11):
         Image.open(os.path.join(MW, f"p{i}.webp")).convert("RGB").save(os.path.join(OUT, f"p{i}.jpg"), quality=95)
     im = ImageOps.exif_transpose(Image.open(hero)).convert("RGB")
-    w, h = im.size                                          # the large upright frame's print, 16 x 20: father and both children
-    cw = round(h * 0.8)
-    x = round(min(max(w * 0.47 - cw / 2, 0), w - cw))
-    im.crop((x, 0, x + cw, h)).resize((1760, 2200), Image.LANCZOS).save(os.path.join(OUT, "hero.jpg"), quality=90)
+    w, h = im.size                                          # the large upright frame's print, 16 x 20: a golden retriever, as on the page
+    ch = round(w * 0.94 / 0.8)
+    x, y, cw = round(w * 0.03), round(h * 0.10), round(w * 0.94)
+    im.crop((x, y, x + cw, y + ch)).resize((1760, 2200), Image.LANCZOS).save(os.path.join(OUT, "hero.jpg"), quality=90)
 
 
 if __name__ == "__main__":

@@ -259,7 +259,7 @@ class Wall(B.Base):
         materials.simple("steelp", (0.58, 0.57, 0.54), 0.28, metallic=1.0, rough_var=0.0)
         materials.simple("zinc", (0.62, 0.60, 0.55), 0.24, metallic=1.0, rough_var=0.04)
         materials.simple("tpblack", (0.018, 0.018, 0.020), 0.55, bump=0.6, bump_scale=1600.0)
-        materials.simple("tpyellow", (0.66, 0.27, 0.004), 0.36, coat=0.15)
+        materials.simple("tpyellow", (0.74, 0.37, 0.006), 0.36, coat=0.15)
         LV.woven("rugb", (0.42, 0.36, 0.28), (0.58, 0.51, 0.41), 150.0, 0.0060, 0.2)
         LV.woven("sofaw", (0.40, 0.35, 0.28), (0.56, 0.50, 0.41), 800.0)
         LV.woven("rustw", (0.30, 0.12, 0.07), (0.44, 0.20, 0.12), 800.0)
