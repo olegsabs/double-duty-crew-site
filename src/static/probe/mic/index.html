@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Проба микрофона</title>
+<style>
+*{box-sizing:border-box}
+html{background:#000;color:#f4f4f4;font:24px/1.25 system-ui,-apple-system,sans-serif}
+body{margin:0}
+main{margin:0 auto;max-width:600px;min-height:100vh;min-height:100dvh;padding:12px 20px;display:flex;flex-direction:column;gap:12px}
+p,h1{margin:0}
+h1{font-size:34px;line-height:1.15;font-weight:600}
+.dim{color:#a8a8a8}
+button{display:block;width:100%;min-height:88px;margin:0;padding:12px 16px;border:2px solid #f4f4f4;border-radius:16px;background:#000;color:#f4f4f4;font:600 30px/1.2 system-ui,-apple-system,sans-serif;text-align:center;outline:0}
+button:focus{background:#5cf2a6;border-color:#5cf2a6;color:#000}
+.status{color:#5cf2a6;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:6;overflow:hidden}
+.row{margin-top:auto;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:16px}
+.meter{height:36px;border:2px solid #f4f4f4;border-radius:18px;overflow:hidden}
+.meter i{display:block;height:100%;width:100%;background:#5cf2a6;transform:scaleX(0);transform-origin:left}
+canvas{display:block;max-width:100%;height:150px;margin:0 auto;border-radius:12px}
+.list{display:grid;gap:4px;overflow-wrap:anywhere}
+.list b{font-weight:600}
+[hidden]{display:none}
+@media(max-width:480px){h1{font-size:28px}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+(function () {
+  "use strict";
+  var KEY = "probe-mic", ASK_MS = 30000;
+  var app = document.getElementById("app");
+  var state = load() || { step: 0, fact: {} };
+  var run = 0;          // number of the attempt that may still write to the screen
+  var live = false;     // the microphone, the camera or the recogniser is open right now
+  var trash = [];       // what closes everything the current attempt has opened
+  var onAbort = null;   // tells the screen that its attempt was cut short
+  var GONE = {};        // thrown inside an attempt that is no longer current
+
+  function load() {
+    try {
+      var s = JSON.parse(localStorage.getItem(KEY));
+      return s && s.fact && s.step >= 0 ? s : null;
+    } catch (e) { return null; }
+  }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+
+  function el(tag, text, cls) {
+    var n = document.createElement(tag);
+    if (text) n.textContent = text;
+    if (cls) n.className = cls;
+    return n;
+  }
+  function button(text, go) {
+    var b = el("button", text);
+    b.type = "button";
+    b.addEventListener("click", go);
+    return b;
+  }
+  function yes(v) { return v ? "да" : "нет"; }
+  function percent(v) { return Math.min(100, Math.round(v * 100)) + "%"; }
+  // Reading a property may throw as well: the answer is then "no such thing".
+  function has(read) { try { return !!read(); } catch (e) { return false; } }
+  function problem(name, message) { return { name: name, message: message || "" }; }
+  function errName(e) { return (e && (e.name || e.error)) || "ошибка"; }
+  function errLine(e) { return e && e.line || "Не вышло: " + errName(e) + (e && e.message ? ": " + e.message : ""); }
+  function noApi(what) { return { name: "нет (нет API)", line: "Нет: в браузере нет " + what }; }
+
+  // ---------- One attempt: everything it opens is closed by stop() ----------
+  function stop() {
+    run++;
+    live = false;
+    trash.splice(0).forEach(function (f) { try { f(); } catch (e) {} });
+  }
+  // Waits for a promise, but not forever, and never resumes an attempt that was stopped.
+  function wait(p, ms, late) {
+    var mine = run, timer;
+    return Promise.race([p, new Promise(function (ok, fail) {
+      if (ms) timer = setTimeout(function () { fail(problem("нет ответа " + ms / 1000 + " с", late)); }, ms);
+    })]).then(function (v) {
+      clearTimeout(timer);
+      if (mine !== run) throw GONE;
+      return v;
+    }, function (e) {
+      clearTimeout(timer);
+      throw mine === run ? e : GONE;
+    });
+  }
+  function pause(ms) { return wait(new Promise(function (ok) { setTimeout(ok, ms); })); }
+
+  async function grab(constraints) {
+    if (!has(function () { return navigator.mediaDevices.getUserMedia; })) throw noApi("getUserMedia");
+    var wanted = true, mine = run;
+    function close(s) { s.getTracks().forEach(function (t) { t.stop(); }); }
+    var asked = navigator.mediaDevices.getUserMedia(constraints);
+    // Permission given after the wearer has moved on: close at once.
+    asked.then(function (s) { if (!wanted || mine !== run) close(s); }, function () {});
+    var stream;
+    try { stream = await wait(asked, ASK_MS, "браузер не спросил и не отказал"); }
+    catch (e) { wanted = false; throw e; }
+    trash.push(function () { close(stream); });
+    if (document.hidden) throw problem("страница скрыта", "доступ дали, но страницу не видно; нажми ещё раз");
+    live = true;
+    return stream;
+  }
+
+  async function listen(stream) {
+    var Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) throw noApi("AudioContext");
+    var ctx = new Ctx();
+    trash.push(function () { var p = ctx.close(); if (p) p.catch(function () {}); });
+    if (ctx.state !== "running") await wait(ctx.resume(), 5000, "AudioContext " + ctx.state);
+    var node = ctx.createAnalyser(), src = ctx.createMediaStreamSource(stream);
+    node.fftSize = 2048;
+    src.connect(node);
+    trash.push(function () { src.disconnect(); });
+    return { ctx: ctx, node: node };
+  }
+
+  // Watches the level for ms. "alive" is the share of seconds in which new, non-zero samples came.
+  function measure(ear, ms, tick) {
+    var data = new Float32Array(ear.node.fftSize), peak = 0, last = 0, seconds = [], t0 = performance.now();
+    for (var i = 0; i < Math.round(ms / 1000); i++) seconds.push(0);
+    return wait(new Promise(function (ok, fail) {
+      var timer = setInterval(function () {
+        try {
+          var t = performance.now() - t0, now = 0, sum = 0;
+          ear.node.getFloatTimeDomainData(data);
+          for (var k = 0; k < data.length; k++) { now = Math.max(now, Math.abs(data[k])); sum += data[k] * (k % 7 + 1); }
+          if (now > 0 && sum !== last) seconds[Math.min(seconds.length - 1, Math.floor(t / 1000))] = 1;
+          last = sum;
+          peak = Math.max(peak, now);
+          tick(now, Math.max(0, Math.ceil((ms - t) / 1000)));
+          if (t < ms) return;
+          clearInterval(timer);
+          ok({ peak: peak, alive: seconds.reduce(function (a, b) { return a + b; }, 0) / seconds.length });
+        } catch (e) { clearInterval(timer); fail(e); }
+      }, 50);
+      trash.push(function () { clearInterval(timer); });
+    }));
+  }
+  function loud(peak) { return (peak > 0.02 ? "слышно" : peak > 0 ? "почти тишина" : "полная тишина") + ", пик " + percent(peak); }
+
+  function meter(ui) {
+    var bar = ui.add(el("div", "", "meter")), fill = bar.appendChild(el("i"));
+    return function (v) { fill.style.transform = "scaleX(" + Math.min(1, Math.sqrt(v)) + ")"; };
+  }
+  function settings(track) { try { return track.getSettings() || {}; } catch (e) { return {}; } }
+
+  // ---------- 1. Microphone ----------
+  async function permission() {
+    try { return (await navigator.permissions.query({ name: "microphone" })).state; }
+    catch (e) { return has(function () { return navigator.permissions.query; }) ? errName(e) : "нет API"; }
+  }
+  var PERM = { granted: "уже есть", prompt: "надо спросить", denied: "запрещено" };
+  function micIntro(ui) {
+    var there = has(function () { return navigator.mediaDevices.getUserMedia; });
+    ui.say("getUserMedia: " + (there ? "есть" : "нет"));
+    permission().then(function (p) {
+      if (ui.fresh()) ui.say("getUserMedia: " + (there ? "есть" : "нет") + ". Разрешение: " + (PERM[p] || p));
+    });
+    ui.level = meter(ui);
+  }
+  async function mic(ui) {
+    var p = await wait(permission(), 3000).catch(function (e) { if (e === GONE) throw e; return errName(e); });
+    var before = ["Разрешение до пробы", PERM[p] || p];
+    ui.note(["Микрофон", "не закончил"], before);
+    ui.say("Жду микрофон. Если очки спросят, разреши");
+    var stream = await grab({ audio: true }), track = stream.getAudioTracks()[0], s = settings(track);
+    var facts = [["Микрофон", "да" + (s.sampleRate ? ", " + s.sampleRate + " Гц" : "") + (s.channelCount ? ", каналов " + s.channelCount : "")],
+                 ["Источник", (track.label || "без названия").slice(0, 34)], before];
+    ui.note.apply(null, facts);
+    var level;
+    try {
+      var ear = await listen(stream);
+      if (!s.sampleRate) facts[0][1] += ", звук " + ear.ctx.sampleRate + " Гц";
+      var m = await measure(ear, 6000, function (v, left) { ui.level(v); ui.say("Скажи: раз, два, три. Осталось " + left + " с"); });
+      level = loud(m.peak);
+    } catch (e) {
+      if (e === GONE) throw e;
+      level = errName(e);
+    }
+    facts.splice(1, 0, ["Уровень", level]);
+    ui.note.apply(null, facts);
+    return { line: "Микрофон: " + facts[0][1] + ". Уровень: " + level + ". Источник: " + facts[2][1] };
+  }
+
+  // ---------- 2. Recording ----------
+  var MIMES = ["audio/webm;codecs=opus", "audio/mp4", "audio/ogg"];
+  function mime() {
+    return MIMES.filter(function (m) { return has(function () { return MediaRecorder.isTypeSupported(m); }); })[0] || "";
+  }
+  function recordIntro(ui) {
+    ui.say(has(function () { return window.MediaRecorder; }) ? "MediaRecorder: есть, формат " + (mime() || "не назван") : "MediaRecorder: нет");
+  }
+  async function record(ui) {
+    if (!has(function () { return window.MediaRecorder; })) throw noApi("MediaRecorder");
+    ui.say("Жду микрофон");
+    var stream = await grab({ audio: true }), type = mime(), parts = [];
+    var rec = new MediaRecorder(stream, type ? { mimeType: type } : {});
+    trash.push(function () { if (rec.state !== "inactive") rec.stop(); });
+    var ended = new Promise(function (ok, fail) {
+      rec.addEventListener("dataavailable", function (e) { if (e.data && e.data.size) parts.push(e.data); });
+      rec.addEventListener("stop", ok);
+      rec.addEventListener("error", function (e) { fail(e.error || e); });
+    });
+    ended.catch(function () {});
+    rec.start();
+    for (var left = 4; left > 0; left--) { ui.say("Говори. Осталось " + left + " с"); await pause(1000); }
+    if (rec.state !== "inactive") rec.stop();
+    await wait(ended, 4000, "запись не закрылась");
+    var blob = new Blob(parts, { type: rec.mimeType || type }), kind = (rec.mimeType || type || "формат не назван").split(";")[0];
+    if (!blob.size) { ui.note(["Запись", "пустой файл, " + kind]); return { line: "Запись пустая, " + kind }; }
+    var fact = "да, " + kind, line = "Записано " + Math.max(1, Math.round(blob.size / 1024)) + " КБ, " + kind;
+    ui.note(["Запись", fact]);
+    return {
+      line: line,
+      answers: [["Слышу себя", function () { ui.note(["Запись", fact + ", себя слышно"]); }],
+                ["Тишина", function () { ui.note(["Запись", fact + ", при прослушивании тишина"]); }]],
+      // Runs once the microphone is closed.
+      replay: function () {
+        var url = URL.createObjectURL(blob), audio = new Audio(url);
+        trash.push(function () { audio.pause(); URL.revokeObjectURL(url); });
+        play(audio).then(function () { ui.say(line + ". Играю"); },
+                         function (e) { if (e !== GONE) ui.say(line + ". Не играет: " + errLine(e)); });
+      }
+    };
+  }
+  function play(audio) {
+    return wait(new Promise(function (ok, fail) {
+      audio.addEventListener("playing", ok);
+      audio.addEventListener("error", function () { fail(problem("ошибка файла " + (audio.error ? audio.error.code : "?"))); });
+      var p = audio.play();
+      if (p) p.catch(fail);
+    }), 5000, "звук не начался");
+  }
+
+  // ---------- 3. Speaker and microphone together ----------
+  function duplexIntro(ui) { ui.say("Считай вслух всё время, и до нот, и поверх них"); ui.level = meter(ui); }
+  async function duplex(ui) {
+    ui.say("Жду микрофон");
+    var stream = await grab({ audio: { echoCancellation: true } }), track = stream.getAudioTracks()[0], s = settings(track);
+    var echo = ["Подавление эха", (s.echoCancellation === undefined ? "браузер не сказал" : s.echoCancellation === false ? "выключено" : "включено") +
+                (s.sampleRate ? ", " + s.sampleRate + " Гц" : "")];
+    ui.note(["Сразу говорить и слушать", "не закончил"], echo);
+    var ear = await listen(stream), muted = false;
+    function tick(text) { return function (v, left) { ui.level(v); ui.say(text + " " + left + " с"); }; }
+    var before = await measure(ear, 3000, tick("Считай вслух. До нот"));
+    var audio = new Audio("../tone.mp3"), sound = "";
+    audio.loop = true;
+    trash.push(function () { audio.pause(); });
+    track.addEventListener("mute", function () { muted = true; });
+    track.addEventListener("ended", function () { muted = true; });
+    try { await play(audio); } catch (e) { if (e === GONE) throw e; sound = errName(e); }
+    if (sound) {
+      ui.note(["Сразу говорить и слушать", "звук не играет, " + sound], echo);
+      return { line: "Звук при открытом микрофоне не играет: " + sound };
+    }
+    var during = await measure(ear, 5000, tick("Считай дальше, ноты играют"));
+    var verdict = !before.alive && !during.alive ? "микрофон молчит и без нот"
+      : !during.alive ? "нет, микрофон замолк" : during.alive < 0.8 || muted ? "с перерывами" : "да";
+    var levels = "до нот " + percent(before.peak) + ", с нотами " + percent(during.peak);
+    function done(heard) { ui.note(["Сразу говорить и слушать", verdict + (heard ? ", " + heard : "")], ["Громкость", levels], echo); }
+    done("");
+    return {
+      line: "Микрофон при нотах: " + verdict + ". Уровень " + levels + ". Эхо: " + echo[1],
+      answers: [["Ноты слышал", function () { done("ноты слышно"); }], ["Нот не было", function () { done("но нот не слышно"); }]]
+    };
+  }
+
+  // ---------- 4. Speech recognition ----------
+  function recogniser() { try { return window.SpeechRecognition || window.webkitSpeechRecognition; } catch (e) { return null; } }
+  function speechIntro(ui) {
+    ui.say("SpeechRecognition: " + (has(function () { return window.SpeechRecognition; }) ? "есть" : "нет") +
+           ", webkitSpeechRecognition: " + (has(function () { return window.webkitSpeechRecognition; }) ? "есть" : "нет"));
+  }
+  async function speech(ui) {
+    var R = recogniser();
+    if (!R) throw noApi("SpeechRecognition");
+    var r = new R(), text = "", error = null, mine = run, left = 6, timer = 0;
+    r.lang = "ru-RU";
+    r.interimResults = true;
+    r.continuous = true;
+    trash.push(function () { clearInterval(timer); r.abort(); });
+    var ended = new Promise(function (ok) {
+      r.addEventListener("audiostart", function () {
+        if (mine !== run) return;
+        live = true;
+        if (document.hidden) abort();
+      });
+      r.addEventListener("result", function (e) {
+        if (mine !== run) return;
+        text = Array.from(e.results).map(function (x) { return x[0].transcript; }).join(" ").trim();
+        ui.say("«" + text + "»");
+      });
+      r.addEventListener("error", function (e) { error = problem(e.error || errName(e), e.message); });
+      r.addEventListener("end", ok);
+    });
+    ui.say("Скажи: привет, это проверка");
+    r.start();
+    timer = setInterval(function () {
+      if (--left > 0) { if (!text) ui.say("Скажи: привет, это проверка. Осталось " + left + " с"); return; }
+      clearInterval(timer);
+      try { r.stop(); } catch (e) {}
+    }, 1000);
+    try { await wait(ended, 12000, "распознавание не закончилось"); }
+    catch (e) { if (e === GONE) throw e; error = error || e; }
+    if (text) { ui.note(["Распознавание", "да, «" + text.slice(0, 40) + "»"]); return { line: "Услышал: «" + text + "»" }; }
+    if (error) throw error;
+    ui.note(["Распознавание", "есть, но текста нет"]);
+    return { line: "Распознавание есть, но текста не пришло" };
+  }
+
+  // ---------- 5. What a live connection would need ----------
+  async function link(ui) {
+    var line = "WebRTC " + yes(has(function () { return window.RTCPeerConnection; })) +
+      ", WebSocket " + yes(has(function () { return window.WebSocket; })) +
+      ", AudioWorklet " + yes(has(function () { return window.AudioWorkletNode && "audioWorklet" in AudioContext.prototype; })) +
+      ", wakeLock " + yes(has(function () { return navigator.wakeLock; }));
+    ui.note(["Связь", line]);
+    return { line: line };
+  }
+
+  // ---------- 6. Camera ----------
+  async function camera(ui) {
+    ui.say("Жду камеру. Если очки спросят, разреши");
+    var stream = await grab({ video: true }), track = stream.getVideoTracks()[0], s = settings(track);
+    var video = el("video");
+    video.muted = true;
+    video.playsInline = true;
+    var ready = new Promise(function (ok, fail) {
+      video.addEventListener("loadeddata", ok);
+      video.addEventListener("error", function () { fail(problem("ошибка видео")); });
+    });
+    video.srcObject = stream;
+    trash.push(function () { video.srcObject = null; });
+    var p = video.play();
+    if (p) p.catch(function () {});
+    var size = s.width ? s.width + "×" + s.height : "размер не назван";
+    ui.note(["Камера", "да, " + size + ", кадр не пришёл"]);
+    try { await wait(ready, 8000); }
+    catch (e) { if (e === GONE) throw e; return { line: "Камера открылась, " + size + ", но кадра нет: " + errName(e) }; }
+    size = video.videoWidth + "×" + video.videoHeight;
+    var c = ui.shot || (ui.shot = ui.add(el("canvas")));
+    c.height = 150;
+    c.width = Math.max(1, Math.round(150 * video.videoWidth / Math.max(1, video.videoHeight)));
+    c.getContext("2d").drawImage(video, 0, 0, c.width, c.height);
+    ui.note(["Камера", "да, " + size]);
+    return { line: "Камера: да, " + size + ". Один кадр ниже, никуда не ушёл" };
+  }
+
+  var STEPS = [
+    { id: "mic", name: "Микрофон", title: "Микрофон: нажми и скажи «раз, два, три»", act: "Включить", intro: micIntro, go: mic },
+    { id: "rec", name: "Запись", title: "Запись: говори 4 секунды, потом услышишь себя", act: "Записать", intro: recordIntro, go: record },
+    { id: "duplex", name: "Сразу говорить и слушать", title: "Говорить и слушать сразу", act: "Начать", intro: duplexIntro, go: duplex },
+    { id: "speech", name: "Распознавание", title: "Распознавание: скажи «привет, это проверка»", act: "Слушай", intro: speechIntro, go: speech },
+    { id: "link", name: "Связь", title: "Связь: что есть в браузере", act: "Проверить", intro: function (ui) { ui.say("Никуда не подключаюсь, только смотрю"); }, go: link },
+    { id: "cam", name: "Камера", title: "Камера: один кадр", act: "Снять кадр", intro: function (ui) { ui.say("Кадр останется на этом экране"); }, go: camera }
+  ];
+
+  function screen(s) {
+    var busy = false, touched = false, shown = 0, replay = null;
+    var act = button(s.act, start), status = el("p", "", "status"), row = el("div", "", "row");
+    app.append(el("p", "Проба " + (state.step + 1) + " из " + STEPS.length, "dim"), el("h1", s.title), act, status, row);
+
+    var ui = {
+      add: function (n) { app.insertBefore(n, row); return n; },
+      say: function (text) { if (status.textContent !== text) status.textContent = text; },
+      fresh: function () { return !touched && status.isConnected; },
+      note: function () { state.fact[s.id] = Array.from(arguments); save(); }
+    };
+
+    function next() {
+      stop();
+      if (!state.fact[s.id]) ui.note([s.name, "пропустил"]);
+      state.step++;
+      save();
+      render();
+    }
+    // The buttons below: "skip" until there is a result, then "next" or the two answers.
+    function below(buttons) {
+      shown = Date.now();
+      row.textContent = "";
+      buttons.forEach(function (b) {
+        row.append(button(b[0], function () {
+          if (b[1] && Date.now() - shown < 600) return;   // a double pinch must not answer a screen nobody has read
+          if (b[1]) b[1]();
+          next();
+        }));
+      });
+    }
+
+    async function start() {
+      if (busy) return;
+      stop();
+      if (replay) return replay();
+      var mine = run, result;
+      busy = touched = true;
+      act.textContent = "Идёт проба";
+      below([["Пропустить"]]);
+      ui.note([s.name, "не закончил"]);
+      try {
+        result = await s.go(ui);
+      } catch (e) {
+        if (e === GONE || mine !== run) return;
+        var kept = state.fact[s.id].filter(function (f) { return f[0] !== s.name; });   // what was learnt before the failure
+        ui.note.apply(null, [[s.name, errName(e)]].concat(kept));
+        result = { line: errLine(e) };
+      }
+      if (mine !== run) return;
+      stop();
+      busy = false;
+      ui.say(result.line);
+      if (ui.level) ui.level(0);
+      replay = result.replay || null;
+      act.textContent = replay ? "Послушать ещё" : "Ещё раз";
+      below(result.answers || [["Дальше", function () {}]]);
+      row.firstChild.focus();
+      if (replay) replay();
+    }
+
+    onAbort = function () {
+      if (!busy) return;
+      busy = false;
+      act.textContent = "Ещё раз";
+      if (ui.level) ui.level(0);
+      ui.say("Остановил: страница была скрыта. Нажми ещё раз");
+      act.focus();
+    };
+    below([["Пропустить"]]);
+    s.intro(ui);
+    act.focus();
+  }
+
+  function result() {
+    var list = el("div", "", "list"), shown = Date.now();
+    STEPS.forEach(function (s) {
+      (state.fact[s.id] || [[s.name, "не запускал"]]).forEach(function (f) {
+        var p = el("p");
+        p.append(el("b", f[0] + ": "), f[1]);
+        list.append(p);
+      });
+    });
+    var again = button("Заново", function () {
+      if (Date.now() - shown < 1500) return;   // a second pinch right after the last answer must not erase everything
+      try { localStorage.removeItem(KEY); } catch (e) {}
+      state = { step: 0, fact: {} };
+      render();
+    });
+    again.style.marginTop = "auto";
+    app.append(el("h1", "Итог"), list, again);
+    again.focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  }
+
+  function render() {
+    stop();
+    onAbort = null;
+    app.textContent = "";
+    if (STEPS[state.step]) screen(STEPS[state.step]); else result();
+  }
+  function abort() { stop(); if (onAbort) onAbort(); }
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" && e.repeat) return e.preventDefault();   // one pinch, one press
+    var d = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] }[e.key];
+    if (!d) return;
+    e.preventDefault();
+    var all = Array.from(app.querySelectorAll("button")), from = document.activeElement;
+    if (all.indexOf(from) < 0) return all[0] && all[0].focus();
+    var a = from.getBoundingClientRect();
+    // The first button that lies fully on that side.
+    var to = all.filter(function (b) {
+      var r = b.getBoundingClientRect();
+      return d[1] > 0 ? r.top >= a.bottom : d[1] < 0 ? r.bottom <= a.top
+        : r.top === a.top && (d[0] > 0 ? r.left >= a.right : r.right <= a.left);
+    })[0];
+    if (to) to.focus(); else if (d[1]) window.scrollBy(0, d[1] * 150);
+  });
+  // The microphone and the camera never stay open behind a hidden page. A permission question may itself
+  // hide the page for a moment: nothing is open yet then, so the attempt goes on.
+  document.addEventListener("visibilitychange", function () { if (document.hidden && live) abort(); });
+  window.addEventListener("pagehide", abort);
+  render();
+})();
+</script>
+</body>
+</html>
