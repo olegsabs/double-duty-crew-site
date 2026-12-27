@@ -883,6 +883,7 @@ def form(t, city=None, service=None, sub=None):
       <label class="half">{t['f_city']}<select name="city">{city_opts}</select></label>
       <label class="half">{t['f_when']}<select name="when">{when_opts}</select></label>
       <label>{a['name']}<input name="name" maxlength="60" autocomplete="given-name"></label></div></details>
+      <input type="hidden" name="building">
       <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
       <label class="optin"><input type="checkbox" name="optin" value="yes"><span>{escape(t['optin'])} <a href="/privacy/">{escape(t['pp'])}</a> · <a href="/terms/">{escape(t['terms'])}</a></span></label>
       <div class="ts" data-ts></div>

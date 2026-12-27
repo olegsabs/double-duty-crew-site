@@ -185,10 +185,7 @@
   var DRAFT = 'ddc_draft', DRAFT_DAYS = 7;
   function draftSave(f) {
     var d = { t: Date.now() };
-    var old = {};
-    try { old = JSON.parse(localStorage.getItem(DRAFT) || 'null') || {}; } catch (e) {}
-    // The short form has no building field: what the visitor typed on the home page stays in the draft.
-    ['details', 'building', 'name', 'phone'].forEach(function (n) { if (f.elements[n]) d[n] = f.elements[n].value; else if (old[n]) d[n] = old[n]; });
+    ['details', 'building', 'name', 'phone'].forEach(function (n) { if (f.elements[n]) d[n] = f.elements[n].value; });
     var s = f.elements.service, so = s && s.options[s.selectedIndex];
     d.service = (so && so.getAttribute('data-key')) || 0;
     if (f.elements.when) d.when = f.elements.when.selectedIndex;
@@ -234,7 +231,10 @@
     var btns = [].slice.call(box.querySelectorAll('button'));
     function paint() {
       var o = sel.options[sel.selectedIndex], key = o && !o.disabled && o.getAttribute('data-key');
-      btns.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.key === key ? 'true' : 'false'); });
+      var seen = !key;
+      btns.forEach(function (b) { var on = b.dataset.key === key; seen = seen || on; b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+      // A service from a saved draft that has no picture stays visible in the select.
+      f.querySelector('[data-svc]').hidden = seen;
     }
     btns.forEach(function (b) {
       b.addEventListener('click', function () {
@@ -246,7 +246,6 @@
     f.addEventListener('change', paint);
     f.addEventListener('reset', function () { setTimeout(paint); });
     window.addEventListener('pageshow', paint);
-    f.querySelector('[data-svc]').hidden = true;
     box.hidden = false;
     paint();
   }
