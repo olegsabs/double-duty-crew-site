@@ -431,11 +431,6 @@ textarea{resize:vertical}
 #v2-sent{margin-top:26px}
 #v2-sent p{margin-top:14px}
 #v2-sent textarea{margin-block:20px}
-footer{background:var(--ink);color:var(--sand);padding-block:40px 24px}
-footer .v2-wrap>div{display:flex;align-items:center;gap:0 28px;flex-wrap:wrap;padding-block:14px;font-size:14px}
-footer .v2-wrap>div:first-child{flex-direction:column;align-items:flex-start}
-footer .v2-wrap>div+div{border-top:1px solid #ffffff35;font-size:13px;color:#d9ded6}
-footer .v2-wrap>div>span{margin:10px 0}
 /* On a phone a chosen thing keeps only its tick: six dark tags would hide the room, and the price is in the lines below. */
 @media(max-width:579px){
  .v2-tag:has(:checked){padding-inline:6px;gap:0}
@@ -452,8 +447,6 @@ footer .v2-wrap>div>span{margin:10px 0}
  .v2-fields :is(.v2-city,.v2-when,.v2-name,.v2-phone){grid-column:auto}
 }
 @media(min-width:580px){
- footer .v2-wrap>div:first-child{flex-direction:row;align-items:center}
- footer .v2-wrap>div>span{margin-right:auto}
 }
 @media(min-width:940px){
  #qform{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);grid-template-rows:auto auto 1fr;align-items:start}
