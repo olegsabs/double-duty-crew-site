@@ -60,21 +60,20 @@ def order(b, t, r, c, svc):
 def photo(r, c, name, eager=False):
     w, h = r["photos"][name]
     f = f'/furniture-reviews/{r["slug"]}-{name}'
-    more = "".join(f"{f}-{x}.webp {x}w, " for x in (1440, 2400) if x < w and name == "cover")
     cap = escape(c["caps"][name])
-    return (f'<figure><img src="{f}-720.webp" srcset="{f}-720.webp 720w, {more}{f}-{w}.webp {w}w" sizes="(min-width:900px) 46vw, 92vw" width="{w}" height="{h}" '
+    return (f'<figure><img src="{f}-720.webp" srcset="{f}-720.webp 720w, {f}-{w}.webp {w}w" sizes="(min-width:900px) 46vw, 92vw" width="{w}" height="{h}" '
             + ('fetchpriority="high"' if eager else 'loading="lazy"') + f' decoding="async" alt="{escape(r["product"])}. {cap}"><figcaption>{cap}</figcaption></figure>')
 
 
 def live(r, c):
-    """The 3D model to open and turn: nothing of it is loaded before the visitor asks for it (a mouse: when it comes into view)."""
+    """The 3D model to open and turn, first thing in the article. The picture stands in until the model has loaded, after the page itself."""
     f = f'/furniture-reviews/{r["slug"]}'
-    return (f'<section class="sec" id="model"><div class="wrap"><h2>{escape(c["live_h"])}</h2><p class="fr-how">{escape(c["live_p"])}</p>'
+    return (f'<div class="fr-model" id="model">'
             f'<div class="fr-live" data-live="{f}-3d/" data-err="{escape(c["live_err"])}" data-wait="{escape(c["live_wait"])}" data-name="{escape(r["product"])}. {escape(c["live_cap"])}">'
-            f'<img src="{f}-model-1200.webp" width="1200" height="750" loading="lazy" decoding="async" alt="">'
+            f'<picture><source media="(max-width:699px)" srcset="{f}-model-tall-1000.webp" width="1000" height="1000"><img src="{f}-model-wide-2400.webp" srcset="{f}-model-wide-1300.webp 1300w, {f}-model-wide-2400.webp 2400w" sizes="(min-width:1400px) 1290px, 92vw" width="2400" height="1200" fetchpriority="high" decoding="async" alt="{escape(r["product"])}. {escape(c["live_cap"])}"></picture>'
             f'<button class="btn btn-accent" type="button">{escape(c["live_go"])}</button><p class="fr-note" role="status"></p></div>'
             f'<div class="fr-keys" hidden><button class="btn btn-light" type="button" data-all="{escape(c["live_all"])}" data-shut="{escape(c["live_shut"])}">{escape(c["live_all"])}</button></div>'
-            f'<p class="fr-cap">{escape(c["live_cap"])}</p></div></section>\n<script type="module" src="/furniture-reviews/3d/page.js"></script>')
+            f'<p class="fr-cap">{escape(c["live_p"])} {escape(c["live_cap"])}</p></div>\n<script type="module" src="/furniture-reviews/3d/page.js"></script>')
 
 
 def drawing(r, p):
@@ -124,21 +123,21 @@ def page(b, lang, r):
                    for k, h, (name, val) in zip(("guess", "real", "next"), r["hours"], c["bars"]))
     facts = "".join(f"<li><b>{escape(n)}</b><span>{escape(x)}</span></li>" for n, x in c["facts"])
     ask = money(r, c["ask"])
+    model = live(r, c) if r.get("model") else ""
     html = b.head({**t, "quote_btn": escape(ask)}, f'{c["h1"]} | {b.SITE["name"]}', c["desc"], path, paths, [ld]).replace('top-cta" href="#quote"', 'top-cta" href="#next"').replace("</head>", f"<style>{CSS}</style>\n</head>", 1)
     html += f"""<main id="main">
 <article>
 <section class="hero hero-text"><div class="wrap">
   <a class="back" href="{b.svc_url(lang, 'furniture-assembly')}">{escape(svc)}</a>
-  <div class="fr-top"><div>
+  <div class="{'fr-first' if model else 'fr-top'}"><div>
   <p class="fr-eye">{escape(c['eyebrow'])}</p>
   <h1>{escape(c['h1'])}</h1>
-  <p class="lead">{escape(c['lead'])}</p>
+  {model}<p class="lead">{escape(c['lead'])}</p>
   <p class="from">{escape(c['meta'])}</p>
   <div class="cta"><a class="btn btn-accent" href="#next">{escape(ask)}{b.icon("right")}</a></div>
-  </div>{photo(r, c, 'cover' if r.get("model") else 'open', True)}</div>
+  </div>{"" if model else photo(r, c, 'open', True)}</div>
   <ul class="fr-facts">{facts}</ul>
 </div></section>
-{live(r, c) if r.get("model") else ""}
 {b.sec(escape(c['time_h']), f'<ul class="fr-bars">{bars}</ul>', escape(c['time_p']))}
 <section class="sec"><div class="wrap"><h2>{escape(c['shots_h'])}</h2><div class="fr-shots">{photo(r, c, "open") if r.get("model") else ""}{photo(r, c, 'closed')}{photo(r, c, 'drawers')}<figure>{drawing(r, c['pic'])}<figcaption>{escape(c['caps']['size'])}</figcaption></figure>{photo(r, c, 'boxes')}</div></div></section>
 {b.sec(escape(c['minus_h']), f'<ol class="steps fr-list">{points(c["minus"])}</ol>')}
