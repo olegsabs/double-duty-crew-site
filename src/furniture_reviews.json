@@ -16,6 +16,10 @@
    "boxes": [
     1300,
     954
+   ],
+   "cover": [
+    3840,
+    2400
    ]
   },
   "slug": "meble-aria-117-wardrobe",
@@ -30,11 +34,6 @@
    7.28,
    5.5
   ],
-  "links": {
-   "buy": "https://www.meblefurniture.com/products/aria-3d-exex-wardrobe-with-3-mirrors",
-   "overstock": "https://www.overstock.com/products/aria-3d-exex-wardrobe-with-3-mirrors-37844242",
-   "manuals": "https://www.meblefurniture.com/pages/instruction-manuals-assembly-videos"
-  },
   "size": {
    "width": 117.3,
    "height": 81.1,
@@ -85,7 +84,7 @@
    "minus": [
     [
      "The manual is not detailed enough.",
-     "You can't work it out at a glance, you have to read it closely. We are not the only ones: a buyer who gave this model five stars on [Overstock](overstock) in 2023 also wrote that some pictures in it were wrong."
+     "You can't work it out at a glance, you have to read it closely. We are not the only ones: a buyer who gave this model five stars on Overstock in 2023 also wrote that some pictures in it were wrong."
     ],
     [
      "One panel, many roles.",
@@ -104,7 +103,7 @@
     ],
     [
      "Watch the video first.",
-     "A QR code on the box leads to it; it is also on [Meble's manuals page](manuals)."
+     "A QR code on the box leads to it."
     ],
     [
      "The thin plywood strips are packaging.",
@@ -120,7 +119,7 @@
     ]
    ],
    "cost_h": "What it really costs",
-   "cost": "The wardrobe is [{store} at Meble](buy), shipping included, as of December 25, 2026. We charge {work} to assemble it: $[A4s] for each of its five sections. That price holds if everything is as in the photos and description. Together that is {total}, so budget for it before you order.",
+   "cost": "The wardrobe is {store} on Meble's website, shipping included, as of December 25, 2026. We charge {work} to assemble it: $[A4s] for each of its five sections. That price holds if everything is as in the photos and description. Together that is {total}, so budget for it before you order. Overstock lists a set of the same sizes and parts from {other} (December 27, 2026): check the color and the delivery before you pay.",
    "yes_h": "It makes sense if",
    "yes": [
     "you have a free wall wider than 117 inches and no built-in closet",
@@ -135,7 +134,7 @@
    "say_h": "Is it worth {store}? Yes.",
    "say": "Once it is up, it looks solid, close to a custom piece, although it is built from ready-made modules. The hardware is good quality, the doors are well made and slide smoothly, and neat caps hide the holes you don't use. Assembly takes patience. The result is worth it.",
    "paid_h": "Who paid for this review",
-   "paid": "Nobody. Our client bought the wardrobe and paid us to assemble it. Meble did not pay us and has not seen this text, and the links earn us nothing. Our interest is plain: we assemble furniture for a living. Double Duty Crew is not affiliated with Meble or Overstock.",
+   "paid": "Nobody. Our client bought the wardrobe and paid us to assemble it. Meble did not pay us and has not seen this text. There are no store links on this page. Our interest is plain: we assemble furniture for a living. Double Duty Crew is not affiliated with Meble or Overstock.",
    "src": "Box weights are from the labels. Size and layout are from Meble's product page. The time is from our arrival by phone location to the end of work as we remember it. The photos are ours. The drawing is ours too, to scale in width and height.",
    "pic": {
     "w": "117.3 in",
@@ -151,8 +150,45 @@
     "closed": "Closed: three sliding mirrors in the middle, a hinged door on each side.",
     "drawers": "Two drawers are behind the left mirror.",
     "boxes": "Seven of the eight boxes. Read the numbers: the middle unit is packages 1 to 4, each side unit is 1 and 2.",
-    "size": "Sizes, from Meble's product page. Depth 26 inches."
-   }
+    "size": "Sizes, from Meble's product page. Depth 26 inches.",
+    "cover": "A 3D picture, not a photo: we built it from the maker's sizes and our own photos."
+   },
+   "live_h": "Open it yourself",
+   "live_p": "Pull a mirror sideways, tap a side door, drag the wall to look from another angle.",
+   "live_go": "Open the 3D model",
+   "live_all": "Open the doors",
+   "live_shut": "Close everything",
+   "live_wait": "Loading the wardrobe",
+   "live_err": "The 3D model did not open on this device. The photos below show the same wardrobe.",
+   "live_cap": "A 3D model we made from the maker's sizes and our photos. The room is invented.",
+   "ask": "Assembly of this wardrobe: {work}",
+   "next_h": "What next",
+   "next": [
+    [
+     "Still choosing.",
+     "Count both at once: the wardrobe {store} and assembly {work}. Looking at another model? Text us the link and we will tell you the assembly price before you buy.",
+     "Text the link",
+     "sms"
+    ],
+    [
+     "Ordered it, or the boxes are home.",
+     "Pick a day. Two assemblers, {work}. The price holds if the wardrobe is the one in this review.",
+     "Pick a day",
+     "form"
+    ],
+    [
+     "Started and got stuck.",
+     "Text us a photo of what is already built. From it we see how much is left and give you a price.",
+     "Text a photo",
+     "sms"
+    ]
+   ],
+   "next_p": "We assemble in Miami-Dade, Broward and Palm Beach. Live elsewhere? The tips above are yours.",
+   "form_h": "Book assembly of this wardrobe",
+   "form_p": "Meble Aria 117\", two assemblers, {work}. Leave a day and a number. We confirm within an hour, 8 AM to 8 PM.",
+   "form_photo": "Different model or set? After the request, text a photo of the label on the box to [PH]. It shows the model and the number of boxes.",
+   "form_when": "The wardrobe has not arrived yet",
+   "bar": "Book assembly, {work}"
   },
   "ru": {
    "eyebrow": "Обзор от тех, кто собирал",
@@ -198,7 +234,7 @@
    "minus": [
     [
      "Инструкция недостаточно подробная.",
-     "С ходу не разберёшься, надо вычитывать. И так думаем не только мы: покупатель, который в 2023 году поставил этой модели пять звёзд на [Overstock](overstock), тоже написал, что часть картинок в ней неверная."
+     "С ходу не разберёшься, надо вычитывать. И так думаем не только мы: покупатель, который в 2023 году поставил этой модели пять звёзд на Overstock, тоже написал, что часть картинок в ней неверная."
     ],
     [
      "Одна стенка на все случаи.",
@@ -217,7 +253,7 @@
     ],
     [
      "Сначала посмотрите видео.",
-     "На коробке есть QR-код, и оно же лежит на [странице инструкций Meble](manuals)."
+     "К нему ведёт QR-код на коробке."
     ],
     [
      "Тонкие полоски фанеры — это упаковка.",
@@ -233,7 +269,7 @@
     ]
    ],
    "cost_h": "Сколько это стоит на самом деле",
-   "cost": "Шкаф стоит [{store} у Meble](buy) с доставкой, цена на 25 декабря 2026 года. Наша сборка стоит {work}: по $[A4s] за каждую из пяти секций. Цена верна, если всё как на фото и в описании. Вместе {total}, и считать это надо до заказа.",
+   "cost": "Шкаф стоит {store} на сайте Meble с доставкой, цена на 25 декабря 2026 года. Наша сборка стоит {work}: по $[A4s] за каждую из пяти секций. Цена верна, если всё как на фото и в описании. Вместе {total}, и считать это надо до заказа. На Overstock набор тех же размеров и состава стоит от {other}, цена на 27 декабря 2026 года: перед оплатой сверьте цвет и доставку.",
    "yes_h": "Есть смысл, если",
    "yes": [
     "есть свободная стена шире 117 дюймов (3 метра) и нет встроенной гардеробной",
@@ -248,7 +284,7 @@
    "say_h": "Стоит ли он {store}? Да.",
    "say": "В собранном виде он выглядит солидно, почти как мебель на заказ, хотя складывается из готовых модулей. Фурнитура качественная, двери сделаны хорошо и ездят мягко, лишние отверстия спрятаны под аккуратными накладками. Сборка требует терпения, но результат того стоит.",
    "paid_h": "Кто заплатил за этот обзор",
-   "paid": "Никто. Шкаф купил наш клиент, он же заплатил за сборку. Meble нам не платил и этого текста не видел, за ссылки мы ничего не получаем. Наш интерес простой: мы зарабатываем сборкой мебели. Double Duty Crew не связана ни с Meble, ни с Overstock.",
+   "paid": "Никто. Шкаф купил наш клиент, он же заплатил за сборку. Meble нам не платил и этого текста не видел. Ссылок на магазины здесь нет. Наш интерес простой: мы зарабатываем сборкой мебели. Double Duty Crew не связана ни с Meble, ни с Overstock.",
    "src": "Вес коробок взят с этикеток. Размеры и устройство — со страницы Meble. Время считали от приезда по геолокации телефона до конца работы по нашей памяти. Фото наши. Рисунок тоже наш, ширина и высота в масштабе.",
    "pic": {
     "w": "117,3 дюйма",
@@ -264,8 +300,45 @@
     "closed": "Закрыт: посередине три раздвижных зеркала, по бокам распашные двери.",
     "drawers": "Два ящика прячутся за левым зеркалом.",
     "boxes": "Семь из восьми коробок. Смотрите на номера: средний шкаф идёт местами 1–4, каждый боковой местами 1 и 2.",
-    "size": "Размеры со страницы Meble. Глубина 26 дюймов."
-   }
+    "size": "Размеры со страницы Meble. Глубина 26 дюймов.",
+    "cover": "Это 3D-изображение, не фото: мы сделали его по размерам производителя и своим снимкам."
+   },
+   "live_h": "Откройте его сами",
+   "live_p": "Потяните зеркало в сторону, нажмите на боковую дверь, проведите по стене, чтобы посмотреть с другой стороны.",
+   "live_go": "Открыть 3D-модель",
+   "live_all": "Открыть двери",
+   "live_shut": "Закрыть всё",
+   "live_wait": "Загружаем шкаф",
+   "live_err": "На этом устройстве 3D-модель не открылась. Тот же шкаф есть на фото ниже.",
+   "live_cap": "3D-модель, которую мы сделали по размерам производителя и своим фото. Комната придумана.",
+   "ask": "Сборка этого шкафа: {work}",
+   "next_h": "Что дальше",
+   "next": [
+    [
+     "Ещё выбираете.",
+     "Считайте сразу вместе: шкаф {store} и сборка {work}. Смотрите другую модель? Пришлите ссылку на неё, и мы назовём цену сборки до покупки.",
+     "Прислать ссылку",
+     "sms"
+    ],
+    [
+     "Уже заказали или коробки дома.",
+     "Выберите день. Двое сборщиков, {work}. Цена верна, если шкаф тот же, что в обзоре.",
+     "Выбрать день",
+     "form"
+    ],
+    [
+     "Начали и застряли.",
+     "Пришлите фото того, что уже собрано. По нему мы поймём, сколько осталось, и назовём цену.",
+     "Прислать фото",
+     "sms"
+    ]
+   ],
+   "next_p": "Собираем в Miami-Dade, Broward и Palm Beach. Живёте в другом месте? Советы выше ваши.",
+   "form_h": "Заказать сборку этого шкафа",
+   "form_p": "Meble Aria 117\", двое сборщиков, {work}. Оставьте день и номер. Подтвердим в течение часа, с 8:00 до 20:00.",
+   "form_photo": "Другая модель или комплект? После заявки пришлите фото этикетки с коробки на [PH]. На ней модель и число коробок.",
+   "form_when": "Шкаф ещё не привезли",
+   "bar": "Собрать за {work}"
   },
   "uk": {
    "eyebrow": "Огляд від тих, хто збирав",
@@ -311,7 +384,7 @@
    "minus": [
     [
      "Інструкція недостатньо докладна.",
-     "З першого погляду не розберешся, треба вчитуватися. І так думаємо не лише ми: покупець, який у 2023 році поставив цій моделі п'ять зірок на [Overstock](overstock), теж написав, що частина картинок у ній неправильна."
+     "З першого погляду не розберешся, треба вчитуватися. І так думаємо не лише ми: покупець, який у 2023 році поставив цій моделі п'ять зірок на Overstock, теж написав, що частина картинок у ній неправильна."
     ],
     [
      "Одна стінка на всі випадки.",
@@ -330,7 +403,7 @@
     ],
     [
      "Спочатку подивіться відео.",
-     "На коробці є QR-код, і воно ж лежить на [сторінці інструкцій Meble](manuals)."
+     "До нього веде QR-код на коробці."
     ],
     [
      "Тонкі смужки фанери — це пакування.",
@@ -346,7 +419,7 @@
     ]
    ],
    "cost_h": "Скільки це коштує насправді",
-   "cost": "Шафа коштує [{store} у Meble](buy) з доставкою, ціна на 25 грудня 2026 року. Наше збирання коштує {work}: по $[A4s] за кожну з п'яти секцій. Ціна правильна, якщо все як на фото і в описі. Разом {total}, і рахувати це треба до замовлення.",
+   "cost": "Шафа коштує {store} на сайті Meble з доставкою, ціна на 25 грудня 2026 року. Наше збирання коштує {work}: по $[A4s] за кожну з п'яти секцій. Ціна правильна, якщо все як на фото і в описі. Разом {total}, і рахувати це треба до замовлення. На Overstock набір тих самих розмірів і складу коштує від {other}, ціна на 27 грудня 2026 року: перед оплатою звірте колір і доставку.",
    "yes_h": "Є сенс, якщо",
    "yes": [
     "є вільна стіна, ширша за 117 дюймів (3 метри), і немає вбудованої гардеробної",
@@ -361,7 +434,7 @@
    "say_h": "Чи варта вона {store}? Так.",
    "say": "У зібраному вигляді вона має солідний вигляд, майже як меблі на замовлення, хоча складається з готових модулів. Фурнітура якісна, двері зроблені добре і їздять м'яко, зайві отвори сховані під акуратними накладками. Збирання потребує терпіння, але результат того вартий.",
    "paid_h": "Хто заплатив за цей огляд",
-   "paid": "Ніхто. Шафу купив наш клієнт, він же заплатив за збирання. Meble нам не платив і цього тексту не бачив, за посилання ми нічого не отримуємо. Наш інтерес простий: ми заробляємо збиранням меблів. Double Duty Crew не пов'язана ні з Meble, ні з Overstock.",
+   "paid": "Ніхто. Шафу купив наш клієнт, він же заплатив за збирання. Meble нам не платив і цього тексту не бачив. Посилань на магазини тут немає. Наш інтерес простий: ми заробляємо збиранням меблів. Double Duty Crew не пов'язана ні з Meble, ні з Overstock.",
    "src": "Вага коробок узята з етикеток. Розміри й будова — зі сторінки Meble. Час рахували від приїзду за геолокацією телефона до кінця роботи з нашої пам'яті. Фото наші. Малюнок теж наш, ширина і висота в масштабі.",
    "pic": {
     "w": "117,3 дюйма",
@@ -377,8 +450,45 @@
     "closed": "Зачинена: посередині три розсувні дзеркала, з боків розпашні двері.",
     "drawers": "Дві шухляди ховаються за лівим дзеркалом.",
     "boxes": "Сім із восьми коробок. Дивіться на номери: середня шафа йде місцями 1–4, кожна бічна місцями 1 і 2.",
-    "size": "Розміри зі сторінки Meble. Глибина 26 дюймів."
-   }
+    "size": "Розміри зі сторінки Meble. Глибина 26 дюймів.",
+    "cover": "Це 3D-зображення, не фото: ми зробили його за розмірами виробника і своїми знімками."
+   },
+   "live_h": "Відкрийте її самі",
+   "live_p": "Потягніть дзеркало вбік, натисніть на бічні дверцята, проведіть по стіні, щоб подивитися з іншого боку.",
+   "live_go": "Відкрити 3D-модель",
+   "live_all": "Відкрити дверцята",
+   "live_shut": "Закрити все",
+   "live_wait": "Завантажуємо шафу",
+   "live_err": "На цьому пристрої 3D-модель не відкрилася. Та сама шафа є на фото нижче.",
+   "live_cap": "3D-модель, яку ми зробили за розмірами виробника і своїми фото. Кімната вигадана.",
+   "ask": "Збирання цієї шафи: {work}",
+   "next_h": "Що далі",
+   "next": [
+    [
+     "Ще обираєте.",
+     "Рахуйте одразу разом: шафа {store} і збирання {work}. Дивитеся іншу модель? Надішліть посилання на неї, і ми назвемо ціну збирання до покупки.",
+     "Надіслати посилання",
+     "sms"
+    ],
+    [
+     "Вже замовили або коробки вдома.",
+     "Оберіть день. Двоє складальників, {work}. Ціна правильна, якщо шафа та сама, що в огляді.",
+     "Обрати день",
+     "form"
+    ],
+    [
+     "Почали й застрягли.",
+     "Надішліть фото того, що вже зібрано. За ним ми зрозуміємо, скільки лишилося, і назвемо ціну.",
+     "Надіслати фото",
+     "sms"
+    ]
+   ],
+   "next_p": "Збираємо в Miami-Dade, Broward і Palm Beach. Живете деінде? Поради вище ваші.",
+   "form_h": "Замовити збирання цієї шафи",
+   "form_p": "Meble Aria 117\", двоє складальників, {work}. Залиште день і номер. Підтвердимо протягом години, з 8:00 до 20:00.",
+   "form_photo": "Інша модель чи комплект? Після заявки надішліть фото етикетки з коробки на [PH]. На ній модель і кількість коробок.",
+   "form_when": "Шафу ще не привезли",
+   "bar": "Зібрати за {work}"
   },
   "es": {
    "eyebrow": "Reseña de quienes lo armaron",
@@ -424,7 +534,7 @@
    "minus": [
     [
      "El manual no es lo bastante detallado.",
-     "No se entiende a primera vista, hay que leerlo con cuidado. No somos los únicos: un comprador que en 2023 le dio cinco estrellas a este modelo en [Overstock](overstock) también escribió que algunas imágenes estaban mal."
+     "No se entiende a primera vista, hay que leerlo con cuidado. No somos los únicos: un comprador que en 2023 le dio cinco estrellas a este modelo en Overstock también escribió que algunas imágenes estaban mal."
     ],
     [
      "Un panel para todo.",
@@ -443,7 +553,7 @@
     ],
     [
      "Vea primero el video.",
-     "Un código QR en la caja lleva a él; también está en la [página de manuales de Meble](manuals)."
+     "Un código QR en la caja lleva a él."
     ],
     [
      "Las tiras finas de madera contrachapada son embalaje.",
@@ -459,7 +569,7 @@
     ]
    ],
    "cost_h": "Lo que cuesta de verdad",
-   "cost": "El armario cuesta [{store} en Meble](buy), envío incluido, al 25 de diciembre de 2026. Nosotros cobramos {work} por armarlo: $[A4s] por cada una de sus cinco secciones. El precio vale si todo es como en las fotos y la descripción. En total son {total}, así que cuéntelo antes de pedirlo.",
+   "cost": "El armario cuesta {store} en la página de Meble, envío incluido, al 25 de diciembre de 2026. Nosotros cobramos {work} por armarlo: $[A4s] por cada una de sus cinco secciones. El precio vale si todo es como en las fotos y la descripción. En total son {total}, así que cuéntelo antes de pedirlo. En Overstock, un conjunto con las mismas medidas y piezas cuesta desde {other} (27 de diciembre de 2026): revise el color y la entrega antes de pagar.",
    "yes_h": "Conviene si",
    "yes": [
     "tiene una pared libre de más de 117 pulgadas y no tiene clóset empotrado",
@@ -474,7 +584,7 @@
    "say_h": "¿Vale {store}? Sí.",
    "say": "Ya armado se ve sólido, casi como un mueble a medida, aunque se compone de módulos ya hechos. Los herrajes son de buena calidad, las puertas están bien hechas y corren suave, y unas tapas discretas esconden los agujeros que sobran. Armarlo exige paciencia. El resultado lo vale.",
    "paid_h": "Quién pagó esta reseña",
-   "paid": "Nadie. Nuestro cliente compró el armario y nos pagó por armarlo. Meble no nos pagó ni ha visto este texto, y los enlaces no nos dejan nada. Nuestro interés es claro: vivimos de armar muebles. Double Duty Crew no está afiliada a Meble ni a Overstock.",
+   "paid": "Nadie. Nuestro cliente compró el armario y nos pagó por armarlo. Meble no nos pagó ni ha visto este texto. En esta página no hay enlaces a tiendas. Nuestro interés es claro: vivimos de armar muebles. Double Duty Crew no está afiliada a Meble ni a Overstock.",
    "src": "Los pesos son de las etiquetas de las cajas. Las medidas y la distribución son de la página de Meble. El tiempo va desde nuestra llegada, según la ubicación del teléfono, hasta el final del trabajo, según recordamos. Las fotos son nuestras. El dibujo también, a escala en ancho y alto.",
    "pic": {
     "w": "117.3 in",
@@ -490,8 +600,47 @@
     "closed": "Cerrado: tres espejos corredizos en el centro y una puerta abatible a cada lado.",
     "drawers": "Detrás del espejo izquierdo hay dos cajones.",
     "boxes": "Siete de las ocho cajas. Fíjese en los números: el módulo central son los paquetes 1 a 4 y cada lateral, 1 y 2.",
-    "size": "Medidas de la página de Meble. Fondo: 26 pulgadas."
-   }
-  }
+    "size": "Medidas de la página de Meble. Fondo: 26 pulgadas.",
+    "cover": "Imagen 3D, no una foto: la hicimos con las medidas del fabricante y nuestras propias fotos."
+   },
+   "live_h": "Ábralo usted mismo",
+   "live_p": "Deslice un espejo, toque una puerta lateral o arrastre la pared para verlo desde otro ángulo.",
+   "live_go": "Abrir el modelo 3D",
+   "live_all": "Abrir las puertas",
+   "live_shut": "Cerrar todo",
+   "live_wait": "Cargando el armario",
+   "live_err": "El modelo 3D no se abrió en este dispositivo. Las fotos de abajo muestran el mismo armario.",
+   "live_cap": "Modelo 3D que hicimos con las medidas del fabricante y nuestras fotos. La habitación es inventada.",
+   "ask": "Montaje de este armario: {work}",
+   "next_h": "Qué sigue",
+   "next": [
+    [
+     "Todavía está eligiendo.",
+     "Sume las dos cosas: el armario {store} y el montaje {work}. ¿Mira otro modelo? Envíenos el enlace y le diremos el precio del montaje antes de comprar.",
+     "Enviar el enlace",
+     "sms"
+    ],
+    [
+     "Ya lo pidió o las cajas están en casa.",
+     "Elija un día. Dos montadores, {work}. El precio vale si el armario es el de esta reseña.",
+     "Elegir un día",
+     "form"
+    ],
+    [
+     "Empezó y se atascó.",
+     "Envíenos una foto de lo que ya está montado. Con ella vemos cuánto falta y le damos un precio.",
+     "Enviar una foto",
+     "sms"
+    ]
+   ],
+   "next_p": "Montamos en Miami-Dade, Broward y Palm Beach. ¿Vive en otro lugar? Los consejos de arriba son suyos.",
+   "form_h": "Reservar el montaje de este armario",
+   "form_p": "Meble Aria 117\", dos montadores, {work}. Deje un día y un número. Confirmamos en una hora, de 8:00 a 20:00.",
+   "form_photo": "¿Otro modelo o conjunto? Después de la solicitud, envíe una foto de la etiqueta de la caja al [PH]. Muestra el modelo y el número de cajas.",
+   "form_when": "El armario aún no ha llegado",
+   "bar": "Montaje por {work}"
+  },
+  "model": false,
+  "store_other": 2414
  }
 ]
