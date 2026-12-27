@@ -122,4 +122,4 @@ def page(b, lang, r):
 {b.form(t, None, svc)}
 </main>
 """
-    return html + b.footer(t)
+    return html + b.footer({**t, "sticky_text": False})
