@@ -172,8 +172,8 @@
     ],
     [
      "Ordered it, or the boxes are home.",
-     "Pick a day. Two assemblers, {work}. The price holds if the wardrobe is the one in this review.",
-     "Pick a day",
+     "Leave your number and we will pick the day together. Two assemblers, {work}. The price holds if the wardrobe is the one in this review.",
+     "Leave your number",
      "form"
     ],
     [
@@ -336,8 +336,8 @@
     ],
     [
      "Уже заказали или коробки дома.",
-     "Выберите день. Двое сборщиков, {work}. Цена верна, если шкаф тот же, что в обзоре.",
-     "Выбрать день",
+     "Оставьте номер, день выберем вместе. Двое сборщиков, {work}. Цена верна, если шкаф тот же, что в обзоре.",
+     "Оставить номер",
      "form"
     ],
     [
@@ -500,8 +500,8 @@
     ],
     [
      "Вже замовили або коробки вдома.",
-     "Оберіть день. Двоє складальників, {work}. Ціна правильна, якщо шафа та сама, що в огляді.",
-     "Обрати день",
+     "Залиште номер, день оберемо разом. Двоє складальників, {work}. Ціна правильна, якщо шафа та сама, що в огляді.",
+     "Залишити номер",
      "form"
     ],
     [
@@ -664,8 +664,8 @@
     ],
     [
      "Ya lo pidió o las cajas están en casa.",
-     "Elija un día. Dos montadores, {work}. El precio vale si el armario es el de esta reseña.",
-     "Elegir un día",
+     "Deje su número y elegimos el día juntos. Dos montadores, {work}. El precio vale si el armario es el de esta reseña.",
+     "Dejar mi número",
      "form"
     ],
     [
