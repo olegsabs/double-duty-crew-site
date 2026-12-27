@@ -34,7 +34,7 @@
     "cord",
     "Cord cover on the wall",
     "Hide that cord",
-    "A slim cover down the wall, ready to paint.",
+    "A slim cover down the wall. You buy it, we fit it.",
     "+$[W1d]"
    ],
    [
@@ -2974,7 +2974,7 @@
       {
        "k": "cord",
        "t": "Hide the TV cords",
-       "p": "A slim cover on the wall.",
+       "p": "A slim cover on the wall. You buy it, we fit it.",
        "tag": "$[W1d]",
        "img": "cord-tile",
        "first": [

@@ -168,9 +168,9 @@ const locales = {
     "Montaje de TV"
   ],
   "services.tvInfo": [
-    "До 65″ на ваш кронштейн, на деревянный каркас. Спрячем провода в настенный короб за $59.",
-    "До 65″ на ваш кронштейн, на дерев’яний каркас. Сховаємо дроти в настінний короб за $59.",
-    "Hasta 65″ con tu soporte sobre montantes de madera. Una canaleta de superficie oculta los cables por $59."
+    "До 65″ на ваш кронштейн, на деревянный каркас. Спрячем провода за $59, короб покупаете вы.",
+    "До 65″ на ваш кронштейн, на дерев’яний каркас. Сховаємо дроти за $59, короб купуєте ви.",
+    "Hasta 65″ con tu soporte sobre montantes de madera. Ocultamos los cables por $59; usted compra la canaleta."
   ],
   "services.lift": [
     "Перенос тяжестей",
