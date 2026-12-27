@@ -72,25 +72,43 @@ def video_ld(lang, slug, domain, page_url):
             "inLanguage": v["lang"], "transcript": " ".join(v["transcript"][lang]), "publisher": {"@id": domain + "/#business"}}
 
 
-def questions(answers, domain):
+def effect(cells, day):
+    """What changed in the search after the video. Only cells (query + engine) measured both before the
+    publishing day and in two later runs count; it is a before/after comparison, not proof of the cause."""
+    delta, compared = 0, 0
+    for history in cells.values():
+        before, after = [n for d, n in history if d < day], [n for d, n in history if d >= day]
+        if before and len(after) >= 2:
+            compared += 1
+            delta += sum(after[-2:]) / 2 - before[-1]
+    if not compared:
+        return "waiting"
+    return "up" if delta > 0 else "down" if delta < 0 else "same"
+
+
+def questions(answers, domain, geo=os.path.join(HERE, "..", "geo")):
     """The list the content factory reads: every client question that has a page, what the page answers,
-    whether it already has a video and whether searches for it still miss us. See geo/ANSWER-LAYER.md."""
-    geo = os.path.join(HERE, "..", "geo")
-    engines_queries = json.load(open(os.path.join(geo, "queries.json"), encoding="utf-8"))
-    last = {}   # query id -> its newest measurement
-    for run in sorted(glob.glob(os.path.join(geo, "runs", "*.json"))):
-        last.update(json.load(open(run, encoding="utf-8"))["results"])
+    whether searches for it miss us, and what its video changed. See geo/ANSWER-LAYER.md."""
+    tracked = json.load(open(os.path.join(geo, "queries.json"), encoding="utf-8"))
+    runs = [json.load(open(f, encoding="utf-8")) for f in sorted(glob.glob(os.path.join(geo, "runs", "*.json")))]
     out = []
     for a in answers:
-        lost, found = [], []
-        for q in engines_queries["queries"]:
-            seen = [n for e in engines_queries["engines"] if isinstance(n := last.get(str(q["id"]), {}).get(e), int)]
-            if q.get("page") == a["slug"] and seen:
-                (found if any(seen) else lost).append(q["q"])
-        url = f"{domain}/answers/{a['slug']}/"
-        out.append({"id": a["slug"], "priority": 1 if lost else 3 if found else 2, "has_video": a["slug"] in VIDEOS,
-                    "question": {l: a[l]["q"] for l in LANGS}, "answer": a["en"]["a"], "steps": a["en"]["steps"],
-                    "limits": a["en"]["note"], "lost_queries": lost, "page": url,
-                    "link": url + "?utm_source=youtube&utm_medium=video&utm_campaign=answers&utm_content={video}"})
-    out.sort(key=lambda q: (q["has_video"], q["priority"]))
-    return {"version": 1, "about": "Client questions for short answer videos. Priority 1: searches miss us, 2: not measured, 3: we are found.", "questions": out}
+        qs, cells, cited = [q for q in tracked["queries"] if q.get("page") == a["slug"]], {}, 0
+        for run in runs:
+            for q in qs:
+                r = run["results"].get(str(q["id"]), {})
+                cited += len(r.get("video_cited", []))
+                for e in tracked["engines"]:
+                    if isinstance(r.get(e), int):
+                        cells.setdefault((q["q"], e), []).append((run["date"], r[e]))
+        found = {q for (q, _), history in cells.items() if history[-1][1]}
+        lost = sorted({q for q, _ in cells} - found)
+        v, url = VIDEOS.get(a["slug"]), f"{domain}/answers/{a['slug']}/"
+        out.append({"id": a["slug"], "priority": 1 if lost else 3 if found else 2,
+                    "question": {l: a[l]["q"] for l in LANGS}, "answer": a["en"]["a"], "steps": a["en"]["steps"], "limits": a["en"]["note"],
+                    "tracked_queries": [q["q"] for q in qs], "lost_queries": lost,
+                    "video": {"youtube": v["youtube"], "date": v["date"], "effect": effect(cells, v["date"]), "cited": cited} if v else None,
+                    "page": url, "link": url + "?utm_source=youtube&utm_medium=video&utm_campaign=answers&utm_content={video}"})
+    out.sort(key=lambda q: (q["video"] is not None, q["priority"]))
+    return {"version": 1, "measured": runs[-1]["date"] if runs else None, "questions": out,
+            "about": "Client questions for answer videos. Priority 1: searches miss us, 2: not measured, 3: we are found. See geo/ANSWER-LAYER.md in the site's repository."}

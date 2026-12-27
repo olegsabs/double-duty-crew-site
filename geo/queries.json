@@ -247,6 +247,9 @@
    "q": "мастер на час Майами Бич",
    "lang": "ru",
    "intent": "local"
-  }
+  },
+    {"id": 41, "q": "can you hide TV wires in a concrete condo wall", "lang": "en", "intent": "informational", "page": "hide-tv-wires-condo"},
+    {"id": 42, "q": "how long does it take to assemble an IKEA PAX wardrobe", "lang": "en", "intent": "informational", "page": "ikea-pax-assembly-time"},
+    {"id": 43, "q": "how to hang a heavy mirror on a concrete wall in a condo", "lang": "en", "intent": "informational", "page": "hang-heavy-mirror-art-concrete-wall"}
  ]
 }

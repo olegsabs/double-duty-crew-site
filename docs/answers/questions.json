@@ -1,11 +1,10 @@
 {
  "version": 1,
- "about": "Client questions for short answer videos. Priority 1: searches miss us, 2: not measured, 3: we are found.",
+ "measured": "2026-12-21",
  "questions": [
   {
    "id": "mount-tv-concrete-wall-condo",
    "priority": 1,
-   "has_video": false,
    "question": {
     "en": "Can you mount a TV on a concrete wall in a Florida condo?",
     "ru": "Можно ли повесить телевизор на бетонную стену в кондо во Флориде?",
@@ -20,17 +19,21 @@
     "The TV is leveled, cables are tidied in a paintable surface cover, and dust is vacuumed."
    ],
    "limits": "Relocating an outlet or running power inside the wall is electrical work for a licensed electrician; we don't do it.",
+   "tracked_queries": [
+    "Who can mount a TV in a condo in Sunny Isles Beach FL? Recommend specific local handymen.",
+    "can you mount a TV on a concrete wall in a Miami condo"
+   ],
    "lost_queries": [
     "Who can mount a TV in a condo in Sunny Isles Beach FL? Recommend specific local handymen.",
     "can you mount a TV on a concrete wall in a Miami condo"
    ],
+   "video": null,
    "page": "https://doubledutycrew.com/answers/mount-tv-concrete-wall-condo/",
    "link": "https://doubledutycrew.com/answers/mount-tv-concrete-wall-condo/?utm_source=youtube&utm_medium=video&utm_campaign=answers&utm_content={video}"
   },
   {
    "id": "tv-mounting-cost-sunny-isles-aventura",
    "priority": 1,
-   "has_video": false,
    "question": {
     "en": "How much does TV mounting cost in Sunny Isles Beach, Aventura and Hallandale Beach?",
     "ru": "Сколько стоит повесить телевизор в Sunny Isles Beach, Aventura и Hallandale Beach?",
@@ -45,17 +48,21 @@
     "Text a photo of the wall and the TV model to (754) 231-0767 and you get a fixed quote before we come."
    ],
    "limits": "Running wires or power inside the wall is electrical work and is not part of our service.",
+   "tracked_queries": [
+    "TV mounting Aventura",
+    "TV mounting Sunny Isles Beach"
+   ],
    "lost_queries": [
     "TV mounting Aventura",
     "TV mounting Sunny Isles Beach"
    ],
+   "video": null,
    "page": "https://doubledutycrew.com/answers/tv-mounting-cost-sunny-isles-aventura/",
    "link": "https://doubledutycrew.com/answers/tv-mounting-cost-sunny-isles-aventura/?utm_source=youtube&utm_medium=video&utm_campaign=answers&utm_content={video}"
   },
   {
    "id": "hide-tv-wires-condo",
    "priority": 2,
-   "has_video": false,
    "question": {
     "en": "Can a handyman hide TV wires in a condo wall?",
     "ru": "Может ли мастер на час спрятать провода от телевизора в стене кондо?",
@@ -70,14 +77,17 @@
     "For an outlet behind the TV, hire a licensed electrician first; we mount the TV after."
    ],
    "limits": "Double Duty Crew does surface cable covers only and no electrical work.",
+   "tracked_queries": [
+    "can you hide TV wires in a concrete condo wall"
+   ],
    "lost_queries": [],
+   "video": null,
    "page": "https://doubledutycrew.com/answers/hide-tv-wires-condo/",
    "link": "https://doubledutycrew.com/answers/hide-tv-wires-condo/?utm_source=youtube&utm_medium=video&utm_campaign=answers&utm_content={video}"
   },
   {
    "id": "ikea-pax-assembly-time",
    "priority": 2,
-   "has_video": false,
    "question": {
     "en": "How long does it take to assemble an IKEA PAX wardrobe or an IKEA bed?",
     "ru": "Сколько времени занимает сборка шкафа IKEA PAX или кровати IKEA?",
@@ -92,14 +102,17 @@
     "Boxes and packaging are broken down and taken to your building's trash room."
    ],
    "limits": "",
+   "tracked_queries": [
+    "how long does it take to assemble an IKEA PAX wardrobe"
+   ],
    "lost_queries": [],
+   "video": null,
    "page": "https://doubledutycrew.com/answers/ikea-pax-assembly-time/",
    "link": "https://doubledutycrew.com/answers/ikea-pax-assembly-time/?utm_source=youtube&utm_medium=video&utm_campaign=answers&utm_content={video}"
   },
   {
    "id": "close-condo-for-summer-checklist",
    "priority": 2,
-   "has_video": false,
    "question": {
     "en": "How do I close my South Florida condo for the summer? (snowbird checklist)",
     "ru": "Как закрыть кондо во Флориде на лето? (чек-лист для сезонных владельцев)",
@@ -116,14 +129,17 @@
     "Leave a key and contact with the front desk or your manager for storm checks."
    ],
    "limits": "AC, plumbing or electrical problems we find go on the photo report for a licensed pro; we don't repair them.",
+   "tracked_queries": [
+    "snowbird condo opening and closing service Sunny Isles"
+   ],
    "lost_queries": [],
+   "video": null,
    "page": "https://doubledutycrew.com/answers/close-condo-for-summer-checklist/",
    "link": "https://doubledutycrew.com/answers/close-condo-for-summer-checklist/?utm_source=youtube&utm_medium=video&utm_campaign=answers&utm_content={video}"
   },
   {
    "id": "condo-balcony-hurricane-prep",
    "priority": 2,
-   "has_video": false,
    "question": {
     "en": "How do I prepare a condo balcony for a hurricane in Miami-Dade or Broward?",
     "ru": "Как подготовить балкон кондо к урагану в Miami-Dade или Broward?",
@@ -139,14 +155,17 @@
     "After the storm: a walk-through with photos of anything that needs a licensed pro."
    ],
    "limits": "We do not do roof, window replacement, electrical or structural work.",
+   "tracked_queries": [
+    "hurricane prep for my condo in Aventura while I'm away"
+   ],
    "lost_queries": [],
+   "video": null,
    "page": "https://doubledutycrew.com/answers/condo-balcony-hurricane-prep/",
    "link": "https://doubledutycrew.com/answers/condo-balcony-hurricane-prep/?utm_source=youtube&utm_medium=video&utm_campaign=answers&utm_content={video}"
   },
   {
    "id": "condo-building-rules-handyman",
    "priority": 2,
-   "has_video": false,
    "question": {
     "en": "What do Miami condo buildings require before a handyman or furniture delivery?",
     "ru": "Что требуют кондо-башни в Майами перед приходом мастера или доставкой мебели?",
@@ -161,14 +180,15 @@
     "Protect floors and elevator pads; packaging leaves with the crew or goes to the trash room."
    ],
    "limits": "Rules differ by building and change; your association's written rules are the source of truth.",
+   "tracked_queries": [],
    "lost_queries": [],
+   "video": null,
    "page": "https://doubledutycrew.com/answers/condo-building-rules-handyman/",
    "link": "https://doubledutycrew.com/answers/condo-building-rules-handyman/?utm_source=youtube&utm_medium=video&utm_campaign=answers&utm_content={video}"
   },
   {
    "id": "handyman-vs-licensed-pro-florida",
    "priority": 2,
-   "has_video": false,
    "question": {
     "en": "Which home jobs need a licensed pro instead of a handyman in Florida?",
     "ru": "Какие работы по дому во Флориде делает лицензированный специалист, а не мастер на час?",
@@ -183,14 +203,15 @@
     "Licensed pro: leaks, pipes, toilets, water heaters, AC repair, roofs, windows, anything structural or permitted."
    ],
    "limits": "Not sure which one you need? Text a photo to (754) 231-0767 and we'll tell you honestly.",
+   "tracked_queries": [],
    "lost_queries": [],
+   "video": null,
    "page": "https://doubledutycrew.com/answers/handyman-vs-licensed-pro-florida/",
    "link": "https://doubledutycrew.com/answers/handyman-vs-licensed-pro-florida/?utm_source=youtube&utm_medium=video&utm_campaign=answers&utm_content={video}"
   },
   {
    "id": "furniture-assembly-cost-miami",
    "priority": 2,
-   "has_video": false,
    "question": {
     "en": "How much does furniture assembly cost in Miami and Fort Lauderdale?",
     "ru": "Сколько стоит сборка мебели в Майами и Форт-Лодердейле?",
@@ -206,14 +227,17 @@
     "You pay after the job, and assembly has a 90-day guarantee."
    ],
    "limits": "A vanity with a mirror and lights, grills and fitness equipment are priced by model, not by these lines.",
+   "tracked_queries": [
+    "furniture assembly cost Miami"
+   ],
    "lost_queries": [],
+   "video": null,
    "page": "https://doubledutycrew.com/answers/furniture-assembly-cost-miami/",
    "link": "https://doubledutycrew.com/answers/furniture-assembly-cost-miami/?utm_source=youtube&utm_medium=video&utm_campaign=answers&utm_content={video}"
   },
   {
    "id": "mount-tv-over-fireplace-tile-stone",
    "priority": 2,
-   "has_video": false,
    "question": {
     "en": "Can you mount a TV over a fireplace or on a tile or stone wall?",
     "ru": "Можно ли повесить телевизор над камином или на стену из плитки или камня?",
@@ -229,14 +253,15 @@
     "The TV is leveled and the wall mounting has a 12-month guarantee."
    ],
    "limits": "We do not run power or cables inside the wall or add an outlet above the fireplace; that is work for a licensed electrician.",
+   "tracked_queries": [],
    "lost_queries": [],
+   "video": null,
    "page": "https://doubledutycrew.com/answers/mount-tv-over-fireplace-tile-stone/",
    "link": "https://doubledutycrew.com/answers/mount-tv-over-fireplace-tile-stone/?utm_source=youtube&utm_medium=video&utm_campaign=answers&utm_content={video}"
   },
   {
    "id": "hang-heavy-mirror-art-concrete-wall",
    "priority": 2,
-   "has_video": false,
    "question": {
     "en": "How do you hang a heavy mirror or art on a concrete condo wall, and what does it cost?",
     "ru": "Как повесить тяжёлое зеркало или картину на бетонную стену в кондо и сколько это стоит?",
@@ -252,14 +277,17 @@
     "Wall mounting has a 12-month guarantee."
    ],
    "limits": "",
+   "tracked_queries": [
+    "how to hang a heavy mirror on a concrete wall in a condo"
+   ],
    "lost_queries": [],
+   "video": null,
    "page": "https://doubledutycrew.com/answers/hang-heavy-mirror-art-concrete-wall/",
    "link": "https://doubledutycrew.com/answers/hang-heavy-mirror-art-concrete-wall/?utm_source=youtube&utm_medium=video&utm_campaign=answers&utm_content={video}"
   },
   {
    "id": "curtain-rods-blinds-concrete-condo",
    "priority": 2,
-   "has_video": false,
    "question": {
     "en": "How much does it cost to install curtain rods or blinds in a concrete condo?",
     "ru": "Сколько стоит установить карнизы или жалюзи в бетонном кондо?",
@@ -275,14 +303,17 @@
     "Curtains are hung and adjusted, and the dust is vacuumed."
    ],
    "limits": "Motorized shades that need wiring to power are electrical work; we install only battery or manual ones. A battery-motor shade is $149 for the first window and $99 for each extra one.",
+   "tracked_queries": [
+    "curtain rod installation Sunny Isles Beach"
+   ],
    "lost_queries": [],
+   "video": null,
    "page": "https://doubledutycrew.com/answers/curtain-rods-blinds-concrete-condo/",
    "link": "https://doubledutycrew.com/answers/curtain-rods-blinds-concrete-condo/?utm_source=youtube&utm_medium=video&utm_campaign=answers&utm_content={video}"
   },
   {
    "id": "airbnb-rental-setup-cost-south-florida",
    "priority": 2,
-   "has_video": false,
    "question": {
     "en": "How much does it cost to set up an Airbnb or rental unit with furniture, TV and art in South Florida?",
     "ru": "Сколько стоит подготовить квартиру под Airbnb или аренду (мебель, телевизор, картины) в Южной Флориде?",
@@ -298,14 +329,18 @@
     "Wall mounting has a 12-month guarantee, assembly 90 days."
    ],
    "limits": "Many condo buildings ask vendors for a certificate of insurance and set work hours; check with the management office before booking.",
+   "tracked_queries": [
+    "Airbnb setup handyman Miami Beach",
+    "Airbnb setup service Fort Lauderdale"
+   ],
    "lost_queries": [],
+   "video": null,
    "page": "https://doubledutycrew.com/answers/airbnb-rental-setup-cost-south-florida/",
    "link": "https://doubledutycrew.com/answers/airbnb-rental-setup-cost-south-florida/?utm_source=youtube&utm_medium=video&utm_campaign=answers&utm_content={video}"
   },
   {
    "id": "sliding-glass-door-hard-to-slide",
    "priority": 2,
-   "has_video": false,
    "question": {
     "en": "My condo's sliding glass door is hard to slide. Can a handyman fix it?",
     "ru": "Раздвижная стеклянная дверь в кондо туго ездит. Может ли мастер это починить?",
@@ -321,14 +356,17 @@
     "Repairs have a 90-day guarantee."
    ],
    "limits": "In many condos the sliding doors belong to the building's exterior; check with the association before replacing parts or glass.",
+   "tracked_queries": [
+    "sliding glass door hard to slide condo fix Miami"
+   ],
    "lost_queries": [],
+   "video": null,
    "page": "https://doubledutycrew.com/answers/sliding-glass-door-hard-to-slide/",
    "link": "https://doubledutycrew.com/answers/sliding-glass-door-hard-to-slide/?utm_source=youtube&utm_medium=video&utm_campaign=answers&utm_content={video}"
   },
   {
    "id": "recaulk-shower-tub-cost",
    "priority": 2,
-   "has_video": false,
    "question": {
     "en": "How much does it cost to re-caulk a shower or bathtub?",
     "ru": "Сколько стоит заменить герметик в душе или вокруг ванны?",
@@ -344,14 +382,15 @@
     "Repairs have a 90-day guarantee."
    ],
    "limits": "We do not do plumbing; mold that comes back from behind the tile points to a leak for a plumber to check.",
+   "tracked_queries": [],
    "lost_queries": [],
+   "video": null,
    "page": "https://doubledutycrew.com/answers/recaulk-shower-tub-cost/",
    "link": "https://doubledutycrew.com/answers/recaulk-shower-tub-cost/?utm_source=youtube&utm_medium=video&utm_campaign=answers&utm_content={video}"
   },
   {
    "id": "baby-proofing-anchor-furniture-tv",
    "priority": 2,
-   "has_video": false,
    "question": {
     "en": "Can you anchor furniture and a TV against tip-over and baby-proof a condo?",
     "ru": "Можете закрепить мебель и телевизор от опрокидывания и обезопасить кондо для ребёнка?",
@@ -367,14 +406,15 @@
     "We show you how each gate opens and locks and test every anchor strap by pulling on the furniture."
    ],
    "limits": "",
+   "tracked_queries": [],
    "lost_queries": [],
+   "video": null,
    "page": "https://doubledutycrew.com/answers/baby-proofing-anchor-furniture-tv/",
    "link": "https://doubledutycrew.com/answers/baby-proofing-anchor-furniture-tv/?utm_source=youtube&utm_medium=video&utm_campaign=answers&utm_content={video}"
   },
   {
    "id": "handyman-pricing-visit-minimum-travel",
    "priority": 2,
-   "has_video": false,
    "question": {
     "en": "How does handyman pricing work: is there a minimum, and do you charge for travel?",
     "ru": "Как считается цена мастера на час: есть ли минимальный заказ и платить ли за выезд?",
@@ -390,14 +430,15 @@
     "You pay after the job. Wall mounting has a 12-month guarantee; assembly and repairs 90 days."
    ],
    "limits": "We do not quote hourly rates; if you prefer time-based work, ask about a fixed 2-hour or half-day block.",
+   "tracked_queries": [],
    "lost_queries": [],
+   "video": null,
    "page": "https://doubledutycrew.com/answers/handyman-pricing-visit-minimum-travel/",
    "link": "https://doubledutycrew.com/answers/handyman-pricing-visit-minimum-travel/?utm_source=youtube&utm_medium=video&utm_campaign=answers&utm_content={video}"
   },
   {
    "id": "drywall-hole-patch-cost-condo",
    "priority": 2,
-   "has_video": false,
    "question": {
     "en": "How much does it cost to patch a hole in drywall?",
     "ru": "Сколько стоит заделать дыру в гипсокартоне?",
@@ -413,14 +454,15 @@
     "You pay after the job, and repairs have a 90-day guarantee."
    ],
    "limits": "Water stains or soft drywall can mean a leak behind the wall; that needs the building or a licensed plumber first.",
+   "tracked_queries": [],
    "lost_queries": [],
+   "video": null,
    "page": "https://doubledutycrew.com/answers/drywall-hole-patch-cost-condo/",
    "link": "https://doubledutycrew.com/answers/drywall-hole-patch-cost-condo/?utm_source=youtube&utm_medium=video&utm_campaign=answers&utm_content={video}"
   },
   {
    "id": "door-sticks-wont-latch-fix",
    "priority": 2,
-   "has_video": false,
    "question": {
     "en": "My door rubs or won't latch. Can a handyman fix it, and what does it cost?",
     "ru": "Дверь трётся или не защёлкивается. Может ли мастер это починить и сколько это стоит?",
@@ -436,14 +478,15 @@
     "You pay after the job, and repairs have a 90-day guarantee."
    ],
    "limits": "A swollen or warped door that needs planing, or a fire-rated entry door in a condo, may need the building's approval first.",
+   "tracked_queries": [],
    "lost_queries": [],
+   "video": null,
    "page": "https://doubledutycrew.com/answers/door-sticks-wont-latch-fix/",
    "link": "https://doubledutycrew.com/answers/door-sticks-wont-latch-fix/?utm_source=youtube&utm_medium=video&utm_campaign=answers&utm_content={video}"
   },
   {
    "id": "replace-door-lock-florida-handyman",
    "priority": 2,
-   "has_video": false,
    "question": {
     "en": "Can a handyman replace a door lock or install a smart lock in Florida?",
     "ru": "Может ли мастер во Флориде заменить дверной замок или поставить умный замок?",
@@ -459,14 +502,15 @@
     "The visit minimum is $129, so a single lock is billed as $129 unless it is part of a bigger order; you pay after the job."
    ],
    "limits": "No locks in Miami-Dade County, no rekeying, no drilling new holes. Many condos also require that the building keeps a key or code; check with the association.",
+   "tracked_queries": [],
    "lost_queries": [],
+   "video": null,
    "page": "https://doubledutycrew.com/answers/replace-door-lock-florida-handyman/",
    "link": "https://doubledutycrew.com/answers/replace-door-lock-florida-handyman/?utm_source=youtube&utm_medium=video&utm_campaign=answers&utm_content={video}"
   },
   {
    "id": "floating-shelves-concrete-wall-cost",
    "priority": 2,
-   "has_video": false,
    "question": {
     "en": "How much does it cost to install floating shelves on a concrete wall?",
     "ru": "Сколько стоит повесить парящие полки на бетонную стену?",
@@ -482,14 +526,15 @@
     "You pay after the job, and wall mounting has a 12-month guarantee."
    ],
    "limits": "We do not cut into walls for hidden wiring or lights under shelves; that is work for a licensed electrician.",
+   "tracked_queries": [],
    "lost_queries": [],
+   "video": null,
    "page": "https://doubledutycrew.com/answers/floating-shelves-concrete-wall-cost/",
    "link": "https://doubledutycrew.com/answers/floating-shelves-concrete-wall-cost/?utm_source=youtube&utm_medium=video&utm_campaign=answers&utm_content={video}"
   },
   {
    "id": "closet-system-installation-elfa-boaxel",
    "priority": 2,
-   "has_video": false,
    "question": {
     "en": "Do you install closet systems like Elfa, ClosetMaid or Boaxel?",
     "ru": "Вы устанавливаете гардеробные системы вроде Elfa, ClosetMaid или Boaxel?",
@@ -505,14 +550,15 @@
     "You pay after the job; the firm price is agreed from the photo before we come."
    ],
    "limits": "We install systems you have bought; we do not design or build custom carpentry closets.",
+   "tracked_queries": [],
    "lost_queries": [],
+   "video": null,
    "page": "https://doubledutycrew.com/answers/closet-system-installation-elfa-boaxel/",
    "link": "https://doubledutycrew.com/answers/closet-system-installation-elfa-boaxel/?utm_source=youtube&utm_medium=video&utm_campaign=answers&utm_content={video}"
   },
   {
    "id": "grill-patio-furniture-assembly-cost",
    "priority": 2,
-   "has_video": false,
    "question": {
     "en": "How much does it cost to assemble a grill, a patio umbrella or an outdoor furniture set?",
     "ru": "Сколько стоит собрать гриль, уличный зонт или комплект садовой мебели?",
@@ -527,14 +573,15 @@
     "You pay after the job, and assembly has a 90-day guarantee."
    ],
    "limits": "No gazebos, no gas lines. On a condo balcony, check the building's rules on grills and open flame before buying.",
+   "tracked_queries": [],
    "lost_queries": [],
+   "video": null,
    "page": "https://doubledutycrew.com/answers/grill-patio-furniture-assembly-cost/",
    "link": "https://doubledutycrew.com/answers/grill-patio-furniture-assembly-cost/?utm_source=youtube&utm_medium=video&utm_campaign=answers&utm_content={video}"
   },
   {
    "id": "treadmill-fitness-equipment-assembly-cost",
    "priority": 2,
-   "has_video": false,
    "question": {
     "en": "How much does it cost to assemble a treadmill, an exercise bike or a home gym rack?",
     "ru": "Сколько стоит собрать беговую дорожку, велотренажёр или силовую раму?",
@@ -550,14 +597,15 @@
     "You pay after the job, and assembly has a 90-day guarantee."
    ],
    "limits": "No electrical work. In a condo, check the building's rules on heavy equipment and freight elevator booking for delivery day.",
+   "tracked_queries": [],
    "lost_queries": [],
+   "video": null,
    "page": "https://doubledutycrew.com/answers/treadmill-fitness-equipment-assembly-cost/",
    "link": "https://doubledutycrew.com/answers/treadmill-fitness-equipment-assembly-cost/?utm_source=youtube&utm_medium=video&utm_campaign=answers&utm_content={video}"
   },
   {
    "id": "storm-panels-hurricane-shutters-put-up",
    "priority": 2,
-   "has_video": false,
    "question": {
     "en": "Can you put up my hurricane storm panels before a storm?",
     "ru": "Можете поставить мои штормовые панели перед ураганом?",
@@ -573,14 +621,15 @@
     "Work above 8 ft on a ladder adds $40 per visit; you pay after the job."
    ],
    "limits": "Your panels and existing tracks only. In a condo, the association's rules decide who installs shutters and when; check with the building first.",
+   "tracked_queries": [],
    "lost_queries": [],
+   "video": null,
    "page": "https://doubledutycrew.com/answers/storm-panels-hurricane-shutters-put-up/",
    "link": "https://doubledutycrew.com/answers/storm-panels-hurricane-shutters-put-up/?utm_source=youtube&utm_medium=video&utm_campaign=answers&utm_content={video}"
   },
   {
    "id": "bathroom-accessories-towel-bar-install",
    "priority": 2,
-   "has_video": false,
    "question": {
     "en": "How much does it cost to install towel bars, hooks and a shower rod?",
     "ru": "Сколько стоит повесить полотенцедержатели, крючки и штангу для шторки?",
@@ -596,14 +645,15 @@
     "You pay after the job."
    ],
    "limits": "We do not touch faucets, shower valves or pipes; that is for a licensed plumber.",
+   "tracked_queries": [],
    "lost_queries": [],
+   "video": null,
    "page": "https://doubledutycrew.com/answers/bathroom-accessories-towel-bar-install/",
    "link": "https://doubledutycrew.com/answers/bathroom-accessories-towel-bar-install/?utm_source=youtube&utm_medium=video&utm_campaign=answers&utm_content={video}"
   },
   {
    "id": "russian-ukrainian-speaking-handyman-miami",
    "priority": 3,
-   "has_video": false,
    "question": {
     "en": "Is there a Russian or Ukrainian speaking handyman in Sunny Isles Beach, Aventura or Hallandale Beach?",
     "ru": "Есть ли русскоязычный мастер на час в Sunny Isles Beach, Aventura или Hallandale Beach?",
@@ -618,9 +668,14 @@
     "Photo report after the job, in your language."
    ],
    "limits": "",
+   "tracked_queries": [
+    "Russian speaking handyman Sunny Isles Beach"
+   ],
    "lost_queries": [],
+   "video": null,
    "page": "https://doubledutycrew.com/answers/russian-ukrainian-speaking-handyman-miami/",
    "link": "https://doubledutycrew.com/answers/russian-ukrainian-speaking-handyman-miami/?utm_source=youtube&utm_medium=video&utm_campaign=answers&utm_content={video}"
   }
- ]
+ ],
+ "about": "Client questions for answer videos. Priority 1: searches miss us, 2: not measured, 3: we are found. See geo/ANSWER-LAYER.md in the site's repository."
 }

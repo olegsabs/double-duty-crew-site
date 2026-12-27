@@ -46,8 +46,8 @@ with tempfile.TemporaryDirectory() as posters:
     changed = {p for p in off if off[p] != on[p]}
     assert changed - {"answers/questions.json"} == {page(l) for l in AV.LANGS} | {"privacy/index.html"}, changed
     feed = [json.loads(b["answers/questions.json"])["questions"] for b in (off, on)]
-    assert len(feed[0]) == len(build.G.ANSWERS) and not any(q["has_video"] for q in feed[0])
-    assert [q["id"] for q in feed[1] if q["has_video"]] == [SLUG] == [feed[1][-1]["id"]]
+    assert len(feed[0]) == len(build.G.ANSWERS) and not any(q["video"] for q in feed[0])
+    assert [q["id"] for q in feed[1] if q["video"]] == [SLUG] == [feed[1][-1]["id"]]
     assert "$[" not in off["answers/questions.json"] and feed[0][0]["lost_queries"]
     assert set(on) - set(off) == {"av.js", "av.css", f"av/{SLUG}.webp"}
     for lang in AV.LANGS:
@@ -65,4 +65,7 @@ with tempfile.TemporaryDirectory() as posters:
         except SystemExit:
             continue
         raise AssertionError(f"built without {key}")
+runs = lambda *n: {("q", "google_web"): [(f"2027-01-{d:02}", x) for d, x in zip((4, 11, 18), n)]}  # noqa: E731
+assert [AV.effect(runs(*n), "2027-01-05") for n in ((0, 1, 2), (2, 1, 1), (1, 1, 1), (0, 3))] == ["up", "down", "same", "waiting"]
+assert AV.effect({}, "2027-01-05") == "waiting"
 print("answer videos: ok")
