@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8"><style>
+@font-face{font-family:Fraunces;font-weight:500;src:url(../static/fonts/fraunces-500-latin.woff2)}
+@font-face{font-family:Inter;font-weight:100 900;src:url(../static/fonts/inter-var-latin.woff2);unicode-range:U+0000-03FF,U+2000-2BFF}
+@font-face{font-family:Inter;font-weight:100 900;src:url(../static/fonts/inter-var-cyrillic.woff2);unicode-range:U+0400-052F}
+*{box-sizing:border-box;margin:0}
+body{width:1200px;height:630px;background:#14201f;color:#f6f2ea;font-family:Inter;position:relative;overflow:hidden}
+.pic{position:absolute;right:0;top:0;height:630px;width:790px;object-fit:cover;object-position:46% 50%}
+.side{position:absolute;inset:0 auto 0 0;width:410px;padding:48px 30px 46px 46px;display:flex;flex-direction:column}
+.logo{display:flex;align-items:center;gap:12px;font-weight:700;font-size:27px;letter-spacing:-.045em}
+.eye{margin-top:auto;font-size:25px;line-height:1.3;font-weight:500;letter-spacing:-.015em;color:#a9b8b2}
+.big{margin:14px 0 0 -4px;font:500 104px/.95 Fraunces;letter-spacing:-.05em}
+.big.cyr{font:600 86px/1 Inter;letter-spacing:-.06em}
+.small{margin-top:20px;font-size:31px;line-height:1.25;font-weight:600;letter-spacing:-.025em}
+</style>
+<img class="pic" src="{pic}">
+<div class="side"><div class="logo"><svg width="42" height="37" viewBox="0 0 40 36"><path fill="#c8553d" d="M1 34 9 2H21L13 34Z"/><path fill="#f6f2ea" d="M18 34 26 2H38L30 34Z"/></svg>Double Duty</div>
+<p class="eye">{eye}</p><p class="big {cyr}">{big}</p><p class="small">{small}</p></div>
