@@ -170,12 +170,12 @@ p{text-wrap:pretty}
 .steps{counter-reset:s}
 .steps li{counter-increment:s;padding-left:44px}
 .steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:17px;font-size:12px;font-weight:650;letter-spacing:.08em;color:var(--teal);font-variant-numeric:tabular-nums}
-.on{display:block;width:fit-content;padding:11px 0;color:var(--teal);font-size:16px;font-weight:600;line-height:1.3;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-wrap:balance}
-.on::after{content:"";display:inline-block;width:16px;height:16px;margin-left:8px;vertical-align:-2px;background:currentColor;-webkit-mask:var(--i-right) center/contain no-repeat;mask:var(--i-right) center/contain no-repeat;transition:transform .3s var(--ease)}
-.on:hover::after{transform:translateX(3px)}
-.on-p{margin-top:12px}
-.steps li>.on{margin-top:4px}
-.on-down{font-size:19px;letter-spacing:-.02em;color:var(--ink)}
+.hop{display:block;width:fit-content;padding:12px 0;color:var(--teal);font-size:16px;font-weight:600;line-height:1.3;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-wrap:balance}
+.hop::after{content:"";display:inline-block;width:16px;height:16px;margin-left:8px;vertical-align:-2px;background:currentColor;-webkit-mask:var(--i-right) center/contain no-repeat;mask:var(--i-right) center/contain no-repeat;transition:transform .3s var(--ease)}
+.hop:hover::after{transform:translateX(3px)}
+.hop-p{margin-top:12px}
+.steps li>.hop{margin-top:4px}
+.hop-down{font-size:19px;letter-spacing:-.02em;color:var(--ink)}
 .links li{border-bottom:1px solid var(--line)}
 .links a{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;padding:10px 0;line-height:1.3;text-decoration:none;transition:color .2s,padding .3s var(--ease)}
 .links a::after{content:"";flex:none;width:18px;height:18px;background:var(--teal);-webkit-mask:var(--i-out) center/contain no-repeat;mask:var(--i-out) center/contain no-repeat;transition:transform .3s var(--ease)}

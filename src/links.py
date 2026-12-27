@@ -25,8 +25,8 @@ def on(b, lang, page, at, tag="p"):
     for x in LINKS.get(page, ()):
         if x["at"] == at and lang in x.get("only", LANGS):
             _placed.add((page, at, lang))
-            out += f'<a class="on{" on-down" if x["kind"] == "down" else ""}" href="{b.PREFIX[lang]}{x["to"]}" data-ev="link_{x["kind"]}">{escape(b.fill(x[lang]))}</a>'
-    return f'<{tag} class="on-p">{out}</{tag}>' if out and tag else out
+            out += f'<a class="hop{" hop-down" if x["kind"] == "down" else ""}" href="{b.PREFIX[lang]}{x["to"]}" data-ev="link_{x["kind"]}">{escape(b.fill(x[lang]))}</a>'
+    return f'<{tag} class="hop-p">{out}</{tag}>' if out and tag else out
 
 
 def check(b, urls, reviews, review_path):
