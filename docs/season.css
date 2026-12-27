@@ -23,7 +23,11 @@
 .sn-pause{position:absolute;right:12px;top:12px;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:#14201f8c;color:#fff;cursor:pointer}
 .sn-top .mw-tag{top:22px;bottom:auto;margin-right:52px}
 .sn-pause i{display:block;width:12px;height:14px;margin:auto;border:solid;border-width:0 4px}
-.sn-off .sn-pause i{width:0;height:0;border:solid transparent;border-width:8px 0 8px 13px;border-left-color:#fff;transform:translateX(2px)}
+.sn-off .sn-pause i{width:0;height:0;border:solid transparent;border-width:8px 0 8px 13px;border-left-color:currentColor;margin:0}
+.sn-off .sn-pause{display:flex;align-items:center;gap:10px;width:auto;padding:0 18px;border-radius:100px;background:#fffcf7;color:var(--ink);font:600 16px/1 var(--body)}
+.sn-off .sn-pause::after{content:"Play"}
+.sn-off .sn-pause[hidden]{display:none}
+.sn-top.sn-off .mw-tag{margin-right:104px}
 .sn-first .sticky{visibility:hidden}
 .mw-room{scroll-margin-block:20px 130px}
 .sn-lead{padding:22px 0 26px}
@@ -60,7 +64,8 @@
   .sn-top h1 .sn-br{display:inline}
   .sn-line{max-width:28ch}
   .sn-pause{top:auto;bottom:44px}
-  .sn-top .mw-tag{top:auto;bottom:14px;margin:0}
+  .sn-top .mw-tag,.sn-top.sn-off .mw-tag{top:auto;bottom:14px;margin:0}
+  .sn-off .sn-pause{bottom:50px}
 }
 @media(min-width:900px){
   .sn-card{flex:1;width:auto;min-width:0}

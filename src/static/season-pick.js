@@ -53,21 +53,30 @@
     if (by) { el('order').textContent = s.order_by.text_template.replace('{date}', new Date(by).toLocaleDateString('en-US', { timeZone: 'UTC', month: 'long', day: 'numeric' })); el('order').hidden = false; }
   } catch (e) {}
 
-  // The film: one size only, and only where it is welcome. Otherwise the first frame stays as a picture.
-  var top = document.querySelector('[data-sn-film]'), v = top.querySelector('video'), pause = top.querySelector('.sn-pause'), net = navigator.connection || {}, off = false;
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches || net.saveData || /2g/.test(net.effectiveType || '')) return;
-  function play() { var p = v.play(); if (p) p.catch(function () {}); }
+  // The film: one size only, after the page. With reduced motion, a data saver or a phone that refuses to autoplay
+  // (low power mode) the first frame stays as a picture with a Play button.
+  var top = document.querySelector('[data-sn-film]'), v = top.querySelector('video'), pause = top.querySelector('.sn-pause'), net = navigator.connection || {};
+  var off = matchMedia('(prefers-reduced-motion: reduce)').matches || !!net.saveData || /2g/.test(net.effectiveType || '');
+  function show() {
+    top.classList.toggle('sn-off', off);
+    pause.setAttribute('aria-label', off ? 'Play the film' : 'Pause the film');
+    pause.hidden = false;
+  }
+  function play() {
+    if (!v.src) v.src = top.dataset.snFilm + (matchMedia('(min-width:700px)').matches ? '-wide.mp4' : '-tall.mp4');
+    var p = v.play();
+    if (p) p.catch(function (e) { if (e.name === 'NotAllowedError') { off = true; show(); } });
+  }
   v.muted = true;
-  v.addEventListener('playing', function () { top.classList.add('sn-on'); pause.hidden = false; });
+  v.addEventListener('playing', function () { top.classList.add('sn-on'); show(); });
   pause.addEventListener('click', function () {
     off = !off;
     if (off) v.pause(); else play();
-    top.classList.toggle('sn-off', off);
-    pause.setAttribute('aria-label', off ? 'Play the film' : 'Pause the film');
+    show();
   });
+  if (off) show();
   function start() {
-    v.src = top.dataset.snFilm + (matchMedia('(min-width:700px)').matches ? '-wide.mp4' : '-tall.mp4');
-    if (!root.IntersectionObserver) return play();
+    if (!root.IntersectionObserver) { if (!off) play(); return; }
     new IntersectionObserver(function (e) { if (off) return; if (e[e.length - 1].isIntersecting) play(); else v.pause(); }).observe(top);
   }
   if (document.readyState === 'complete') start(); else root.addEventListener('load', start);
