@@ -60,6 +60,9 @@ def sketch(cols):
     return f'<svg class="mw-sk" viewBox="-2 {-(60 - h) / 2 - 2:.1f} {w + 4:.1f} 64" aria-hidden="true">{rects}</svg>'
 
 
+LOW = min(W["prices"][str(s["n"])] for s in W["sets"])  # the cheapest wall, for every "from"
+
+
 def per_frame():
     """What one frame costs in each set, and what each of the five frames added by the next set costs. Whole dollars."""
     p, ns = W["prices"], [s["n"] for s in W["sets"]]
@@ -102,7 +105,7 @@ def designer():
     <label class="mw-try"><input type="file" accept="image/*" multiple>{{camera}}<span><b>Start with your photos</b><small>Add them all at once and the wall sizes itself to fit. They stay on your phone until you send a request.</small></span></label>
     <label class="mw-try mw-try2"><input type="file" accept="image/*" data-mw-wall>{{camera}}<span><b>See it on your own wall</b><small>Take a photo of the wall, facing it. The photo stays on your phone.</small></span></label>
     <p class="mw-fit" hidden></p>
-    <fieldset><legend>How many?</legend><div class="mw-row">{sets}</div></fieldset>
+    <fieldset><legend>How many?</legend><div class="mw-row mw-two">{sets}</div></fieldset>
     <fieldset><legend>Which layout?</legend><div class="mw-row">{layouts}</div></fieldset>
     <fieldset><legend>Which frame?</legend><div class="mw-row mw-four">{styles}</div></fieldset>
     <fieldset><legend>Paint the wall? <span>Optional, +{usd(p["paint"])} for a regular wall</span></legend><div class="mw-row mw-walls">{walls}</div></fieldset>
@@ -166,7 +169,7 @@ def page(b):
 <main id="main" class="lp mw">
 <section class="mw-top"><div class="wrap">
   <h1>{escape(W['h1'])}</h1>
-  <p class="lead">{escape(W['lead'])} <b>From {usd(W['prices']['5'])}.</b></p>
+  <p class="lead">{escape(W['lead'])} <b>From {usd(LOW)}.</b></p>
 </div></section>
 {designer().replace("{camera}", icon("camera"))}
 <section class="mw-how"><div class="wrap"><h2>You send photos. We do the rest.</h2><ol>{steps}</ol></div></section>

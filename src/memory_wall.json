@@ -3,20 +3,27 @@
  "preview": "/demo/wall-m4t8xq6zr2/",
  "live": "/lp/memory-wall/",
  "prices": {
+  "3": 490,
   "5": 749,
   "10": 1390,
   "15": 1990,
   "paint": 490
  },
  "title": "Memory wall: your photos printed, framed and hung | Double Duty Crew",
- "desc": "Pick 5, 10 or 15 frames and send your photos. We design the wall, print, frame, deliver and hang everything.",
+ "desc": "Pick 3, 5, 10 or 15 frames and send your photos. We design the wall, print, frame, deliver and hang everything.",
  "h1": "Your photos. On your wall. Done.",
  "lead": "You send the photos. We design the wall, print, frame, deliver and hang it. One price for all of it.",
  "sets": [
   {
+   "n": 3,
+   "name": "3 frames",
+   "note": "a nook or a corner",
+   "title": "The Trio"
+  },
+  {
    "n": 5,
    "name": "5 frames",
-   "note": "a hallway or a nook",
+   "note": "a hallway",
    "title": "The Starter"
   },
   {
@@ -145,6 +152,11 @@
    "name": "Mixed",
    "note": "big and medium",
    "cols": {
+    "3": [
+     "M",
+     "L",
+     "M"
+    ],
     "5": [
      "M",
      "L",
@@ -173,6 +185,11 @@
    "name": "Even grid",
    "note": "all one size",
    "cols": {
+    "3": [
+     "M",
+     "M",
+     "M"
+    ],
     "5": [
      "M",
      "M",
@@ -201,6 +218,11 @@
    "name": "One big",
    "note": "small ones around it",
    "cols": {
+    "3": [
+     "S",
+     "L",
+     "S"
+    ],
     "5": [
      "S",
      "M",
