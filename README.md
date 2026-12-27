@@ -20,15 +20,18 @@ Rules: no "moving"/"movers" wording (trademark), never claim "licensed"/"contrac
 ## Answer videos (`src/answer_videos.json`)
 
 A short video can sit on a page of `/answers/`, between the direct answer and the steps. A page without an entry is built as before.
-To add one, put the poster (the video's own frame, WebP) at `src/static/av/<slug>.webp` and an entry keyed by the page's slug:
+To add one, put the poster (the video's own frame, WebP) at `src/static/av/<code>.webp` and a card at the end of the list under the page's slug.
+The page shows the last card; earlier versions stay, so their results are not lost.
 
-- `youtube`: the 11-character id; `date`: publishing day; `seconds`: length; `size`: `[width, height]`; `lang`: the spoken language (`en`, `uk`, `ru`);
-- `consent`: `client` (the client agreed to show the home) or `own` (no client's home in the frame); `start`: the second where the answer begins, for a long video;
-- `title` and `transcript` (a list of paragraphs) in all four languages, prices as menu codes. The title is the video's own
+
+- `code`: the factory's 6-character code of the video, the same as in `utm_content`; `youtube`: the 11-character id; `date`: publishing day; `seconds`: length of the whole video; `size`: `[width, height]`; `lang`: the spoken language (`en`, `uk`, `ru`);
+- `consent`: `client` (the client agreed to show the home) or `own` (no client's home in the frame); `start` and `end` (optional): the seconds of the answer inside a longer video;
+- `title` and `transcript` (a list of paragraphs) in all four languages, prices as menu codes; `machine`: the languages whose text no person has
+  checked, the page marks them as machine translation (never the spoken language). The title is the video's own
   short name, like "Concrete wall, start to finish": the page's question already stands above it.
 
 The build stops if anything is missing. YouTube is contacted only after the visitor presses play, and `/privacy/` gains a line about it.
-Film a client's home only with the client's consent. `python3 src/test_answer_videos.py` checks both states.
+Film a client's home only with the client's consent. If it is taken back, see "Consent taken back" in `geo/ANSWER-LAYER.md`. `python3 src/test_answer_videos.py` checks both states.
 How the content factory and the site work together: `geo/ANSWER-LAYER.md`.
 
 ## Paths served by other Workers

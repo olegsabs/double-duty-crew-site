@@ -2563,7 +2563,7 @@ def privacy_page():
         third.append("the Meta Pixel, to measure our Facebook and Instagram ads")
     track = ("We use " + ("; ".join(third[:-1]) + "; and " + third[-1] if len(third) > 1 else third[0]) + ". These services set cookies and receive your IP address and device details."
              if third else "This site sets no cookies and runs no advertising trackers.")
-    if AV.VIDEOS:
+    if AV.shown():
         track += AV.PRIVACY
     if SITE["cf_web_analytics"]:
         track += (" Cloudflare Web Analytics counts page views and measures how fast pages load for visitors;"
@@ -2811,10 +2811,12 @@ def main(out):
     os.makedirs(os.path.join(out, "coast"))
     for f in COAST_PICS:
         shutil.copy(os.path.join(_COAST_DIR, f), os.path.join(out, "coast", f))
-    if AV.VIDEOS:  # the files of the answer videos ship only when a page needs them
+    if AV.shown():  # the files of the answer videos ship only when a page needs them
         for f in ("av.css", "av.js"):
             shutil.copy(os.path.join(here, "static", f), os.path.join(out, f))
-        shutil.copytree(AV.POSTERS, os.path.join(out, "av"), dirs_exist_ok=True)
+        os.makedirs(os.path.join(out, "av"))
+        for v in AV.shown():
+            shutil.copy(os.path.join(AV.POSTERS, v["code"] + ".webp"), os.path.join(out, "av"))
     shutil.copytree(os.path.join(here, "static", "fonts"), os.path.join(out, "fonts"), dirs_exist_ok=True)
     write(out, "/llms.txt", llms_txt())
     write(out, "/robots.txt", "User-agent: *\nAllow: /\nDisallow: /review/\nDisallow: /ru/review/\nDisallow: /uk/review/\nDisallow: /j/\nDisallow: /pay/\nDisallow: /money/\nDisallow: /hq/\nDisallow: /lens/\nDisallow: /gift/\nDisallow: /demo/\n\n"

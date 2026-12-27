@@ -34,7 +34,7 @@ Plus technical: `llms.txt`, AI crawlers allowed in `robots.txt`, IndexNow ping o
 2. **Pick the top 3 gaps** (service and city queries first, then language, then conversational).
 3. **Ship site fixes** for gaps the site can close: a new answer page, a better first paragraph, a city × service pair, schema, sameAs. One PR, rebuilt `docs/`, rules checked (below).
 4. **Push human tasks** into the crew Telegram group, topic «🏗 Бизнес», through the HQ intake on Oleg's Mac: `POST http://127.0.0.1:8420/m/house/task` with `{key, text (RU), owner: oleg|vova|both, due, source: "geo"}`. Keys are stable (`geo:<lever>:<what>`), so re-sending is safe.
-5. **Feed the content factory.** A new question worth a video needs a page; link a tracked query to it with `page` in `queries.json`. The build then lists it in `geo/questions.json` (see `ANSWER-LAYER.md`). If an answer cites our video, add `"video_cited": ["engine"]` to the query in the run file. Queries linked to a page with a video are measured every week, or its effect stays unknown.
+5. **Feed the content factory.** A new question worth a video needs a page; link a tracked query to it with `page` in `queries.json`. Go through the `new` entries of `question-proposals.json` too. The build then lists it in `geo/questions.json` (see `ANSWER-LAYER.md`). If an answer cites our video, add `"video_cited": ["engine"]` to the query in the run file. Queries linked to a page with a video are measured every week, or its effect stays unknown.
 6. **Report** to Oleg in one short message: score, delta, what shipped, what needs him.
 
 ## Rules (never break)
