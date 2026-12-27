@@ -1789,7 +1789,8 @@ function saveDraft() {
     phone.setCustomValidity('');
     restorePlan(draft.plan ?? null);
     // What was filled in earlier must be seen before it is sent again.
-    if (['details', 'building', 'name', 'city', 'when'].some(k => form.elements[k].value)) $('.v2-more-info').open = true;
+    if (['details', 'building', 'name', 'city', 'when'].some(k => form.elements[k].value)
+      || (form.elements.service.value && !$('.v2-service').hidden)) $('.v2-more-info').open = true;
   }
   // The board in coast.js reads the city from the form; a restored draft sets it without a change event.
   const restored = () => { loadDraft(); document.dispatchEvent(new CustomEvent('v2draft')); };
