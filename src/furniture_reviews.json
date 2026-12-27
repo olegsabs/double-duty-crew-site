@@ -640,7 +640,7 @@
    "form_when": "El armario aún no ha llegado",
    "bar": "Montaje por {work}"
   },
-  "model": false,
+  "model": true,
   "store_other": 2414
  }
 ]
