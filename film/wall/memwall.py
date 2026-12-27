@@ -456,7 +456,7 @@ class Wall(B.Base):
         self.decals = [self.decal("PREP_HOLES", "holes", -0.10, 460, 120), self.decal("PREP_FILL", "filler", -0.22, 460, 120), self.decal("PREP_WET", "wet", -0.34, 520, 140)]
 
         materials.simple("putty", (0.82, 0.81, 0.78), 0.65, bump=0.5, bump_scale=500.0)
-        materials.simple("bladest", (0.40, 0.40, 0.39), 0.42, metallic=0.85, rough_var=0.05)
+        materials.simple("bladest", (0.235, 0.245, 0.26), 0.38, metallic=0.9, rough_var=0.10)
         materials.simple("nap", tuple(c * 0.86 for c in self.WALL), 0.55, bump=1.0, bump_scale=420.0)
         materials.simple("lvblack", (0.022, 0.023, 0.025), 0.42, bump=0.3, bump_scale=1400.0)
         materials.simple("lvgrey", (0.20, 0.21, 0.215), 0.38, rough_var=0.03)
