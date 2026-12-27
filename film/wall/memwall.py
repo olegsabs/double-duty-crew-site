@@ -1,4 +1,4 @@
-"""The memory wall film: two screws and a line of laser light, a large oak frame closes on the wall, a tape reads its width,
+"""The memory wall film: old nail holes are filled and painted over, a laser level draws its line, two screws go in, a large oak frame closes on the wall, a tape reads its width,
 nine more frames land in pairs, the lens looks along the wall, then the whole room.
 python3 memwall.py <out> <frames> [w h spp] [gpu] [redo] [jpg] [noblur] [tall]      see ../living/roombase.py, main
 
@@ -36,6 +36,7 @@ HOOK = 6.0                                                   # a frame hangs its
 STOP = 90.0                                                  # and waits this far off the wall before it goes in
 PROUD = 4.0                                                  # the screw's head stands this far off the wall
 PITCH, TURNS = 3.2, 2.5
+OFF = 186                                                    # the wall is made ready first; every other time below counts from here
 
 
 def layout():
@@ -89,14 +90,31 @@ R["tp_run"] = Run((206, 0), (216, 1.0), (232, 1.0), (246, 0), dist=CASE1 - CASE0
 R["tp_up"] = Run((264, 0), (272, 1.0), (290, 1.0), dist=900.0)
 LASER_OFF = 424
 TAPE_GONE = 289
-END = 490
+END = 490 + OFF
+
+# making the wall ready, in frames of the whole film: a knife fills two old holes, a small roller paints over, the laser comes on
+PX, PZ = HX + 40, TOP - 150                                  # the middle of the place
+X0, X1 = -200.0, 190.0                                       # the filler's ends, from there
+HOLES = ((-95.0, 13.0, 1.0), (62.0, -16.0, 1.25))
+ROLL_R, ROLL_L = 24.0, 124.0
+R["kn_fly"] = Run((9, 0), (18, 1.0), (24, 1.0), (34, 0), dist=560.0)
+R["kn_run"] = Run((35, 0), (42, 1.0), (52, 1.0), (62, 0), dist=X1 - X0)
+R["kn_out"] = Run((63, 0), (74, 1.0), (84, 1.0), dist=650.0)
+R["ro_fly"] = Run((48, 0), (57, 1.0), (62, 1.0), (74, 0), dist=560.0)
+R["ro_run"] = Run((75, 0), (82, 1.0), (94, 1.0), (102, 0), dist=X1 - X0 + 40)
+R["ro_out"] = Run((103, 0), (114, 1.0), (124, 1.0), dist=700.0)
+LASER_ON = 138
+R["sc_fly"] = Run((-15, 0), (-10, 1.0), (-6, 1.0), (0, 0), dist=260.0)
+LEVEL = (-640.0, -1250.0)                                    # where the tripod stands
+LEVEL_GONE = OFF + 12                                        # taken away while only the screws are in the picture
+SCREWS_IN = {i: OFF + (195 if i == 4 else -14) for i in range(10)}      # the other frames' screws: in from here, each pair while it is out of the picture
 
 
 def check_motion():
     for k in ("SC_L", "SC_R"):
         assert R[k].peak() < 38, (k, R[k].peak())             # a cross repeats every 90 degrees: under 45 it cannot seem to turn back
     for k, r in R.items():
-        if k.startswith("SC") or k == "tp_up":
+        if k.startswith("SC") or k in ("tp_up", "kn_out", "ro_out"):
             continue
         assert r.accel() < 0.45 * G, f"{k} {r.accel() / G:.2f}"
         if k.startswith("dn"):
@@ -105,6 +123,8 @@ def check_motion():
 
 
 # ------------------------------------------------------------------ camera: az + = the lens on the left
+KP = dict(at=room(PX + 10, 0, PZ - 6), az=33.0, el=4.0, w=0.60, lens=60, fstop=11)
+KL = dict(at=room(-500, 0, 1955), az=20.0, el=1.0, w=2.0, lens=40, fstop=16)
 K1 = dict(at=room(HL + 72, -7, HT - 37), az=81.0, el=4.0, w=0.090, lens=90, fstop=18)
 K3 = dict(at=room(HL + 20, -58, HT - 62), az=79.0, el=4.0, w=0.44, lens=70, fstop=16)
 K5 = dict(at=room(HL + 70, -30, HT - 26), az=30.0, el=7.0, w=0.30, lens=90, fstop=11)
@@ -228,9 +248,9 @@ class Wall(B.Base):
     WINLIGHT, BACKLIGHT, SUNLIGHT = 22.0, 19.0, 12.0
     END = END
     SUNSET = (END + 100, END + 200)                          # the day does not end in this film
-    KEYS = ([dict(K1, f=0)] + planb._move(44, K1, 90, K3, 1) + planb._move(142, K3, 186, K5, 1) + planb._move(206, K5, 246, K6, 1)
-            + planb._move(262, K6, 314, K7, 2) + planb._move(390, K7, 416, K8, 0) + planb._move(430, K8, 476, K9, 1) + [dict(K9, w=4.56, f=END)])
-    TALL = ([0, 44, 90, 142, 186, 206, 246, 262, 314, 390, 416, 430, 476, END], [0.50, 0.50, 0.50, 0.50, 0.60, 0.60, 0.60, 0.60, 0.88, 0.88, 0.60, 0.60, 0.68, 0.68])
+    KEYS = ([dict(KP, f=0, w=0.63), dict(KP, f=98)] + planb._move(104, KP, 134, KL, 1) + planb._move(150, KL, OFF, K1, 2) + [dict(k, f=k["f"] + OFF) for k in planb._move(44, K1, 90, K3, 1) + planb._move(142, K3, 186, K5, 1) + planb._move(206, K5, 246, K6, 1)
+            + planb._move(262, K6, 314, K7, 2) + planb._move(390, K7, 416, K8, 0) + planb._move(430, K8, 476, K9, 1) + [dict(K9, w=4.56, f=490)]])
+    TALL = ([0, 104, 134, 150] + [t + OFF for t in (0, 44, 90, 142, 186, 206, 246, 262, 314, 390, 416, 430, 476, 490)], [0.62, 0.62, 0.80, 0.80] + [0.50, 0.50, 0.50, 0.50, 0.60, 0.60, 0.60, 0.60, 0.88, 0.88, 0.60, 0.60, 0.68, 0.68])
 
     def group(self, name, obs):
         e = bpy.data.objects.new(name, None)
@@ -272,6 +292,7 @@ class Wall(B.Base):
         o = O("LASER", [(geo.box((self.XL + 5, -0.45, -2.2), (self.XR - 5, -0.35, 2.2)), 0)], ["laser"], (0, 0, TOP + 3.0), smooth=0)
         o.visible_shadow = False
         self.laser = o
+        self.prepare()
         self.things()
 
     def frame(self, i):
@@ -335,8 +356,9 @@ class Wall(B.Base):
     def screws(self):
         """Two per frame, 60 mm in from its sides and 40 under its top. The hero's two are driven in the film."""
         X = Matrix.Rotation(math.radians(90), 4, "X")
-        self.hung, self.turns, rest = {}, {}, []
+        self.hung, self.turns, self.pairs = {}, {}, {}
         for i, (_n, _k, x, z, w, h) in enumerate(FR):
+            rest = []
             for s, side in ((-1, "SC_L"), (1, "SC_R")):
                 p = (x + s * (w / 2 - 60), 0, z + h / 2 - 40)
                 if i == HERO:
@@ -347,7 +369,8 @@ class Wall(B.Base):
                     for bm, m in self.screw():
                         geo.transform(bm, X @ Matrix.Rotation(math.radians((i * 37 + s * 20) % 90), 4, "Z"))
                         rest.append((T._moved(bm, (p[0], -PROUD, p[2])), m))
-        self.H.ob("SCREWS", rest, ["zinc"], smooth=40)
+            if rest:
+                self.pairs[i] = self.H.ob(f"SCREWS{i}", rest, ["zinc"], smooth=40)
 
     def tape(self):
         """Hook, blade, case. The blade is whole from the start; what is still inside the case is not drawn (object property "out")."""
@@ -380,6 +403,145 @@ class Wall(B.Base):
         q = geo.lathe([(0, 0), (1.6, 0), (1.5, 0.5), (0.8, 0.9), (0, 1.0)], 24)
         geo.transform(q, Matrix.Rotation(math.radians(90), 4, "X"))
         return q
+
+    def decal(self, name, mat, y, w, h):
+        """A thin film on the wall round the place that is made ready; its material says where it shows."""
+        bm = bmesh.new()
+        uv = bm.loops.layers.uv.new("UV")
+        quad(bm, uv, [(-w / 2, 0, -h / 2), (w / 2, 0, -h / 2), (w / 2, 0, h / 2), (-w / 2, 0, h / 2)], ((0, 0),) * 4)
+        o = self.mesh(name, bm, [mat], 0)
+        o.location = Vector((PX, y, PZ)) * MM
+        o.visible_shadow = o.visible_diffuse = o.visible_glossy = False      # or the clear part shows as a darker sheet
+        return o
+
+    def prepare(self):
+        """Two old nail holes, the filler, the fresh paint; a putty knife, a small roller, a laser level on its tripod."""
+        def start(name):
+            m, g, b = materials._new(name)
+            materials._made[name] = m
+            p = g.add("ShaderNodeTexCoord").outputs["Object"]
+            x, _y, z = g.sep(p)
+            return g, b, p, x, z, lambda k: g.add("ShaderNodeAttribute", {"attribute_type": "OBJECT", "attribute_name": k}).outputs["Fac"]
+        g, b, p, x, z, at_ = start("holes")
+        rough = g.noise(p, 260.0, 4.0, 0.7)
+        near = None
+        for hx, hz, k in HOLES:
+            d = g.math("SQRT", g.math("ADD", g.math("POWER", g.math("SUBTRACT", x, hx * MM), 2.0), g.math("POWER", g.math("SUBTRACT", z, hz * MM), 2.0)))
+            d = g.math("DIVIDE", d, k)
+            near = d if near is None else g.math("MINIMUM", near, d)
+        d = g.math("ADD", near, g.math("MULTIPLY", g.math("SUBTRACT", rough, 0.5), 0.011))
+        g.set(b, "Base Color", g.mix(g.maprange(near, 0.0026, 0.0034, 0.0, 1.0), (0.012, 0.010, 0.008, 1), (0.74, 0.72, 0.68, 1)))
+        g.set(b, "Roughness", 0.95)
+        g.set(b, "Normal", g.add("ShaderNodeBump", Strength=1.0, Distance=0.0012, Height=g.math("ADD", g.maprange(d, 0.002, 0.0095, 0.0, 1.0, smooth=True), g.math("MULTIPLY", rough, 0.4))).outputs[0])
+        g.set(b, "Alpha", g.math("MULTIPLY", g.math("LESS_THAN", d, 0.0095), g.math("GREATER_THAN", x, at_("knife"))))
+
+        g, b, p, x, z, at_ = start("filler")
+        q = g.comb(g.math("MULTIPLY", x, 9.0), 0.0, g.math("MULTIPLY", z, 420.0))            # drawn out along the knife's way
+        drag = g.noise(q, 1.0, 3.0, 0.6)
+        edge = g.maprange(g.math("ADD", g.math("ABSOLUTE", z), g.math("MULTIPLY", g.math("SUBTRACT", drag, 0.5), 0.016)), 0.038, 0.047, 1.0, 0.0, smooth=True)
+        end = g.maprange(g.math("ADD", x, g.math("MULTIPLY", g.math("SUBTRACT", drag, 0.5), 0.05)), X0 * MM, (X0 + 34) * MM, 0.0, 1.0, smooth=True)
+        g.set(b, "Base Color", (0.82, 0.81, 0.78, 1))
+        g.set(b, "Roughness", 0.7)
+        g.set(b, "Normal", g.add("ShaderNodeBump", Strength=0.6, Distance=0.0003, Height=drag).outputs[0])
+        g.set(b, "Alpha", g.math("MULTIPLY", g.math("MULTIPLY", g.math("MULTIPLY", edge, end), g.maprange(drag, 0.25, 0.6, 0.72, 1.0)),
+                                 g.math("MULTIPLY", g.math("LESS_THAN", x, at_("knife")), g.math("GREATER_THAN", x, at_("roller")))))
+
+        g, b, p, x, z, at_ = start("wet")                     # the wall's own colour, still wet: a little darker, with a sheen that dries off
+        n = g.noise(p, 900.0, 3.0, 0.6)
+        soft = g.maprange(g.math("ADD", g.math("ABSOLUTE", z), g.math("MULTIPLY", g.math("SUBTRACT", n, 0.5), 0.008)), 0.057, 0.063, 1.0, 0.0, smooth=True)
+        g.set(b, "Base Color", (*[c * 0.62 for c in self.WALL], 1))
+        g.set(b, "Roughness", 0.30)
+        g.set(b, "Normal", g.add("ShaderNodeBump", Strength=0.5, Distance=0.0004, Height=n).outputs[0])
+        g.set(b, "Alpha", g.math("MULTIPLY", g.math("MULTIPLY", soft, at_("wet")), g.math("MULTIPLY", g.math("LESS_THAN", x, at_("roller")), g.maprange(g.math("ADD", x, g.math("MULTIPLY", n, 0.02)), (X0 - 22) * MM, (X0 + 14) * MM, 0.0, 1.0, smooth=True))))
+        self.decals = [self.decal("PREP_HOLES", "holes", -0.10, 460, 120), self.decal("PREP_FILL", "filler", -0.22, 460, 120), self.decal("PREP_WET", "wet", -0.34, 520, 140)]
+
+        materials.simple("putty", (0.82, 0.81, 0.78), 0.65, bump=0.5, bump_scale=500.0)
+        materials.simple("bladest", (0.62, 0.62, 0.60), 0.22, metallic=1.0, rough_var=0.05)
+        materials.simple("nap", tuple(c * 0.86 for c in self.WALL), 0.55, bump=1.0, bump_scale=420.0)
+        materials.simple("lvblack", (0.022, 0.023, 0.025), 0.42, bump=0.3, bump_scale=1400.0)
+        materials.simple("lvgrey", (0.20, 0.21, 0.215), 0.38, rough_var=0.03)
+        materials.simple("alu", (0.60, 0.60, 0.59), 0.30, metallic=1.0, rough_var=0.03)
+        m, g, b = materials._new("lvglass")                   # the window the line leaves by: dark, green when it is on
+        on = g.add("ShaderNodeAttribute", {"attribute_type": "OBJECT", "attribute_name": "on"}).outputs["Fac"]
+        g.set(b, "Base Color", (0.01, 0.02, 0.014, 1))
+        g.set(b, "Roughness", 0.05)
+        g.set(b, "Emission Color", (0.05, 1.0, 0.16, 1))
+        g.set(b, "Emission Strength", g.math("MULTIPLY", on, 5.0))
+        materials._made["lvglass"] = m
+
+        # the knife: its edge is the z axis, the blade leans the way it is drawn
+        lean = Matrix.Rotation(math.radians(-38), 4, "Z")
+        bm = bmesh.new()
+        pts = [(0, -50), (0, 50), (62, 46), (92, 17), (112, 14), (112, -14), (92, -17), (62, -46)]
+        for y in (-0.35, 0.35):
+            bm.faces.new([bm.verts.new((a, y, c)) for a, c in pts])
+        bm.verts.ensure_lookup_table()
+        for i in range(8):
+            j = (i + 1) % 8
+            bm.faces.new([bm.verts[i], bm.verts[j], bm.verts[8 + j], bm.verts[8 + i]])
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+        grip = [(bx((104, -9, -15), (128, 9, 15), 4, 3), 2), (bx((126, -12, -17), (232, 12, 17), 11, 6), 1), (bx((230.5, -11, -16), (240, 11, 16), 4, 3), 2)]
+        bead = geo.lathe([(0, -41), (3.4, -38), (5.2, -20), (4.6, 0), (5.6, 18), (3.6, 37), (0, 41)], 32)
+        parts = [(bm, 0)] + grip + [(T._moved(bead, (9, -3.2, 0)), 3)]
+        for q, _m in parts:
+            geo.transform(q, lean)
+        self.knife = self.H.ob("KNIFE", parts, ["bladest", "oak_x", "brassy", "putty"], smooth=40)
+
+        L = ROLL_L / 2
+        self.roll = self.H.ob("ROLL", [(geo.lathe([(0, -L), (ROLL_R - 3, -L), (ROLL_R - 0.8, -L + 1), (ROLL_R, -L + 4), (ROLL_R, L - 4), (ROLL_R - 0.8, L - 1), (ROLL_R - 3, L), (0, L)], 96), 0),
+                                       (geo.lathe([(0, L), (12, L), (12, L + 2.5), (0, L + 2.5)], 48), 1), (bx((4, -2, L + 2), (10, 2, L + 3.5), 0.6, 2), 2)], ["nap", "lvblack", "steelp"], smooth=50)
+        wire = B.C.tube([(0, 0, -L + 6), (0, 0, -L - 16), (0, -10, -L - 24), (0, -52, -L - 30), (0, -62, -L - 42), (0, -62, -L - 84)], 3.2, 20)
+        self.rframe = self.H.ob("ROLL_FRAME", [(wire, 0), (cyl(0, -62, -L - 200, -L - 78, 11, 13), 1), (cyl(0, -62, -L - 206, -L - 199, 9, 11), 1)], ["steelp", "lvblack"], smooth=50)
+        self.roller = self.group("ROLLER", [self.roll, self.rframe])
+
+        # the level: a small box on a tripod, its window at the height of the line, turned to the wall
+        z0 = TOP + 3.0
+        body = [(bx((-36, -48, z0 - 62), (36, 44, z0 + 46), 11, 6), 0), (bx((-39, -30, z0 - 66), (39, 28, z0 - 34), 9, 5), 1), (bx((-39, -30, z0 + 24), (39, 28, z0 + 50), 9, 5), 1),
+                (bx((-12, -51, z0 + 2), (12, -46, z0 + 14), 2, 3), 1), (cyl(0, 0, z0 - 84, z0 - 65, 24), 1)]
+        self.level = self.H.ob("LEVEL", body, ["lvgrey", "lvblack"], (*LEVEL, 0), smooth=45)
+        eye = [(bx((-15, 40, z0 - 14), (15, 49, z0 + 14), 5, 4), 0), (bx((-5, -52.4, z0 + 6), (5, -50.5, z0 + 10), 0.8, 2), 0)]
+        self.eye = self.H.ob("LEVEL_EYE", eye, ["lvglass"], (*LEVEL, 0), smooth=45)
+        legs = [(cyl(0, 0, 640, z0 - 83, 11), 0), (cyl(0, 0, z0 - 640, z0 - 520, 19), 1), (cyl(0, 0, 690, 730, 17), 1)]
+        for i in range(3):
+            c, s_ = math.cos(math.radians(120 * i + 30)), math.sin(math.radians(120 * i + 30))
+            legs += [(B.C.tube([(22 * c, 22 * s_, z0 - 560), (250 * c, 250 * s_, 800)], 11, 20), 0), (B.C.tube([(246 * c, 246 * s_, 810), (430 * c, 430 * s_, 14)], 8, 20), 0),
+                     (B.C.tube([(244 * c, 244 * s_, 822), (256 * c, 256 * s_, 778)], 15, 20), 1), (B.C.tube([(428 * c, 428 * s_, 24), (433 * c, 433 * s_, 6)], 12, 20), 1)]
+        self.legs = self.H.ob("LEVEL_LEGS", legs, ["alu", "lvblack"], (*LEVEL, 0), smooth=45)
+
+    def pose_prepare(self, f):
+        off_ = []
+        a, run, z = R["kn_fly"].left(f), R["kn_run"].left(f), R["kn_out"]
+        go = z.dist - z.left(f)
+        e = X1 - run                                          # the knife's edge, from the middle of the place
+        self.knife.location = Vector((PX + e - a * 0.80 + go * 0.55, -0.7 - a * 0.60 - go * 0.80, PZ + a * 0.08 + go * 0.2)) * MM
+        b, run2, z = R["ro_fly"].left(f), R["ro_run"].left(f), R["ro_out"]
+        go2 = z.dist - z.left(f)
+        c = X1 + 20 - run2                                    # where the roller touches
+        self.roller.location = Vector((PX + c - b * 0.60 + go2 * 0.5, -ROLL_R - 0.5 - b * 0.78 - go2 * 0.85, PZ - b * 0.15 - go2 * 0.15)) * MM
+        self.roll.rotation_euler = (0, 0, (R["ro_run"].dist - run2) / ROLL_R)
+        for o in self.decals:
+            o["knife"] = (e if f >= R["kn_run"].t0 else -999.0) * MM
+            o["roller"] = (c if f >= R["ro_run"].t0 else -999.0) * MM
+            o["wet"] = 0.55 * (1.0 - common.span(f, 84, 136))
+        for o, off in [(self.knife, f < 9 or f > 90), (self.roll, f < 48 or f > 126), (self.rframe, f < 48 or f > 126)] + [(d, f > OFF) for d in self.decals] + [(q, f >= LEVEL_GONE) for q in (self.level, self.eye, self.legs)]:
+            o.hide_render = bool(off)
+        for o in self.frames:                                 # nothing waits in the room while the lens looks at all of it
+            for k in o.children:
+                k.hide_render = f < OFF + 2
+                off_.append((k, "hide_render"))
+        for o in self.hung.values():
+            o.hide_render = f < OFF - 15
+            off_.append((o, "hide_render"))
+        on = common.span(f, LASER_ON, LASER_ON + 2)
+        self.eye["on"] = on
+        for i, o in self.pairs.items():
+            o.hide_render = f < SCREWS_IN[i]
+            off_.append((o, "hide_render"))
+        out = [(self.knife, "location"), (self.roller, "location"), (self.roll, "rotation_euler"), (self.eye, '["on"]')]
+        for o in self.decals:
+            out += [(o, f'["{k}"]') for k in ("knife", "roller", "wet")]
+        out += [(o, "hide_render") for o in (self.knife, self.roll, self.rframe, *self.decals, self.level, self.eye, self.legs)]
+        return out + off_, on * (1.0 + 0.9 * (1.0 - common.span(f, OFF - 30, OFF)))   # seen from afar the thread needs more light
 
     def things(self):
         """The client's room: a low oak sideboard with a jug, a lamp, the end of a sofa. They give the wall its scale."""
@@ -421,13 +583,17 @@ class Wall(B.Base):
         self.only(self.metal, [g["SC_L"], g["SC_R"]], "MetalS")
 
     def groups(self):
-        out = {n: (int(R[f"fly{i}"].t0), SEAT[i], [self.frames[i]]) for i, n in ((i, f"F{i}") for i in SEAT)}
-        out["TAPE"] = (146, 290, [self.tp])
+        out = {n: (int(R[f"fly{i}"].t0) + OFF, SEAT[i] + OFF, [self.frames[i]]) for i, n in ((i, f"F{i}") for i in SEAT)}
+        out["TAPE"] = (146 + OFF, 290 + OFF, [self.tp])
+        out["KNIFE"] = (9, 90, [self.knife])
+        out["ROLLER"] = (48, 126, [self.roller])
+        out["SC"] = (OFF - 15, OFF + 44, list(self.hung.values()))
         return out
 
     # -------------------------------------------------- where everything is at frame f
     def pose_parts(self, f):
-        out = []
+        out, lit = self.pose_prepare(f)
+        f -= OFF                                             # from here on the times count from the first turn of the screws
         for i, o in enumerate(self.frames):
             fl = R[f"fly{i}"]
             s = fl.left(f)
@@ -436,7 +602,7 @@ class Wall(B.Base):
         for k, o in self.hung.items():
             turn = R[k].left(f)
             p = o["home"]
-            o.location = Vector((p[0], -PROUD - turn / 360.0 * PITCH, p[2])) * MM
+            o.location = Vector((p[0], -PROUD - turn / 360.0 * PITCH - R["sc_fly"].left(f), p[2])) * MM
             o.rotation_mode = "QUATERNION"
             q = Matrix.Rotation(math.radians(90), 4, "X").to_quaternion() @ Matrix.Rotation(math.radians(turn + 20), 4, "Z").to_quaternion()
             last = self.turns.get(k)
@@ -448,12 +614,12 @@ class Wall(B.Base):
         go = 900.0 - R["tp_up"].left(f)
         self.tp.location = Vector((HL - 0.05 - away * 0.35, -DEPTH + 3.5 - away * 0.30 - go * 0.4, HT + 0.5 + up + away + go * 0.6)) * MM
         for o in (self.blade, self.hook, self.case):          # gone out over the top of the picture
-            o.hide_render = f >= TAPE_GONE
+            o.hide_render = f >= TAPE_GONE or f < 2
             out.append((o, "hide_render"))
         d = CASE1 - R["tp_run"].left(f)
         self.case.location.x = d * MM
         self.blade["out"] = (d + 8) * MM
-        self.laser["on"] = 1.0 - common.span(f, LASER_OFF - 3, LASER_OFF + 3)
+        self.laser["on"] = lit * (1.0 - common.span(f, LASER_OFF - 3, LASER_OFF + 3))
         self.laser.hide_render = f > LASER_OFF + 3
         self.metal.data.energy = 1e-6 + 0.5 * (1 - common.span(f, 60, 100))
         self.bulb.data.energy = 2.0
