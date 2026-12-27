@@ -51,6 +51,7 @@ dialog{border:0;border-radius:18px;padding:18px;width:min(560px,calc(100vw - 24p
 .chips{display:flex;gap:8px;overflow-x:auto;margin:0 -16px 14px;padding:2px 16px;scrollbar-width:none}.chips button{flex:none;font-size:15px;color:var(--muted)}.chips [aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:600}
 .fuel{display:flex;align-items:center;gap:8px;margin:10px 0 0;font-size:14px;color:var(--muted)}.fuel svg{width:46px;height:27px;flex:none}.fuel.hot{color:var(--coral);font-weight:650}.fuel.warm{color:#7d5a00;font-weight:600}
 .goal{margin:12px 0 0;font-size:14px}.goal .top>:last-child{font-weight:650}.track{height:8px;border-radius:4px;background:var(--line);margin:5px 0;overflow:hidden}.track i{display:block;height:100%;border-radius:4px;background:var(--teal)}
+summary>.fact:last-child{margin-bottom:12px}.weak{color:var(--coral)!important;font-weight:650}
 .fact{margin:8px 0 0;font-size:15px}details:not([open]) .fact{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .say{display:flex;gap:8px;align-items:flex-end;margin-top:12px}.say label{flex:1;margin:0}
 .part{padding:9px 0;border-top:1px solid var(--line)}.part .top>:last-child{max-width:none}.part .track{margin:7px 0 2px}.part small{color:var(--muted)}.track i.cost{background:var(--coral)}
@@ -85,6 +86,7 @@ ru: { hq: "Double Duty HQ", oleg: "Олег", vova: "Вова", both: "Оба", 
  b_funnel: "Отбиваются ли лиды", b_came: "Пришло заявок", b_bought: "Купили контакт", b_back: "из них деньги вернули: {n}", b_done: "Стали сделанным заказом", b_conv: "{p}% от оплаченных без возврата", b_perjob: "Лиды на один заказ",
  b_rank: "Какие заказы лучше платят за час", b_ends: "{e} лучших и {e} худших из {n}", b_paid: "{m} за {h} ч", b_debt: "Расчёт между вами", b_oleg: "Олег должен Вове", b_vova: "Вова должен Олегу", b_even: "Ровно", b_src: "Числа из учёта бригады, время по телефону Олега. Второго учёта нет.",
  add: "Новая задача", all: "Все", mine: "Мои", nothing: "Пусто", s_open: "Сделать", s_doing: "В работе", s_waiting: "Ждём", s_done: "Готово", s_dropped: "Убрано", auto: "убрал штаб: срок прошёл, никто не написал", leaves: "Если никто не напишет, {d} штаб уберёт её сам.", stays: "Срок прошёл. Деньги, документы и клиентов штаб сам не убирает.",
+ aim: "Цель", a_need: "{g} в рабочий день", a_term: "с {a} по {b}", a_avg: "В среднем {n} выручки, дней: {d} из {e}", a_start: "Старт {d}. Первый итог в тот же вечер, в 21:00.", a_pace: "Чтобы дойти, дальше нужно {n} в день.", a_booked: "Брони на {d}", a_income: "Выручка за день", a_fee: "Контакты за день", a_jobs: "согласились: {n}", a_unpriced: "без цены: {n}", a_limit: "лимит {n}", a_leads: "ведёт {n}", a_lead2: "ведёте оба", a_weak: "слабое звено", a_days: "По дням", a_was: "подтверждено накануне: {n}", a_turn: "Когда срок выйдет, штаб спросит вас обоих: оставить, поднять или взять ступень. Сам он цель не меняет.", a_tasks: "Задач к цели закрыто: {n} из {m}", a_yet: "пока нет",
  opens: "Откроет", next: "Следующий уровень", taken: "Уровень взят", of: "{n} из {m}", say: "Напиши, что изменилось", sayh: "Например: «готово», «не нужно», «перенеси на пятницу». Штаб прочитает и сам закроет, уберёт или перенесёт.", did: { answers: "ответы записаны", wait: "штаб читает", none: "штаб прочитал, задача осталась как была", done: "штаб закрыл задачу", dropped: "штаб убрал задачу", doing: "штаб отметил: в работе", waiting: "штаб отметил: ждём", open: "штаб вернул задачу", due: "штаб перенёс на {d}" },
  topic: "Тема", topicown: "Или своя тема", none: "без темы", topics: { clients: "Клиенты", money: "Деньги", docs: "Документы", reviews: "Отзывы", ads: "Реклама", tools: "Инструмент" }, mins: "Сколько займёт сама работа", mlist: { "": "не знаю", 30: "полчаса", 60: "час", 120: "2 часа", 240: "полдня", 480: "день", 1440: "3 дня" }, left: "осталось {t}", over: "просрочено {t}", d: ["день", "дня", "дней"], h: ["час", "часа", "часов"],
  what: "Что сделать", why: "Зачем", lead: "Кто ведёт", due: "Срок", nodue: "без срока", till: "до {d}", cost: "Стоимость, $", costh: "Пусто, если цена не известна. 0, если бесплатно.", per: "Как платим", once: "один раз", month: "в месяц", year: "в год", unknown: "цена не известна", free0: "бесплатно",
@@ -106,6 +108,7 @@ uk: { hq: "Double Duty HQ", oleg: "Олег", vova: "Вова", both: "Обид�
  b_funnel: "Чи окупаються ліди", b_came: "Прийшло заявок", b_bought: "Купили контакт", b_back: "з них гроші повернули: {n}", b_done: "Стали зробленим замовленням", b_conv: "{p}% від оплачених без повернення", b_perjob: "Ліди на одне замовлення",
  b_rank: "Які замовлення краще платять за годину", b_ends: "{e} найкращих і {e} найгірших з {n}", b_paid: "{m} за {h} год", b_debt: "Розрахунок між вами", b_oleg: "Олег винен Вові", b_vova: "Вова винен Олегу", b_even: "Рівно", b_src: "Числа з обліку бригади, час за телефоном Олега. Другого обліку немає.",
  add: "Нова задача", all: "Усі", mine: "Мої", nothing: "Порожньо", s_open: "Зробити", s_doing: "У роботі", s_waiting: "Чекаємо", s_done: "Готово", s_dropped: "Прибрано", auto: "прибрав штаб: термін минув, ніхто не написав", leaves: "Якщо ніхто не напише, {d} штаб прибере її сам.", stays: "Термін минув. Гроші, документи і клієнтів штаб сам не прибирає.",
+ aim: "Ціль", a_need: "{g} на робочий день", a_term: "з {a} до {b}", a_avg: "У середньому {n} виручки, днів: {d} з {e}", a_start: "Старт {d}. Перший підсумок того ж вечора, о 21:00.", a_pace: "Щоб дійти, далі треба {n} на день.", a_booked: "Броні на {d}", a_income: "Виручка за день", a_fee: "Контакти за день", a_jobs: "погодилися: {n}", a_unpriced: "без ціни: {n}", a_limit: "ліміт {n}", a_leads: "веде {n}", a_lead2: "ведете обидва", a_weak: "слабка ланка", a_days: "По днях", a_was: "підтверджено напередодні: {n}", a_turn: "Коли термін вийде, штаб спитає вас обох: залишити, підняти або взяти сходинку. Сам він ціль не змінює.", a_tasks: "Задач до цілі закрито: {n} з {m}", a_yet: "поки немає",
  opens: "Відкриє", next: "Наступний рівень", taken: "Рівень узято", of: "{n} з {m}", say: "Напиши, що змінилося", sayh: "Наприклад: «готово», «не треба», «перенеси на п'ятницю». Штаб прочитає і сам закриє, прибере або перенесе.", did: { answers: "відповіді записано", wait: "штаб читає", none: "штаб прочитав, задача лишилася як була", done: "штаб закрив задачу", dropped: "штаб прибрав задачу", doing: "штаб відзначив: у роботі", waiting: "штаб відзначив: чекаємо", open: "штаб повернув задачу", due: "штаб переніс на {d}" },
  topic: "Тема", topicown: "Або своя тема", none: "без теми", topics: { clients: "Клієнти", money: "Гроші", docs: "Документи", reviews: "Відгуки", ads: "Реклама", tools: "Інструмент" }, mins: "Скільки займе сама робота", mlist: { "": "не знаю", 30: "пів години", 60: "година", 120: "2 години", 240: "пів дня", 480: "день", 1440: "3 дні" }, left: "ще {t}", over: "прострочено {t}", d: ["день", "дні", "днів"], h: ["година", "години", "годин"],
  what: "Що зробити", why: "Навіщо", lead: "Хто веде", due: "Термін", nodue: "без терміну", till: "до {d}", cost: "Вартість, $", costh: "Порожньо, якщо ціна не відома. 0, якщо безкоштовно.", per: "Як платимо", once: "один раз", month: "на місяць", year: "на рік", unknown: "ціна не відома", free0: "безкоштовно",
@@ -415,6 +418,28 @@ function level(g) {
   const part = g.need ? Math.min(1, g.have / g.need) : 0, bar = el("i"); bar.style.width = part * 100 + "%";
   return el("div", "goal", el("div", "top", el("span", "", t(part < 1 ? "next" : "taken") + ": " + g.title), el("span", "", t("of", { n: g.have, m: g.need }))), el("div", "track", bar), el("div", "muted", t("opens") + ": " + g.gives));
 }
+// a goal of both in money a working day, and the three processes that move it (HQ spec 109)
+function aimCard(g, d) {
+  const last = g.days[g.days.length - 1], n = g.next, bar = el("i"), mine = d.tasks.filter((x) => x.goal === g.key && x.state !== "dropped");
+  bar.style.width = Math.min(100, (g.average || 0) / g.need * 100) + "%";
+  const part = (k, label, value, size, notes) => { const i = el("i", k === "fee" ? "cost" : ""), w = g.leads[k]; i.style.width = Math.max(0, Math.min(100, size * 100)) + "%"; return el("div", "part", el("div", "top", el("span", "", label), el("b", "", value)), el("div", "track", i), el("small", "", [w === "both" ? t("a_lead2") : t("a_leads", { n: t(w) }), ...notes].filter(Boolean).join(", ")), g.weak === k ? el("small", "weak", " " + t("a_weak")) : null); };
+  const box = el("details", "card", el("summary", "", el("div", "top", el("h3", "", t("aim") + ": " + g.title), el("b", "", bucks(g.need))), el("p", "meta", t("a_term", { a: day(g.start), b: day(g.end) })),
+    el("div", "track", bar), el("p", "fact", g.average === null ? t("a_start", { d: day(g.start) }) : t("a_avg", { n: bucks(g.average), d: g.days.length, e: g.every }))),
+    part("booked", t("a_booked", { d: day(n.day) }), bucks(n.sum), n.sum / g.need, [t("a_jobs", { n: n.jobs }), n.unpriced ? t("a_unpriced", { n: n.unpriced }) : ""]),
+    part("income", t("a_income"), last ? bucks(last.income) : t("a_yet"), last ? last.income / g.need : 0, [last ? day(last.day) : ""]),
+    part("fee", t("a_fee"), last ? bucks(last.fee) : t("a_yet"), last && g.limit ? last.fee / g.limit : 0, [g.limit === null ? "" : t("a_limit", { n: bucks(g.limit) })]));
+  if (g.pace && g.days.length) box.append(el("p", "fact", t("a_pace", { n: bucks(g.pace) })));
+  if (mine.length) box.append(el("p", "fact", t("a_tasks", { n: mine.filter((x) => x.state === "done").length, m: mine.length })));
+  if (g.days.length) box.append(el("h4", "", t("a_days")), ...g.days.map((x) => row(day(x.day), bucks(x.income), "", x.booked === null ? "" : t("a_was", { n: bucks(x.booked) }))));
+  box.append(el("p", "muted small", t("opens") + ": " + g.gives), el("p", "muted small", t("a_turn")));
+  box.open = !opened.has("aim-" + g.key); box.firstChild.onclick = () => box.open ? opened.add("aim-" + g.key) : opened.delete("aim-" + g.key);  // open until folded
+  return box;
+}
+// a milestone: a level whose tasks must be done by a day
+function dateCard(g) {
+  const bar = el("i"); bar.style.width = (g.need ? Math.min(1, g.have / g.need) : 0) * 100 + "%";
+  return el("article", "card", el("div", "top", el("h3", "", t("aim") + ": " + g.title), el("b", "", t("till", { d: day(g.end) }))), el("div", "track", bar), el("p", "fact", t("a_tasks", { n: g.have, m: g.need })), el("p", "muted small", g.gives));
+}
 const drafts = new Map();  // half-typed words survive a redraw
 function sayForm(x) {
   const [l, i] = field(t("say"), "input", { maxLength: 1000, value: drafts.get(x.id) || "", enterKeyHint: "send" }), form = el("form", "say", l, el("button", "main", t("send")));
@@ -455,12 +480,12 @@ function scriptBox(x) {
 }
 // No action buttons (Oleg, 12-25): the partners write what changed, HQ closes, drops or moves it
 function taskCard(x) {
-  const live = !["done", "dropped"].includes(x.state), timed = live && x.deadline && x.state !== "waiting", g = live && x.goal && data.goals && data.goals[x.goal];
+  const live = !["done", "dropped"].includes(x.state), timed = live && x.deadline && x.state !== "waiting", g = live && x.goal && data.goals && data.goals[x.goal], aim = live && x.goal && (data.targets || []).find((y) => y.key === x.goal);
   const when = timed ? "" : x.state === "dropped" && x.auto ? t("auto") : !live ? day(x.done) : !x.due ? t("nodue") : t("till", { d: day(x.due) });
   const fact = (k, v) => v ? el("p", "fact", el("b", "", t(k) + ": "), v) : null;
   const box = el("details", "card", el("summary", "", el("div", "top", el("h3", "", x.text), cost(x)),
     el("p", "meta", [t(x.owner), x.topic ? topicName(x.topic) : "", when, x.notes.length ? "💬 " + x.notes.length : ""].filter(Boolean).join(", "), x.pend ? " " : "", pend(x)), timed ? gauge(x) : null,
-    timed && x.asked ? el("p", "fact muted", x.leaves ? t("leaves", { d: day(x.leaves) }) : t("stays")) : null, live ? [fact("why", x.why), fact("opens", x.opens)] : null, x.script && live ? el("p", "fact", el("b", "", "📋 " + t("script"))) : null, g ? level(g) : null));
+    timed && x.asked ? el("p", "fact muted", x.leaves ? t("leaves", { d: day(x.leaves) }) : t("stays")) : null, live ? [fact("why", x.why), fact("opens", x.opens)] : null, x.script && live ? el("p", "fact", el("b", "", "📋 " + t("script"))) : null, g ? level(g) : null, aim ? el("p", "fact", el("b", "", t("aim") + ": "), aim.title) : null));
   box.append(el("div", "more", x.script && live && !x.fresh ? scriptBox(x) : null, live ? null : [fact("why", x.why), fact("opens", x.opens)], x.notes.map((n) => el("div", "note", el("small", "muted", name(n.who) + ", " + time(n.at)), el("p", "", n.text), answer(n))),
     x.fresh ? null : live ? [sayForm(x), btn(t("edit"), () => taskForm(x), "quiet")] : el("div", "acts", btn(t("reopen"), () => act("task.state", { id: x.id, to: "open" })))));
   box.open = opened.has(x.id); box.firstChild.onclick = () => box.open ? opened.delete(x.id) : opened.add(x.id);  // before it turns: a redraw may come at once
@@ -474,6 +499,7 @@ function filters(list) {
   return [...main.filter((k) => n[k]), ...Object.keys(n).filter((k) => !main.includes(k) && n[k] > 1).sort((a, b) => n[b] - n[a])];
 }
 function tasksPage(d, page) {
+  page.append(...(d.targets || []).map((g) => aimCard(g, d)), ...Object.values(d.goals || {}).filter((g) => g.end).sort((a, b) => a.end.localeCompare(b.end)).map(dateCard));
   page.append(el("div", "bar", btn("+ " + t("add"), () => taskForm(), "main"), el("span", "seg", ["all", "mine"].map((k) => press(t(k), only === k, () => { only = k; draw(); }, "quiet")))));
   const own = d.tasks.filter((x) => only === "all" || x.owner === who || x.owner === "both"), topics = filters(own);
   if (!topics.includes(about)) about = null;
