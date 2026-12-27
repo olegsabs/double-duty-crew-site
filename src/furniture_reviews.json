@@ -16,10 +16,6 @@
    "boxes": [
     1300,
     954
-   ],
-   "cover": [
-    3840,
-    2400
    ]
   },
   "slug": "meble-aria-117-wardrobe",
@@ -150,10 +146,8 @@
     "closed": "Closed: three sliding mirrors in the middle, a hinged door on each side.",
     "drawers": "Two drawers are behind the left mirror.",
     "boxes": "Seven of the eight boxes. Read the numbers: the middle unit is packages 1 to 4, each side unit is 1 and 2.",
-    "size": "Sizes, from Meble's product page. Depth 26 inches.",
-    "cover": "A 3D picture, not a photo: we built it from the maker's sizes and our own photos."
+    "size": "Sizes, from Meble's product page. Depth 26 inches."
    },
-   "live_h": "Open it yourself",
    "live_p": "Pull a mirror sideways, tap a side door, drag the wall to look from another angle.",
    "live_go": "Open the 3D model",
    "live_all": "Open the doors",
@@ -300,10 +294,8 @@
     "closed": "Закрыт: посередине три раздвижных зеркала, по бокам распашные двери.",
     "drawers": "Два ящика прячутся за левым зеркалом.",
     "boxes": "Семь из восьми коробок. Смотрите на номера: средний шкаф идёт местами 1–4, каждый боковой местами 1 и 2.",
-    "size": "Размеры со страницы Meble. Глубина 26 дюймов.",
-    "cover": "Это 3D-изображение, не фото: мы сделали его по размерам производителя и своим снимкам."
+    "size": "Размеры со страницы Meble. Глубина 26 дюймов."
    },
-   "live_h": "Откройте его сами",
    "live_p": "Потяните зеркало в сторону, нажмите на боковую дверь, проведите по стене, чтобы посмотреть с другой стороны.",
    "live_go": "Открыть 3D-модель",
    "live_all": "Открыть двери",
@@ -450,10 +442,8 @@
     "closed": "Зачинена: посередині три розсувні дзеркала, з боків розпашні двері.",
     "drawers": "Дві шухляди ховаються за лівим дзеркалом.",
     "boxes": "Сім із восьми коробок. Дивіться на номери: середня шафа йде місцями 1–4, кожна бічна місцями 1 і 2.",
-    "size": "Розміри зі сторінки Meble. Глибина 26 дюймів.",
-    "cover": "Це 3D-зображення, не фото: ми зробили його за розмірами виробника і своїми знімками."
+    "size": "Розміри зі сторінки Meble. Глибина 26 дюймів."
    },
-   "live_h": "Відкрийте її самі",
    "live_p": "Потягніть дзеркало вбік, натисніть на бічні дверцята, проведіть по стіні, щоб подивитися з іншого боку.",
    "live_go": "Відкрити 3D-модель",
    "live_all": "Відкрити дверцята",
@@ -600,10 +590,8 @@
     "closed": "Cerrado: tres espejos corredizos en el centro y una puerta abatible a cada lado.",
     "drawers": "Detrás del espejo izquierdo hay dos cajones.",
     "boxes": "Siete de las ocho cajas. Fíjese en los números: el módulo central son los paquetes 1 a 4 y cada lateral, 1 y 2.",
-    "size": "Medidas de la página de Meble. Fondo: 26 pulgadas.",
-    "cover": "Imagen 3D, no una foto: la hicimos con las medidas del fabricante y nuestras propias fotos."
+    "size": "Medidas de la página de Meble. Fondo: 26 pulgadas."
    },
-   "live_h": "Ábralo usted mismo",
    "live_p": "Deslice un espejo, toque una puerta lateral o arrastre la pared para verlo desde otro ángulo.",
    "live_go": "Abrir el modelo 3D",
    "live_all": "Abrir las puertas",

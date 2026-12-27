@@ -72,7 +72,13 @@ for g in ("floor", "shell", "things", "body", "front"):
     else:
         col, raw, mask = f("_col"), f("_light"), f("_mask").max(2) > 0
         ids = islands(mask)
-        light = spread(smooth(smooth(raw, 5, 0.4, ids), 3, 0.2, ids), mask)
+        light = spread(smooth(smooth(raw, 5, 0.4, ids), 3, 0.2, ids), mask, 16)
+        light[light.max(2) == 0] = light[mask].mean(0)
+        solid = mask.repeat(col.shape[0] // mask.shape[0], 0).repeat(col.shape[1] // mask.shape[1], 1)
+        solid = solid & (col.max(2) > 0.004)               # black gaps would creep into small mip levels as dotted lines
+        mean = col[solid].mean(0)
+        col = spread(col, solid, 16)
+        col[col.max(2) == 0] = mean
         a = col * np.dstack([np.asarray(Image.fromarray(light[..., i]).resize(col.shape[1::-1], Image.BILINEAR)) for i in range(3)])
     print(g, a.shape, "p50", np.median(a).round(3), "p99", np.percentile(a, 99).round(2), "over", (a > RANGE).mean().round(4), flush=True)
     a = np.clip(a / RANGE, 0, 1)

@@ -6,6 +6,7 @@ import {
 } from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
+import { iphone, tick as buzz, tapTick, dragSurface } from './haptics.js';
 
 const RANGE = 2, SWING = MathUtils.degToRad(104), HOME = { az: 16, el: 2 }, MID = new Vector3(0.05, 1.03, 0.35);
 const GLASS = 0.625;                       // the mirrors' plane, between the front and the back track
@@ -96,7 +97,7 @@ export async function start(box, base, text) {
   };
   const look = () => {
     const w = canvas.width / canvas.height, fov = 2 * Math.atan(Math.tan(MathUtils.degToRad(27.5)) / w);
-    cam.aspect = w; cam.fov = MathUtils.clamp(MathUtils.radToDeg(fov), 30, 62);
+    cam.aspect = w; cam.fov = MathUtils.clamp(MathUtils.radToDeg(fov), 35, 62);
     const a = MathUtils.degToRad(view.az), e = MathUtils.degToRad(view.el), d = 4.45;
     cam.position.set(MID.x - d * Math.sin(a) * Math.cos(e), MID.y + d * Math.sin(e), MID.z + d * Math.cos(a) * Math.cos(e));
     cam.position.x = MathUtils.clamp(cam.position.x, -2.05, 2.15);
@@ -122,6 +123,24 @@ export async function start(box, base, text) {
     gl.setRenderTarget(rt); gl.render(scene, vcam); gl.setRenderTarget(null);
     glass.forEach((o) => { o.visible = true; });
   };
+  // ---- what the hand feels: rollers on the rail, the stop at its end, the door letting go and closing
+  const felt = { ...at };
+  const feel = () => {
+    for (const i of [0, 1, 2]) {
+      const was = felt[i], now = at[i];
+      if (now === was) continue;
+      if (Math.abs(now - Math.round(now)) < 0.02 && Math.abs(was - Math.round(was)) >= 0.02) buzz(20);
+      else if (Math.floor(now * 9) !== Math.floor(was * 9)) buzz(7);
+      felt[i] = now;
+    }
+    for (const k of ['l', 'r']) {
+      const was = felt[k], now = at[k];
+      if (now === was) continue;
+      if (was < 0.03 && now >= 0.03) buzz(12);
+      else if ((was > 0.04 && now <= 0.04) || (was < 0.96 && now >= 0.96)) buzz(20);
+      felt[k] = now;
+    }
+  };
   const draw = () => { place(); look(); reflect(); gl.render(scene, cam); };
 
   let run = 0, last = 0;
@@ -131,7 +150,7 @@ export async function start(box, base, text) {
     const go = (o, t, k, v) => { const d = t[k] - o[k]; if (Math.abs(d) < 0.0008 * (v || 1)) o[k] = t[k]; else { o[k] += d * (still ? 1 : 1 - Math.exp(-dt * 7)); live = true; } };
     for (const k of Object.keys(at)) go(at, to, k);
     go(view, aim, 'az', 30); go(view, aim, 'el', 30);
-    draw();
+    feel(); draw();
     run = live ? requestAnimationFrame(tick) : 0;
   };
   const wake = () => { if (!run) { last = performance.now(); run = requestAnimationFrame(tick); } };
@@ -168,18 +187,46 @@ export async function start(box, base, text) {
   };
   const wall = new Plane(new Vector3(0, 0, 1), -GLASS), hitp = new Vector3();
   const xAt = (e) => { under(e); return ray.ray.intersectPlane(wall, hitp) ? hitp.x : null; };
-  let drag = null;
-  canvas.addEventListener('pointerdown', (e) => {
-    if (e.button) return;
+  let drag = null, armed = 0, glide = 0;
+  const stage = document.createElement('div');
+  stage.className = 'fr-stage'; stage.append(canvas);
+  const pull = iphone ? dragSurface(stage) : null;          // over the mirrors, only while the visitor plays with the doors
+  const arm = () => {
+    if (!pull) return;
+    clearTimeout(armed);
+    if (pull.style.display === 'none') {
+      const c = [[-1, 0.12], [-1, 1.95], [1, 0.12], [1, 1.95]].map(([s, y]) => new Vector3(s * step * 1.5, y, GLASS).project(cam));
+      const xs = c.map((v) => (v.x + 1) * 50), ys = c.map((v) => (1 - v.y) * 50), a = Math.max(0, Math.min(...xs)), b = Math.max(0, Math.min(...ys));
+      pull.style.left = a + '%'; pull.style.top = b + '%';
+      pull.style.width = Math.min(100, Math.max(...xs)) - a + '%'; pull.style.height = Math.min(100, Math.max(...ys)) - b + '%';
+      pull.style.display = 'block';
+    }
+    armed = setTimeout(() => { if (drag) arm(); else pull.style.display = 'none'; }, 6000);
+  };
+  const coast = (v) => {                                   // a swipe up or down that began on the switch still scrolls the page
+    cancelAnimationFrame(glide);
+    let was = performance.now();
+    const go = (now) => { const dt = Math.min(40, now - was); was = now; scrollBy(0, v * dt); v *= Math.exp(-dt / 325); if (Math.abs(v) > 0.02) glide = requestAnimationFrame(go); };
+    glide = requestAnimationFrame(go);
+  };
+  stage.addEventListener('pointerdown', (e) => {
+    if (e.button || drag) return;
+    cancelAnimationFrame(glide);
     const u = under(e);
-    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, far: 0, u, az: aim.az, el: aim.el, from: u && typeof u.k === 'number' ? to[u.k] : 0, x0: xAt(e) };
-    canvas.setPointerCapture(e.pointerId);
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, far: 0, u, az: aim.az, el: aim.el, from: u && typeof u.k === 'number' ? to[u.k] : 0, x0: xAt(e), swipe: pull && pull.contains(e.target) ? null : false, py: e.clientY, pt: e.timeStamp, v: 0 };
+    stage.setPointerCapture(e.pointerId);
   });
-  canvas.addEventListener('pointermove', (e) => {
+  stage.addEventListener('pointermove', (e) => {
     if (!drag || e.pointerId !== drag.id) { if (!drag && e.pointerType === 'mouse') canvas.style.cursor = under(e) ? 'pointer' : 'grab'; return; }
     const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
     drag.far = Math.max(drag.far, Math.hypot(dx, dy));
     if (drag.far < 7) return;
+    if (drag.swipe === null) drag.swipe = Math.abs(dy) > Math.abs(dx) * 1.2;
+    if (drag.swipe) {
+      const s = drag.py - e.clientY, dt = Math.max(1, e.timeStamp - drag.pt);
+      scrollBy(0, s); drag.v = drag.v * 0.6 + s / dt * 0.4; drag.py = e.clientY; drag.pt = e.timeStamp;
+      return;
+    }
     if (drag.u && typeof drag.u.k === 'number') {
       const x = xAt(e);
       if (x !== null && drag.x0 !== null) { slide(drag.u.k, drag.from + (x - drag.x0) / step); at[drag.u.k] = to[drag.u.k]; }
@@ -192,18 +239,21 @@ export async function start(box, base, text) {
   const end = (e) => {
     if (!drag || e.pointerId !== drag.id) return;
     const d = drag; drag = null;
-    if (e.type === 'pointerup' && d.far < 7 && d.u) press(d.u.k);
+    if (d.swipe) { if (e.timeStamp - d.pt < 60) coast(d.v); return; }
+    if (e.type === 'pointerup' && d.far < 7 && d.u) { tapTick(e); press(d.u.k); }
     else { say(); wake(); }
+    if (d.u || d.far >= 7) arm();
   };
-  canvas.addEventListener('pointerup', end); canvas.addEventListener('pointercancel', end);
+  stage.addEventListener('pointerup', end); stage.addEventListener('pointercancel', end);
   canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); box.dispatchEvent(new CustomEvent('wardrobe-lost')); });
-  canvas.style.touchAction = 'pan-y'; canvas.setAttribute('role', 'img'); canvas.setAttribute('aria-label', text);
+  stage.style.touchAction = canvas.style.touchAction = 'pan-y'; canvas.setAttribute('role', 'img'); canvas.setAttribute('aria-label', text);
 
-  box.append(canvas);
+  box.append(stage);
   new ResizeObserver(size).observe(box); size();
   return {
-    press,
+    press, tapTick,
     all(o) { to.l = to.r = o ? 1 : 0; to[0] = 0; to[1] = o ? 0 : 1; to[2] = 2; say(); wake(); },
+    arm,
     home() { Object.assign(aim, HOME); wake(); },
     set(s) { Object.assign(to, s.to || {}); Object.assign(at, to); Object.assign(aim, s.view || {}); Object.assign(view, aim); draw(); },
     info: () => ({ calls: gl.info.render.calls, tris: gl.info.render.triangles, to: { ...to }, at: { ...at } })
