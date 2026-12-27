@@ -128,6 +128,7 @@ def designer():
     <fieldset><legend>Which frame?</legend><div class="mw-row mw-four">{styles}</div></fieldset>
     <fieldset><legend>Paint the wall? <span>Optional, +{usd(p["paint"])} for a regular wall</span></legend><div class="mw-row mw-walls">{walls}</div></fieldset>
     <fieldset class="mw-big" hidden><legend>How big is the wall?</legend><div class="mw-row mw-two">{sizes}</div></fieldset>
+    <label class="mw-opt mw-holes"><input type="checkbox" name="mw-holes"><span><b>Fill the holes left by old pictures</b><em data-mw-holes>+{usd(p["holes"])}</em><small>Optional. Up to 10 small nail or screw holes on that wall: filled, sanded and touched up with your own paint.</small></span></label>
     <div class="mw-sum"><p><output class="mw-total">{usd(p["10"])}</output><small>Prints, frames, delivery and hanging. Before sales tax.</small></p><a class="btn btn-accent" href="#quote">I want this wall</a></div>
   </div>
   <dialog class="mw-ed" data-mw-ed aria-label="Move and zoom the photo"><div class="mw-ed-in">
