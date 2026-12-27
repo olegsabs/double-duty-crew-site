@@ -44,6 +44,7 @@ not to this site. Do not create pages under `/lens/`; the site only keeps it out
 
 `/furniture-reviews/<slug>/`: a review of one piece by the people who built it, in four languages. The rules stand at the top of the module:
 only what we assembled ourselves, our own photos (`src/static/furniture-reviews/`), no client name, a dated store price, a plain answer to "who paid".
+Stores and brands are named in words, never linked. After the verdict come three next steps (still choosing, already bought, stuck), and the form below already knows the piece and our price.
 `hours` are the three bars: our guess, what it took, our estimate for the next one. `work` is our price as a menu code (`5*A4s`).
 
 ## Memory wall (`src/memory_wall.py`, `src/memory_wall.json`)

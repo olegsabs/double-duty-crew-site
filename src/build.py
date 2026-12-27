@@ -756,8 +756,11 @@ HERO_ART = """<svg class="art" viewBox="0 0 520 600" role="img" aria-label="Illu
 
 
 def sticky(t):
+    # sticky_ask: on a page to read (a review) "Text us a photo" means nothing to the reader; the button names the price and goes to the form.
+    text = (f'<a class="btn btn-accent" href="#quote">{escape(t["sticky_ask"])}</a>' if t.get("sticky_ask")
+            else f'<a class="btn btn-accent" href="{sms_href()}" data-ev="sms">{t["text_btn"]}</a>')
     return f"""<div class="sticky" data-sticky>
-  <a class="btn btn-accent" href="{sms_href()}" data-ev="sms">{t['text_btn']}</a>
+  {text}
   <a class="btn btn-light" href="tel:{SITE['phone_e164']}" data-ev="call">{t.get('sticky_call', t['call_btn'])}</a>
 </div>"""
 
