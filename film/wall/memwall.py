@@ -275,7 +275,7 @@ class Wall(B.Base):
         matboard("core", (0.88, 0.875, 0.86), 0.8)
         acrylic("acryl")
         glowline("laser")
-        materials.simple("kraft", (0.30, 0.21, 0.13), 0.9, bump=0.4, bump_scale=900.0)
+        materials.simple("kraft", (0.60, 0.50, 0.38), 0.9, bump=0.4, bump_scale=900.0)
         materials.simple("steelp", (0.58, 0.57, 0.54), 0.28, metallic=1.0, rough_var=0.0)
         materials.simple("zinc", (0.62, 0.60, 0.55), 0.24, metallic=1.0, rough_var=0.04)
         materials.simple("tpblack", (0.018, 0.018, 0.020), 0.55, bump=0.6, bump_scale=1600.0)
@@ -456,7 +456,7 @@ class Wall(B.Base):
         self.decals = [self.decal("PREP_HOLES", "holes", -0.10, 460, 120), self.decal("PREP_FILL", "filler", -0.22, 460, 120), self.decal("PREP_WET", "wet", -0.34, 520, 140)]
 
         materials.simple("putty", (0.82, 0.81, 0.78), 0.65, bump=0.5, bump_scale=500.0)
-        materials.simple("bladest", (0.62, 0.62, 0.60), 0.22, metallic=1.0, rough_var=0.05)
+        materials.simple("bladest", (0.40, 0.40, 0.39), 0.42, metallic=0.85, rough_var=0.05)
         materials.simple("nap", tuple(c * 0.86 for c in self.WALL), 0.55, bump=1.0, bump_scale=420.0)
         materials.simple("lvblack", (0.022, 0.023, 0.025), 0.42, bump=0.3, bump_scale=1400.0)
         materials.simple("lvgrey", (0.20, 0.21, 0.215), 0.38, rough_var=0.03)
@@ -522,7 +522,7 @@ class Wall(B.Base):
         for o in self.decals:
             o["knife"] = (e if f >= R["kn_run"].t0 else -999.0) * MM
             o["roller"] = (c if f >= R["ro_run"].t0 else -999.0) * MM
-            o["wet"] = 0.55 * (1.0 - common.span(f, 84, 136))
+            o["wet"] = 0.42 * (1.0 - common.span(f, 80, 114))
         for o, off in [(self.knife, f < 9 or f > 90), (self.roll, f < 48 or f > 126), (self.rframe, f < 48 or f > 126)] + [(d, f > OFF) for d in self.decals] + [(q, f >= LEVEL_GONE) for q in (self.level, self.eye, self.legs)]:
             o.hide_render = bool(off)
         for o in self.frames:                                 # nothing waits in the room while the lens looks at all of it
