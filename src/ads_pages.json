@@ -6,7 +6,7 @@
   "h1": "TV mounting from $[W1]",
   "lead": "Flat price, agreed before we come.",
   "points": [
-   "Up to 65 inches on your mount: $[W1]. Bigger: $[W2].",
+   "Up to 55 inches on your mount: $[W1]. Up to 65: $[W1L]. Bigger: $[W2].",
    "Concrete, block or metal-stud condo wall: +$[W1a].",
    "Two of us, tools and anchors included."
   ],
@@ -348,7 +348,7 @@
     ]
    ],
    "chat": [
-    "65-inch TV, regular wall: $[W1] total. Does Thursday work?",
+    "55-inch TV, regular wall: $[W1] total. Does Thursday work?",
     "Yes, see you then"
    ],
    "looks_h": "Which wall is yours?",
@@ -1048,7 +1048,7 @@
     "$[R3]"
    ],
    [
-    "TV on the wall, up to 65 inches",
+    "TV on the wall, up to 55 inches",
     "$[W1]"
    ]
   ],
@@ -1131,9 +1131,9 @@
    ],
    [
     "tv",
-    "TV on the wall, up to 65 inches",
+    "TV on the wall, up to 55 inches",
     "TV on the wall",
-    "Up to 65 inches, on your mount.",
+    "Up to 55 inches, on your mount. 56 to 65 is $[W1L].",
     "$[W1]"
    ]
   ],
@@ -1387,11 +1387,11 @@
       {
        "k": "tv",
        "t": "TV on the wall",
-       "p": "Up to 65 inches, your mount.",
+       "p": "Up to 55 inches, your mount. 56 to 65 is $[W1L].",
        "tag": "$[W1]",
        "img": "tv-tile",
        "first": [
-        "TV on the wall, up to 65 inches",
+        "TV on the wall, up to 55 inches",
         "$[W1]",
         "W1"
        ]
@@ -2962,11 +2962,11 @@
       {
        "k": "tv",
        "t": "TV on the wall",
-       "p": "Up to 65 inches, your mount.",
+       "p": "Up to 55 inches, your mount. 56 to 65 is $[W1L].",
        "tag": "$[W1]",
        "img": "tv-tile",
        "first": [
-        "TV on the wall, up to 65 inches",
+        "TV on the wall, up to 55 inches",
         "$[W1]",
         "W1"
        ]

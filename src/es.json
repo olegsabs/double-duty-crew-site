@@ -105,7 +105,7 @@
   "faq": [
    [
     "¿Cuánto cuesta un handyman en Hallandale Beach?",
-    "Cada tarea tiene precio fijo y la visita mínima es de $[MIN]. El montaje de un TV de hasta 65 pulgadas cuesta $[W1], una base de cama hasta queen desde $[A1] y el primer arreglo pequeño $[R1]. Tres o más tareas distintas en una visita: 10% de descuento, hasta $[CAP]."
+    "Cada tarea tiene precio fijo y la visita mínima es de $[MIN]. El montaje de un TV de hasta 55 pulgadas cuesta $[W1] y de 56 a 65 pulgadas $[W1L], una base de cama hasta queen desde $[A1] y el primer arreglo pequeño $[R1]. Tres o más tareas distintas en una visita: 10% de descuento, hasta $[CAP]."
    ],
    [
     "¿Hablan español?",
@@ -185,7 +185,7 @@
   "tv-mounting": {
    "name": "Montaje de TV y pared",
    "short": "TVs, repisas, espejos, cuadros, barras de cortina y persianas, en drywall o concreto.",
-   "answer": "El montaje de TV en {CITY} empieza en $[W1] por un TV de hasta 65 pulgadas en su soporte. En paredes de concreto, bloque o montantes metálicos, como en la mayoría de los condominios del sur de Florida, se suman $[W1a].",
+   "answer": "El montaje de TV en {CITY} empieza en $[W1] por un TV de hasta 55 pulgadas en su soporte; de 56 a 65 pulgadas cuesta $[W1L]. En paredes de concreto, bloque o montantes metálicos, como en la mayoría de los condominios del sur de Florida, se suman $[W1a].",
    "do": [
     "TVs de hasta 85 pulgadas, soportes fijos, inclinables o articulados",
     "Paredes de concreto, bloque y drywall",

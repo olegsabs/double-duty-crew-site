@@ -97,7 +97,7 @@ const bar=t=>`<div class="bar">${logo}Double Duty<span>${t||''}</span></div>`;
 const wall=(c='')=>`<div class="pic"><img src="${I.wall}" alt="Living room wall"><div class="tv ${c}"><img src="${I.screen}" alt="TV on the wall"></div></div>`;
 const trk=n=>`<div class="trk">${['Request','Time','Photos','Booked'].map((x,i)=>`<span class="${i<n?'on':''}"><i></i>${x}</span>`).join('')}</div>`;
 const S={ph:0,slot:-1,ex:[0,0],yes:0,ok:0,chk:0,open:0,skip:0,human:0,bld:0,off:0};
-const PR={tv:199,wall:50,arm:40,cord:59,sound:59,old:49,pic:49},BASE=PR.tv+PR.wall+PR.arm+PR.cord,EX=[['Mount the soundbar',PR.sound],['Take down the old TV',PR.old]];
+const PR={tv:149,wall:50,arm:40,cord:59,sound:59,old:49,pic:49},BASE=PR.tv+PR.wall+PR.arm+PR.cord,EX=[['Mount the soundbar',PR.sound],['Take down the old TV',PR.old]];
 const SL=['Tue, Jan 5 · 10 to 12','Tue, Jan 5 · 1 to 3 PM','Wed, Jan 6 · 9 to 11'],ETA=['10:20','1:20','9:20'],EVE=['Mon, Jan 4','Mon, Jan 4','Tue, Jan 5'];
 const slot=()=>S.slot<0?1:S.slot,when=()=>SL[slot()],hours=()=>when().split(' · ')[1],day=()=>when().replace(' · ',', ').replace(/, Jan \d/,'');
 const before=()=>BASE+EX.reduce((a,e,i)=>a+(S.ex[i]?e[1]:0),0);

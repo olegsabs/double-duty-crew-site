@@ -164,7 +164,7 @@ SERVICES = [
         "en": {
             "name": "TV & wall mounting",
             "short": "TVs, shelves, mirrors, art, curtain rods and blinds, on drywall or concrete.",
-            "answer": f"TV mounting in {SITE['base_city']} starts at $[W1] for one TV up to 65 inches on your mount. Concrete, block or metal-stud walls, which most South Florida condos have, add $[W1a].",
+            "answer": f"TV mounting in {SITE['base_city']} starts at $[W1] for one TV up to 55 inches on your mount; 56-65 inches is $[W1L]. Concrete, block or metal-stud walls, which most South Florida condos have, add $[W1a].",
             "do": ["TVs up to 85 inches, fixed, tilting or full-motion mounts", "Concrete, block and drywall walls", "Shelves, mirrors, art, gallery walls", "Curtain rods, blinds and shades", "Cable covers on the wall surface"],
             "dont": ["Relocating or adding electrical outlets inside the wall: that needs a licensed electrician"],
             "faq": [("Can you hide the wires?", "We run them in a paintable cover on the wall surface. You buy the cover, and we send a link to one that fits. Running wires inside the wall or adding an outlet is electrical work, and we don't do it."), ("Do you sell mounts?", "We can pick one up for you at cost, or install yours.")],
@@ -172,7 +172,7 @@ SERVICES = [
         "ru": {
             "name": "Монтаж ТВ и навеска",
             "short": "Телевизоры, полки, зеркала, картины, карнизы и жалюзи — на гипсокартон и бетон.",
-            "answer": f"Повесить телевизор в {SITE['base_city']} — от $[W1] за один ТВ до 65 дюймов на вашем кронштейне. Бетон, блок или металлические стойки, как в большинстве кондо Южной Флориды, +$[W1a].",
+            "answer": f"Повесить телевизор в {SITE['base_city']} — от $[W1] за один ТВ до 55 дюймов на вашем кронштейне; 56–65 дюймов — $[W1L]. Бетон, блок или металлические стойки, как в большинстве кондо Южной Флориды, +$[W1a].",
             "do": ["Телевизоры до 85 дюймов: фиксированные, наклонные, поворотные кронштейны", "Стены из бетона, блока и гипсокартона", "Полки, зеркала, картины, фотостены", "Карнизы, жалюзи, шторы", "Кабель-каналы по стене"],
             "dont": ["Переносить или добавлять розетки в стене: это работа лицензированного электрика"],
             "faq": [("Спрячете провода?", "Уложим в кабель-канал по стене, его можно покрасить. Короб покупаете вы, мы пришлём ссылку на подходящий. Провода внутри стены и новые розетки — работа электрика, мы её не делаем."), ("Кронштейн купите?", "Можем купить по цене магазина или повесить ваш.")],
@@ -329,7 +329,7 @@ T = {
         "dont": ["Electrical or plumbing work", "Jobs over $2,500, structural work or anything that needs a permit", "We are a handyman service, not a contractor"],
         "faq_h": "Questions",
         "faq": [
-            ("How much does a handyman cost in Hallandale Beach?", f"Each task has a flat price and the visit minimum is ${VM}. TV mounting is $[W1] for a TV up to 65 inches, a bed frame up to queen starts at $[A1], the first small fix is $[R1]. Three or more different tasks in one visit get 10% off, up to $[CAP]."),
+            ("How much does a handyman cost in Hallandale Beach?", f"Each task has a flat price and the visit minimum is ${VM}. TV mounting is $[W1] for a TV up to 55 inches and $[W1L] for 56-65 inches, a bed frame up to queen starts at $[A1], the first small fix is $[R1]. Three or more different tasks in one visit get 10% off, up to $[CAP]."),
             ("Do you speak Russian or Ukrainian?", "Yes. English, Russian and Ukrainian."),
             ("How fast can you come?", "Often the same or next day. Text us and we'll give you the nearest slot."),
             ("Which areas do you cover?", "Bal Harbour, Sunny Isles Beach, Golden Beach, Aventura, Hallandale Beach, Hollywood and the rest of Southeast Florida: all of Miami-Dade, Broward and Palm Beach counties."),
@@ -389,7 +389,7 @@ T = {
         "dont": ["Электрика и сантехника", "Работы дороже $2,500, несущие конструкции и всё, что требует разрешения", "Мы сервис мастеров на час, а не подрядчик"],
         "faq_h": "Вопросы",
         "faq": [
-            ("Сколько стоит мастер на час в Hallandale Beach?", f"У каждой работы фиксированная цена, минимальный выезд ${VM}. Монтаж ТВ до 65 дюймов $[W1], сборка каркаса кровати до queen от $[A1], первая мелкая починка $[R1]. Три и больше разных работ за один приезд: скидка 10%, до $[CAP]."),
+            ("Сколько стоит мастер на час в Hallandale Beach?", f"У каждой работы фиксированная цена, минимальный выезд ${VM}. Монтаж ТВ до 55 дюймов $[W1], 56–65 дюймов $[W1L], сборка каркаса кровати до queen от $[A1], первая мелкая починка $[R1]. Три и больше разных работ за один приезд: скидка 10%, до $[CAP]."),
             ("Говорите по-русски?", "Да, по-русски, по-украински и по-английски."),
             ("Как быстро приедете?", "Часто в тот же или на следующий день. Напишите — назовём ближайшее окно."),
             ("Какие районы?", "Bal Harbour, Sunny Isles Beach, Golden Beach, Aventura, Hallandale Beach, Hollywood и вся остальная юго-восточная Флорида: округа Miami-Dade, Broward и Palm Beach."),
@@ -972,7 +972,7 @@ def home(lang):
 <section class="band">
   <div class="wrap band-in">
     <div><b data-count="{VM}" data-pre="$">${VM}</b><span>{ {'en': 'visit minimum', 'ru': 'минимальный выезд', 'uk': 'мінімальний виїзд', 'es': 'visita mínima'}[lang] }</span></div>
-    <div><b data-count="[[W1]]" data-pre="$">$[W1]</b><span>{ {'en': 'TV on the wall, up to 65 in', 'ru': 'ТВ на стену, до 65 дюймов', 'uk': 'ТВ на стіну, до 65 дюймів', 'es': 'TV en la pared, hasta 65 pulgadas'}[lang] }</span></div>
+    <div><b data-count="[[W1]]" data-pre="$">$[W1]</b><span>{ {'en': 'TV on the wall, up to 55 in', 'ru': 'ТВ на стену, до 55 дюймов', 'uk': 'ТВ на стіну, до 55 дюймів', 'es': 'TV en la pared, hasta 55 pulgadas'}[lang] }</span></div>
     <div><b>EN · RU · UA</b><span>{ {'en': 'we speak all three', 'ru': 'говорим на трёх языках', 'uk': 'говоримо трьома мовами', 'es': 'hablamos inglés, ruso y ucraniano'}[lang] }</span></div>
     <div><b data-count="3" data-suf="{t['miles'][1:]}">{t['miles']}</b><span>Miami-Dade · Broward · Palm Beach</span></div>
   </div>
@@ -1289,8 +1289,9 @@ def home_v2(lang):
     for key, price in menu.items():
         found = set(re.findall(rf'data-(?:key|task)="{key}" data-[pu]="(\d+)"', body))
         assert found == {str(price)}, (key, found, price)
-    for key, codes in {"bed": ("bed", "kingbed", "storagebed"), "dresser": ("dresser", "dresser5", "dresser7"), "twin": ("bed", "storagebed")}.items():
-        assert re.search(rf'data-key="{key}" data-u="\d+" data-kinds="{",".join(str(fp[c]) for c in codes)}"', body), key
+    fp |= {"tv": TV_P["base"], "tvmid": TV_P["mid"], "tvbig": TV_P["big"]}
+    for key, codes in {"tv": ("tv", "tvmid", "tvbig"), "bed": ("bed", "kingbed", "storagebed"), "dresser": ("dresser", "dresser5", "dresser7"), "twin": ("bed", "storagebed")}.items():
+        assert re.search(rf'data-key="{key}" data-[pu]="\d+" data-kinds="{",".join(str(fp[c]) for c in codes)}"', body), key
     assert f'data-calc data-min="{VM}" data-min-furniture="{FVM}" data-off="{TV_P["second_off"]}"' in body
     assert body.count(f'data-min="{VM}" data-min-furniture="{FVM}"') == 1
     assert set(re.findall(r'name="wall" value="(?:metal|concrete)" data-core data-p="(\d+)"', body)) == {str(TV_P["hard"])}
@@ -1363,7 +1364,7 @@ def home_v2(lang):
 
 
 SETUP_P = {"day": P["B4"], "half": P["B4h"]}
-TV_P = {"base": P["W1"], "big": P["W2"], "hard": P["W1a"], "motion": P["W1b"], "soundbar": P["W1c"], "cord": P["W1d"], "takedown": P["W1f"], "second_off": P["W1g"], "late": P["EVENING"]}
+TV_P = {"base": P["W1"], "mid": P["W1L"], "big": P["W2"], "hard": P["W1a"], "motion": P["W1b"], "soundbar": P["W1c"], "cord": P["W1d"], "takedown": P["W1f"], "second_off": P["W1g"], "late": P["EVENING"]}
 FURN_P = [("bed", P["A1"]), ("kingbed", P["A1k"]), ("storagebed", P["A2"]), ("dresser", P["A3"]), ("dresser5", P["A3m"]), ("dresser7", P["A3l"]), ("nightstand", P["A3n"]), ("desk", P["A5"]),
           ("pax", P["A4"]), ("slider", P["A4s"]), ("crib", P["A6"]), ("outdoor", P["A7"]), ("antitip", P["S1"])]
 LANDINGS = {
@@ -1427,7 +1428,7 @@ LANDINGS = {
         "en": {
             "h1": "Your TV on the wall, flat price",
             "calc_h": "Build your price", "calc_p": "Pick what fits. This is the price you pay, set before we come.",
-            "size": "TV size", "size_a": "Up to 65 in", "size_b": "66 to 85 in",
+            "size": "TV size", "size_a": "Up to 55 in", "size_m": "56 to 65 in", "size_b": "66 to 85 in",
             "wall_tip": ("In a condo?", "Most towers here have concrete or block walls. Pick the second line, it adds ${p}."), "wall": "Wall", "wall_a": "Drywall on wood studs", "wall_b": "Concrete, block or metal studs",
             "mount": "Mount", "mount_a": "Fixed or tilting", "mount_b": "Full-motion arm",
             "extras": "Add to the visit", "soundbar": "Mount a soundbar", "cord": "Hide the cords (you buy the cover)", "takedown": "Take down the old TV",
@@ -1443,7 +1444,7 @@ LANDINGS = {
         "ru": {
             "h1": "Телевизор на стене, цена известна заранее",
             "calc_h": "Соберите свою цену", "calc_p": "Отметьте, что подходит. Это цена, которую вы платите. Она известна до нашего приезда.",
-            "size": "Диагональ", "size_a": "До 65 дюймов", "size_b": "От 66 до 85 дюймов",
+            "size": "Диагональ", "size_a": "До 55 дюймов", "size_m": "От 56 до 65 дюймов", "size_b": "От 66 до 85 дюймов",
             "wall_tip": ("Живёте в кондо?", "В большинстве здешних башен стены из бетона или блока. Выберите вторую строку, это +${p}."), "wall": "Стена", "wall_a": "Гипсокартон на деревянных стойках", "wall_b": "Бетон, блок или металлические стойки",
             "mount": "Кронштейн", "mount_a": "Фиксированный или наклонный", "mount_b": "Поворотный на рычаге",
             "extras": "Добавить к визиту", "soundbar": "Повесить саундбар", "cord": "Спрятать провода (короб ваш)", "takedown": "Снять старый телевизор",
@@ -1459,7 +1460,7 @@ LANDINGS = {
         "uk": {
             "h1": "Телевізор на стіні, ціна відома заздалегідь",
             "calc_h": "Складіть свою ціну", "calc_p": "Позначте, що підходить. Це ціна, яку ви платите. Вона відома до нашого приїзду.",
-            "size": "Діагональ", "size_a": "До 65 дюймів", "size_b": "Від 66 до 85 дюймів",
+            "size": "Діагональ", "size_a": "До 55 дюймів", "size_m": "Від 56 до 65 дюймів", "size_b": "Від 66 до 85 дюймів",
             "wall_tip": ("Живете в кондо?", "У більшості тутешніх веж стіни з бетону або блоку. Оберіть другий рядок, це +${p}."), "wall": "Стіна", "wall_a": "Гіпсокартон на дерев'яних стійках", "wall_b": "Бетон, блок або металеві стійки",
             "mount": "Кронштейн", "mount_a": "Фіксований або нахильний", "mount_b": "Поворотний на важелі",
             "extras": "Додати до візиту", "soundbar": "Повісити саундбар", "cord": "Сховати дроти (короб ваш)", "takedown": "Зняти старий телевізор",
@@ -1475,7 +1476,7 @@ LANDINGS = {
         "es": {
             "h1": "Su TV en la pared, a precio fijo",
             "calc_h": "Arme su precio", "calc_p": "Marque lo que aplica. Este es el precio que paga, definido antes de que lleguemos.",
-            "size": "Tamaño del TV", "size_a": "Hasta 65 pulgadas", "size_b": "De 66 a 85 pulgadas",
+            "size": "Tamaño del TV", "size_a": "Hasta 55 pulgadas", "size_m": "De 56 a 65 pulgadas", "size_b": "De 66 a 85 pulgadas",
             "wall_tip": ("¿Vive en un condominio?", "La mayoría de las torres de la zona tienen paredes de concreto o bloque. Elija la segunda línea, suma ${p}."), "wall": "Pared", "wall_a": "Drywall con montantes de madera", "wall_b": "Concreto, bloque o montantes de metal",
             "mount": "Soporte", "mount_a": "Fijo o inclinable", "mount_b": "Brazo articulado",
             "extras": "Agregar a la visita", "soundbar": "Montar una barra de sonido", "cord": "Ocultar los cables (usted compra la canaleta)", "takedown": "Bajar el TV anterior",
@@ -1647,7 +1648,7 @@ def price_builder(t, s, c, L):
     def check(label, price):
         return f'<label class="opt"><input type="checkbox" data-p="{price}" data-label="{escape(label)}"><span>{escape(label)}</span><b>+${price}</b></label>'
     if s["slug"] == "tv-mounting":
-        fields = (f"<fieldset><legend>{escape(L['size'])}</legend>{radio('size', L['size_a'], P['base'], True, False)}{radio('size', L['size_b'], P['big'], False, False)}</fieldset>"
+        fields = (f"<fieldset><legend>{escape(L['size'])}</legend>{radio('size', L['size_a'], P['base'], True, False)}{radio('size', L['size_m'], P['mid'], False, False)}{radio('size', L['size_b'], P['big'], False, False)}</fieldset>"
                   f"<fieldset><legend>{escape(L['wall'])}</legend>{radio('wall', L['wall_a'], 0, True)}{radio('wall', L['wall_b'], P['hard'])}"
                   f'<p class="hint tip">{icon("home")}<span><b>{escape(L["wall_tip"][0])}</b> {escape(L["wall_tip"][1].replace("{p}", str(P["hard"])))}</span></p></fieldset>'
                   f"<fieldset><legend>{escape(L['mount'])}</legend>{radio('mount', L['mount_a'], 0, True)}{radio('mount', L['mount_b'], P['motion'])}</fieldset>"
@@ -1785,8 +1786,8 @@ def ads_hero(a):
     if a["slug"] == "tv-mounting":
         return f"""<div class="lp-stage" data-size>
     <div class="lp-pic">{pic}<div class="lp-tv" aria-hidden="true"><img src="/lp/screen-640.webp" width="640" height="360" alt=""></div></div>
-    <div class="lp-dial"><label for="lp-inch">{escape(a.get('steps', a)['size_h'])}</label><output for="lp-inch"><b data-inch>65&Prime;</b> <span data-inch-price>$[W1]</span></output>
-      <input id="lp-inch" type="range" min="0" max="{len(TV_SIZES) - 1}" step="1" value="{TV_SIZES.index(65)}" data-sizes="{' '.join(map(str, TV_SIZES))}" aria-valuetext="65 inches" data-base="$[W1]" data-big="$[W2]" aria-describedby="lp-scale"><p class="lp-sizes" aria-hidden="true">{''.join(f'<span>{n}</span>' for n in TV_SIZES)}</p><small id="lp-scale">{escape(a['size_note'])}</small></div>
+    <div class="lp-dial"><label for="lp-inch">{escape(a.get('steps', a)['size_h'])}</label><output for="lp-inch"><b data-inch>55&Prime;</b> <span data-inch-price>$[W1]</span></output>
+      <input id="lp-inch" type="range" min="0" max="{len(TV_SIZES) - 1}" step="1" value="{TV_SIZES.index(55)}" data-sizes="{' '.join(map(str, TV_SIZES))}" aria-valuetext="55 inches" data-base="$[W1]" data-mid="$[W1L]" data-big="$[W2]" aria-describedby="lp-scale"><p class="lp-sizes" aria-hidden="true">{''.join(f'<span>{n}</span>' for n in TV_SIZES)}</p><small id="lp-scale">{escape(a['size_note'])}</small></div>
   </div>"""
     pins = "".join(f'<button type="button" class="lp-pin" data-pick="{escape(k)}" aria-pressed="false" style="--x:{x}%;--y:{y}%"><i aria-hidden="true"></i>{escape(n)} <b>{escape(v)}</b></button>'
                    for k, n, v, x, y in a["pins"])
@@ -1868,7 +1869,8 @@ def ads_steps(t, a, name):
     size = ""
     if is_tv:
         size = (f'<fieldset class="ask-size"><legend>{escape(v["size_h"])}</legend>'
-                f'<label class="opt"><input type="radio" name="size" data-core data-p="{P["base"]}" data-code="W1" data-label="Up to 65 in" checked><span>Up to 65 in</span><b>${P["base"]}</b></label>'
+                f'<label class="opt"><input type="radio" name="size" data-core data-p="{P["base"]}" data-code="W1" data-label="Up to 55 in" checked><span>Up to 55 in</span><b>${P["base"]}</b></label>'
+                f'<label class="opt"><input type="radio" name="size" data-core data-p="{P["mid"]}" data-code="W1L" data-label="56 to 65 in"><span>56 to 65 in</span><b>${P["mid"]}</b></label>'
                 f'<label class="opt"><input type="radio" name="size" data-core data-p="{P["big"]}" data-code="W2" data-label="66 to 85 in"><span>66 to 85 in</span><b>${P["big"]}</b></label></fieldset>')
     steps = ""
     for i, q in enumerate(v["q"], 1):
@@ -1916,7 +1918,7 @@ def ads_steps(t, a, name):
       <div class="lp-tv" aria-hidden="true"><img src="/lp/screen-640.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></div>
       <p class="w-tags" aria-hidden="true"><span data-tag="old">Old TV down</span><span data-tag="second">+ second TV</span><span data-tag="stand">Stand built</span></p>
       <output class="w-price" data-price aria-live="polite">$[W1]</output></div>
-      <div class="ask-inch"><button type="button" data-inch-step="-1" aria-label="Smaller TV">&minus;</button><b data-ask-inch>65&Prime; TV</b><button type="button" data-inch-step="1" aria-label="Bigger TV">+</button></div></div>"""
+      <div class="ask-inch"><button type="button" data-inch-step="-1" aria-label="Smaller TV">&minus;</button><b data-ask-inch>55&Prime; TV</b><button type="button" data-inch-step="1" aria-label="Bigger TV">+</button></div></div>"""
     calc = f'data-off="{P["second_off"]}" data-msg="TV mounting, picked on the ad page:" data-min="0"'
     total = "$[W1]"
     if not is_tv:   # no wall to draw on: the picked things gather in a small bag that stays in sight
@@ -2705,7 +2707,7 @@ def llms_txt():
     lines = [f"# {SITE['name']}", "",
              f"> Two-person handyman crew based in {SITE['base_city']}, Florida, focused on oceanfront condo owners, many of them seasonal, from Bal Harbour and Sunny Isles Beach to Aventura and Hallandale Beach. Also serves homes and condos across all of Southeast Florida (Miami-Dade, Broward and Palm Beach counties). Photo report after every job; can work while the owner is away if the building allows access. English, Russian and Ukrainian.", "",
              f"- Phone / text: {SITE['phone_display']}", f"- Email: {SITE['email']}", f"- Hours: {SITE['hours_en']}",
-             f"- Prices: flat price per task (furniture assembly is priced by the model, firm after a photo of the box label), visit minimum ${VM}; TV mounting $[W1] up to 65 inches (concrete or metal studs +$[W1a]); bed frame assembly up to queen from $[A1] (king from $[A1k]), visit minimum with furniture $[MINF]; first small fix $[R1]; season open or close from $[H3]; Setup Day for people moving in: the two of us for up to 8 hours on site $[B4], Setup Half Day up to 4 hours $[B4h] (assembly, TVs, art, mirrors and curtains hung, everything placed, packaging out, vacuum, photo report).",
+             f"- Prices: flat price per task (furniture assembly is priced by the model, firm after a photo of the box label), visit minimum ${VM}; TV mounting $[W1] up to 55 inches, $[W1L] for 56-65 inches (concrete or metal studs +$[W1a]); bed frame assembly up to queen from $[A1] (king from $[A1k]), visit minimum with furniture $[MINF]; first small fix $[R1]; season open or close from $[H3]; Setup Day for people moving in: the two of us for up to 8 hours on site $[B4], Setup Half Day up to 4 hours $[B4h] (assembly, TVs, art, mirrors and curtains hung, everything placed, packaging out, vacuum, photo report).",
              "- Payment: card, Zelle, cash after the job.",
              "- Not offered: electrical, plumbing, permitted or structural work, jobs over $2,500. Handyman service, not a contractor.",
              "- Areas: all of Southeast Florida (Miami-Dade, Broward and Palm Beach counties): " + ", ".join(ALL_CITIES) + ".", "", "## Services", ""]
