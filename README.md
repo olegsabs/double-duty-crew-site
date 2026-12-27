@@ -43,6 +43,6 @@ For now this is a closed, unlisted sample at `/demo/wall-seasons-r7k2vq9tx4/`. T
 - `"orders_on": true`: shows the "order by" dates (`lead_days` before the holiday). Turn on only when sales start and the lead time is proven.
 - The first season whose dates match wins; no match shows `base`. Dates are the visitor's New York date, no rebuild needed.
 - Look at any season: `?season=<id>` or `?season=base`.
-- Film: `src/static/seasons/<film.file>-{wide,tall}.{mp4,webp}`; one size loads, after the page; no film with reduced motion or data saver, the first frame stays. A changed film gets a new name in `film.file`.
+- Film: `src/static/seasons/<film.file>-{wide,tall}.{mp4,webp}`; one size loads, after the page; with reduced motion, a data saver or refused autoplay the first frame stays with a Play button. A changed film gets a new name in `film.file`.
 - Footage: free Pexels videos, ids in `film.clips`. The page says the room is 3D and the people are stock models. Never call these people our clients.
 - Check the calendar: `node src/test_seasons.js`.
