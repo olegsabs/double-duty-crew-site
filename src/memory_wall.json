@@ -7,7 +7,8 @@
   "5": 749,
   "10": 1390,
   "15": 1990,
-  "paint": 490
+  "paint": 490,
+  "holes": 79
  },
  "title": "Memory wall: your photos printed, framed and hung | Double Duty Crew",
  "desc": "Pick 3, 5, 10 or 15 frames and send your photos. We design the wall, print, frame, deliver and hang everything.",
@@ -136,6 +137,10 @@
   [
    "Can you paint the wall first?",
    "Yes. A regular wall, up to 12 feet wide and 9 feet high, is the price shown above. For a bigger wall, a hallway or a stairwell, send a photo and we give you the price before you decide. We paint on a separate visit so the wall is dry before the frames go up."
+  ],
+  [
+   "Can you fix the holes left by old pictures?",
+   "Yes, as an option. We fill up to 10 small nail or screw holes on that wall, sand them flat and touch them up with your own leftover paint. A touch-up can show on older paint, so if the wall must look new, pick the paint option: the holes are filled as part of it. Anything bigger than a screw hole is priced by photo."
   ],
   [
    "Is sales tax included?",

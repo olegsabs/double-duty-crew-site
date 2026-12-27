@@ -4,7 +4,7 @@
 (function () {
   var lab = document.querySelector('[data-mw]');
   if (!lab) return;
-  var cfg = JSON.parse(lab.dataset.mw), box = lab.querySelector('.mw-frames'), paint = lab.querySelector('.mw-paint');
+  var cfg = JSON.parse(lab.dataset.mw), box = lab.querySelector('.mw-frames'), paint = lab.querySelector('.mw-paint'), holesIn = lab.querySelector('input[name=mw-holes]');
   var totalEl = lab.querySelector('.mw-total'), bar = document.querySelector('[data-mw-bar]'), file = lab.querySelector('input[type=file]');
   var tag = lab.querySelector('.mw-tag'), tryB = lab.querySelector('.mw-try b'), tryS = lab.querySelector('.mw-try small'), big = lab.querySelector('.mw-big'), fit = lab.querySelector('.mw-fit');
   var details = document.querySelector('#quote textarea[name=details]'), note = document.querySelector('[data-mw-note]');
@@ -114,18 +114,22 @@
   }
   function sum() {
     var wall = val('wall'), painted = wall !== 'none', byPhoto = painted && val('size') === 'big';
-    var usd = '$' + (cfg.prices[val('set')] + (painted && !byPhoto ? cfg.prices.paint : 0)).toLocaleString('en-US');
+    // Old picture holes: an option of its own, and part of the job when we paint the wall anyway.
+    var holes = !!(holesIn && holesIn.checked), holesPaid = holes && !painted;
+    if (holesIn) holesIn.parentNode.querySelector('[data-mw-holes]').textContent = painted ? 'Included with the paint' : '+$' + cfg.prices.holes;
+    var usd = '$' + (cfg.prices[val('set')] + (painted && !byPhoto ? cfg.prices.paint : 0) + (holesPaid ? cfg.prices.holes : 0)).toLocaleString('en-US');
     big.hidden = !painted;
     totalEl.textContent = usd + (byPhoto ? ' + paint' : '');
     if (bar) bar.textContent = 'I want this wall, ' + usd + (byPhoto ? ' + paint' : '');
     paint.style.backgroundColor = cfg.walls[wall];
-    ticket(usd + (byPhoto ? ' + paint' : ''), painted ? label('wall') + ' wall' + (byPhoto ? ', price by photo' : '') : 'Wall stays as it is');
+    ticket(usd + (byPhoto ? ' + paint' : ''), painted ? label('wall') + ' wall' + (byPhoto ? ', price by photo' : '') : 'Wall stays as it is', holes, holesPaid);
     touch();
     if (!details) return;
     // The request carries our three lines and then the visitor's own note.
     var extra = note ? note.value.trim() : '';
     details.value = 'Memory wall: ' + val('set') + ' frames, ' + label('layout') + ', ' + label('style') + '\n'
       + (painted ? 'Paint one wall: ' + label('wall') + (byPhoto ? ', a bigger wall, price by photo' : ', regular size') : 'Wall stays as it is')
+      + (holes ? '\nFill the holes left by old pictures: ' + (holesPaid ? '+$' + cfg.prices.holes : 'included with the paint') : '')
       + '\nTotal: ' + usd + (byPhoto ? ' plus paint,' : '') + ' before sales tax' + (extra ? '\n' + extra : '');
   }
   function keys() { return cfg.layouts[val('layout')][val('set')].join('').split(''); }
@@ -172,15 +176,15 @@
   }
   window.addEventListener('scroll', function () { if (!waiting) { waiting = true; requestAnimationFrame(peeking); } }, { passive: true });
   // The ticket by the form: the same wall in small, and the choices as chips instead of text in a field.
-  function ticket(price, wall) {
+  function ticket(price, wall, holes, holesPaid) {
     small(peek);
     if (!mini) return;
     var n = +val('set'), have = own ? mine.slice(0, n).filter(Boolean).length : 0;
     small(mini);
     total2.textContent = price;
-    if (per) per.textContent = '$' + Math.round(cfg.prices[n] / n) + ' a frame' + (val('wall') === 'none' ? '' : val('size') === 'big' ? ', paint priced by photo' : ' + $' + cfg.prices.paint + ' paint');
+    if (per) per.textContent = '$' + Math.round(cfg.prices[n] / n) + ' a frame' + (val('wall') === 'none' ? '' : val('size') === 'big' ? ', paint priced by photo' : ' + $' + cfg.prices.paint + ' paint') + (holesPaid ? ' + $' + cfg.prices.holes + ' holes' : '');
     chips.textContent = '';
-    [val('set') + ' frames', label('layout'), label('style'), wall].concat(have ? ['Your photos: ' + have + ' of ' + n] : []).forEach(function (t) {
+    [val('set') + ' frames', label('layout'), label('style'), wall].concat(holes ? ['Old holes filled'] : []).concat(have ? ['Your photos: ' + have + ' of ' + n] : []).forEach(function (t) {
       var li = document.createElement('li'); li.textContent = t; chips.appendChild(li);
     });
   }
