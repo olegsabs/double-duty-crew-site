@@ -1,36 +1,47 @@
 // The live wardrobe of a furniture review: doors slide and swing by finger, the room's light is baked into pictures.
 import {
-  WebGLRenderer, Scene, PerspectiveCamera, TextureLoader, SRGBColorSpace, LinearFilter, LinearMipmapLinearFilter, MeshBasicMaterial,
+  WebGLRenderer, Scene, PerspectiveCamera, ImageBitmapLoader, Texture, SRGBColorSpace, LinearFilter, LinearMipmapLinearFilter, MeshBasicMaterial,
   MeshStandardMaterial, ShaderMaterial, WebGLRenderTarget, HalfFloatType, WebGLCubeRenderTarget, CubeCamera, PMREMGenerator, AgXToneMapping,
-  Vector3, Vector2, Vector4, Matrix4, Plane, Raycaster, Color, MathUtils
+  Box3, Vector3, Vector2, Vector4, Matrix4, Plane, Raycaster, Color, MathUtils
 } from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
-import { iphone, tick as buzz, tapTick, dragSurface } from './haptics.js';
+import { iphone, tick as buzz, tapPad, dragPad } from './haptics.js';
 
 const RANGE = 2, SWING = MathUtils.degToRad(104), HOME = { az: 16, el: 2 }, MID = new Vector3(0.05, 1.03, 0.35);
 const GLASS = 0.625;                       // the mirrors' plane, between the front and the back track
 
-export async function start(box, base, text, v = '') {
+/** `file(name)` gives the address of a picture or of the model: the page has begun to fetch them before this script came. */
+export async function start(box, file, text) {
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const gl = new WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
   gl.toneMapping = AgXToneMapping;
   gl.toneMappingExposure = 1.8;
+  gl.debug.checkShaderErrors = false;                      // asking for the log makes the page wait for the graphics chip
   gl.outputColorSpace = SRGBColorSpace;
   const canvas = gl.domElement;
   const scene = new Scene();
   scene.background = new Color(1.7, 1.75, 1.8);
   const cam = new PerspectiveCamera(40, 1.6, 0.05, 30);
 
-  const tl = new TextureLoader();
+  // The phone must stay quick while the room comes: pictures are unpacked off the main thread, then handed over one by one.
+  const tl = new ImageBitmapLoader().setOptions({ imageOrientation: 'none', premultiplyAlpha: 'none', colorSpaceConversion: 'none' });
+  const ready = async (target) => {                        // shaders are built aside; one set for the screen, one for a picture
+    gl.setRenderTarget(target); const built = gl.compileAsync(scene, cam); gl.setRenderTarget(null);
+    await built; await rest();
+  };
+  const rest = () => new Promise((ok) => setTimeout(ok, 0));
   const tex = async (n) => {
-    const t = await tl.loadAsync(`${base}${n}.webp${v}`);
+    const t = new Texture(await tl.loadAsync(await file(`${n}.webp`)));
+    t.needsUpdate = true;
     t.flipY = false; t.colorSpace = SRGBColorSpace; t.anisotropy = 8; t.minFilter = LinearMipmapLinearFilter; t.magFilter = LinearFilter;
     return t;
   };
   const names = ['floor', 'shell', 'things', 'body', 'front'];
-  const [gltf, ...pics] = await Promise.all([new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(`${base}wardrobe.glb${v}`), ...names.map(tex)]);
+  const [gltf, ...pics] = await Promise.all([file('wardrobe.glb').then((u) => new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(u)), ...names.map(tex)]);
   const map = Object.fromEntries(names.map((n, i) => [n, pics[i]]));
+  for (const t of pics) { await rest(); gl.initTexture(t); }
+  await rest();
 
   // ---- materials
   const lit = (n) => new MeshBasicMaterial({ map: map[n], color: new Color(RANGE, RANGE, RANGE) });
@@ -83,7 +94,9 @@ export async function start(box, base, text, v = '') {
   // the room as seen from the doors: what the lacquer and the metal reflect
   const cubeT = new WebGLCubeRenderTarget(256, { type: HalfFloatType }), cube = new CubeCamera(0.05, 30, cubeT);
   cube.position.set(0, 1.2, 1.3);
+  await ready(cubeT);
   scene.add(cube); cube.update(gl, scene);
+  await rest();
   const pm = new PMREMGenerator(gl);
   scene.environment = pm.fromCubemap(cubeT.texture).texture;
   pm.dispose(); cubeT.dispose(); scene.remove(cube);
@@ -152,6 +165,7 @@ export async function start(box, base, text, v = '') {
     go(view, aim, 'az', 30); go(view, aim, 'el', 30);
     feel(); draw();
     run = live ? requestAnimationFrame(tick) : 0;
+    if (!run) cover();
   };
   const wake = () => { if (!run) { last = performance.now(); run = requestAnimationFrame(tick); } };
   const size = () => {
@@ -187,33 +201,27 @@ export async function start(box, base, text, v = '') {
   };
   const wall = new Plane(new Vector3(0, 0, 1), -GLASS), hitp = new Vector3();
   const xAt = (e) => { under(e); return ray.ray.intersectPlane(wall, hitp) ? hitp.x : null; };
-  let drag = null, armed = 0, glide = 0;
+  let drag = null;
   const stage = document.createElement('div');
   stage.className = 'fr-stage'; stage.append(canvas);
-  const pull = iphone ? dragSurface(stage) : null;          // over the mirrors, only while the visitor plays with the doors
-  const arm = () => {
-    if (!pull) return;
-    clearTimeout(armed);
-    if (pull.style.display === 'none') {
-      const c = [[-1, 0.12], [-1, 1.95], [1, 0.12], [1, 1.95]].map(([s, y]) => new Vector3(s * step * 1.5, y, GLASS).project(cam));
+  // An iPhone ticks only on switches: one lies over the mirrors, one over each side cabinet. They follow the view.
+  const pads = iphone ? [[dragPad(stage), -1.5, 1.5, 1.95], ...['l', 'r'].map((k) => {
+    const a = new Box3();
+    leaf[k].forEach((o) => a.expandByObject(o));
+    return [tapPad(stage), a.min.x, a.max.x, a.max.y];
+  })] : [];
+  const cover = () => {
+    pads.forEach(([p, l, r, top], i) => {
+      const c = [l, r].flatMap((x) => [0.12, top].map((y) => new Vector3(i ? x : x * step, y, GLASS).project(cam)));
       const xs = c.map((v) => (v.x + 1) * 50), ys = c.map((v) => (1 - v.y) * 50), a = Math.max(0, Math.min(...xs)), b = Math.max(0, Math.min(...ys));
-      pull.style.left = a + '%'; pull.style.top = b + '%';
-      pull.style.width = Math.min(100, Math.max(...xs)) - a + '%'; pull.style.height = Math.min(100, Math.max(...ys)) - b + '%';
-      pull.style.display = 'block';
-    }
-    armed = setTimeout(() => { if (drag) arm(); else pull.style.display = 'none'; }, 6000);
-  };
-  const coast = (v) => {                                   // a swipe up or down that began on the switch still scrolls the page
-    cancelAnimationFrame(glide);
-    let was = performance.now();
-    const go = (now) => { const dt = Math.min(40, now - was); was = now; scrollBy(0, v * dt); v *= Math.exp(-dt / 325); if (Math.abs(v) > 0.02) glide = requestAnimationFrame(go); };
-    glide = requestAnimationFrame(go);
+      p.style.left = a + '%'; p.style.top = b + '%';
+      p.style.width = Math.min(100, Math.max(...xs)) - a + '%'; p.style.height = Math.min(100, Math.max(...ys)) - b + '%';
+    });
   };
   stage.addEventListener('pointerdown', (e) => {
     if (e.button || drag) return;
-    cancelAnimationFrame(glide);
     const u = under(e);
-    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, far: 0, u, az: aim.az, el: aim.el, from: u && typeof u.k === 'number' ? to[u.k] : 0, x0: xAt(e), swipe: pull && pull.contains(e.target) ? null : false, py: e.clientY, pt: e.timeStamp, v: 0 };
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, far: 0, u, az: aim.az, el: aim.el, from: u && typeof u.k === 'number' ? to[u.k] : 0, x0: xAt(e) };
     stage.setPointerCapture(e.pointerId);
   });
   stage.addEventListener('pointermove', (e) => {
@@ -221,12 +229,6 @@ export async function start(box, base, text, v = '') {
     const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
     drag.far = Math.max(drag.far, Math.hypot(dx, dy));
     if (drag.far < 7) return;
-    if (drag.swipe === null) drag.swipe = Math.abs(dy) > Math.abs(dx) * 1.2;
-    if (drag.swipe) {
-      const s = drag.py - e.clientY, dt = Math.max(1, e.timeStamp - drag.pt);
-      scrollBy(0, s); drag.v = drag.v * 0.6 + s / dt * 0.4; drag.py = e.clientY; drag.pt = e.timeStamp;
-      return;
-    }
     if (drag.u && typeof drag.u.k === 'number') {
       const x = xAt(e);
       if (x !== null && drag.x0 !== null) { slide(drag.u.k, drag.from + (x - drag.x0) / step); at[drag.u.k] = to[drag.u.k]; }
@@ -239,21 +241,20 @@ export async function start(box, base, text, v = '') {
   const end = (e) => {
     if (!drag || e.pointerId !== drag.id) return;
     const d = drag; drag = null;
-    if (d.swipe) { if (e.timeStamp - d.pt < 60) coast(d.v); return; }
-    if (e.type === 'pointerup' && d.far < 7 && d.u) { tapTick(e); press(d.u.k); }
+    if (e.type === 'pointerup' && d.far < 7 && d.u) press(d.u.k);
     else { say(); wake(); }
-    if (d.u || d.far >= 7) arm();
   };
   stage.addEventListener('pointerup', end); stage.addEventListener('pointercancel', end);
   canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); box.dispatchEvent(new CustomEvent('wardrobe-lost')); });
   stage.style.touchAction = canvas.style.touchAction = 'pan-y'; canvas.setAttribute('role', 'img'); canvas.setAttribute('aria-label', text);
 
+  await ready(rt);
+  await ready(null);
   box.append(stage);
   new ResizeObserver(size).observe(box); size();
   return {
-    press, tapTick,
+    press, tapPad: iphone ? tapPad : null,
     all(o) { to.l = to.r = o ? 1 : 0; to[0] = 0; to[1] = o ? 0 : 1; to[2] = 2; say(); wake(); },
-    arm,
     home() { Object.assign(aim, HOME); wake(); },
     set(s) { Object.assign(to, s.to || {}); Object.assign(at, to); Object.assign(aim, s.view || {}); Object.assign(view, aim); draw(); },
     info: () => ({ calls: gl.info.render.calls, tris: gl.info.render.triangles, to: { ...to }, at: { ...at } })

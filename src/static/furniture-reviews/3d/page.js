@@ -1,32 +1,33 @@
-// Opens the 3D model of a review by itself once the page has settled, or at once on a tap. Without WebGL the picture stays.
+// Opens the 3D model of a review by itself, without waiting for the rest of the page. Without WebGL the picture stays.
 const box = document.querySelector('.fr-live');
 if (box) {
   const go = box.querySelector('button'), note = box.querySelector('.fr-note'), keys = document.querySelector('.fr-keys'), key = keys.querySelector('button');
-  let model = null, begun = false, shut = true;
+  const v = `?v=${box.dataset.v}`;
+  let model = null, begun = null, shut = true;
   const fail = () => { box.classList.remove('on', 'busy'); go.hidden = true; note.textContent = box.dataset.err; keys.hidden = true; };
-  const open = async () => {
-    if (begun) return;
-    begun = true;
+  // All files start at once: the script, the model and its pictures used to wait for one another.
+  const fetched = {};
+  const file = (n) => fetched[n] ||= fetch(box.dataset.live + n + v).then((r) => { if (!r.ok) throw new Error(n); return r.blob(); }).then((b) => URL.createObjectURL(b));
+  const open = () => begun ||= (async () => {
     box.classList.add('busy'); note.textContent = box.dataset.wait;
     try {
-      const { start } = await import(`./viewer.js?v=${box.dataset.v}`);
-      model = await start(box, box.dataset.live, box.dataset.name, `?v=${box.dataset.v}`);
+      const all = ['wardrobe.glb', 'floor.webp', 'shell.webp', 'things.webp', 'body.webp', 'front.webp'].map(file);
+      all.forEach((p) => p.catch(() => {}));
+      const { start } = await import(`./viewer.js${v}`);
+      model = await start(box, file, box.dataset.name);
+      (await Promise.all(all)).forEach((u) => URL.revokeObjectURL(u));
+      if (model.tapPad) model.tapPad(key.parentElement, doors);
       note.textContent = ''; box.classList.add('on'); keys.hidden = false;
     } catch (e) { fail(); }
-  };
+  })();
+  const doors = () => { if (model) model.all(shut); };
   box.addEventListener('wardrobe', (e) => { shut = e.detail.shut; key.textContent = shut ? key.dataset.all : key.dataset.shut; });
   box.addEventListener('wardrobe-lost', fail);
-  go.addEventListener('click', async () => { await open(); if (model) model.arm(); });
-  const doors = () => { if (model) { model.all(shut); model.arm(); } };
-  let ghost = 0;                                           // an iPhone ticks only when the tap's own click lands on its switch
-  key.addEventListener('pointerup', (e) => { if (model) model.tapTick(e, () => { ghost = performance.now(); doors(); }); });
-  key.addEventListener('click', () => { if (!ghost || performance.now() - ghost > 700) doors(); });
+  go.addEventListener('click', open);
+  key.addEventListener('click', doors);
   if (!(navigator.connection && navigator.connection.saveData)) {
     const near = () => new IntersectionObserver((e, o) => { if (e.some((x) => x.isIntersecting)) { o.disconnect(); open(); } }, { rootMargin: '200px' }).observe(box);
-    const mouse = matchMedia('(hover:hover) and (pointer:fine)').matches, signs = ['touchstart', 'scroll', 'keydown'];
-    let ready = false;
-    const once = () => { if (ready) return; ready = true; signs.forEach((n) => removeEventListener(n, once)); near(); };
-    const settled = () => { signs.forEach((n) => addEventListener(n, once, { passive: true })); setTimeout(once, mouse ? 300 : 2500); };
-    if (document.readyState === 'complete') settled(); else addEventListener('load', settled);
+    const poster = box.querySelector('img');               // the picture first, then the model
+    if (poster.complete) near(); else { poster.addEventListener('load', near, { once: true }); poster.addEventListener('error', near, { once: true }); setTimeout(near, 1500); }
   }
 }
