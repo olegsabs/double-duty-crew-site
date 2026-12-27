@@ -425,8 +425,8 @@ function aimCard(g, d) {
   const part = (k, label, value, size, notes) => { const i = el("i", k === "fee" ? "cost" : ""), w = g.leads[k]; i.style.width = Math.max(0, Math.min(100, size * 100)) + "%"; return el("div", "part", el("div", "top", el("span", "", label), el("b", "", value)), el("div", "track", i), el("small", "", [w === "both" ? t("a_lead2") : t("a_leads", { n: t(w) }), ...notes].filter(Boolean).join(", ")), g.weak === k ? el("small", "weak", " " + t("a_weak")) : null); };
   const box = el("details", "card", el("summary", "", el("div", "top", el("h3", "", t("aim") + ": " + g.title), el("b", "", bucks(g.need))), el("p", "meta", t("a_term", { a: day(g.start), b: day(g.end) })),
     el("div", "track", bar), el("p", "fact", g.average === null ? t("a_start", { d: day(g.start) }) : t("a_avg", { n: bucks(g.average), d: g.days.length, e: g.every }))),
-    part("booked", t("a_booked", { d: day(n.day) }), bucks(n.sum), n.sum / g.need, [t("a_jobs", { n: n.jobs }), n.unpriced ? t("a_unpriced", { n: n.unpriced }) : ""]),
-    part("income", t("a_income"), last ? bucks(last.income) : t("a_yet"), last ? last.income / g.need : 0, [last ? day(last.day) : ""]),
+    part("booked", t("a_booked", { d: day(n.day) }), bucks(n.sum), n.sum / (n.need || g.need), [t("a_jobs", { n: n.jobs }), n.unpriced ? t("a_unpriced", { n: n.unpriced }) : ""]),
+    part("income", t("a_income"), last ? bucks(last.income) : t("a_yet"), last ? last.income / (last.need || g.need) : 0, [last ? day(last.day) : ""]),
     part("fee", t("a_fee"), last ? bucks(last.fee) : t("a_yet"), last && g.limit ? last.fee / g.limit : 0, [g.limit === null ? "" : t("a_limit", { n: bucks(g.limit) })]));
   if (g.pace && g.days.length) box.append(el("p", "fact", t("a_pace", { n: bucks(g.pace) })));
   if (mine.length) box.append(el("p", "fact", t("a_tasks", { n: mine.filter((x) => x.state === "done").length, m: mine.length })));
