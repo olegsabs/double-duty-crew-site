@@ -13,4 +13,14 @@ Tokens live in `:root` of `src/static/styles.css` (inner pages) and `src/static/
 9. **Readable and tappable.** Text contrast at least 4.5:1, field borders 3:1, touch targets 44 px.
 10. **Every page ends with the evening room.** One footer for the home page and the inner pages (`evening()` in `src/build.py`, `src/static/foot.css`): our own 3D render, a lamp the visitor can switch, the phone in large type, all services. The room pictures are `src/static/rooms/eve/`; a new render gets a new file name.
 
+## Redesigning a page or a block
+
+"Make it better" is not a task. Write these down before starting:
+
+1. **The score.** What the page is now out of 10, what is weak, and that the target is 10.
+2. **One reference and why.** What exactly works in it: the rhythm, the light, the way it moves. Take the idea, never copy the page.
+3. **What stays untouched.** Texts, prices, links, structure, the request form and the tokens above, unless the task names them.
+4. **A fresh pair of eyes.** When it looks done, a reviewer who did not build it sees the screenshots and the goal and names what is weakest. Then one more full pass, two rounds at most.
+5. **Two checks at the end.** First that nothing from point 3 changed, then the look.
+
 Check before merging: widths 360, 390, 768 and 1440, all four languages, no sideways scroll, a clean console, and the path to a request with `/api/lead` faked.
