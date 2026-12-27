@@ -147,7 +147,7 @@
     copy.removeAttribute('role'); copy.removeAttribute('aria-label');
     [].forEach.call(copy.querySelectorAll('.mw-picked'), function (f) { f.classList.remove('mw-picked'); });
     if (tag) tag.remove();
-    [].forEach.call(copy.querySelectorAll('.mw-act'), function (x) { x.remove(); });
+    [].forEach.call(copy.querySelectorAll('.mw-act,.mw-own-wall'), function (x) { x.remove(); });
     copy.classList.remove('is-picked');
     frames.style.setProperty('--b', Math.max(1, inch * (val('style') === 'gallery' ? .6 : 1)) + 'px');
     frames.style.setProperty('--m', Math.max(1, inch * 1.9) + 'px');
@@ -324,6 +324,7 @@
   }
   box.addEventListener('click', function (e) {
     var f = e.target.closest('.mw-f');
+    if (dragged) { dragged = false; return; }
     if (!own || !f) return;
     var i = +f.dataset.i, t;
     if (picked < 0) {
@@ -336,6 +337,7 @@
     hang(true);
   });
   lab.addEventListener('change', function (e) {
+    if (e.target === wallIn) { if (wallIn.files[0]) myWall(wallIn.files[0]); wallIn.value = ''; return; }
     if (e.target === file) {
       var files = [].slice.call(file.files);
       file.value = '';
@@ -353,6 +355,63 @@
   });
   window.addEventListener('resize', function () { scale(); sum(); });
   if (note) note.addEventListener('input', sum);
+  // ---- The visitor's own wall ----
+  // A photo of their wall takes the place of the sample room. It is only shown, never sent. Nobody knows how wide that wall is,
+  // so the visitor sets the size of the frames with the slider and drags the group into place by any frame (the rest of the picture still scrolls the page).
+  var wallIn = lab.querySelector('[data-mw-wall]'), wallBar = lab.querySelector('[data-mw-wallbar]'), roomImg = room.querySelector('img');
+  var wall = null, sample = roomImg ? { src: roomImg.getAttribute('src'), srcset: roomImg.getAttribute('srcset'), sizes: roomImg.getAttribute('sizes') } : null, dragged = false;
+  function setWall() {
+    room.classList.toggle('is-mine', !!wall);
+    if (wallBar) wallBar.hidden = !wall;
+    box.style.transform = wall ? 'translate(' + wall.x + '%,' + wall.y + '%) scale(' + wall.s + ')' : '';
+    if (!own) tag.textContent = wall ? 'Your wall, sample photos' : 'Example, stock photos';
+    if (mini && mini.firstChild) sum();
+  }
+  function myWall(f) {
+    var u = URL.createObjectURL(f), im = new Image();
+    im.onerror = function () { URL.revokeObjectURL(u); };
+    im.onload = function () {
+      if (wall) URL.revokeObjectURL(wall.u);
+      wall = { u: u, x: 0, y: 0, s: 1 };
+      roomImg.removeAttribute('srcset'); roomImg.removeAttribute('sizes'); roomImg.src = u;
+      if (wallBar) wallBar.querySelector('input').value = 1;
+      setWall();
+      room.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    };
+    im.src = u;
+  }
+  if (wallBar && roomImg) {
+    wallBar.querySelector('input').addEventListener('input', function (e) { if (wall) { wall.s = +e.target.value; setWall(); } });
+    wallBar.querySelector('button').addEventListener('click', function () {
+      if (!wall) return;
+      URL.revokeObjectURL(wall.u); wall = null;
+      roomImg.src = sample.src; roomImg.setAttribute('srcset', sample.srcset); roomImg.setAttribute('sizes', sample.sizes);
+      setWall();
+    });
+    // Drag the whole group. A drag that starts on a frame must not count as a tap on it.
+    var from = null;
+    // A picture inside a frame would otherwise start the browser's own drag and cancel ours.
+    room.addEventListener('dragstart', function (e) { if (wall) e.preventDefault(); });
+    room.addEventListener('pointerdown', function (e) {
+      if (!wall || !e.target.closest('.mw-f')) return;
+      from = { id: e.pointerId, px: e.clientX, py: e.clientY, x: wall.x, y: wall.y, moved: false };
+    });
+    room.addEventListener('pointermove', function (e) {
+      if (!from || e.pointerId !== from.id) return;
+      var dx = e.clientX - from.px, dy = e.clientY - from.py;
+      if (!from.moved && Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+      if (!from.moved) { from.moved = true; try { room.setPointerCapture(e.pointerId); } catch (x) {} }
+      wall.x = clamp(from.x + dx / room.clientWidth * 100, -45, 45); wall.y = clamp(from.y + dy / room.clientHeight * 100, -25, 55);
+      box.style.transform = 'translate(' + wall.x + '%,' + wall.y + '%) scale(' + wall.s + ')';
+    });
+    ['pointerup', 'pointercancel'].forEach(function (n) { room.addEventListener(n, function (e) {
+      if (!from || e.pointerId !== from.id) return;
+      // With the pointer captured, the click that follows lands on the room, not on the frame; either way it is not a tap.
+      if (from.moved) { dragged = true; setTimeout(function () { dragged = false; }, 60); if (mini && mini.firstChild) sum(); }
+      from = null;
+    }); });
+  }
+
   // ---- The photos travel with the request ----
   // Works only next to a live request form. A copy of each photo on the wall (1600 px at most, the server's limit) goes into a wall album,
   // and one list says which frame each is in and what part of it shows. Print-size originals are asked for later.

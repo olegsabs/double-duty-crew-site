@@ -78,10 +78,12 @@ def designer():
     <div class="mw-paint"></div>
     <div class="mw-frames"></div>
     <span class="mw-tag">Example, stock photos</span>
+    <div class="mw-own-wall" data-mw-wallbar hidden><label>Frame size<input type="range" min="0.5" max="2" step="0.01" value="1" aria-label="Size of the frames on your wall"></label><button type="button" data-wall="back">Sample room</button></div>
     <div class="mw-act" hidden><button type="button" data-act="edit">Move &amp; zoom</button><button type="button" data-act="swap">Replace</button><button type="button" data-act="done">Done</button></div>
   </div>
   <div class="mw-panel">
     <label class="mw-try"><input type="file" accept="image/*" multiple>{{camera}}<span><b>Start with your photos</b><small>Add them all at once and the wall sizes itself to fit. They stay on your phone until you send a request.</small></span></label>
+    <label class="mw-try mw-try2"><input type="file" accept="image/*" data-mw-wall>{{camera}}<span><b>See it on your own wall</b><small>Take a photo of the wall, facing it. The photo stays on your phone.</small></span></label>
     <p class="mw-fit" hidden></p>
     <fieldset><legend>How many?</legend><div class="mw-row">{sets}</div></fieldset>
     <fieldset><legend>Which layout?</legend><div class="mw-row">{layouts}</div></fieldset>
