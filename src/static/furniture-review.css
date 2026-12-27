@@ -38,3 +38,4 @@
 .fr-keys{position:relative;width:fit-content;margin-top:14px}
 .fr-cap{margin-top:12px;font-size:15px;line-height:1.4;color:var(--muted)}
 @media(max-width:699px){.fr-live{aspect-ratio:1/1;margin-inline:calc(-1*max(0px,(100vw - 100%)/2 - 8px))}}
+.fr-tr{margin-top:14px;line-height:1.55;color:var(--muted)}

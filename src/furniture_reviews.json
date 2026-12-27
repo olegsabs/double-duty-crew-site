@@ -25,6 +25,7 @@
   "updated": "2026-12-27",
   "store_price": 2899,
   "work": "5*A4s",
+  "client_review": "Jhon N.",
   "hours": [
    4,
    7.28,
@@ -129,6 +130,11 @@
    ],
    "say_h": "Is it worth {store}? Yes.",
    "say": "Once it is up, it looks solid, close to a custom piece, although it is built from ready-made modules. The hardware is good quality, the doors are well made and slide smoothly, and neat caps hide the holes you don't use. Assembly takes patience. The result is worth it.",
+   "client_h": "What the client says",
+   "client_by": [
+    "The client who ordered this wardrobe",
+    "review on Thumbtack, December 24, 2026"
+   ],
    "paid_h": "Who paid for this review",
    "paid": "Nobody. Our client bought the wardrobe and paid us to assemble it. Meble did not pay us and has not seen this text. There are no store links on this page. Our interest is plain: we assemble furniture for a living. Double Duty Crew is not affiliated with Meble or Overstock.",
    "src": "Box weights are from the labels. Size and layout are from Meble's product page. The time is from our arrival by phone location to the end of work as we remember it. The photos are ours. The drawing is ours too, to scale in width and height.",
@@ -277,6 +283,15 @@
    ],
    "say_h": "Стоит ли он {store}? Да.",
    "say": "В собранном виде он выглядит солидно, почти как мебель на заказ, хотя складывается из готовых модулей. Фурнитура качественная, двери сделаны хорошо и ездят мягко, лишние отверстия спрятаны под аккуратными накладками. Сборка требует терпения, но результат того стоит.",
+   "client_h": "Что сказал заказчик",
+   "client_by": [
+    "Заказчик этого шкафа",
+    "отзыв на Thumbtack, 24 декабря 2026 года"
+   ],
+   "client_tr": [
+    "Наш перевод:",
+    "Double Duty Crew поднимает планку сервиса в Майами. Команда собрала большой европейский шкаф точно, быстро и с отличным вниманием к деталям. Особенно хочется отметить профессионализм, уважение к нашему дому и вдумчивый подход на протяжении всей работы. Потом они ещё и связались с нами, чтобы убедиться, что всё работает как надо. Качественная работа, трудолюбие и высокие профессиональные стандарты. Их точно стоит нанять."
+   ],
    "paid_h": "Кто заплатил за этот обзор",
    "paid": "Никто. Шкаф купил наш клиент, он же заплатил за сборку. Meble нам не платил и этого текста не видел. Ссылок на магазины здесь нет. Наш интерес простой: мы зарабатываем сборкой мебели. Double Duty Crew не связана ни с Meble, ни с Overstock.",
    "src": "Вес коробок взят с этикеток. Размеры и устройство — со страницы Meble. Время считали от приезда по геолокации телефона до конца работы по нашей памяти. Фото наши. Рисунок тоже наш, ширина и высота в масштабе.",
@@ -425,6 +440,15 @@
    ],
    "say_h": "Чи варта вона {store}? Так.",
    "say": "У зібраному вигляді вона має солідний вигляд, майже як меблі на замовлення, хоча складається з готових модулів. Фурнітура якісна, двері зроблені добре і їздять м'яко, зайві отвори сховані під акуратними накладками. Збирання потребує терпіння, але результат того вартий.",
+   "client_h": "Що сказав замовник",
+   "client_by": [
+    "Замовник цієї шафи",
+    "відгук на Thumbtack, 24 грудня 2026 року"
+   ],
+   "client_tr": [
+    "Наш переклад:",
+    "Double Duty Crew піднімає планку сервісу в Маямі. Команда зібрала велику європейську шафу точно, швидко та з чудовою увагою до деталей. Особливо хочеться відзначити професіоналізм, повагу до нашого дому та вдумливий підхід протягом усієї роботи. Потім вони ще й зв’язалися з нами, щоб переконатися, що все працює як слід. Якісна робота, працьовитість і високі професійні стандарти. Їх точно варто найняти."
+   ],
    "paid_h": "Хто заплатив за цей огляд",
    "paid": "Ніхто. Шафу купив наш клієнт, він же заплатив за збирання. Meble нам не платив і цього тексту не бачив. Посилань на магазини тут немає. Наш інтерес простий: ми заробляємо збиранням меблів. Double Duty Crew не пов'язана ні з Meble, ні з Overstock.",
    "src": "Вага коробок узята з етикеток. Розміри й будова — зі сторінки Meble. Час рахували від приїзду за геолокацією телефона до кінця роботи з нашої пам'яті. Фото наші. Малюнок теж наш, ширина і висота в масштабі.",
@@ -573,6 +597,15 @@
    ],
    "say_h": "¿Vale {store}? Sí.",
    "say": "Ya armado se ve sólido, casi como un mueble a medida, aunque se compone de módulos ya hechos. Los herrajes son de buena calidad, las puertas están bien hechas y corren suave, y unas tapas discretas esconden los agujeros que sobran. Armarlo exige paciencia. El resultado lo vale.",
+   "client_h": "Lo que dice el cliente",
+   "client_by": [
+    "El cliente que encargó este armario",
+    "reseña en Thumbtack, 24 de diciembre de 2026"
+   ],
+   "client_tr": [
+    "Nuestra traducción:",
+    "Double Duty Crew eleva el nivel del servicio en Miami. El equipo montó un gran armario europeo con precisión, eficiencia y una excelente atención al detalle. Valoramos especialmente su profesionalidad, el respeto por nuestra casa y el cuidado que pusieron durante todo el montaje. Además, después nos contactaron para asegurarse de que todo funcionaba bien. Trabajo de calidad, gran ética laboral y un alto nivel profesional. Vale mucho la pena contratarlos."
+   ],
    "paid_h": "Quién pagó esta reseña",
    "paid": "Nadie. Nuestro cliente compró el armario y nos pagó por armarlo. Meble no nos pagó ni ha visto este texto. En esta página no hay enlaces a tiendas. Nuestro interés es claro: vivimos de armar muebles. Double Duty Crew no está afiliada a Meble ni a Overstock.",
    "src": "Los pesos son de las etiquetas de las cajas. Las medidas y la distribución son de la página de Meble. El tiempo va desde nuestra llegada, según la ubicación del teléfono, hasta el final del trabajo, según recordamos. Las fotos son nuestras. El dibujo también, a escala en ancho y alto.",
