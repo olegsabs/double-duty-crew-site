@@ -303,7 +303,7 @@
       photos = photos.filter(Boolean);
       if (!photos.length) return;
       if (first) {
-        var want = photos.length <= 5 ? 5 : photos.length <= 10 ? 10 : 15;
+        var want = photos.length <= 3 ? 3 : photos.length <= 5 ? 5 : photos.length <= 10 ? 10 : 15;
         lab.querySelector('input[name=mw-set][value="' + want + '"]').checked = true;
         base = '<b>' + (total === 1 ? '1 photo' : total + ' photos') + ':</b> ' + (total > SAMPLES
           ? 'the wall shows the first 15. For a bigger wall, say so in the request and we plan it with you.'

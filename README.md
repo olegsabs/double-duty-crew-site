@@ -25,7 +25,7 @@ not to this site. Do not create pages under `/lens/`; the site only keeps it out
 
 ## Memory wall (`src/memory_wall.py`, `src/memory_wall.json`)
 
-A page of its own: 5, 10 or 15 of the visitor's photos printed, framed and hung for one price. It is closed until the LLC exists.
+A page of its own: 3, 5, 10 or 15 of the visitor's photos printed, framed and hung for one price. It is closed until the LLC exists.
 
 - `"on": false` (now): an unlisted preview address, noindex, no ad tags, a form that cannot send. The build fails if the closed page could send a request.
 - `"on": true`: the page moves to `/lp/memory-wall/` with the ad tags and the live form.
