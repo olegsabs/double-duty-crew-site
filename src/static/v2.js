@@ -358,9 +358,9 @@ const locales = {
     "Mínimo aplicado"
   ],
   "task.cover": [
-    "Короб для проводов",
-    "Короб для дротів",
-    "Canaleta de superficie"
+    "Спрятать провода, короб покупаете вы",
+    "Сховати дроти, короб купуєте ви",
+    "Ocultar cables, usted compra la canaleta"
   ],
   "task.sound": [
     "Монтаж саундбара",
@@ -693,9 +693,9 @@ const locales = {
     "Barra de sonido"
   ],
   "tag.cover": [
-    "Кабель-канал",
-    "Кабель-канал",
-    "Canaleta"
+    "Спрятать провода",
+    "Сховати дроти",
+    "Tapar cables"
   ],
   "tag.console": [
     "Тумба под ТВ",
