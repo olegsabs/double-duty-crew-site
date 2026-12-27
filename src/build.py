@@ -1311,7 +1311,7 @@ def home_v2(lang):
     # Form: endpoint, Turnstile key and phone come from SITE, the city list is the full one.
     body = re.sub(r'<form method="post" action="/api/lead" id="qform"[^>]*>',
                   f'<form method="post" action="{SITE["lead_api"]}" id="qform" data-clarity-mask="True" {form_data(t)}>', body, count=1)
-    a = body.index('<select name="city" required>') + len('<select name="city" required>')
+    a = body.index('<select name="city">') + len('<select name="city">')
     old = body[a:body.index("</select>", a)]
     pick, other = re.search(r'<option data-i18n="choose"[^>]*>[^<]*</option>', old).group(0), re.search(r'<option data-i18n="city13"[^>]*>[^<]*</option>', old).group(0)
     for c in re.findall(r'data-city="([^"]+)"', body):

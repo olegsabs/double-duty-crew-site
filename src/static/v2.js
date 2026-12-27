@@ -678,9 +678,9 @@ const locales = {
     "Ver todos los precios"
   ],
   "form.more": [
-    "Добавить здание или комментарий",
-    "Додати будівлю або коментар",
-    "Añadir edificio o comentario"
+    "Добавить детали, если хочется",
+    "Додати деталі, якщо хочеться",
+    "Agregar detalles, si quiere"
   ],
   "tag.tv": [
     "Телевизор",
@@ -818,9 +818,9 @@ const locales = {
     "Acorta tus comentarios para que quepa el plan completo."
   ],
   "quote.title": [
-    "Куда и когда приехать",
-    "Куди й коли приїхати",
-    "Dónde y cuándo"
+    "Куда прислать цену",
+    "Куди надіслати ціну",
+    "A dónde enviar el precio"
   ],
   "quote.multi": [
     "Несколько услуг",
@@ -828,9 +828,9 @@ const locales = {
     "Varios servicios"
   ],
   "quote.help": [
-    "Отвечаем по SMS в течение часа с 8:00 до 20:00.",
-    "Відповідаємо в SMS протягом години з 8:00 до 20:00.",
-    "Respondemos por mensaje en una hora, de 8 a. m. a 8 p. m."
+    "Оставьте номер. Ответим в течение часа, с 8:00 до 20:00, остальное спросим сами.",
+    "Залиште номер. Відповімо протягом години, з 8:00 до 20:00, решту запитаємо самі.",
+    "Deje su número. Respondemos en menos de una hora, de 8 am a 8 pm, y lo demás lo preguntamos nosotros."
   ],
   "quote.note": [
     "Согласуем цену заранее. Номер нужен только для этой заявки.",
@@ -901,6 +901,31 @@ const locales = {
     "С 8:00 до 20:00 пришлём фиксированную цену в течение часа, позже — утром. Фото поможет: отправьте его на ",
     "З 8:00 до 20:00 надішлемо фіксовану ціну протягом години, пізніше — вранці. Фото допоможе: надішліть його на ",
     "Le enviamos un precio fijo en menos de una hora entre 8 am y 8 pm, y a primera hora de la mañana fuera de ese horario. Una foto ayuda: envíela al "
+  ],
+  "talk.or": [
+    "Или прямо сейчас",
+    "Або просто зараз",
+    "O contáctenos ahora mismo"
+  ],
+  "talk.photo": [
+    "Прислать фото",
+    "Надіслати фото",
+    "Envíenos una foto"
+  ],
+  "talk.photoWhy": [
+    "Покажите задачу, и мы назовём точную цену",
+    "Покажіть завдання, і ми назвемо точну ціну",
+    "Muéstrenos el trabajo y le decimos el precio exacto"
+  ],
+  "talk.call": [
+    "Позвонить",
+    "Зателефонувати",
+    "Llamar"
+  ],
+  "talk.callWhy": [
+    "Спросите голосом и сразу выберите день",
+    "Запитайте голосом і одразу оберіть день",
+    "Pregunte lo que quiera y elija el día"
   ],
   "form.service": [
     "Услуга",
@@ -1763,7 +1788,8 @@ function saveDraft() {
     else if (draft.cityName) [...c.options].forEach((o, i) => { if (i && o.value === draft.cityName) c.selectedIndex = i; });
     phone.setCustomValidity('');
     restorePlan(draft.plan ?? null);
-    if (draft.details || draft.building) $('.v2-more-info').open = true;
+    // What was filled in earlier must be seen before it is sent again.
+    if (['details', 'building', 'name', 'city', 'when'].some(k => form.elements[k].value)) $('.v2-more-info').open = true;
   }
   // The board in coast.js reads the city from the form; a restored draft sets it without a change event.
   const restored = () => { loadDraft(); document.dispatchEvent(new CustomEvent('v2draft')); };
@@ -1891,12 +1917,12 @@ function saveDraft() {
   function fallback(body) {
     const where = [body.city, body.building].filter(Boolean).join(', ');
     const contact = [body.name, body.phone].filter(Boolean).join(', ');
-    message.value = [d.hi, body.service + ' — ' + where, body.when, body.details,
+    message.value = [d.hi, [body.service, where].filter(Boolean).join(' — '), body.when, body.details,
       '— ' + contact, body.optin && d.optin].filter(Boolean).join('\n');
     const encoded = encodeURIComponent(message.value);
     const sms = 'sms:' + d.phone + '?&body=' + encoded;
     sent.querySelector('[data-msg-email]').href = 'mailto:' + d.email + '?subject='
-      + encodeURIComponent(body.service) + '&body=' + encoded;
+      + encodeURIComponent(body.service || 'Quote request') + '&body=' + encoded;
     sent.querySelector('[data-msg-sms]').href = sms;
     copy.textContent = d.sentCopy;
     display(false);
