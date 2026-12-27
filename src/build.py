@@ -2851,8 +2851,8 @@ def main(out):
         for f in ("av.css", "av.js"):
             shutil.copy(os.path.join(here, "static", f), os.path.join(out, f))
         os.makedirs(os.path.join(out, "av"))
-        for v in AV.shown():
-            shutil.copy(os.path.join(AV.POSTERS, v["code"] + ".webp"), os.path.join(out, "av"))
+        for shown in AV.shown():
+            shutil.copy(os.path.join(AV.POSTERS, AV.poster(*shown)), os.path.join(out, "av"))
     if AC.shown():
         shutil.copy(os.path.join(here, "static", "ac.css"), os.path.join(out, "ac.css"))
         for c in AC.shown():

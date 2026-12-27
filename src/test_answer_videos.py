@@ -40,7 +40,7 @@ assert "YouTube" not in off["privacy/index.html"]
 
 with tempfile.TemporaryDirectory() as posters:
     AV.POSTERS = posters
-    open(os.path.join(posters, "a1B2c3.webp"), "wb").close()
+    open(os.path.join(posters, f"a1B2c3-{SLUG}.webp"), "wb").close()
     OLD = {**SAMPLE, "code": "old000", "date": "2026-12-20", "title": {l: "Old" for l in AV.LANGS}}
     on = built({SLUG: [OLD, SAMPLE]})
     changed = {p for p in off if off[p] != on[p]}
@@ -53,7 +53,7 @@ with tempfile.TemporaryDirectory() as posters:
     assert [v["code"] for v in feed[1][-1]["videos"]] == ["old000", "a1B2c3"]
     assert all(q["spoken_facts"] and "$" not in " ".join(q["spoken_facts"]) for q in feed[0])
     assert feed[0][0]["lost_queries"] and not [p for p in on if p.endswith("questions.json")], "the list of questions is not for the site"
-    assert set(on) - set(off) == {"av.js", "av.css", "av/a1B2c3.webp"}
+    assert set(on) - set(off) == {"av.js", "av.css", f"av/a1B2c3-{SLUG}.webp"}
     for lang in AV.LANGS:
         t = on[page(lang)]
         assert f"Title {lang}" in t and "$[" not in t and "<iframe" not in t and ">Old<" not in t
@@ -71,7 +71,31 @@ with tempfile.TemporaryDirectory() as posters:
         except SystemExit:
             continue
         raise AssertionError(f"accepted {versions}")
-    os.remove(os.path.join(posters, "a1B2c3.webp"))
+    # one long video answers two questions: a card, a poster and a moment of its own on each page
+    PAIR = "mount-tv-concrete-wall-condo"
+    second = {**SAMPLE, "start": 41, "end": 45}
+    open(os.path.join(posters, f"a1B2c3-{PAIR}.webp"), "wb").close()
+    two = built({SLUG: [SAMPLE], PAIR: [second]})
+    assert set(two) - set(off) == {"av.js", "av.css", f"av/a1B2c3-{SLUG}.webp", f"av/a1B2c3-{PAIR}.webp"}
+    for slug, start in ((SLUG, 12), (PAIR, 41)):
+        t = two[f"answers/{slug}/index.html"]
+        assert f'data-start="{start}"' in t and set(re.findall(r"a1B2c3-([\w-]+)\.webp", t)) == {slug}
+    for other in ({**second, "youtube": "zzzzzzzzzzz"}, {**second, "date": "2027-01-06"}, {**GONE}):
+        AV.VIDEOS = {SLUG: [SAMPLE], PAIR: [other]}
+        try:
+            AV.check({SLUG, PAIR})
+        except SystemExit as e:
+            assert "a1B2c3" in str(e) and "poster" not in str(e), e
+            continue
+        raise AssertionError(f"accepted {other}")
+    os.remove(os.path.join(posters, f"a1B2c3-{SLUG}.webp"))
+    AV.VIDEOS = {SLUG: [GONE]}
+    try:
+        AV.check({SLUG})
+        raise AssertionError("a poster of a withdrawn video was left behind")
+    except SystemExit:
+        os.remove(os.path.join(posters, f"a1B2c3-{PAIR}.webp"))
+    assert built({SLUG: [GONE], PAIR: [GONE]}) == off
     assert built({SLUG: [OLD, GONE]}) == off, "a withdrawn video left a trace on the site"
 runs = lambda *n: {("q", "google_web"): [(f"2027-01-{d:02}", x) for d, x in zip((4, 11, 18), n)]}  # noqa: E731
 assert [AV.effect(runs(*n), "2027-01-05") for n in ((0, 1, 2), (2, 1, 1), (1, 1, 1), (0, 3))] == ["up", "down", "same", "waiting"]

@@ -42,7 +42,9 @@ fact (time, tool, limit, guarantee), say what we do not do, and name Double Duty
      "title": {"en": "", "ru": "", "uk": "", "es": ""},
      "transcript": {"en": ["paragraph"], "ru": [], "uk": [], "es": []}}
 
-`seconds` is the length of the whole video; an answer inside a longer one adds `start` and `end`. With the card comes a poster in WebP, a frame of the same video. `title` is the video's own short name for the page ("Concrete wall, start to finish"), not the page's question again. The transcript is what was really said: a person
+`seconds` is the length of the whole video; an answer inside a longer one adds `start` and `end`. With the card comes a poster in WebP, a frame of that answer, named `<code>-<page>.webp`.
+One video that answers several questions gives one card per page: `code`, `youtube`, `date`, `seconds`, `size`, `lang` and `consent` are the same, `start`, `end`, title, transcript and poster are each page's own.
+On one page a code stands once. `title` is the video's own short name for the page ("Concrete wall, start to finish"), not the page's question again. The transcript is what was really said: a person
 checks the spoken language by eye. Translations no person has checked are listed in `"machine": ["uk", "es"]`, and the page says "Machine translation" above them.
 In the transcript our prices are menu codes (`$[W1]`).
 
@@ -63,6 +65,7 @@ A client may change their mind at any time and gives no reason. Taking a video d
 1. **At once:** the factory makes the video private on YouTube. The player on our page stops showing it the same minute, before any change to the site.
 2. **The same day:** the site gets the message with the `code`. The card is cut to `{"code": "", "date": "", "withdrawn": "YYYY-MM-DD"}`, so the
    YouTube id, titles and transcripts are gone, the poster file is deleted, and the pull request is merged without waiting. GitHub Pages publishes it in minutes.
+   If the code stands on several pages, all its cards are cut and all its posters `<code>-*.webp` deleted at once: the build refuses a half.
    The build refuses a withdrawn card that keeps anything else. The page goes back to text; an earlier version is not shown in its place.
 3. **After:** the factory removes the footage from its own videos and archive, and checks the page and the poster's address.
 
