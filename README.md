@@ -34,6 +34,19 @@ The build stops if anything is missing. YouTube is contacted only after the visi
 Film a client's home only with the client's consent. If it is taken back, see "Consent taken back" in `geo/ANSWER-LAYER.md`. `python3 src/test_answer_videos.py` checks both states.
 How the content factory and the site work together: `geo/ANSWER-LAYER.md`.
 
+## Answer carousels (`src/answer_carousels.json`)
+
+A carousel of 3 to 10 pictures can sit on the same page, after the video if there is one. The rules are those of the videos: the last card shows,
+earlier versions stay, a page without an entry is built as before, and the build stops if anything is missing.
+
+- pictures: `src/static/ac/<code>/<lang>-<number>.webp`, 300 KB at most each; `langs`: the languages they are made in, the original first. A page in another language shows
+  the first one and says so;
+- `code`, `date`, `size`, `title`, `consent`, `machine`: as for a video; a video and a carousel of one question never share a day;
+- `slides`: the words of each slide in all four languages. They stand under the picture as text. No prices or discounts: a picture cannot follow the menu;
+- `generated`: the numbers of slides whose picture is generated, `[]` if none. The page says that these are not photos of our work.
+
+`python3 src/test_answer_carousels.py` checks both states.
+
 ## Paths served by other Workers
 
 `doubledutycrew.com/lens*` belongs to the Worker `hq-lens` in the private HQ repository (its spec 103),

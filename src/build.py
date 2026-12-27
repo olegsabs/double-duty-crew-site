@@ -2331,10 +2331,12 @@ def area_page(lang, a):
 # ---- GEO / AEO pages (content in geo.py; owned by the GEO loop, see geo/README.md) ----
 import geo as G  # noqa: E402
 import answer_videos as AV  # noqa: E402
+import answer_carousels as AC  # noqa: E402
 import furniture_reviews as FR  # noqa: E402
 
 SVC_BY_SLUG = {s["slug"]: s for s in SERVICES}
 AV_V = _h.sha1(b"".join(open(os.path.join(_STATIC, f), "rb").read() for f in ("av.css", "av.js"))).hexdigest()[:8]
+AC_V = _h.sha1(open(os.path.join(_STATIC, "ac.css"), "rb").read()).hexdigest()[:8]
 
 
 def answer_url(lang, slug=""):
@@ -2360,7 +2362,9 @@ def answer_page(lang, a):
     path, paths = answer_url(lang, a["slug"]), {l: answer_url(l, a["slug"]) for l in LANGS}
     url = SITE["domain"] + path
     video = AV.block(lang, a["slug"])
-    video_sec = sec(*video) + "\n" if video else ""
+    media_sec = sec(*video) + "\n" if video else ""
+    carousel = AC.block(lang, a["slug"])
+    media_sec += sec(*carousel) + "\n" if carousel else ""
     steps = "".join(f"<li>{escape(x)}</li>" for x in c["steps"])
     note = f'<p class="from">{escape(c["note"])}</p>' if c["note"] else ""
     rel = link_list([(SVC_BY_SLUG[s][lang]["name"], svc_url(lang, s)) for s in a["services"]])
@@ -2374,6 +2378,8 @@ def answer_page(lang, a):
     html = head(t, f'{c["q"]} | {SITE["name"]}', brief(c["a"]), path, paths, [qa_ld, howto] + ([AV.video_ld(lang, a["slug"], SITE["domain"], url)] if video else []))
     if video:
         html = html.replace("</head>", f'<link rel="stylesheet" href="/av.css?v={AV_V}">\n<script src="/av.js?v={AV_V}" defer></script>\n</head>', 1)
+    if carousel:
+        html = html.replace("</head>", f'<link rel="stylesheet" href="/ac.css?v={AC_V}">\n</head>', 1)
     html += f"""<main id="main">
 <article>
 <section class="hero hero-text"><div class="wrap">
@@ -2383,7 +2389,7 @@ def answer_page(lang, a):
   <p class="from">{escape(at['updated'])}: <time datetime="{a['updated']}">{a['updated']}</time> · {SITE['name']} · <a href="tel:{SITE['phone_e164']}">{SITE['phone_display']}</a></p>
   <div class="cta"><a class="btn btn-accent" href="#quote">{t['quote_btn']}{icon("right")}</a><a class="btn btn-light" href="{sms_href()}" data-ev="sms">{t['text_btn']}</a></div>
 </div></section>
-{video_sec}{sec(escape(at['steps']), f'<ol class="steps">{steps}</ol>{note}')}
+{media_sec}{sec(escape(at['steps']), f'<ol class="steps">{steps}</ol>{note}')}
 {sec(escape(at['related']), rel)}
 </article>
 {form(t)}
@@ -2761,6 +2767,7 @@ def main(out):
     _me = sys.modules[__name__]
     check_sources()
     AV.check({a["slug"] for a in G.ANSWERS})
+    AC.check({a["slug"] for a in G.ANSWERS})
     here = os.path.dirname(os.path.abspath(__file__))
     if os.path.exists(out):
         shutil.rmtree(out)
@@ -2826,6 +2833,12 @@ def main(out):
         os.makedirs(os.path.join(out, "av"))
         for v in AV.shown():
             shutil.copy(os.path.join(AV.POSTERS, v["code"] + ".webp"), os.path.join(out, "av"))
+    if AC.shown():
+        shutil.copy(os.path.join(here, "static", "ac.css"), os.path.join(out, "ac.css"))
+        for c in AC.shown():
+            os.makedirs(os.path.join(out, "ac", c["code"]))
+            for f in AC.files(c):
+                shutil.copy(os.path.join(AC.SLIDES, f), os.path.join(out, "ac", f))
     shutil.copytree(os.path.join(here, "static", "fonts"), os.path.join(out, "fonts"), dirs_exist_ok=True)
     write(out, "/llms.txt", llms_txt())
     write(out, "/robots.txt", "User-agent: *\nAllow: /\nDisallow: /review/\nDisallow: /ru/review/\nDisallow: /uk/review/\nDisallow: /j/\nDisallow: /pay/\nDisallow: /money/\nDisallow: /hq/\nDisallow: /lens/\nDisallow: /gift/\nDisallow: /demo/\n\n"
@@ -2878,4 +2891,4 @@ if __name__ == "__main__":
     main(sys.argv[1])
     # The question list for the content factory stays in the repository, not on the site: geo/ANSWER-LAYER.md
     with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "geo", "questions.json"), "w", encoding="utf-8") as f:
-        f.write(fill(json.dumps(AV.questions(G.ANSWERS, SITE["domain"]), ensure_ascii=False, indent=1)) + "\n")
+        f.write(fill(json.dumps(AV.questions(G.ANSWERS, SITE["domain"], AC.CAROUSELS), ensure_ascii=False, indent=1)) + "\n")
