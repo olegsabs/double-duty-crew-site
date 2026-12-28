@@ -677,8 +677,19 @@ def ld(obj):
     return '<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False) + "</script>"
 
 
+TITLE_MAX = 60  # about what Google shows in a result; the words after it are cut off
+
+
+def fit_title(title):
+    """A title longer than a search result shows gives up the brand suffix first: the searched words matter more."""
+    if len(title) > TITLE_MAX and " | " in title:
+        title = title.rsplit(" | ", 1)[0]
+    return title
+
+
 def head(t, title, desc, path, paths, extra_ld=()):
     lang = t["lang"]
+    title = fit_title(title)
     dom = SITE["domain"]
     alts = "".join(f'<link rel="alternate" hreflang="{l}" href="{dom}{paths[l]}">\n' for l in LANGS)
     switch = "".join(
@@ -2210,12 +2221,25 @@ def hang_sec(lang):
                escape(h["p"] + " " + h["ask"]), sid="hang")
 
 
+SERVICE_TITLE_AREA = "Miami, Fort Lauderdale, Palm Beach"
+SERVICE_CITIES_H = {"en": "{name} by city", "ru": "{name}: по городам", "uk": "{name}: за містами", "es": "{name} por ciudad"}
+
+
+def service_cities(lang, s, c):
+    """Links from a service page to its city pages, which nothing else on the service page reaches."""
+    if s["slug"] not in G.CITY_SERVICES:
+        return ""
+    links = link_list([(G.CS_T[s["slug"]][lang]["h1"].format(c=a["city"]), cs_url(lang, a["slug"], s["slug"])) for a in CS_AREAS], cols=True)
+    return sec(escape(SERVICE_CITIES_H[lang].format(name=c["name"])), links, sid="cities")
+
+
 def service_page(lang, s):
     t = T[lang]
     c = s[lang]
     path, alt = svc_url(lang, s["slug"]), {l: svc_url(l, s["slug"]) for l in LANGS}
     city = SITE["base_city"]
-    title = f"{c['name']} — {city}, FL | {SITE['name']}"
+    # The title names the cities people search a service in. The base town stays in the heading and the texts.
+    title = f"{c['name']} — {SERVICE_TITLE_AREA} | {SITE['name']}"
     do = "".join(f"<li>{escape(x)}</li>" for x in c["do"])
     dont = "".join(f"<li>{escape(x)}</li>" for x in c.get("dont", []))
     dont_block = f'<h2>{t["excludes"]}</h2><ul class="crosses">{dont}</ul>' if dont else ""
@@ -2226,7 +2250,9 @@ def service_page(lang, s):
     html = head(t, title, c["answer"], path, alt, [svc_ld, faq_ld(c["faq"])])
     land = LANDINGS.get(s["slug"])
     if land:
-        return html + landing(t, s, c, land[lang]) + footer(t)
+        body = landing(t, s, c, land[lang])
+        cut = body.rindex("</main>")
+        return html + body[:cut] + service_cities(lang, s, c) + body[cut:] + footer(t)
     guide, measure = closets_guide(lang) if s["slug"] == "closets" else ("", "")
     html += f"""<main id="main">
 <section class="hero hero-text"><div class="wrap">
@@ -2242,7 +2268,7 @@ def service_page(lang, s):
 {hang_sec(lang) if s['slug'] == 'small-repairs' else ''}{reviews_sec(lang, s['slug'])}
 {measure}{faq_html(t, c['faq'], LK.on(_ME, lang, f'/services/{s["slug"]}/', 'faq'))}
 {form(t, service=c['name'])}
-</main>
+{service_cities(lang, s, c)}</main>
 """
     return html + footer(t)
 
