@@ -2853,6 +2853,8 @@ def main(out):
         write(out, ads_url(a["slug"]), ads_page(a))
     import memory_wall
     write(out, memory_wall.URL, memory_wall.page(sys.modules[__name__]))  # unlisted and closed until "on" in memory_wall.json
+    import photo_wall
+    write(out, photo_wall.URL, photo_wall.page(sys.modules[__name__]))  # unlisted and closed until "on" in photo_wall.json
     import seasons
     write(out, seasons.URL, seasons.page(sys.modules[__name__]))  # an unlisted sample: the same wall, dressed by the calendar
     for a in AREAS:
@@ -2886,7 +2888,7 @@ def main(out):
         f.write(lic.replace("Embedded fallback for a three-file preview. ", "").replace("ESM, gzip.", "ESM.").encode() + gzip.decompress(base64.b64decode(packed)))
     write(out, "/v2.js", v2[:v2.rindex("/*", 0, i)] + "function packedThree(){return ''}" + v2[j + 2:])  # its texts name prices
     LK.check(_ME, set(urls), FR.REVIEWS, lambda r: FR.url(_ME, "en", r))
-    for f in ("styles.css", "app.js", "track.js", "photos.js", "photos.css", "lp.css", "lp.js", "mw.css", "mw.js", "season.css", "season.js", "v2.css", "foot.css", "film.css", "film.js", "film-service.css", "film-fraunces.woff2", "film-fraunces-OFL.txt", "coast.css", "coast.js", "favicon.svg", "og.png", "apple-touch-icon.png"):
+    for f in ("styles.css", "app.js", "track.js", "photos.js", "photos.css", "lp.css", "lp.js", "mw.css", "mw.js", "fw.css", "fw.js", "season.css", "season.js", "v2.css", "foot.css", "film.css", "film.js", "film-service.css", "film-fraunces.woff2", "film-fraunces-OFL.txt", "coast.css", "coast.js", "favicon.svg", "og.png", "apple-touch-icon.png"):
         shutil.copy(os.path.join(here, "static", f), os.path.join(out, f))
     shutil.copytree(os.path.join(here, "static", "work"), os.path.join(out, "work"), dirs_exist_ok=True)
     shutil.copytree(os.path.join(here, "static", "lp"), os.path.join(out, "lp"), dirs_exist_ok=True)  # stock photos of the ad pages, sources in src/lp_photos.json
@@ -2895,6 +2897,7 @@ def main(out):
     shutil.copytree(os.path.join(here, "static", "pick"), os.path.join(out, "pick"), dirs_exist_ok=True)  # pictures of the request form, our own 3D
     shutil.copytree(os.path.join(here, "static", "rooms"), os.path.join(out, "rooms"), dirs_exist_ok=True)  # the rooms of the home plan: empty room + one layer per thing
     shutil.copytree(os.path.join(here, "static", "mw"), os.path.join(out, "mw"), dirs_exist_ok=True)  # the memory wall's room and sample photos
+    shutil.copytree(os.path.join(here, "static", "fw"), os.path.join(out, "fw"), dirs_exist_ok=True)  # the photo wall's sample pictures, Pexels, see README
     os.makedirs(os.path.join(out, "coast"))
     for f in COAST_PICS:
         shutil.copy(os.path.join(_COAST_DIR, f), os.path.join(out, "coast", f))

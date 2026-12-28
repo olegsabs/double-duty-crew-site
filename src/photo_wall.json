@@ -1,0 +1,52 @@
+{
+ "on": false,
+ "preview": "/demo/photo-wall-q3n8zt5hk6/",
+ "live": "/lp/photo-wall/",
+ "price": {"base": 390, "sqft": 10, "min_sqft": 40, "top": 2400},
+ "size": {"w": [5, 16, 10], "h": [6, 10, 8], "strip": 2},
+ "dpi": {"sharp": 100, "low": 25},
+ "title": "Photo wall: your picture printed as wallpaper and hung | Double Duty Crew",
+ "desc": "Put your own photo on a wall. See it on your wall first, get the price for your size. We print it, prepare the wall and hang it.",
+ "h1": "Your photo. The whole wall.",
+ "lead": "Pick the picture you love. See it on your own wall right here. We print it as wallpaper and hang it.",
+ "samples": [
+  {"id": "falls", "name": "Waterfall", "w": 5000, "h": 3333, "x": 0.41},
+  {"id": "beach", "name": "Beach", "w": 5000, "h": 3333},
+  {"id": "sea", "name": "Sunset", "w": 5000, "h": 3333},
+  {"id": "lake", "name": "Lake", "w": 5000, "h": 3333}
+ ],
+ "surfaces": [
+  {"id": "smooth", "name": "Smooth", "note": "flat like a door"},
+  {"id": "bumpy", "name": "Bumpy", "note": "you can feel a texture"},
+  {"id": "unsure", "name": "Not sure", "note": "we check from a photo"}
+ ],
+ "kinds": [
+  {"id": "peel", "name": "Peel and stick", "note": "made to come off later, for smooth walls"},
+  {"id": "paste", "name": "Pasted", "note": "stays for years"}
+ ],
+ "steps": [
+  ["You send the photo", "The original from your camera, and a picture of the wall. We check both before anything else."],
+  ["You see it before you pay", "You get your wall with your photo on it and a close-up of the detail at real size. Two rounds of changes are included."],
+  ["We print it and hang it", "The print comes to us first, so we check it for damage. Then the two of us prepare the wall, hang the strips, trim the edges and take the trash away."]
+ ],
+ "included": [
+  "A check of your photo, and enlarging it if it needs that",
+  "The layout for your exact wall",
+  "The print, with spare around the edges for trimming",
+  "Delivery",
+  "Cleaning and priming a smooth wall",
+  "Hanging by the two of us, seams lined up",
+  "A new print if one arrives damaged"
+ ],
+ "privacy": ["Your photos stay yours", "While you try things on this page, your photo and the picture of your wall stay on your phone. For printing we ask you for the full-size photo. If it has to be enlarged, an outside photo service does that for us, only with your okay. The printer gets the picture and our address, not yours. We delete your photo 30 days after the wall is up and never post it without asking you."],
+ "faq": [
+  ["Is a phone photo good enough for a whole wall?", "Often, yes, if it is the original. A new phone takes about 4,000 dots across, and we enlarge the picture before printing. Photos saved from a chat are usually too small. This page tells you which one you have, and you see a close-up before you pay."],
+  ["Will I see the seams?", "The picture is printed in strips and we line them up. From across the room the wall reads as one picture. Up close you can find a seam if you look for it."],
+  ["My wall is bumpy. Can you still do it?", "Usually, but the wall has to be made smooth first, or the texture shows through and the edges can lift. Many homes in South Florida have textured walls. Send a photo with a lamp shining from the side and you get the price of the smoothing before you decide."],
+  ["Does peel and stick come off?", "It is made to be removed, and it works on smooth painted walls. Old or weak paint can come off with it, so we test a small piece on your wall first. Renting? Ask your landlord before we start."],
+  ["The wall was just painted. Is that a problem?", "Fresh paint has to dry through before anything sticks to it. Tell us when it was painted and we pick the day together."],
+  ["What about a bathroom?", "We do not hang photo walls in rooms with a shower. Steam gets under the edges."],
+  ["Is sales tax included?", "No. The prices here are before sales tax. You see the full total before you pay."],
+  ["Which pictures can I use?", "Your own, or ones you have permission to print. A photo from a professional photographer or from the internet needs the owner's okay."]
+ ]
+}
