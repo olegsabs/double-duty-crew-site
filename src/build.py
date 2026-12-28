@@ -560,7 +560,11 @@ def tracking():
                 "window.ddcMe=localStorage.getItem('ddc_me')==='1'}catch(e){}})();</script>\n")
         cfg = "".join(f"gtag('config','{t}');" for t in tags)
         # `set` before `config`: as a config field the value never reached the page_view hit (checked live 2026-12-28).
-        cfg = "if(window.ddcMe)gtag('set',{traffic_type:'internal'});" + cfg
+        # The automatic page_view still goes out without it, so on our own devices the page_view is sent by hand.
+        g = SITE["ga4_id"]
+        if g:
+            cfg = cfg.replace(f"gtag('config','{g}');", f"if(window.ddcMe){{gtag('set',{{traffic_type:'internal'}});gtag('config','{g}',{{send_page_view:false}});"
+                              f"gtag('event','page_view',{{send_to:'{g}',traffic_type:'internal'}})}}else gtag('config','{g}');")
         out += (f'<script async src="https://www.googletagmanager.com/gtag/js?id={tags[0]}"></script>\n'
                 f"<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());{cfg}</script>\n")
     if SITE["gads_id"]:
