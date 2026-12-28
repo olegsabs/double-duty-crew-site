@@ -13,7 +13,10 @@ from nursery import B, C, CX, CW, G, FPS, MM, P, T, X0, X1, YB, YF, ZB, ZT, Matr
 from teen2 import ease, fly
 import bpy
 
-SWAP1, SWAP2 = 578, 678                                        # things put where the camera is not looking
+# Behind the camera a part comes up through the floor before it sets off: switched on in one frame, its shade would blink on the wall.
+RISE = 16
+RISES = dict(SIDEB=("sb_fly", 1200), BASE=("ba_fly", 1300), MATT=("ma_fly", 1400), CUBE=("cu_fly", 1200))
+SWAP1, SWAP2 = 578, 663                                        # things put where the camera is not looking
 OFF = 738                                                      # the evening
 
 
@@ -26,13 +29,13 @@ R.clear()
 R.update(
     er_fly=fly(2, 80, 4000), er_dn=ease(81, 91, 20),
     dr_fly=fly(12, 88, 3500), dr_dn=ease(89, 99, 20),
-    sb_fly=fly(62, 114, 2700), sb_in=ease(115, 129, 60),
+    sb_fly=fly(50, 114, 3300), sb_in=ease(115, 129, 60),
     sf_fly=fly(84, 134, 2300), sf_in=ease(135, 149, 60),
     el_fly=fly(118, 172, 2700), el_dn=ease(173, 183, 20),
     end=Run((192, 0), (198, 1.0), (205, 1.0), (209, 0.4), (220, 0.4), dist=60.0),
     TF_p=N.push(224), TF_t=thread(238), TB_p=N.push(226), TB_t=thread(240), BF_p=N.push(225), BF_t=thread(239), BB_p=N.push(227), BB_t=thread(241),
     ba_fly=fly(298, 348, 2500), ba_dn=ease(350, 378, 730),
-    ma_fly=fly(357, 408, 2500), ma_dn=ease(409, 437, 730),
+    ma_fly=fly(352, 408, 2800), ma_dn=ease(409, 437, 730),
     d0=Run((444, 0), (457, 1.0), (472, 1.0), (484, 0.10), dist=1900), d1=Run((452, 0), (465, 1.0), (480, 1.0), (492, 0.10), dist=2150),
     d2=Run((460, 0), (473, 1.0), (488, 1.0), (500, 0.10), dist=1900), d3=Run((468, 0), (481, 1.0), (496, 1.0), (508, 0.10), dist=1900),
     cu_fly=fly(484, 536, 2600), cu_dn=ease(537, 546, 20),
@@ -97,7 +100,7 @@ class Nursery2(N.Nursery):
             (SWAP2, pick("RUG", "KBOOK*", "BLOCK*", "BLANKET", "NIGHT*", "ART", "BEAR*", "RING*", "BASKET", "BALL*")),
         ]
         first = dict(ENDR="er_fly", SIDEB="sb_fly", SIDEF="sf_fly", BASE="ba_fly", MATT="ma_fly", CUBE="cu_fly", CMID="c_mid", CLO="c_lo", CUP="c_up", BIN0="b0", BIN1="b1", D0="d0", D1="d1", D2="d2", D3="d3")
-        self.later += [(int(R[r].t0), self.g[k][1]) for k, r in first.items()]
+        self.later += [(int(R[r].t0) - (RISE if k in RISES else 0), self.g[k][1]) for k, r in first.items()]
         self.later += [(int(R["el_fly"].t0), list(self.endp.children)), (int(R["dr_fly"].t0), pick("DRESSER", "DR_LEGS"))]
 
     def new_crib(self):
@@ -207,6 +210,9 @@ class Nursery2(N.Nursery):
 
         def put(k, x=0.0, y=0.0, z=0.0):
             e = self.g[k][0]
+            if k in RISES:
+                r, h = RISES[k]
+                z -= h * (1 - C.span(f, R[r].t0 - RISE, R[r].t0))
             e.location = Vector(e["loc"]) + Vector((x, y, z)) * MM
             out.append((e, "location"))
         put("ENDR", 0, -L("er_fly"), L("er_dn"))
