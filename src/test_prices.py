@@ -11,6 +11,7 @@ import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import condo_watch  # noqa: E402
 import furniture_reviews  # noqa: E402
 import memory_wall  # noqa: E402
 import photo_wall  # noqa: E402
@@ -50,6 +51,10 @@ for _u in (photo_wall.W["preview"], photo_wall.W["live"]):
 # And the pull-out shelves', in pullout_shelves.json.
 for _u in (pullout_shelves.W["preview"], pullout_shelves.W["live"]):
     STORE[os.path.join(_u.strip("/"), "index.html")] = pullout_shelves.amounts()
+
+# And the condo watch's, in condo_watch.json.
+for _u in (condo_watch.W["preview"], condo_watch.W["live"]):
+    STORE[os.path.join(_u.strip("/"), "index.html")] = condo_watch.amounts()
 
 # A review names the store's price of the piece, dated in the text.
 for _r in furniture_reviews.REVIEWS:
