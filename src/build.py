@@ -798,6 +798,9 @@ EVE = {
 }
 
 
+EVE_REVIEWS = {"en": "Furniture reviews", "ru": "Обзоры мебели", "uk": "Огляди меблів", "es": "Reseñas de muebles"}
+
+
 def evening(t):
     """The footer of the home page and of every inner page: our 3D room at night, the phone, all services."""
     lang = t["lang"]
@@ -814,7 +817,7 @@ def evening(t):
     <div class="eve-who"><p class="eve-h"><span class="eve-day">{two(day)}</span><span class="eve-night">{two(night)}</span></p></div>
     <div class="eve-who"><a class="eve-tel" href="tel:{SITE['phone_e164']}" data-ev="call">{SITE['phone_display']}</a><p>{escape(SITE['hours_' + lang])}</p><p>{escape(t['footer_area'])}</p>
       <div class="eve-say"><a href="mailto:{SITE['email']}" data-ev="email">{SITE['email']}</a>{say}</div></div>
-    <nav class="eve-list" aria-label="{escape(t['f_service'])}">{svcs}<a href="{answer_url(lang)}">{escape(G.ANSWER_T[lang]['hub_h'])}</a></nav>
+    <nav class="eve-list" aria-label="{escape(t['f_service'])}">{svcs}<a href="{answer_url(lang)}">{escape(G.ANSWER_T[lang]['hub_h'])}</a><a href="{FR.hub_url(sys.modules[__name__], lang)}">{EVE_REVIEWS[lang]}</a></nav>
     <div class="eve-end"><a class="eve-logo" href="{t['home']}" aria-label="Double Duty Crew">{logo()}</a><a href="/privacy/" data-ev="privacy">{escape(t['pp'])}</a><a href="/terms/" data-ev="terms">{escape(t['terms'])}</a><a class="eve-up" href="#top" data-ev="up">{escape(up)} ↑</a>
       <p class="eve-fine">{escape(t['fine'])}</p></div>
   </div>
