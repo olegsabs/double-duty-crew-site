@@ -112,7 +112,7 @@ function effect(o) {
 // way from Stripe change nothing. `rest` is what HQ holds back without naming the rows.
 function history() {
   const d = data, days = [], now = { oleg: 0, vova: 0, owe: 0 };
-  for (const x of [...new Set([...d.ops.map((o) => o.day), d.today])].sort()) {
+  for (const x of [...new Set([...d.ops.map((o) => o.day), ...d.days.map((x) => x.day), d.today])].sort()) {
     const was = { ...now }, ops = d.ops.filter((o) => o.day === x);
     for (const o of ops) if (!o.wait) { const e = effect(o); now.oleg += e.cash.oleg; now.vova += e.cash.vova; now.owe += e.owe; }
     days.push({ day: x, ops, was, end: { ...now } });
@@ -190,8 +190,10 @@ function report(page, up) {
   for (const o of d.ops.filter((o) => IN.includes(o.kind)).sort((a, b) => a.day < b.day ? -1 : 1)) { const k = o.client || o.note || t(o.kind); names.set(k, [...(names.get(k) || []), o]); }
   page.append(el("h2", "", t("clients")));
   for (const [name, ops] of names) {
-    const s = sum(ops), wait = ops.some((o) => o.wait);
-    if (Math.abs(s) >= 0.005) page.append(row(name, money(s), wait ? "muted" : "", [...new Set(ops.map((o) => day(o.day)))].join(", ") + " · " + [...new Set(ops.map((o) => T[lang].m[o.method]).filter(Boolean))].join(", ") + (wait ? " · " + t("waits") : "")));
+    for (const wait of [false, true]) { // what landed and what is on its way are two lines
+      const part = ops.filter((o) => !!o.wait === wait), s = sum(part), all = (f) => [...new Set(part.map(f).filter(Boolean))].join(", ");
+      if (Math.abs(s) >= 0.005) page.append(row(name, money(s), wait ? "muted" : "", [all((o) => day(o.day)), all((o) => T[lang].m[o.method]), wait ? t("waits") : ""].filter(Boolean).join(" · ")));
+    }
   }
 
   page.append(el("h2", "", t("went") + " " + money(spent)), el("p", "muted", t("wentn")));
