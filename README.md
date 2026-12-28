@@ -74,6 +74,19 @@ While the visitor tries things, the photos stay on the phone. Each one is croppe
 
 Before `"on": true`: the LLC and its bank account, the accountant's answer on sales tax and the registration for it, one test order from the printer, a private upload link for client photos with deletion after 30 days, Oleg's yes to the prices. After it: one test request from the live page, then the ads go to review, then Oleg's yes to the date and the cap.
 
+## Photo wall (`src/photo_wall.py`, `src/photo_wall.json`)
+
+A page of its own, a sister of the memory wall: one photo of the visitor printed as wallpaper for a whole wall and hung. Closed the same way: `"on": false` is an unlisted
+preview with a form that cannot send, `"on": true` moves the page to `/lp/photo-wall/`.
+
+- the price is `base + sqft * area` with a smallest area, counted in `photo_wall.py` and `fw.js` alike; a bumpy wall adds "smoothing", priced from a photo;
+- the picture and the photo of the visitor's own wall stay in the browser. Four corners set the wall, the photo is divided by the wall's own color so the print shows in true color, and a brush brings furniture forward;
+- the photo is judged by its dots per inch on the chosen wall: `dpi.sharp` and up is printed as it is, down to `dpi.low` it is enlarged first, below that we ask for the original. Both limits are a starting guess until the first test print;
+- sample pictures in `src/static/fw/`: Pexels 2387873, 1174732, 189349, 417074. The room is the memory wall's.
+
+Before `"on": true`: everything on the memory wall's list, three practice walls, a sample of both wallpapers left up for a month, the printer's real shipping price and the height of its strips
+(the one we looked at sells strips up to 8 ft, the page goes to 10), and a way for the photo to travel with the request: today this page never sends it.
+
 ## Seasons (`src/seasons.py`, `src/seasons.json`)
 
 The memory wall opened by a silent film: a finished wall in a 3D living room, one print comes alive, four family moments, back to the wall, in a loop. The film, a line and the order of the stories follow the calendar in Florida.

@@ -1,0 +1,45 @@
+/* The photo wall: a picture laid over the wall of a room. The panel, ticket and sections come from mw.css. */
+.fw-view{min-width:0}
+.fw-room{isolation:isolate}
+.fw-room canvas,.fw-layer,.fw-corners{position:absolute;inset:0;width:100%;height:100%}
+.fw-room canvas{pointer-events:none}
+.fw-layer{overflow:hidden;mix-blend-mode:multiply;filter:brightness(1.08);-webkit-mask:url(/mw/wall-mask.webp) center/100% 100% no-repeat;mask:url(/mw/wall-mask.webp) center/100% 100% no-repeat}
+.fw-print{position:absolute;left:0;top:0;overflow:hidden;transform-origin:0 0}
+.fw-print img,.fw-sheet img,.fw-mini img{position:absolute;max-width:none;object-fit:fill}
+.fw-room.is-mine{width:100%;margin-inline:auto}
+.fw-room.is-mine .fw-layer{-webkit-mask:none;mask:none;filter:none}
+.fw-corners[hidden],.fw-tools[hidden],[data-tool][hidden]{display:none}
+.fw-corners button{position:absolute;width:48px;height:48px;margin:-24px 0 0 -24px;padding:0;border:0;background:none;cursor:grab;touch-action:none}
+.fw-corners button::before{content:"";position:absolute;inset:12px;border-radius:50%;background:#fffcf7;box-shadow:0 0 0 3px var(--ink),0 3px 10px #0007}
+.fw-corners button:focus-visible{outline:3px solid var(--teal);outline-offset:-4px;border-radius:50%}
+.fw-room.is-brush{cursor:crosshair;touch-action:none}
+.fw-room.is-brush .fw-corners{display:none}
+.fw-tools{display:grid;gap:10px;padding:14px max(20px,env(safe-area-inset-right)) 0 max(20px,env(safe-area-inset-left))}
+.fw-tools p{margin:0;font-size:15px}
+.fw-tools div{display:flex;flex-wrap:wrap;gap:8px}
+.fw-tools button{min-height:44px;padding:0 16px;border:0;border-radius:100px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--rule);color:var(--ink);font-family:inherit;font-size:14px;font-weight:600;line-height:1;cursor:pointer}
+.fw-tools button[aria-pressed=true]{background:var(--ink);color:#fffcf7}
+.fw-tools button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.fw-samples .mw-opt span{padding:5px 5px 8px;justify-items:stretch;text-align:center}
+.fw-samples img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px}
+.fw-samples .mw-opt b{font-size:13px}
+.fw-sizes{display:grid;gap:6px}
+.fw-size{display:grid;grid-template-columns:3.2em 1fr 4.6em;align-items:center;gap:12px;font-weight:600}
+.fw-size input{order:1;width:100%;height:44px;accent-color:var(--ink)}
+.fw-size output{order:2;text-align:right;font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
+.fw-sheet{position:relative;overflow:hidden;width:100%;border-radius:4px;background:var(--sand-2);cursor:grab;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.fw-sheet:active{cursor:grabbing}
+.fw-sheet:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.fw-sheet img{pointer-events:none}
+.fw-sheet i{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(90deg,#0000 0 calc(var(--strip) - 1px),#ffffffa6 calc(var(--strip) - 1px) var(--strip))}
+.fw-zoom{display:flex;align-items:center;gap:12px;margin-top:6px;font-weight:600}
+.fw-zoom input{flex:1;height:44px;accent-color:var(--ink)}
+.fw-note{margin:6px 0 0;font-size:14px;line-height:1.45;color:var(--muted)}
+.fw-q{margin:10px 0 0;padding:10px 14px;border-radius:12px;background:var(--sand-2);font-size:15px;font-weight:500}
+.fw-q.is-low{background:var(--ink);color:#fffcf7}
+.fw-mini{position:relative;overflow:hidden;background:var(--sand-2)}
+@media(min-width:900px){
+  .fw-lab{align-items:start}
+  .fw-view{position:sticky;top:20px}
+  .fw-tools{padding-inline:0}
+}
