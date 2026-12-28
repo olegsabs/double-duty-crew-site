@@ -97,7 +97,7 @@ PX, PZ = HX + 40, TOP - 150                                  # the middle of the
 X0, X1 = -200.0, 190.0                                       # the filler's ends, from there
 HOLES = ((-95.0, 13.0, 1.0), (62.0, -16.0, 1.25))
 ROLL_R, ROLL_L = 24.0, 124.0
-R["kn_fly"] = Run((9, 0), (18, 1.0), (24, 1.0), (34, 0), dist=560.0)
+R["kn_fly"] = Run((-20, 0), (-10, 1.0), (24, 1.0), (34, 0), dist=560.0 * 44 / 15.5)      # already on its way when the film starts: its shadow slides in, too
 R["kn_run"] = Run((35, 0), (42, 1.0), (52, 1.0), (62, 0), dist=X1 - X0)
 R["kn_out"] = Run((63, 0), (74, 1.0), (84, 1.0), dist=650.0)
 R["ro_fly"] = Run((48, 0), (57, 1.0), (62, 1.0), (74, 0), dist=560.0)
@@ -107,6 +107,8 @@ LASER_ON = 138
 R["sc_fly"] = Run((-15, 0), (-10, 1.0), (-6, 1.0), (0, 0), dist=260.0)
 LEVEL = (-640.0, -1250.0)                                    # where the tripod stands
 LEVEL_GONE = OFF + 12                                        # taken away while only the screws are in the picture
+ROOM_IN = {i: OFF - 5 + i % 4 for i in range(10)}            # the frames and the tape come into the room a few at a time, unseen, while the lens dives to the screw:
+TAPE_IN = OFF - 3                                            # they take some light off the wall, and all at once that shows
 SCREWS_IN = {i: OFF + (195 if i == 4 else -14) for i in range(10)}      # the other frames' screws: in from here, each pair while it is out of the picture
 
 
@@ -523,11 +525,11 @@ class Wall(B.Base):
             o["knife"] = (e if f >= R["kn_run"].t0 else -999.0) * MM
             o["roller"] = (c if f >= R["ro_run"].t0 else -999.0) * MM
             o["wet"] = 0.42 * (1.0 - common.span(f, 80, 114))
-        for o, off in [(self.knife, f < 9 or f > 90), (self.roll, f < 48 or f > 126), (self.rframe, f < 48 or f > 126)] + [(d, f > OFF) for d in self.decals] + [(q, f >= LEVEL_GONE) for q in (self.level, self.eye, self.legs)]:
+        for o, off in [(self.knife, f > 90), (self.roll, f < 48 or f > 126), (self.rframe, f < 48 or f > 126)] + [(d, f > OFF) for d in self.decals] + [(q, f >= LEVEL_GONE) for q in (self.level, self.eye, self.legs)]:
             o.hide_render = bool(off)
-        for o in self.frames:                                 # nothing waits in the room while the lens looks at all of it
+        for i, o in enumerate(self.frames):                   # nothing waits in the room while the lens looks at all of it
             for k in o.children:
-                k.hide_render = f < OFF + 2
+                k.hide_render = f < ROOM_IN[i]
                 off_.append((k, "hide_render"))
         for o in self.hung.values():
             o.hide_render = f < OFF - 15
@@ -585,7 +587,7 @@ class Wall(B.Base):
     def groups(self):
         out = {n: (int(R[f"fly{i}"].t0) + OFF, SEAT[i] + OFF, [self.frames[i]]) for i, n in ((i, f"F{i}") for i in SEAT)}
         out["TAPE"] = (146 + OFF, 290 + OFF, [self.tp])
-        out["KNIFE"] = (9, 90, [self.knife])
+        out["KNIFE"] = (0, 90, [self.knife])
         out["ROLLER"] = (48, 126, [self.roller])
         out["SC"] = (OFF - 15, OFF + 44, list(self.hung.values()))
         return out
@@ -614,7 +616,7 @@ class Wall(B.Base):
         go = 900.0 - R["tp_up"].left(f)
         self.tp.location = Vector((HL - 0.05 - away * 0.35, -DEPTH + 3.5 - away * 0.30 - go * 0.4, HT + 0.5 + up + away + go * 0.6)) * MM
         for o in (self.blade, self.hook, self.case):          # gone out over the top of the picture
-            o.hide_render = f >= TAPE_GONE or f < 2
+            o.hide_render = f >= TAPE_GONE or f < TAPE_IN - OFF
             out.append((o, "hide_render"))
         d = CASE1 - R["tp_run"].left(f)
         self.case.location.x = d * MM
