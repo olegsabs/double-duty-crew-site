@@ -2687,6 +2687,10 @@ def privacy_page():
     if SITE["meta_pixel_id"]:
         track += (" When you send the quote form, we also tell Meta that a request came from an ad, with your phone number"
                   " scrambled (hashed) so Meta can match it to the ad without reading it.")
+    if SITE["ga4_id"] or SITE["clarity_id"] or SITE["meta_pixel_id"]:
+        track += (" Your browser also remembers for 90 days how you found us, how many times you visited, which of our pages you"
+                  " opened and which parts of the text stayed on your screen longest. That note stays on your device and reaches our own server only if you send the quote form, together with"
+                  " your request, so we know which ads and pages bring people. Clearing this site's data in the browser erases it.")
     if SITE["turnstile_sitekey"]:
         track += (" The quote form is protected from spam by Cloudflare Turnstile. When you use the form, Cloudflare checks that"
                   " a person is sending it and receives your IP address and browser details for that check.")
