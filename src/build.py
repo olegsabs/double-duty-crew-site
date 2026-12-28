@@ -558,7 +558,9 @@ def tracking():
                 "if(m==='1')localStorage.setItem('ddc_me','1');else localStorage.removeItem('ddc_me');window.ddcMark=m;"
                 "u.searchParams.delete('ddc_me');history.replaceState(history.state,'',u.pathname+u.search+u.hash)}"
                 "window.ddcMe=localStorage.getItem('ddc_me')==='1'}catch(e){}})();</script>\n")
-        cfg = "".join(f"gtag('config','{t}'" + (",window.ddcMe?{traffic_type:'internal'}:{}" if t == SITE["ga4_id"] else "") + ");" for t in tags)
+        cfg = "".join(f"gtag('config','{t}');" for t in tags)
+        # `set` before `config`: as a config field the value never reached the page_view hit (checked live 2026-12-28).
+        cfg = "if(window.ddcMe)gtag('set',{traffic_type:'internal'});" + cfg
         out += (f'<script async src="https://www.googletagmanager.com/gtag/js?id={tags[0]}"></script>\n'
                 f"<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());{cfg}</script>\n")
     if SITE["gads_id"]:
