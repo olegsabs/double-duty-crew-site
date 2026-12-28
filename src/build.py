@@ -551,7 +551,14 @@ def tracking():
         out += f'<meta name="msvalidate.01" content="{SITE["bing_verification"]}">\n'
     tags = [t for t in (SITE["ga4_id"], SITE["gads_id"]) if t]
     if tags:
-        cfg = "".join(f"gtag('config','{t}');" for t in tags)
+        # A device opened once with ?ddc_me=1 is ours (?ddc_me=0 undoes it): GA4 gets traffic_type=internal, which its
+        # "Internal Traffic" filter knows, and track.js tags the Clarity visit. The mark leaves the address at once, so a
+        # copied link cannot mark a client. Ads and Pixel are untouched: their tests run from our own browsers.
+        out += ("<script>(function(){try{var u=new URL(location.href),m=u.searchParams.get('ddc_me');if(m!==null){"
+                "if(m==='1')localStorage.setItem('ddc_me','1');else localStorage.removeItem('ddc_me');window.ddcMark=m;"
+                "u.searchParams.delete('ddc_me');history.replaceState(history.state,'',u.pathname+u.search+u.hash)}"
+                "window.ddcMe=localStorage.getItem('ddc_me')==='1'}catch(e){}})();</script>\n")
+        cfg = "".join(f"gtag('config','{t}'" + (",window.ddcMe?{traffic_type:'internal'}:{}" if t == SITE["ga4_id"] else "") + ");" for t in tags)
         out += (f'<script async src="https://www.googletagmanager.com/gtag/js?id={tags[0]}"></script>\n'
                 f"<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());{cfg}</script>\n")
     if SITE["gads_id"]:

@@ -22,6 +22,22 @@
   var qs = new URLSearchParams(location.search);
   tag('source', qs.get('utm_source') || (qs.get('gclid') ? 'google_ads' : qs.get('fbclid') ? 'meta' : document.referrer ? new URL(document.referrer).hostname : 'direct'));
 
+  // Paid or not, for filtering visits in Clarity; GA4 works this out by itself from the same marks.
+  var medium = (qs.get('utm_medium') || '').toLowerCase();
+  tag('channel', qs.get('gclid') || qs.get('gbraid') || qs.get('wbraid') || /^(cpc|ppc|paid.*)$/.test(medium) ? 'paid'
+    : medium || (document.referrer && new URL(document.referrer).host !== location.host ? 'referral' : 'direct_or_inside'));
+
+  // Our own phones and computers, marked once with ?ddc_me=1 (see tracking() in build.py).
+  tag('who', window.ddcMe ? 'own' : 'visitor');
+  if (window.ddcMark) {
+    var note = document.createElement('div');
+    note.setAttribute('role', 'status');
+    note.textContent = window.ddcMe ? 'Готово: это устройство своё, в отчёт о клиентах оно не попадёт.' : 'Метка снята: это устройство снова считается посетителем.';
+    note.style.cssText = 'position:fixed;left:16px;right:16px;top:16px;z-index:99999;padding:16px;border-radius:12px;background:#111;color:#fff;font:600 17px/1.4 system-ui,sans-serif;text-align:center';
+    document.body.appendChild(note);
+    setTimeout(function () { note.remove(); }, 8000);
+  }
+
   // Events app.js already counts (lead, call, sms, email, calc) also go to Clarity and mark the session.
   document.addEventListener('ddc:track', function (e) {
     var d = e.detail || {};
