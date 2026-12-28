@@ -1,0 +1,51 @@
+{
+ "on": false,
+ "preview": "/demo/pull-out-shelves-v6c2hw9rk4/",
+ "live": "/lp/pull-out-shelves/",
+ "price": {"base": 190, "shelf": 220, "min": 2, "max": 10},
+ "extra": 4,
+ "title": "Pull-out shelves for the kitchen cabinets you already have | Double Duty Crew",
+ "desc": "Tap your cabinets, choose the shelves and see the full price. We measure, have the shelves made to size and put them in. Your kitchen stays.",
+ "h1": "Your cabinets. Now they come to you.",
+ "lead": "We put pull-out shelves into the kitchen you already have. Tap a cabinet and see it.",
+ "cabinets": [
+  {"id": "n", "name": "Narrow", "note": "one door", "w": 15, "most": 2, "open": 2},
+  {"id": "s", "name": "Standard", "note": "two doors", "w": 24, "most": 2, "open": 2},
+  {"id": "w", "name": "Wide", "note": "two doors", "w": 36, "most": 2, "open": 2},
+  {"id": "p", "name": "Tall pantry", "note": "floor to ceiling", "w": 24, "most": 5, "open": 4}
+ ],
+ "run": ["n", "s", "r", "w", "p"],
+ "start": [0, 0, 0, 2, 4],
+ "stove": 30,
+ "in_price": "Measuring, shelves made to size, delivery and installation are all in the price.",
+ "steps": [
+  ["You tap, we text", "Send the kitchen you built here and a few photos with the doors open. We check that shelves fit and text you back."],
+  ["We come and measure", "Every opening is a little different, so we measure each one at its tightest spot. You see the list of shelves and the final price before you pay."],
+  ["We put them in", "Making and shipping usually takes two to three weeks. Then the two of us install everything, slide every shelf with you and take the old ones away."]
+ ],
+ "included": [
+  "A visit to measure every cabinet",
+  "Birch shelves made to the size of each opening",
+  "Rails that pull all the way out and close softly",
+  "A full-depth shelf where the old one is only half deep",
+  "Delivery",
+  "Installation by the two of us",
+  "Taking the old shelves and the boxes away"
+ ],
+ "facts": [
+  ["100 lb", "is what each pair of rails is rated for, with the shelf itself counted in"],
+  ["6 to 36 in", "is how wide the opening can be, and every width costs the same"],
+  ["16.5 in", "is the depth we need inside, from the back wall or a pipe to the door"]
+ ],
+ "faq": [
+  ["Do you change my cabinets?", "No. The doors, the fronts and the countertop stay. The rails are screwed to the cabinet floor or to a shelf inside, so what is left if you ever take them out is small screw holes."],
+  ["Do I lose space?", "A little on the sides, for the rails. You get the back half of the cabinet, the part you now reach on your knees."],
+  ["What about the cabinet under the sink?", "Pipes are in the way there, so it is not in this price. Send a photo and we tell you honestly if a shelf makes sense."],
+  ["And the corner cabinet?", "A corner needs a different mechanism. These shelves are for straight cabinets with doors."],
+  ["My cabinets are old. Will they hold it?", "We check that when we measure. If a cabinet floor is swollen from a leak or too thin for screws, we tell you before you order anything."],
+  ["What if a shelf does not fit?", "We measure, so that is on us. We have the right one made and you do not pay for it twice."],
+  ["Can I return them?", "Shelves made to your size cannot go back to the maker. That is why you see the full list with sizes and say yes before we order."],
+  ["I want more than ten.", "Gladly. We give you one price for the whole kitchen after we measure."],
+  ["Is sales tax included?", "No. The prices here are before sales tax. You see the full total before you pay."]
+ ]
+}
