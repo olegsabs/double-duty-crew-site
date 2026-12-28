@@ -139,7 +139,8 @@ function op(o) {
   const name = o.kind === "draw" ? t("self") : OUT.includes(o.kind) && o.note ? o.note : t(o.kind) + (o.client ? ", " + o.client : "");
   const plus = IN.includes(o.kind) ? o.amount : -o.amount;
   return row(name, o.kind === "payout" ? money(o.amount) : (plus > 0 ? "+" : "") + money(plus), (o.off && showOff ? "off" : "") + (o.wait ? " muted" : plus > 0 && o.kind !== "payout" ? " plus" : ""),
-    [who, T[lang].m[o.method], name === o.note ? "" : o.note, o.wait ? t("waits") : ""].filter(Boolean).join(" · "));
+    // why a partner took or gave money is his own business
+    [who, T[lang].m[o.method], name === o.note || ["draw", "payout"].includes(o.kind) ? "" : o.note, o.wait ? t("waits") : ""].filter(Boolean).join(" · "));
 }
 // A row and its cancellation on one day say nothing; on different days both are part of the path.
 function seen(ops) {
