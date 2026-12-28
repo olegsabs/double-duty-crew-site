@@ -553,3 +553,15 @@
   // The request form restores an earlier draft of its text on "pageshow"; what is chosen on the wall is newer.
   window.addEventListener('pageshow', function () { setTimeout(sum, 0); });
 })();
+
+/* The hanging film loads only when it is asked for. */
+(function () {
+  var fig = document.querySelector('[data-mw-film]');
+  if (!fig) return;
+  var v = fig.querySelector('video'), btn = fig.querySelector('button');
+  btn.addEventListener('click', function () {
+    v.src = fig.dataset.mwFilm + (matchMedia('(min-width:700px)').matches ? '-wide.mp4' : '-tall.mp4');
+    v.hidden = false; btn.hidden = true; fig.classList.add('is-on');
+    var p = v.play(); if (p) p.catch(function () {});
+  });
+})();
