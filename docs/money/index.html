@@ -60,7 +60,7 @@ ru: { title: "Учёт бригады", load: "Открываю учёт…", no
  since: "С {d}: вся работа бригады", income: "От клиентов", tip: "Чаевые", fee: "Лиды", expense: "Расходы", draw1: "На личное", payout: "Расчёт партнёров", profit: "Прибыль",
  asks: "Без ответа", asksn: "Ответить можно кнопкой в теме «💰 Финансы».", bankq: "Ещё вопросов Олегу по банку: {n}", clear: "Открытых вопросов нет. Каждый доллар объяснён.", from: "ждёт с {d}",
  unpaid: "Работа сделана, оплаты в учёте нет", ahead: "Впереди", days: "По дням", today: "сегодня, ещё открыт", closed: "закрыт {t}", open: "не закрыт", was: "при закрытии было {m}", nomoney: "Денег не было",
- off: "Показать отменённые записи", offh: "Скрыть отменённые записи", bank_ok: "Банк Олега прочитан {t}", bank_bad: "Банк Олега не читается с {t}. Сверка идёт только по записям.", bank_no: "Банк ещё не читался.", noprice: "цены нет", week: "Расчёт недели {a}–{b}", keep: "Резерв кассы на лиды", wempty: "Распределять нечего, всё перешло дальше",
+ off: "Показать отменённые записи", offh: "Скрыть отменённые записи", bank_ok: "Банк Олега прочитан {t}", bank_bad: "Банк Олега не читается с {t}. Сверка идёт только по записям.", bank_no: "Банк ещё не читался.", noprice: "цены нет", week: "Расчёт недели {a}–{b}", keep: "Резерв кассы на лиды", coming: "Ещё едет из Stripe", comingn: "в долг не входит, половина Вовы {m}", wempty: "Распределять нечего, всё перешло дальше",
  w: { open: "ждём подтверждения", sent: "отправлено, ждём получателя", partial: "получена часть", disputed: "перевод не дошёл", confirmed: "закрыто", short: "закрыто, остаток перенесён", rolled: "перенесено дальше" },
  m: { cash: "кэш", zelle: "Zelle", card: "карта", thumbtack: "Thumbtack", apple_cash: "Apple Cash" } },
 uk: { title: "Облік бригади", load: "Відкриваю облік…", nokey: "Посилання неповне. Відкрий його кнопкою з теми «💰 Финансы».", none: "Не відкрилося. Візьми свіже посилання в темі «💰 Финансы».", net: "Немає зв'язку. Показую останнє, що завантажилося.",
@@ -70,7 +70,7 @@ uk: { title: "Облік бригади", load: "Відкриваю облік�
  since: "З {d}: уся робота бригади", income: "Від клієнтів", tip: "Чайові", fee: "Ліди", expense: "Витрати", draw1: "На особисте", payout: "Розрахунок партнерів", profit: "Прибуток",
  asks: "Без відповіді", asksn: "Відповісти можна кнопкою в темі «💰 Финансы».", bankq: "Ще питань Олегу щодо банку: {n}", clear: "Відкритих питань немає. Кожен долар пояснено.", from: "чекає з {d}",
  unpaid: "Роботу зроблено, оплати в обліку немає", ahead: "Попереду", days: "По днях", today: "сьогодні, ще відкритий", closed: "закрито {t}", open: "не закрито", was: "при закритті було {m}", nomoney: "Грошей не було",
- off: "Показати скасовані записи", offh: "Сховати скасовані записи", bank_ok: "Банк Олега прочитано {t}", bank_bad: "Банк Олега не читається з {t}. Звірка йде лише за записами.", bank_no: "Банк ще не читався.", noprice: "ціни немає", week: "Розрахунок тижня {a}–{b}", keep: "Резерв каси на ліди", wempty: "Розподіляти нічого, все перейшло далі",
+ off: "Показати скасовані записи", offh: "Сховати скасовані записи", bank_ok: "Банк Олега прочитано {t}", bank_bad: "Банк Олега не читається з {t}. Звірка йде лише за записами.", bank_no: "Банк ще не читався.", noprice: "ціни немає", week: "Розрахунок тижня {a}–{b}", keep: "Резерв каси на ліди", coming: "Ще йде зі Stripe", comingn: "у борг не входить, половина Вови {m}", wempty: "Розподіляти нічого, все перейшло далі",
  w: { open: "чекаємо підтвердження", sent: "відправлено, чекаємо отримувача", partial: "отримано частину", disputed: "переказ не дійшов", confirmed: "закрито", short: "закрито, решту перенесено", rolled: "перенесено далі" },
  m: { cash: "готівка", zelle: "Zelle", card: "картка", thumbtack: "Thumbtack", apple_cash: "Apple Cash" } } };
 const $ = (id) => document.getElementById(id);
@@ -95,7 +95,10 @@ function status() {
 function person(p) {
   const x = data.partners[p], b = el("section", "", el("h3", "", t(p)));
   for (const [k, sign] of [["share", 1], ["spent", 1], ["paid_out", 1], ["received", -1], ["paid_in", -1]]) if (Math.abs(x[k]) >= 0.005) b.append(row(t(k), (sign < 0 ? "− " : "+ ") + money(x[k])));
-  b.append(row(t(x.owed < -0.004 ? "owes" : "due"), money(Math.abs(x.owed)), "sum"));
+  // card money that has not landed is not a debt yet: Volodya's half of it is taken off on both sides
+  const half = (data.coming ? data.coming.half : 0) * (p === "vova" ? 1 : -1), owed = x.owed - half;
+  if (half) b.append(row(t("coming"), (half > 0 ? "− " : "+ ") + money(Math.abs(half))));
+  b.append(row(t(owed < -0.004 ? "owes" : "due"), money(Math.abs(owed)), "sum"));
   if (x.draw) b.append(row(t("draw"), money(x.draw), "muted"));
   return b;
 }
@@ -112,10 +115,11 @@ function draw() {
   for (const b of $("lang").children) b.setAttribute("aria-pressed", b.dataset.l === lang);
   status();
   if (!data) return;
-  const page = el("div"), d = data, up = d.partners.vova.owed - (d.kept || 0), first = WHO === "v" ? ["vova", "oleg"] : ["oleg", "vova"];
+  const page = el("div"), d = data, up = d.partners.vova.owed - (d.kept || 0) - (d.coming ? d.coming.half : 0), first = WHO === "v" ? ["vova", "oleg"] : ["oleg", "vova"];
   if (Math.abs(up) < 0.005) page.append(el("p", "big", t("even")));
   else page.append(el("h1", "", T[lang].owe[up > 0 ? "vova" : "oleg"]), el("p", "big", money(Math.abs(up))));
   page.append(row(t("cash"), money(d.cash_total), "sum", first.map((p) => t(p) + " " + money(d.cash[p])).join(", ")));
+  if (d.coming && d.coming.all) page.append(row(t("coming"), money(d.coming.all), "muted", t("comingn", { m: money(d.coming.half) })));
   if (d.week) {
     page.append(el("h2", "", t("week", { a: day(d.week.since), b: day(d.week.end) })));
     if (!d.week.pays.length) page.append(el("p", "", t("wempty")));
