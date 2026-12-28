@@ -551,20 +551,18 @@ def tracking():
         out += f'<meta name="msvalidate.01" content="{SITE["bing_verification"]}">\n'
     tags = [t for t in (SITE["ga4_id"], SITE["gads_id"]) if t]
     if tags:
-        # A device opened once with ?ddc_me=1 is ours (?ddc_me=0 undoes it): GA4 gets traffic_type=internal, which its
-        # "Internal Traffic" filter knows, and track.js tags the Clarity visit. The mark leaves the address at once, so a
+        # A device opened once with ?ddc_me=1 is ours (?ddc_me=0 undoes it): GA4 stays off
+        # there and track.js tags the Clarity visit as own. The mark leaves the address at once, so a
         # copied link cannot mark a client. Ads and Pixel are untouched: their tests run from our own browsers.
         out += ("<script>(function(){try{var u=new URL(location.href),m=u.searchParams.get('ddc_me');if(m!==null){"
                 "if(m==='1')localStorage.setItem('ddc_me','1');else localStorage.removeItem('ddc_me');window.ddcMark=m;"
                 "u.searchParams.delete('ddc_me');history.replaceState(history.state,'',u.pathname+u.search+u.hash)}"
                 "window.ddcMe=localStorage.getItem('ddc_me')==='1'}catch(e){}})();</script>\n")
         cfg = "".join(f"gtag('config','{t}');" for t in tags)
-        # `set` before `config`: as a config field the value never reached the page_view hit (checked live 2026-12-28).
-        # The automatic page_view still goes out without it, so on our own devices the page_view is sent by hand.
-        g = SITE["ga4_id"]
-        if g:
-            cfg = cfg.replace(f"gtag('config','{g}');", f"if(window.ddcMe){{gtag('set',{{traffic_type:'internal'}});gtag('config','{g}',{{send_page_view:false}});"
-                              f"gtag('event','page_view',{{send_to:'{g}',traffic_type:'internal'}})}}else gtag('config','{g}');")
+        # Google's own opt-out: no GA4 hit at all from our devices. traffic_type was tried first, but the page_view the
+        # Google tag sends by itself ignores it, so our visits would still be counted (checked live 2026-12-28).
+        if SITE["ga4_id"]:
+            cfg = f"if(window.ddcMe)window['ga-disable-{SITE['ga4_id']}']=true;" + cfg
         out += (f'<script async src="https://www.googletagmanager.com/gtag/js?id={tags[0]}"></script>\n'
                 f"<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());{cfg}</script>\n")
     if SITE["gads_id"]:
