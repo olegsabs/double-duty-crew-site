@@ -14,3 +14,8 @@ Needs the home film's sources, `DD_SRC` (v2.1 `src/`), and the walnut scans, `DD
 
 Other rooms: `roombase.py` is the shared room (walls, window, sun, dusk, camera, command line), one file per room on top of it
 (`beauty.py`, `nursery.py`, `two.py`, `teen.py`), `python3 check_room.py beauty hit` checks a room.
+
+On the site (December 2026): `living.py`, `beauty.py`, `two.py`, `teen2.py`, `nursery2.py`. The last two are whole rooms put together from
+an empty floor; they build on `teen.py` and `nursery.py`, whose own films are not used (they showed small parts only).
+A part switched on behind the camera blinks its shade on the wall for one frame: let it slide in or rise through the floor (`RISES`),
+or switch it on during a fast camera move. Compare the brightness of neighbouring frames before a final.
