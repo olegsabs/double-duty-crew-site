@@ -314,6 +314,9 @@ input:is([type=checkbox],[type=radio]){accent-color:var(--teal);flex:none;width:
 .v2-tag b{display:block;font-weight:600;color:var(--text-coral);font-variant-numeric:tabular-nums}
 .v2-tag .v2-ic,.v2-chips .v2-ic{stroke-width:2.2}
 :is(.v2-tag:not(:has(:checked)),.v2-chips [aria-pressed=false]) .v2-ic+.v2-ic,:is(.v2-tag:has(:checked),.v2-chips [aria-pressed=true]) .v2-ic:first-child{display:none}
+/* A narrow phone: a smaller plus and tighter words, so two tags share a row in every language. The 44 px target stays. */
+@container(max-width:330px){.v2-tag{gap:6px;padding:5px 9px 5px 5px;font-size:12.5px;letter-spacing:-.03em}.v2-tag i{width:25px;height:25px}}
+@container(max-width:285px){.v2-tag{gap:4px;padding:5px 7px 5px 4px;font-size:12px}.v2-tag i{width:20px;height:20px}}
 .v2-tag:has(:checked){background:var(--ink);color:#fff;box-shadow:0 6px 20px -6px #14201f66,0 0 0 1px #ffffff52}
 .v2-tag:has(:checked) b{color:#fff}
 .v2-tag:has(:checked) i{background:var(--teal)}
@@ -446,7 +449,6 @@ textarea{resize:vertical}
 }
 @media(max-width:359px){
  .v2-tag{gap:6px;padding-right:9px;font-size:12px}
- .v2-tag i{width:28px;height:28px}
  .v2-styles button{padding-inline:6px;font-size:13px}
 }
 @media(min-width:360px){
