@@ -141,6 +141,17 @@ def designer():
 </section>"""
 
 
+def film():
+    """The hanging film: a picture until it is tapped, so nobody downloads it unasked. Phones get the tall cut."""
+    f, p = "/mw/hang-1", W["prices"]
+    return f"""<figure class="mw-film" data-mw-film="{f}">
+  <picture><source media="(min-width:700px)" srcset="{f}-wide.webp" width="1920" height="1080"><img src="{f}-tall.webp" width="864" height="1080" loading="lazy" alt="Ten framed photos hung over a sideboard"></picture>
+  <video muted playsinline controls preload="none" hidden></video>
+  <button type="button" aria-label="Play the film, 28 seconds, no sound"><i></i><span>Watch it go up · 28 s</span></button>
+  <figcaption>A rendered film, not a real home; the photos are stock examples. Filling old holes ({usd(p["holes"])}) and painting the wall ({usd(p["paint"])}) are options, not part of every wall.</figcaption>
+</figure>"""
+
+
 def page(b):
     """b is the build module: its header, form and footer pieces are shared with the other ad pages."""
     t, SITE, icon = b.T["en"], b.SITE, b.icon
@@ -192,6 +203,7 @@ def page(b):
 </div></section>
 {designer().replace("{camera}", icon("camera"))}
 <section class="mw-how"><div class="wrap"><h2>You send photos. We do the rest.</h2><ol>{steps}</ol></div></section>
+{b.sec("How it goes on your wall", film(), cls="mw-films")}
 {b.sec("Real frames, real size", sizes(), cls="mw-szs")}
 {b.sec("All of this is in the price", f'<ul class="ticks mw-inc">{inc}</ul>')}
 {form}

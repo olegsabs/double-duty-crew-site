@@ -174,3 +174,12 @@
 .mw-sz-note{max-width:58ch;margin:18px 0 0;color:var(--muted)}
 @media(min-width:700px){.mw-sz{gap:20px;max-width:620px}.mw-sz figure{width:calc(var(--w)*(100% - 60px))}.mw-sz-l{max-width:620px}}
 .mw-holes span{grid-template-columns:1fr auto;column-gap:10px}.mw-holes small{grid-column:1/-1}.mw-holes em{font-size:16px;white-space:nowrap}.mw-holes input:checked+span b::before{content:'\2713\00a0'}
+.mw-film{position:relative;margin:0;max-width:440px}
+.mw-film picture,.mw-film img,.mw-film video{display:block;width:100%;height:auto;border-radius:18px}
+.mw-film video{aspect-ratio:864/1080;background:#000}
+.mw-film.is-on picture{display:none}
+.mw-film button{position:absolute;left:14px;top:14px;display:inline-flex;align-items:center;gap:10px;padding:10px 16px 10px 12px;border:0;border-radius:999px;background:var(--ink);color:var(--paper);font:600 15px/1 inherit;cursor:pointer}
+.mw-film button i{width:0;height:0;border-left:11px solid currentColor;border-top:7px solid transparent;border-bottom:7px solid transparent}
+.mw-film button:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.mw-film figcaption{margin-top:10px;font-size:13px;color:var(--muted)}
+@media(min-width:700px){.mw-film{max-width:none}.mw-film video{aspect-ratio:16/9}}
