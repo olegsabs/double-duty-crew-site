@@ -83,7 +83,9 @@ let lang = WHO === "v" ? "uk" : "ru", data = null, problem = "", showOff = false
 const opened = new Set();
 try { lang = localStorage.getItem("ddc-money-lang") || lang; } catch (e) {}
 const t = (k, v = {}) => T[lang][k].replace(/\{(\w)\}/g, (s, n) => v[n]);
-const money = (n) => (n < -0.004 ? "−" : "") + "$" + Math.abs(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+// Half a cent always goes up, whatever the binary tail of the number is.
+const cents = (n) => Math.sign(n) * Math.round(Math.abs(n) * 100 + 1e-6) / 100;
+const money = (n) => (cents(n) < 0 ? "−" : "") + "$" + Math.abs(cents(n)).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const day = (s) => s ? s.slice(8, 10) + "." + s.slice(5, 7) : "";
 const time = (s) => new Date(s).toLocaleString(lang, { timeZone: "America/New_York", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
 // every text of the book goes in as text, never as markup
@@ -224,7 +226,7 @@ function draw() {
   if (Math.abs(main) < 0.005) page.append(el("p", "big", t("even")));
   else page.append(el("h1", "", T[lang].owe[main > 0 ? "vova" : "oleg"]), el("p", "big", money(Math.abs(main))));
   if (last) {
-    const cents = (n) => Math.round(n * 100) / 100, moved = cents(up) - cents(main);
+    const moved = cents(up) - cents(main);
     page.append(el("p", "", t("fixed", { d: day(last.day) })));
     page.append(row(t("move"), (moved > 0.004 ? "+" : "") + money(moved)), row(t("now"), Math.abs(up) < 0.005 ? t("even") : debtShort(up), "sum", t("prelim")));
   }
