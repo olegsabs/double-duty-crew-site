@@ -1,0 +1,360 @@
+{
+ "furniture-assembly": {
+  "en": [
+   [
+    "How do I get an exact price?",
+    "Text us a photo of the label on the box. It shows the model, and we reply with one total before we come."
+   ],
+   [
+    "Is it cheaper to build several pieces at once?",
+    "Yes. Three or four pieces in one visit take 5% off the assembly, five or more take 10% off."
+   ],
+   [
+    "Will you anchor the dresser to the wall?",
+    "Yes. Anchoring against tipping is $[S1] a piece, or $[S1x5] for five. With small children at home, start with the tall pieces."
+   ]
+  ],
+  "ru": [
+   [
+    "Как узнать точную цену?",
+    "Пришлите фото этикетки с коробки. По ней видна модель, и мы назовём одну сумму до приезда."
+   ],
+   [
+    "Несколько вещей сразу выйдут дешевле?",
+    "Да. Три или четыре предмета за один приезд: скидка 5% на сборку, пять и больше: 10%."
+   ],
+   [
+    "Закрепите комод к стене?",
+    "Да. Крепление от опрокидывания стоит $[S1] за предмет или $[S1x5] за пять. Если дома маленькие дети, начните с высокой мебели."
+   ]
+  ],
+  "uk": [
+   [
+    "Як дізнатися точну ціну?",
+    "Надішліть фото етикетки з коробки. На ній видно модель, і ми назвемо одну суму до приїзду."
+   ],
+   [
+    "Кілька речей одразу вийде дешевше?",
+    "Так. Три або чотири предмети за один приїзд: знижка 5% на збирання, п'ять і більше: 10%."
+   ],
+   [
+    "Закріпите комод до стіни?",
+    "Так. Кріплення від перекидання коштує $[S1] за предмет або $[S1x5] за п'ять. Якщо вдома малі діти, почніть із високих меблів."
+   ]
+  ],
+  "es": [
+   [
+    "¿Cómo sé el precio exacto?",
+    "Envíenos una foto de la etiqueta de la caja. Ahí se ve el modelo, y le damos un solo total antes de ir."
+   ],
+   [
+    "¿Sale más barato armar varios muebles a la vez?",
+    "Sí. Tres o cuatro muebles en una visita tienen 5% de descuento en el armado; cinco o más, 10%."
+   ],
+   [
+    "¿Fijan la cómoda a la pared?",
+    "Sí. La fijación contra vuelcos cuesta $[S1] por mueble, o $[S1x5] por cinco. Si hay niños pequeños en casa, empiece por los muebles altos."
+   ]
+  ]
+ },
+ "tv-mounting": {
+  "en": [
+   [
+    "My wall is concrete. Can you still do it?",
+    "Yes. Most condo towers here have concrete, block or metal-stud walls. It adds $[W1a] per TV. Not sure what yours is? Send a photo of the wall."
+   ],
+   [
+    "Can it go over a fireplace or on tile?",
+    "Often, yes. Tile, stone, brick or a fireplace starts at $[W2X], and so does a TV over 85 inches. We name the price from a photo."
+   ],
+   [
+    "Do evenings or Sundays cost more?",
+    "After 6 PM or on Sunday it is $[EVENING] more. Once per visit, not per TV."
+   ]
+  ],
+  "ru": [
+   [
+    "Стена бетонная. Повесите?",
+    "Да. В большинстве здешних башен стены из бетона, блока или на металлических стойках. Это +$[W1a] за телевизор. Не знаете, какая у вас? Пришлите фото стены."
+   ],
+   [
+    "Можно над камином или на плитку?",
+    "Часто да. Плитка, камень, кирпич или камин: от $[W2X], телевизор больше 85 дюймов тоже. Точную цену назовём по фото."
+   ],
+   [
+    "Вечером и в воскресенье дороже?",
+    "После 18:00 или в воскресенье +$[EVENING]. Один раз за приезд, а не за каждый телевизор."
+   ]
+  ],
+  "uk": [
+   [
+    "Стіна бетонна. Повісите?",
+    "Так. У більшості тутешніх веж стіни з бетону, блоку або на металевих стійках. Це +$[W1a] за телевізор. Не знаєте, яка у вас? Надішліть фото стіни."
+   ],
+   [
+    "Можна над каміном або на плитку?",
+    "Часто так. Плитка, камінь, цегла або камін: від $[W2X], телевізор понад 85 дюймів теж. Точну ціну назвемо за фото."
+   ],
+   [
+    "Увечері та в неділю дорожче?",
+    "Після 18:00 або в неділю +$[EVENING]. Один раз за приїзд, а не за кожен телевізор."
+   ]
+  ],
+  "es": [
+   [
+    "Mi pared es de concreto. ¿Se puede?",
+    "Sí. La mayoría de las torres de aquí tienen paredes de concreto, bloque o perfiles metálicos. Suma $[W1a] por TV. ¿No sabe cuál es la suya? Envíe una foto de la pared."
+   ],
+   [
+    "¿Puede ir sobre una chimenea o en azulejo?",
+    "Muchas veces, sí. Azulejo, piedra, ladrillo o chimenea: desde $[W2X], igual que un TV de más de 85 pulgadas. Damos el precio con una foto."
+   ],
+   [
+    "¿Cuesta más de noche o en domingo?",
+    "Después de las 6 PM o en domingo son $[EVENING] más. Una vez por visita, no por cada TV."
+   ]
+  ]
+ },
+ "heavy-lifting": {
+  "en": [
+   [
+    "What if two hours is not enough?",
+    "Up to three hours is $[L1h3], up to four is $[L1h4]. Send photos of the pieces and we'll say which one you need."
+   ],
+   [
+    "Will you take my old sofa away?",
+    "We carry it down to the curb or to your building's trash room. Ask the building where large items go. We don't haul it off the property."
+   ],
+   [
+    "Do I need to unhook the washer or the fridge?",
+    "Yes, before we come. We carry appliances, but we don't disconnect gas, water or electricity."
+   ]
+  ],
+  "ru": [
+   [
+    "А если двух часов не хватит?",
+    "До трёх часов $[L1h3], до четырёх $[L1h4]. Пришлите фото вещей, подскажем, сколько брать."
+   ],
+   [
+    "Старый диван заберёте?",
+    "Вынесем к обочине или в мусорную комнату здания. Спросите у здания, куда ставить крупные вещи. С территории не вывозим."
+   ],
+   [
+    "Стиральную машину и холодильник отключить самим?",
+    "Да, до нашего приезда. Технику носим, но газ, воду и электричество не отключаем."
+   ]
+  ],
+  "uk": [
+   [
+    "А якщо двох годин не вистачить?",
+    "До трьох годин $[L1h3], до чотирьох $[L1h4]. Надішліть фото речей, підкажемо, скільки брати."
+   ],
+   [
+    "Старий диван заберете?",
+    "Винесемо до узбіччя або в сміттєву кімнату будівлі. Запитайте в будівлі, куди ставити великі речі. З території не вивозимо."
+   ],
+   [
+    "Пральну машину й холодильник відключити самим?",
+    "Так, до нашого приїзду. Техніку носимо, але газ, воду й електрику не відключаємо."
+   ]
+  ],
+  "es": [
+   [
+    "¿Y si dos horas no alcanzan?",
+    "Hasta tres horas son $[L1h3]; hasta cuatro, $[L1h4]. Envíe fotos de las cosas y le decimos cuánto necesita."
+   ],
+   [
+    "¿Se llevan mi sofá viejo?",
+    "Lo bajamos a la acera o al cuarto de basura del edificio. Pregunte al edificio dónde van las cosas grandes. No lo sacamos de la propiedad."
+   ],
+   [
+    "¿Tengo que desconectar la lavadora o el refrigerador?",
+    "Sí, antes de que lleguemos. Cargamos electrodomésticos, pero no desconectamos gas, agua ni electricidad."
+   ]
+  ]
+ },
+ "small-repairs": {
+  "en": [
+   [
+    "I only have one small thing. What will it cost?",
+    "$[MIN], the visit minimum. The first small fix is $[R1] and each extra one is $[R1x], so a second one fits into the same $[MIN]."
+   ],
+   [
+    "My sliding balcony door is hard to open. Can you help?",
+    "Yes. We clean the track and adjust the rollers for $[R6]. If the rollers are worn out, replacing them starts at $[R6rollers], priced from a photo."
+   ],
+   [
+    "Can you fix a leak or an outlet?",
+    "No. That is work for a licensed plumber or electrician. We take the rest of the list."
+   ]
+  ],
+  "ru": [
+   [
+    "У меня одна мелочь. Сколько выйдет?",
+    "$[MIN], это минимум за выезд. Первая мелочь стоит $[R1], каждая следующая $[R1x], поэтому вторая помещается в те же $[MIN]."
+   ],
+   [
+    "Балконная дверь еле ездит. Поможете?",
+    "Да. Чистим рельс и регулируем ролики за $[R6]. Если ролики стёрлись, замена от $[R6rollers], цену назовём по фото."
+   ],
+   [
+    "Течь или розетку почините?",
+    "Нет. Это работа лицензированного сантехника или электрика. Остальное из списка возьмём мы."
+   ]
+  ],
+  "uk": [
+   [
+    "У мене одна дрібниця. Скільки вийде?",
+    "$[MIN], це мінімум за виїзд. Перша дрібниця коштує $[R1], кожна наступна $[R1x], тож друга вміщується в ті самі $[MIN]."
+   ],
+   [
+    "Балконні двері ледве їздять. Допоможете?",
+    "Так. Чистимо рейку й регулюємо ролики за $[R6]. Якщо ролики стерлися, заміна від $[R6rollers], ціну назвемо за фото."
+   ],
+   [
+    "Протікання або розетку полагодите?",
+    "Ні. Це робота ліцензованого сантехніка або електрика. Решту списку візьмемо ми."
+   ]
+  ],
+  "es": [
+   [
+    "Solo tengo un arreglo pequeño. ¿Cuánto sale?",
+    "$[MIN], la visita mínima. El primer arreglo pequeño cuesta $[R1] y cada uno más $[R1x], así que un segundo cabe en los mismos $[MIN]."
+   ],
+   [
+    "La puerta corrediza del balcón cuesta abrirla. ¿Ayudan?",
+    "Sí. Limpiamos el riel y ajustamos las ruedas por $[R6]. Si están gastadas, cambiarlas cuesta desde $[R6rollers], con precio por foto."
+   ],
+   [
+    "¿Arreglan una fuga o un tomacorriente?",
+    "No. Eso es trabajo de un plomero o electricista con licencia. El resto de la lista lo hacemos nosotros."
+   ]
+  ]
+ },
+ "home-setup": {
+  "en": [
+   [
+    "Who lets you in while I'm away?",
+    "Your building. Leave our names at the front desk or with your manager before the visit."
+   ],
+   [
+    "What if you find something broken?",
+    "You see it in the photo report. If it needs a plumber, an electrician or an AC company, we say so, and you call them."
+   ],
+   [
+    "A storm is coming. Can you put up my panels?",
+    "Yes, if they are your own panels and the tracks are already there. From $[H2], priced from a photo. Write early: before a storm everyone does."
+   ]
+  ],
+  "ru": [
+   [
+    "Кто вас впустит, если меня нет?",
+    "Здание. Оставьте наши имена на ресепшене или у управляющего до визита."
+   ],
+   [
+    "А если найдёте поломку?",
+    "Увидите её в фотоотчёте. Если нужен сантехник, электрик или мастер по кондиционерам, так и скажем, а вызовете его вы."
+   ],
+   [
+    "Идёт шторм. Поставите мои щиты?",
+    "Да, если щиты ваши и направляющие уже стоят. От $[H2], цену назовём по фото. Пишите заранее: перед штормом пишут все."
+   ]
+  ],
+  "uk": [
+   [
+    "Хто вас впустить, якщо мене немає?",
+    "Будівля. Залиште наші імена на ресепшені або в керуючого до візиту."
+   ],
+   [
+    "А якщо знайдете поломку?",
+    "Побачите її у фотозвіті. Якщо потрібен сантехнік, електрик або майстер із кондиціонерів, так і скажемо, а викличете його ви."
+   ],
+   [
+    "Іде шторм. Поставите мої щити?",
+    "Так, якщо щити ваші й напрямні вже стоять. Від $[H2], ціну назвемо за фото. Пишіть заздалегідь: перед штормом пишуть усі."
+   ]
+  ],
+  "es": [
+   [
+    "¿Quién les abre si no estoy?",
+    "Su edificio. Deje nuestros nombres en recepción o con su administrador antes de la visita."
+   ],
+   [
+    "¿Y si encuentran algo roto?",
+    "Lo ve en el reporte con fotos. Si hace falta un plomero, un electricista o un técnico de aire, se lo decimos y usted lo llama."
+   ],
+   [
+    "Viene una tormenta. ¿Pueden poner mis paneles?",
+    "Sí, si los paneles son suyos y los rieles ya están. Desde $[H2], con precio por foto. Escriba con tiempo: antes de una tormenta escriben todos."
+   ]
+  ]
+ },
+ "setup-day": {
+  "en": [
+   [
+    "Are mounts and anchors included?",
+    "Our work is. Mounts, special anchors and other materials are yours, or we buy them at store cost."
+   ],
+   [
+    "What should be ready before you come?",
+    "The boxes inside your home and, if your building asks for it, the service elevator booked. We'll tell you for how long."
+   ]
+  ],
+  "ru": [
+   [
+    "Кронштейны и крепёж входят?",
+    "Входит работа. Кронштейны, особый крепёж и другие материалы ваши, или купим по цене магазина."
+   ],
+   [
+    "Что подготовить к вашему приезду?",
+    "Коробки должны быть уже в квартире. Если здание требует, забронируйте грузовой лифт, скажем, на сколько."
+   ]
+  ],
+  "uk": [
+   [
+    "Кронштейни та кріплення входять?",
+    "Входить робота. Кронштейни, особливе кріплення та інші матеріали ваші, або купимо за ціною магазину."
+   ],
+   [
+    "Що підготувати до вашого приїзду?",
+    "Коробки мають бути вже у квартирі. Якщо будівля вимагає, забронюйте вантажний ліфт, скажемо, на скільки."
+   ]
+  ],
+  "es": [
+   [
+    "¿Incluye soportes y anclajes?",
+    "Incluye el trabajo. Los soportes, anclajes especiales y otros materiales son suyos, o los compramos a precio de tienda."
+   ],
+   [
+    "¿Qué debe estar listo antes de que lleguen?",
+    "Las cajas dentro de su casa y, si el edificio lo pide, el ascensor de servicio reservado. Le decimos por cuánto tiempo."
+   ]
+  ]
+ },
+ "closets": {
+  "en": [
+   [
+    "Can you put lights in the closet?",
+    "Not wired ones: that is an electrician's job. Everything else on your plan we install."
+   ]
+  ],
+  "ru": [
+   [
+    "Подсветку в шкаф поставите?",
+    "Проводную нет: это работа электрика. Всё остальное по вашему плану поставим."
+   ]
+  ],
+  "uk": [
+   [
+    "Підсвітку в шафу поставите?",
+    "Дротову ні: це робота електрика. Усе інше за вашим планом поставимо."
+   ]
+  ],
+  "es": [
+   [
+    "¿Ponen luces en el clóset?",
+    "Con cables, no: eso es trabajo de un electricista. Todo lo demás de su plan lo instalamos."
+   ]
+  ]
+ }
+}

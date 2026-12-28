@@ -2233,9 +2233,13 @@ def service_cities(lang, s, c):
     return sec(escape(SERVICE_CITIES_H[lang].format(name=c["name"])), links, sid="cities")
 
 
+# Questions only the service page answers; the ad pages keep the first two from SERVICES.
+SERVICE_FAQ = _fmt(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "service_faq.json"), encoding="utf-8")))
+
+
 def service_page(lang, s):
     t = T[lang]
-    c = s[lang]
+    c = {**s[lang], "faq": s[lang]["faq"] + SERVICE_FAQ[s["slug"]][lang]}
     path, alt = svc_url(lang, s["slug"]), {l: svc_url(l, s["slug"]) for l in LANGS}
     city = SITE["base_city"]
     # The title names the cities people search a service in. The base town stays in the heading and the texts.
