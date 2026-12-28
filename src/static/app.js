@@ -307,7 +307,8 @@
           body: JSON.stringify({
             token: token, phone: phone, name: name, service: d.get('service') || '', city: d.get('city') || '', building: b,
             when: d.get('when') || '', details: det, optin: !!d.get('optin'), website: d.get('website') || '',
-            lang: q.dataset.lang, page: location.pathname, attr: attr, photos: pics ? pics.ref() : undefined
+            lang: q.dataset.lang, page: location.pathname, attr: attr,
+            path: window.ddcPath ? ddcPath() : undefined, photos: pics ? pics.ref() : undefined
           })
         }).then(function (r) { return r.ok ? r.json() : { ok: false }; }).then(function (out) {
           clearTimeout(timer);

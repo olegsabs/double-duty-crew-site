@@ -1965,7 +1965,7 @@ function saveDraft() {
       phone: value('phone'), name: value('name'), service: value('service'),
       city: value('city'), building: value('building'), when: value('when'),
       details: planDetails().trim(), optin: !!data.get('optin'), website: value('website'),
-      lang: d.lang, page: location.pathname, attr
+      lang: d.lang, page: location.pathname, attr, path: window.ddcPath?.()
     };
   }
   function setBusy(active) {

@@ -2,6 +2,67 @@
 // Every event goes to whichever tools are on the page: GA4 (gtag), Microsoft Clarity, and for a
 // few strong signals the Meta Pixel. Nothing typed into the form is ever sent, only which step
 // the visitor reached.
+
+// The way to the request: where the visitor first came from, the last source that brought them, how many
+// visits and which of our pages. It stays in this browser and leaves it only with a sent request
+// (app.js and v2.js call ddcPath()), to our own server. Forgotten 90 days after the last visit.
+(function () {
+  var KEY = 'ddc_path', now = Date.now(), p = null;
+  try { p = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+  if (!p || typeof p !== 'object' || !p.first || !Array.isArray(p.pages) || !(now - p.at < 90 * 864e5)) p = null;
+
+  function source() {
+    var qs = new URLSearchParams(location.search), get = function (k) { return (qs.get(k) || '').toLowerCase().slice(0, 40); };
+    var tag = get('utm_source'), medium = get('utm_medium'), host = '';
+    try { if (document.referrer) host = new URL(document.referrer).hostname.replace(/^(www|m|l|lm)\./, ''); } catch (e) {}
+    if (host === location.hostname.replace(/^www\./, '')) host = '';
+    if (/(^|\.)(chatgpt|openai|perplexity|claude|copilot|gemini)\./.test('.' + (tag || host) + '.') || /^copilot\.|^gemini\./.test(host)) return { kind: 'ai', name: tag || host };
+    if (qs.get('gclid') || qs.get('gbraid') || qs.get('wbraid')) return { kind: 'ads', name: 'google' };
+    if (/^(cpc|ppc|paid.*)$/.test(medium)) return { kind: 'ads', name: tag || host };
+    if (tag) return { kind: 'tag', name: tag };
+    if (/(^|\.)(google|bing|duckduckgo|yahoo|ecosia|yandex|baidu)\.[a-z.]+$|^search\.brave\.com$/.test(host)
+      && !/^(mail|docs|accounts|drive)\./.test(host)) return { kind: 'search', name: host };
+    if (/(^|\.)(facebook|instagram|threads|tiktok|youtube|nextdoor|reddit|pinterest|linkedin|x)\.(com|net)$|^t\.(co|me)$/.test(host)) return { kind: 'social', name: host };
+    if (qs.get('fbclid')) return { kind: 'social', name: 'facebook' };
+    return host ? { kind: 'link', name: host.slice(0, 60) } : { kind: 'direct', name: '' };
+  }
+
+  var s = source(), page = location.pathname.slice(0, 60), day = new Date(now).toISOString().slice(0, 10);
+  var here = { kind: s.kind, name: s.name, page: page, day: day };
+  if (!p) p = { first: here, last: here, visits: 1, pages: [], now: s.kind };
+  else {
+    var other = s.kind !== 'direct' && (!p.last || p.last.kind !== s.kind || p.last.name !== s.name);
+    if (now - p.at > 30 * 6e4 || other) { p.visits = (Number(p.visits) || 0) + 1; p.now = s.kind; p.said = []; p.act = 0; }
+    // A direct return does not erase the source that brought the visitor, as in Google Analytics.
+    if (s.kind !== 'direct' && (other || now - p.at > 30 * 6e4)) p.last = here;
+  }
+  p.at = now;
+  if (p.pages.indexOf(page) < 0) p.pages = p.pages.concat(page).slice(-12);
+  if (!Array.isArray(p.read)) p.read = [];
+  if (!Array.isArray(p.said)) p.said = [];
+  function keep() { p.at = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(p)); } catch (e) {} }
+  keep();
+  window.ddcPath = function () {
+    if (window.ddcReadNow) ddcReadNow();
+    return { first: p.first, last: p.last, visits: p.visits, pages: p.pages, read: p.read, own: window.ddcMe ? true : undefined };
+  };
+  window.ddcVisit = {
+    kind: p.now || 'direct', visits: p.visits, pages: p.pages, before: Number(p.act) || 0,
+    spent: function (sec) { p.act = this.before + sec; keep(); },
+    // True once per visit for each name, on whichever page it happens.
+    once: function (name) { if (p.said.indexOf(name) >= 0) return false; p.said.push(name); keep(); return true; },
+    // The five pieces of text that held this visitor longest, over all pages.
+    read: function (list) {
+      list.forEach(function (r) {
+        var old = p.read.filter(function (x) { return x.t === r.t && x.p === r.p; })[0];
+        if (old) { old.s += r.s; old.n += r.n; } else p.read.push(r);
+      });
+      p.read = p.read.sort(function (a, b) { return b.s + 5 * b.n - a.s - 5 * a.n; }).slice(0, 5);
+      keep();
+    }
+  };
+})();
+
 (function () {
   function send(name, p, meta) {
     p = p || {};
@@ -131,4 +192,93 @@
     }, { threshold: 0.5 });
     secs.forEach(function (s) { io.observe(s); });
   }
+
+  // A living person: a real touch, mouse, wheel or key and five seconds with the page in front. Robots
+  // load the page and leave. The source is in the event's name, so plain GA4 reports can count it.
+  var visit = window.ddcVisit, input = 0, active = 0;
+  ['pointerdown', 'pointermove', 'touchstart', 'wheel', 'keydown'].forEach(function (n) {
+    addEventListener(n, function (e) { if (e.isTrusted) input = Date.now(); }, { passive: true, capture: true });
+  });
+  addEventListener('scroll', function () { if (input) input = Date.now(); }, { passive: true });
+
+  // How close the visitor is to ordering, by what they did and never by who they are:
+  // reader (reads for half a minute), warm (touched a price, compares pages or came back), hot (request or contact).
+  function segment(name) {
+    if (!human() || !visit.once('seg_' + name)) return;
+    send('seg_' + name, { page_type: kind });
+    tag('segment', name);
+  }
+  function human() { return !!(input && active + (visit ? visit.before : 0) >= 5 && !navigator.webdriver); }
+  var hot = false, warm = false;
+  document.addEventListener('ddc:track', function (e) { if (/^(lead|call|sms|email)$/.test((e.detail || {}).name)) hot = true; });
+  document.addEventListener('focusin', function (e) { if (e.target.closest && e.target.closest('#qform') && /^(phone|name|city|building)$/.test(e.target.name)) hot = true; });
+  document.addEventListener('change', function (e) { if (e.target.closest && e.target.closest('[data-calc]')) warm = true; });
+  if (visit && (visit.visits > 1 || visit.pages.filter(function (x) { return /\/(services|areas|lp)\//.test(x); }).length > 1)) warm = true;
+
+  // What held the eye: the text in the reading part of the screen, or under the mouse. It is the place on the
+  // screen, not the pupils, so the time is an estimate; it is split between the pieces in view by their length.
+  var texts = [].slice.call(document.querySelectorAll('main h1,main h2,main h3,main p,main li,main summary')).filter(function (el) {
+    return !el.closest('#qform,[data-clarity-mask]') && !el.querySelector('p,li,h2,h3') && el.textContent.trim().length > 19;
+  });
+  var stat = new Map(), near = new Set(), under = null, moved = 0, paged = false;
+  if ('IntersectionObserver' in window) {
+    var eye = new IntersectionObserver(function (es) {
+      es.forEach(function (en) { if (en.isIntersecting) near.add(en.target); else near.delete(en.target); });
+    }, { rootMargin: '-15% 0px -25% 0px' });
+    texts.forEach(function (el) { eye.observe(el); });
+  }
+  addEventListener('pointermove', function (e) {
+    under = e.pointerType === 'mouse' && e.target.closest ? e.target.closest('h1,h2,h3,p,li,summary') : null;
+    moved = Date.now();
+  }, { passive: true });
+  // The scroll scenes keep all their captions in one place and fade them in turn: only the lit one counts.
+  function shown(el) {
+    for (var o = 1, n = el; n && n !== document.body; n = n.parentElement) {
+      var c = getComputedStyle(n);
+      if (c.visibility === 'hidden' || (o *= +c.opacity) < 0.5) return false;
+    }
+    return true;
+  }
+  function name(el) { return (el.innerText || el.textContent).trim().replace(/\s+/g, ' ').slice(0, 60); }
+  setInterval(function () {
+    if (document.hidden || !input || Date.now() - input > 30000) return;
+    active += 1;
+    if (!visit) return;
+    if (human() && visit.once('human')) { send('human', { page_type: kind }); send('human_' + visit.kind, { page_type: kind }); tag('human', 'yes'); }
+    // The same people page by page: `human` is one per visit, `human_page` one per page they stayed on.
+    if (!paged && human() && active >= 2) { paged = true; send('human_page', { page_type: kind }); }
+    if (hot) segment('hot'); else if (warm) segment('warm'); else if (active >= 30) segment('reader');
+    // A mouse left lying on a line says nothing, only one that has just moved.
+    var now = (Date.now() - moved < 3000 && near.has(under) ? [under] : Array.from(near)).filter(shown), all = 0;
+    now.forEach(function (el) { all += el.textContent.length; });
+    now.forEach(function (el) {
+      var r = stat.get(el);
+      if (!r) stat.set(el, r = { s: 0, seen: 0, stay: 0, back: 0, last: active });
+      // Read again: it was in view for three seconds, then not for eight, and now for two more.
+      if (active - r.last > 8 && r.seen >= 3) r.stay = 1;
+      else if (r.stay && ++r.stay > 2) { r.back += 1; r.stay = 0; }
+      r.seen += 1;
+      r.last = active;
+      r.s += el.textContent.length / all;
+    });
+  }, 1000);
+  window.ddcReadNow = function () {
+    if (visit) visit.spent(active);
+    if (!visit || !human()) return;
+    var top = [];
+    stat.forEach(function (r, el) { if (r.s >= 3 || r.back) top.push({ t: name(el), p: path.slice(0, 60), s: Math.round(r.s), n: r.back, el: el }); });
+    // A second look counts as five seconds more, or a short line people came back to would never show.
+    top.sort(function (a, b) { return b.s + 5 * b.n - a.s - 5 * a.n; });
+    top = top.slice(0, 5);
+    if (!top.length) return;
+    top.forEach(function (r) {
+      // content_id and value are Google's own fields, so its reports show the text and add up the seconds.
+      if (r.s >= 3) send('read_long', { content_type: 'text', content_id: r.t, value: r.s, page_type: kind });
+      if (r.n) send('read_again', { content_type: 'text', content_id: r.t, value: r.n, page_type: kind });
+      var st = stat.get(r.el); st.s = 0; st.back = 0; delete r.el;
+    });
+    visit.read(top);
+  };
+  addEventListener('pagehide', ddcReadNow);
+  document.addEventListener('visibilitychange', function () { if (document.hidden) ddcReadNow(); });
 })();
