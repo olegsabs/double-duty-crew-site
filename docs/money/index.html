@@ -32,7 +32,7 @@ h2{font-size:20px;margin:36px 0 10px;letter-spacing:-.015em}
 .row small{display:block;color:var(--muted);font-size:14px;overflow-wrap:anywhere}
 .row>:first-child{min-width:0}
 .off{color:var(--muted)}.off>*{text-decoration:line-through}
-.plus{color:var(--teal);font-weight:600}
+.plus>:last-child{color:var(--teal);font-weight:600}
 .ask{border-top:1px solid var(--line);padding:10px 0;white-space:pre-line;overflow-wrap:anywhere}
 details{border-top:1px solid var(--line)}summary{cursor:pointer;display:flex;justify-content:space-between;gap:16px;padding:12px 0;list-style:none}
 summary::-webkit-details-marker{display:none}
@@ -41,8 +41,8 @@ summary>:first-child::before{content:"+";display:inline-block;width:20px;color:v
 details[open]>summary>:first-child::before{content:"−"}
 summary small{font-weight:400;color:var(--muted);display:block}
 details .row{margin-left:20px}
-.two{display:grid;gap:0 32px}@media(min-width:620px){.two{grid-template-columns:1fr 1fr}}
-.two h3{font-size:16px;margin:12px 0 6px}
+.bal{margin-left:20px;padding:10px 0;border-top:1px solid var(--line)}.bal small{display:block;color:var(--muted);font-size:14px}
+.bal:last-of-type{border-top-color:var(--ink)}.in{margin-left:20px}
 </style>
 </head>
 <body>
@@ -56,22 +56,26 @@ const T = {
 ru: { title: "Учёт бригады", load: "Открываю учёт…", nokey: "Ссылка неполная. Открой её кнопкой из темы «💰 Финансы».", none: "Не открылось. Возьми свежую ссылку в теме «💰 Финансы».", net: "Нет связи. Показываю последнее, что загрузилось.",
  upd: "Обновлено", stale: "HQ молчит с {t}. Цифры могли устареть.", oleg: "Олег", vova: "Вова", even: "Вы в расчёте",
  owe: { oleg: "Вова должен Олегу", vova: "Олег должен Вове" }, cash: "Касса бригады", at: "У кого",
- how: "Откуда эта сумма", share: "Доля прибыли", spent: "Потратил на бригаду", paid_out: "Отдал партнёру", received: "Получил от клиентов", paid_in: "Получил от партнёра", due: "Ему причитается", owes: "Он должен отдать", draw: "Взял на личное, уже внутри расчёта",
- since: "С {d}: вся работа бригады", income: "От клиентов", tip: "Чаевые", fee: "Лиды", expense: "Расходы", draw1: "На личное", payout: "Расчёт партнёров", profit: "Прибыль",
+ income: "От клиентов", tip: "Чаевые", fee: "Лиды", expense: "Расходы", payout: "Расчёт партнёров", profit: "Прибыль",
  asks: "Без ответа", asksn: "Ответить можно кнопкой в теме «💰 Финансы».", bankq: "Ещё вопросов Олегу по банку: {n}", clear: "Открытых вопросов нет. Каждый доллар объяснён.", from: "ждёт с {d}",
- unpaid: "Работа сделана, оплаты в учёте нет", ahead: "Впереди", days: "По дням", today: "сегодня, ещё открыт", closed: "закрыт {t}", open: "не закрыт", was: "при закрытии было {m}", nomoney: "Денег не было",
- off: "Показать отменённые записи", offh: "Скрыть отменённые записи", bank_ok: "Банк Олега прочитан {t}", bank_bad: "Банк Олега не читается с {t}. Сверка идёт только по записям.", bank_no: "Банк ещё не читался.", noprice: "цены нет", week: "Расчёт недели {a}–{b}", keep: "Резерв кассы на лиды", coming: "Ещё едет из Stripe", comingn: "в долг не входит, половина Вовы {m}", wempty: "Распределять нечего, всё перешло дальше",
+ unpaid: "Работа сделана, оплаты в учёте нет", ahead: "Впереди", days: "По дням", today: "сегодня, ещё открыт", closed: "закрыт {t}", was: "при закрытии было {m}", nomoney: "Денег не было",
+ off: "Показать отменённые записи", offh: "Скрыть отменённые записи", bank_ok: "Банк Олега прочитан {t}", bank_bad: "Банк Олега не читается с {t}. Сверка идёт только по записям.", bank_no: "Банк ещё не читался.", noprice: "цены нет", week: "Расчёт недели {a}–{b}", keep: "Резерв кассы на лиды", coming: "Ещё едет из Stripe", comingn: "в долг не входит, доля Вовы {m}", wempty: "Распределять нечего, всё перешло дальше",
  w: { open: "ждём подтверждения", sent: "отправлено, ждём получателя", partial: "получена часть", disputed: "перевод не дошёл", confirmed: "закрыто", short: "закрыто, остаток перенесён", rolled: "перенесено дальше" },
+ chain: "Как получился долг", landed: "Пришло от клиентов", gone: "Потрачено на работу", half: "Половина Вовы", vspent: "Вова потратил на бригаду", vgot: "Вова сам получил от клиентов", given: "Олег уже отдал", back: "Вова вернул Олегу", keptv: "Половина Вовы в резерве на лиды", diff: "Поправка по книге", nochain: "Все оплаты клиентов приходят Олегу. Поэтому его долг: половина прибыли Вовы плюс то, что Вова потратил сам, минус то, что Олег уже отдал.",
+ dayn: "Нажми на день. Утро каждого дня равно вечеру прошлого. Справа долг к вечеру.", dayk: "Долг по дням считается вместе с половиной Вовы в резерве, {m}.", morning: "Утро", evening: "Вечер", hand: "на руках {m}", own: "вложил своих {m}", nodebt: "никто никому не должен", waits: "ещё едет из Stripe, не считаем", in1: "пришло {m}", out1: "потрачено {m}", back1: "вернули {m}", pay1: "отдано {m}", self: "Взял себе из своей доли",
+ moves: "Что отдали друг другу", total: "Всего", clients: "Кто заплатил", went: "На что ушло", wentn: "Каждая трата делится пополам, кто бы ни платил.", lead: "Лиды", car: "Машина Вовы", buy: "Покупки, еда, парковка, подписки", stripe: "Комиссия Stripe",
  m: { cash: "кэш", zelle: "Zelle", card: "карта", thumbtack: "Thumbtack", apple_cash: "Apple Cash" } },
 uk: { title: "Облік бригади", load: "Відкриваю облік…", nokey: "Посилання неповне. Відкрий його кнопкою з теми «💰 Финансы».", none: "Не відкрилося. Візьми свіже посилання в темі «💰 Финансы».", net: "Немає зв'язку. Показую останнє, що завантажилося.",
  upd: "Оновлено", stale: "HQ мовчить з {t}. Цифри могли застаріти.", oleg: "Олег", vova: "Вова", even: "Ви в розрахунку",
  owe: { oleg: "Вова винен Олегу", vova: "Олег винен Вові" }, cash: "Каса бригади", at: "У кого",
- how: "Звідки ця сума", share: "Частка прибутку", spent: "Витратив на бригаду", paid_out: "Віддав партнеру", received: "Отримав від клієнтів", paid_in: "Отримав від партнера", due: "Йому належить", owes: "Він має віддати", draw: "Взяв на особисте, вже всередині розрахунку",
- since: "З {d}: уся робота бригади", income: "Від клієнтів", tip: "Чайові", fee: "Ліди", expense: "Витрати", draw1: "На особисте", payout: "Розрахунок партнерів", profit: "Прибуток",
+ income: "Від клієнтів", tip: "Чайові", fee: "Ліди", expense: "Витрати", payout: "Розрахунок партнерів", profit: "Прибуток",
  asks: "Без відповіді", asksn: "Відповісти можна кнопкою в темі «💰 Финансы».", bankq: "Ще питань Олегу щодо банку: {n}", clear: "Відкритих питань немає. Кожен долар пояснено.", from: "чекає з {d}",
- unpaid: "Роботу зроблено, оплати в обліку немає", ahead: "Попереду", days: "По днях", today: "сьогодні, ще відкритий", closed: "закрито {t}", open: "не закрито", was: "при закритті було {m}", nomoney: "Грошей не було",
- off: "Показати скасовані записи", offh: "Сховати скасовані записи", bank_ok: "Банк Олега прочитано {t}", bank_bad: "Банк Олега не читається з {t}. Звірка йде лише за записами.", bank_no: "Банк ще не читався.", noprice: "ціни немає", week: "Розрахунок тижня {a}–{b}", keep: "Резерв каси на ліди", coming: "Ще йде зі Stripe", comingn: "у борг не входить, половина Вови {m}", wempty: "Розподіляти нічого, все перейшло далі",
+ unpaid: "Роботу зроблено, оплати в обліку немає", ahead: "Попереду", days: "По днях", today: "сьогодні, ще відкритий", closed: "закрито {t}", was: "при закритті було {m}", nomoney: "Грошей не було",
+ off: "Показати скасовані записи", offh: "Сховати скасовані записи", bank_ok: "Банк Олега прочитано {t}", bank_bad: "Банк Олега не читається з {t}. Звірка йде лише за записами.", bank_no: "Банк ще не читався.", noprice: "ціни немає", week: "Розрахунок тижня {a}–{b}", keep: "Резерв каси на ліди", coming: "Ще йде зі Stripe", comingn: "у борг не входить, частка Вови {m}", wempty: "Розподіляти нічого, все перейшло далі",
  w: { open: "чекаємо підтвердження", sent: "відправлено, чекаємо отримувача", partial: "отримано частину", disputed: "переказ не дійшов", confirmed: "закрито", short: "закрито, решту перенесено", rolled: "перенесено далі" },
+ chain: "Звідки взявся борг", landed: "Надійшло від клієнтів", gone: "Витрачено на роботу", half: "Половина Вови", vspent: "Вова витратив на бригаду", vgot: "Вова сам отримав від клієнтів", given: "Олег уже віддав", back: "Вова повернув Олегу", keptv: "Половина Вови в резерві на ліди", diff: "Поправка за книгою", nochain: "Усі оплати клієнтів приходять Олегу. Тому його борг: половина прибутку Вови плюс те, що Вова витратив сам, мінус те, що Олег уже віддав.",
+ dayn: "Натисни на день. Ранок кожного дня дорівнює вечору попереднього. Праворуч борг на вечір.", dayk: "Борг по днях рахується разом з половиною Вови в резерві, {m}.", morning: "Ранок", evening: "Вечір", hand: "на руках {m}", own: "вклав своїх {m}", nodebt: "ніхто нікому не винен", waits: "ще йде зі Stripe, не рахуємо", in1: "надійшло {m}", out1: "витрачено {m}", back1: "повернули {m}", pay1: "віддано {m}", self: "Взяв собі зі своєї частки",
+ moves: "Що віддали одне одному", total: "Усього", clients: "Хто заплатив", went: "На що пішло", wentn: "Кожна витрата ділиться навпіл, хто б не платив.", lead: "Ліди", car: "Машина Вови", buy: "Покупки, їжа, парковка, підписки", stripe: "Комісія Stripe",
  m: { cash: "готівка", zelle: "Zelle", card: "картка", thumbtack: "Thumbtack", apple_cash: "Apple Cash" } } };
 const $ = (id) => document.getElementById(id);
 const [ID, KEY, WHO] = location.hash.slice(1).split(".");
@@ -92,34 +96,122 @@ function status() {
   s.className = old || (problem && !data) ? "bad" : "";
   s.textContent = !data ? (problem ? t(problem) : t("load")) : old ? t("stale", { t: time(data.updated) }) : t("upd") + " " + time(data.updated) + (problem ? ". " + t(problem) : "");
 }
-function person(p) {
-  const x = data.partners[p], b = el("section", "", el("h3", "", t(p)));
-  for (const [k, sign] of [["share", 1], ["spent", 1], ["paid_out", 1], ["received", -1], ["paid_in", -1]]) if (Math.abs(x[k]) >= 0.005) b.append(row(t(k), (sign < 0 ? "− " : "+ ") + money(x[k])));
-  // card money that has not landed is not a debt yet: Volodya's half of it is taken off on both sides
-  const half = (data.coming ? data.coming.half : 0) * (p === "vova" ? 1 : -1), owed = x.owed - half;
-  if (half) b.append(row(t("coming"), (half > 0 ? "− " : "+ ") + money(Math.abs(half))));
-  b.append(row(t(owed < -0.004 ? "owes" : "due"), money(Math.abs(owed)), "sum"));
-  if (x.draw) b.append(row(t("draw"), money(x.draw), "muted"));
-  return b;
+const IN = ["income", "tip"], OUT = ["fee", "expense"];
+const sum = (rows, f = (o) => o.amount) => rows.reduce((s, o) => s + f(o), 0);
+const receiver = (o) => o.to || (o.who === "oleg" ? "vova" : "oleg");
+const debt = (n) => Math.abs(n) < 0.005 ? t("nodebt") : T[lang].owe[n > 0 ? "vova" : "oleg"] + " " + money(Math.abs(n));
+// What one row does to the crew's cash of each partner and to Oleg's debt to Volodya.
+function effect(o) {
+  const cash = { oleg: 0, vova: 0 }, pct = data.split.vova / 100;
+  if (o.kind === "payout") { cash[o.who] = -o.amount; cash[receiver(o)] = o.amount; return { cash, owe: -cash.vova }; }
+  const s = IN.includes(o.kind) ? o.amount : -o.amount;
+  cash[o.who] = s;
+  return { cash, owe: o.kind === "draw" ? 0 : pct * s - (o.who === "vova" ? s : 0) };
+}
+// The days from the first to the last, each one starting where the one before it ended. Rows on their
+// way from Stripe change nothing. `rest` is what HQ holds back without naming the rows.
+function history() {
+  const d = data, days = [], now = { oleg: 0, vova: 0, owe: 0 };
+  for (const x of [...new Set([...d.ops.map((o) => o.day), d.today])].sort()) {
+    const was = { ...now }, ops = d.ops.filter((o) => o.day === x);
+    for (const o of ops) if (!o.wait) { const e = effect(o); now.oleg += e.cash.oleg; now.vova += e.cash.vova; now.owe += e.owe; }
+    days.push({ day: x, ops, was, end: { ...now } });
+  }
+  const last = days[days.length - 1].end, rest = last.oleg - landed("oleg"), end = d.partners.vova.owed - (d.coming ? d.coming.half : 0);
+  days.rest = Math.abs(rest) < 0.02 ? 0 : rest;
+  days.diff = Math.abs(last.owe - end) < 0.02 ? 0 : end - last.owe;
+  last.oleg = landed("oleg"); last.vova = d.cash.vova; last.owe = end;
+  return days;
+}
+const landed = (p) => data.cash[p] - (p === "oleg" && data.coming ? data.coming.all : 0);
+function balance(label, x) {
+  const hand = (p) => t(p) + " " + t(x[p] < -0.004 ? "own" : "hand", { m: money(Math.abs(x[p])) });
+  return el("div", "bal", el("b", "", t(label) + ": " + debt(x.owe)), el("small", "", (WHO === "v" ? ["vova", "oleg"] : ["oleg", "vova"]).map(hand).join(", ")));
+}
+function fold(key, name, small, value, ...kids) {
+  const box = el("details", "", el("summary", "", el("span", "", name, small ? el("small", "", small) : null), el("span", "", value)), ...kids);
+  box.open = opened.has(key);
+  box.addEventListener("toggle", () => box.open ? opened.add(key) : opened.delete(key));
+  return box;
 }
 function op(o) {
-  const out = ["expense", "fee", "draw"].includes(o.kind);
-  const to = o.to || (o.who === "oleg" ? "vova" : "oleg");
-  const who = o.kind === "payout" ? t(o.who) + " → " + (T[lang][to] || to) : t(o.who);
-  const name = t(o.kind === "draw" ? "draw1" : o.kind) + (o.client ? ", " + o.client : "");
-  const sum = o.kind === "payout" ? money(o.amount) : money(out ? -o.amount : o.amount);
-  return row(name, sum, (o.off ? "off" : "") + (["income", "tip"].includes(o.kind) && o.amount > 0 ? " plus-row" : ""), [who, T[lang].m[o.method], o.note].filter(Boolean).join(" · "));
+  const who = o.kind === "payout" ? t(o.who) + " → " + (T[lang][receiver(o)] || receiver(o)) : t(o.who);
+  const name = o.kind === "draw" ? t("self") : OUT.includes(o.kind) && o.note ? o.note : t(o.kind) + (o.client ? ", " + o.client : "");
+  const plus = IN.includes(o.kind) ? o.amount : -o.amount;
+  return row(name, o.kind === "payout" ? money(o.amount) : (plus > 0 ? "+" : "") + money(plus), (o.off && showOff ? "off" : "") + (o.wait ? " muted" : plus > 0 && o.kind !== "payout" ? " plus" : ""),
+    [who, T[lang].m[o.method], name === o.note ? "" : o.note, o.wait ? t("waits") : ""].filter(Boolean).join(" · "));
 }
+// A row and its cancellation on one day say nothing; on different days both are part of the path.
+function seen(ops) {
+  const left = ops.filter((o) => o.off);
+  for (const o of [...left]) {
+    const pair = left.find((p) => p !== o && p.kind === o.kind && p.who === o.who && Math.abs(p.amount + o.amount) < 0.005);
+    if (pair && left.includes(o)) { left.splice(left.indexOf(o), 1); left.splice(left.indexOf(pair), 1); }
+  }
+  return ops.filter((o) => showOff || !o.off || left.includes(o)).sort((a, b) => ORDER.indexOf(a.kind) - ORDER.indexOf(b.kind));
+}
+const ORDER = ["income", "tip", "fee", "expense", "payout", "draw"];
+function report(page, up) {
+  const d = data, days = history(), real = d.ops.filter((o) => !o.wait), pick = (...k) => real.filter((o) => k.includes(o.kind));
+  const lump = days.rest, got = sum(pick(...IN)) - lump, spent = sum(pick(...OUT)), pct = d.split.vova / 100;
+  const part = days[days.length - 1].end.owe, vspent = sum(pick(...OUT).filter((o) => o.who === "vova")), vgot = sum(pick(...IN).filter((o) => o.who === "vova"));
+  const given = sum(pick("payout").filter((o) => receiver(o) === "vova")), back = sum(pick("payout").filter((o) => receiver(o) === "oleg"));
+  const exact = (got - spent) * pct, whole = part - vspent + vgot + given - back, diff = Math.abs(whole - exact) < 0.02 ? 0 : whole - exact, half = whole - diff, minus = (n) => money(-n);
+  page.append(el("h2", "", t("chain")), el("p", "muted", t("nochain")));
+  page.append(row(t("landed"), money(got)), row(t("gone"), minus(spent)), row(t("profit"), money(got - spent), "sum"));
+  page.append(row(t("half"), money(half)), row(t("vspent"), "+" + money(vspent)));
+  if (vgot) page.append(row(t("vgot"), minus(vgot)));
+  page.append(row(t("given"), minus(given)));
+  if (back) page.append(row(t("back"), "+" + money(back)));
+  if (diff) page.append(row(t("diff"), money(diff)));
+  if (d.kept) page.append(row(t("keptv"), minus(d.kept)));
+  page.append(row(Math.abs(up) < 0.005 ? t("even") : T[lang].owe[up > 0 ? "vova" : "oleg"], money(Math.abs(up)), "sum"));
+
+  page.append(el("h2", "", t("days")), el("p", "muted", t("dayn")));
+  if (d.kept) page.append(el("p", "muted", t("dayk", { m: money(d.kept) })));
+  const closed = Object.fromEntries(d.days.map((x) => [x.day, x]));
+  for (const x of days.slice().reverse()) {
+    const c = closed[x.day] || {}, live = x.ops.filter((o) => !o.wait), of = (...k) => sum(live.filter((o) => k.includes(o.kind)));
+    const i = of(...IN), o = of(...OUT), p = of("payout"), last = x.day === days[days.length - 1].day;
+    const small = [x.day === d.today ? t("today") : "", i ? t("in1", { m: money(i) }) : "", Math.abs(o) >= 0.005 ? t(o > 0 ? "out1" : "back1", { m: money(Math.abs(o)) }) : "", p ? t("pay1", { m: money(p) }) : ""].filter(Boolean).join(", ") || t("nomoney");
+    const rows = seen(x.ops).map(op);
+    if (last && lump) rows.push(row(t("coming"), minus(lump), "muted", t("waits")));
+    if (last && days.diff && !lump) rows.push(row(t("diff"), money(days.diff), "muted"));
+    const state = [c.closed ? t("closed", { t: time(c.closed) }) : "", c.was !== null && c.was !== undefined ? t("was", { m: money(c.was) }) : ""].filter(Boolean).join(", ");
+    page.append(fold(x.day, day(x.day), small, debtShort(x.end.owe), balance("morning", x.was), ...(rows.length ? rows : [el("p", "muted in", t("nomoney"))]), balance("evening", x.end), state ? el("p", "muted in", state) : null));
+  }
+
+  page.append(el("h2", "", t("moves")));
+  for (const o of pick("payout").filter((o) => !o.off).sort((a, b) => a.day < b.day ? -1 : 1)) page.append(row(t(o.who) + " → " + (T[lang][receiver(o)] || receiver(o)), money(o.amount), "", [day(o.day), T[lang].m[o.method]].filter(Boolean).join(" · ")));
+  page.append(row(t("total"), money(given - back), "sum"));
+
+  const names = new Map();
+  for (const o of d.ops.filter((o) => IN.includes(o.kind)).sort((a, b) => a.day < b.day ? -1 : 1)) { const k = o.client || o.note || t(o.kind); names.set(k, [...(names.get(k) || []), o]); }
+  page.append(el("h2", "", t("clients")));
+  for (const [name, ops] of names) {
+    const s = sum(ops), wait = ops.some((o) => o.wait);
+    if (Math.abs(s) >= 0.005) page.append(row(name, money(s), wait ? "muted" : "", [...new Set(ops.map((o) => day(o.day)))].join(", ") + " · " + [...new Set(ops.map((o) => T[lang].m[o.method]).filter(Boolean))].join(", ") + (wait ? " · " + t("waits") : "")));
+  }
+
+  page.append(el("h2", "", t("went") + " " + money(spent)), el("p", "muted", t("wentn")));
+  for (const k of ["lead", "car", "buy", "stripe"]) {
+    const ops = pick(...OUT).filter((o) => (o.cat || (o.kind === "fee" ? "lead" : "buy")) === k), by = first().map((p) => [p, sum(ops.filter((o) => o.who === p))]).filter((x) => Math.abs(x[1]) >= 0.005);
+    if (ops.length) page.append(fold("cat-" + k, t(k), by.map(([p, n]) => t(p) + " " + money(n)).join(", "), money(sum(ops)), ...seen(ops).sort((a, b) => a.day < b.day ? -1 : a.day > b.day ? 1 : 0).map((o) => { const r = op(o); r.querySelector("small").prepend(day(o.day) + " · "); return r; })));
+  }
+}
+const first = () => WHO === "v" ? ["vova", "oleg"] : ["oleg", "vova"];
+const debtShort = (n) => el("span", "", money(Math.abs(n)), n < -0.004 ? el("small", "", T[lang].owe.oleg) : null);
 function draw() {
   document.documentElement.lang = lang; document.title = t("title") + " | Double Duty Crew";
   for (const b of $("lang").children) b.setAttribute("aria-pressed", b.dataset.l === lang);
   status();
   if (!data) return;
-  const page = el("div"), d = data, up = d.partners.vova.owed - (d.kept || 0) - (d.coming ? d.coming.half : 0), first = WHO === "v" ? ["vova", "oleg"] : ["oleg", "vova"];
+  const page = el("div"), d = data, up = d.partners.vova.owed - (d.kept || 0) - (d.coming ? d.coming.half : 0);
   if (Math.abs(up) < 0.005) page.append(el("p", "big", t("even")));
   else page.append(el("h1", "", T[lang].owe[up > 0 ? "vova" : "oleg"]), el("p", "big", money(Math.abs(up))));
-  page.append(row(t("cash"), money(d.cash_total), "sum", first.map((p) => t(p) + " " + money(d.cash[p])).join(", ")));
+  page.append(row(t("cash"), money(landed("oleg") + landed("vova")), "sum", first().map((p) => t(p) + " " + money(landed(p))).join(", ")));
   if (d.coming && d.coming.all) page.append(row(t("coming"), money(d.coming.all), "muted", t("comingn", { m: money(d.coming.half) })));
+  report(page, up);
   if (d.week) {
     page.append(el("h2", "", t("week", { a: day(d.week.since), b: day(d.week.end) })));
     if (!d.week.pays.length) page.append(el("p", "", t("wempty")));
@@ -132,20 +224,6 @@ function draw() {
   if (d.bank_questions) page.append(el("p", "muted", t("bankq", { n: d.bank_questions })));
   if (d.questions.length) page.append(el("p", "muted", t("asksn")));
   if (d.unpaid.length) { page.append(el("h2", "", t("unpaid"))); for (const j of d.unpaid) page.append(row(j.client + ", " + j.service, j.left === null ? t("noprice") : money(j.left), "", day(j.day))); }
-  page.append(el("h2", "", t("how")), el("div", "two", ...first.map(person)));
-  page.append(el("h2", "", t("since", { d: day(d.from) })));
-  for (const [k, s] of [["income", 1], ["tip", 1], ["fee", -1], ["expense", -1]]) page.append(row(t(k), (s < 0 ? "− " : "") + money(d.totals[k])));
-  page.append(row(t("profit"), money(d.totals.net), "sum"));
-  page.append(el("h2", "", t("days")));
-  for (const x of d.days) {
-    const ops = d.ops.filter((o) => o.day === x.day && (showOff || !o.off));
-    const note = [x.closed ? t("closed", { t: time(x.closed) }) : x.day === d.today ? t("today") : t("open"), x.was !== null ? t("was", { m: money(x.was) }) : ""].filter(Boolean).join(", ");
-    const box = el("details", "", el("summary", "", el("span", "", day(x.day), el("small", "", note)), el("span", "", money(x.net))));
-    box.open = opened.has(x.day);
-    box.addEventListener("toggle", () => box.open ? opened.add(x.day) : opened.delete(x.day));
-    if (ops.length) box.append(...ops.map(op)); else box.append(el("p", "muted", t("nomoney")));
-    page.append(box);
-  }
   if (d.ops.some((o) => o.off)) { const b = el("button", "", t(showOff ? "offh" : "off")); b.style.marginTop = "14px"; b.onclick = () => { showOff = !showOff; draw(); }; page.append(b); }
   if (d.ahead.length) { page.append(el("h2", "", t("ahead"))); for (const j of d.ahead) page.append(row(j.client + ", " + j.service, j.price === null ? t("noprice") : money(j.price), "", day(j.day))); }
   const h = d.health;
