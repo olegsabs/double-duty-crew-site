@@ -25,5 +25,6 @@ own switch, so unseen switches lie over the mirrors, the side cabinets and the b
 They must be there before the finger comes. The first quarter of a second of a pull is silent. iOS mutes haptics while an app records sound, a call included:
 check on a real iPhone, outside a call. A desktop browser cannot show it.
 
-Lab speed tests (Lighthouse) run without a graphics chip, so the model's first draw is counted as several seconds of blocking time and the phone score
-drops to about 68. The text and the poster are not affected (first paint 0.8 s, largest 1.4 s). Judge the model by real phones.
+A computer without a graphics chip draws 3D on its processor, which froze the page for seconds. There `page.js` keeps the poster and the button, and the model
+opens on a press. Lab speed tests (Lighthouse) run on such machines, so their score speaks of the page and not of the model: judge the model by real phones.
+In a browser test press the button, or pretend a chip: `page.addInitScript` that answers `getParameter(37446)` with another name.
