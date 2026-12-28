@@ -13,6 +13,7 @@ import bpy
 
 BX, BW, BL = -1220.0, 1040.0, 2000.0                          # bed: middle, width, rail length
 KX, KW, KH, KD = -60.0, 760.0, 1880.0, 300.0                  # bookcase
+KY = -28.0                                                    # its back: clear of the skirting, which otherwise shows through it
 DX, DW, DD, DH = 1130.0, 1360.0, 620.0, 745.0                 # desk
 SL_N, SL_P, SL_Y0 = 15, 130.0, -2050.0                        # slats: how many, pitch, the first (at the foot)
 SL_LEN = SL_P * (SL_N - 1)
@@ -38,15 +39,19 @@ R = dict(
     ft_fly=fly(116, 154, 1500), ft_in=ease(155, 163, 14), ft_dn=ease(165, 175, 20),
     sl_fly=fly(148, 180, 1500), sl_dn=ease(181, 189, 130), roll=Run((191, 0), (203, 1.0), (220, 1.0), (234, 0.12), dist=SL_LEN),
     mt_fly=fly(192, 244, 2500), mt_dn=ease(245, 253, 60), mt_tip=Run((255, 0), (273, 1.0), (279, 0.9), dist=90.0),
+    case=fly(78, 127, 2400),                                  # slid in behind the camera, so its shade comes on slowly
     side=ease(312, 334, 60), back=fly(317, 368, 2350), up=Run((374, 0), (396, 1.0), (408, 1.0), (430, 0), dist=90.0),
     ch=fly(384, 432, 2300), leg=fly(392, 440, 2300),
-    top_fly=fly(436, 480, 2200), top_dn=ease(481, 494, 120),
-    dr0=Run((480, 0), (493, 1.0), (508, 1.0), (520, 0.10), dist=1500), dr1=Run((488, 0), (501, 1.0), (516, 1.0), (528, 0.10), dist=1500), dr2=Run((496, 0), (509, 1.0), (524, 1.0), (536, 0.10), dist=1500),
+    top_fly=fly(428, 480, 2600), top_dn=ease(481, 494, 120),
+    dr0=Run((480, 0), (493, 1.0), (508, 1.0), (520, 0.10), dist=1900), dr1=Run((488, 0), (501, 1.0), (516, 1.0), (528, 0.10), dist=1900), dr2=Run((496, 0), (509, 1.0), (524, 1.0), (536, 0.10), dist=1900),
     tv_x=fly(486, 532, 2300), tv_fly=Run((516, 0), (526, 1.0), (534, 1.0), (546, 0), dist=560), tv_dn=ease(547, 554, 14),
     base=fly(520, 564, 1900), seat_fly=fly(530, 574, 1900), seat=Run((576, 0), (581, 1.0), (589, 1.0), (593, 0.5), (600, 0.35), dist=45.0), turn=Run((602, 0), (606, 1.0), (661, 0), dist=40.0),
     bag_fly=Run((590, 0), (602, 1.0), (616, 1.0), (628, 0), dist=780.0), bag_dn=Run((631, 0), (634, 1.0), (640, 0.45), dist=40.0),
 )
 DRAWERS = ("dr0", "dr1", "dr2")
+# Behind the camera a part comes up through the floor before it sets off: switched on in one frame, its shade would blink on the wall.
+RISE = 16
+RISES = dict(MATT=("mt_fly", 1700), TOP=("top_fly", 1000), TV=("tv_x", 1900), D0=("dr0", 800), D1=("dr1", 800), D2=("dr2", 800), BASE=("base", 800), SEAT=("seat_fly", 1300))
 
 
 def check_motion():
@@ -132,13 +137,14 @@ class Assembly(T1.Teen):
         # what the camera never sees arrive is put there while it looks elsewhere: (frame, things)
         self.later = [
             (300, pick("TVRAIL")),
-            (584, pick("RUG", "DUVET", "THROW", "PILLOW*", "KBOOK*", "BOX*", "GLOBE", "POT", "PLANT", "TIP", "KEYS", "MOUSE", "PAD", "SPK*", "DLAMP")),
+            (568, pick("RUG", "DUVET", "THROW", "PILLOW*", "KBOOK*", "BOX*", "GLOBE", "POT", "PLANT", "TIP", "KEYS", "MOUSE", "PAD", "SPK*", "DLAMP")),
             (560, pick("RAIL", "RSCREWS", "PLUG", "PLUGS", "PEG*", "ROSE*", "CAP*")),
-            (125, [g["K_L"], g["K_H"], g["K_DOW"], g["K_R"]]),
+            (78, [g["K_L"], g["K_H"], g["K_DOW"], g["K_R"]]),
         ]
         first = dict(HEAD="head", RL="rl_fly", RR="rr_fly", FOOT="ft_fly", MATT="mt_fly", K_BACK="back", CHEST="ch", LEGS="leg", TOP="top_fly", D0="dr0", D1="dr1", D2="dr2", TV="tv_x", BASE="base")
-        self.later += [(int(R[r].t0), self.g[k][1]) for k, r in first.items()]
-        self.later += [(148, self.slats + self.tape), (int(R["seat_fly"].t0), list(self.seat.children)), (int(R["bag_fly"].t0), list(self.hang.children))]
+        up = lambda k, r: int(R[r].t0) - (RISE if k in RISES else 0)                            # noqa: E731
+        self.later += [(up(k, r), self.g[k][1]) for k, r in first.items()]
+        self.later += [(148, self.slats + self.tape), (up("SEAT", "seat_fly"), list(self.seat.children)), (int(R["bag_fly"].t0), list(self.hang.children))]
 
     def new_bed(self):
         O, g = self.H.ob, bpy.data.objects
@@ -177,7 +183,7 @@ class Assembly(T1.Teen):
         for k in ("CASE_S", "CASE_H"):
             g.remove(g[k])
         w, d, h, zs = KW / 2, KD, KH, [60 + i * (KH - 82) / 5 for i in range(6)]
-        base = (KX, -2, 0)
+        base = (KX, KY, 0)
         O("K_L", [(bx((-w, -d, 0), (-w + 22, 0, h), 2.5, 3), 0)], ["oak_z"], base)
         bores = []
         for z in zs:
@@ -196,9 +202,12 @@ class Assembly(T1.Teen):
         O("K_DOW", dow, ["oak_x"], base, smooth=40)
         O("K_B", [(geo.box((-w + 22.4, -7, 40), (w - 22.4, -2, h - 4)), 0)], ["oak_z"], base)
         O("TVRAIL", [(bx((-230, -13, z - 12), (230, 0, z + 12), 2), 0) for z in (-125, 125)] + [(bx((x - 14, -9, -124), (x + 14, 0, 124), 1.5), 0) for x in (-190, 190)], ["powder"], (DX, 0, 1420))
-        self.case = self.grip("CASE", [g["K_L"], g["K_H"], g["K_DOW"]], (KX, -2 - KD, 0))
-        self.grip("K_SIDE", [g["K_R"]], (KX, -2 - KD, 0), self.case)
-        self.grip("K_BACK", [g["K_B"]], (KX, -2 - KD, 0), self.case)
+        self.case = self.grip("CASE", [g["K_L"], g["K_H"], g["K_DOW"]], (KX, KY - KD, 0))
+        self.grip("K_SIDE", [g["K_R"]], (KX, KY - KD, 0), self.case)
+        self.grip("K_BACK", [g["K_B"]], (KX, KY - KD, 0), self.case)
+        for o in self.col.objects:                                                             # what stands on the shelves goes with them
+            if o.name.startswith(("KBOOK", "BOX", "GLOBE", "POT", "PLANT")):
+                o.location.y += (KY + 2) * MM
 
     def new_desk(self):
         O, g = self.H.ob, bpy.data.objects
@@ -241,8 +250,12 @@ class Assembly(T1.Teen):
         L = lambda k: R[k].left(f)                                                              # noqa: E731
         out = []
 
+        def sunk(k):
+            r, h = RISES.get(k, ("head", 0))
+            return -h * (1 - C.span(f, R[r].t0 - RISE, R[r].t0)) if h else 0.0
+
         def put(k, x=0.0, y=0.0, z=0.0):
-            e = self.g[k][0]
+            e, z = self.g[k][0], z + sunk(k)
             e.location = Vector(e["loc"]) + Vector((x, y, z)) * MM
             out.append((e, "location"))
             return e
@@ -253,6 +266,7 @@ class Assembly(T1.Teen):
         e = put("MATT", 230.0 * math.sin(a) + 2, -L("mt_fly"), L("mt_dn"))
         e.rotation_euler = (0, -a, 0)
         out.append((e, "rotation_euler"))
+        put("CASE", 0, -L("case"))
         self.case.rotation_euler = (math.radians(L("up")), 0, 0)
         out.append((self.case, "rotation_euler"))
         put("K_SIDE", L("side"))
@@ -273,7 +287,7 @@ class Assembly(T1.Teen):
                     o.location = Vector((BX, SL_Y0 + on - L("sl_fly"), 270.3 + up + L("sl_dn"))) * MM
                     o.rotation_euler = (phi, 0, 0)
                     out += [(o, "location"), (o, "rotation_euler")]
-        self.seat.location = Vector((CHX, CHY - L("seat_fly"), L("seat"))) * MM
+        self.seat.location = Vector((CHX, CHY - L("seat_fly"), L("seat") + sunk("SEAT"))) * MM
         self.seat.rotation_euler = (0, 0, math.radians(CHA - L("turn")))
         self.plug.location = Vector((FACE, T1.PLUGY, T1.RZ + 24)) * MM
         t = f - SWING0
