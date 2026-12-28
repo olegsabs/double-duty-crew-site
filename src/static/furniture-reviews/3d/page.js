@@ -1,4 +1,5 @@
 // Opens the 3D model of a review by itself, without waiting for the rest of the page. Without WebGL the picture stays.
+// Without a graphics chip the drawing falls on the processor and freezes the page for seconds: there the model waits for a press.
 const box = document.querySelector('.fr-live');
 if (box) {
   const go = box.querySelector('button'), note = box.querySelector('.fr-note'), keys = document.querySelector('.fr-keys'), key = keys.querySelector('button');
@@ -25,7 +26,14 @@ if (box) {
   box.addEventListener('wardrobe-lost', fail);
   go.addEventListener('click', open);
   key.addEventListener('click', doors);
-  if (!(navigator.connection && navigator.connection.saveData)) {
+  const chip = () => {
+    const gl = document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true });
+    if (!gl) return false;
+    const name = gl.getParameter(gl.getExtension('WEBGL_debug_renderer_info')?.UNMASKED_RENDERER_WEBGL ?? gl.RENDERER);      // Chrome does not call its own software drawing a caveat
+    gl.getExtension('WEBGL_lose_context')?.loseContext();
+    return !/swiftshader|llvmpipe|softpipe|basic render/i.test(name);
+  };
+  if (!(navigator.connection && navigator.connection.saveData) && chip()) {
     const near = () => new IntersectionObserver((e, o) => { if (e.some((x) => x.isIntersecting)) { o.disconnect(); open(); } }, { rootMargin: '200px' }).observe(box);
     const poster = box.querySelector('img');               // the picture first, then the model
     if (poster.complete) near(); else { poster.addEventListener('load', near, { once: true }); poster.addEventListener('error', near, { once: true }); setTimeout(near, 1500); }

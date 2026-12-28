@@ -21,6 +21,13 @@ with open(os.path.join(HERE, "static", "furniture-review.css"), encoding="utf-8"
     CSS = _f.read()
 
 HUB = {"en": "Furniture we built and reviewed", "ru": "Обзоры мебели, которую мы собрали", "uk": "Огляди меблів, які ми зібрали", "es": "Reseñas de muebles que armamos"}
+HUB_P = {
+    "en": "We review only what we put together ourselves: how many hours it took, what annoyed us, what it costs with assembly. Every review opens with a 3D model you can open and turn.",
+    "ru": "Пишем только о том, что собрали сами: сколько часов ушло, что раздражало, сколько выходит вместе со сборкой. В начале каждого обзора 3D-модель, её можно открыть и повернуть.",
+    "uk": "Пишемо лише про те, що зібрали самі: скільки годин пішло, що дратувало, скільки виходить разом зі збиранням. На початку кожного огляду 3D-модель, її можна відкрити й повернути.",
+    "es": "Reseñamos solo lo que armamos nosotros: cuántas horas llevó, qué nos molestó y cuánto cuesta con el armado. Cada reseña empieza con un modelo 3D que se puede abrir y girar.",
+}
+ALL = {"en": "All furniture reviews", "ru": "Все обзоры мебели", "uk": "Усі огляди меблів", "es": "Todas las reseñas de muebles"}
 
 
 SHARE = {  # button, copy, copied, message app, mail, the link field
@@ -252,9 +259,40 @@ def compare(b, r, c):
     return b.sec(escape(c["versus_h"]), f'<table class="fr-versus"><thead><tr>{cells(head, "th")}</tr></thead><tbody>' + "".join(f"<tr>{cells(x, 'td')}</tr>" for x in rows) + "</tbody></table>")
 
 
+def hub_url(b, lang):
+    return f"{b.PREFIX[lang]}/furniture-reviews/"
+
+
 def links(b, lang):
     """For the furniture assembly page: what we have built and reviewed."""
-    return b.link_list([(r[lang]["link"], url(b, lang, r)) for r in REVIEWS])
+    return b.link_list([(r[lang]["link"], url(b, lang, r)) for r in REVIEWS] + [(ALL[lang], hub_url(b, lang))])
+
+
+def hub(b, lang):
+    """All reviews on one page, the newest first: the picture, the hours, the price of assembly."""
+    t, path, paths, dom = b.T[lang], hub_url(b, lang), {l: hub_url(b, l) for l in b.LANGS}, b.SITE["domain"]
+    svc = b.SVC_BY_SLUG["furniture-assembly"][lang]["name"]
+    shown = list(reversed(REVIEWS))
+    ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": HUB[lang], "description": HUB_P[lang], "inLanguage": lang, "url": dom + path, "publisher": {"@id": dom + "/#business"},
+          "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i, "url": dom + url(b, lang, r), "name": r[lang]["h1"]} for i, r in enumerate(shown, 1)]}}
+    cards = ""
+    for i, r in enumerate(shown):
+        c, f = r[lang], f'/furniture-reviews/{r["slug"]}-model'
+        hours, how = c["facts"][0]
+        cards += (f'<li><a href="{url(b, lang, r)}"><img src="{f}-tall-1000.webp" width="1000" height="1000" {"" if i else 'fetchpriority="high" '}decoding="async" alt="{escape(r["product"])}. {escape(c["live_cap"])}">'
+                  f'<h2>{escape(c["h1"])}</h2></a><p><b>{escape(hours)}</b> {escape(how)}</p><p class="price">{escape(money(r, c["ask"]))}</p></li>')
+    html = b.head(t, f'{HUB[lang]} | {b.SITE["name"]}', HUB_P[lang], path, paths, [ld]).replace("</head>", f"<style>{CSS}</style>\n</head>", 1)
+    html += f"""<main id="main">
+<section class="hero hero-text"><div class="wrap">
+  <a class="back" href="{b.svc_url(lang, 'furniture-assembly')}">{escape(svc)}</a>
+  <h1>{escape(HUB[lang])}</h1>
+  <p class="lead">{escape(HUB_P[lang])}</p>
+  <ul class="fr-all">{cards}</ul>
+</div></section>
+{b.form(t, None, svc)}
+</main>
+"""
+    return html + b.footer(t)
 
 
 def page(b, lang, r):
@@ -284,7 +322,7 @@ def page(b, lang, r):
     html += f"""<main id="main">
 <article>
 <section class="hero hero-text"><div class="wrap">
-  <a class="back" href="{b.svc_url(lang, 'furniture-assembly')}">{escape(svc)}</a>
+  <a class="back" href="{hub_url(b, lang)}">{escape(ALL[lang])}</a>
   <div class="{'fr-first' if model else 'fr-top'}"><div>
   <p class="fr-eye">{escape(c['eyebrow'])}</p>
   <h1>{escape(c['h1'])}</h1>

@@ -2922,6 +2922,7 @@ def main(out):
         write(out, tv_url(lang), tv_hub(lang)); urls.append(tv_url(lang))
         for a in G.TV_ARTICLES:
             write(out, tv_url(lang, a["slug"]), tv_article(lang, a)); urls.append(tv_url(lang, a["slug"]))
+        write(out, FR.hub_url(_me, lang), FR.hub(_me, lang)); urls.append(FR.hub_url(_me, lang))
         for r in FR.REVIEWS:
             write(out, FR.url(_me, lang, r), FR.page(_me, lang, r)); urls.append(FR.url(_me, lang, r))
     for lang in LANGS:
@@ -2972,7 +2973,7 @@ def main(out):
     groups = [{l: T[l]["home"] for l in LANGS}] + [{l: svc_url(l, sv["slug"]) for l in LANGS} for sv in SERVICES] + [{l: area_url(l, a["slug"]) for l in LANGS} for a in AREAS]
     groups += [{l: answer_url(l) for l in LANGS}] + [{l: answer_url(l, a["slug"]) for l in LANGS} for a in G.ANSWERS]
     groups += [{l: cs_url(l, a["slug"], sv) for l in LANGS} for a in CS_AREAS for sv in G.CITY_SERVICES]
-    groups += [{l: FR.url(_me, l, r) for l in LANGS} for r in FR.REVIEWS]
+    groups += [{l: FR.hub_url(_me, l) for l in LANGS}] + [{l: FR.url(_me, l, r) for l in LANGS} for r in FR.REVIEWS]
     groups += [{l: tv_url(l) for l in LANGS}] + [{l: tv_url(l, a["slug"]) for l in LANGS} for a in G.TV_ARTICLES]
     sm = ""
     for g in groups:
