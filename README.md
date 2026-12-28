@@ -87,6 +87,17 @@ preview with a form that cannot send, `"on": true` moves the page to `/lp/photo-
 Before `"on": true`: everything on the memory wall's list, three practice walls, a sample of both wallpapers left up for a month, the printer's real shipping price and the height of its strips
 (the one we looked at sells strips up to 8 ft, the page goes to 10), and a way for the photo to travel with the request: today this page never sends it.
 
+## Pull-out shelves (`src/pullout_shelves.py`, `src/pullout_shelves.json`)
+
+A page of its own: pull-out shelves for the kitchen cabinets the visitor already has. They tap a cabinet, it opens, they choose the shelves and see the price.
+Closed like the memory wall: `"on": false` is an unlisted preview with a form that cannot send, `"on": true` moves the page to `/lp/pull-out-shelves/`.
+
+- the price is `base + shelf * number of shelves`, the same for every width, with a smallest job of `min` shelves; above `max` the page promises one price after measuring. `pullout_shelves.py` and `ks.js` count alike;
+- the kitchen is our own 3D render cut into slices, one per cabinet, all to one scale (14 pixels per inch, 106 inches high), so any slices can stand side by side. Files in `src/static/ks/`: a letter for the cabinet (`n` narrow, `s` standard, `w` wide, `p` pantry, `r` range) and its state: `0` closed, `b` as it is today, a number for the shelves pulled out;
+- the scene is `tools/ks_kitchen.py` (Blender as a Python module), `tools/ks_cut.py` cuts it. A changed picture gets a new name, the edge keeps old files under old names.
+
+Before `"on": true`: everything on the memory wall's list except the photo upload, two shelves installed in our own kitchen with the time written down, the maker's price and delivery time checked again, Oleg's yes to the prices.
+
 ## Seasons (`src/seasons.py`, `src/seasons.json`)
 
 The memory wall opened by a silent film: a finished wall in a 3D living room, one print comes alive, four family moments, back to the wall, in a loop. The film, a line and the order of the stories follow the calendar in Florida.

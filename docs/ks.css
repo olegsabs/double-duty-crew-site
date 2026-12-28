@@ -1,0 +1,49 @@
+/* Pull-out shelves: a kitchen made of slices, one per cabinet. The panel, ticket and sections come from mw.css. */
+.ks-view{position:relative;z-index:5;min-width:0;overflow:hidden;background:#d8d3ca}
+.ks-room{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;container-type:inline-size}
+.ks-room::-webkit-scrollbar{display:none}
+.ks-run{display:flex;width:max-content}
+.ks-c{--u:calc(100cqw / var(--all));position:relative;flex:none;display:block;width:calc(var(--w) * var(--u));height:calc(106 * var(--u));margin:0;padding:0;border:0;background:none;-webkit-tap-highlight-color:transparent}
+button.ks-c{cursor:pointer}
+.ks-c img{position:absolute;inset:0;width:100%;height:100%;max-width:none}
+.ks-c img+img{animation:ks-in .32s var(--ease) both}
+@keyframes ks-in{from{opacity:0}}
+.ks-c:focus-visible{outline:3px solid var(--teal);outline-offset:-3px;z-index:1}
+.ks-pin{position:absolute;left:50%;top:53%;z-index:1;min-width:26px;padding:5px 8px;border-radius:100px;background:#fffcf7;box-shadow:0 2px 8px #0005;color:var(--text-coral);font:700 14px/1.15 Inter,system-ui,sans-serif;text-align:center;transform:translate(-50%,-50%);pointer-events:none}
+.ks-pin.is-plus{color:var(--ink);opacity:.92}
+.ks-seg{position:absolute;left:10px;top:10px;display:flex;padding:3px;border-radius:100px;background:#14201fe0}
+.ks-seg button{min-height:38px;padding:0 14px;border:0;border-radius:100px;background:none;color:#fff;font:600 14px/1 Inter,system-ui,sans-serif;cursor:pointer}
+.ks-seg button[aria-pressed=true]{background:#fffcf7;color:var(--ink)}
+.ks-seg button:focus-visible,.ks-list button:focus-visible,.ks-add button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.ks-tip{margin:-4px 0 10px;font-size:15px;line-height:1.4;color:var(--muted)}
+.ks-list{margin:0;padding:0;list-style:none;border-top:1px solid var(--rule)}
+.ks-list li{display:flex;align-items:center;gap:4px;padding:6px 0;border-bottom:1px solid var(--rule)}
+.ks-list p{flex:1;min-width:0;margin:0;line-height:1.25}
+.ks-list b{font-weight:600}
+.ks-list small{display:block;font-size:13px;color:var(--muted)}
+.ks-list output{min-width:1.6em;font-size:20px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums}
+.ks-list li.is-on output{color:var(--text-coral)}
+.ks-list button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:var(--paper);box-shadow:inset 0 0 0 1px var(--rule);color:var(--ink);font:400 24px/1 Inter,system-ui,sans-serif;cursor:pointer}
+.ks-list button:disabled{opacity:.35;cursor:default}
+.ks-list .ks-rm{width:auto;min-height:32px;height:auto;padding:0;border-radius:4px;background:none;box-shadow:none;color:var(--teal);font-size:13px;text-decoration:underline;text-underline-offset:3px}
+.ks-add{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ks-add+.ks-tip{margin:10px 0 0}
+.ks-add button{display:grid;gap:2px;min-height:44px;padding:9px 12px;border:0;border-radius:14px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--rule);color:var(--ink);font-family:inherit;text-align:left;cursor:pointer}
+.ks-add button:disabled{opacity:.45;cursor:default}
+.ks-add b{font-size:15px;font-weight:600}
+.ks-add small{font-size:13px;color:var(--muted)}
+.ks-mini{overflow:hidden;container-type:inline-size;background:#d8d3ca}
+.ks-mini .ks-run{width:auto}
+.ks-mini .ks-pin,.ks-mini .ks-c img+img{animation:none}
+.ks-mini .ks-pin{display:none}
+.ks-facts{display:grid;gap:22px;margin:0;padding:0;list-style:none}
+.ks-facts b{display:block;font:400 clamp(34px,4vw,48px)/1.05 Fraunces,serif}
+.ks-facts span{display:block;max-width:30ch;margin-top:6px;color:var(--muted)}
+@media(min-width:700px){.ks-facts{grid-template-columns:repeat(3,1fr);gap:32px}}
+/* The kitchen stays in sight while the list scrolls, where it leaves room for the list. */
+@media(max-width:599px) and (min-height:640px){.ks-view{position:sticky;top:0}}
+@media(min-width:900px){
+  .ks-lab{align-items:start}
+  .ks-view{position:sticky;top:20px;border-radius:20px}
+}
+@media(prefers-reduced-motion:reduce){.ks-c img+img{animation:none}}

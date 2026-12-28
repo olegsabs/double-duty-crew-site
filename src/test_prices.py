@@ -14,6 +14,7 @@ sys.path.insert(0, HERE)
 import furniture_reviews  # noqa: E402
 import memory_wall  # noqa: E402
 import photo_wall  # noqa: E402
+import pullout_shelves  # noqa: E402
 import seasons  # noqa: E402
 from prices import P  # noqa: E402
 
@@ -45,6 +46,10 @@ for _u in (memory_wall.W["preview"], memory_wall.W["live"], seasons.URL):
 # So do the photo wall's, in photo_wall.json.
 for _u in (photo_wall.W["preview"], photo_wall.W["live"]):
     STORE[os.path.join(_u.strip("/"), "index.html")] = photo_wall.amounts()
+
+# And the pull-out shelves', in pullout_shelves.json.
+for _u in (pullout_shelves.W["preview"], pullout_shelves.W["live"]):
+    STORE[os.path.join(_u.strip("/"), "index.html")] = pullout_shelves.amounts()
 
 # A review names the store's price of the piece, dated in the text.
 for _r in furniture_reviews.REVIEWS:
