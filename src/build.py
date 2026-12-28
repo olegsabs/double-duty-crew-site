@@ -2857,6 +2857,8 @@ def main(out):
     write(out, photo_wall.URL, photo_wall.page(sys.modules[__name__]))  # unlisted and closed until "on" in photo_wall.json
     import pullout_shelves
     write(out, pullout_shelves.URL, pullout_shelves.page(sys.modules[__name__]))  # unlisted and closed until "on" in pullout_shelves.json
+    import condo_watch
+    write(out, condo_watch.URL, condo_watch.page(sys.modules[__name__]))  # unlisted and closed until "on" in condo_watch.json
     import seasons
     write(out, seasons.URL, seasons.page(sys.modules[__name__]))  # an unlisted sample: the same wall, dressed by the calendar
     for a in AREAS:
@@ -2890,7 +2892,7 @@ def main(out):
         f.write(lic.replace("Embedded fallback for a three-file preview. ", "").replace("ESM, gzip.", "ESM.").encode() + gzip.decompress(base64.b64decode(packed)))
     write(out, "/v2.js", v2[:v2.rindex("/*", 0, i)] + "function packedThree(){return ''}" + v2[j + 2:])  # its texts name prices
     LK.check(_ME, set(urls), FR.REVIEWS, lambda r: FR.url(_ME, "en", r))
-    for f in ("styles.css", "app.js", "track.js", "photos.js", "photos.css", "lp.css", "lp.js", "mw.css", "mw.js", "fw.css", "fw.js", "ks.css", "ks.js", "season.css", "season.js", "v2.css", "foot.css", "film.css", "film.js", "film-service.css", "film-fraunces.woff2", "film-fraunces-OFL.txt", "coast.css", "coast.js", "favicon.svg", "og.png", "apple-touch-icon.png"):
+    for f in ("styles.css", "app.js", "track.js", "photos.js", "photos.css", "lp.css", "lp.js", "mw.css", "mw.js", "fw.css", "fw.js", "ks.css", "ks.js", "cw.css", "cw.js", "season.css", "season.js", "v2.css", "foot.css", "film.css", "film.js", "film-service.css", "film-fraunces.woff2", "film-fraunces-OFL.txt", "coast.css", "coast.js", "favicon.svg", "og.png", "apple-touch-icon.png"):
         shutil.copy(os.path.join(here, "static", f), os.path.join(out, f))
     shutil.copytree(os.path.join(here, "static", "work"), os.path.join(out, "work"), dirs_exist_ok=True)
     shutil.copytree(os.path.join(here, "static", "lp"), os.path.join(out, "lp"), dirs_exist_ok=True)  # stock photos of the ad pages, sources in src/lp_photos.json

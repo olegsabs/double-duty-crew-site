@@ -98,6 +98,17 @@ Closed like the memory wall: `"on": false` is an unlisted preview with a form th
 
 Before `"on": true`: everything on the memory wall's list except the photo upload, two shelves installed in our own kitchen with the time written down, the maker's price and delivery time checked again, Oleg's yes to the prices.
 
+## Condo watch (`src/condo_watch.py`, `src/condo_watch.json`)
+
+A page of its own: water and humidity sensors, visits on a schedule and one owner page for a condo that stands empty. The visitor causes a leak on the floor plan, builds a plan and sees the price.
+Closed like the memory wall: `"on": false` is an unlisted preview with a form that cannot send, `"on": true` moves the page to `/lp/condo-watch/`.
+
+- a month costs the plan (`month`, `two`, `week`) + `room` for a third bedroom + `plants` - `neighbor` for each neighbor in the building; the kit, closing and opening are paid once. `cw.js` counts it, `condo_watch.py` writes the first state;
+- the floor plan is our own drawing, `src/condo_watch_plan.svg`; the owner page on it is a marked sample;
+- no door, motion or smoke sensors: that may be alarm work, which needs a license. Door codes and key places are never asked for on the page.
+
+Before `"on": true`: the LLC and insurance that covers a client's property in our care, an agreement checked by a lawyer (liability, renewal, canceling, keys), the kit tested in one home, a working owner page with alerts, an answer on sales tax.
+
 ## Seasons (`src/seasons.py`, `src/seasons.json`)
 
 The memory wall opened by a silent film: a finished wall in a 3D living room, one print comes alive, four family moments, back to the wall, in a loop. The film, a line and the order of the stories follow the calendar in Florida.

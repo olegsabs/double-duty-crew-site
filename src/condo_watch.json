@@ -1,0 +1,235 @@
+{
+ "on": false,
+ "preview": "/demo/condo-watch-vs3med75xh/",
+ "live": "/lp/condo-watch/",
+ "prices": {
+  "month": 89,
+  "two": 139,
+  "week": 219,
+  "kit": 199,
+  "room": 20,
+  "plants": 20,
+  "close": 149,
+  "open": 129,
+  "neighbor": 10
+ },
+ "neighbors": 3,
+ "title": "Condo watch while you are away: sensors and visits | Double Duty Crew",
+ "desc": "Water and humidity sensors listen around the clock, a real person visits on schedule and fixes small things on the spot. Build your plan and see the price.",
+ "h1": "You flew home. Your condo is looked after.",
+ "lead": "Sensors listen for water and humidity. A real person visits on schedule and fixes small things on the spot.",
+ "trouble": [
+  {
+   "id": "wash",
+   "name": "Washer hose leaks",
+   "steps": [
+    [
+     "2:14 AM",
+     "The sensor under the washer finds water. Your phone gets the alert, with your building's security number next to it."
+    ],
+    [
+     "2:20",
+     "You call security and they close the valve."
+    ],
+    [
+     "8:00",
+     "We see the alert and take the first free slot of the day."
+    ],
+    [
+     "Midday",
+     "Photos are on your page. We meet your plumber if you say yes."
+    ]
+   ]
+  },
+  {
+   "id": "ac",
+   "name": "A/C drain backs up",
+   "steps": [
+    [
+     "11:05 AM",
+     "Water by the A/C. The alert reaches you and us."
+    ],
+    [
+     "11:15",
+     "We call you and agree on an extra visit."
+    ],
+    [
+     "Midday",
+     "We dry the floor and take photos. An A/C company does the repair."
+    ],
+    [
+     "Evening",
+     "The sensor is dry again, and your page shows it."
+    ]
+   ]
+  },
+  {
+   "id": "hum",
+   "name": "Humidity creeps up",
+   "steps": [
+    [
+     "Tuesday",
+     "Humidity stays above 60%. Nobody could see it yet."
+    ],
+    [
+     "Same day",
+     "We text you: the A/C may not be keeping up."
+    ],
+    [
+     "Next visit",
+     "We check the setting and the filter and take photos."
+    ],
+    [
+     "After that",
+     "Still high? You call an A/C company while the walls are clean."
+    ]
+   ]
+  }
+ ],
+ "sizes": [
+  [
+   "1",
+   "Studio or 1 bedroom"
+  ],
+  [
+   "2",
+   "2 bedrooms"
+  ],
+  [
+   "3",
+   "3 bedrooms"
+  ]
+ ],
+ "plans": [
+  [
+   "month",
+   "Once a month",
+   1
+  ],
+  [
+   "two",
+   "Every two weeks",
+   2.1667
+  ],
+  [
+   "week",
+   "Every week",
+   4.3333
+  ]
+ ],
+ "extras": [
+  [
+   "plants",
+   "Water the plants at every visit",
+   " a month"
+  ],
+  [
+   "close",
+   "Close the condo when you leave",
+   ""
+  ],
+  [
+   "open",
+   "Get it ready for your return",
+   ""
+  ]
+ ],
+ "steps": [
+  [
+   "We set up the sensors",
+   "By the sink, the bathroom, the washer and the A/C, plus one for humidity. We test each one with a wet cloth while you watch."
+  ],
+  [
+   "You fly home",
+   "We visit on schedule: water, A/C, fridge, windows, terrace. A loose hinge or a dead bulb gets fixed on the same visit."
+  ],
+  [
+   "You see it on one page",
+   "Temperature, humidity, every sensor and photos from the last visit. If something needs money, you see the price and say yes or no."
+  ]
+ ],
+ "facts": [
+  [
+   "76°F",
+   "inside"
+  ],
+  [
+   "54%",
+   "humidity"
+  ],
+  [
+   "Dry",
+   "all water sensors"
+  ],
+  [
+   "July 28",
+   "next visit"
+  ]
+ ],
+ "visit": [
+  [
+   "Faucets, toilets, under the sinks",
+   "dry"
+  ],
+  [
+   "Water run for 2 minutes",
+   "done"
+  ],
+  [
+   "A/C cooling, drain pan",
+   "dry"
+  ],
+  [
+   "Fridge",
+   "running"
+  ],
+  [
+   "Windows and terrace door",
+   "closed"
+  ],
+  [
+   "Kitchen cabinet hinge",
+   "tightened"
+  ]
+ ],
+ "honest": [
+  [
+   "A sensor warns.",
+   "It does not shut the water off. Without power or internet in the condo it goes quiet, and your page shows that the connection is lost."
+  ],
+  [
+   "We answer 8 AM to 8 PM.",
+   "The alert reaches your phone at any hour. At night your building's security is the fastest help."
+  ],
+  [
+   "We look and fix small things.",
+   "This is not an inspection. Plumbing, electrical and A/C repairs go to a licensed company, and we can let them in."
+  ]
+ ],
+ "faq": [
+  [
+   "Do I need internet in the condo?",
+   "Yes. The sensors use your internet and power. If you switch the internet off for the season, tell us before we set anything up."
+  ],
+  [
+   "Why does a neighbor lower my price?",
+   "Most of our time goes into driving and parking. With two condos in one building we make one trip, so everyone there pays less."
+  ],
+  [
+   "Can I stop?",
+   "Yes. You cancel the same way you signed up, and the written agreement says how your keys come back."
+  ],
+  [
+   "What if the visit finds something bigger?",
+   "You get photos and a price first. Nothing is repaired or bought until you say yes."
+  ],
+  [
+   "What about a hurricane?",
+   "We do not visit during an evacuation or a storm. Before one we can bring the terrace furniture in, if there is time and the building lets us in."
+  ],
+  [
+   "How do you get in?",
+   "The way your building prefers: a key at the front desk or a code. You put our names on the building's list first. Never send a code through this page."
+  ]
+ ]
+}
