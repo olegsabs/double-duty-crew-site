@@ -915,10 +915,10 @@
    "at": "a",
    "kind": "price",
    "to": "/answers/airbnb-rental-setup-cost-south-florida/",
-   "en": "Getting a unit ready for renters? Two of us for up to 4 hours: $[P1]",
-   "ru": "Готовите квартиру к сдаче? Двое мастеров, до 4 часов работы: $[P1]",
-   "uk": "Готуєте квартиру до здачі? Двоє майстрів, до 4 годин роботи: $[P1]",
-   "es": "¿Alista una unidad para alquilarla? Dos personas, hasta 4 horas: $[P1]"
+   "en": "Getting a unit ready for renters? One task from $[MIN], two of us up to 4 hours: $[P1]",
+   "ru": "Готовите квартиру к сдаче? Одна работа от $[MIN], двое мастеров до 4 часов: $[P1]",
+   "uk": "Готуєте квартиру до здачі? Одна робота від $[MIN], двоє майстрів до 4 годин: $[P1]",
+   "es": "¿Alista una unidad para alquilar? Una tarea desde $[MIN], los dos hasta 4 horas: $[P1]"
   },
   {
    "at": "s3",

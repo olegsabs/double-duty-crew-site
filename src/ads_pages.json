@@ -1424,7 +1424,7 @@
       {
        "k": "setup",
        "t": "Setup Half Day",
-       "p": "Two of us, up to 4 hours, the whole home.",
+       "p": "Both of us, up to 4 hours, the whole home. $[B4h/2] each.",
        "tag": "$[B4h]",
        "img": "setup-tile",
        "row": true,
@@ -1504,7 +1504,7 @@
    "sms": "Hi! Handyman visit. Here is a photo. My city: ",
    "sets": {
     "h": "Just moved in? Do it all at once",
-    "p": "One visit, one price.",
+    "p": "Visits start at $[MIN]. When the list is long, take a set or both of us for half a day.",
     "cards": [
      {
       "id": "movein",
@@ -1544,7 +1544,7 @@
       "done": "On your list",
       "items": [
        {
-        "t": "Two of us, up to 4 hours"
+        "t": "Both of us, up to 4 hours, $[B4h/2] each"
        },
        {
         "t": "Furniture built and anchored"
@@ -2748,7 +2748,7 @@
    "talk": "Rather talk?",
    "back": "Back",
    "how_h": "How we work",
-   "lead": "Furniture built, TV and curtains up, boxes out. Two of us, half a day: $[B4h].",
+   "lead": "Furniture built, TV and curtains up, boxes out. One price for your list, from $[MINF]. Half a day with both of us: $[B4h], $[B4h/2] each.",
    "taps": "Tap your list, see the price",
    "win": {
     "h": "Still living out of boxes?",
@@ -2757,7 +2757,7 @@
     "alt": "A room full of boxes turns into a bedroom with a bed, a TV, curtains, a picture and a plant",
     "say": "Build, hang, clear the boxes. You come back to a home.",
     "keep": "If something we mounted comes loose within 12 months, or something we assembled within 90 days, we come back and fix it free.",
-    "small": "A drawn example. Two of us, up to 4 hours: $[B4h]. A full day: $[B4].",
+    "small": "A drawn example. Visits start at $[MINF]. Both of us, up to 4 hours: $[B4h], $[B4h/2] each. A full day, up to 8 hours: $[B4], $[B4/2] each.",
     "sizes": [
      7240,
      7228,
@@ -2833,7 +2833,7 @@
       {
        "k": "setup",
        "t": "Half day",
-       "p": "Two of us, up to 4 hours, your whole list.",
+       "p": "Both of us, up to 4 hours, your whole list. $[B4h/2] each.",
        "tag": "$[B4h]",
        "img": "setup-tile",
        "row": true,
@@ -2860,7 +2860,7 @@
       {
        "k": "day",
        "t": "Full day",
-       "p": "Two of us, up to 8 hours.",
+       "p": "Both of us, up to 8 hours. $[B4/2] each.",
        "tag": "$[B4]",
        "img": "movein-tile",
        "row": true,
@@ -3129,7 +3129,7 @@
    "sms": "Hi! New home setup. Here is a photo of the boxes. My city: ",
    "sets": {
     "h": "Do it all at once",
-    "p": "One visit, one price.",
+    "p": "Visits start at $[MINF]. When the list is long, both of us come for half a day or a full day.",
     "cards": [
      {
       "id": "setup",
@@ -3143,7 +3143,7 @@
       "done": "On your list",
       "items": [
        {
-        "t": "Two of us, up to 4 hours"
+        "t": "Both of us, up to 4 hours, $[B4h/2] each"
        },
        {
         "t": "Furniture built and anchored"
@@ -3172,7 +3172,7 @@
       "done": "On your list",
       "items": [
        {
-        "t": "Two of us, up to 8 hours"
+        "t": "Both of us, up to 8 hours, $[B4/2] each"
        },
        {
         "t": "Furniture built and anchored"

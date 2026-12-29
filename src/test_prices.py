@@ -36,6 +36,8 @@ SKIP = ("gift", "pay", "money", "hq", "j", "privacy", "terms", "check")
 OK = {2500, 500, 1500, 4000, 10000, 0, 1}
 # The ladder of visits names the share of each of two people: half of a price, so its moved value is half as big.
 HALVES = ("B4h", "B4")
+# The ad pages say what the visit for two is made of, too.
+SHARES_LP = tuple(os.path.join("lp", s, "index.html") for s in ("new-home-setup", "handyman"))
 LADDER = tuple(os.path.normpath(os.path.join(lang, page)) for lang in ("", "ru", "uk", "es") for page in ("index.html", "services/setup-day/index.html"))
 # What stores ask for the closet systems themselves (closets_guide.json): not ours, and only on this page.
 STORE = {os.path.join("services", "closets", "index.html"): {150, 340, 400, 1100, 2100, 3400},
@@ -93,7 +95,9 @@ def main():
     ladder = {f if os.sep in f else os.path.join(".", f) for f in LADDER}
     for f in ladder:
         assert was <= set(now[f]) and new <= set(moved[f]), (f, "a share in the ladder of visits does not follow its price")
-    halves = ladder | {os.path.join(".", "v2.js")}
+    for f in SHARES_LP:
+        assert P["B4h"] // 2 in now[f] and (P["B4h"] + MOVE) // 2 in moved[f], (f, "the share of each of us does not follow the price of the half day")
+    halves = ladder | set(SHARES_LP) | {os.path.join(".", "v2.js")}
     stuck = {f: sorted({n for n in ns if n < 5000 and n not in OK | store(f) | (new if f in halves else set())}) for f, ns in moved.items()}
     stuck = {f: ns for f, ns in stuck.items() if ns}
     assert not stuck, stuck

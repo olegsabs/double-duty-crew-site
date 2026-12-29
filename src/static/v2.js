@@ -268,9 +268,9 @@ const locales = {
     "Setup Day: su casa lista esta noche"
   ],
   "setup.lead": [
-    "Нас двое, один день, одна фиксированная цена. Точную цену вы знаете до начала, а в конце получаете фото каждой вещи.",
-    "Нас двоє, один день, одна фіксована ціна. Точну ціну ви знаєте до початку, а наприкінці отримуєте фото кожної речі.",
-    "Somos dos, un día, un precio fijo. Usted sabe el precio exacto antes de empezar y recibe fotos de cada pieza al terminar."
+    "Пришлите список. Ответим фиксированной ценой именно за него и самым коротким визитом, в который он помещается. Цену вы знаете до начала, а в конце получаете фото каждой вещи.",
+    "Надішліть список. Відповімо фіксованою ціною саме за нього і найкоротшим візитом, у який він уміщується. Ціну ви знаєте до початку, а наприкінці отримуєте фото кожної речі.",
+    "Envíenos su lista. Le mandamos un precio fijo por exactamente eso y la visita más corta en la que cabe. Usted sabe el precio antes de empezar y recibe fotos de cada pieza al terminar."
   ],
   "setup.inc1": [
     "Собираем мебель и крепим её к стене",

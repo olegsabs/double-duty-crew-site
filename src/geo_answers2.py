@@ -195,7 +195,7 @@ ANSWERS2 = [
         "services": ["home-setup", "furniture-assembly"],
         "en": {
             "q": "How much does it cost to set up an Airbnb or rental unit with furniture, TV and art in South Florida?",
-            "a": "Double Duty Crew sets up a short-term rental for $[P1]: two people for up to 4 hours of assembly, hanging and small items. A full launch setup of a rental unit with the furniture already on site is $[P2studio] for a studio, $[P2br1] for a 1-bedroom and $[P2br2] for a 2-bedroom. We do not transport furniture in our vehicle, so the furniture and boxes must be delivered to the unit first.",
+            "a": "Double Duty Crew sets up short-term rentals from $[MIN] for one task: send your list and we text you a fixed price for exactly that. The rental setup package is $[P1]: two people for up to 4 hours of assembly, hanging and small items. A full launch setup of a rental unit with the furniture already on site is $[P2studio] for a studio, $[P2br1] for a 1-bedroom and $[P2br2] for a 2-bedroom. We do not transport furniture in our vehicle, so the furniture and boxes must be delivered to the unit first.",
             "steps": ["Send the furniture list with brands and models, the TV sizes, and photos of the rooms and walls.",
                       "Schedule the store deliveries before our day, and book the service elevator and vendor hours with the building if it requires them.",
                       "On the day we assemble furniture, mount TVs, hang art, mirrors and curtains, and anchor tall pieces to the wall.",
@@ -205,7 +205,7 @@ ANSWERS2 = [
         },
         "ru": {
             "q": "Сколько стоит подготовить квартиру под Airbnb или аренду (мебель, телевизор, картины) в Южной Флориде?",
-            "a": "Double Duty Crew готовит квартиру под краткосрочную аренду за $[P1]: двое мастеров до 4 часов на сборку, навешивание и мелкие задачи. Полная подготовка арендной квартиры к запуску, когда мебель уже на месте, стоит $[P2studio] за студию, $[P2br1] за 1 спальню и $[P2br2] за 2 спальни. Мебель на своей машине мы не возим, поэтому мебель и коробки должны быть доставлены в квартиру заранее.",
+            "a": "Double Duty Crew готовит квартиры под краткосрочную аренду от $[MIN] за одну работу: пришлите список, и мы ответим фиксированной ценой именно за него. Пакет подготовки стоит $[P1]: двое мастеров до 4 часов на сборку, навешивание и мелкие задачи. Полная подготовка арендной квартиры к запуску, когда мебель уже на месте, стоит $[P2studio] за студию, $[P2br1] за 1 спальню и $[P2br2] за 2 спальни. Мебель на своей машине мы не возим, поэтому мебель и коробки должны быть доставлены в квартиру заранее.",
             "steps": ["Пришлите список мебели с брендами и моделями, размеры телевизоров и фото комнат и стен.",
                       "Назначьте доставку из магазинов до нашего дня и, если здание требует, забронируйте грузовой лифт и часы для подрядчиков.",
                       "В день работы собираем мебель, вешаем телевизоры, картины, зеркала и шторы, крепим высокую мебель к стене.",
@@ -215,7 +215,7 @@ ANSWERS2 = [
         },
         "uk": {
             "q": "Скільки коштує підготувати квартиру під Airbnb чи оренду (меблі, телевізор, картини) у Південній Флориді?",
-            "a": "Double Duty Crew готує квартиру під короткострокову оренду за $[P1]: двоє майстрів до 4 годин на збирання, навішування та дрібні завдання. Повна підготовка орендної квартири до запуску, коли меблі вже на місці, коштує $[P2studio] за студію, $[P2br1] за 1 спальню і $[P2br2] за 2 спальні. Меблі своєю машиною ми не возимо, тож меблі та коробки мають бути доставлені в квартиру заздалегідь.",
+            "a": "Double Duty Crew готує квартири під короткострокову оренду від $[MIN] за одну роботу: надішліть список, і ми відповімо фіксованою ціною саме за нього. Пакет підготовки коштує $[P1]: двоє майстрів до 4 годин на збирання, навішування та дрібні завдання. Повна підготовка орендної квартири до запуску, коли меблі вже на місці, коштує $[P2studio] за студію, $[P2br1] за 1 спальню і $[P2br2] за 2 спальні. Меблі своєю машиною ми не возимо, тож меблі та коробки мають бути доставлені в квартиру заздалегідь.",
             "steps": ["Надішліть список меблів із брендами й моделями, розміри телевізорів і фото кімнат та стін.",
                       "Призначте доставку з магазинів до нашого дня і, якщо будівля вимагає, забронюйте вантажний ліфт і години для виконавців.",
                       "У день роботи збираємо меблі, вішаємо телевізори, картини, дзеркала та штори, кріпимо високі меблі до стіни.",
@@ -225,7 +225,7 @@ ANSWERS2 = [
         },
         "es": {
             "q": "¿Cuánto cuesta preparar un Airbnb o una unidad de alquiler (muebles, TV, cuadros) en el sur de Florida?",
-            "a": "Double Duty Crew prepara una unidad de alquiler de corto plazo por $[P1]: dos personas hasta 4 horas de armado, colgado y tareas pequeñas. La preparación completa de una unidad de alquiler con los muebles ya en el lugar cuesta $[P2studio] por un estudio, $[P2br1] por 1 habitación y $[P2br2] por 2 habitaciones. No transportamos muebles en nuestro vehículo, así que los muebles y las cajas deben entregarse en la unidad antes.",
+            "a": "Double Duty Crew prepara unidades de alquiler de corto plazo desde $[MIN] por una tarea: envíe su lista y le mandamos por mensaje un precio fijo por exactamente eso. El paquete de preparación cuesta $[P1]: dos personas hasta 4 horas de armado, colgado y tareas pequeñas. La preparación completa de una unidad de alquiler con los muebles ya en el lugar cuesta $[P2studio] por un estudio, $[P2br1] por 1 habitación y $[P2br2] por 2 habitaciones. No transportamos muebles en nuestro vehículo, así que los muebles y las cajas deben entregarse en la unidad antes.",
             "steps": ["Envíe la lista de muebles con marcas y modelos, los tamaños de los TV y fotos de los cuartos y paredes.",
                       "Programe las entregas de las tiendas antes de nuestro día y, si el edificio lo pide, reserve el elevador de servicio y el horario para proveedores.",
                       "Ese día armamos los muebles, montamos los TV, colgamos cuadros, espejos y cortinas y anclamos a la pared las piezas altas.",

@@ -242,7 +242,7 @@
       "side": "left",
       "h": "One day. One price.",
       "big": "<span class=\"v2-film-whole\">One day.</span> <span class=\"v2-film-whole\">One price.</span>",
-      "p": "Half day $[B4h]. Full day $[B4]."
+      "p": "One task from $[MIN]. Half day for two $[B4h], full day $[B4]."
      },
      {
       "id": "done",
@@ -296,7 +296,7 @@
       "side": "left",
       "h": "Один день. Одна цена.",
       "big": "<span class=\"v2-film-whole\">Один день.</span> <span class=\"v2-film-whole\">Одна цена.</span>",
-      "p": "Полдня $[B4h]. День $[B4]."
+      "p": "Одна работа от $[MIN]. Полдня вдвоём $[B4h], день $[B4]."
      },
      {
       "id": "done",
@@ -350,7 +350,7 @@
       "side": "left",
       "h": "Один день. Одна ціна.",
       "big": "<span class=\"v2-film-whole\">Один день.</span> <span class=\"v2-film-whole\">Одна ціна.</span>",
-      "p": "Пів дня $[B4h]. День $[B4]."
+      "p": "Одна робота від $[MIN]. Пів дня вдвох $[B4h], день $[B4]."
      },
      {
       "id": "done",
@@ -404,7 +404,7 @@
       "side": "left",
       "h": "Un día. Un precio.",
       "big": "<span class=\"v2-film-whole\">Un día.</span> <span class=\"v2-film-whole\">Un precio.</span>",
-      "p": "Medio día $[B4h]. Completo $[B4]."
+      "p": "Una tarea desde $[MIN]. Medio día los dos $[B4h], completo $[B4]."
      },
      {
       "id": "done",
