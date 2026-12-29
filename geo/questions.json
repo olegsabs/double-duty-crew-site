@@ -174,7 +174,7 @@
     "Water: main valve off, ice maker off, water heater set per your building's rules.",
     "Air: AC left on a humidity-safe setting (many owners use the high 70s to low 80s °F) and a fresh filter.",
     "Kitchen: fridge emptied and cleaned, or left running with nothing perishable.",
-    "Balcony: furniture, plants and anything loose brought inside before hurricane season.",
+    "Balcony: furniture, plants and anything loose brought inside before hurricane season, except a propane cylinder: it must never be stored indoors.",
     "Electronics unplugged, windows and doors locked, photos of every room for your records.",
     "Leave a key and contact with the front desk or your manager for storm checks."
    ],
@@ -184,7 +184,7 @@
     "Water: main valve off, ice maker off, water heater set per your building's rules.",
     "Air: AC left on a humidity-safe setting (many owners use the high 70s to low 80s °F) and a fresh filter.",
     "Kitchen: fridge emptied and cleaned, or left running with nothing perishable.",
-    "Balcony: furniture, plants and anything loose brought inside before hurricane season.",
+    "Balcony: furniture, plants and anything loose brought inside before hurricane season, except a propane cylinder: it must never be stored indoors.",
     "Electronics unplugged, windows and doors locked, photos of every room for your records.",
     "Leave a key and contact with the front desk or your manager for storm checks.",
     "AC, plumbing or electrical problems we find go on the photo report for a licensed pro; we don't repair them."
@@ -285,9 +285,9 @@
     "uk": "Як підготувати балкон кондо до урагану в Miami-Dade або Broward?",
     "es": "¿Cómo preparo el balcón de un condominio para un huracán en Miami-Dade o Broward?"
    },
-   "answer": "Bring everything off the balcony that wind can lift: furniture, planters, grills, decor and cushions. Close and lock sliding doors, lower blinds, move valuables away from glass, and follow your building's shutter and evacuation instructions. If you are away, Double Duty Crew can do the storm prep and send photos, from $295.",
+   "answer": "Bring everything off the balcony that wind can lift: furniture, planters, the grill, decor and cushions. Do not bring a propane cylinder inside: indoors a leak can cause a fire or an explosion. Close and lock sliding doors, lower blinds, move valuables away from glass, and follow your building's shutter and evacuation instructions. If you are away, Double Duty Crew can do the storm prep and send photos, from $295.",
    "steps": [
-    "Balcony cleared completely; heavy planters moved inside by two people.",
+    "Balcony cleared completely; heavy planters moved inside by two people. The propane cylinder comes off the grill and stays out of the condo, the storage room and the garage: ask your building or a propane dealer where it can go before the storm.",
     "Sliding doors locked, towels at door tracks where water gets in.",
     "Shutters or panels: your building's rules decide who installs them; we can help with ones that need no tools beyond the building's instructions.",
     "Fridge set cold, electronics unplugged, photos of each room sent to you.",
@@ -295,9 +295,11 @@
    ],
    "limits": "We do not do roof, window replacement, electrical or structural work.",
    "spoken_facts": [
-    "Bring everything off the balcony that wind can lift: furniture, planters, grills, decor and cushions.",
+    "Bring everything off the balcony that wind can lift: furniture, planters, the grill, decor and cushions.",
+    "Do not bring a propane cylinder inside: indoors a leak can cause a fire or an explosion.",
     "Close and lock sliding doors, lower blinds, move valuables away from glass, and follow your building's shutter and evacuation instructions.",
     "Balcony cleared completely; heavy planters moved inside by two people.",
+    "The propane cylinder comes off the grill and stays out of the condo, the storage room and the garage: ask your building or a propane dealer where it can go before the storm.",
     "Sliding doors locked, towels at door tracks where water gets in.",
     "Shutters or panels: your building's rules decide who installs them; we can help with ones that need no tools beyond the building's instructions.",
     "Fridge set cold, electronics unplugged, photos of each room sent to you.",
