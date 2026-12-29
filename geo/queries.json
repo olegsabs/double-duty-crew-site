@@ -250,6 +250,9 @@
   },
     {"id": 41, "q": "can you hide TV wires in a concrete condo wall", "lang": "en", "intent": "informational", "page": "hide-tv-wires-condo"},
     {"id": 42, "q": "how long does it take to assemble an IKEA PAX wardrobe", "lang": "en", "intent": "informational", "page": "ikea-pax-assembly-time"},
-    {"id": 43, "q": "how to hang a heavy mirror on a concrete wall in a condo", "lang": "en", "intent": "informational", "page": "hang-heavy-mirror-art-concrete-wall"}
+    {"id": 43, "q": "how to hang a heavy mirror on a concrete wall in a condo", "lang": "en", "intent": "informational", "page": "hang-heavy-mirror-art-concrete-wall"},
+    {"id": 44, "q": "peel and stick wallpaper pattern doesn't match in corners what to do", "lang": "en", "intent": "problem"},
+    {"id": 45, "q": "how many rolls of wallpaper for a small hallway with doors", "lang": "en", "intent": "informational"},
+    {"id": 46, "q": "не хватило обоев и не сходится рисунок что делать", "lang": "ru", "intent": "problem"}
  ]
 }

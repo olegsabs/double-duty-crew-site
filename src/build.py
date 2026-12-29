@@ -2271,7 +2271,7 @@ def service_page(lang, s):
   <div class="cta"><a class="btn btn-accent" href="#quote">{t['quote_btn']}{icon("right")}</a><a class="btn btn-light" href="{sms_href()}" data-ev="sms">{t['text_btn']}</a></div>
   </div>{rate_card(lang, s)}</div>
 </div></section>
-{service_film(s, lang)}{guide}{sec(t['includes'], f'<ul class="ticks">{do}</ul>' + dont_block + LK.on(_ME, lang, f'/services/{s["slug"]}/', 'do'))}
+{service_film(s, lang)}{guide}{sec(t['includes'], f'<ul class="ticks">{do}</ul>' + dont_block + LK.on(_ME, lang, f'/services/{s["slug"]}/', 'do') + LK.on(_ME, lang, f'/services/{s["slug"]}/', 'more'))}
 {hang_sec(lang) if s['slug'] == 'small-repairs' else ''}{reviews_sec(lang, s['slug'])}
 {measure}{faq_html(t, c['faq'], LK.on(_ME, lang, f'/services/{s["slug"]}/', 'faq'))}
 {form(t, service=c['name'])}
@@ -2440,6 +2440,7 @@ import geo as G  # noqa: E402
 import answer_videos as AV  # noqa: E402
 import answer_carousels as AC  # noqa: E402
 import furniture_reviews as FR  # noqa: E402
+import guides as GD  # noqa: E402
 import links as LK  # noqa: E402
 
 SVC_BY_SLUG = {s["slug"]: s for s in SERVICES}
@@ -2772,6 +2773,7 @@ def llms_txt():
     lines += ["", "## City services", ""] + [f"- [{G.CS_T[sv]['en']['h1'].format(c=a['city'])}]({SITE['domain']}{cs_url('en', a['slug'], sv)})" for a in CS_AREAS for sv in G.CITY_SERVICES]
     lines += ["", "## Double Duty TV", "", f"- [{G.TV_HUB['en']['h1']}]({SITE['domain']}{tv_url('en')}): {G.TV_HUB['en']['lead']}"] + [f"- [{a['en']['q']}]({SITE['domain']}{tv_url('en', a['slug'])})" for a in G.TV_ARTICLES]
     lines += ["", "## Furniture we built and reviewed", ""] + [f"- [{r['en']['link']}]({SITE['domain']}{FR.url(sys.modules[__name__], 'en', r)}): {r['en']['lead']}" for r in FR.REVIEWS]
+    lines += ["", "## Guides from our own jobs", ""] + [f"- [{g['en']['link']}]({SITE['domain']}{GD.url(sys.modules[__name__], 'en', g)}): {g['en']['lead']}" for g in GD.GUIDES]
     lines += ["", "## Reviews (verbatim, from our public profiles)", ""] + [f'- "{txt}" — {who}, {src}' for txt, who, src in REVIEWS]
     lines += ["", "## Profiles", ""] + [f"- {n}: {u}" for n, u in profiles()]
     lines += ["", "## Other languages", "", f"- [Русская версия]({SITE['domain']}/ru/)", f"- [Українська версія]({SITE['domain']}/uk/)", f"- [Versión en español]({SITE['domain']}/es/)"]
@@ -2934,6 +2936,8 @@ def main(out):
         write(out, FR.hub_url(_me, lang), FR.hub(_me, lang)); urls.append(FR.hub_url(_me, lang))
         for r in FR.REVIEWS:
             write(out, FR.url(_me, lang, r), FR.page(_me, lang, r)); urls.append(FR.url(_me, lang, r))
+        for g in GD.GUIDES:
+            write(out, GD.url(_me, lang, g), GD.page(_me, lang, g)); urls.append(GD.url(_me, lang, g))
     for lang in LANGS:
         write(out, PREFIX[lang] + "/review/", review_page(lang))
     # v2.js carries three.js packed inside for a three-file preview. The site serves it as a file of its own,
@@ -2952,6 +2956,7 @@ def main(out):
     shutil.copytree(os.path.join(here, "static", "work"), os.path.join(out, "work"), dirs_exist_ok=True)
     shutil.copytree(os.path.join(here, "static", "lp"), os.path.join(out, "lp"), dirs_exist_ok=True)  # stock photos of the ad pages, sources in src/lp_photos.json
     shutil.copytree(os.path.join(here, "static", "furniture-reviews"), os.path.join(out, "furniture-reviews"), dirs_exist_ok=True)  # our own photos of the pieces we reviewed
+    shutil.copytree(os.path.join(here, "static", "guides"), os.path.join(out, "guides"), dirs_exist_ok=True)  # our own photos of the jobs in the guides
     shutil.copytree(os.path.join(here, "static", "seasons"), os.path.join(out, "seasons"), dirs_exist_ok=True)  # scenes and stories, stock photos, sources in src/seasons.json
     shutil.copytree(os.path.join(here, "static", "pick"), os.path.join(out, "pick"), dirs_exist_ok=True)  # pictures of the request form, our own 3D
     shutil.copytree(os.path.join(here, "static", "rooms"), os.path.join(out, "rooms"), dirs_exist_ok=True)  # the rooms of the home plan: empty room + one layer per thing
@@ -2983,6 +2988,7 @@ def main(out):
     groups += [{l: answer_url(l) for l in LANGS}] + [{l: answer_url(l, a["slug"]) for l in LANGS} for a in G.ANSWERS]
     groups += [{l: cs_url(l, a["slug"], sv) for l in LANGS} for a in CS_AREAS for sv in G.CITY_SERVICES]
     groups += [{l: FR.hub_url(_me, l) for l in LANGS}] + [{l: FR.url(_me, l, r) for l in LANGS} for r in FR.REVIEWS]
+    groups += [{l: GD.url(_me, l, g) for l in LANGS} for g in GD.GUIDES]
     groups += [{l: tv_url(l) for l in LANGS}] + [{l: tv_url(l, a["slug"]) for l in LANGS} for a in G.TV_ARTICLES]
     sm = ""
     for g in groups:
