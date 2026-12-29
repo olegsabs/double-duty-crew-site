@@ -167,10 +167,10 @@
    "at": "s1",
    "kind": "also",
    "to": "/services/tv-mounting/",
-   "en": "TV standing on a console? On the wall a child cannot pull it over",
-   "ru": "Телевизор стоит на тумбе? Со стены ребёнок его на себя не стянет",
-   "uk": "Телевізор стоїть на тумбі? Зі стіни дитина його на себе не стягне",
-   "es": "¿El TV está sobre un mueble? En la pared un niño no puede tirárselo encima"
+   "en": "TV standing on a console? On the wall it is much harder for a child to pull down",
+   "ru": "Телевизор стоит на тумбе? Со стены ребёнку стянуть его намного труднее",
+   "uk": "Телевізор стоїть на тумбі? Зі стіни дитині стягнути його набагато важче",
+   "es": "¿El TV está sobre un mueble? En la pared es mucho más difícil que un niño lo tire"
   },
   {
    "at": "s3",
