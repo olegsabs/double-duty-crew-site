@@ -1,0 +1,39 @@
+/* The newsletter: the form (.nl), its page and the landing of our letters. Tokens come from styles.css. */
+.nl{position:relative;max-width:620px}
+.nl-l{display:block;margin-bottom:7px;font-size:14px;font-weight:550}
+.nl-row{display:grid;gap:10px}
+.nl :is(input[type=email],input[inputmode=numeric]){width:100%;min-height:52px;padding:12px 14px;border:1px solid var(--rule);border-radius:var(--r-field);background:var(--paper);color:var(--ink);font-size:17px}
+.nl input[aria-invalid=true]{border-color:var(--text-coral)}
+.nl .btn{justify-content:center;min-height:52px}
+.nl .btn[disabled]{opacity:.6}
+.nl-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.nl-note:empty{display:none}
+.nl-note{margin-top:10px;font-size:15px;font-weight:550;color:var(--text-coral)}
+.nl .ts:not(:empty){margin-top:12px}
+.nl-fine{margin-top:14px;font-size:13px;line-height:1.5;color:var(--muted)}
+.nl-fine a{font-weight:600;color:var(--ink);text-underline-offset:3px}
+.nl-done{max-width:620px;padding:clamp(20px,2.6vw,32px);border-radius:var(--r-card);background:var(--paper);box-shadow:inset 0 0 0 1px var(--rule)}
+.nl-done h3{font:500 clamp(24px,2.4vw,32px)/1.12 var(--headline);letter-spacing:-.03em}
+.nl-done h3:focus{outline:0}
+.nl-done p{margin-top:10px;color:var(--muted);font-size:16px}
+.nl-done .nl{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.nl-done .nl .nl-row{grid-template-columns:minmax(0,150px) auto;justify-content:start}
+.nl-done .nl p{margin-top:8px;font-size:14px}
+.nl-done .nl .nl-note{color:var(--text-coral)}
+.nl-pals{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.nl-pals p{margin:0;font-weight:600;color:var(--ink)}
+.nl-top{display:grid;gap:clamp(28px,4vw,64px);align-items:center}
+.nl-top .nl{margin-top:clamp(22px,2.4vw,34px)}
+.nl-pic{display:none} /* on a phone the same corner is the first card below; hidden and lazy, it is not loaded */
+.nl-sub{margin-top:14px;color:var(--muted)}
+.nl-try{display:grid;gap:32px 28px;margin-top:clamp(22px,2.6vw,36px)}
+.nl-try a{display:block;text-decoration:none}
+.nl-try img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:6px}
+.nl-try h3{margin-top:16px;font-size:21px;text-decoration:underline;text-decoration-color:var(--rule);text-decoration-thickness:1px;text-underline-offset:5px}
+.nl-try a:hover h3{text-decoration-color:currentColor}
+.nl-try p{margin-top:8px;font-size:16px;color:var(--muted)}
+.nl-letter h1:focus{outline:0}
+.nl-letter .cta{margin-top:28px}
+@media(min-width:560px){.nl-row{grid-template-columns:minmax(0,1fr) auto}}
+@media(min-width:700px){.nl-try{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:900px){.nl-top{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}.nl-pic{display:block;width:100%;height:auto;aspect-ratio:5/6;object-fit:cover;border-radius:6px}}

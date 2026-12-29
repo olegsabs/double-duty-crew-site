@@ -53,6 +53,7 @@ SITE = {
     # "version" names the package of scroll frames on the ddc-shore Worker, e.g. "shore-1a2b3c4d" (never in docs/); empty means
     # there is none: the board stands still on its last picture and takes no scroll of its own.
     "coast": {"on": True, "version": "shore-219faa3d"},
+    "newsletter": True,  # src/newsletter.py; False takes it off the whole site
     "turnstile_sitekey": "0x4AAAAAAG5aL__Bjr9G7gDF",   # public site key; empty keeps the form on the text-message path
     "ga4_id": "G-NLW1N5JJJ5",  # e.g. "G-XXXXXXXXXX"
     "meta_pixel_id": "1816630559408556",  # Meta Pixel id; the Worker sends the same Lead server-side (worker/README.md)
@@ -818,7 +819,7 @@ def evening(t):
     <div class="eve-who"><p class="eve-h"><span class="eve-day">{two(day)}</span><span class="eve-night">{two(night)}</span></p></div>
     <div class="eve-who"><a class="eve-tel" href="tel:{SITE['phone_e164']}" data-ev="call">{SITE['phone_display']}</a><p>{escape(SITE['hours_' + lang])}</p><p>{escape(t['footer_area'])}</p>
       <div class="eve-say"><a href="mailto:{SITE['email']}" data-ev="email">{SITE['email']}</a>{say}</div></div>
-    <nav class="eve-list" aria-label="{escape(t['f_service'])}">{svcs}<a href="{answer_url(lang)}">{escape(G.ANSWER_T[lang]['hub_h'])}</a><a href="{FR.hub_url(sys.modules[__name__], lang)}">{EVE_REVIEWS[lang]}</a></nav>
+    <nav class="eve-list" aria-label="{escape(t['f_service'])}">{svcs}<a href="{answer_url(lang)}">{escape(G.ANSWER_T[lang]['hub_h'])}</a><a href="{FR.hub_url(sys.modules[__name__], lang)}">{EVE_REVIEWS[lang]}</a>{NL.foot_link(sys.modules[__name__], lang)}</nav>
     <div class="eve-end"><a class="eve-logo" href="{t['home']}" aria-label="Double Duty Crew">{logo()}</a><a href="/privacy/" data-ev="privacy">{escape(t['pp'])}</a><a href="/terms/" data-ev="terms">{escape(t['terms'])}</a><a class="eve-up" href="#top" data-ev="up">{escape(up)} ↑</a>
       <p class="eve-fine">{escape(t['fine'])}</p></div>
   </div>
@@ -2459,6 +2460,7 @@ import answer_videos as AV  # noqa: E402
 import answer_carousels as AC  # noqa: E402
 import furniture_reviews as FR  # noqa: E402
 import guides as GD  # noqa: E402
+import newsletter as NL
 import links as LK  # noqa: E402
 
 SVC_BY_SLUG = {s["slug"]: s for s in SERVICES}
@@ -2724,7 +2726,7 @@ def privacy_page():
                   " opened and which parts of the text stayed on your screen longest. That note stays on your device and reaches our own server only if you send the quote form, together with"
                   " your request, so we know which ads and pages bring people. Clearing this site's data in the browser erases it.")
     if SITE["turnstile_sitekey"]:
-        track += (" The quote form is protected from spam by Cloudflare Turnstile. When you use the form, Cloudflare checks that"
+        track += ((" The quote form and the newsletter form are" if SITE["newsletter"] else " The quote form is") + " protected from spam by Cloudflare Turnstile. When you use the form, Cloudflare checks that"
                   " a person is sending it and receives your IP address and browser details for that check.")
     if SITE["turnstile_sitekey"]:
         form_text = ("When you send the quote form, what you typed goes to our own server and from there to our phone,"
@@ -2739,7 +2741,7 @@ def privacy_page():
     body = f"""<h1>Privacy Policy</h1>
 <p class="lead">{SITE['name']} keeps as little about you as possible.</p>
 <h2>What we collect</h2>
-<p>Only what you give us when you ask for a quote or a job: your name, phone number, email address if you write to us by email, the address or building of the job, the details and photos of the job, and the texts, emails and calls you exchange with us.</p>
+<p>What you give us when you ask for a quote or a job: your name, phone number, email address if you write to us by email, the address or building of the job, the details and photos of the job, and the texts, emails and calls you exchange with us.{" If you sign up for our newsletter, your email address." if SITE["newsletter"] else ""}</p>
 <h2>How we use it</h2>
 <p>We use it to answer your request: to quote the job, confirm it, agree on a visit time, ask for photos, do the work, send your receipt and follow up on that job. Calls and texts to and from {SITE['phone_display']} may be handled by our AI assistant, and they pass through the phone and messaging providers that deliver them. We keep the messages and notes of the calls so we can handle your request.</p>
 <h2>Text messages (SMS)</h2>
@@ -2749,7 +2751,7 @@ def privacy_page():
 <p>{form_text}</p>
 <h2>Keeping and deleting</h2>
 <p>We keep job records for as long as we need them for the job, the receipt and our own bookkeeping. Ask us to delete your details at any time and we will, unless the law requires us to keep a record.</p>
-<h2>Visits to this site</h2>
+{NL.PRIVACY if SITE["newsletter"] else ""}<h2>Visits to this site</h2>
 <p>{track} The site is hosted on GitHub Pages, and the card payment page loads its fonts from Google Fonts; both see your IP address, as any web host does.</p>
 <h2>Contact</h2>
 <p>{SITE['name']} · <a href="mailto:{SITE['email']}">{SITE['email']}</a> · <a href="tel:{SITE['phone_e164']}">{SITE['phone_display']}</a></p>"""
@@ -2767,7 +2769,7 @@ def terms_page():
 <p>Message frequency varies. Message and data rates may apply.</p>
 <h2>Opt out and help</h2>
 <p>Reply STOP to opt out, HELP for help. After STOP we send one message confirming that you are unsubscribed and then no more texts. For help you can also call or text <a href="tel:{SITE['phone_e164']}">{SITE['phone_display']}</a> or write to <a href="mailto:{SITE['email']}">{SITE['email']}</a>.</p>
-<h2>Carriers</h2>
+{NL.TERMS if SITE["newsletter"] else ""}<h2>Carriers</h2>
 <p>Carriers are not liable for delayed or undelivered messages.</p>
 <h2>Privacy</h2>
 <p>We do not sell or share your SMS opt-in data or personal information with third parties for marketing purposes. See our <a href="/privacy/">Privacy Policy</a>.</p>
@@ -2792,6 +2794,7 @@ def llms_txt():
     lines += ["", "## Double Duty TV", "", f"- [{G.TV_HUB['en']['h1']}]({SITE['domain']}{tv_url('en')}): {G.TV_HUB['en']['lead']}"] + [f"- [{a['en']['q']}]({SITE['domain']}{tv_url('en', a['slug'])})" for a in G.TV_ARTICLES]
     lines += ["", "## Furniture we built and reviewed", ""] + [f"- [{r['en']['link']}]({SITE['domain']}{FR.url(sys.modules[__name__], 'en', r)}): {r['en']['lead']}" for r in FR.REVIEWS]
     lines += ["", "## Guides from our own jobs", ""] + [f"- [{g['en']['link']}]({SITE['domain']}{GD.url(sys.modules[__name__], 'en', g)}): {g['en']['lead']}" for g in GD.GUIDES]
+    lines += ["", "## Newsletter", "", f"- [{NL.W['en']['title']}]({SITE['domain']}/newsletter/): {NL.W['en']['desc']}"] if SITE["newsletter"] else []
     lines += ["", "## Reviews (verbatim, from our public profiles)", ""] + [f'- "{txt}" — {who}, {src}' for txt, who, src in REVIEWS]
     lines += ["", "## Profiles", ""] + [f"- {n}: {u}" for n, u in profiles()]
     lines += ["", "## Other languages", "", f"- [Русская версия]({SITE['domain']}/ru/)", f"- [Українська версія]({SITE['domain']}/uk/)", f"- [Versión en español]({SITE['domain']}/es/)"]
@@ -2956,6 +2959,9 @@ def main(out):
             write(out, FR.url(_me, lang, r), FR.page(_me, lang, r)); urls.append(FR.url(_me, lang, r))
         for g in GD.GUIDES:
             write(out, GD.url(_me, lang, g), GD.page(_me, lang, g)); urls.append(GD.url(_me, lang, g))
+        if SITE["newsletter"]:
+            write(out, NL.url(_me, lang), NL.page(_me, lang)); urls.append(NL.url(_me, lang))
+            write(out, NL.url(_me, lang) + "letter/", NL.letter(_me, lang))  # opened from our letters, not in the sitemap
     for lang in LANGS:
         write(out, PREFIX[lang] + "/review/", review_page(lang))
     # v2.js carries three.js packed inside for a three-file preview. The site serves it as a file of its own,
@@ -2970,6 +2976,8 @@ def main(out):
     write(out, "/v2.js", v2[:v2.rindex("/*", 0, i)] + "function packedThree(){return ''}" + v2[j + 2:])  # its texts name prices
     LK.check(_ME, set(urls))
     for f in ("styles.css", "app.js", "track.js", "photos.js", "photos.css", "ask.css", "ask.js", "lp.css", "lp.js", "mw.css", "mw.js", "fw.css", "fw.js", "ks.css", "ks.js", "cw.css", "cw.js", "season.css", "season.js", "v2.css", "foot.css", "film.css", "film.js", "film-service.css", "film-fraunces.woff2", "film-fraunces-OFL.txt", "coast.css", "coast.js", "favicon.svg", "og.png", "apple-touch-icon.png"):
+        shutil.copy(os.path.join(here, "static", f), os.path.join(out, f))
+    for f in NL.FILES if SITE["newsletter"] else ():
         shutil.copy(os.path.join(here, "static", f), os.path.join(out, f))
     shutil.copytree(os.path.join(here, "static", "work"), os.path.join(out, "work"), dirs_exist_ok=True)
     shutil.copytree(os.path.join(here, "static", "lp"), os.path.join(out, "lp"), dirs_exist_ok=True)  # stock photos of the ad pages, sources in src/lp_photos.json
@@ -3009,6 +3017,7 @@ def main(out):
     groups += [{l: FR.hub_url(_me, l) for l in LANGS}] + [{l: FR.url(_me, l, r) for l in LANGS} for r in FR.REVIEWS]
     groups += [{l: GD.url(_me, l, g) for l in LANGS} for g in GD.GUIDES]
     groups += [{l: tv_url(l) for l in LANGS}] + [{l: tv_url(l, a["slug"]) for l in LANGS} for a in G.TV_ARTICLES]
+    groups += [{l: NL.url(_me, l) for l in LANGS}] if SITE["newsletter"] else []
     sm = ""
     for g in groups:
         alts = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{SITE["domain"]}{g[l]}"/>' for l in LANGS)

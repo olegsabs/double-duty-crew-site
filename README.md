@@ -77,6 +77,13 @@ two widths each, no faces and nothing that tells the home apart. The share pictu
 `static/guides-rolls.js`. An interactive scene goes into `SCENES` and stands right after the trick.
 The wallpaper guide has one: the leaf wall, `src/leaf_wall.py`, files in `src/static/leaf-wall/`, how it is drawn, baked and built in `src/leaf_wall_3d/README.md`.
 
+## Newsletter (`src/newsletter.py`, `src/newsletter.json`)
+
+`/newsletter/` and the block at the end of every guide and furniture review: one field, the email. Then an optional ZIP and a link for friends (`/newsletter/?r=<code>`).
+The list, the confirmation letter and the sender's switch: `worker/README.md`, "Newsletter". `/newsletter/letter/` is where the buttons of our letters lead; it loads no analytics.
+`?source=<name>` in a link (a QR on a paper card, for example) says where the person came from. The rules stand at the top of the module.
+`"newsletter": False` in `SITE` takes it off the whole site. Deploy the Worker before the pages: a form without its Worker only shows an error.
+
 ## Links between pages (`src/links.py`, `src/links.json`)
 
 Rules for the words and the places: `principles/LINKS.md`. A new answer, guide or review goes out only with its own links and with two pages that lead to it; otherwise the build stops and prints the places

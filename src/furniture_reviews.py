@@ -350,6 +350,7 @@ def page(b, lang, r):
 {after(b, lang, r, c)}
 {b.sec(escape(c['paid_h']), f'<p>{escape(c["paid"])}</p><p class="from">{escape(c["src"])}</p>')}
 {share(b, lang, r, c)}
+{b.NL.block(b, lang, "review")}
 </article>
 {order(b, t, r, c, svc)}
 </main>
