@@ -2218,7 +2218,7 @@ HANG = {
     "es": {"h": "Colgamos lo que ya compró",
            "p": "Cuadros, espejos, lienzos, juegos de fotos. ¿Se cayeron las fotos adhesivas tipo Mixtiles? Volvemos a poner todo el juego, a nivel.",
            "rows": [("$[W4]", "Hasta 5 piezas", "Pequeñas o medianas, en una pared."), ("$[W4B]", "De 6 a 10 piezas", "Pequeñas o medianas, en una pared."),
-                    ("+ $[W3S]", "Cada pieza después de 10", "Hasta 60 cm. De 60 a 120 cm: $[W3M]. Las más grandes, desde $[W3L], con precio por foto.")],
+                    ("+ $[W3S]", "Cada pieza después de 10", "Hasta 24 pulgadas (61 cm). De 24 a 48 pulgadas (61 a 122 cm): $[W3M]. Las más grandes, desde $[W3L], con precio por foto.")],
            "do": ["Acordamos la distribución con usted antes de la primera pieza", "Marcado con láser, colgado y revisión del nivel", "Limpiamos la pared donde se despegaron las fotos"],
            "note": "Las tiras nuevas, los imanes y los ganchos especiales son suyos, o los llevamos al costo. No repintamos la pared. Nadie puede prometer cuánto aguanta una tira adhesiva, así que, donde la pieza lo permite, sugerimos ganchos y tornillos.",
            "ask": "Envíe una foto de la pared y del reverso de una pieza, cuántas son y su tamaño."},
@@ -2255,10 +2255,10 @@ WALLS = {
            "note": "Найменший виїзд коштує $[MIN], тож вигідно зібрати кілька справ в один список. Самі полиці, карнизи та жалюзі в ціну не входять. Робота вище 2,4 м: +$[LADDER] один раз за приїзд."},
     "es": {"h": "Repisas, cortinas y espejos: los precios", "p": "La misma visita, las mismas dos personas. Colgamos en drywall y en concreto.",
            "rows": [("$[W6]", "Hasta 2 repisas flotantes", "Cada repisa adicional: $[W6x]. Pared con perfiles metálicos: +$[METALSHELF]."),
-                    ("$[W5]", "Barra con las cortinas ya colgadas", "Primera ventana. Cada adicional: $[W5x]. Barra de más de 2.4 m o sobre una puerta corrediza: $[W5L]."),
+                    ("$[W5]", "Barra con las cortinas ya colgadas", "Primera ventana. Cada adicional: $[W5x]. Barra de más de 8 pies (2,44 m) o sobre una puerta corrediza: $[W5L]."),
                     ("$[W7]", "Persianas o cortina enrollable", "Primera ventana. Cada adicional: $[W7x]. Con motor a batería: $[W7m], luego $[W7mx]."),
-                    ("$[W3M]", "Espejo o cuadro de 60 a 120 cm", "Los más grandes, desde $[W3L], con precio por foto. Hasta 5 piezas pequeñas o medianas en una pared: $[W4].")],
-           "note": "La visita más pequeña cuesta $[MIN], así que conviene juntar varias cosas en una lista. Las repisas, barras y persianas no están incluidas en el precio. El trabajo a más de 2.4 m suma $[LADDER] una vez por visita."},
+                    ("$[W3M]", "Espejo o cuadro de 24 a 48 pulgadas (61 a 122 cm)", "Los más grandes, desde $[W3L], con precio por foto. Hasta 5 piezas pequeñas o medianas en una pared: $[W4].")],
+           "note": "La visita más pequeña cuesta $[MIN], así que conviene juntar varias cosas en una lista. Las repisas, barras y persianas no están incluidas en el precio. El trabajo a más de 8 pies (2,44 m) suma $[LADDER] una vez por visita."},
 }
 
 
