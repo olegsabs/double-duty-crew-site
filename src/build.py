@@ -2631,8 +2631,14 @@ def tv_article(lang, a):
     steps = "".join(f"<li>{escape(x)}{on(f's{i + 1}', '')}</li>" for i, x in enumerate(c["steps"]))
     note = (f'<p class="from">{escape(c["note"])}</p>' if c["note"] else "") + on("note")
     body = "".join(sec(escape(h2), f"<p>{escape(p)}</p>{on(f'h{i}')}") for i, (h2, p) in enumerate(c["sections"]))
+    if a.get("sizes"):  # screen edges by size, center of a 16:9 screen at 42 in
+        half = lambda d: d * 9 / 337 ** .5 / 2
+        cell = lambda x: f'{x:.0f}" ({x * 2.54:.0f} {"см" if lang in ("ru", "uk") else "cm"})'
+        rows = "".join(f'<tr><td>{d}"</td><td>{cell(42 - half(d))}</td><td>{cell(42 + half(d))}</td></tr>' for d in a["sizes"])
+        cols = "".join(f'<th scope="col" style="text-align:left;padding-right:12px">{escape(x)}</th>' for x in c["size_cols"])
+        body = sec(escape(c["size_h"]), f'<table class="prices"><thead><tr>{cols}</tr></thead><tbody>{rows}</tbody></table><p class="from">{escape(c["size_p"])}</p>') + body
     art_ld = {"@context": "https://schema.org", "@type": "Article", "headline": c["q"], "inLanguage": lang, "url": url,
-              "dateModified": a["updated"], "datePublished": a["updated"],
+              "dateModified": a["updated"], "datePublished": "2026-12-24",
               "author": {"@id": SITE["domain"] + "/#business"}, "publisher": {"@id": SITE["domain"] + "/#business"}}
     qa_ld = {"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": lang, "url": url,
              "mainEntity": [{"@type": "Question", "name": c["q"], "acceptedAnswer": {"@type": "Answer", "text": c["a"]}}]}

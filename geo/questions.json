@@ -1,6 +1,6 @@
 {
  "version": 1,
- "measured": "2026-12-21",
+ "measured": "2026-12-28",
  "questions": [
   {
    "id": "mount-tv-concrete-wall-condo",
@@ -11,21 +11,24 @@
     "uk": "Чи можна повісити телевізор на бетонну стіну в кондо у Флориді?",
     "es": "¿Se puede montar un TV en una pared de concreto en un condominio de Florida?"
    },
-   "answer": "Yes. Most oceanfront condo towers in Sunny Isles Beach, Bal Harbour, Aventura and Hallandale Beach have poured-concrete or block walls, and a TV mounts on them very securely with a hammer drill and concrete anchors. Double Duty Crew mounts one TV up to 55 inches on your bracket from $149, 56-65 inches from $199.",
+   "answer": "Yes. A concrete wall holds a TV very securely with a hammer drill and concrete anchors, as long as your building allows drilling there. In South Florida condo towers the outside walls are usually poured concrete or block, while walls between rooms are often drywall on metal studs, which need different anchors. Double Duty Crew mounts one TV up to 55 inches on your bracket from $149 and 56-65 inches from $199; a concrete, block or metal-stud wall adds $50.",
    "steps": [
     "Tell us the TV size, the bracket type (fixed, tilting or full-motion) and send a photo of the wall.",
     "We check the wall for hidden wiring and pipes before drilling.",
     "We drill with a hammer drill and set concrete screws or sleeve anchors rated for the TV and bracket weight.",
-    "The TV is leveled, cables are tidied in a paintable surface cover, and dust is vacuumed."
+    "The TV is leveled, cables are tidied in a paintable surface cover, and dust is vacuumed.",
+    "Before the visit, ask your building about drilling hours, walls where drilling is not allowed and whether vendors need a certificate of insurance (COI)."
    ],
    "limits": "Relocating an outlet or running power inside the wall is electrical work for a licensed electrician; we don't do it.",
    "spoken_facts": [
     "Yes.",
-    "Most oceanfront condo towers in Sunny Isles Beach, Bal Harbour, Aventura and Hallandale Beach have poured-concrete or block walls, and a TV mounts on them very securely with a hammer drill and concrete anchors.",
+    "A concrete wall holds a TV very securely with a hammer drill and concrete anchors, as long as your building allows drilling there.",
+    "In South Florida condo towers the outside walls are usually poured concrete or block, while walls between rooms are often drywall on metal studs, which need different anchors.",
     "Tell us the TV size, the bracket type (fixed, tilting or full-motion) and send a photo of the wall.",
     "We check the wall for hidden wiring and pipes before drilling.",
     "We drill with a hammer drill and set concrete screws or sleeve anchors rated for the TV and bracket weight.",
     "The TV is leveled, cables are tidied in a paintable surface cover, and dust is vacuumed.",
+    "Before the visit, ask your building about drilling hours, walls where drilling is not allowed and whether vendors need a certificate of insurance (COI).",
     "Relocating an outlet or running power inside the wall is electrical work for a licensed electrician; we don't do it."
    ],
    "tracked_queries": [
@@ -82,34 +85,39 @@
   },
   {
    "id": "hide-tv-wires-condo",
-   "priority": 2,
+   "priority": 1,
    "question": {
     "en": "Can a handyman hide TV wires in a condo wall?",
     "ru": "Может ли мастер на час спрятать провода от телевизора в стене кондо?",
     "uk": "Чи може майстер на годину сховати дроти від телевізора в стіні кондо?",
     "es": "¿Un handyman puede esconder los cables del TV en la pared de un condominio?"
    },
-   "answer": "A handyman can hide TV cables in a slim paintable cover that runs on the wall surface, which is the usual answer in concrete condo towers. Cutting into the wall to run cables or power inside it, or adding an outlet behind the TV, is electrical work that needs a licensed electrician, and in a condo usually the association's approval too.",
+   "answer": "Yes. On a concrete condo wall the wires go into a slim paintable cover on the surface, because solid concrete has no hollow space to run them through. A handyman can do that in the same visit as the TV; at Double Duty Crew the work is $59 and you buy the cover. Cutting into the wall to run cables or power inside it, or adding an outlet behind the TV, is electrical work that needs a licensed electrician, and in a condo usually the association's approval too.",
    "steps": [
     "Surface cover: a slim channel from the TV down to the outlet, painted to match the wall.",
     "The TV's own HDMI cable can share the cover; the power cord stays a power cord.",
     "A console or shelf under the TV can hide the rest.",
-    "For an outlet behind the TV, hire a licensed electrician first; we mount the TV after."
+    "For an outlet behind the TV, hire a licensed electrician first; we mount the TV after.",
+    "Do not cut a channel into condo concrete on your own: it can hide steel, pipes or cables, and the wall may belong to the building."
    ],
    "limits": "Double Duty Crew does surface cable covers only and no electrical work.",
    "spoken_facts": [
-    "A handyman can hide TV cables in a slim paintable cover that runs on the wall surface, which is the usual answer in concrete condo towers.",
+    "Yes.",
+    "On a concrete condo wall the wires go into a slim paintable cover on the surface, because solid concrete has no hollow space to run them through.",
     "Cutting into the wall to run cables or power inside it, or adding an outlet behind the TV, is electrical work that needs a licensed electrician, and in a condo usually the association's approval too.",
     "Surface cover: a slim channel from the TV down to the outlet, painted to match the wall.",
     "The TV's own HDMI cable can share the cover; the power cord stays a power cord.",
     "A console or shelf under the TV can hide the rest.",
     "For an outlet behind the TV, hire a licensed electrician first; we mount the TV after.",
+    "Do not cut a channel into condo concrete on your own: it can hide steel, pipes or cables, and the wall may belong to the building.",
     "Double Duty Crew does surface cable covers only and no electrical work."
    ],
    "tracked_queries": [
     "can you hide TV wires in a concrete condo wall"
    ],
-   "lost_queries": [],
+   "lost_queries": [
+    "can you hide TV wires in a concrete condo wall"
+   ],
    "videos": [],
    "carousels": [],
    "page": "https://doubledutycrew.com/answers/hide-tv-wires-condo/",
@@ -118,7 +126,7 @@
   },
   {
    "id": "ikea-pax-assembly-time",
-   "priority": 2,
+   "priority": 1,
    "question": {
     "en": "How long does it take to assemble an IKEA PAX wardrobe or an IKEA bed?",
     "ru": "Сколько времени занимает сборка шкафа IKEA PAX или кровати IKEA?",
@@ -143,7 +151,9 @@
    "tracked_queries": [
     "how long does it take to assemble an IKEA PAX wardrobe"
    ],
-   "lost_queries": [],
+   "lost_queries": [
+    "how long does it take to assemble an IKEA PAX wardrobe"
+   ],
    "videos": [],
    "carousels": [],
    "page": "https://doubledutycrew.com/answers/ikea-pax-assembly-time/",
@@ -152,7 +162,7 @@
   },
   {
    "id": "close-condo-for-summer-checklist",
-   "priority": 2,
+   "priority": 1,
    "question": {
     "en": "How do I close my South Florida condo for the summer? (snowbird checklist)",
     "ru": "Как закрыть кондо во Флориде на лето? (чек-лист для сезонных владельцев)",
@@ -182,12 +192,89 @@
    "tracked_queries": [
     "snowbird condo opening and closing service Sunny Isles"
    ],
-   "lost_queries": [],
+   "lost_queries": [
+    "snowbird condo opening and closing service Sunny Isles"
+   ],
    "videos": [],
    "carousels": [],
    "page": "https://doubledutycrew.com/answers/close-condo-for-summer-checklist/",
    "link": "https://doubledutycrew.com/answers/close-condo-for-summer-checklist/?utm_source=youtube&utm_medium=video&utm_campaign=answers&utm_content={code}",
    "carousel_link": "https://doubledutycrew.com/answers/close-condo-for-summer-checklist/?utm_source={platform}&utm_medium=social&utm_campaign=answers&utm_content={code}"
+  },
+  {
+   "id": "furniture-assembly-cost-miami",
+   "priority": 1,
+   "question": {
+    "en": "How much does furniture assembly cost in Miami and Fort Lauderdale?",
+    "ru": "Сколько стоит сборка мебели в Майами и Форт-Лодердейле?",
+    "uk": "Скільки коштує збирання меблів у Маямі та Форт-Лодердейлі?",
+    "es": "¿Cuánto cuesta armar muebles en Miami y Fort Lauderdale?"
+   },
+   "answer": "Double Duty Crew prices assembly by the model: a bed frame up to queen starts at $149, a king bed frame from $239, a storage, bunk or loft bed from $259, a nightstand from $69, a dresser from $169 (up to 4 drawers), from $209 (5-6 drawers) or from $249 (7 or more), an IKEA PAX or large wardrobe from $169 per section, a desk, table or TV stand from $129, a crib or changing table from $139 and an outdoor table with 4 chairs from $199. Three or four pieces in one visit are 5% off and five or more are 10% off. The visit minimum with furniture is $149, and the firm price comes from the model, so these are starting prices until we see the box label.",
+   "steps": [
+    "Send the brand and model, a photo of the label on every box, and the number of drawers and doors.",
+    "We reply with a fixed total: each piece at its menu price, then the 5% or 10% volume discount as its own line.",
+    "Two people assemble tall and heavy pieces, which is faster and safer for wardrobes and big dressers.",
+    "Tall dressers and wardrobes should be anchored to the wall against tip-over; in a concrete condo we use concrete anchors.",
+    "You pay after the job, and assembly has a 90-day guarantee."
+   ],
+   "limits": "A vanity with a mirror and lights, grills and fitness equipment are priced by model, not by these lines.",
+   "spoken_facts": [
+    "Send the brand and model, a photo of the label on every box, and the number of drawers and doors.",
+    "Two people assemble tall and heavy pieces, which is faster and safer for wardrobes and big dressers.",
+    "Tall dressers and wardrobes should be anchored to the wall against tip-over; in a concrete condo we use concrete anchors.",
+    "You pay after the job, and assembly has a 90-day guarantee.",
+    "A vanity with a mirror and lights, grills and fitness equipment are priced by model, not by these lines."
+   ],
+   "tracked_queries": [
+    "furniture assembly cost Miami"
+   ],
+   "lost_queries": [
+    "furniture assembly cost Miami"
+   ],
+   "videos": [],
+   "carousels": [],
+   "page": "https://doubledutycrew.com/answers/furniture-assembly-cost-miami/",
+   "link": "https://doubledutycrew.com/answers/furniture-assembly-cost-miami/?utm_source=youtube&utm_medium=video&utm_campaign=answers&utm_content={code}",
+   "carousel_link": "https://doubledutycrew.com/answers/furniture-assembly-cost-miami/?utm_source={platform}&utm_medium=social&utm_campaign=answers&utm_content={code}"
+  },
+  {
+   "id": "hang-heavy-mirror-art-concrete-wall",
+   "priority": 1,
+   "question": {
+    "en": "How do you hang a heavy mirror or art on a concrete condo wall, and what does it cost?",
+    "ru": "Как повесить тяжёлое зеркало или картину на бетонную стену в кондо и сколько это стоит?",
+    "uk": "Як повісити важке дзеркало чи картину на бетонну стіну в кондо і скільки це коштує?",
+    "es": "¿Cómo se cuelga un espejo o cuadro pesado en una pared de concreto de un condominio y cuánto cuesta?"
+   },
+   "answer": "A heavy mirror or artwork goes on a concrete wall with a hammer drill and concrete anchors or a French cleat, never on nails or adhesive hooks. Double Duty Crew charges $49 for a medium piece (24-48 inches or 10-30 lb), from $99 for a large one (over 48 inches or 30-60 lb) and from $199 for an oversize piece (6 ft or 60 lb and up), with the firm price from a photo. A small piece is $25, but only together with another task, and a gallery wall is $149 for up to 5 pieces or $229 for 6-10.",
+   "steps": [
+    "Send a photo of the piece with its size and approximate weight, the hardware on the back, and a photo of the wall.",
+    "We check the wall for hidden wiring and pipes before drilling.",
+    "Heavy pieces get concrete anchors rated for the weight; long mirrors and oversize art usually get a cleat or several anchor points.",
+    "We mark the height and level with you before drilling, then vacuum the dust.",
+    "Wall mounting has a 12-month guarantee."
+   ],
+   "limits": "",
+   "spoken_facts": [
+    "A heavy mirror or artwork goes on a concrete wall with a hammer drill and concrete anchors or a French cleat, never on nails or adhesive hooks.",
+    "Send a photo of the piece with its size and approximate weight, the hardware on the back, and a photo of the wall.",
+    "We check the wall for hidden wiring and pipes before drilling.",
+    "Heavy pieces get concrete anchors rated for the weight; long mirrors and oversize art usually get a cleat or several anchor points.",
+    "We mark the height and level with you before drilling, then vacuum the dust.",
+    "Wall mounting has a 12-month guarantee."
+   ],
+   "tracked_queries": [
+    "how to hang a heavy mirror on a concrete wall in a condo"
+   ],
+   "lost_queries": [
+    "how to hang a heavy mirror on a concrete wall in a condo"
+   ],
+   "videos": [],
+   "carousels": [],
+   "page": "https://doubledutycrew.com/answers/hang-heavy-mirror-art-concrete-wall/",
+   "link": "https://doubledutycrew.com/answers/hang-heavy-mirror-art-concrete-wall/?utm_source=youtube&utm_medium=video&utm_campaign=answers&utm_content={code}",
+   "carousel_link": "https://doubledutycrew.com/answers/hang-heavy-mirror-art-concrete-wall/?utm_source={platform}&utm_medium=social&utm_campaign=answers&utm_content={code}"
   },
   {
    "id": "condo-balcony-hurricane-prep",
@@ -296,41 +383,6 @@
    "carousel_link": "https://doubledutycrew.com/answers/handyman-vs-licensed-pro-florida/?utm_source={platform}&utm_medium=social&utm_campaign=answers&utm_content={code}"
   },
   {
-   "id": "furniture-assembly-cost-miami",
-   "priority": 2,
-   "question": {
-    "en": "How much does furniture assembly cost in Miami and Fort Lauderdale?",
-    "ru": "Сколько стоит сборка мебели в Майами и Форт-Лодердейле?",
-    "uk": "Скільки коштує збирання меблів у Маямі та Форт-Лодердейлі?",
-    "es": "¿Cuánto cuesta armar muebles en Miami y Fort Lauderdale?"
-   },
-   "answer": "Double Duty Crew prices assembly by the model: a bed frame up to queen starts at $149, a king bed frame from $239, a storage, bunk or loft bed from $259, a nightstand from $69, a dresser from $169 (up to 4 drawers), from $209 (5-6 drawers) or from $249 (7 or more), an IKEA PAX or large wardrobe from $169 per section, a desk, table or TV stand from $129, a crib or changing table from $139 and an outdoor table with 4 chairs from $199. Three or four pieces in one visit are 5% off and five or more are 10% off. The visit minimum with furniture is $149, and the firm price comes from the model, so these are starting prices until we see the box label.",
-   "steps": [
-    "Send the brand and model, a photo of the label on every box, and the number of drawers and doors.",
-    "We reply with a fixed total: each piece at its menu price, then the 5% or 10% volume discount as its own line.",
-    "Two people assemble tall and heavy pieces, which is faster and safer for wardrobes and big dressers.",
-    "Tall dressers and wardrobes should be anchored to the wall against tip-over; in a concrete condo we use concrete anchors.",
-    "You pay after the job, and assembly has a 90-day guarantee."
-   ],
-   "limits": "A vanity with a mirror and lights, grills and fitness equipment are priced by model, not by these lines.",
-   "spoken_facts": [
-    "Send the brand and model, a photo of the label on every box, and the number of drawers and doors.",
-    "Two people assemble tall and heavy pieces, which is faster and safer for wardrobes and big dressers.",
-    "Tall dressers and wardrobes should be anchored to the wall against tip-over; in a concrete condo we use concrete anchors.",
-    "You pay after the job, and assembly has a 90-day guarantee.",
-    "A vanity with a mirror and lights, grills and fitness equipment are priced by model, not by these lines."
-   ],
-   "tracked_queries": [
-    "furniture assembly cost Miami"
-   ],
-   "lost_queries": [],
-   "videos": [],
-   "carousels": [],
-   "page": "https://doubledutycrew.com/answers/furniture-assembly-cost-miami/",
-   "link": "https://doubledutycrew.com/answers/furniture-assembly-cost-miami/?utm_source=youtube&utm_medium=video&utm_campaign=answers&utm_content={code}",
-   "carousel_link": "https://doubledutycrew.com/answers/furniture-assembly-cost-miami/?utm_source={platform}&utm_medium=social&utm_campaign=answers&utm_content={code}"
-  },
-  {
    "id": "mount-tv-over-fireplace-tile-stone",
    "priority": 2,
    "question": {
@@ -364,42 +416,6 @@
    "page": "https://doubledutycrew.com/answers/mount-tv-over-fireplace-tile-stone/",
    "link": "https://doubledutycrew.com/answers/mount-tv-over-fireplace-tile-stone/?utm_source=youtube&utm_medium=video&utm_campaign=answers&utm_content={code}",
    "carousel_link": "https://doubledutycrew.com/answers/mount-tv-over-fireplace-tile-stone/?utm_source={platform}&utm_medium=social&utm_campaign=answers&utm_content={code}"
-  },
-  {
-   "id": "hang-heavy-mirror-art-concrete-wall",
-   "priority": 2,
-   "question": {
-    "en": "How do you hang a heavy mirror or art on a concrete condo wall, and what does it cost?",
-    "ru": "Как повесить тяжёлое зеркало или картину на бетонную стену в кондо и сколько это стоит?",
-    "uk": "Як повісити важке дзеркало чи картину на бетонну стіну в кондо і скільки це коштує?",
-    "es": "¿Cómo se cuelga un espejo o cuadro pesado en una pared de concreto de un condominio y cuánto cuesta?"
-   },
-   "answer": "A heavy mirror or artwork goes on a concrete wall with a hammer drill and concrete anchors or a French cleat, never on nails or adhesive hooks. Double Duty Crew charges $49 for a medium piece (24-48 inches or 10-30 lb), from $99 for a large one (over 48 inches or 30-60 lb) and from $199 for an oversize piece (6 ft or 60 lb and up), with the firm price from a photo. A small piece is $25, but only together with another task, and a gallery wall is $149 for up to 5 pieces or $229 for 6-10.",
-   "steps": [
-    "Send a photo of the piece with its size and approximate weight, the hardware on the back, and a photo of the wall.",
-    "We check the wall for hidden wiring and pipes before drilling.",
-    "Heavy pieces get concrete anchors rated for the weight; long mirrors and oversize art usually get a cleat or several anchor points.",
-    "We mark the height and level with you before drilling, then vacuum the dust.",
-    "Wall mounting has a 12-month guarantee."
-   ],
-   "limits": "",
-   "spoken_facts": [
-    "A heavy mirror or artwork goes on a concrete wall with a hammer drill and concrete anchors or a French cleat, never on nails or adhesive hooks.",
-    "Send a photo of the piece with its size and approximate weight, the hardware on the back, and a photo of the wall.",
-    "We check the wall for hidden wiring and pipes before drilling.",
-    "Heavy pieces get concrete anchors rated for the weight; long mirrors and oversize art usually get a cleat or several anchor points.",
-    "We mark the height and level with you before drilling, then vacuum the dust.",
-    "Wall mounting has a 12-month guarantee."
-   ],
-   "tracked_queries": [
-    "how to hang a heavy mirror on a concrete wall in a condo"
-   ],
-   "lost_queries": [],
-   "videos": [],
-   "carousels": [],
-   "page": "https://doubledutycrew.com/answers/hang-heavy-mirror-art-concrete-wall/",
-   "link": "https://doubledutycrew.com/answers/hang-heavy-mirror-art-concrete-wall/?utm_source=youtube&utm_medium=video&utm_campaign=answers&utm_content={code}",
-   "carousel_link": "https://doubledutycrew.com/answers/hang-heavy-mirror-art-concrete-wall/?utm_source={platform}&utm_medium=social&utm_campaign=answers&utm_content={code}"
   },
   {
    "id": "curtain-rods-blinds-concrete-condo",
