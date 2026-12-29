@@ -84,6 +84,20 @@ The list, the confirmation letter and the sender's switch: `worker/README.md`, "
 `?source=<name>` in a link (a QR on a paper card, for example) says where the person came from. The rules stand at the top of the module.
 `"newsletter": False` in `SITE` takes it off the whole site. Deploy the Worker before the pages: a form without its Worker only shows an error.
 
+## 3D puzzles (`src/puzzles.py`, `src/puzzles.json`)
+
+A hub and four games in four languages: what holds the TV in three walls, the hours it took to build a wardrobe, five mistakes in a room, frames over a sofa.
+Play first, the result at once; an email (the newsletter's own form, source `puzzle_<id>`) opens the breakdown, a South Florida ZIP opens the prices.
+The game is `src/static/pz.js`, the pictures are in `src/static/puzzles/`, how they are rendered: `src/puzzles_3d/README.md`.
+
+`"on": false` keeps them at the unlisted `/demo/...` address: noindex, no analytics, a form that cannot send; the build stops if it could. To open them:
+
+1. The owner has played all four and said yes.
+2. Set `"on": true`: the pages move to `/puzzles/`, enter the sitemap and get the live form.
+3. The counter "N of 10 people": deploy the Worker first (`worker/README.md`, "Puzzle counter"), then set `"count": true`. The number appears after a hundred real games.
+
+Answers come only from pages of this site and from our own timings; a new puzzle that needs another fact gets the page with that fact first.
+
 ## Links between pages (`src/links.py`, `src/links.json`)
 
 Rules for the words and the places: `principles/LINKS.md`. A new answer, guide or review goes out only with its own links and with two pages that lead to it; otherwise the build stops and prints the places

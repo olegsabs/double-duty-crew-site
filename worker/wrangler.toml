@@ -28,6 +28,11 @@ class_name = "PhotoAlbum"
 name = "NEWS"
 class_name = "NewsList"
 
+# The counter of the 3D puzzles: one object for all of them.
+[[durable_objects.bindings]]
+name = "PUZZLE"
+class_name = "PuzzleCount"
+
 [[migrations]]
 tag = "photos-1"
 new_sqlite_classes = ["PhotoAlbum"]
@@ -35,6 +40,10 @@ new_sqlite_classes = ["PhotoAlbum"]
 [[migrations]]
 tag = "news-1"
 new_sqlite_classes = ["NewsList"]
+
+[[migrations]]
+tag = "puzzle-1"
+new_sqlite_classes = ["PuzzleCount"]
 
 # Secrets, set with `npx wrangler secret put <NAME>`, never committed:
 #   TURNSTILE_SECRET  the Turnstile widget's secret key

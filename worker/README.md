@@ -56,6 +56,12 @@ Everybody has a share code; `friends` counts those who came by it and confirmed.
 - An issue of the newsletter is advertising in the eyes of the law (CAN-SPAM): it needs a postal address and the unsubscribe link in every copy.
 - Someone who does not confirm within 30 days of the letter is deleted.
 
+## Puzzle counter
+
+`src/puzzle.js`: `POST /api/puzzle` counts one finished game of a 3D puzzle and answers with "N of 10" once a hundred people have played it.
+It keeps three numbers for a puzzle and nothing about the player. A new puzzle gets a line in `PARTS`. The site asks it only when
+`"on"` and `"count"` are true in `../src/puzzles.json`.
+
 ## Card payment with a tip
 
 `doubledutycrew.com/pay/#<id>` shows the price and asks for a tip: 10, 20 or 30 percent in dollars, an own amount, or
