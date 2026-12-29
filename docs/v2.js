@@ -313,14 +313,14 @@ const locales = {
     "2 horas, uno de nosotros"
   ],
   "setup.one": [
-    "Полдня, один мастер",
-    "Пів дня, один майстер",
-    "Medio día, uno de nosotros"
+    "До 4 часов, один мастер",
+    "До 4 годин, один майстер",
+    "Hasta 4 horas, uno de nosotros"
   ],
   "setup.half": [
-    "Полдня, вдвоём",
-    "Пів дня, удвох",
-    "Medio día, los dos"
+    "Полдня вдвоём, до 4 часов",
+    "Пів дня вдвох, до 4 годин",
+    "Medio día, los dos, hasta 4 horas"
   ],
   "setup.halfEach": [
     "по $395 за каждого",
@@ -328,9 +328,9 @@ const locales = {
     "$395 por cada uno"
   ],
   "setup.day": [
-    "Целый день, вдвоём",
-    "Цілий день, удвох",
-    "Día completo, los dos"
+    "Целый день вдвоём, до 8 часов",
+    "Цілий день удвох, до 8 годин",
+    "Día completo, los dos, hasta 8 horas"
   ],
   "setup.dayEach": [
     "по $745 за каждого",

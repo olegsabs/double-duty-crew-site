@@ -1503,7 +1503,7 @@ LANDINGS = {
         "en": {
             "h1": "Boxes in the morning. A home by evening.",
             "calc_h": "What a visit can cost. All of it, up front.", "ask": "Tell us your list",
-            "rows": ("One task", "2 hours, one of us", "Half day, one of us", "Half day, both of us", "Full day, both of us"), "each": "{p} each",
+            "rows": ("One task", "2 hours, one of us", "Up to 4 hours, one of us", "Half day, both of us, up to 4 hours", "Full day, both of us, up to 8 hours"), "each": "{p} each",
             "send": "Text me my price",
             "note": "You don't pick one. We recommend the smallest visit your list fits. A short, clear list is priced per task when that costs less.",
             "photos_h": "One home, one day, our photos",
@@ -1515,7 +1515,7 @@ LANDINGS = {
         "ru": {
             "h1": "Утром коробки. Вечером дом.",
             "calc_h": "Сколько может стоить визит. Все цены сразу.", "ask": "Расскажите, что в списке",
-            "rows": ("Одна работа", "2 часа, один мастер", "Полдня, один мастер", "Полдня, вдвоём", "Целый день, вдвоём"), "each": "по {p} за каждого",
+            "rows": ("Одна работа", "2 часа, один мастер", "До 4 часов, один мастер", "Полдня вдвоём, до 4 часов", "Целый день вдвоём, до 8 часов"), "each": "по {p} за каждого",
             "send": "Пришлите мне цену",
             "note": "Выбирать не нужно. Мы посоветуем самый короткий визит, в который помещается ваш список. Короткий понятный список считаем по ценам за каждую работу, если так дешевле.",
             "photos_h": "Один дом, один день, наши фото",
@@ -1527,7 +1527,7 @@ LANDINGS = {
         "uk": {
             "h1": "Вранці коробки. Увечері дім.",
             "calc_h": "Скільки може коштувати візит. Усі ціни одразу.", "ask": "Розкажіть, що у списку",
-            "rows": ("Одна робота", "2 години, один майстер", "Пів дня, один майстер", "Пів дня, удвох", "Цілий день, удвох"), "each": "по {p} за кожного",
+            "rows": ("Одна робота", "2 години, один майстер", "До 4 годин, один майстер", "Пів дня вдвох, до 4 годин", "Цілий день удвох, до 8 годин"), "each": "по {p} за кожного",
             "send": "Надішліть мені ціну",
             "note": "Обирати не потрібно. Ми порадимо найкоротший візит, у який уміщується ваш список. Короткий зрозумілий список рахуємо за цінами за кожну роботу, якщо так дешевше.",
             "photos_h": "Один дім, один день, наші фото",
@@ -1539,7 +1539,7 @@ LANDINGS = {
         "es": {
             "h1": "Por la mañana, cajas. Por la noche, su casa.",
             "calc_h": "Cuánto puede costar una visita. Todos los precios, desde el principio.", "ask": "Cuéntenos su lista",
-            "rows": ("Una tarea", "2 horas, uno de nosotros", "Medio día, uno de nosotros", "Medio día, los dos", "Día completo, los dos"), "each": "{p} por cada uno",
+            "rows": ("Una tarea", "2 horas, uno de nosotros", "Hasta 4 horas, uno de nosotros", "Medio día, los dos, hasta 4 horas", "Día completo, los dos, hasta 8 horas"), "each": "{p} por cada uno",
             "send": "Envíenme mi precio",
             "note": "No tiene que elegir. Le recomendamos la visita más corta en la que cabe su lista. Una lista corta y clara se cobra por tarea cuando sale más barato.",
             "photos_h": "Una casa, un día, nuestras fotos",
