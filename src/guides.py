@@ -63,6 +63,21 @@ def order(b, t, g, c):
     return html.replace(box, box + escape(g["subject"]))
 
 
+def brands(b, g, c):
+    """What each maker asks for, from its own instructions, with no links to shops. On a phone every row becomes a card."""
+    cols = c["brands_cols"]
+    rows = "".join(f'<tr><th scope="row">{escape(n)}</th>' + "".join(f'<td data-l="{escape(h)}">{escape(x)}</td>' for h, x in zip(cols[1:], r)) + "</tr>"
+                   for n, r in zip(g["brands"], c["brands"], strict=True))
+    return (f'<section class="sec" id="brands"><div class="wrap"><h2>{escape(c["brands_h"])}</h2><p class="gd-sub">{escape(c["brands_p"])}</p>'
+            f'<table class="gd-brands"><thead><tr>' + "".join(f'<th scope="col">{escape(h)}</th>' for h in cols) + f"</tr></thead><tbody>{rows}</tbody></table>"
+            f'<div class="gd-text gd-after">' + "".join(f"<p>{escape(p)}</p>" for p in c["brands_note"]) + "</div></div></section>")
+
+
+def trouble(b, c):
+    items = "".join(f"<details><summary>{escape(q)}</summary><p>{escape(a)}</p></details>" for q, a in c["trouble"])
+    return b.sec(escape(c["trouble_h"]), f'<div class="faq">{items}</div>', escape(c["trouble_p"]), sid="trouble")
+
+
 def page(b, lang, g):
     t, c = b.T[lang], g[lang]
     path, paths, dom = url(b, lang, g), {l: url(b, l, g) for l in b.LANGS}, b.SITE["domain"]
@@ -72,7 +87,8 @@ def page(b, lang, g):
     ld = [{"@context": "https://schema.org", "@type": "Article", "headline": c["h1"], "description": c["desc"], "inLanguage": lang, "url": dom + path,
            "datePublished": g["published"], "dateModified": g["updated"], "image": [dom + FR.card(g, lang), pic], "author": who, "publisher": who},
           {"@context": "https://schema.org", "@type": "HowTo", "name": c["trick_h"], "inLanguage": lang,
-           "step": [{"@type": "HowToStep", "position": i, "name": h, "text": p} for i, (h, p) in enumerate(c["trick"], 1)]}]
+           "step": [{"@type": "HowToStep", "position": i, "name": h, "text": p} for i, (h, p) in enumerate(c["trick"], 1)]},
+          {**b.faq_ld(c["trouble"]), "inLanguage": lang}]
     steps = lambda items: '<ol class="steps fr-list">' + "".join(f"<li><b>{escape(h)}</b> {escape(p)}</li>" for h, p in items) + "</ol>"
     text = lambda items: "".join(f"<p>{escape(p)}</p>" for p in items)
     shots = lambda names: '<div class="fr-shots">' + "".join(FR.photo(g, c, n) for n in names) + "</div>"
@@ -106,6 +122,8 @@ def page(b, lang, g):
 {scene}
 <section class="sec"><div class="wrap"><h2>{escape(c['shots_h'])}</h2>{shots(g["shots"])}</div></section>
 {b.sec(escape(c['wall_h']), steps(c["wall"]) + hop)}
+{trouble(b, c)}
+{brands(b, g, c)}
 <section class="sec"><div class="wrap"><div class="fr-say"><h2>{escape(c['say_h'])}</h2><p>{escape(c['say'])}</p></div></div></section>
 {b.sec(escape(c["client_h"]), f'<figure class="rv"><blockquote lang="en">{escape(said)}</blockquote>{tr}<figcaption><b>{escape(by[0])}</b> · {escape(by[1])}</figcaption></figure>')}
 <section class="sec" id="next"><div class="wrap"><h2>{escape(c["next_h"])}</h2><ul class="fr-next-steps">{cards}</ul><p class="fr-cap">{escape(c["next_p"])}</p></div></section>
