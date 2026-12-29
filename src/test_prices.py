@@ -104,6 +104,10 @@ def main():
     seen = sum(n in ours for ns in now.values() for n in ns)
     for home in ("index.html", "ru/index.html", "uk/index.html", "es/index.html"):
         assert P["W1"] in now[os.path.normpath(home) if "/" in home else os.path.join(".", home)], home
+        # Hard walls cost the TV price plus the wall add-on, not the price of a bigger TV (they were equal once).
+        with open(os.path.join(HERE, "..", "docs", home), encoding="utf-8") as f:
+            walls = re.findall(r'data-i18n="usd\.W1wall">\$(\d+)<', f.read())
+        assert walls == [str(P["W1"] + P["W1a"])] * 2, (home, walls)
     assert seen > 2000, seen
     print(json.dumps({"pages": len(now), "price mentions that follow the book": seen}))
 
