@@ -128,6 +128,10 @@
    [
     "Do I need to unhook the washer or the fridge?",
     "Yes, before we come. We carry appliances, but we don't disconnect gas, water or electricity."
+   ],
+   [
+    "Do evenings or Sundays cost more?",
+    "After 6 PM or on Sunday it is $[EVENING] more, once per visit."
    ]
   ],
   "ru": [
@@ -142,6 +146,10 @@
    [
     "Стиральную машину и холодильник отключить самим?",
     "Да, до нашего приезда. Технику носим, но газ, воду и электричество не отключаем."
+   ],
+   [
+    "Вечером или в воскресенье дороже?",
+    "После 18:00 или в воскресенье +$[EVENING], один раз за приезд."
    ]
   ],
   "uk": [
@@ -156,6 +164,10 @@
    [
     "Пральну машину й холодильник відключити самим?",
     "Так, до нашого приїзду. Техніку носимо, але газ, воду й електрику не відключаємо."
+   ],
+   [
+    "Увечері чи в неділю дорожче?",
+    "Після 18:00 або в неділю +$[EVENING], один раз за приїзд."
    ]
   ],
   "es": [
@@ -170,6 +182,10 @@
    [
     "¿Tengo que desconectar la lavadora o el refrigerador?",
     "Sí, antes de que lleguemos. Cargamos electrodomésticos, pero no desconectamos gas, agua ni electricidad."
+   ],
+   [
+    "¿Cuesta más de noche o en domingo?",
+    "Después de las 6 PM o en domingo son $[EVENING] más, una vez por visita."
    ]
   ]
  },
@@ -186,6 +202,14 @@
    [
     "Can you fix a leak or an outlet?",
     "No. That is work for a licensed plumber or electrician. We take the rest of the list."
+   ],
+   [
+    "Is there a guarantee?",
+    "90 days on repairs, 12 months on what we mount on the wall. If our work fails in that time, we come back and fix it at no charge."
+   ],
+   [
+    "Do evenings or Sundays cost more?",
+    "After 6 PM or on Sunday it is $[EVENING] more, once per visit."
    ]
   ],
   "ru": [
@@ -200,6 +224,14 @@
    [
     "Течь или розетку почините?",
     "Нет. Это работа лицензированного сантехника или электрика. Остальное из списка возьмём мы."
+   ],
+   [
+    "Гарантия есть?",
+    "90 дней на ремонт, 12 месяцев на то, что повесили на стену. Если за это время наша работа подведёт, приедем и исправим бесплатно."
+   ],
+   [
+    "Вечером или в воскресенье дороже?",
+    "После 18:00 или в воскресенье +$[EVENING], один раз за приезд."
    ]
   ],
   "uk": [
@@ -214,6 +246,14 @@
    [
     "Протікання або розетку полагодите?",
     "Ні. Це робота ліцензованого сантехніка або електрика. Решту списку візьмемо ми."
+   ],
+   [
+    "Гарантія є?",
+    "90 днів на ремонт, 12 місяців на те, що повісили на стіну. Якщо за цей час наша робота підведе, приїдемо й виправимо безкоштовно."
+   ],
+   [
+    "Увечері чи в неділю дорожче?",
+    "Після 18:00 або в неділю +$[EVENING], один раз за приїзд."
    ]
   ],
   "es": [
@@ -228,6 +268,14 @@
    [
     "¿Arreglan una fuga o un tomacorriente?",
     "No. Eso es trabajo de un plomero o electricista con licencia. El resto de la lista lo hacemos nosotros."
+   ],
+   [
+    "¿Hay garantía?",
+    "90 días en las reparaciones y 12 meses en lo que montamos en la pared. Si nuestro trabajo falla en ese tiempo, volvemos y lo arreglamos sin cargo."
+   ],
+   [
+    "¿Cuesta más de noche o en domingo?",
+    "Después de las 6 PM o en domingo son $[EVENING] más, una vez por visita."
    ]
   ]
  },
@@ -336,24 +384,56 @@
    [
     "Can you put lights in the closet?",
     "Not wired ones: that is an electrician's job. Everything else on your plan we install."
+   ],
+   [
+    "Is there a guarantee?",
+    "12 months on what we mount on the wall, 90 days on what we assemble, such as PAX. If it comes loose in that time, we come back and fix it at no charge."
+   ],
+   [
+    "Do evenings or Sundays cost more?",
+    "After 6 PM or on Sunday it is $[EVENING] more, once per visit."
    ]
   ],
   "ru": [
    [
     "Подсветку в шкаф поставите?",
     "Проводную нет: это работа электрика. Всё остальное по вашему плану поставим."
+   ],
+   [
+    "Гарантия есть?",
+    "12 месяцев на то, что повесили на стену, 90 дней на то, что собрали, например PAX. Если за это время что-то ослабнет, приедем и исправим бесплатно."
+   ],
+   [
+    "Вечером или в воскресенье дороже?",
+    "После 18:00 или в воскресенье +$[EVENING], один раз за приезд."
    ]
   ],
   "uk": [
    [
     "Підсвітку в шафу поставите?",
     "Дротову ні: це робота електрика. Усе інше за вашим планом поставимо."
+   ],
+   [
+    "Гарантія є?",
+    "12 місяців на те, що повісили на стіну, 90 днів на те, що зібрали, наприклад PAX. Якщо за цей час щось ослабне, приїдемо й виправимо безкоштовно."
+   ],
+   [
+    "Увечері чи в неділю дорожче?",
+    "Після 18:00 або в неділю +$[EVENING], один раз за приїзд."
    ]
   ],
   "es": [
    [
     "¿Ponen luces en el clóset?",
     "Con cables, no: eso es trabajo de un electricista. Todo lo demás de su plan lo instalamos."
+   ],
+   [
+    "¿Hay garantía?",
+    "12 meses en lo que montamos en la pared y 90 días en lo que armamos, como PAX. Si en ese tiempo algo se afloja, volvemos y lo arreglamos sin cargo."
+   ],
+   [
+    "¿Cuesta más de noche o en domingo?",
+    "Después de las 6 PM o en domingo son $[EVENING] más, una vez por visita."
    ]
   ]
  }

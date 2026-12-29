@@ -136,7 +136,7 @@
    "answer": "For an experienced assembler, an IKEA bed frame usually takes 1 to 2 hours and a PAX wardrobe frame with doors takes 2 to 4 hours, more with many drawers and interior fittings. Double Duty Crew prices assembly by the model: bed frame up to queen from $149 (king from $239), PAX from $169 per section, visit minimum with furniture $149, and anchors tall pieces to the wall for $25 each.",
    "steps": [
     "Send the IKEA order list or a photo of the boxes; we send the total before coming.",
-    "Tall wardrobes are assembled lying down and raised by two people, so a two-person crew is faster for PAX.",
+    "IKEA lets you build a PAX frame lying down or standing up; the ceiling decides. The deep 93-inch frame can be raised from the floor only under a ceiling higher than 8 feet (244 cm); under a lower one it is built standing. Two people are faster either way.",
     "Tall furniture is anchored to the wall against tip-over; in concrete we use concrete anchors.",
     "Boxes and packaging are broken down and taken to your building's trash room."
    ],
@@ -144,7 +144,9 @@
    "spoken_facts": [
     "For an experienced assembler, an IKEA bed frame usually takes 1 to 2 hours and a PAX wardrobe frame with doors takes 2 to 4 hours, more with many drawers and interior fittings.",
     "Send the IKEA order list or a photo of the boxes; we send the total before coming.",
-    "Tall wardrobes are assembled lying down and raised by two people, so a two-person crew is faster for PAX.",
+    "IKEA lets you build a PAX frame lying down or standing up; the ceiling decides.",
+    "The deep 93-inch frame can be raised from the floor only under a ceiling higher than 8 feet (244 cm); under a lower one it is built standing.",
+    "Two people are faster either way.",
     "Tall furniture is anchored to the wall against tip-over; in concrete we use concrete anchors.",
     "Boxes and packaging are broken down and taken to your building's trash room."
    ],
@@ -925,9 +927,9 @@
     "uk": "Скільки коштує повісити тримачі для рушників, гачки та штангу для шторки?",
     "es": "¿Cuánto cuesta instalar toalleros, ganchos y una barra de cortina de baño?"
    },
-   "answer": "Double Duty Crew installs a bathroom set of 2 to 4 pieces, such as towel bars, hooks and a shower rod, for $119, and drilling into tile adds $30 for the whole set, a fixed price with no photo needed. A single piece is $79. The visit minimum is $129, so a single piece alone is billed as $129.",
+   "answer": "Double Duty Crew installs a bathroom set of 2 to 4 pieces, such as towel bars, hooks and a shower rod, for $119, and drilling into tile adds $30 for the whole set, a fixed price with no photo needed. A single piece is $79. The visit minimum is $129, so the set without tile, or a single piece, comes to $129 if it is the only job of the visit.",
    "steps": [
-    "Buy the accessories and send a photo of the wall and where each piece should go.",
+    "Buy the accessories and tell us where each piece should go. A photo of the wall helps us bring the right anchors; the price stays the same without it.",
     "We find what is behind the surface: tile, drywall, concrete or a stud, and pick the anchors for it.",
     "On tile we drill with a tile bit at low speed, in grout lines where the layout allows, to avoid cracks.",
     "We level and fix each piece and seal around the screws on tile near the shower.",
@@ -935,7 +937,8 @@
    ],
    "limits": "We do not touch faucets, shower valves or pipes; that is for a licensed plumber.",
    "spoken_facts": [
-    "Buy the accessories and send a photo of the wall and where each piece should go.",
+    "Buy the accessories and tell us where each piece should go.",
+    "A photo of the wall helps us bring the right anchors; the price stays the same without it.",
     "We find what is behind the surface: tile, drywall, concrete or a stud, and pick the anchors for it.",
     "On tile we drill with a tile bit at low speed, in grout lines where the layout allows, to avoid cracks.",
     "We level and fix each piece and seal around the screws on tile near the shower.",

@@ -371,12 +371,12 @@ ANSWERS3 = [
     # 9. Bathroom accessories (W8, R1)
     {
         "slug": "bathroom-accessories-towel-bar-install",
-        "updated": "2026-12-22",
+        "updated": "2026-12-29",
         "services": ["small-repairs"],
         "en": {
             "q": "How much does it cost to install towel bars, hooks and a shower rod?",
-            "a": "Double Duty Crew installs a bathroom set of 2 to 4 pieces, such as towel bars, hooks and a shower rod, for $[W8], and drilling into tile adds $[W8tile] for the whole set, a fixed price with no photo needed. A single piece is $[R1]. The visit minimum is $[MIN], so a single piece alone is billed as $[MIN].",
-            "steps": ["Buy the accessories and send a photo of the wall and where each piece should go.",
+            "a": "Double Duty Crew installs a bathroom set of 2 to 4 pieces, such as towel bars, hooks and a shower rod, for $[W8], and drilling into tile adds $[W8tile] for the whole set, a fixed price with no photo needed. A single piece is $[R1]. The visit minimum is $[MIN], so the set without tile, or a single piece, comes to $[MIN] if it is the only job of the visit.",
+            "steps": ["Buy the accessories and tell us where each piece should go. A photo of the wall helps us bring the right anchors; the price stays the same without it.",
                       "We find what is behind the surface: tile, drywall, concrete or a stud, and pick the anchors for it.",
                       "On tile we drill with a tile bit at low speed, in grout lines where the layout allows, to avoid cracks.",
                       "We level and fix each piece and seal around the screws on tile near the shower.",
@@ -385,8 +385,8 @@ ANSWERS3 = [
         },
         "ru": {
             "q": "Сколько стоит повесить полотенцедержатели, крючки и штангу для шторки?",
-            "a": "Double Duty Crew вешает набор для ванной из 2–4 предметов — полотенцедержатели, крючки, штангу для шторки — за $[W8], а сверление плитки добавляет $[W8tile] за весь набор, фиксированно и без фото. Один предмет стоит $[R1]. Минимальный выезд $[MIN], поэтому один предмет без других работ стоит $[MIN].",
-            "steps": ["Купите аксессуары и пришлите фото стены и где должен висеть каждый предмет.",
+            "a": "Double Duty Crew вешает набор для ванной из 2–4 предметов — полотенцедержатели, крючки, штангу для шторки — за $[W8], а сверление плитки добавляет $[W8tile] за весь набор, фиксированно и без фото. Один предмет стоит $[R1]. Минимальный выезд $[MIN], поэтому набор без плитки или один предмет без других работ обойдётся в $[MIN].",
+            "steps": ["Купите аксессуары и скажите, где должен висеть каждый предмет. Фото стены поможет взять подходящие анкеры; цена без него та же.",
                       "Определяем, что под поверхностью: плитка, гипсокартон, бетон или стойка каркаса, и подбираем анкеры.",
                       "Плитку сверлим сверлом по плитке на малых оборотах, по швам, где позволяет раскладка, чтобы не было трещин.",
                       "Выставляем по уровню, крепим каждый предмет и герметизируем шурупы в плитке возле душа.",
@@ -395,8 +395,8 @@ ANSWERS3 = [
         },
         "uk": {
             "q": "Скільки коштує повісити тримачі для рушників, гачки та штангу для шторки?",
-            "a": "Double Duty Crew вішає набір для ванної з 2–4 предметів — тримачі для рушників, гачки, штангу для шторки — за $[W8], а свердління плитки додає $[W8tile] за весь набір, фіксовано й без фото. Один предмет коштує $[R1]. Мінімальний виїзд $[MIN], тож один предмет без інших робіт коштує $[MIN].",
-            "steps": ["Купіть аксесуари та надішліть фото стіни й де має висіти кожен предмет.",
+            "a": "Double Duty Crew вішає набір для ванної з 2–4 предметів — тримачі для рушників, гачки, штангу для шторки — за $[W8], а свердління плитки додає $[W8tile] за весь набір, фіксовано й без фото. Один предмет коштує $[R1]. Мінімальний виїзд $[MIN], тож набір без плитки або один предмет без інших робіт обійдеться в $[MIN].",
+            "steps": ["Купіть аксесуари та скажіть, де має висіти кожен предмет. Фото стіни допоможе взяти потрібні анкери; ціна без нього та сама.",
                       "Визначаємо, що під поверхнею: плитка, гіпсокартон, бетон чи стійка каркаса, і добираємо анкери.",
                       "Плитку свердлимо свердлом по плитці на малих обертах, по швах, де дозволяє розкладка, щоб не було тріщин.",
                       "Виставляємо за рівнем, кріпимо кожен предмет і герметизуємо шурупи в плитці біля душу.",
@@ -405,8 +405,8 @@ ANSWERS3 = [
         },
         "es": {
             "q": "¿Cuánto cuesta instalar toalleros, ganchos y una barra de cortina de baño?",
-            "a": "Double Duty Crew instala un juego de baño de 2 a 4 piezas, como toalleros, ganchos y una barra de cortina, por $[W8], y taladrar en cerámica suma $[W8tile] por todo el juego, precio fijo sin necesidad de foto. Una sola pieza cuesta $[R1]. La visita mínima es $[MIN], así que una sola pieza sin otros trabajos se cobra $[MIN].",
-            "steps": ["Compre los accesorios y envíe una foto de la pared y de dónde va cada pieza.",
+            "a": "Double Duty Crew instala un juego de baño de 2 a 4 piezas, como toalleros, ganchos y una barra de cortina, por $[W8], y taladrar en cerámica suma $[W8tile] por todo el juego, precio fijo sin necesidad de foto. Una sola pieza cuesta $[R1]. La visita mínima es $[MIN], así que el juego sin cerámica, o una sola pieza, sale en $[MIN] si es el único trabajo de la visita.",
+            "steps": ["Compre los accesorios y díganos dónde va cada pieza. Una foto de la pared nos ayuda a llevar los anclajes correctos; sin ella el precio es el mismo.",
                       "Vemos qué hay detrás de la superficie: cerámica, drywall, concreto o un montante, y elegimos los anclajes.",
                       "En cerámica taladramos con broca para cerámica a baja velocidad, en las juntas cuando el diseño lo permite, para evitar grietas.",
                       "Nivelamos y fijamos cada pieza, y sellamos alrededor de los tornillos en la cerámica cerca de la ducha.",
