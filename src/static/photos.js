@@ -3,16 +3,16 @@
 (function () {
   var T = {
     en: { add: 'Send photos now', more: 'Add a photo', hint: 'Up to 6 photos. Only our crew sees them.', going: 'Sending your photos…',
-          done: 'We have your photos. Leave your number and we text you the price.', next: 'Where to send the price', remove: 'Remove photo',
+          done: 'We have your photos. Leave your number and we come back with the price.', next: 'Where to send the price', remove: 'Remove photo',
           bad: 'One photo did not open here. Please pick another one or text it to us.', fail: 'The photos did not go through. Text them to us:' },
     ru: { add: 'Отправить фото', more: 'Добавить фото', hint: 'До 6 фото. Их видит только наша бригада.', going: 'Отправляем фото…',
-          done: 'Фото у нас. Оставьте номер, и мы пришлём цену сообщением.', next: 'Куда прислать цену', remove: 'Убрать фото',
+          done: 'Фото у нас. Оставьте номер, и мы ответим с ценой.', next: 'Куда прислать цену', remove: 'Убрать фото',
           bad: 'Одно фото здесь не открылось. Выберите другое или пришлите его сообщением.', fail: 'Фото не отправились. Пришлите их сообщением:' },
     uk: { add: 'Надіслати фото', more: 'Додати фото', hint: 'До 6 фото. Їх бачить лише наша бригада.', going: 'Надсилаємо фото…',
-          done: 'Фото у нас. Залиште номер, і ми надішлемо ціну повідомленням.', next: 'Куди надіслати ціну', remove: 'Прибрати фото',
+          done: 'Фото у нас. Залиште номер, і ми відповімо з ціною.', next: 'Куди надіслати ціну', remove: 'Прибрати фото',
           bad: 'Одне фото тут не відкрилося. Виберіть інше або надішліть його повідомленням.', fail: 'Фото не надіслалися. Надішліть їх повідомленням:' },
     es: { add: 'Enviar fotos', more: 'Añadir una foto', hint: 'Hasta 6 fotos. Solo las ve nuestro equipo.', going: 'Enviando tus fotos…',
-          done: 'Ya tenemos tus fotos. Deja tu número y te enviamos el precio por mensaje.', next: 'Dónde enviar el precio', remove: 'Quitar foto',
+          done: 'Ya tenemos tus fotos. Deja tu número y te respondemos con el precio.', next: 'Dónde enviar el precio', remove: 'Quitar foto',
           bad: 'Una foto no se abrió aquí. Elige otra o envíala por mensaje.', fail: 'Las fotos no se enviaron. Envíalas por mensaje:' }
   };
   var t = T[document.documentElement.lang.slice(0, 2)] || T.en;
@@ -53,11 +53,17 @@
         }
         ui.pics.appendChild(li);
       });
-      ui.say.textContent = busy ? t.going : trouble === 'fail' ? t.fail + ' ' : trouble === 'bad' ? t.bad : got ? t.done : t.hint;
+      ui.say.textContent = busy ? t.going : trouble === 'fail' ? t.fail + ' ' : trouble === 'bad' ? t.bad : got && !ui.row ? t.done : t.hint;
       if (!busy && trouble === 'fail') {
         var a = node('a', '', form.dataset.phoneDisplay);
         a.href = 'sms:' + form.dataset.phone;
         ui.say.appendChild(a);
+      }
+      if (ui.row) {   // in the request form: one row, the photos stand under it
+        ui.say.hidden = !shots.length && !trouble;
+        ui.name.textContent = shots.length ? t.more : box.dataset.photos;
+        ui.add.hidden = shots.length >= MAX;
+        return;
       }
       ui.next.hidden = busy || !got;
       ui.add.textContent = shots.length ? t.more : t.add;
@@ -156,11 +162,18 @@
     pick.type = 'file'; pick.accept = 'image/*'; pick.multiple = true; pick.hidden = true;
     pick.addEventListener('change', function () { add(pick.files); pick.value = ''; });
     ui.add.type = 'button';
+    ui.row = !!box.closest('#qform');
+    if (ui.row) {
+      var words = node('span'), svg = box.querySelector('svg');
+      ui.name = node('b'); words.appendChild(ui.name); words.appendChild(node('small', '', box.dataset.why));
+      if (svg) ui.add.appendChild(svg);
+      ui.add.appendChild(words); ui.add.className = 'ask-add'; ui.next.hidden = true;
+    }
     ui.add.addEventListener('click', function () { pick.click(); });
     ui.say.setAttribute('role', 'status');
     ui.next.href = '#quote';
     box.classList.add('ph');
-    [ui.pics, ui.say, ui.next, ui.add, pick].forEach(function (n) { box.appendChild(n); });
+    (ui.row ? [ui.add, ui.pics, ui.say, pick] : [ui.pics, ui.say, ui.next, ui.add, pick]).forEach(function (n) { box.appendChild(n); });
   });
 
   // A reload keeps the photos that have arrived.

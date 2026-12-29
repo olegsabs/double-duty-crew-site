@@ -53,14 +53,9 @@ def counter(b, g, c):
 
 def order(b, t, g, c):
     """The site's own form that already knows what the request is about."""
-    own = {**t, "form_h": escape(c["form_h"]), "f_photo": c["form_photo"]}
-    html, box = b.form(own, None, b.SVC_BY_SLUG[g["service"]][t["lang"]]["name"], escape(c["form_p"])), 'name="details" rows="3" maxlength="600">'
-    assert html.count(box) == 1, "the form has changed: the guide's request must still say what it is about"
-    # The photo here is of the job, not of a box with a model on it.
-    hints = b.ASK[t["lang"]]["photo"]
-    assert html.count(escape(hints[2])) == 1, "the form's photo hint has changed"
-    html = html.replace(escape(hints[2]), escape(hints[0]))
-    return html.replace(box, box + escape(g["subject"]))
+    return b.form({**t, "form_h": escape(c["form_h"])}, None, b.SVC_BY_SLUG[g["service"]][t["lang"]]["name"], escape(c["form_p"]), {
+        "send": g["subject"].rstrip(": "), "name": c["form_name"], "why": c["form_photo"],
+        "pic": f'/pick/{g["pick"]}-1.webp', "pic_l": f'/pick/{g["pick"]}-1-l.webp'})
 
 
 def brands(b, g, c):
