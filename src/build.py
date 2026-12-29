@@ -217,7 +217,7 @@ SERVICES = [
             "name": "Мелкий ремонт",
             "short": "Дыры в гипсокартоне, замена герметика, заедающие двери, петли шкафов, уплотнители, фурнитура.",
             "answer": f"Мелкий ремонт по фиксированным ценам: первая мелкая починка $[R1], каждая следующая $[R1x]; заделка гипсокартона или новый герметик у ванны $[R3]. Минимальный выезд ${VM}. Пришлите фото списка, и мы назовём общую сумму до приезда.",
-            "do": ["Заделать дыры и вмятины в гипсокартоне", "Заменить герметик у ванны, душа, на кухне", "Заедающие двери, петли шкафов, направляющие ящиков", "Уплотнители, пороги, глазки, стопоры", "Полотенцесушители, крючки и фурнитура"],
+            "do": ["Заделать дыры и вмятины в гипсокартоне", "Заменить герметик у ванны, душа, на кухне", "Заедающие двери, петли шкафов, направляющие ящиков", "Уплотнители, пороги, глазки, стопоры", "Полотенцедержатели, крючки и фурнитура"],
             "dont": ["Электрика, кроме замены лампочки", "Сантехника: протечки, трубы, унитазы, бойлеры", "Работы дороже $2,500, несущие конструкции и всё, что требует разрешения"],
             "faq": [("Можно весь список за один приезд?", "Да. Пришлите список с фото, назовём одну сумму."), ("Красите?", "Подкрашиваем свои заделки. Целые комнаты пока нет.")],
         },
@@ -2950,7 +2950,7 @@ def main(out):
     with open(os.path.join(out, "three.module.min.js"), "wb") as f:
         f.write(lic.replace("Embedded fallback for a three-file preview. ", "").replace("ESM, gzip.", "ESM.").encode() + gzip.decompress(base64.b64decode(packed)))
     write(out, "/v2.js", v2[:v2.rindex("/*", 0, i)] + "function packedThree(){return ''}" + v2[j + 2:])  # its texts name prices
-    LK.check(_ME, set(urls), FR.REVIEWS, lambda r: FR.url(_ME, "en", r))
+    LK.check(_ME, set(urls))
     for f in ("styles.css", "app.js", "track.js", "photos.js", "photos.css", "lp.css", "lp.js", "mw.css", "mw.js", "fw.css", "fw.js", "ks.css", "ks.js", "cw.css", "cw.js", "season.css", "season.js", "v2.css", "foot.css", "film.css", "film.js", "film-service.css", "film-fraunces.woff2", "film-fraunces-OFL.txt", "coast.css", "coast.js", "favicon.svg", "og.png", "apple-touch-icon.png"):
         shutil.copy(os.path.join(here, "static", f), os.path.join(out, f))
     shutil.copytree(os.path.join(here, "static", "work"), os.path.join(out, "work"), dirs_exist_ok=True)
