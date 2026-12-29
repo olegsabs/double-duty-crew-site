@@ -2957,6 +2957,7 @@ def main(out):
     shutil.copytree(os.path.join(here, "static", "lp"), os.path.join(out, "lp"), dirs_exist_ok=True)  # stock photos of the ad pages, sources in src/lp_photos.json
     shutil.copytree(os.path.join(here, "static", "furniture-reviews"), os.path.join(out, "furniture-reviews"), dirs_exist_ok=True)  # our own photos of the pieces we reviewed
     shutil.copytree(os.path.join(here, "static", "guides"), os.path.join(out, "guides"), dirs_exist_ok=True)  # our own photos of the jobs in the guides
+    shutil.copytree(os.path.join(here, "static", "leaf-wall"), os.path.join(out, "leaf-wall"), dirs_exist_ok=True)  # the 3D scene of the wallpaper guide, our own pattern, sources in src/leaf_wall_3d/
     shutil.copytree(os.path.join(here, "static", "seasons"), os.path.join(out, "seasons"), dirs_exist_ok=True)  # scenes and stories, stock photos, sources in src/seasons.json
     shutil.copytree(os.path.join(here, "static", "pick"), os.path.join(out, "pick"), dirs_exist_ok=True)  # pictures of the request form, our own 3D
     shutil.copytree(os.path.join(here, "static", "rooms"), os.path.join(out, "rooms"), dirs_exist_ok=True)  # the rooms of the home plan: empty room + one layer per thing

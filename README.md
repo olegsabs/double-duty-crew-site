@@ -66,6 +66,7 @@ Stores and brands are named in words, never linked. After the verdict come three
 `/guides/<slug>/`: a story from one of our own jobs that gives the reader a result, in four languages. The rules stand at the top of the module. Photos: `src/static/guides/`,
 two widths each, no faces and nothing that tells the home apart. The share picture: `python3 src/og/draw_reviews.py SLUG PICTURE`. The roll counter counts alike in `guides.py` and
 `static/guides-rolls.js`. An interactive scene goes into `SCENES` and stands right after the trick.
+The wallpaper guide has one: the leaf wall, `src/leaf_wall.py`, files in `src/static/leaf-wall/`, how it is drawn, baked and built in `src/leaf_wall_3d/README.md`.
 
 ## Memory wall (`src/memory_wall.py`, `src/memory_wall.json`)
 

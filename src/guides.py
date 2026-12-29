@@ -11,6 +11,7 @@ import os
 from html import escape
 
 import furniture_reviews as FR
+import leaf_wall as LW
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 with open(os.path.join(HERE, "guides.json"), encoding="utf-8") as _f:
@@ -21,7 +22,7 @@ with open(os.path.join(HERE, "static", "guides-rolls.js"), encoding="utf-8") as 
     ROLLS_JS = _f.read()
 
 # slug -> function (b, lang, guide) that returns a finished <section>: an interactive scene right after the trick.
-SCENES = {}
+SCENES = {"wallpaper-small-hallway-pattern": LW.section}
 
 
 def url(b, lang, g):
