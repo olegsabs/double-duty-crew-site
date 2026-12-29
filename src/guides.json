@@ -1,0 +1,702 @@
+[
+ {
+  "slug": "wallpaper-small-hallway-pattern",
+  "base": "guides",
+  "service": "small-repairs",
+  "product": "Peel and stick wallpaper in a small hallway",
+  "subject": "Wallpaper: ",
+  "published": "2026-12-28",
+  "updated": "2026-12-28",
+  "cover": "hall",
+  "shots": [
+   "joint",
+   "leaf",
+   "strip",
+   "closet"
+  ],
+  "photos": {
+   "hall": [
+    1400,
+    1222
+   ],
+   "joint": [
+    1400,
+    840
+   ],
+   "leaf": [
+    1400,
+    1549
+   ],
+   "strip": [
+    1400,
+    1867
+   ],
+   "closet": [
+    1400,
+    1072
+   ],
+   "paint": [
+    1400,
+    2288
+   ]
+  },
+  "rolls": {
+   "width": [
+    16,
+    1,
+    200
+   ],
+   "height": [
+    8,
+    1,
+    20
+   ],
+   "roll_w": [
+    20.5,
+    5,
+    60
+   ],
+   "roll_l": [
+    20,
+    3,
+    120
+   ],
+   "repeat": [
+    24,
+    0,
+    80
+   ]
+  },
+  "client_review": "Had a great experience with these two. Would recommend.",
+  "links": [
+   {
+    "to": "/answers/drywall-hole-patch-cost-condo/",
+    "kind": "price",
+    "en": "A hole in that wall first? What we do for $[R3]",
+    "ru": "Сначала дырка в стене? Что мы сделаем за $[R3]",
+    "uk": "Спершу дірка в стіні? Що ми зробимо за $[R3]",
+    "es": "¿Hay un hueco en esa pared? Qué hacemos por $[R3]"
+   }
+  ],
+  "en": {
+   "eyebrow": "From our own job, by the people who hung it",
+   "title": "Peel and stick wallpaper in a small hallway: when the pattern won't match",
+   "h1": "Peel and stick wallpaper in a small hallway: what to do when the pattern won't match",
+   "desc": "A tiny hallway full of doors ate two rolls and wanted more. How to count rolls by strips, and how to hide a broken pattern with leaves cut from leftovers.",
+   "lead": "On narrow pieces, stop chasing the pattern. Hang what fits, then cut whole leaves or flowers out of the leftovers and stick them over the spots where the pattern breaks. That is how we finished a hallway where two rolls were not enough.",
+   "meta": "Our job in Palm Beach County, finished December 28, 2026. Two people, two visits.",
+   "ask": "Count your rolls",
+   "facts": [
+    [
+     "1 roll",
+     "was the first plan"
+    ],
+    [
+     "2 rolls",
+     "still did not cover it with every seam matched"
+    ],
+    [
+     "4 weeks",
+     "fresh paint has to cure first, says York, a wallpaper maker"
+    ],
+    [
+     "1978",
+     "in homes built earlier, don't sand old paint without a lead test"
+    ]
+   ],
+   "why_h": "Why the rolls ran out",
+   "why": [
+    "The walls looked small, so the amount looked small too. We counted too little, and that was our mistake.",
+    "This hallway is almost all doors. Between them there are corners, turns and strips a few inches wide. Each one is a separate piece, and to meet its neighbor each one has to start at the right place in the pattern. Everything between those places goes to waste.",
+    "So a small hallway can take more paper than a plain wall of the same size. The first roll was not enough. A second one was bought, and it was not enough either."
+   ],
+   "rolls": {
+    "h": "Count the rolls by strips",
+    "p": "Square feet don't show the waste. Take the numbers from the label on the roll.",
+    "width": "All walls together, doors included, feet",
+    "height": "Ceiling height, feet",
+    "roll_w": "Roll width, inches",
+    "roll_l": "Roll length, feet",
+    "repeat": "Pattern repeat, inches (0 if none)",
+    "out": "is how many rolls you need. That makes {strips} strips, {per} from each roll. By square feet the count would be {area}.",
+    "long": "One strip is longer than the whole roll. Look for a longer roll.",
+    "bad": "Check the numbers: one of them is empty or out of range.",
+    "note": "Doors count as wall here on purpose: the pieces around them cost the most paper. Lots of corners and narrow strips? Add one spare roll. Buy all of them at once with the same lot number, because the color can differ between batches."
+   },
+   "trick_h": "The trick: cut out the leaves",
+   "trick_p": "We came up with it on the spot, when there was not enough paper left to match every narrow strip.",
+   "trick": [
+    [
+     "Hang the wide walls the usual way.",
+     "Full strips, pattern matched. That is where the eye goes first."
+    ],
+    [
+     "Cover the narrow strips with what is left.",
+     "Several pieces can come from one strip. Let the pattern break at the joints."
+    ],
+    [
+     "Cut out whole leaves and flowers.",
+     "Put a leftover on a sheet of glass and follow the outline with a very sharp utility knife. On glass the cut comes out clean. Keep your other hand out of the way of the blade."
+    ],
+    [
+     "Lay a leaf over each break.",
+     "Let it cross the joint, so the eye follows the leaf and not the line. Then smooth it down from the middle to the edges."
+    ]
+   ],
+   "trick_note": "It worked best in the corners and on the long narrow strips, and it was faster than matching every piece. It needs a pattern with separate shapes: leaves, flowers, birds. Stripes and geometric patterns won't forgive it. Try one leaf on a scrap first and check that it holds.",
+   "shots_h": "What it looks like up close",
+   "caps": {
+    "hall": "The finished hallway: doors on three sides, narrow strips between them.",
+    "joint": "Above a door. The straight line is a joint of two pieces, and the pattern does not meet along it. The leaves cross the line.",
+    "leaf": "The corner of a door frame: a narrow leaf covers the place where the pieces meet.",
+    "strip": "A narrow strip beside a door frame, put together from shapes.",
+    "closet": "The same trick from a few steps away.",
+    "paint": "Old paint beside the door frame: thick, bumpy, chipped in places. Photo taken during the work."
+   },
+   "wall_h": "Before you open the roll",
+   "wall": [
+    [
+     "Feel the wall with your palm.",
+     "York says its peel and stick paper will not hold on dirty, textured or nonstick surfaces. Bumps you can feel will show through."
+    ],
+    [
+     "Ask when it was painted.",
+     "York wants new paint to cure for at least 4 weeks. Spoonflower, another maker, says 30 days."
+    ],
+    [
+     "Draw a plumb line.",
+     "Use a level for the first strip. Corners and door frames in older homes are rarely straight."
+    ],
+    [
+     "Start where people look.",
+     "Plan the full strips for the wall you see first, and leave the breaks for the corners and the space above the doors."
+    ],
+    [
+     "Change blades often.",
+     "A dull blade tears the paper instead of cutting it."
+    ],
+    [
+     "Keep every scrap until the end.",
+     "Your leaves come from there."
+    ]
+   ],
+   "paint_h": "When it is better not to touch the paint",
+   "paint": [
+    "Next to one door frame the old paint was thick and bumpy. Wallpaper won't lie flat on that. The usual answer is to sand it.",
+    "We didn't. The building is older than 1978, and paint that old can contain lead. Sanding turns it into dust that is dangerous to breathe. The US Environmental Protection Agency says to treat such paint as lead paint until a test shows otherwise.",
+    "If your home was built before 1978, get a lead test before you sand or scrape anything. Until then it is safer to leave a bad strip painted and end the paper beside it."
+   ],
+   "say_h": "Would we do it again? Yes, and we would count better.",
+   "say": "The cut-out leaves saved the job, and next time we will use them from the start on narrow pieces. The rolls we would count by strips, before anyone pays for them. Come close and you can still find a joint. We also don't know yet how the leaves will hold after a humid Florida summer: the work is new.",
+   "client_h": "What the client said",
+   "client_by": [
+    "The client who ordered this job",
+    "Thumbtack, December 28, 2026"
+   ],
+   "next_h": "What next",
+   "next": [
+    [
+     "Still choosing the paper.",
+     "Text us photos of the walls and the numbers from the label. We will tell you how many strips there are.",
+     "Text photos",
+     "sms"
+    ],
+    [
+     "The rolls are home.",
+     "Leave your number. We look at the photos and name one price before the visit.",
+     "Leave your number",
+     "form"
+    ],
+    [
+     "Started and ran short.",
+     "Send a photo of what is up and what is left. Maybe the leftovers are enough.",
+     "Text a photo",
+     "sms"
+    ]
+   ],
+   "next_p": "We work in Miami-Dade, Broward and Palm Beach. Live elsewhere? The trick is yours.",
+   "src_h": "Who paid and where the facts come from",
+   "src": "Nobody paid for this page. The client bought the paper and paid us for the work. The story and the photos are ours. The rules about clean walls and 4 weeks come from York Wallcoverings, the 30 days from Spoonflower, the advice on lot numbers from Sherwin-Williams, the lead rule from the EPA. We read them in December 2026. Double Duty Crew is not affiliated with any of these companies.",
+   "share_h": "Know someone about to wallpaper a hallway?",
+   "share_p": "Send this before they buy the rolls.",
+   "card": [
+    "Wallpaper in a small hallway",
+    "2 rolls",
+    "were not enough. Cut-out leaves saved the pattern"
+   ],
+   "form_h": "Get a price for hanging wallpaper",
+   "form_p": "Leave your number. We answer within an hour, 8 AM to 8 PM, look at your photos and name one price before the visit.",
+   "form_photo": "After the request, text photos of the walls and the label on the roll to [PH].",
+   "link": "Wallpaper in a small hallway: two rolls were not enough",
+   "follow": "New guides also go up on"
+  },
+  "ru": {
+   "eyebrow": "С нашего заказа, от тех, кто клеил",
+   "title": "Самоклеящиеся обои в маленьком коридоре: рисунок не сходится",
+   "h1": "Самоклеящиеся обои в маленьком коридоре: что делать, если рисунок не сходится",
+   "desc": "Крошечный коридор из одних дверей съел два рулона и просил ещё. Как считать рулоны по полосам и как спрятать сбой рисунка вырезанными листьями.",
+   "lead": "На узких кусках не гонитесь за рисунком. Наклейте то, что подходит по размеру, а потом вырежьте из остатков целые листья или цветы и закройте ими места, где рисунок сбился. Так мы закончили коридор, на который не хватило двух рулонов.",
+   "meta": "Наша работа в округе Палм-Бич, закончена 28 декабря 2026 года. Двое мастеров, два приезда.",
+   "ask": "Посчитать рулоны",
+   "facts": [
+    [
+     "1 рулон",
+     "был в первом плане"
+    ],
+    [
+     "2 рулона",
+     "тоже не хватило, если сводить рисунок на каждом стыке"
+    ],
+    [
+     "4 недели",
+     "должна сохнуть свежая краска, пишет York, производитель обоев"
+    ],
+    [
+     "1978",
+     "если дом старше, не шлифуйте старую краску без теста на свинец"
+    ]
+   ],
+   "why_h": "Почему не хватило рулонов",
+   "why": [
+    "Стены выглядели маленькими, и обоев, казалось, нужно мало. Мы посчитали слишком скромно, это наша ошибка.",
+    "В этом коридоре почти одни двери. Между ними углы, повороты и полоски шириной в несколько дюймов. Каждая полоска это отдельный кусок, и, чтобы сойтись с соседним, он должен начинаться в нужном месте рисунка. Всё, что между этими местами, уходит в обрезки.",
+    "Поэтому на маленький коридор может уйти больше обоев, чем на ровную стену той же площади. Первого рулона не хватило. Докупили второй, не хватило и его."
+   ],
+   "rolls": {
+    "h": "Считайте рулоны по полосам",
+    "p": "Квадратные футы не показывают обрезков. Цифры возьмите с этикетки рулона.",
+    "width": "Все стены вместе с дверями, футы",
+    "height": "Высота потолка, футы",
+    "roll_w": "Ширина рулона, дюймы",
+    "roll_l": "Длина рулона, футы",
+    "repeat": "Шаг рисунка, дюймы (0, если его нет)",
+    "out": "столько нужно рулонов. Полос выходит {strips}, из одного рулона: {per}. По квадратным футам показалось бы, что хватит {area}.",
+    "long": "Одна полоса длиннее всего рулона. Ищите рулон длиннее.",
+    "bad": "Проверьте цифры: одна из них пустая или слишком большая.",
+    "note": "Двери здесь нарочно считаются стеной: больше всего обоев уходит на куски вокруг них. Много углов и узких полосок? Добавьте один запасной рулон. Берите все сразу и с одним номером партии (lot number): у разных партий цвет может отличаться."
+   },
+   "trick_h": "Приём: вырезать листья",
+   "trick_p": "Придумали на месте, когда обоев уже не хватало, чтобы подогнать каждую узкую полоску.",
+   "trick": [
+    [
+     "Широкие стены клейте как обычно.",
+     "Целыми полосами, с подгонкой рисунка. Туда смотрят в первую очередь."
+    ],
+    [
+     "Узкие полоски закройте тем, что осталось.",
+     "Из одной полосы выходит несколько кусков. Пусть на стыках рисунок пока не сходится."
+    ],
+    [
+     "Вырежьте целые листья и цветы.",
+     "Положите обрезок на стекло и ведите по контуру очень острым канцелярским ножом. На стекле срез получается чистым. Вторую руку держите в стороне от лезвия."
+    ],
+    [
+     "Накройте листом каждый сбой.",
+     "Лист должен пересекать стык: тогда глаз идёт по листу, а не по линии. Разгладьте от середины к краям."
+    ]
+   ],
+   "trick_note": "Лучше всего это сработало в углах и на длинных узких полосах, и вышло быстрее, чем подгонять каждый кусок. Нужен рисунок с отдельными фигурами: листья, цветы, птицы. С полосками и геометрией не получится. Сначала попробуйте один лист на обрезке и проверьте, что он держится.",
+   "shots_h": "Как это выглядит вблизи",
+   "caps": {
+    "hall": "Готовый коридор: двери с трёх сторон, между ними узкие полосы.",
+    "joint": "Над дверью. Прямая линия это стык двух кусков, рисунок на нём не сходится. Листья пересекают линию.",
+    "leaf": "Угол дверной рамы: узкий лист закрывает место, где сходятся куски.",
+    "strip": "Узкая полоса у дверной рамы, собрана из фигур.",
+    "closet": "Тот же приём с нескольких шагов.",
+    "paint": "Старая краска у дверной рамы: толстая, бугристая, местами сколота. Снято во время работы."
+   },
+   "wall_h": "До того как открыть рулон",
+   "wall": [
+    [
+     "Проведите по стене ладонью.",
+     "York пишет, что его самоклеящиеся обои не держатся на грязной, фактурной и антипригарной поверхности. Бугры, которые чувствует рука, будут видны."
+    ],
+    [
+     "Узнайте, когда её красили.",
+     "York просит дать новой краске не меньше 4 недель. Другой производитель, Spoonflower, пишет про 30 дней."
+    ],
+    [
+     "Отбейте вертикаль.",
+     "Первую полосу ставьте по уровню. Углы и дверные рамы в старых домах редко бывают ровными."
+    ],
+    [
+     "Начните там, куда смотрят.",
+     "Целые полосы оставьте для стены, которую видно первой, а стыки уведите в углы и над двери."
+    ],
+    [
+     "Чаще меняйте лезвие.",
+     "Тупое лезвие рвёт обои, а не режет."
+    ],
+    [
+     "Не выбрасывайте обрезки до самого конца.",
+     "Листья вы возьмёте оттуда."
+    ]
+   ],
+   "paint_h": "Когда краску лучше не трогать",
+   "paint": [
+    "У одной дверной рамы старая краска была толстой и бугристой. Ровно обои на такую не лягут. Обычно её шлифуют.",
+    "Мы не стали. Дом старше 1978 года, а в такой краске может быть свинец. От шлифовки он превращается в пыль, которой опасно дышать. Агентство по охране окружающей среды США (EPA) советует считать такую краску свинцовой, пока тест не покажет обратное.",
+    "Если ваш дом построен до 1978 года, сначала сделайте тест на свинец, а потом шлифуйте или скоблите. До теста безопаснее оставить плохую полосу крашеной и закончить обои рядом с ней."
+   ],
+   "say_h": "Сделали бы так снова? Да, только посчитали бы лучше.",
+   "say": "Вырезанные листья спасли работу, и в следующий раз на узких кусках мы начнём сразу с них. А рулоны посчитаем по полосам, пока за них никто не заплатил. Если подойти вплотную, стык найти можно. И мы ещё не знаем, как листья переживут влажное лето Флориды: работа свежая.",
+   "client_h": "Что сказал заказчик",
+   "client_by": [
+    "Заказчик этой работы",
+    "Thumbtack, 28 декабря 2026"
+   ],
+   "client_tr": [
+    "Перевод:",
+    "«Отличный опыт с этими двумя. Рекомендую»."
+   ],
+   "next_h": "Что дальше",
+   "next": [
+    [
+     "Ещё выбираете обои.",
+     "Пришлите фото стен и цифры с этикетки. Скажем, сколько выйдет полос.",
+     "Отправить фото",
+     "sms"
+    ],
+    [
+     "Рулоны уже дома.",
+     "Оставьте номер. Посмотрим фото и назовём одну цену до приезда.",
+     "Оставить номер",
+     "form"
+    ],
+    [
+     "Начали, и не хватило.",
+     "Пришлите фото того, что уже наклеено и что осталось. Может быть, хватит обрезков.",
+     "Отправить фото",
+     "sms"
+    ]
+   ],
+   "next_p": "Работаем в округах Майами-Дейд, Бровард и Палм-Бич. Живёте не здесь? Приём всё равно ваш.",
+   "src_h": "Кто заплатил и откуда факты",
+   "src": "За эту страницу никто не платил. Заказчик купил обои и заплатил нам за работу. Рассказ и фото наши. Про чистую стену и 4 недели пишет York Wallcoverings, про 30 дней Spoonflower, про номер партии Sherwin-Williams, про свинец EPA. Мы читали их в декабре 2026 года. Double Duty Crew не связана ни с одной из этих компаний.",
+   "share_h": "Кто-то из знакомых собрался клеить обои в коридоре?",
+   "share_p": "Отправьте ему это до покупки рулонов.",
+   "card": [
+    "Обои в маленьком коридоре",
+    "2 рулона",
+    "не хватило. Рисунок спасли вырезанные листья"
+   ],
+   "form_h": "Узнать цену поклейки обоев",
+   "form_p": "Оставьте номер. Ответим в течение часа, с 8:00 до 20:00, посмотрим фото и назовём одну цену до приезда.",
+   "form_photo": "После заявки отправьте фото стен и этикетки рулона на [PH].",
+   "link": "Обои в маленьком коридоре: двух рулонов не хватило",
+   "follow": "Новые статьи выкладываем и на"
+  },
+  "uk": {
+   "eyebrow": "З нашого замовлення, від тих, хто клеїв",
+   "title": "Самоклейні шпалери в маленькому коридорі: малюнок не сходиться",
+   "h1": "Самоклейні шпалери в маленькому коридорі: що робити, якщо малюнок не сходиться",
+   "desc": "Крихітний коридор із самих дверей з'їв два рулони і просив ще. Як рахувати рулони за смугами і як сховати збій малюнка вирізаними листками.",
+   "lead": "На вузьких шматках не женіться за малюнком. Наклейте те, що підходить за розміром, а потім виріжте із залишків цілі листки або квіти й закрийте ними місця, де малюнок збився. Так ми закінчили коридор, на який не вистачило двох рулонів.",
+   "meta": "Наша робота в окрузі Палм-Біч, закінчена 28 грудня 2026 року. Двоє майстрів, два приїзди.",
+   "ask": "Порахувати рулони",
+   "facts": [
+    [
+     "1 рулон",
+     "був у першому плані"
+    ],
+    [
+     "2 рулони",
+     "теж не вистачило, якщо зводити малюнок на кожному стику"
+    ],
+    [
+     "4 тижні",
+     "має сохнути свіжа фарба, пише York, виробник шпалер"
+    ],
+    [
+     "1978",
+     "якщо будинок старший, не шліфуйте стару фарбу без тесту на свинець"
+    ]
+   ],
+   "why_h": "Чому не вистачило рулонів",
+   "why": [
+    "Стіни здавалися маленькими, і шпалер, здавалося, треба мало. Ми порахували надто скромно, це наша помилка.",
+    "У цьому коридорі майже самі двері. Між ними кути, повороти й смужки завширшки кілька дюймів. Кожна смужка це окремий шматок, і, щоб зійтися із сусіднім, він має починатися в потрібному місці малюнка. Усе, що між цими місцями, іде в обрізки.",
+    "Тому на маленький коридор може піти більше шпалер, ніж на рівну стіну тієї самої площі. Першого рулону не вистачило. Докупили другий, не вистачило і його."
+   ],
+   "rolls": {
+    "h": "Рахуйте рулони за смугами",
+    "p": "Квадратні фути не показують обрізків. Цифри візьміть з етикетки рулону.",
+    "width": "Усі стіни разом із дверима, фути",
+    "height": "Висота стелі, фути",
+    "roll_w": "Ширина рулону, дюйми",
+    "roll_l": "Довжина рулону, фути",
+    "repeat": "Крок малюнка, дюйми (0, якщо його немає)",
+    "out": "стільки потрібно рулонів. Смуг виходить {strips}, з одного рулону: {per}. За квадратними футами здалося б, що вистачить {area}.",
+    "long": "Одна смуга довша за весь рулон. Шукайте довший рулон.",
+    "bad": "Перевірте цифри: одна з них порожня або завелика.",
+    "note": "Двері тут навмисно рахуються як стіна: найбільше шпалер іде на шматки навколо них. Багато кутів і вузьких смужок? Додайте один запасний рулон. Беріть усі одразу й з одним номером партії (lot number): у різних партій колір може відрізнятися."
+   },
+   "trick_h": "Прийом: вирізати листки",
+   "trick_p": "Придумали на місці, коли шпалер уже не вистачало, щоб підігнати кожну вузьку смужку.",
+   "trick": [
+    [
+     "Широкі стіни клейте як звичайно.",
+     "Цілими смугами, з підгонкою малюнка. Туди дивляться насамперед."
+    ],
+    [
+     "Вузькі смужки закрийте тим, що лишилося.",
+     "З однієї смуги виходить кілька шматків. Нехай на стиках малюнок поки не сходиться."
+    ],
+    [
+     "Виріжте цілі листки й квіти.",
+     "Покладіть обрізок на скло і ведіть по контуру дуже гострим канцелярським ножем. На склі зріз виходить чистим. Другу руку тримайте осторонь від леза."
+    ],
+    [
+     "Накрийте листком кожен збій.",
+     "Листок має перетинати стик: тоді око йде за листком, а не за лінією. Розгладьте від середини до країв."
+    ]
+   ],
+   "trick_note": "Найкраще це спрацювало в кутах і на довгих вузьких смугах, і вийшло швидше, ніж підганяти кожен шматок. Потрібен малюнок з окремими фігурами: листя, квіти, птахи. Зі смужками й геометрією не вийде. Спершу спробуйте один листок на обрізку й перевірте, що він тримається.",
+   "shots_h": "Який це має вигляд зблизька",
+   "caps": {
+    "hall": "Готовий коридор: двері з трьох боків, між ними вузькі смуги.",
+    "joint": "Над дверима. Пряма лінія це стик двох шматків, малюнок на ньому не сходиться. Листки перетинають лінію.",
+    "leaf": "Кут дверної рами: вузький листок закриває місце, де сходяться шматки.",
+    "strip": "Вузька смуга біля дверної рами, складена з фігур.",
+    "closet": "Той самий прийом за кілька кроків.",
+    "paint": "Стара фарба біля дверної рами: товста, горбиста, подекуди відколота. Знято під час роботи."
+   },
+   "wall_h": "Перш ніж відкрити рулон",
+   "wall": [
+    [
+     "Проведіть по стіні долонею.",
+     "York пише, що його самоклейні шпалери не тримаються на брудній, фактурній та антипригарній поверхні. Горби, які відчуває рука, буде видно."
+    ],
+    [
+     "Дізнайтеся, коли її фарбували.",
+     "York просить дати новій фарбі щонайменше 4 тижні. Інший виробник, Spoonflower, пише про 30 днів."
+    ],
+    [
+     "Відбийте вертикаль.",
+     "Першу смугу ставте за рівнем. Кути й дверні рами в старих будинках рідко бувають рівними."
+    ],
+    [
+     "Почніть там, куди дивляться.",
+     "Цілі смуги залиште для стіни, яку видно першою, а стики відведіть у кути й над двері."
+    ],
+    [
+     "Частіше міняйте лезо.",
+     "Тупе лезо рве шпалери, а не ріже."
+    ],
+    [
+     "Не викидайте обрізки до самого кінця.",
+     "Листки ви візьмете звідти."
+    ]
+   ],
+   "paint_h": "Коли фарбу краще не чіпати",
+   "paint": [
+    "Біля однієї дверної рами стара фарба була товстою й горбистою. Рівно шпалери на таку не ляжуть. Зазвичай її шліфують.",
+    "Ми не стали. Будинок старший за 1978 рік, а в такій фарбі може бути свинець. Від шліфування він перетворюється на пил, яким небезпечно дихати. Агентство з охорони довкілля США (EPA) радить вважати таку фарбу свинцевою, доки тест не покаже інше.",
+    "Якщо ваш будинок збудований до 1978 року, спершу зробіть тест на свинець, а потім шліфуйте чи шкребіть. До тесту безпечніше лишити погану смугу фарбованою і закінчити шпалери поруч із нею."
+   ],
+   "say_h": "Зробили б так знову? Так, тільки порахували б краще.",
+   "say": "Вирізані листки врятували роботу, і наступного разу на вузьких шматках ми почнемо одразу з них. А рулони порахуємо за смугами, поки за них ніхто не заплатив. Якщо підійти впритул, стик знайти можна. І ми ще не знаємо, як листки переживуть вологе літо Флориди: робота свіжа.",
+   "client_h": "Що сказав замовник",
+   "client_by": [
+    "Замовник цієї роботи",
+    "Thumbtack, 28 грудня 2026"
+   ],
+   "client_tr": [
+    "Переклад:",
+    "«Чудовий досвід із цими двома. Рекомендую»."
+   ],
+   "next_h": "Що далі",
+   "next": [
+    [
+     "Ще обираєте шпалери.",
+     "Надішліть фото стін і цифри з етикетки. Скажемо, скільки вийде смуг.",
+     "Надіслати фото",
+     "sms"
+    ],
+    [
+     "Рулони вже вдома.",
+     "Залиште номер. Подивимося фото й назвемо одну ціну до приїзду.",
+     "Залишити номер",
+     "form"
+    ],
+    [
+     "Почали, і не вистачило.",
+     "Надішліть фото того, що вже наклеєно і що лишилося. Можливо, вистачить обрізків.",
+     "Надіслати фото",
+     "sms"
+    ]
+   ],
+   "next_p": "Працюємо в округах Маямі-Дейд, Бровард і Палм-Біч. Живете не тут? Прийом усе одно ваш.",
+   "src_h": "Хто заплатив і звідки факти",
+   "src": "За цю сторінку ніхто не платив. Замовник купив шпалери й заплатив нам за роботу. Розповідь і фото наші. Про чисту стіну і 4 тижні пише York Wallcoverings, про 30 днів Spoonflower, про номер партії Sherwin-Williams, про свинець EPA. Ми читали їх у грудні 2026 року. Double Duty Crew не пов'язана з жодною із цих компаній.",
+   "share_h": "Хтось зі знайомих зібрався клеїти шпалери в коридорі?",
+   "share_p": "Надішліть йому це до купівлі рулонів.",
+   "card": [
+    "Шпалери в маленькому коридорі",
+    "2 рулони",
+    "не вистачило. Малюнок врятували вирізані листки"
+   ],
+   "form_h": "Дізнатися ціну поклейки шпалер",
+   "form_p": "Залиште номер. Відповімо протягом години, з 8:00 до 20:00, подивимося фото й назвемо одну ціну до приїзду.",
+   "form_photo": "Після заявки надішліть фото стін і етикетки рулону на [PH].",
+   "link": "Шпалери в маленькому коридорі: двох рулонів не вистачило",
+   "follow": "Нові статті викладаємо й на"
+  },
+  "es": {
+   "eyebrow": "De un trabajo nuestro, contado por quienes lo pegaron",
+   "title": "Papel tapiz autoadhesivo en un pasillo pequeño: el dibujo no coincide",
+   "h1": "Papel tapiz autoadhesivo en un pasillo pequeño: qué hacer si el dibujo no coincide",
+   "desc": "Un pasillo diminuto lleno de puertas se comió dos rollos y pedía más. Cómo contar los rollos por tiras y cómo tapar el dibujo cortado con hojas recortadas.",
+   "lead": "En los pedazos angostos, deje de perseguir el dibujo. Pegue lo que quepa, luego recorte hojas o flores enteras de los sobrantes y póngalas donde el dibujo se corta. Así terminamos un pasillo en el que dos rollos no alcanzaron.",
+   "meta": "Trabajo nuestro en el condado de Palm Beach, terminado el 28 de diciembre de 2026. Dos personas, dos visitas.",
+   "ask": "Contar los rollos",
+   "facts": [
+    [
+     "1 rollo",
+     "era el primer plan"
+    ],
+    [
+     "2 rollos",
+     "tampoco alcanzaron para casar el dibujo en cada unión"
+    ],
+    [
+     "4 semanas",
+     "debe curar la pintura nueva, según York, fabricante de papel tapiz"
+    ],
+    [
+     "1978",
+     "si la casa es anterior, no lije pintura vieja sin una prueba de plomo"
+    ]
+   ],
+   "why_h": "Por qué no alcanzaron los rollos",
+   "why": [
+    "Las paredes se veían pequeñas, y parecía que haría falta poco papel. Calculamos de menos, y ese error fue nuestro.",
+    "En este pasillo casi todo son puertas. Entre ellas hay esquinas, vueltas y franjas de unas pocas pulgadas. Cada franja es un pedazo aparte y, para coincidir con el de al lado, tiene que empezar en el punto correcto del dibujo. Todo lo que queda entre esos puntos se desperdicia.",
+    "Por eso un pasillo pequeño puede gastar más papel que una pared lisa del mismo tamaño. El primer rollo no alcanzó. Se compró otro, y tampoco."
+   ],
+   "rolls": {
+    "h": "Cuente los rollos por tiras",
+    "p": "Los pies cuadrados no muestran el desperdicio. Tome los números de la etiqueta del rollo.",
+    "width": "Todas las paredes, puertas incluidas, en pies",
+    "height": "Altura del techo, en pies",
+    "roll_w": "Ancho del rollo, en pulgadas",
+    "roll_l": "Largo del rollo, en pies",
+    "repeat": "Repetición del dibujo, en pulgadas (0 si no hay)",
+    "out": "es el número de rollos que necesita. Salen {strips} tiras, {per} por rollo. Por pies cuadrados la cuenta daría {area}.",
+    "long": "Una tira es más larga que todo el rollo. Busque un rollo más largo.",
+    "bad": "Revise los números: uno está vacío o fuera de rango.",
+    "note": "Aquí las puertas cuentan como pared a propósito: los pedazos que las rodean son los que más papel gastan. ¿Muchas esquinas y franjas angostas? Sume un rollo de reserva. Cómprelos todos juntos y con el mismo número de lote: el color puede variar entre lotes."
+   },
+   "trick_h": "El truco: recortar las hojas",
+   "trick_p": "Se nos ocurrió en el momento, cuando ya no quedaba papel para casar cada franja angosta.",
+   "trick": [
+    [
+     "Pegue las paredes anchas como siempre.",
+     "Tiras enteras, con el dibujo casado. Ahí es donde se mira primero."
+    ],
+    [
+     "Cubra las franjas angostas con lo que quede.",
+     "De una sola tira salen varios pedazos. Deje que el dibujo se corte en las uniones."
+    ],
+    [
+     "Recorte hojas y flores enteras.",
+     "Ponga un sobrante sobre un vidrio y siga el contorno con un cúter muy afilado. Sobre vidrio el corte sale limpio. Mantenga la otra mano lejos de la hoja del cúter."
+    ],
+    [
+     "Ponga una hoja sobre cada corte del dibujo.",
+     "Tiene que cruzar la unión: así el ojo sigue la hoja y no la línea. Alísela del centro hacia los bordes."
+    ]
+   ],
+   "trick_note": "Funcionó mejor en las esquinas y en las franjas largas y angostas, y fue más rápido que casar cada pedazo. Hace falta un dibujo con figuras sueltas: hojas, flores, pájaros. Con rayas o figuras geométricas no sirve. Pruebe antes una hoja sobre un sobrante y vea si se sostiene.",
+   "shots_h": "Cómo se ve de cerca",
+   "caps": {
+    "hall": "El pasillo terminado: puertas en tres lados y franjas angostas entre ellas.",
+    "joint": "Encima de una puerta. La línea recta es la unión de dos pedazos, y ahí el dibujo no coincide. Las hojas cruzan la línea.",
+    "leaf": "La esquina de un marco: una hoja angosta tapa el lugar donde se juntan los pedazos.",
+    "strip": "Una franja angosta junto al marco de una puerta, armada con figuras.",
+    "closet": "El mismo truco a unos pasos de distancia.",
+    "paint": "Pintura vieja junto al marco: gruesa, con bultos y saltada en partes. Foto tomada durante el trabajo."
+   },
+   "wall_h": "Antes de abrir el rollo",
+   "wall": [
+    [
+     "Pase la palma por la pared.",
+     "York dice que su papel autoadhesivo no se sostiene en superficies sucias, con textura o antiadherentes. Los bultos que nota la mano se van a ver."
+    ],
+    [
+     "Pregunte cuándo la pintaron.",
+     "York pide que la pintura nueva cure al menos 4 semanas. Otro fabricante, Spoonflower, habla de 30 días."
+    ],
+    [
+     "Marque una línea vertical.",
+     "Ponga la primera tira con un nivel. En las casas viejas las esquinas y los marcos rara vez están rectos."
+    ],
+    [
+     "Empiece por donde se mira.",
+     "Deje las tiras enteras para la pared que se ve primero, y las uniones para las esquinas y encima de las puertas."
+    ],
+    [
+     "Cambie la hoja del cúter seguido.",
+     "Una hoja sin filo rompe el papel en vez de cortarlo."
+    ],
+    [
+     "Guarde todos los sobrantes hasta el final.",
+     "De ahí salen sus hojas."
+    ]
+   ],
+   "paint_h": "Cuándo es mejor no tocar la pintura",
+   "paint": [
+    "Junto a un marco, la pintura vieja era gruesa y con bultos. Ahí el papel no queda plano. Lo normal es lijarla.",
+    "No lo hicimos. El edificio es anterior a 1978, y una pintura así puede tener plomo. Al lijarla se vuelve un polvo peligroso de respirar. La Agencia de Protección Ambiental de EE. UU. (EPA) dice que se trate como pintura con plomo hasta que una prueba muestre lo contrario.",
+    "Si su casa se construyó antes de 1978, haga una prueba de plomo antes de lijar o raspar. Hasta entonces es más seguro dejar pintada la franja mala y terminar el papel al lado."
+   ],
+   "say_h": "¿Lo haríamos otra vez? Sí, y contaríamos mejor.",
+   "say": "Las hojas recortadas salvaron el trabajo, y la próxima vez las usaremos desde el principio en los pedazos angostos. Los rollos los contaríamos por tiras, antes de que alguien los pague. De muy cerca todavía se encuentra alguna unión. Y aún no sabemos cómo aguantarán las hojas un verano húmedo de Florida: el trabajo es nuevo.",
+   "client_h": "Qué dijo el cliente",
+   "client_by": [
+    "Cliente que encargó este trabajo",
+    "Thumbtack, 28 de diciembre de 2026"
+   ],
+   "client_tr": [
+    "Traducción:",
+    "«Tuve una gran experiencia con estos dos. Los recomendaría»."
+   ],
+   "next_h": "Qué sigue",
+   "next": [
+    [
+     "Todavía está eligiendo el papel.",
+     "Envíenos fotos de las paredes y los números de la etiqueta. Le decimos cuántas tiras salen.",
+     "Enviar fotos",
+     "sms"
+    ],
+    [
+     "Los rollos ya están en casa.",
+     "Deje su número. Miramos las fotos y le damos un solo precio antes de la visita.",
+     "Dejar mi número",
+     "form"
+    ],
+    [
+     "Empezó y no alcanzó.",
+     "Envíe una foto de lo que ya pegó y de lo que queda. Quizá basten los sobrantes.",
+     "Enviar una foto",
+     "sms"
+    ]
+   ],
+   "next_p": "Trabajamos en Miami-Dade, Broward y Palm Beach. ¿Vive en otro lugar? El truco es suyo.",
+   "src_h": "Quién pagó y de dónde salen los datos",
+   "src": "Nadie pagó por esta página. El cliente compró el papel y nos pagó el trabajo. La historia y las fotos son nuestras. Lo de la pared limpia y las 4 semanas es de York Wallcoverings, los 30 días son de Spoonflower, el número de lote de Sherwin-Williams y lo del plomo de la EPA. Los leímos en diciembre de 2026. Double Duty Crew no está afiliada a ninguna de estas empresas.",
+   "share_h": "¿Conoce a alguien que va a empapelar un pasillo?",
+   "share_p": "Envíeselo antes de que compre los rollos.",
+   "card": [
+    "Papel tapiz en un pasillo pequeño",
+    "2 rollos",
+    "no alcanzaron. Las hojas recortadas salvaron el dibujo"
+   ],
+   "form_h": "Pida precio para pegar papel tapiz",
+   "form_p": "Deje su número. Respondemos en menos de una hora, de 8 AM a 8 PM, miramos sus fotos y le damos un solo precio antes de la visita.",
+   "form_photo": "Después de la solicitud, envíe fotos de las paredes y de la etiqueta del rollo al [PH].",
+   "link": "Papel tapiz en un pasillo pequeño: dos rollos no alcanzaron",
+   "follow": "Las guías nuevas también salen en"
+  }
+ }
+]

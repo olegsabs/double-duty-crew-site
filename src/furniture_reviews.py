@@ -60,8 +60,13 @@ with open(os.path.join(HERE, "static", "furniture-review-share.js"), encoding="u
     SHARE_JS = _f.read()
 
 
+def base(r):
+    """The section of the site, also its folder in static/. The guides (guides.py) share the look, the photos and the share block."""
+    return r.get("base", "furniture-reviews")
+
+
 def url(b, lang, r):
-    return f'{b.PREFIX[lang]}/furniture-reviews/{r["slug"]}/'
+    return f'{b.PREFIX[lang]}/{base(r)}/{r["slug"]}/'
 
 
 def work_price(r):
@@ -104,8 +109,8 @@ def line(name):
 def card(r, lang):
     """The picture a messenger shows with the link (drawn by og/draw_reviews.py). A new address for every change: messengers keep the old one."""
     name = f'{r["slug"]}-card-{lang}.jpg'
-    with open(os.path.join(HERE, "static", "furniture-reviews", name), "rb") as f:
-        return f"/furniture-reviews/{name}?v={hashlib.sha1(f.read()).hexdigest()[:8]}"
+    with open(os.path.join(HERE, "static", base(r), name), "rb") as f:
+        return f"/{base(r)}/{name}?v={hashlib.sha1(f.read()).hexdigest()[:8]}"
 
 
 def share_button(lang):
@@ -132,7 +137,7 @@ def share(b, lang, r, c):
             f'<ul class="fr-ways">{items}</ul>'
             f'<div class="fr-copy"><input type="text" readonly value="{link}" aria-label="{field}"><button class="btn btn-dark" type="button" data-ev="share_copy" data-done="{copied}">{copy}</button></div>'
             f'<p class="fr-copied" role="status"></p>'
-            f'<p class="fr-cap">{FOLLOW[lang][0]} <a href="{escape(b.SITE["facebook_url"])}" data-ev="facebook_page" target="_blank" rel="noopener">{FOLLOW[lang][1]}</a>.</p></div></div></section>\n<script>{SHARE_JS}</script>')
+            f'<p class="fr-cap">{escape(c.get("follow", FOLLOW[lang][0]))} <a href="{escape(b.SITE["facebook_url"])}" data-ev="facebook_page" target="_blank" rel="noopener">{FOLLOW[lang][1]}</a>.</p></div></div></section>\n<script>{SHARE_JS}</script>')
 
 
 def after(b, lang, r, c):
@@ -154,7 +159,7 @@ def order(b, t, r, c, svc):
 
 def photo(r, c, name, eager=False, more=""):
     w, h = r["photos"][name]
-    f = f'/furniture-reviews/{r["slug"]}-{name}'
+    f = f'/{base(r)}/{r["slug"]}-{name}'
     cap = escape(c["caps"][name])
     return (f'<figure{" class=fr-tall" if h > w else ""}><img src="{f}-720.webp" srcset="{f}-720.webp 720w, {f}-{w}.webp {w}w" sizes="(min-width:900px) 46vw, 92vw" width="{w}" height="{h}" '
             + ('fetchpriority="high"' if eager else 'loading="lazy"') + f' decoding="async" alt="{escape(r["product"])}. {cap}"><figcaption>{cap}{more}</figcaption></figure>')

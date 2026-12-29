@@ -2,7 +2,7 @@
 
 links.json holds them: page -> [{at, kind, to, en, ru, uk, es}]. The furniture reviews keep their own in furniture_reviews.json.
   at    place on the page: "a" under the first answer, "s3" step 3, "h1" section 1 of a TV guide (from 0), "note", "end" before the form;
-        on a service page "steps", "do" (what is included), "faq"
+        on a service page "steps", "do" (what is included), "more" (right under it), "faq"
   kind  proof: how it really went; price: what about my case; same: I have that too; also: what else in the same visit; down: one step closer to the request
   only  the languages of a link that makes sense only there
 The words are a question or a fact, never "read more". check() stops the build when a link breaks a rule.

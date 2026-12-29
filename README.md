@@ -61,6 +61,12 @@ only what we assembled ourselves, our own photos (`src/static/furniture-reviews/
 Stores and brands are named in words, never linked. After the verdict come three next steps (still choosing, already bought, stuck), and the form below already knows the piece and our price.
 `hours` are the three bars: our guess, what it took, our estimate for the next one. `work` is our price as a menu code (`5*A4s`).
 
+## Guides (`src/guides.py`, `src/guides.json`)
+
+`/guides/<slug>/`: a story from one of our own jobs that gives the reader a result, in four languages. The rules stand at the top of the module. Photos: `src/static/guides/`,
+two widths each, no faces and nothing that tells the home apart. The share picture: `python3 src/og/draw_reviews.py SLUG PICTURE`. The roll counter counts alike in `guides.py` and
+`static/guides-rolls.js`. An interactive scene goes into `SCENES` and stands right after the trick.
+
 ## Memory wall (`src/memory_wall.py`, `src/memory_wall.json`)
 
 A page of its own: 3, 5, 10 or 15 of the visitor's photos printed, framed and hung for one price. It is closed until the LLC exists.
