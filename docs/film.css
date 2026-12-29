@@ -376,5 +376,18 @@ html:not(.film-on) .v2-film-skip-shown:not(:focus) { width: 1px; height: 1px; pa
 .v2-film-more svg { flex: none; width: 16px; height: 16px; fill: none; stroke: var(--film-brass); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
 .v2-film-more.on svg { animation: v2-film-nod 1.8s ease-in-out infinite; }
 @media (max-height: 480px) and (min-aspect-ratio: 5/4) { .film-on .v2-film-line { display: none; } .film-on .v2-film-more { bottom: var(--foot); } }      /* a phone on its side: the captions need the foot */
+/* The next sheet (film.js): the top edge of the section below, in its own colour, at the foot of the last picture. The stage
+   leaves with it and it closes with that section without a seam. */
+.v2-film-next { display: none; }
+.film-on .v2-film-next { --sheet: 48px; display: flex; align-items: center; justify-content: center; gap: 10px; position: absolute; z-index: 3; left: 0; right: 0; bottom: -1px; width: 100%; height: calc(var(--sheet) + 1px); margin: 0; padding: 0; border: 0; border-radius: 22px 22px 0 0; cursor: pointer;
+  font: inherit; font-size: 17px; font-weight: 500; line-height: 1; color: #1b1a17; background: #f6f2ea; box-shadow: 0 -1px 0 #1b1a1714, 0 -12px 32px #1b1a1724; transform: translateY(calc(100% + 45px)); visibility: hidden; transition: transform .35s cubic-bezier(.2, .7, .2, 1), visibility 0s .35s; }
+.film-on .v2-film-next.on { transform: none; visibility: visible; transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+.v2-film-next svg { flex: none; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.v2-film-next.on svg { animation: v2-film-nod 1.8s ease-in-out infinite; }
+.film-on .v2-film-next:focus-visible { outline: 2px solid currentColor; outline-offset: -6px; }
+.film-on .v2-film-line { transition: opacity .3s ease; }
+.film-on .v2-film-ending .v2-film-line { opacity: 0; }
+.film-on .v2-film-beats { transform: translateY(var(--lift, 0)); transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
+@media (max-height: 480px) { .film-on .v2-film-next { --sheet: 44px; } }
 @keyframes v2-film-nod { 0%, 55%, 100% { transform: translateY(-2px); } 28% { transform: translateY(4px); } }
-@media (prefers-reduced-motion: reduce) { .v2-film-more.on svg { animation: none; } }
+@media (prefers-reduced-motion: reduce) { :is(.v2-film-more, .v2-film-next).on svg { animation: none; } }

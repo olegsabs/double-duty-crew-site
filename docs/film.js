@@ -47,6 +47,10 @@
    one. Made by film/pace.py from the pictures themselves; without it the scroll and the film run evenly.
    The nudge: a button .v2-film-more says that the scroll goes on, whenever the hand rests before the last card, and
    takes the film to the next card when tapped (film_more); .v2-film-line shows how far the film is.
+   The next sheet: a full window at the end of a film looks like the end of the page. So with the last card the edge of what
+   comes next, .v2-film-next, slides up at the foot of the stage in the colour of the section below, and grows into it as the
+   page scrolls on; a tap goes there (film_next). A track with no cards (the coast board) names the frames its nudge stops at,
+   data-stops="92,150", and its own events, data-says="map_" (film_map_more). Where it shows no sheet the nudge stays to the end.
 
    Marks are film frames with a name: meta.marks, or data-marks='{"panels": 500}' on the track (the set's own win). */
 (function () {
@@ -67,7 +71,7 @@ const FADE = 8;               // film frames in which a card comes and goes
 const IN = 0.12, LATER = 0.03, OUT = 0.08;      // shares of a card with data-motion: it comes, its small line follows, it goes
 const COUNT = 36, SHOW = 8, CLICK = 8;          // film frames: a number counts, a line comes at its mark, the glyph's beat dies away
 const LEAP = 3;               // screens: a scroll position further off than this in one step is a jump (a link, the End key), not a scroll
-const NUDGE = 700, NUDGE_LATER = 2500;      // ms at rest before the nudge shows: in the first half of the film, and after it
+const NUDGE = 700, NUDGE_LATER = 1200;      // ms at rest before the nudge shows: in the first half of the film, and after it
 const NEAR = "100% 0px";      // nothing is fetched or decoded while the film is further than this from the window
 const TOLD = [4, 8, 13];      // the cards that are reported when they are first reached, unless the track names its own (data-told)
 
@@ -174,7 +178,8 @@ function mount(track, { onset, onframe, onrest } = {}) {
   let past = false;
   const pace = (track.dataset.pace || "").split(",").map((x) => +x / 10000);
   const paced = pace.length > 1 && pace[0] === 0 && pace[pace.length - 1] === 1 && pace.every((x, i) => !i || x > pace[i - 1]);
-  const more = part("more"), ran = part("line");
+  const more = part("more"), ran = part("line"), sheet = part("next"), says_ = track.dataset.says || "";
+  const stops = (track.dataset.stops || "").split(",").map(Number).filter((x) => x > 0);
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
   const upright = matchMedia("(orientation: portrait)");      // the same question the poster and player.css ask
   const net = navigator.connection || {};
@@ -636,6 +641,8 @@ function mount(track, { onset, onframe, onrest } = {}) {
      nudge says that there is more below; it goes as soon as the page moves, and comes later once the reader has shown
      that he knows. */
   let nudgeAt = 0;
+  const tail = () => store.t[store.n - 1];
+  const sheeted = () => !!sheet && sheet.offsetHeight > 0;
   /* It never lies on the words: in the middle where there is room, else at the right margin, else there without its word, last of all higher up that margin.
      Measured when it is about to show, while the page rests */
   function nudge(yes) {
@@ -643,7 +650,7 @@ function mount(track, { onset, onframe, onrest } = {}) {
     if (yes) {
       const words = [], range = document.createRange();
       for (const c of cards) if (c.shown > 0) for (const e of c.el.children) { range.selectNodeContents(e); words.push(...range.getClientRects()); }
-      for (const at of ["", "right", "bare", 60, 110, 160, 210]) {
+      for (const at of cards.length || target < tail() ? ["", "right", "bare", 60, 110, 160, 210] : ["bare"]) {
         more.dataset.at = at > 0 ? "bare" : at;
         more.style.setProperty("--up", (at > 0 ? at : 0) + "px");
         const m = more.getBoundingClientRect();      // hidden, it stands 8 px lower than it will
@@ -654,8 +661,10 @@ function mount(track, { onset, onframe, onrest } = {}) {
   }
   function rests() {
     clearTimeout(nudgeAt); nudge(false);
-    const end = cards.length ? cards[cards.length - 1].from : NaN;
-    if (!more || !store || dead || !(top < innerHeight * .4 && top + high > innerHeight) || !(target < end)) return;
+    if (sheet && sheet.classList.contains("on")) { nudgeAt = setTimeout(() => raise(!dead && sheet.classList.contains("on")), 600); return; }      // the words have come to their place
+    if (!more || !store || dead) return;
+    const end = cards.length ? cards[cards.length - 1].from : sheeted() ? tail() : Infinity;
+    if ( !(top < innerHeight * .4 && top + high > innerHeight) || !(target < end)) return;
     nudgeAt = setTimeout(() => nudge(!dead && seen), shareAt(store, target) < .5 ? NUDGE : NUDGE_LATER);
   }
   /* a tap on it plays the film on to the next card, at the pace of a calm hand; any touch, wheel or key takes over */
@@ -665,10 +674,19 @@ function mount(track, { onset, onframe, onrest } = {}) {
     if (!store) return;
     const mid = (c) => (Math.max(c.from, store.t[0]) * .55 + Math.min(c.to, store.t[store.n - 1]) * .45);
     const next = cards.find((c) => c.to > c.from && c.from > film);      // new words with every tap, never the same card twice
-    if (!next) return;
-    const y0 = document.scrollingElement.scrollTop, y1 = placeOf(mid(next)), ms = clamp(700 + 1300 * Math.abs(y1 - y0) / innerHeight, 900, 3200);
+    const stop = next ? mid(next) : [...stops, tail()].find((x) => x > film + 1);
+    if (stop === undefined) { leave(); return; }
+    tell(says_ + "more", { frame: Math.round(film) });
+    run(placeOf(stop));
+  }
+  /* past the film, to where the next section begins */
+  function leave() {
+    tell(says_ + "next");
+    run(document.scrollingElement.scrollTop + track.getBoundingClientRect().bottom);
+  }
+  function run(y1) {
+    const y0 = document.scrollingElement.scrollTop, ms = clamp(700 + 1300 * Math.abs(y1 - y0) / innerHeight, 900, 3200);
     const turn = ++gliding, t0 = performance.now();
-    tell("more", { frame: Math.round(film) });
     if (calm.matches) { jump(y1); return; }
     const step = (now) => {
       if (turn !== gliding || dead) return;
@@ -678,6 +696,46 @@ function mount(track, { onset, onframe, onrest } = {}) {
     };
     requestAnimationFrame(step);
   }
+
+  /* ---------------------------------------------------------------- the next sheet */
+  /* it comes once the last card stands; without cards, on the last picture */
+  function sheetFrom() {
+    const c = cards[cards.length - 1];
+    return c ? c.from + (Math.min(c.to, tail()) - c.from) * .05 : tail() - .5;
+  }
+  /* the colours of what stands below the track, whatever that is: the first thing after it that has a height */
+  function dye() {
+    let e = track, n = null;
+    for (; e && e !== document.body && !n; e = e.parentElement) for (n = e.nextElementSibling; n && !n.offsetHeight; n = n.nextElementSibling);
+    if (!n) return;
+    sheet.style.color = getComputedStyle(n).color;
+    for (e = n; e; e = e.parentElement) {
+      const c = getComputedStyle(e).backgroundColor;
+      if (!/^(transparent|rgba\(.*, 0\))$/.test(c)) { sheet.style.backgroundColor = c; return; }
+    }
+  }
+  /* on a low window the last words would end under the sheet: they and nothing else move up by as much */
+  let lift = 0;
+  function peek() {
+    const yes = !!store && !dead && sheeted() && film >= sheetFrom(), was = sheet.classList.contains("on");
+    if (yes === was) return;
+    if (yes) dye();
+    sheet.classList.toggle("on", yes);
+    stage.classList.toggle("v2-film-ending", yes);
+    raise(yes);
+  }
+  function raise(yes) {
+    const c = cards[cards.length - 1];
+    if (!c) return;
+    let low = 0;
+    const range = document.createRange();
+    if (yes) for (const e of c.el.children) { range.selectNodeContents(e); for (const r of range.getClientRects()) if (r.width > 1) low = Math.max(low, r.bottom); }
+    const by = yes ? clamp(Math.ceil(low + lift + 10 - (stage.getBoundingClientRect().bottom - sheet.offsetHeight)), 0, 72) : 0;
+    if (by === lift) return;
+    lift = by;
+    stage.style.setProperty("--lift", -by + "px");
+  }
+
   /* The film takes --screens windows of scroll; for the last --hold of them the last picture stands. Where the track is
      is asked every time: what stands above it may grow (a late picture, an opened answer) and no event tells of it */
   function read() {
@@ -744,6 +802,7 @@ function mount(track, { onset, onframe, onrest } = {}) {
     if (dirty) draw();
     if (begun && !live && (drawn || sharpOn >= 0)) { live = true; stage.classList.add("v2-film-live"); }      // the poster has done its work
     says();
+    if (sheet && (film !== before || resting)) peek();
     if (ran && film !== before) ran.style.setProperty("--ran", shareAt(store, film).toFixed(4));
     if (onframe && film !== before) onframe(film);
     if (line) {      // the thin line at the top: only while a stand-in is on screen and the real picture is on its way
@@ -917,6 +976,7 @@ function mount(track, { onset, onframe, onrest } = {}) {
     dead = true;
     life.abort(); eye.disconnect(); if (size) size.disconnect();
     clearTimeout(nudgeAt); nudge(false);
+    if (sheet) { sheet.classList.remove("on"); stage.classList.remove("v2-film-ending"); stage.style.removeProperty("--lift"); }
     if (sharpStop) sharpStop.abort();
     for (const s of Object.values(stores)) { s.halt(); s.drop(); for (const url of s.sharpUrl.values()) URL.revokeObjectURL(url); }
     sharpEl.remove(); stage.classList.remove("v2-film-live"); track.removeAttribute("data-after-cut");
@@ -948,6 +1008,7 @@ function mount(track, { onset, onframe, onrest } = {}) {
   for (const [who, what] of [[window, "online"], [window, "pageshow"], [document, "visibilitychange"], [canvas, "contextrestored"]]) on(who, what, again);
   on(window, "scroll", () => { read(); if (seen && store) begin(); if (near) { rests(); wake(); } }, { passive: true });
   on(window, "resize", measure);
+  if (sheet) on(sheet, "click", leave);
   if (more) {
     on(more, "click", glide);
     for (const what of ["wheel", "touchstart", "pointerdown", "keydown"]) on(window, what, halt, { passive: true });

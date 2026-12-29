@@ -1023,7 +1023,7 @@ def v2_text(lang, key, en):
 FILM_V = _h.sha1(b"".join(open(os.path.join(_STATIC, f), "rb").read() for f in ("film.css", "film.js", "film-service.css"))).hexdigest()[:8]
 FILM_T = {
     "en": {"label": "Film: the DD-01 walnut console is assembled from the first bolt to the finished piece on brass legs.",
-           "skip": "Skip the film", "ask": "Show the film", "more": "Keep scrolling", "done_alt": "The assembled DD-01 console: walnut, brass handles and legs", "cta": "Get my price",
+           "skip": "Skip the film", "ask": "Show the film", "more": "Keep scrolling", "next": "More below", "done_alt": "The assembled DD-01 console: walnut, brass handles and legs", "cta": "Get my price",
            "cards": [("Bolt", "The bolt goes into the side panel", "Four turns, 3 mm thread pitch."),
                      ("Docking", "The side panel meets the base", "The dowel finds its hole and the bolt head slides into the channel."),
                      ("Cam lock", "Half a turn and the gap is closed", "The cam takes the bolt by its head and pulls the panels together."),
@@ -1032,7 +1032,7 @@ FILM_T = {
                      ("Legs", "The legs meet the floor", "Four legs, each on its own plate."),
                      ("Done", "This is how we assemble yours", "Every fitting seated, every gap closed, nothing left on the floor.")]},
     "ru": {"label": "Фильм: ореховая тумба DD-01 собирается от первого болта до готового изделия на латунных ножках.",
-           "skip": "Пропустить фильм", "ask": "Показать фильм", "more": "Листайте дальше", "done_alt": "Собранная тумба DD-01: орех, латунные ручки и ножки", "cta": "Узнать цену",
+           "skip": "Пропустить фильм", "ask": "Показать фильм", "more": "Листайте дальше", "next": "Дальше на странице", "done_alt": "Собранная тумба DD-01: орех, латунные ручки и ножки", "cta": "Узнать цену",
            "cards": [("Болт", "Болт входит в боковину", "Четыре оборота, шаг резьбы 3 мм."),
                      ("Стыковка", "Боковина идёт к основанию", "Шкант находит гнездо, головка болта уходит в канал."),
                      ("Эксцентрик", "Пол-оборота, и щель закрыта", "Эксцентрик берёт болт за головку и тянет панели друг к другу."),
@@ -1041,7 +1041,7 @@ FILM_T = {
                      ("Ножки", "Ножки встают на пол", "Четыре ножки, каждая на своей пластине."),
                      ("Готово", "Так мы собираем и вашу мебель", "Каждая стяжка на месте, каждая щель закрыта, на полу ничего не осталось.")]},
     "uk": {"label": "Фільм: горіхова тумба DD-01 збирається від першого болта до готового виробу на латунних ніжках.",
-           "skip": "Пропустити фільм", "ask": "Показати фільм", "more": "Гортайте далі", "done_alt": "Зібрана тумба DD-01: горіх, латунні ручки та ніжки", "cta": "Дізнатися ціну",
+           "skip": "Пропустити фільм", "ask": "Показати фільм", "more": "Гортайте далі", "next": "Далі на сторінці", "done_alt": "Зібрана тумба DD-01: горіх, латунні ручки та ніжки", "cta": "Дізнатися ціну",
            "cards": [("Болт", "Болт входить у боковину", "Чотири оберти, крок різьби 3 мм."),
                      ("Стикування", "Боковина йде до основи", "Шкант знаходить гніздо, головка болта заходить у канал."),
                      ("Ексцентрик", "Пів оберта, і щілина закрита", "Ексцентрик бере болт за головку і стягує панелі одну до одної."),
@@ -1050,7 +1050,7 @@ FILM_T = {
                      ("Ніжки", "Ніжки стають на підлогу", "Чотири ніжки, кожна на своїй пластині."),
                      ("Готово", "Так ми збираємо і ваші меблі", "Кожна стяжка на місці, кожна щілина закрита, на підлозі нічого не лишилося.")]},
     "es": {"label": "Película: la consola de nogal DD-01 se arma desde el primer perno hasta la pieza terminada sobre patas de latón.",
-           "skip": "Saltar la película", "ask": "Ver la película", "more": "Siga bajando", "done_alt": "La consola DD-01 armada: nogal, tiradores y patas de latón", "cta": "Ver mi precio",
+           "skip": "Saltar la película", "ask": "Ver la película", "more": "Siga bajando", "next": "Hay más abajo", "done_alt": "La consola DD-01 armada: nogal, tiradores y patas de latón", "cta": "Ver mi precio",
            "cards": [("Perno", "El perno entra en el panel lateral", "Cuatro vueltas, paso de rosca de 3 mm."),
                      ("Unión", "El lateral se une a la base", "La espiga encuentra su orificio y la cabeza del perno entra en el canal."),
                      ("Excéntrica", "Media vuelta y la junta se cierra", "La excéntrica toma el perno por la cabeza y junta los paneles."),
@@ -1063,6 +1063,16 @@ FILM_T = {
 FILM_PACE = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "film_pace.json"), encoding="utf-8"))
 # Before the first paint: film-on turns the list of cards into the film, so the page has its full length at once.
 FILM_HEAD = """<script>(function(h){var c=navigator.connection||{},t="deviceMemory" in navigator;var s=c.saveData||/2g$/.test(c.effectiveType||"")||(t&&(navigator.deviceMemory<=2||navigator.hardwareConcurrency<=2));h.classList.add(matchMedia("(prefers-reduced-motion: reduce)").matches?"film-calm":s?"film-ask":"film-on")})(document.documentElement)</script>
+"""
+
+
+def film_way_on(more):
+    """What says that the page goes on: the nudge at rest, the line that runs with the scroll, the edge of the next section at the end."""
+    nxt = next(t["next"] for t in FILM_T.values() if t["more"] == more)
+    arrow = '<svg viewBox="0 0 16 16"><path d="M3 5.5l5 5 5-5"/></svg>'
+    return f"""    <button class="v2-film-more" type="button" tabindex="-1" aria-hidden="true"><span>{escape(more)}</span>{arrow}</button>
+    <i class="v2-film-line"></i>
+    <button class="v2-film-next" type="button" tabindex="-1" aria-hidden="true"><span>{escape(nxt)}</span>{arrow}</button>
 """
 
 
@@ -1093,9 +1103,7 @@ def film_markup(*, base, room, told, screens, label, skip, skip_href, ask, more,
     <picture class="v2-film-done"><source media="(orientation: portrait)" srcset="{r}done-s.webp"><img src="{r}done-w.webp" alt="{escape(done_alt)}" loading="lazy" decoding="async"></picture>
     <ol class="v2-film-beats">{cards}</ol>
     <button class="v2-film-ask" type="button">{escape(ask)}</button>
-    <button class="v2-film-more" type="button" tabindex="-1" aria-hidden="true"><span>{escape(more)}</span><svg viewBox="0 0 16 16"><path d="M3 5.5l5 5 5-5"/></svg></button>
-    <i class="v2-film-line"></i>
-  </div>
+{film_way_on(more)}  </div>
 </section>
 <script>(function(){{var t=document.getElementById("film"),h=document.documentElement,done=false;if(!t)return;
 function go(){{if(done)return;done=true;var s=document.createElement("script");s.src="/film.js?v={FILM_V}";s.onload=function(){{window.ddcHomeFilm=ddcFilm.mount(t)}};s.onerror=function(){{h.classList.remove("film-on")}};document.head.appendChild(s)}}
@@ -1211,7 +1219,7 @@ def coast_scene():
     img = '<img src="{}" alt="" loading="lazy" decoding="async">'
     poster = (f'<picture><source media="(orientation: portrait)" srcset="{base}poster-s.webp">{img.format(base + "poster-w.webp")}</picture>'
               if len(shapes) == 2 else img.format(f'{base}poster-{"w" if "wide" in shapes else "s"}.webp'))
-    return (f' data-film="/shore/" data-room="{version}" data-count="{count}" data-player="/film.js?v={FILM_V}" data-fits="{COAST_FITS}"', COAST_HEAD,
+    return (f' data-film="/shore/" data-room="{version}" data-count="{count}" data-player="/film.js?v={FILM_V}" data-fits="{COAST_FITS}" data-stops="92" data-says="map_"', COAST_HEAD,
             ' <a class="v2-coast-skip" href="#areas" data-i18n="coast.skip">To the list of cities</a>\n',
             f"""   <div class="v2-coast-film" aria-hidden="true">{poster}<canvas width="16" height="9"></canvas></div>
 """,
@@ -1260,7 +1268,7 @@ def coast_block(lang):
    <p class="v2-coast-phrase" data-beat="a" data-i18n="coast.beatA" hidden>Our base: Hallandale Beach</p>
    <p class="v2-coast-phrase" data-beat="b" data-i18n="coast.beatB" hidden>Three counties. One coast.</p>
 {third}   <button class="v2-coast-whole" type="button" data-i18n="coast.whole" hidden>Whole coast</button>
-  </div></div>
+{film_way_on(FILM_T[lang]["more"]) if third else ""}  </div></div>
  </div>
  <script type="application/json" class="v2-coast-pins">{json.dumps(coast_pins(), separators=(",", ":"))}</script>
 </section>

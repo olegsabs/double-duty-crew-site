@@ -62,19 +62,20 @@ let P, B, box, full, W = 0, H = 0, left = 0;          // left: where the words e
 function base() {
   P = PINS[wide.matches ? 'wide' : 'tall'];
   W = stage.clientWidth; H = stage.clientHeight;
+  const foot = wide.matches && root.hasAttribute('data-scene') ? 48 : 0, free = H - foot;      // the edge of the next section comes up there (film.js)
   left = wide.matches ? W * .4 : 0;
   const [x0, y0, x1, y1] = P.board, room = wide.matches ? 24 : 8;
-  const k = Math.min(Math.max(W / P.w, H / P.h), H * .95 / ((y1 - y0) * P.h), (W - left - 2 * room) / ((x1 - x0) * P.w));
+  const k = Math.min(Math.max(W / P.w, H / P.h), free * .95 / ((y1 - y0) * P.h), (W - left - 2 * room) / ((x1 - x0) * P.w));
   const w = P.w * k, h = P.h * k;
   const x = clamp((W - w) / 2, left + room - x0 * w, W - room - x1 * w);
-  box = { x, y: (H - h) / 2, w, h };
+  box = { x, y: (free - h) / 2, w, h };
   const c = Math.max(W / P.w, H / P.h);                     // the moving pictures fill the stage to its edges
   full = { x: (W - P.w * c) / 2, y: (H - P.h * c) / 2, w: P.w * c, h: P.h * c };
   B = { x: x + x0 * w, y: box.y + y0 * h, w: (x1 - x0) * w, h: (y1 - y0) * h };     // the board in the stage, in px
   cities.forEach((c, i) => { c.bx = (P.end[i][0] - x0) / (x1 - x0); c.by = (P.end[i][1] - y0) / (y1 - y0); });
   if (wide.matches) {      // the words take the room up to the board, and its height
     left = B.x - Math.max(36, W * .045);
-    side.style.cssText = `--right:${left}px;--bt:${B.y}px;--bh:${B.h}px`;
+    side.style.cssText = `--right:${left}px;--bt:${B.y}px;--bh:${B.h}px;--foot:${foot}px`;
   } else side.style.cssText = '';
   stage.style.setProperty('--left', left + 'px');
   pic.style.cssText = `inset:auto;left:0;top:0;width:${w}px;height:${h}px`;
@@ -335,6 +336,7 @@ const scene = (() => {
       const rect = (n, q, left) => { const [w, h] = size.get(n), g = gap(n, f), x0 = left ? q.x - g - w : q.x + g; return { x0, x1: x0 + w, y0: q.y - h / 2, y1: q.y + h / 2 }; };
       const fits = (n, q, left, taken) => { const r = rect(n, q, left);
         return r.x0 > room && r.x1 < W - room && r.y0 > room && r.y1 < H - room
+          && !hits(r, { x0: W / 2 - 115, x1: W / 2 + 115, y0: Math.min(H, innerHeight) - 84, y1: H })      // the nudge's place
           && !words.some(w => f > w.beat[0] - 2 && f < w.beat[3] + 2 && hits(r, w))
           && !taken.some(o => hits(r, { x0: o.x0 - 8, x1: o.x1 + 8, y0: o.y0 - 3, y1: o.y1 + 3 }))
           && !pins.some(([o, p]) => o !== n && p.x > r.x0 - head(o, f) && p.x < r.x1 + head(o, f) && p.y > r.y0 - head(o, f) * .3 && p.y < r.y1 + head(o, f) * .3) && r; };

@@ -86,7 +86,7 @@
   @supports (height: 100svh) { #areas.v2-coast { --stage: clamp(640px, 100svh, 1400px); } }
   .v2-coast-hold, .v2-coast-side { grid-area: 1 / 1; }
   /* the words stand beside the board: from its top edge to its lower one, and as far as it lets them (coast.js knows where it is) */
-  .v2-coast-side { z-index: 2; position: sticky; top: 0; align-self: start; width: var(--right, 50%); height: var(--stage); padding: var(--bt, 5vh) 0 var(--bt, 5vh) var(--edge); display: grid; align-content: stretch; grid-template: auto auto minmax(0, 1fr) / minmax(0, 1fr);
+  .v2-coast-side { z-index: 2; position: sticky; top: 0; align-self: start; width: var(--right, 50%); height: var(--stage); padding: var(--bt, 5vh) 0 calc(var(--bt, 5vh) + var(--foot, 0px)) var(--edge); display: grid; align-content: stretch; grid-template: auto auto minmax(0, 1fr) / minmax(0, 1fr);
     --h: var(--bh, calc(var(--stage) * .9)); }
   .v2-coast-side > * { margin-inline: 0; }
   .v2-coast-head { padding: 0; }
@@ -152,6 +152,14 @@
    the stage itself grows with the window. film.css styles .v2-film-stage and .v2-film-pic (coast.js gives the
    stage these names while it plays) for its own film; #areas outranks it. */
 .v2-coast-film, .v2-coast-skip { display: none; }
+/* the nudge, its line and the next sheet are film.css's; here are the colours. On a phone what comes next is the list on this same
+   dark, so no sheet there: the nudge stays beside the board */
+.v2-coast-hold { --film-ink: var(--cream); --film-brass: var(--brass); --film-line: #efe6d440; --film-scrim: 11, 10, 9; }
+.v2-coast:not([data-scene]) :is(.v2-film-more, .v2-film-line, .v2-film-next) { display: none; }
+/* the stage is never lower than 690 px: in a lower window its foot is under the window's edge, and the nudge stands above that */
+.v2-coast[data-scene] .v2-coast-hold :is(.v2-film-more, .v2-film-line) { --foot: calc(12px + env(safe-area-inset-bottom, 0px) + max(0px, var(--stage) - 100vh)); }
+@supports (height: 100svh) { .v2-coast[data-scene] .v2-coast-hold :is(.v2-film-more, .v2-film-line) { --foot: calc(12px + env(safe-area-inset-bottom, 0px) + max(0px, var(--stage) - 100svh)); } }
+@media (max-width: 839px) { .v2-coast .v2-film-next { display: none; } .v2-coast:not([data-moving]) .v2-film-line { opacity: 0; } }
 .v2-coast[data-scene] { --screens: 4; --hold: .6; position: relative; }
 /* a link to #areas is a wish for the list: it leads past the scene to the board at rest. Whoever scrolls sees the scene */
 #areas.v2-coast[data-scene] { scroll-margin-top: calc(var(--stage) * -1 * (var(--screens) + .05)); }
@@ -201,5 +209,7 @@ html:has(#areas[data-scene]) { scroll-behavior: auto; }
   .v2-coast[data-scene] :is(.v2-coast-help, .v2-coast-bar) { transition-delay: .08s; }
   .v2-coast[data-scene] .v2-coast-panel { transition-delay: .16s; }
   .v2-coast[data-scene][data-moving] :is(.v2-coast-head, .v2-coast-help, .v2-coast-panel, .v2-coast-bar) { opacity: 0; pointer-events: none; transition: opacity .14s; }
-  .v2-coast[data-scene][data-moving] .v2-coast-side { pointer-events: none; }
+  /* its lower margin lies over the next sheet, which is to be tapped along its whole width */
+  .v2-coast[data-scene] .v2-coast-side { pointer-events: none; }
+  .v2-coast[data-scene]:not([data-moving]) .v2-coast-side > * { pointer-events: auto; }
 }
