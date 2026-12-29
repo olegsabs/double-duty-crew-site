@@ -2,7 +2,7 @@
 
 1. **The site exists to bring requests.** Requests and page speed beat looks. A change that lowers either is rolled back.
 2. **A child must understand it.** Short names, pictures, one thought per screen. No tables and no textbook tone on ad pages.
-3. **The price is on the page.** Prices come only from the menu codes (`$[W1]`), never typed. Assembly is "from" until we see the photo of the box label.
+3. **The price is on the page.** Prices come only from the menu codes (`$[W1]`), never typed. Assembly is "from" until we see the photo of the box label. A price above $300 is never the first number a visitor meets: it stands in a ladder with every step priced on the page, and we recommend the smallest visit the list fits. The $300 line is temporary: review it after 30 new quotes.
 4. **What the visitor picked travels with the request.** The request form asks its questions with pictures, one at a time, and needs only a phone number; photos are added in the form itself, everything else is folded and the crew asks it in the conversation. What is folded but filled in is written on the fold. A page about one thing puts that thing on a card, and words typed on one page never travel with the request of another. Nobody types the same thing twice, and a request is never lost: if the server fails, the form offers a ready text message.
 5. **Only true things.** No invented reviews, numbers or jobs. Stock and generated pictures are never presented as our work.
 6. **We never claim a status we do not have.** We are a handyman service: not licensed, not a contractor, not movers. "Insured" appears only through the `insured` flag in `src/build.py`, once the policy is active. No electrical or plumbing services; for those we send people to a licensed pro.

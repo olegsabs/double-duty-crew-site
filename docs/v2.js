@@ -302,25 +302,45 @@ const locales = {
     "Не входить: електрика, сантехніка, проводка в стіні, кронштейни та інші матеріали, перевезення між адресами.",
     "No incluye: electricidad, plomería, cableado dentro de la pared, soportes y otros materiales, transporte entre direcciones."
   ],
-  "setup.half": [
-    "Setup Half Day, полдня",
-    "Setup Half Day, пів дня",
-    "Setup Half Day, medio día"
+  "setup.task": [
+    "Одна работа",
+    "Одна робота",
+    "Una tarea"
   ],
-  "setup.halfNote": [
-    "Двое, до 4 часов на месте",
-    "Двоє, до 4 годин на місці",
-    "Dos personas, hasta 4 horas en el lugar"
+  "setup.two": [
+    "2 часа, один мастер",
+    "2 години, один майстер",
+    "2 horas, uno de nosotros"
+  ],
+  "setup.one": [
+    "Полдня, один мастер",
+    "Пів дня, один майстер",
+    "Medio día, uno de nosotros"
+  ],
+  "setup.half": [
+    "Полдня, вдвоём",
+    "Пів дня, удвох",
+    "Medio día, los dos"
+  ],
+  "setup.halfEach": [
+    "по $395 за каждого",
+    "по $395 за кожного",
+    "$395 por cada uno"
   ],
   "setup.day": [
-    "Setup Day, день",
-    "Setup Day, день",
-    "Setup Day, día completo"
+    "Целый день, вдвоём",
+    "Цілий день, удвох",
+    "Día completo, los dos"
   ],
-  "setup.dayNote": [
-    "Двое, до 8 часов на месте",
-    "Двоє, до 8 годин на місці",
-    "Dos personas, hasta 8 horas en el lugar"
+  "setup.dayEach": [
+    "по $745 за каждого",
+    "по $745 за кожного",
+    "$745 por cada uno"
+  ],
+  "setup.from": [
+    "от",
+    "від",
+    "desde"
   ],
   "setup.cta": [
     "Прислать фото комнат",
@@ -333,9 +353,9 @@ const locales = {
     "Ver mi precio"
   ],
   "setup.note": [
-    "Пришлите фото комнат и коробок. Мы подтвердим, что успеем за день, до бронирования. Короткий понятный список считаем по ценам за каждую работу, если так дешевле.",
-    "Надішліть фото кімнат і коробок. Ми підтвердимо, що встигнемо за день, до бронювання. Короткий зрозумілий список рахуємо за цінами за кожну роботу, якщо так дешевше.",
-    "Envíe fotos de los cuartos y las cajas. Confirmamos qué cabe en el día antes de reservar. Una lista corta y clara se cobra por tarea cuando sale más barato."
+    "Выбирать не нужно. Мы посоветуем самый короткий визит, в который помещается ваш список. Короткий понятный список считаем по ценам за каждую работу, если так дешевле.",
+    "Обирати не потрібно. Ми порадимо найкоротший візит, у який уміщується ваш список. Короткий зрозумілий список рахуємо за цінами за кожну роботу, якщо так дешевше.",
+    "No tiene que elegir. Le recomendamos la visita más corta en la que cabe su lista. Una lista corta y clara se cobra por tarea cuando sale más barato."
   ],
   "setup.more": [
     "Как проходит этот день",

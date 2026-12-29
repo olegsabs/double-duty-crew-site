@@ -291,7 +291,7 @@
   "setup-day": {
    "name": "Setup Day: su casa en un día",
    "short": "¿Dirección nueva y todo sigue en cajas? Entre los dos armamos, colgamos y colocamos todo en una visita.",
-   "answer": "Setup Day somos los dos en su casa hasta 8 horas por $[B4], o hasta 4 horas por $[B4h]. Armamos los muebles, colgamos televisores, cuadros, espejos y cortinas, colocamos todo y sacamos los empaques.",
+   "answer": "Cuéntenos qué hay en su lista. Le enviamos por mensaje un precio fijo por exactamente eso y la visita más corta en la que cabe: una tarea desde $[MIN], dos horas con uno de nosotros por $[B2], medio día con uno de nosotros por $[B3], medio día con los dos por $[B4h] o un día completo con los dos por $[B4]. Armamos los muebles, colgamos televisores, cuadros, espejos y cortinas, colocamos todo y sacamos los empaques.",
    "do": [
     "Armamos los muebles y los anclamos a la pared",
     "Colgamos televisores, cuadros, espejos, repisas, barras de cortina y persianas",
@@ -312,7 +312,7 @@
     ],
     [
      "¿Y si mi lista es corta?",
-     "Entonces la cobramos por tarea, cuando le sale más barato que el paquete."
+     "Entonces no necesita un Setup Day. Lo cobramos por tarea, desde $[MIN], o como dos horas o medio día con uno de nosotros, lo que le salga más barato."
     ],
     [
      "¿Tengo que estar en casa?",
