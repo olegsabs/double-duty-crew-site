@@ -99,11 +99,11 @@ ANSWERS3 = [
     # 3. Lock swap / smart lock (R2, R2S) — not in Miami-Dade
     {
         "slug": "replace-door-lock-florida-handyman",
-        "updated": "2026-12-22",
+        "updated": "2026-12-29",
         "services": ["small-repairs"],
         "en": {
             "q": "Can a handyman replace a door lock or install a smart lock in Florida?",
-            "a": "Double Duty Crew does this only in Broward and Palm Beach counties, not in Miami-Dade County, which has its own locksmith licensing rules. There we swap your lock for a like-for-like lock you supply for $[R2], and install your battery smart lock in the existing deadbolt holes, with no drilling, for $[R2S]. We never rekey locks; for rekeying, lockouts or anything in Miami-Dade, call a locksmith.",
+            "a": "Double Duty Crew does this only in Broward and Palm Beach counties, not in Miami-Dade County. In Broward and Palm Beach we swap your lock for a like-for-like lock you supply for $[R2], and install your battery smart lock in the existing deadbolt holes, with no drilling, for $[R2S]. We never rekey locks; for rekeying, lockouts or anything in Miami-Dade, call a locksmith.",
             "steps": ["Tell us the city and county first, then send a photo of the door edge and both sides of the current lock.",
                       "Buy the new lock or smart lock yourself; check that it fits the existing holes and the door thickness.",
                       "We remove the old lock and fit the new one in the same holes, without drilling or cutting the door.",
@@ -113,7 +113,7 @@ ANSWERS3 = [
         },
         "ru": {
             "q": "Может ли мастер во Флориде заменить дверной замок или поставить умный замок?",
-            "a": "Double Duty Crew делает это только в округах Broward и Palm Beach, не в округе Miami-Dade: там свои правила лицензирования слесарей по замкам. В Broward и Palm Beach меняем ваш замок на такой же, купленный вами, за $[R2], а ваш умный замок на батарейках ставим в существующие отверстия от засова, без сверления, за $[R2S]. Перекодировкой личинок мы не занимаемся никогда; для этого, для вскрытия двери и для любых замков в Miami-Dade звоните слесарю.",
+            "a": "Double Duty Crew делает это только в округах Broward и Palm Beach, не в округе Miami-Dade. В Broward и Palm Beach меняем ваш замок на такой же, купленный вами, за $[R2], а ваш умный замок на батарейках ставим в существующие отверстия от засова, без сверления, за $[R2S]. Перекодировкой личинок мы не занимаемся никогда; для этого, для вскрытия двери и для любых замков в Miami-Dade звоните слесарю.",
             "steps": ["Сначала назовите город и округ, затем пришлите фото торца двери и замка с обеих сторон.",
                       "Новый замок или умный замок покупаете вы; проверьте, что он подходит под существующие отверстия и толщину двери.",
                       "Снимаем старый замок и ставим новый в те же отверстия, не сверля и не подрезая дверь.",
@@ -123,7 +123,7 @@ ANSWERS3 = [
         },
         "uk": {
             "q": "Чи може майстер у Флориді замінити дверний замок або поставити розумний замок?",
-            "a": "Double Duty Crew робить це лише в округах Broward і Palm Beach, не в окрузі Miami-Dade: там свої правила ліцензування слюсарів із замків. У Broward і Palm Beach міняємо ваш замок на такий самий, куплений вами, за $[R2], а ваш розумний замок на батарейках ставимо в наявні отвори від засува, без свердління, за $[R2S]. Перекодуванням личинок ми не займаємося ніколи; для цього, для відчинення дверей і для будь-яких замків у Miami-Dade телефонуйте слюсарю.",
+            "a": "Double Duty Crew робить це лише в округах Broward і Palm Beach, не в окрузі Miami-Dade. У Broward і Palm Beach міняємо ваш замок на такий самий, куплений вами, за $[R2], а ваш розумний замок на батарейках ставимо в наявні отвори від засува, без свердління, за $[R2S]. Перекодуванням личинок ми не займаємося ніколи; для цього, для відчинення дверей і для будь-яких замків у Miami-Dade телефонуйте слюсарю.",
             "steps": ["Спершу назвіть місто й округ, потім надішліть фото торця дверей і замка з обох боків.",
                       "Новий замок чи розумний замок купуєте ви; перевірте, що він пасує до наявних отворів і товщини дверей.",
                       "Знімаємо старий замок і ставимо новий у ті самі отвори, не свердлячи й не підрізаючи двері.",
@@ -133,7 +133,7 @@ ANSWERS3 = [
         },
         "es": {
             "q": "¿Un handyman puede cambiar una cerradura o instalar una cerradura inteligente en Florida?",
-            "a": "Double Duty Crew lo hace solo en los condados de Broward y Palm Beach, no en el condado de Miami-Dade, que tiene sus propias reglas de licencia para cerrajeros. Allí cambiamos su cerradura por una igual que usted compra por $[R2], e instalamos su cerradura inteligente de baterías en los agujeros del cerrojo existente, sin taladrar, por $[R2S]. Nunca cambiamos combinaciones de cilindros; para eso, para abrir una puerta trabada o para cualquier cerradura en Miami-Dade, llame a un cerrajero.",
+            "a": "Double Duty Crew lo hace solo en los condados de Broward y Palm Beach, no en el condado de Miami-Dade. En Broward y Palm Beach cambiamos su cerradura por una igual que usted compra por $[R2], e instalamos su cerradura inteligente de baterías en los agujeros del cerrojo existente, sin taladrar, por $[R2S]. Nunca cambiamos combinaciones de cilindros; para eso, para abrir una puerta trabada o para cualquier cerradura en Miami-Dade, llame a un cerrajero.",
             "steps": ["Primero díganos la ciudad y el condado, y luego envíe una foto del canto de la puerta y de la cerradura por ambos lados.",
                       "Usted compra la cerradura nueva o la inteligente; verifique que sirva para los agujeros existentes y el grosor de la puerta.",
                       "Quitamos la cerradura vieja y colocamos la nueva en los mismos agujeros, sin taladrar ni cortar la puerta.",

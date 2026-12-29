@@ -713,7 +713,7 @@
     "uk": "Чи може майстер у Флориді замінити дверний замок або поставити розумний замок?",
     "es": "¿Un handyman puede cambiar una cerradura o instalar una cerradura inteligente en Florida?"
    },
-   "answer": "Double Duty Crew does this only in Broward and Palm Beach counties, not in Miami-Dade County, which has its own locksmith licensing rules. There we swap your lock for a like-for-like lock you supply for $79, and install your battery smart lock in the existing deadbolt holes, with no drilling, for $119. We never rekey locks; for rekeying, lockouts or anything in Miami-Dade, call a locksmith.",
+   "answer": "Double Duty Crew does this only in Broward and Palm Beach counties, not in Miami-Dade County. In Broward and Palm Beach we swap your lock for a like-for-like lock you supply for $79, and install your battery smart lock in the existing deadbolt holes, with no drilling, for $119. We never rekey locks; for rekeying, lockouts or anything in Miami-Dade, call a locksmith.",
    "steps": [
     "Tell us the city and county first, then send a photo of the door edge and both sides of the current lock.",
     "Buy the new lock or smart lock yourself; check that it fits the existing holes and the door thickness.",
@@ -723,7 +723,7 @@
    ],
    "limits": "No locks in Miami-Dade County, no rekeying, no drilling new holes. Many condos also require that the building keeps a key or code; check with the association.",
    "spoken_facts": [
-    "Double Duty Crew does this only in Broward and Palm Beach counties, not in Miami-Dade County, which has its own locksmith licensing rules.",
+    "Double Duty Crew does this only in Broward and Palm Beach counties, not in Miami-Dade County.",
     "We never rekey locks; for rekeying, lockouts or anything in Miami-Dade, call a locksmith.",
     "Tell us the city and county first, then send a photo of the door edge and both sides of the current lock.",
     "Buy the new lock or smart lock yourself; check that it fits the existing holes and the door thickness.",
