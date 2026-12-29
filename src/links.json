@@ -394,11 +394,11 @@
   {
    "at": "end",
    "kind": "down",
-   "to": "/services/tv-mounting/",
-   "en": "Shelves, mirrors, a TV: what is included when we hang them",
-   "ru": "Полки, зеркала, телевизор: что входит, когда их вешаем мы",
-   "uk": "Полиці, дзеркала, телевізор: що входить, коли їх вішаємо ми",
-   "es": "Repisas, espejos, un TV: qué incluye cuando los colgamos nosotros"
+   "to": "/services/tv-mounting/#walls",
+   "en": "Shelves, curtains, mirrors, a TV: all our wall prices on one page",
+   "ru": "Полки, шторы, зеркала, телевизор: все наши цены на одной странице",
+   "uk": "Полиці, штори, дзеркала, телевізор: усі наші ціни на одній сторінці",
+   "es": "Repisas, cortinas, espejos, un TV: todos nuestros precios en una página"
   }
  ],
  "/answers/curtain-rods-blinds-concrete-condo/": [
@@ -423,11 +423,11 @@
   {
    "at": "end",
    "kind": "down",
-   "to": "/services/tv-mounting/",
-   "en": "We hang rods, shelves and a TV in one visit: what is included",
-   "ru": "Карнизы, полки и телевизор вешаем за один приезд: что входит",
-   "uk": "Карнизи, полиці й телевізор вішаємо за один приїзд: що входить",
-   "es": "Colgamos barras, repisas y un TV en una visita: qué incluye"
+   "to": "/services/tv-mounting/#walls",
+   "en": "We hang shelves and mirrors in the same visit: see the prices",
+   "ru": "За тот же приезд повесим полки и зеркала: посмотрите цены",
+   "uk": "За той самий приїзд повісимо полиці й дзеркала: подивіться ціни",
+   "es": "En la misma visita colgamos repisas y espejos: vea los precios"
   }
  ],
  "/tv/how-high-to-mount-tv/": [

@@ -1721,7 +1721,7 @@ def landing(t, s, c, L):
 {sec(escape(L['steps_h']), f'<ol class="how">{steps}</ol>' + LK.on(_ME, t['lang'], me, 'steps'))}
 <section class="sec alt guarantee"><div class="wrap g-in">{MARK}<div><h2>{escape(L['g_h'])}</h2><p>{escape(L['g_p'])}</p></div></div></section>
 {sec(t['includes'], included + LK.on(_ME, t['lang'], me, 'do'))}
-{reviews_sec(t['lang'], s['slug'], slice(1, None))}
+{walls_sec(t['lang']) if s['slug'] == 'tv-mounting' else ''}{reviews_sec(t['lang'], s['slug'], slice(1, None))}
 {faq_html(t, c['faq'], LK.on(_ME, t['lang'], me, 'faq'))}
 {tv_guides(t['lang']) if s['slug'] == 'tv-mounting' else ''}{sec(escape(FR.HUB[t['lang']]), FR.links(sys.modules[__name__], t['lang'])) if s['slug'] == 'furniture-assembly' else ''}
 {form(t, service=c['name'])}
@@ -2205,6 +2205,41 @@ def hang_sec(lang):
     do = "".join(f"<li>{escape(x)}</li>" for x in h["do"])
     return sec(escape(h["h"]), f'<ul class="tiers">{rows}</ul><ul class="ticks">{do}</ul><p class="hint">{escape(h["note"])}</p>',
                escape(h["p"] + " " + h["ask"]), sid="hang")
+
+
+# Prices of everything else we put on a wall, on the TV page: the answers about shelves and curtain rods lead here.
+WALLS = {
+    "en": {"h": "Shelves, curtains and mirrors: the prices", "p": "Same visit, same two people. We hang on drywall and on concrete.",
+           "rows": [("$[W6]", "Up to 2 floating shelves", "Each extra shelf is $[W6x]. Metal studs in the wall add $[METALSHELF]."),
+                    ("$[W5]", "Curtain rod with the curtains hung", "First window. Each extra window is $[W5x]. A rod over 8 feet or over a sliding door: $[W5L]."),
+                    ("$[W7]", "Blinds or a shade", "First window. Each extra window is $[W7x]. With a battery motor: $[W7m], then $[W7mx]."),
+                    ("$[W3M]", "Mirror or picture, 24 to 48 inches", "Larger ones start at $[W3L], priced from a photo. Up to 5 small or medium pieces on one wall: $[W4].")],
+           "note": "The smallest visit is $[MIN], so it pays to put several things on one list. The shelves, rods and blinds themselves are not in the price. Work above 8 feet adds $[LADDER] once per visit."},
+    "ru": {"h": "Полки, шторы и зеркала: цены", "p": "Тот же приезд, те же двое мастеров. Вешаем и на гипсокартон, и на бетон.",
+           "rows": [("$[W6]", "До двух парящих полок", "Каждая следующая: $[W6x]. Стена на металлических стойках: +$[METALSHELF]."),
+                    ("$[W5]", "Карниз, шторы сразу повесим", "Первое окно. Каждое следующее: $[W5x]. Карниз длиннее 2,4 м или над раздвижной дверью: $[W5L]."),
+                    ("$[W7]", "Жалюзи или рулонная штора", "Первое окно. Каждое следующее: $[W7x]. С мотором на батарее: $[W7m], дальше по $[W7mx]."),
+                    ("$[W3M]", "Зеркало или картина от 60 до 120 см", "Крупнее: от $[W3L], цена по фото. До пяти маленьких или средних предметов на одной стене: $[W4].")],
+           "note": "Самый маленький выезд стоит $[MIN], поэтому выгодно собрать несколько дел в один список. Сами полки, карнизы и жалюзи в цену не входят. Работа выше 2,4 м: +$[LADDER] один раз за приезд."},
+    "uk": {"h": "Полиці, штори й дзеркала: ціни", "p": "Той самий приїзд, ті самі двоє майстрів. Вішаємо і на гіпсокартон, і на бетон.",
+           "rows": [("$[W6]", "До двох плаваючих полиць", "Кожна наступна: $[W6x]. Стіна на металевих стійках: +$[METALSHELF]."),
+                    ("$[W5]", "Карниз, штори одразу повісимо", "Перше вікно. Кожне наступне: $[W5x]. Карниз довший за 2,4 м або над розсувними дверима: $[W5L]."),
+                    ("$[W7]", "Жалюзі чи рулонна штора", "Перше вікно. Кожне наступне: $[W7x]. З мотором на батареї: $[W7m], далі по $[W7mx]."),
+                    ("$[W3M]", "Дзеркало чи картина від 60 до 120 см", "Більші: від $[W3L], ціна за фото. До п'яти малих або середніх предметів на одній стіні: $[W4].")],
+           "note": "Найменший виїзд коштує $[MIN], тож вигідно зібрати кілька справ в один список. Самі полиці, карнизи та жалюзі в ціну не входять. Робота вище 2,4 м: +$[LADDER] один раз за приїзд."},
+    "es": {"h": "Repisas, cortinas y espejos: los precios", "p": "La misma visita, las mismas dos personas. Colgamos en drywall y en concreto.",
+           "rows": [("$[W6]", "Hasta 2 repisas flotantes", "Cada repisa adicional: $[W6x]. Pared con perfiles metálicos: +$[METALSHELF]."),
+                    ("$[W5]", "Barra con las cortinas ya colgadas", "Primera ventana. Cada adicional: $[W5x]. Barra de más de 2.4 m o sobre una puerta corrediza: $[W5L]."),
+                    ("$[W7]", "Persianas o cortina enrollable", "Primera ventana. Cada adicional: $[W7x]. Con motor a batería: $[W7m], luego $[W7mx]."),
+                    ("$[W3M]", "Espejo o cuadro de 60 a 120 cm", "Los más grandes, desde $[W3L], con precio por foto. Hasta 5 piezas pequeñas o medianas en una pared: $[W4].")],
+           "note": "La visita más pequeña cuesta $[MIN], así que conviene juntar varias cosas en una lista. Las repisas, barras y persianas no están incluidas en el precio. El trabajo a más de 2.4 m suma $[LADDER] una vez por visita."},
+}
+
+
+def walls_sec(lang):
+    w = WALLS[lang]
+    rows = "".join(f"<li><b>{fill(a)}</b><div><h3>{escape(n)}</h3><p>{escape(fill(x))}</p></div></li>" for a, n, x in w["rows"])
+    return sec(escape(w["h"]), f'<ul class="tiers">{rows}</ul><p class="hint">{escape(fill(w["note"]))}</p>', escape(w["p"]), sid="walls")
 
 
 SERVICE_TITLE_AREA = "Miami, Fort Lauderdale, Palm Beach"
