@@ -630,12 +630,12 @@ const locales = {
   "task.art": [
     "Картина, 60–120 см",
     "Картина, 60–120 см",
-    "Cuadro, de 60 a 120 cm"
+    "Cuadro, de 24 a 48 pulgadas"
   ],
   "task.mirror": [
     "Зеркало на стену, 60–120 см",
     "Дзеркало на стіну, 60–120 см",
-    "Espejo de pared, de 60 a 120 cm"
+    "Espejo de pared, de 24 a 48 pulgadas"
   ],
   "task.curtain": [
     "Карниз и шторы, одно окно",
