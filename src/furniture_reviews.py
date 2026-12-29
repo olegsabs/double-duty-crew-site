@@ -150,11 +150,12 @@ def after(b, lang, r, c):
 
 def order(b, t, r, c, svc):
     """The site's own form that already knows the piece and the price."""
-    own = {**t, "form_h": escape(c["form_h"]), "form_p": rich(r, c["form_p"]), "api_p": rich(r, c["form_p"]), "f_photo": c["form_photo"],
-           "f_when_opts": [*t["f_when_opts"], c["form_when"]]}
-    html, box = b.form(own, None, svc, own["api_p"]), 'name="details" rows="3" maxlength="600">'
-    assert html.count(box) == 1, "the form has changed: the review's request must still name the piece"
-    return html.replace(box, box + escape(r["product"]))
+    own = {**t, "form_h": escape(c["form_h"]), "f_when_opts": [*t["f_when_opts"], c["form_when"]]}
+    first, (w, _) = next(iter(r["photos"].items()))
+    cover = f'/{base(r)}/{r["slug"]}-{first}-'
+    return b.form(own, None, svc, rich(r, c["form_p"]), {
+        "send": r["product"], "name": c["form_name"], "price": money(r, c["ask"].rsplit(": ", 1)[-1]), "why": c["form_photo"],
+        "pic": cover + "720.webp", "pic_l": f"{cover}{w}.webp"})
 
 
 def photo(r, c, name, eager=False, more=""):

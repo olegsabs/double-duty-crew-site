@@ -186,7 +186,7 @@
    "next_p": "We assemble in Miami-Dade, Broward and Palm Beach. Live elsewhere? The tips above are yours.",
    "form_h": "Book assembly of this wardrobe",
    "form_p": "Meble Aria 117\", two assemblers, {work}. Leave your number. We confirm within an hour, 8 AM to 8 PM, and pick the day together.",
-   "form_photo": "Different model or set? After the request, text a photo of the label on the box to [PH]. It shows the model and the number of boxes.",
+   "form_name": "Assembly: Meble Aria 117\" wardrobe", "form_photo": "The label on the box, if your model or set is different",
    "form_when": "The wardrobe has not arrived yet",
    "bar": "Book assembly, {work}",
    "card": [
@@ -350,7 +350,7 @@
    "next_p": "Собираем в Miami-Dade, Broward и Palm Beach. Живёте в другом месте? Советы выше ваши.",
    "form_h": "Заказать сборку этого шкафа",
    "form_p": "Meble Aria 117\", двое сборщиков, {work}. Оставьте номер. Ответим в течение часа, с 8:00 до 20:00, и вместе выберем день.",
-   "form_photo": "Другая модель или комплект? После заявки пришлите фото этикетки с коробки на [PH]. На ней модель и число коробок.",
+   "form_name": "Сборка шкафа Meble Aria 117\"", "form_photo": "Этикетка на коробке, если у вас другая модель или комплект",
    "form_when": "Шкаф ещё не привезли",
    "bar": "Собрать за {work}",
    "card": [
@@ -514,7 +514,7 @@
    "next_p": "Збираємо в Miami-Dade, Broward і Palm Beach. Живете деінде? Поради вище ваші.",
    "form_h": "Замовити збирання цієї шафи",
    "form_p": "Meble Aria 117\", двоє складальників, {work}. Залиште номер. Відповімо протягом години, з 8:00 до 20:00, і разом оберемо день.",
-   "form_photo": "Інша модель чи комплект? Після заявки надішліть фото етикетки з коробки на [PH]. На ній модель і кількість коробок.",
+   "form_name": "Збирання шафи Meble Aria 117\"", "form_photo": "Етикетка на коробці, якщо у вас інша модель чи комплект",
    "form_when": "Шафу ще не привезли",
    "bar": "Зібрати за {work}",
    "card": [
@@ -678,7 +678,7 @@
    "next_p": "Montamos en Miami-Dade, Broward y Palm Beach. ¿Vive en otro lugar? Los consejos de arriba son suyos.",
    "form_h": "Reservar el montaje de este armario",
    "form_p": "Meble Aria 117\", dos montadores, {work}. Deje su número. Respondemos en una hora, de 8:00 a 20:00, y elegimos el día juntos.",
-   "form_photo": "¿Otro modelo o conjunto? Después de la solicitud, envíe una foto de la etiqueta de la caja al [PH]. Muestra el modelo y el número de cajas.",
+   "form_name": "Armado del armario Meble Aria 117\"", "form_photo": "La etiqueta de la caja, si su modelo o conjunto es otro",
    "form_when": "El armario aún no ha llegado",
    "bar": "Montaje por {work}",
    "card": [
@@ -706,28 +706,28 @@
     "to": "/answers/condo-building-rules-handyman/",
     "kind": "same",
     "at": "boxes",
-    "en": "Five of the boxes weigh 507 pounds together: what to ask your building about the elevator",
+    "en": "Five boxes weigh 507 pounds together: what to ask your building about the elevator",
     "ru": "Пять коробок вместе весят 507 фунтов (230 кг): что спросить у здания про лифт",
     "uk": "П'ять коробок разом важать 507 фунтів (230 кг): що запитати в будинку про ліфт",
-    "es": "Cinco de las cajas pesan juntas 507 libras (230 kg): qué preguntar en el edificio sobre el ascensor"
+    "es": "Cinco cajas pesan 507 libras (230 kg): qué preguntar al edificio sobre el ascensor"
    },
    {
     "to": "/answers/baby-proofing-anchor-furniture-tv/",
     "kind": "also",
     "at": "diy",
-    "en": "Why anchor a wardrobe 81 inches tall, and what holds it in a concrete wall?",
-    "ru": "Зачем крепить шкаф высотой 81 дюйм и что держит его в бетонной стене?",
-    "uk": "Навіщо кріпити шафу заввишки 81 дюйм і що тримає її в бетонній стіні?",
-    "es": "¿Por qué fijar un armario de 81 pulgadas de alto y qué lo sujeta en una pared de concreto?"
+    "en": "What anchors a tall wardrobe to a concrete wall, and what it costs",
+    "ru": "Чем крепят высокий шкаф к бетонной стене и сколько это стоит",
+    "uk": "Чим кріплять високу шафу до бетонної стіни і скільки це коштує",
+    "es": "Con qué se fija un armario alto a una pared de concreto y cuánto cuesta"
    },
    {
     "to": "/services/setup-day/",
     "kind": "also",
     "at": "choosing",
-    "en": "More than a wardrobe to build? One day, one price",
-    "ru": "Собирать надо не только шкаф? Один день, одна цена",
-    "uk": "Збирати треба не лише шафу? Один день, одна ціна",
-    "es": "¿Hay más que armar además del armario? Un día, un precio"
+    "en": "A bed, a TV, curtains waiting too? Two of us for a day, one price",
+    "ru": "Кроме шкафа ждут кровать, телевизор, шторы? Мы вдвоём на день, цена одна",
+    "uk": "Крім шафи чекають ліжко, телевізор, штори? Ми вдвох на день, ціна одна",
+    "es": "¿Además del armario hay cama, TV y cortinas? Los dos por un día, un precio"
    }
   ],
   "linked_from": [
@@ -809,32 +809,34 @@
     "to": "/answers/hide-tv-wires-condo/",
     "kind": "also",
     "at": "wires",
-    "en": "The same problem under a TV: how the wires get hidden",
-    "ru": "Та же беда под телевизором: как прячут провода",
-    "uk": "Та сама біда під телевізором: як ховають дроти",
-    "es": "El mismo problema debajo de un TV: cómo se esconden los cables"
+    "en": "Wires showing under your TV too? How they get hidden without opening the wall",
+    "ru": "Провода под телевизором тоже на виду? Как их прячут, не вскрывая стену",
+    "uk": "Дроти під телевізором теж на видноті? Як їх ховають, не розкриваючи стіну",
+    "es": "¿También se ven los cables bajo su TV? Cómo se esconden sin abrir la pared"
    },
    {
     "to": "/answers/furniture-assembly-cost-miami/",
     "kind": "price",
     "at": "diy",
-    "en": "And the bed, the dresser and the desk: what does each cost to assemble?",
-    "ru": "А кровать, комод и стол: сколько стоит собрать каждую вещь?",
-    "uk": "А ліжко, комод і стіл: скільки коштує зібрати кожну річ?",
-    "es": "¿Y la cama, la cómoda y el escritorio: cuánto cuesta armar cada uno?"
+    "en": "Rather keep your evening? What we charge to build a bed, a dresser, a desk",
+    "ru": "Жалко вечера? Сколько стоит у нас сборка кровати, комода, стола",
+    "uk": "Шкода вечора? Скільки коштує в нас складання ліжка, комода, стола",
+    "es": "¿Prefiere no gastar la tarde? Cuánto cobramos por armar cama, cómoda y escritorio"
    },
    {
     "to": "/services/setup-day/",
     "kind": "also",
     "at": "choosing",
-    "en": "A bed and a dresser too? One day, one price",
-    "ru": "Ещё кровать и комод? Один день, одна цена",
-    "uk": "Ще ліжко і комод? Один день, одна ціна",
-    "es": "¿También una cama y una cómoda? Un día, un precio"
+    "en": "Furnishing the whole room? Two of us for a day, price set in advance",
+    "ru": "Обставляете всю комнату? Мы вдвоём на день, цена известна заранее",
+    "uk": "Облаштовуєте всю кімнату? Ми вдвох на день, ціна відома заздалегідь",
+    "es": "¿Amuebla todo el cuarto? Los dos por un día, precio fijado de antemano"
    }
   ],
   "linked_from": [
-   "/services/furniture-assembly/", "/answers/furniture-assembly-cost-miami/", "/services/setup-day/"
+   "/services/furniture-assembly/",
+   "/answers/furniture-assembly-cost-miami/",
+   "/services/setup-day/"
   ],
   "en": {
    "eyebrow": "Reviewed by the people who built them",
@@ -1015,7 +1017,7 @@
    "next_p": "We assemble in Miami-Dade, Broward and Palm Beach. Live elsewhere? The tips above are yours.",
    "form_h": "Book assembly of a vanity",
    "form_p": "A vanity with a mirror and lights, from {work}. Leave your number. We answer within an hour, 8 AM to 8 PM, give you the exact price and pick the day together.",
-   "form_photo": "After the request, text a photo of the label on the box to [PH]. The model on it gives us the exact price.",
+   "form_name": "Assembly: vanity with lights", "form_photo": "The label on the box: the model gives you the exact price",
    "form_when": "The vanity has not arrived yet",
    "bar": "Book assembly, from {work}",
    "card": [
@@ -1205,7 +1207,7 @@
    "next_p": "Собираем в Miami-Dade, Broward и Palm Beach. Живёте в другом месте? Советы выше ваши.",
    "form_h": "Заказать сборку столика",
    "form_p": "Столик с зеркалом и подсветкой, от {work}. Оставьте номер. Ответим в течение часа, с 8:00 до 20:00, назовём точную цену и вместе выберем день.",
-   "form_photo": "После заявки пришлите фото этикетки с коробки на [PH]. По модели на ней назовём точную цену.",
+   "form_name": "Сборка столика с подсветкой", "form_photo": "Этикетка на коробке: по модели назовём точную цену",
    "form_when": "Столик ещё не привезли",
    "bar": "Собрать от {work}",
    "card": [
@@ -1395,7 +1397,7 @@
    "next_p": "Збираємо в Miami-Dade, Broward і Palm Beach. Живете в іншому місці? Поради вище ваші.",
    "form_h": "Замовити збирання столика",
    "form_p": "Столик із дзеркалом і підсвіткою, від {work}. Залиште номер. Відповімо протягом години, з 8:00 до 20:00, назвемо точну ціну і разом оберемо день.",
-   "form_photo": "Після заявки надішліть фото етикетки з коробки на [PH]. За моделлю на ній назвемо точну ціну.",
+   "form_name": "Збирання столика з підсвіткою", "form_photo": "Етикетка на коробці: за моделлю назвемо точну ціну",
    "form_when": "Столик ще не привезли",
    "bar": "Зібрати від {work}",
    "card": [
@@ -1585,7 +1587,7 @@
    "next_p": "Armamos en Miami-Dade, Broward y Palm Beach. ¿Vive en otro lugar? Los consejos de arriba son suyos.",
    "form_h": "Reservar el armado de un tocador",
    "form_p": "Tocador con espejo y luces, desde {work}. Deje su número. Respondemos en menos de una hora, de 8 AM a 8 PM, le damos el precio exacto y elegimos el día juntos.",
-   "form_photo": "Después de la solicitud, envíe una foto de la etiqueta de la caja al [PH]. Con el modelo le damos el precio exacto.",
+   "form_name": "Armado del tocador con luces", "form_photo": "La etiqueta de la caja: con el modelo le damos el precio exacto",
    "form_when": "El tocador todavía no llegó",
    "bar": "Armar desde {work}",
    "card": [

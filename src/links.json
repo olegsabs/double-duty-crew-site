@@ -1,6 +1,15 @@
 {
  "/answers/furniture-assembly-cost-miami/": [
   {
+   "at": "a",
+   "kind": "price",
+   "to": "/answers/treadmill-fitness-equipment-assembly-cost/",
+   "en": "Treadmill, exercise bike or gym rack: two of us assemble it, $[A10] to $[A10max]",
+   "ru": "Беговая дорожка, велотренажёр, силовая рама: собираем вдвоём, $[A10]–[[A10max]]",
+   "uk": "Бігова доріжка, велотренажер, силова рама: збираємо удвох, $[A10]–[[A10max]]",
+   "es": "Caminadora, bicicleta estática o rack: la armamos entre dos, $[A10] a $[A10max]"
+  },
+  {
    "at": "s3",
    "kind": "proof",
    "to": "/furniture-reviews/meble-aria-117-wardrobe/",
@@ -22,10 +31,10 @@
    "at": "end",
    "kind": "down",
    "to": "/services/furniture-assembly/",
-   "en": "Add up your own list and see the total",
-   "ru": "Посчитайте свой список и увидите итог",
-   "uk": "Порахуйте свій список і побачите підсумок",
-   "es": "Sume su propia lista y vea el total"
+   "en": "Tick your own furniture on the list and see the total",
+   "ru": "Отметьте свою мебель в списке и увидите итог",
+   "uk": "Позначте свої меблі у списку й побачите підсумок",
+   "es": "Marque sus muebles en la lista y vea el total"
   }
  ],
  "/answers/ikea-pax-assembly-time/": [
@@ -33,19 +42,28 @@
    "at": "a",
    "kind": "same",
    "to": "/answers/closet-system-installation-elfa-boaxel/",
-   "en": "PAX, or a system on wall rails?",
-   "ru": "PAX или система на рейках по стене?",
-   "uk": "PAX чи система на рейках по стіні?",
-   "es": "¿PAX o un sistema de rieles en la pared?"
+   "en": "Elfa or Boaxel on a wall rail instead of PAX? We install those too",
+   "ru": "Вместо PAX система на рейке, Elfa или Boaxel? Ставим и такие",
+   "uk": "Замість PAX система на рейці, Elfa чи Boaxel? Ставимо й такі",
+   "es": "¿En vez de PAX un sistema de riel, Elfa o Boaxel? También lo instalamos"
   },
   {
    "at": "s2",
    "kind": "proof",
    "to": "/furniture-reviews/meble-aria-117-wardrobe/",
-   "en": "How a day with a ten-foot wardrobe really goes: one box weighed 143 pounds",
-   "ru": "Как на деле проходит день с трёхметровым шкафом: одна коробка весила 143 фунта (65 кг)",
-   "uk": "Як насправді минає день із триметровою шафою: одна коробка важила 143 фунти (65 кг)",
-   "es": "Cómo es de verdad un día con un armario de tres metros: una caja pesaba 143 libras (65 kg)"
+   "en": "One box of a ten-foot wardrobe weighed 143 pounds. How we built it",
+   "ru": "Одна коробка трёхметрового шкафа весила 143 фунта (65 кг). Как мы его собирали",
+   "uk": "Одна коробка триметрової шафи важила 143 фунти (65 кг). Як ми її складали",
+   "es": "Una caja de un armario de tres metros pesaba 143 libras (65 kg). Cómo lo armamos"
+  },
+  {
+   "at": "s3",
+   "kind": "also",
+   "to": "/answers/baby-proofing-anchor-furniture-tv/",
+   "en": "A small child at home? We anchor the dressers and the TV too: 5 for $[S1x5]",
+   "ru": "В доме маленький ребёнок? Закрепим ещё комоды и телевизор: 5 предметов за $[S1x5]",
+   "uk": "У домі мала дитина? Закріпимо ще комоди й телевізор: 5 предметів за $[S1x5]",
+   "es": "¿Hay un niño pequeño en casa? Anclamos también cómodas y el TV: 5 por $[S1x5]"
   },
   {
    "at": "end",
@@ -62,48 +80,48 @@
    "at": "s2",
    "kind": "same",
    "to": "/services/heavy-lifting/",
-   "en": "The box is still downstairs? Two of us bring it up",
-   "ru": "Коробка ещё внизу? Поднимем вдвоём",
-   "uk": "Коробка ще внизу? Піднімемо вдвох",
-   "es": "¿La caja sigue abajo? La subimos entre dos"
+   "en": "Box still downstairs? What it costs for the two of us to carry it up",
+   "ru": "Коробка ещё внизу? Сколько стоит, чтобы мы вдвоём её подняли",
+   "uk": "Коробка ще внизу? Скільки коштує, щоб ми вдвох її підняли",
+   "es": "¿La caja sigue abajo? Cuánto cuesta que la subamos entre los dos"
   },
   {
    "at": "end",
    "kind": "down",
    "to": "/services/furniture-assembly/",
-   "en": "Table, chairs, a bed inside: add it all up",
-   "ru": "Стол, стулья и кровать в спальню: посчитайте всё вместе",
-   "uk": "Стіл, стільці й ліжко в спальню: порахуйте все разом",
-   "es": "Mesa, sillas y una cama adentro: súmelo todo"
+   "en": "Outdoor set, bed, dresser: tick yours and see one total",
+   "ru": "Уличный комплект, кровать, комод: отметьте своё и увидите сумму",
+   "uk": "Вуличний комплект, ліжко, комод: позначте своє й побачите суму",
+   "es": "Juego de exterior, cama, cómoda: marque lo suyo y vea el total"
   }
  ],
  "/answers/treadmill-fitness-equipment-assembly-cost/": [
   {
-   "at": "s2",
+   "at": "note",
    "kind": "same",
    "to": "/answers/condo-building-rules-handyman/",
-   "en": "What the building asks before a heavy delivery",
-   "ru": "Что здание спросит перед тяжёлой доставкой",
-   "uk": "Що будинок запитає перед важкою доставкою",
-   "es": "Qué pide el edificio antes de una entrega pesada"
+   "en": "Treadmill going to a condo? What the building asks before delivery",
+   "ru": "Дорожку привезут в кондо? Что здание потребует до доставки",
+   "uk": "Доріжку привезуть у кондо? Що будинок вимагатиме до доставки",
+   "es": "¿La caminadora va a un condominio? Qué pide el edificio antes de la entrega"
   },
   {
    "at": "s3",
    "kind": "same",
    "to": "/services/heavy-lifting/",
-   "en": "The box is still in the lobby? Two of us bring it up",
-   "ru": "Коробка ещё в холле? Поднимем вдвоём",
-   "uk": "Коробка ще в холі? Піднімемо вдвох",
-   "es": "¿La caja sigue en el vestíbulo? La subimos entre dos"
+   "en": "Box still in the lobby? What it costs for us to bring it upstairs",
+   "ru": "Коробка ещё в холле? Сколько стоит, чтобы мы вдвоём её занесли",
+   "uk": "Коробка ще в холі? Скільки коштує, щоб ми вдвох її занесли",
+   "es": "¿La caja sigue en el vestíbulo? Cuánto cuesta que la subamos nosotros"
   },
   {
    "at": "end",
    "kind": "down",
    "to": "/services/furniture-assembly/",
-   "en": "What else we can build in the same visit",
-   "ru": "Что ещё собрать за тот же приезд",
-   "uk": "Що ще зібрати за той самий приїзд",
-   "es": "Qué más podemos armar en la misma visita"
+   "en": "While we are there: what else we assemble, with a price per piece",
+   "ru": "Раз мы уже у вас: что ещё соберём и сколько стоит каждая вещь",
+   "uk": "Раз ми вже у вас: що ще складемо і скільки коштує кожна річ",
+   "es": "Ya que estamos ahí: qué más armamos y cuánto cuesta cada pieza"
   }
  ],
  "/answers/closet-system-installation-elfa-boaxel/": [
@@ -111,57 +129,66 @@
    "at": "a",
    "kind": "same",
    "to": "/answers/ikea-pax-assembly-time/",
-   "en": "And if it is PAX? How many hours it takes",
-   "ru": "А если PAX? Сколько часов уйдёт",
-   "uk": "А якщо PAX? Скільки годин піде",
-   "es": "¿Y si es PAX? Cuántas horas lleva"
+   "en": "Chose PAX after all? How many hours the assembly takes",
+   "ru": "Выбрали всё-таки PAX? Сколько часов занимает сборка",
+   "uk": "Обрали все-таки PAX? Скільки годин триває складання",
+   "es": "¿Al final eligió PAX? Cuántas horas lleva armarlo"
   },
   {
    "at": "note",
    "kind": "proof",
    "to": "/furniture-reviews/meble-aria-117-wardrobe/",
-   "en": "Bought a freestanding wardrobe instead? See how ours went",
-   "ru": "Взяли отдельный шкаф? Посмотрите, как мы собирали такой",
-   "uk": "Узяли окрему шафу? Подивіться, як ми збирали таку",
-   "es": "¿Compró un armario independiente? Vea cómo armamos uno"
+   "en": "A freestanding wardrobe instead? A ten-foot one took us over 7 hours",
+   "ru": "Отдельный шкаф вместо системы? Трёхметровый мы собирали больше 7 часов",
+   "uk": "Окрема шафа замість системи? Триметрову ми складали понад 7 годин",
+   "es": "¿Mejor un armario independiente? Uno de tres metros nos llevó más de 7 horas"
   },
   {
    "at": "end",
    "kind": "down",
    "to": "/services/closets/",
-   "en": "How to measure your closet, and what it costs",
-   "ru": "Как измерить гардеробную и сколько это стоит",
-   "uk": "Як виміряти гардеробну і скільки це коштує",
-   "es": "Cómo medir su clóset y cuánto cuesta"
+   "en": "How to measure a closet in ten minutes, and what your budget buys",
+   "ru": "Как замерить гардеробную за десять минут и что даст ваш бюджет",
+   "uk": "Як заміряти гардеробну за десять хвилин і що дасть ваш бюджет",
+   "es": "Cómo medir su clóset en diez minutos y qué le da su presupuesto"
   }
  ],
  "/answers/baby-proofing-anchor-furniture-tv/": [
   {
+   "at": "a",
+   "kind": "also",
+   "to": "/answers/curtain-rods-blinds-concrete-condo/",
+   "en": "Blinds or a shade for the nursery? $[W7] the first window, $[W7x] each extra",
+   "ru": "Жалюзи или рулонная штора в детскую? $[W7] за первое окно, $[W7x] за каждое следующее",
+   "uk": "Жалюзі чи рулонна штора в дитячу? $[W7] за перше вікно, $[W7x] за кожне наступне",
+   "es": "¿Persianas para el cuarto del bebé? $[W7] la primera ventana, $[W7x] cada adicional"
+  },
+  {
    "at": "s1",
    "kind": "also",
    "to": "/services/tv-mounting/",
-   "en": "A TV on the wall cannot be pulled down",
-   "ru": "Телевизор на стене ребёнок на себя не стянет",
-   "uk": "Телевізор на стіні дитина на себе не стягне",
-   "es": "Un TV en la pared no se puede tirar encima"
+   "en": "TV standing on a console? On the wall a child cannot pull it over",
+   "ru": "Телевизор стоит на тумбе? Со стены ребёнок его на себя не стянет",
+   "uk": "Телевізор стоїть на тумбі? Зі стіни дитина його на себе не стягне",
+   "es": "¿El TV está sobre un mueble? En la pared un niño no puede tirárselo encima"
   },
   {
    "at": "s3",
    "kind": "same",
    "to": "/answers/mount-tv-concrete-wall-condo/",
-   "en": "What holds in a concrete wall",
-   "ru": "Что держит в бетонной стене",
-   "uk": "Що тримає в бетонній стіні",
-   "es": "Qué aguanta en una pared de concreto"
+   "en": "Before we drill into concrete: what to ask your building",
+   "ru": "Прежде чем мы начнём сверлить бетон: что узнать у здания",
+   "uk": "Перш ніж ми почнемо свердлити бетон: що дізнатися в будинку",
+   "es": "Antes de que taladremos concreto: qué preguntar al edificio"
   },
   {
    "at": "end",
    "kind": "down",
    "to": "/services/furniture-assembly/",
-   "en": "Crib, dresser, shelves: add up the room",
-   "ru": "Кроватка, комод, полки: посчитайте всю комнату",
-   "uk": "Ліжечко, комод, полиці: порахуйте всю кімнату",
-   "es": "Cuna, cómoda, repisas: sume el cuarto entero"
+   "en": "Crib, dresser, wall anchors: add up the nursery yourself",
+   "ru": "Кроватка, комод, крепление к стене: посчитайте детскую сами",
+   "uk": "Ліжечко, комод, кріплення до стіни: порахуйте дитячу самі",
+   "es": "Cuna, cómoda, anclaje a la pared: sume usted el cuarto del bebé"
   }
  ],
  "/answers/mount-tv-concrete-wall-condo/": [
@@ -169,19 +196,28 @@
    "at": "a",
    "kind": "price",
    "to": "/answers/tv-mounting-cost-sunny-isles-aventura/",
-   "en": "What a concrete wall adds to the price",
-   "ru": "Сколько бетонная стена добавляет к цене",
-   "uk": "Скільки бетонна стіна додає до ціни",
-   "es": "Cuánto suma al precio una pared de concreto"
+   "en": "Wires, a soundbar, a second TV: what each adds to the bill",
+   "ru": "Провода, саундбар, второй телевизор: сколько добавит каждое",
+   "uk": "Дроти, саундбар, другий телевізор: скільки додасть кожне",
+   "es": "Cables, barra de sonido, un segundo TV: cuánto suma cada cosa"
   },
   {
    "at": "s4",
    "kind": "also",
    "to": "/answers/hide-tv-wires-condo/",
-   "en": "And where do the wires go?",
-   "ru": "А куда деть провода?",
-   "uk": "А куди подіти дроти?",
-   "es": "¿Y a dónde van los cables?"
+   "en": "Why TV wires cannot go inside a concrete wall, and where they go",
+   "ru": "Почему провода не спрятать внутрь бетонной стены и куда их деть",
+   "uk": "Чому дроти не сховати всередину бетонної стіни і куди їх подіти",
+   "es": "Por qué los cables no caben dentro del concreto y dónde van entonces"
+  },
+  {
+   "at": "s1",
+   "kind": "same",
+   "to": "/tv/tv-mount-types-fixed-tilt-full-motion/",
+   "en": "No bracket yet? Fixed, tilting or full-motion: which one suits which room",
+   "ru": "Кронштейна ещё нет? Фиксированный, наклонный или поворотный: какой куда подходит",
+   "uk": "Кронштейна ще немає? Фіксований, похилий чи поворотний: який куди підходить",
+   "es": "¿Aún sin soporte? Fijo, inclinable o articulado: cuál conviene en cada cuarto"
   },
   {
    "at": "end",
@@ -198,60 +234,87 @@
    "at": "a",
    "kind": "price",
    "to": "/areas/sunny-isles-beach/tv-mounting/",
-   "en": "TV mounting in Sunny Isles Beach: walls and price",
-   "ru": "Монтаж ТВ в Sunny Isles Beach: стены и цена",
-   "uk": "Монтаж ТВ у Sunny Isles Beach: стіни та ціна",
-   "es": "Montaje de TV en Sunny Isles Beach: paredes y precio"
+   "en": "Sunny Isles Beach towers are mostly concrete: how we mount TVs there",
+   "ru": "В башнях Sunny Isles Beach почти везде бетон: как мы вешаем там телевизоры",
+   "uk": "У вежах Sunny Isles Beach майже всюди бетон: як ми вішаємо там телевізори",
+   "es": "En las torres de Sunny Isles Beach casi todo es concreto: cómo montamos ahí"
   },
   {
    "at": "s2",
    "kind": "also",
    "to": "/answers/floating-shelves-concrete-wall-cost/",
-   "en": "The drill is already at the wall: up to 2 shelves for $[W6]",
-   "ru": "Дрель уже у стены: до двух полок за $[W6]",
-   "uk": "Дриль уже біля стіни: до двох полиць за $[W6]",
-   "es": "El taladro ya está en la pared: hasta 2 repisas por $[W6]"
+   "en": "While we are there with the drill: up to 2 shelves hung for $[W6]",
+   "ru": "Пока мы у вас с дрелью: повесим до двух полок за $[W6]",
+   "uk": "Поки ми у вас із дрилем: повісимо до двох полиць за $[W6]",
+   "es": "Ya con el taladro en su casa: colgamos hasta 2 repisas por $[W6]"
+  },
+  {
+   "at": "s4",
+   "kind": "same",
+   "to": "/tv/how-high-to-mount-tv/",
+   "en": "How high should the TV hang? The screen center usually sits 40-45 inches up",
+   "ru": "На какой высоте вешать телевизор? Центр экрана обычно в 100–115 см от пола",
+   "uk": "На якій висоті вішати телевізор? Центр екрана зазвичай за 100–115 см від підлоги",
+   "es": "¿A qué altura va el TV? El centro de la pantalla suele quedar a 40-45 pulgadas del piso"
   },
   {
    "at": "end",
    "kind": "down",
    "to": "/services/tv-mounting/",
-   "en": "Put in your size and wall, see the total",
-   "ru": "Укажите диагональ и стену, увидите итог",
-   "uk": "Вкажіть діагональ і стіну, побачите підсумок",
-   "es": "Ponga su tamaño y su pared, vea el total"
+   "en": "Tick size, wall and soundbar: the total adds itself up",
+   "ru": "Отметьте диагональ, стену и саундбар: сумма сложится сама",
+   "uk": "Позначте діагональ, стіну й саундбар: сума складеться сама",
+   "es": "Marque tamaño, pared y barra de sonido: el total se suma solo"
   }
  ],
  "/answers/hide-tv-wires-condo/": [
   {
+   "at": "a",
+   "kind": "price",
+   "to": "/answers/tv-mounting-cost-sunny-isles-aventura/",
+   "en": "Mounting the TV itself: $[W1] up to 55 inches, a concrete or block wall adds $[W1a]",
+   "ru": "Сам телевизор повесим за $[W1], если он до 55 дюймов; бетон или блок +$[W1a]",
+   "uk": "Сам телевізор повісимо за $[W1], якщо він до 55 дюймів; бетон або блок +$[W1a]",
+   "es": "Montar el TV en sí: $[W1] hasta 55 pulgadas; en concreto o bloque se suman $[W1a]"
+  },
+  {
    "at": "s3",
    "kind": "also",
    "to": "/answers/floating-shelves-concrete-wall-cost/",
-   "en": "A shelf under the TV: what it costs",
-   "ru": "Полка под телевизором: сколько стоит",
-   "uk": "Полиця під телевізором: скільки коштує",
-   "es": "Una repisa bajo el TV: cuánto cuesta"
+   "en": "A floating shelf under the TV: up to 2 for $[W6], same price on concrete",
+   "ru": "Парящая полка под телевизор: до двух за $[W6], бетон цену не меняет",
+   "uk": "Плаваюча полиця під телевізор: до двох за $[W6], бетон ціну не змінює",
+   "es": "Una repisa flotante bajo el TV: hasta 2 por $[W6], igual en concreto"
   },
   {
    "at": "s4",
    "kind": "same",
    "to": "/answers/handyman-vs-licensed-pro-florida/",
-   "en": "Where a handyman stops and an electrician starts",
-   "ru": "Где заканчивается мастер и начинается электрик",
-   "uk": "Де закінчується майстер і починається електрик",
-   "es": "Dónde termina el handyman y empieza el electricista"
+   "en": "Where a handyman's work ends and an electrician's begins",
+   "ru": "Где кончается работа мастера и начинается работа электрика",
+   "uk": "Де закінчується робота майстра і починається робота електрика",
+   "es": "Dónde termina el trabajo del handyman y empieza el del electricista"
   },
   {
    "at": "end",
    "kind": "down",
    "to": "/services/tv-mounting/",
-   "en": "TV plus a cord cover: see the total",
-   "ru": "Телевизор и короб для проводов: увидите итог",
-   "uk": "Телевізор і короб для дротів: побачите підсумок",
-   "es": "TV más canaleta: vea el total"
+   "en": "Tick the TV and the cord cover, see one price for both",
+   "ru": "Отметьте телевизор и короб для проводов, увидите общую цену",
+   "uk": "Позначте телевізор і короб для дротів, побачите загальну ціну",
+   "es": "Marque el TV y la canaleta, vea un solo precio"
   }
  ],
  "/answers/mount-tv-over-fireplace-tile-stone/": [
+  {
+   "at": "a",
+   "kind": "same",
+   "to": "/tv/big-tv-86-inch-and-up/",
+   "en": "A TV of 86 inches or more is always hung by two of us: what we check first",
+   "ru": "Телевизор от 86 дюймов вешаем только вдвоём: что проверяем заранее",
+   "uk": "Телевізор від 86 дюймів вішаємо лише удвох: що перевіряємо заздалегідь",
+   "es": "Un TV de 86 pulgadas o más siempre lo montamos entre dos: qué revisamos antes"
+  },
   {
    "at": "s4",
    "kind": "same",
@@ -265,19 +328,19 @@
    "at": "note",
    "kind": "same",
    "to": "/answers/hide-tv-wires-condo/",
-   "en": "What to do with the wires without opening the wall",
-   "ru": "Что делать с проводами, не вскрывая стену",
-   "uk": "Що робити з дротами, не розкриваючи стіну",
-   "es": "Qué hacer con los cables sin abrir la pared"
+   "en": "No outlet above the fireplace? How to tidy the wires without opening the wall",
+   "ru": "Нет розетки над камином? Как убрать провода, не вскрывая стену",
+   "uk": "Немає розетки над каміном? Як прибрати дроти, не розкриваючи стіну",
+   "es": "¿Sin enchufe sobre la chimenea? Cómo ordenar los cables sin abrir la pared"
   },
   {
    "at": "end",
    "kind": "down",
    "to": "/services/tv-mounting/",
-   "en": "What a TV on another wall would cost",
-   "ru": "Сколько выйдет на другой стене",
-   "uk": "Скільки вийде на іншій стіні",
-   "es": "Cuánto costaría en otra pared"
+   "en": "Not the fireplace but a plain wall? Work out that price yourself",
+   "ru": "Не над камином, а на обычной стене? Посчитайте эту цену сами",
+   "uk": "Не над каміном, а на звичайній стіні? Порахуйте цю ціну самі",
+   "es": "¿No sobre la chimenea sino en una pared común? Calcule usted ese precio"
   }
  ],
  "/answers/hang-heavy-mirror-art-concrete-wall/": [
@@ -285,28 +348,28 @@
    "at": "s3",
    "kind": "same",
    "to": "/answers/mount-tv-concrete-wall-condo/",
-   "en": "How a concrete wall holds even a big TV",
-   "ru": "Как бетонная стена держит даже большой телевизор",
-   "uk": "Як бетонна стіна тримає навіть великий телевізор",
-   "es": "Cómo una pared de concreto sostiene hasta un TV grande"
+   "en": "A TV hangs on the same kind of anchors: what it costs on concrete",
+   "ru": "На таких же анкерах висит и телевизор: сколько это стоит на бетоне",
+   "uk": "На таких самих анкерах висить і телевізор: скільки це коштує на бетоні",
+   "es": "Un TV cuelga de anclajes iguales: cuánto cuesta montarlo en concreto"
   },
   {
    "at": "s4",
    "kind": "also",
    "to": "/answers/curtain-rods-blinds-concrete-condo/",
-   "en": "The drill is out: a curtain rod for $[W5]",
-   "ru": "Дрель уже в руках: карниз со шторами за $[W5]",
-   "uk": "Дриль уже в руках: карниз зі шторами за $[W5]",
-   "es": "Ya con el taladro: una barra de cortina por $[W5]"
+   "en": "While we are drilling: a curtain rod with curtains, first window $[W5]",
+   "ru": "Пока мы сверлим: повесим карниз со шторами, первое окно $[W5]",
+   "uk": "Поки ми свердлимо: повісимо карниз зі шторами, перше вікно $[W5]",
+   "es": "Ya que taladramos: una barra con sus cortinas, primera ventana $[W5]"
   },
   {
    "at": "end",
    "kind": "down",
    "to": "/services/small-repairs/#hang",
-   "en": "Several pieces waiting? Up to 5 for $[W4]",
-   "ru": "Ждут сразу несколько картин? До пяти за $[W4]",
-   "uk": "Чекають одразу кілька картин? До п'яти за $[W4]",
-   "es": "¿Varios cuadros en espera? Hasta 5 por $[W4]"
+   "en": "Several pictures waiting? We hang up to 5 for $[W4]",
+   "ru": "Ждут сразу несколько картин? Повесим до пяти за $[W4]",
+   "uk": "Чекають одразу кілька картин? Повісимо до п'яти за $[W4]",
+   "es": "¿Varios cuadros en espera? Colgamos hasta 5 por $[W4]"
   }
  ],
  "/answers/floating-shelves-concrete-wall-cost/": [
@@ -314,10 +377,10 @@
    "at": "s5",
    "kind": "also",
    "to": "/answers/hang-heavy-mirror-art-concrete-wall/",
-   "en": "A mirror on the same wall: how much more",
-   "ru": "Зеркало на ту же стену: сколько добавится",
-   "uk": "Дзеркало на ту саму стіну: скільки додасться",
-   "es": "Un espejo en la misma pared: cuánto más"
+   "en": "A mirror or a picture next to the shelf? Its price goes by size and weight",
+   "ru": "Рядом с полкой зеркало или картина? Цена зависит от размера и веса",
+   "uk": "Поруч із полицею дзеркало чи картина? Ціна залежить від розміру й ваги",
+   "es": "¿Un espejo o un cuadro junto a la repisa? El precio va por tamaño y peso"
   },
   {
    "at": "note",
@@ -331,11 +394,11 @@
   {
    "at": "end",
    "kind": "down",
-   "to": "/services/tv-mounting/",
-   "en": "Everything we put on a wall, with prices",
-   "ru": "Всё, что мы вешаем на стену, с ценами",
-   "uk": "Усе, що ми вішаємо на стіну, з цінами",
-   "es": "Todo lo que ponemos en la pared, con precios"
+   "to": "/services/tv-mounting/#walls",
+   "en": "Shelves, curtains, mirrors, a TV: all our wall prices on one page",
+   "ru": "Полки, шторы, зеркала, телевизор: все наши цены на одной странице",
+   "uk": "Полиці, штори, дзеркала, телевізор: усі наші ціни на одній сторінці",
+   "es": "Repisas, cortinas, espejos, un TV: todos nuestros precios en una página"
   }
  ],
  "/answers/curtain-rods-blinds-concrete-condo/": [
@@ -343,28 +406,28 @@
    "at": "s5",
    "kind": "also",
    "to": "/answers/hang-heavy-mirror-art-concrete-wall/",
-   "en": "Same visit: a mirror or a picture on concrete",
-   "ru": "В тот же приезд: зеркало или картина на бетон",
-   "uk": "За той самий приїзд: дзеркало або картина на бетон",
-   "es": "En la misma visita: un espejo o cuadro en concreto"
+   "en": "A heavy mirror on concrete: no nails, no stick-on hooks. How we hang it",
+   "ru": "Тяжёлое зеркало на бетон: не гвоздь и не клей. Как вешаем мы",
+   "uk": "Важке дзеркало на бетон: не цвях і не клей. Як вішаємо ми",
+   "es": "Un espejo pesado en concreto: ni clavos ni adhesivos. Cómo lo colgamos"
   },
   {
    "at": "note",
    "kind": "same",
    "to": "/answers/handyman-vs-licensed-pro-florida/",
-   "en": "When you need an electrician, not a handyman",
-   "ru": "Когда нужен электрик, а не мастер",
-   "uk": "Коли потрібен електрик, а не майстер",
-   "es": "Cuándo necesita un electricista y no un handyman"
+   "en": "A motorized rod wired into the mains: why that is an electrician's job",
+   "ru": "Карниз с мотором от сети: почему это работа электрика",
+   "uk": "Карниз із мотором від мережі: чому це робота електрика",
+   "es": "Una barra motorizada conectada a la red: por qué le toca al electricista"
   },
   {
    "at": "end",
    "kind": "down",
-   "to": "/services/tv-mounting/",
-   "en": "Rods, shelves, a TV: what it costs together",
-   "ru": "Карнизы, полки, телевизор: сколько выйдет вместе",
-   "uk": "Карнизи, полиці, телевізор: скільки вийде разом",
-   "es": "Barras, repisas, un TV: cuánto cuesta todo junto"
+   "to": "/services/tv-mounting/#walls",
+   "en": "We hang shelves and mirrors in the same visit: see the prices",
+   "ru": "За тот же приезд повесим полки и зеркала: посмотрите цены",
+   "uk": "За той самий приїзд повісимо полиці й дзеркала: подивіться ціни",
+   "es": "En la misma visita colgamos repisas y espejos: vea los precios"
   }
  ],
  "/tv/how-high-to-mount-tv/": [
@@ -372,19 +435,28 @@
    "at": "h2",
    "kind": "same",
    "to": "/tv/tv-mount-types-fixed-tilt-full-motion/",
-   "en": "Which mount tilts, and when you need it",
-   "ru": "Какой кронштейн наклоняется и когда он нужен",
-   "uk": "Який кронштейн нахиляється і коли він потрібен",
-   "es": "Qué soporte se inclina y cuándo hace falta"
+   "en": "TV has to hang high? Which mount tilts the screen toward your eyes",
+   "ru": "Телевизор висит высоко? Какой кронштейн наклонит экран к глазам",
+   "uk": "Телевізор висить високо? Який кронштейн нахилить екран до очей",
+   "es": "¿El TV queda alto? Qué soporte inclina la pantalla hacia sus ojos"
   },
   {
    "at": "s4",
    "kind": "same",
    "to": "/answers/mount-tv-over-fireplace-tile-stone/",
-   "en": "Over a fireplace: what stone and heat change",
-   "ru": "Над камином: что меняют камень и жар",
-   "uk": "Над каміном: що змінюють камінь і жар",
-   "es": "Sobre la chimenea: qué cambian la piedra y el calor"
+   "en": "A TV over a fireplace: what stone, tile and heat change",
+   "ru": "Телевизор над камином: что меняют камень, плитка и жар",
+   "uk": "Телевізор над каміном: що змінюють камінь, плитка й жар",
+   "es": "Un TV sobre la chimenea: qué cambian la piedra, el azulejo y el calor"
+  },
+  {
+   "at": "h1",
+   "kind": "same",
+   "to": "/tv/projector-screen-installation/",
+   "en": "A projector instead of a TV? We mount it and line the picture up with the screen",
+   "ru": "Проектор вместо телевизора? Повесим его и выставим картинку по экрану",
+   "uk": "Проєктор замість телевізора? Повісимо його й виставимо зображення по екрану",
+   "es": "¿Proyector en lugar de TV? Lo instalamos y alineamos la imagen con la pantalla"
   },
   {
    "at": "end",
@@ -404,16 +476,25 @@
    "en": "A swinging arm on concrete: what holds it",
    "ru": "Поворотный кронштейн на бетоне: что его держит",
    "uk": "Поворотний кронштейн на бетоні: що його тримає",
-   "es": "Un brazo móvil en concreto: qué lo sostiene"
+   "es": "Un brazo articulado en concreto: qué lo sostiene"
   },
   {
    "at": "h3",
    "kind": "same",
    "to": "/tv/tv-brands-samsung-lg-sony-mounting/",
-   "en": "Samsung, LG, Sony: what changes from TV to TV",
-   "ru": "Samsung, LG, Sony: что меняется от модели к модели",
-   "uk": "Samsung, LG, Sony: що змінюється від моделі до моделі",
-   "es": "Samsung, LG, Sony: qué cambia de un TV a otro"
+   "en": "OLED, The Frame, 85 inches: what we handle differently",
+   "ru": "OLED, The Frame, 85 дюймов: с чем мы обращаемся иначе",
+   "uk": "OLED, The Frame, 85 дюймів: з чим ми поводимося інакше",
+   "es": "OLED, The Frame, 85 pulgadas: qué tratamos de otra manera"
+  },
+  {
+   "at": "h1",
+   "kind": "same",
+   "to": "/answers/mount-tv-over-fireplace-tile-stone/",
+   "en": "Over a fireplace we check the heat first. Stone or tile: by photo, from $[W2X]",
+   "ru": "Над камином сначала проверяем нагрев. Камень или плитка: по фото, от $[W2X]",
+   "uk": "Над каміном спершу перевіряємо нагрів. Камінь чи плитка: за фото, від $[W2X]",
+   "es": "Sobre una chimenea primero revisamos el calor. Piedra o cerámica: por foto, desde $[W2X]"
   },
   {
    "at": "end",
@@ -439,19 +520,19 @@
    "at": "h2",
    "kind": "same",
    "to": "/answers/hide-tv-wires-condo/",
-   "en": "Flat on the wall: where do the wires go?",
-   "ru": "Телевизор вплотную к стене: куда деть провода?",
-   "uk": "Телевізор впритул до стіни: куди подіти дроти?",
-   "es": "Pegado a la pared: ¿a dónde van los cables?"
+   "en": "The Frame sits flat on the wall. So where do the wires go?",
+   "ru": "The Frame висит вплотную к стене. Куда тогда деть провода?",
+   "uk": "The Frame висить впритул до стіни. Куди тоді подіти дроти?",
+   "es": "The Frame queda pegado a la pared. ¿Y a dónde van los cables?"
   },
   {
    "at": "end",
    "kind": "down",
    "to": "/services/tv-mounting/",
-   "en": "Your size, your wall, your price",
-   "ru": "Ваша диагональ, ваша стена, ваша цена",
-   "uk": "Ваша діагональ, ваша стіна, ваша ціна",
-   "es": "Su tamaño, su pared, su precio"
+   "en": "Tick your TV's size and wall, see the price of the job",
+   "ru": "Отметьте диагональ и стену своего телевизора, увидите цену работы",
+   "uk": "Позначте діагональ і стіну свого телевізора, побачите ціну роботи",
+   "es": "Marque el tamaño y la pared de su TV, vea el precio del trabajo"
   }
  ],
  "/tv/projector-screen-installation/": [
@@ -459,28 +540,28 @@
    "at": "h0",
    "kind": "same",
    "to": "/answers/mount-tv-concrete-wall-condo/",
-   "en": "How we drill concrete in a condo",
-   "ru": "Как мы сверлим бетон в кондо",
-   "uk": "Як ми свердлимо бетон у кондо",
-   "es": "Cómo perforamos concreto en un condominio"
+   "en": "How we drill concrete in a condo: anchors, wiring check, house rules",
+   "ru": "Как мы сверлим бетон в кондо: анкеры, проверка проводки, правила дома",
+   "uk": "Як ми свердлимо бетон у кондо: анкери, перевірка проводки, правила будинку",
+   "es": "Cómo taladramos concreto en un condominio: anclajes, cables ocultos, reglas"
   },
   {
    "at": "h3",
    "kind": "same",
    "to": "/answers/handyman-vs-licensed-pro-florida/",
-   "en": "What goes to an electrician in Florida",
-   "ru": "Что во Флориде делает электрик",
-   "uk": "Що у Флориді робить електрик",
-   "es": "Qué le toca al electricista en Florida"
+   "en": "An outlet for the projector: who may install it in Florida",
+   "ru": "Розетка для проектора: кто во Флориде вправе её ставить",
+   "uk": "Розетка для проєктора: хто у Флориді має право її ставити",
+   "es": "Un enchufe para el proyector: quién puede instalarlo en Florida"
   },
   {
    "at": "end",
    "kind": "down",
    "to": "/services/tv-mounting/",
-   "en": "Or a TV instead: see what it costs",
-   "ru": "Или всё-таки телевизор: посмотрите цену",
-   "uk": "Або все-таки телевізор: подивіться ціну",
-   "es": "O mejor un TV: vea cuánto cuesta"
+   "en": "Going with a TV after all? The price by size and wall",
+   "ru": "Решили всё-таки взять телевизор? Цена по диагонали и стене",
+   "uk": "Вирішили все-таки взяти телевізор? Ціна за діагоналлю і стіною",
+   "es": "¿Al final prefiere un TV? El precio según tamaño y pared"
   }
  ],
  "/tv/big-tv-86-inch-and-up/": [
@@ -488,28 +569,37 @@
    "at": "h2",
    "kind": "same",
    "to": "/answers/condo-building-rules-handyman/",
-   "en": "What to ask the building before the box arrives",
-   "ru": "Что спросить у здания до приезда коробки",
-   "uk": "Що запитати в будинку до приїзду коробки",
-   "es": "Qué preguntar al edificio antes de que llegue la caja"
+   "en": "Service elevator, work hours, front desk list: what to ask the building",
+   "ru": "Грузовой лифт, часы работ, список на ресепшене: что спросить у здания",
+   "uk": "Вантажний ліфт, години робіт, список на рецепції: що запитати в будинку",
+   "es": "Ascensor de servicio, horarios, lista en recepción: qué preguntar al edificio"
   },
   {
    "at": "h3",
    "kind": "same",
    "to": "/tv/projector-screen-installation/",
-   "en": "Bigger than 100 inches: a projector and a screen",
-   "ru": "Больше 100 дюймов: проектор и экран",
-   "uk": "Понад 100 дюймів: проєктор і екран",
-   "es": "Más de 100 pulgadas: proyector y pantalla"
+   "en": "Want a picture over 100 inches? We also install projectors and screens",
+   "ru": "Нужна картинка больше 100 дюймов? Проектор и экран мы тоже ставим",
+   "uk": "Потрібна картинка понад 100 дюймів? Проєктор і екран ми теж ставимо",
+   "es": "¿Quiere una imagen de más de 100 pulgadas? También instalamos proyector y pantalla"
+  },
+  {
+   "at": "h1",
+   "kind": "same",
+   "to": "/tv/tv-brands-samsung-lg-sony-mounting/",
+   "en": "Samsung, LG, Sony: too long a mount screw can damage the TV. What we check",
+   "ru": "Samsung, LG, Sony: слишком длинный винт может повредить телевизор. Что проверяем",
+   "uk": "Samsung, LG, Sony: задовгий гвинт може пошкодити телевізор. Що перевіряємо",
+   "es": "Samsung, LG, Sony: un tornillo demasiado largo puede dañar el TV. Qué revisamos"
   },
   {
    "at": "end",
    "kind": "down",
    "to": "/services/tv-mounting/",
-   "en": "What is included when we hang a TV",
-   "ru": "Что входит, когда мы вешаем телевизор",
-   "uk": "Що входить, коли ми вішаємо телевізор",
-   "es": "Qué incluye cuando montamos un TV"
+   "en": "What is and is not included when we mount a TV",
+   "ru": "Что входит в работу, когда мы вешаем телевизор, и что нет",
+   "uk": "Що входить у роботу, коли ми вішаємо телевізор, і що ні",
+   "es": "Qué incluye y qué no cuando montamos un TV"
   }
  ],
  "/answers/handyman-pricing-visit-minimum-travel/": [
@@ -517,19 +607,19 @@
    "at": "s2",
    "kind": "also",
    "to": "/answers/door-sticks-wont-latch-fix/",
-   "en": "A sticky door alone is a whole visit. What to add to it",
-   "ru": "Одна тугая дверь это целый выезд. Что к ней добавить",
-   "uk": "Одні тугі двері це цілий виїзд. Що до них додати",
-   "es": "Una sola puerta trabada es toda una visita. Qué agregarle"
+   "en": "Example: one sticky door costs less than $[MIN]. What you pay then",
+   "ru": "Пример: одна тугая дверь стоит меньше $[MIN]. Сколько вы заплатите",
+   "uk": "Приклад: одні тугі двері коштують менше ніж $[MIN]. Скільки ви заплатите",
+   "es": "Ejemplo: una puerta trabada cuesta menos de $[MIN]. Cuánto paga usted"
   },
   {
    "at": "s4",
    "kind": "also",
    "to": "/answers/bathroom-accessories-towel-bar-install/",
-   "en": "What people add on the spot: towel bars and hooks, $[W8] a set",
-   "ru": "Что чаще добавляют на месте: держатели и крючки, $[W8] за набор",
-   "uk": "Що додають на місці: тримачі й гачки, $[W8] за набір",
-   "es": "Lo que se agrega en el momento: toalleros y ganchos, $[W8] el juego"
+   "en": "Remembered the bathroom hooks? A set of 2 to 4 pieces is $[W8]",
+   "ru": "Вспомнили про крючки в ванной? Набор из 2–4 предметов стоит $[W8]",
+   "uk": "Згадали про гачки у ванній? Набір із 2–4 предметів коштує $[W8]",
+   "es": "¿Se acordó de los ganchos del baño? Un juego de 2 a 4 piezas cuesta $[W8]"
   },
   {
    "at": "end",
@@ -564,10 +654,10 @@
    "at": "end",
    "kind": "down",
    "to": "/services/small-repairs/",
-   "en": "Hinges, handles, holes: what each one costs",
-   "ru": "Петли, ручки, дырки: сколько стоит каждое",
-   "uk": "Петлі, ручки, дірки: скільки коштує кожне",
-   "es": "Bisagras, manijas, huecos: cuánto cuesta cada uno"
+   "en": "Doors, cabinet hinges, holes in walls: the price of each fix",
+   "ru": "Двери, петли шкафов, дыры в стене: цена каждой починки",
+   "uk": "Двері, петлі шаф, дірки в стіні: ціна кожного ремонту",
+   "es": "Puertas, bisagras de gabinetes, huecos en la pared: el precio de cada arreglo"
   }
  ],
  "/answers/sliding-glass-door-hard-to-slide/": [
@@ -575,28 +665,28 @@
    "at": "s5",
    "kind": "also",
    "to": "/answers/handyman-pricing-visit-minimum-travel/",
-   "en": "What else to fix in the same trip",
-   "ru": "Что ещё починить за тот же приезд",
-   "uk": "Що ще полагодити за той самий приїзд",
-   "es": "Qué más arreglar en el mismo viaje"
+   "en": "What else we fix in the same trip, and how the visit is priced",
+   "ru": "Что ещё мы починим за тот же приезд и как считается выезд",
+   "uk": "Що ще ми полагодимо за той самий приїзд і як рахується виїзд",
+   "es": "Qué más arreglamos en el mismo viaje y cómo se cobra la visita"
   },
   {
    "at": "note",
    "kind": "same",
    "to": "/answers/condo-building-rules-handyman/",
-   "en": "What to ask the association before a repair",
-   "ru": "Что спросить у ассоциации до ремонта",
-   "uk": "Що запитати в асоціації до ремонту",
-   "es": "Qué preguntar a la asociación antes de reparar"
+   "en": "In a condo the building sets the rules for workers: what to ask first",
+   "ru": "В кондо мастера пускают по правилам здания: что узнать заранее",
+   "uk": "У кондо майстра пускають за правилами будинку: що дізнатися заздалегідь",
+   "es": "En un condominio el edificio pone las reglas: qué preguntar antes"
   },
   {
    "at": "end",
    "kind": "down",
    "to": "/services/small-repairs/",
-   "en": "Other small repairs and their prices",
-   "ru": "Другие мелкие ремонты и их цены",
-   "uk": "Інші дрібні ремонти та їхні ціни",
-   "es": "Otros arreglos pequeños y sus precios"
+   "en": "Doors, caulk, holes in walls: our small repairs with prices",
+   "ru": "Двери, герметик, дыры в стене: наши мелкие ремонты с ценами",
+   "uk": "Двері, герметик, дірки в стіні: наші дрібні ремонти з цінами",
+   "es": "Puertas, sellador, huecos en la pared: nuestros arreglos con precios"
   }
  ],
  "/answers/recaulk-shower-tub-cost/": [
@@ -604,10 +694,10 @@
    "at": "s5",
    "kind": "also",
    "to": "/answers/bathroom-accessories-towel-bar-install/",
-   "en": "Same bathroom, same visit: towel bars and hooks",
-   "ru": "Та же ванная, тот же приезд: держатели и крючки",
-   "uk": "Та сама ванна, той самий приїзд: тримачі й гачки",
-   "es": "Mismo baño, misma visita: toalleros y ganchos"
+   "en": "In the same bathroom we hang towel bars and hooks: $[W8] a set",
+   "ru": "В той же ванной повесим держатели и крючки: $[W8] за набор",
+   "uk": "У тій самій ванній повісимо тримачі й гачки: $[W8] за набір",
+   "es": "En el mismo baño colgamos toalleros y ganchos: $[W8] el juego"
   },
   {
    "at": "note",
@@ -622,10 +712,10 @@
    "at": "end",
    "kind": "down",
    "to": "/services/small-repairs/",
-   "en": "What else is worth fixing while we are there",
-   "ru": "Что ещё стоит починить, пока мы у вас",
-   "uk": "Що ще варто полагодити, поки ми у вас",
-   "es": "Qué más conviene arreglar mientras estamos ahí"
+   "en": "While we are at your place: what else we fix, priced per job",
+   "ru": "Пока мы у вас: что ещё починим, с ценой за каждую задачу",
+   "uk": "Поки ми у вас: що ще полагодимо, з ціною за кожну роботу",
+   "es": "Ya que estamos en su casa: qué más arreglamos y a qué precio"
   }
  ],
  "/answers/drywall-hole-patch-cost-condo/": [
@@ -633,10 +723,10 @@
    "at": "s2",
    "kind": "same",
    "to": "/answers/hang-heavy-mirror-art-concrete-wall/",
-   "en": "A picture tore it out? How to hang it so it stays",
-   "ru": "Вырвало картиной? Как повесить, чтобы держалась",
-   "uk": "Вирвало картиною? Як повісити, щоб трималася",
-   "es": "¿Lo arrancó un cuadro? Cómo colgarlo para que aguante"
+   "en": "Did a falling picture leave the hole? How to hang one so it stays",
+   "ru": "Дыру оставила упавшая картина? Как вешать, чтобы держалась",
+   "uk": "Дірку залишила картина, що впала? Як вішати, щоб трималася",
+   "es": "¿El hueco lo dejó un cuadro que se cayó? Cómo colgarlo para que aguante"
   },
   {
    "at": "s5",
@@ -648,13 +738,22 @@
    "es": "Un hueco o toda una lista: cómo se cobra la visita"
   },
   {
+   "at": "s4",
+   "kind": "proof",
+   "to": "/guides/wallpaper-small-hallway-pattern/",
+   "en": "Peel and stick wallpaper over the patch? New paint has to cure 4 weeks first",
+   "ru": "Самоклеящиеся обои поверх заплатки? Новой краске сначала нужно 4 недели",
+   "uk": "Самоклейні шпалери поверх латки? Новій фарбі спершу потрібно 4 тижні",
+   "es": "¿Papel tapiz autoadhesivo sobre el parche? La pintura nueva cura 4 semanas antes"
+  },
+  {
    "at": "end",
    "kind": "down",
    "to": "/services/small-repairs/",
-   "en": "Doors, caulk, handles: add them to the patch",
-   "ru": "Двери, герметик, ручки: добавьте к заделке",
-   "uk": "Двері, герметик, ручки: додайте до латки",
-   "es": "Puertas, sellador, manijas: agréguelos al parche"
+   "en": "Doors, caulk, cabinet hinges: what else we do along with the patch",
+   "ru": "Двери, герметик, петли шкафов: что ещё мы сделаем заодно с заделкой",
+   "uk": "Двері, герметик, петлі шаф: що ще ми зробимо заодно з латкою",
+   "es": "Puertas, sellador, bisagras: qué más hacemos junto con el parche"
   }
  ],
  "/answers/replace-door-lock-florida-handyman/": [
@@ -662,10 +761,10 @@
    "at": "a",
    "kind": "same",
    "to": "/answers/handyman-vs-licensed-pro-florida/",
-   "en": "What a handyman may do in Florida",
-   "ru": "Что мастеру можно делать во Флориде",
-   "uk": "Що майстрові можна робити у Флориді",
-   "es": "Qué puede hacer un handyman en Florida"
+   "en": "What else a handyman may do in Florida, and what needs a license",
+   "ru": "Что ещё мастеру можно во Флориде, а на что нужна лицензия",
+   "uk": "Що ще майстрові можна у Флориді, а на що потрібна ліцензія",
+   "es": "Qué más puede hacer un handyman en Florida y qué exige licencia"
   },
   {
    "at": "s5",
@@ -677,13 +776,22 @@
    "es": "Cómo aprovechar una visita de $[MIN]"
   },
   {
+   "at": "s3",
+   "kind": "also",
+   "to": "/answers/door-sticks-wont-latch-fix/",
+   "en": "New lock, but the door still won't latch? We adjust the door for $[R5]",
+   "ru": "Замок новый, а дверь всё равно не защёлкивается? Отрегулируем дверь за $[R5]",
+   "uk": "Замок новий, а двері все одно не зачиняються на клямку? Відрегулюємо за $[R5]",
+   "es": "¿Cerradura nueva y la puerta sigue sin enganchar? La ajustamos por $[R5]"
+  },
+  {
    "at": "end",
    "kind": "down",
    "to": "/services/small-repairs/",
-   "en": "Other door and hardware jobs, with prices",
-   "ru": "Другие работы с дверями и фурнитурой, с ценами",
-   "uk": "Інші роботи з дверима й фурнітурою, з цінами",
-   "es": "Otros trabajos de puertas y herrajes, con precios"
+   "en": "Doors, weatherstripping, peepholes: what else we fix, with prices",
+   "ru": "Двери, уплотнители, глазки: что ещё мы чиним, с ценами",
+   "uk": "Двері, ущільнювачі, вічка: що ще ми лагодимо, з цінами",
+   "es": "Puertas, burletes, mirillas: qué más arreglamos, con precios"
   }
  ],
  "/answers/bathroom-accessories-towel-bar-install/": [
@@ -691,19 +799,19 @@
    "at": "a",
    "kind": "also",
    "to": "/answers/handyman-pricing-visit-minimum-travel/",
-   "en": "Only one hook? How not to pay $[MIN] for it",
-   "ru": "Всего один крючок? Как не платить за него $[MIN]",
-   "uk": "Лише один гачок? Як не платити за нього $[MIN]",
-   "es": "¿Solo un gancho? Cómo no pagar $[MIN] por él"
+   "en": "One hook alone comes to $[MIN]. How the minimum visit is counted",
+   "ru": "Один крючок обойдётся в $[MIN]. Как считается минимальный выезд",
+   "uk": "Один гачок обійдеться в $[MIN]. Як рахується мінімальний виїзд",
+   "es": "Un solo gancho sale en $[MIN]. Cómo se calcula la visita mínima"
   },
   {
    "at": "s4",
    "kind": "also",
    "to": "/answers/recaulk-shower-tub-cost/",
-   "en": "Black caulk by the tub? Fresh silicone is $[R4]",
-   "ru": "Герметик у ванны почернел? Новый силикон $[R4]",
-   "uk": "Герметик біля ванни почорнів? Новий силікон $[R4]",
-   "es": "¿Sellador negro en la tina? Silicona nueva por $[R4]"
+   "en": "Black caulk around the tub? We replace it with fresh silicone for $[R4]",
+   "ru": "Герметик у ванны почернел? Заменим на новый силикон за $[R4]",
+   "uk": "Герметик біля ванни почорнів? Замінимо на новий силікон за $[R4]",
+   "es": "¿Sellador negro en la tina? Lo cambiamos por silicona nueva por $[R4]"
   },
   {
    "at": "end",
@@ -720,10 +828,10 @@
    "at": "s2",
    "kind": "price",
    "to": "/answers/replace-door-lock-florida-handyman/",
-   "en": "And a door lock? It depends on the county",
-   "ru": "А дверной замок? Зависит от округа",
-   "uk": "А дверний замок? Залежить від округу",
-   "es": "¿Y una cerradura? Depende del condado"
+   "en": "Why we change door locks in Broward but not in Miami-Dade",
+   "ru": "Почему замок мы меняем в Broward, но не в Miami-Dade",
+   "uk": "Чому замок ми міняємо в Broward, але не в Miami-Dade",
+   "es": "Por qué cambiamos cerraduras en Broward pero no en Miami-Dade"
   },
   {
    "at": "s4",
@@ -735,13 +843,24 @@
    "es": "Agua junto a la tina: ¿sellador viejo o fuga?"
   },
   {
+   "at": "note",
+   "kind": "same",
+   "to": "/answers/russian-ukrainian-speaking-handyman-miami/",
+   "only": [
+    "ru",
+    "uk"
+   ],
+   "ru": "Русскоязычный мастер: пишите и звоните по-русски, фотоотчёт тоже на русском",
+   "uk": "Україномовний майстер: пишіть і телефонуйте українською, фотозвіт теж українською"
+  },
+  {
    "at": "end",
    "kind": "down",
    "to": "/services/small-repairs/",
-   "en": "What we do take, with prices",
-   "ru": "Что берём мы, с ценами",
-   "uk": "Що беремо ми, з цінами",
-   "es": "Lo que sí hacemos, con precios"
+   "en": "What we do take: small repairs with a price for each",
+   "ru": "Что берём мы: мелкий ремонт с ценой за каждую задачу",
+   "uk": "Що беремо ми: дрібний ремонт із ціною за кожну роботу",
+   "es": "Lo que sí hacemos: arreglos pequeños con precio por cada uno"
   }
  ],
  "/answers/russian-ukrainian-speaking-handyman-miami/": [
@@ -749,31 +868,40 @@
    "at": "s2",
    "kind": "price",
    "to": "/answers/handyman-pricing-visit-minimum-travel/",
-   "en": "How the price is made, line by line",
-   "ru": "Как складывается цена, по строкам",
-   "uk": "Як складається ціна, за рядками",
-   "es": "Cómo se forma el precio, línea por línea"
+   "en": "What makes up the price: minimum, travel, evenings and Sundays",
+   "ru": "Из чего складывается цена: минимум, дорога, вечер и воскресенье",
+   "uk": "З чого складається ціна: мінімум, дорога, вечір і неділя",
+   "es": "De qué se compone el precio: mínimo, traslado, noches y domingos"
   },
   {
    "at": "s4",
    "kind": "proof",
    "to": "/furniture-reviews/meble-aria-117-wardrobe/",
-   "en": "How honestly we report: a review of one wardrobe",
-   "ru": "Насколько честно мы пишем: разбор одного шкафа",
-   "uk": "Наскільки чесно ми пишемо: розбір однієї шафи",
-   "es": "Qué tan honestos somos: reseña de un armario"
+   "en": "Our honest review of one wardrobe: we were off by over three hours",
+   "ru": "Наш честный разбор одного шкафа: ошиблись больше чем на три часа",
+   "uk": "Наш чесний розбір однієї шафи: помилилися більш ніж на три години",
+   "es": "Nuestra reseña honesta de un armario: fallamos por más de tres horas"
   },
   {
    "at": "end",
    "kind": "down",
    "to": "/services/setup-day/",
-   "en": "A whole list for one day: what it costs",
-   "ru": "Целый список на один день: сколько стоит",
-   "uk": "Цілий список на один день: скільки коштує",
-   "es": "Una lista entera en un día: cuánto cuesta"
+   "en": "A whole list piled up? The two of us for a day, one price",
+   "ru": "Накопился целый список? Мы вдвоём на день по одной цене",
+   "uk": "Назбирався цілий список? Ми вдвох на день за однією ціною",
+   "es": "¿Se juntó toda una lista? Los dos por un día, un solo precio"
   }
  ],
  "/answers/condo-building-rules-handyman/": [
+  {
+   "at": "a",
+   "kind": "price",
+   "to": "/answers/airbnb-rental-setup-cost-south-florida/",
+   "en": "Getting a unit ready for renters? Two of us for up to 4 hours: $[P1]",
+   "ru": "Готовите квартиру к сдаче? Двое мастеров, до 4 часов работы: $[P1]",
+   "uk": "Готуєте квартиру до здачі? Двоє майстрів, до 4 годин роботи: $[P1]",
+   "es": "¿Alista una unidad para alquilarla? Dos personas, hasta 4 horas: $[P1]"
+  },
   {
    "at": "s3",
    "kind": "same",
@@ -789,19 +917,19 @@
    "at": "s4",
    "kind": "proof",
    "to": "/furniture-reviews/meble-aria-117-wardrobe/",
-   "en": "507 pounds of boxes in one day: how it went",
-   "ru": "507 фунтов (230 кг) коробок за один день: как это было",
-   "uk": "507 фунтів (230 кг) коробок за один день: як це було",
-   "es": "507 libras (230 kg) de cajas en un día: cómo fue"
+   "en": "One wardrobe came in 8 boxes; five of them weigh 507 pounds. Our review",
+   "ru": "Один шкаф приехал в восьми коробках, пять из них весят 230 кг. Наш разбор",
+   "uk": "Одна шафа приїхала у восьми коробках, п'ять із них важать 230 кг. Наш розбір",
+   "es": "Un armario llegó en 8 cajas; cinco pesan 507 libras (230 kg). Nuestra reseña"
   },
   {
    "at": "end",
    "kind": "down",
    "to": "/services/setup-day/",
-   "en": "The elevator is booked for a day. What fits in it",
-   "ru": "Лифт забронирован на день. Что успеть за это время",
-   "uk": "Ліфт заброньовано на день. Що встигнути за цей час",
-   "es": "El ascensor está reservado por un día. Qué alcanza a hacerse"
+   "en": "The elevator is booked for a day: what the two of us get done in that time",
+   "ru": "Лифт забронирован на день: что мы вдвоём успеем за это время",
+   "uk": "Ліфт заброньовано на день: що ми вдвох устигнемо за цей час",
+   "es": "El ascensor está reservado por un día: qué alcanzamos a hacer los dos"
   }
  ],
  "/answers/close-condo-for-summer-checklist/": [
@@ -809,28 +937,28 @@
    "at": "s4",
    "kind": "same",
    "to": "/answers/condo-balcony-hurricane-prep/",
-   "en": "What the wind takes from a balcony first",
-   "ru": "Что ветер уносит с балкона первым",
-   "uk": "Що вітер забирає з балкона першим",
-   "es": "Qué se lleva primero el viento de un balcón"
+   "en": "Hurricane season ahead? How to get the balcony and doors ready",
+   "ru": "Впереди сезон ураганов? Как подготовить балкон и двери к шторму",
+   "uk": "Попереду сезон ураганів? Як підготувати балкон і двері до шторму",
+   "es": "¿Viene la temporada de huracanes? Cómo preparar el balcón y las puertas"
   },
   {
    "at": "s5",
    "kind": "same",
    "to": "/answers/storm-panels-hurricane-shutters-put-up/",
-   "en": "Your storm panels: who puts them up while you are away",
-   "ru": "Штормовые панели: кто их поставит без вас",
-   "uk": "Штормові панелі: хто їх поставить без вас",
-   "es": "Sus paneles de tormenta: quién los pone si no está"
+   "en": "Who puts up your storm panels while you are away",
+   "ru": "Кто поставит ваши штормовые панели, пока вас нет",
+   "uk": "Хто поставить ваші штормові панелі, поки вас немає",
+   "es": "Quién pone sus paneles contra tormentas mientras usted no está"
   },
   {
    "at": "end",
    "kind": "down",
    "to": "/services/home-setup/",
-   "en": "We close it for you and send photos",
-   "ru": "Закроем квартиру за вас и пришлём фото",
-   "uk": "Закриємо квартиру за вас і надішлемо фото",
-   "es": "La cerramos por usted y le enviamos fotos"
+   "en": "We close the apartment for you and send photos: what is included",
+   "ru": "Закроем квартиру за вас и пришлём фото: что входит",
+   "uk": "Закриємо квартиру за вас і надішлемо фото: що входить",
+   "es": "Cerramos el apartamento por usted y le enviamos fotos: qué incluye"
   }
  ],
  "/answers/condo-balcony-hurricane-prep/": [
@@ -838,10 +966,10 @@
    "at": "a",
    "kind": "same",
    "to": "/answers/close-condo-for-summer-checklist/",
-   "en": "Leaving for the whole summer? The full list",
-   "ru": "Уезжаете на всё лето? Полный список",
-   "uk": "Їдете на все літо? Повний список",
-   "es": "¿Se va todo el verano? La lista completa"
+   "en": "Away all summer? Water, AC, fridge: the full closing list",
+   "ru": "Уезжаете на всё лето? Вода, кондиционер, холодильник: весь список",
+   "uk": "Їдете на все літо? Вода, кондиціонер, холодильник: увесь список",
+   "es": "¿Se va todo el verano? Agua, aire, refrigerador: la lista completa"
   },
   {
    "at": "s3",
@@ -851,6 +979,15 @@
    "ru": "Какие панели мы ставим и от какой цены",
    "uk": "Які панелі ми ставимо і від якої ціни",
    "es": "Qué paneles ponemos y desde qué precio"
+  },
+  {
+   "at": "s2",
+   "kind": "same",
+   "to": "/answers/sliding-glass-door-hard-to-slide/",
+   "en": "Sliding door hard to shut? We clean the track and adjust the rollers: $[R6]",
+   "ru": "Раздвижная дверь закрывается с трудом? Почистим полозья, настроим ролики: $[R6]",
+   "uk": "Розсувні двері зачиняються насилу? Почистимо напрямні, налаштуємо ролики: $[R6]",
+   "es": "¿Cuesta cerrar la puerta corrediza? Limpiamos el riel y ajustamos las ruedas: $[R6]"
   },
   {
    "at": "end",
@@ -867,28 +1004,28 @@
    "at": "s3",
    "kind": "same",
    "to": "/answers/condo-balcony-hurricane-prep/",
-   "en": "Windows are covered. Now the balcony",
-   "ru": "Окна закрыты. Теперь балкон",
-   "uk": "Вікна закриті. Тепер балкон",
-   "es": "Las ventanas ya están. Ahora el balcón"
+   "en": "Panels cover the windows. What to clear off the balcony before a storm",
+   "ru": "Панели закрывают окна. А что убрать с балкона до шторма",
+   "uk": "Панелі закривають вікна. А що прибрати з балкона до шторму",
+   "es": "Los paneles cubren las ventanas. Qué sacar del balcón antes de la tormenta"
   },
   {
    "at": "note",
    "kind": "same",
    "to": "/answers/condo-building-rules-handyman/",
-   "en": "What to ask the building before we come",
-   "ru": "Что спросить у здания до нашего приезда",
-   "uk": "Що запитати в будинку до нашого приїзду",
-   "es": "Qué preguntar al edificio antes de que vayamos"
+   "en": "What to ask the building before we come to put up the panels",
+   "ru": "Что узнать у здания, прежде чем мы приедем ставить панели",
+   "uk": "Що дізнатися в будинку, перш ніж ми приїдемо ставити панелі",
+   "es": "Qué preguntar al edificio antes de que vayamos a poner los paneles"
   },
   {
    "at": "end",
    "kind": "down",
    "to": "/services/home-setup/",
-   "en": "Who looks after the apartment while you are away",
-   "ru": "Кто присмотрит за квартирой без вас",
-   "uk": "Хто догляне квартиру без вас",
-   "es": "Quién cuida el apartamento cuando no está"
+   "en": "Away for long? We close the apartment and get it ready for a storm",
+   "ru": "Уезжаете надолго? Закроем квартиру и подготовим её к шторму",
+   "uk": "Їдете надовго? Закриємо квартиру й підготуємо її до шторму",
+   "es": "¿Se va por mucho tiempo? Cerramos el apartamento y lo preparamos para la tormenta"
   }
  ],
  "/answers/airbnb-rental-setup-cost-south-florida/": [
@@ -896,28 +1033,37 @@
    "at": "s2",
    "kind": "same",
    "to": "/answers/condo-building-rules-handyman/",
-   "en": "What the building will ask for before the elevator",
-   "ru": "Что здание попросит, прежде чем дать лифт",
-   "uk": "Що будинок попросить, перш ніж дати ліфт",
-   "es": "Qué pedirá el edificio antes de dar el ascensor"
+   "en": "Booking the service elevator? What else the building asks for first",
+   "ru": "Бронируете грузовой лифт? Что ещё здание попросит заранее",
+   "uk": "Бронюєте вантажний ліфт? Що ще будинок попросить заздалегідь",
+   "es": "¿Reserva el ascensor de servicio? Qué más pide el edificio antes"
   },
   {
    "at": "s3",
    "kind": "also",
    "to": "/services/tv-mounting/",
-   "en": "A TV on the wall the same day: see the price",
-   "ru": "Телевизор на стену в тот же день: посмотрите цену",
-   "uk": "Телевізор на стіну того ж дня: подивіться ціну",
-   "es": "Un TV en la pared el mismo día: vea el precio"
+   "en": "Mounting a TV for your guests: the price goes by size and wall",
+   "ru": "Повесить телевизор для гостей: цена зависит от диагонали и стены",
+   "uk": "Повісити телевізор для гостей: ціна залежить від діагоналі й стіни",
+   "es": "Montar un TV para sus huéspedes: el precio depende del tamaño y la pared"
+  },
+  {
+   "at": "s4",
+   "kind": "also",
+   "to": "/answers/replace-door-lock-florida-handyman/",
+   "en": "A smart lock for your guests? We fit yours in Broward and Palm Beach: $[R2S]",
+   "ru": "Умный замок для гостей? Поставим ваш в округах Broward и Palm Beach: $[R2S]",
+   "uk": "Розумний замок для гостей? Поставимо ваш в округах Broward і Palm Beach: $[R2S]",
+   "es": "¿Cerradura inteligente para huéspedes? Instalamos la suya en Broward y Palm Beach: $[R2S]"
   },
   {
    "at": "end",
    "kind": "down",
    "to": "/services/setup-day/",
-   "en": "What two people get done in a day",
-   "ru": "Что двое успевают за день",
-   "uk": "Що двоє встигають за день",
-   "es": "Qué logran dos personas en un día"
+   "en": "What the two of us get done in a day, and the price of that day",
+   "ru": "Что мы вдвоём успеваем за день и сколько стоит такой день",
+   "uk": "Що ми вдвох встигаємо за день і скільки коштує такий день",
+   "es": "Qué logramos los dos en un día y cuánto cuesta ese día"
   }
  ],
  "/services/furniture-assembly/": [
@@ -925,28 +1071,28 @@
    "at": "steps",
    "kind": "also",
    "to": "/answers/grill-patio-furniture-assembly-cost/",
-   "en": "A grill and a balcony set too? What they cost",
-   "ru": "Ещё гриль и мебель на балкон? Сколько это стоит",
-   "uk": "Ще гриль і меблі на балкон? Скільки це коштує",
-   "es": "¿También parrilla y muebles de balcón? Cuánto cuestan"
+   "en": "We also assemble grills, umbrellas and patio sets: prices by model",
+   "ru": "Гриль, зонт и мебель на балкон мы тоже собираем: цены по модели",
+   "uk": "Гриль, парасолю й меблі на балкон ми теж складаємо: ціни за моделлю",
+   "es": "También armamos parrillas, sombrillas y juegos de patio: precios por modelo"
   },
   {
    "at": "do",
    "kind": "price",
    "to": "/answers/furniture-assembly-cost-miami/",
-   "en": "A whole room: how the total is counted",
-   "ru": "Целая комната: как считается итог",
-   "uk": "Ціла кімната: як рахується підсумок",
-   "es": "Un cuarto entero: cómo se calcula el total"
+   "en": "Furnishing a whole room? How the bill adds up and when the discount starts",
+   "ru": "Обставляете целую комнату? Как складывается счёт и когда есть скидка",
+   "uk": "Облаштовуєте цілу кімнату? Як складається рахунок і коли є знижка",
+   "es": "¿Amuebla un cuarto entero? Cómo se suma la cuenta y cuándo hay descuento"
   },
   {
    "at": "faq",
    "kind": "also",
    "to": "/services/setup-day/",
-   "en": "More than furniture on the list? One day, one price",
-   "ru": "В списке не только мебель? Один день, одна цена",
-   "uk": "У списку не лише меблі? Один день, одна ціна",
-   "es": "¿Hay más que muebles en la lista? Un día, un precio"
+   "en": "A TV, curtains and pictures on the list too? There is a price for a whole day",
+   "ru": "В списке ещё телевизор, шторы и картины? Есть цена за целый день",
+   "uk": "У списку ще телевізор, штори й картини? Є ціна за цілий день",
+   "es": "¿También hay TV, cortinas y cuadros en la lista? Hay un precio por día completo"
   }
  ],
  "/services/closets/": [
@@ -954,19 +1100,28 @@
    "at": "do",
    "kind": "proof",
    "to": "/furniture-reviews/meble-aria-117-wardrobe/",
-   "en": "A wardrobe instead of a built-in closet: how it went",
-   "ru": "Шкаф вместо встроенной гардеробной: что вышло",
-   "uk": "Шафа замість вбудованої гардеробної: що вийшло",
-   "es": "Un armario en vez de un clóset empotrado: cómo resultó"
+   "en": "A ready-made wardrobe that looks almost custom: our review after building it",
+   "ru": "Готовый шкаф выглядит почти как на заказ: наш разбор после сборки",
+   "uk": "Готова шафа виглядає майже як на замовлення: наш розбір після складання",
+   "es": "Un armario de fábrica que parece casi a medida: nuestra reseña tras armarlo"
   },
   {
    "at": "faq",
    "kind": "price",
    "to": "/answers/closet-system-installation-elfa-boaxel/",
-   "en": "Width, rails, wall: what changes the price",
-   "ru": "Ширина, рейки, стена: что меняет цену",
-   "uk": "Ширина, рейки, стіна: що змінює ціну",
-   "es": "Ancho, rieles, pared: qué cambia el precio"
+   "en": "What changes the price of a closet system: width, rods, shelves, wall",
+   "ru": "От чего зависит цена системы: ширина, штанги, полки, стена",
+   "uk": "Від чого залежить ціна системи: ширина, штанги, полиці, стіна",
+   "es": "De qué depende el precio del sistema: ancho, barras, repisas, pared"
+  },
+  {
+   "at": "more",
+   "kind": "same",
+   "to": "/answers/ikea-pax-assembly-time/",
+   "en": "IKEA PAX: a frame with doors takes 2 to 4 hours, drawers add more",
+   "ru": "IKEA PAX: каркас с дверями занимает 2–4 часа, с ящиками дольше",
+   "uk": "IKEA PAX: каркас із дверима займає 2–4 години, із шухлядами довше",
+   "es": "IKEA PAX: la estructura con puertas toma de 2 a 4 horas, más con cajones"
   }
  ],
  "/services/tv-mounting/": [
@@ -974,19 +1129,19 @@
    "at": "steps",
    "kind": "same",
    "to": "/answers/condo-building-rules-handyman/",
-   "en": "Drilling in a condo: what to ask the building",
-   "ru": "Сверлим в кондо: что спросить у здания",
-   "uk": "Свердлимо в кондо: що запитати в будинку",
-   "es": "Perforar en un condominio: qué preguntar al edificio"
+   "en": "Live in a condo? What to ask the building before we drill",
+   "ru": "Живёте в кондо? Что узнать у здания до того, как мы начнём сверлить",
+   "uk": "Живете в кондо? Що дізнатися в будинку до того, як ми почнемо свердлити",
+   "es": "¿Vive en un condominio? Qué preguntar al edificio antes de que taladremos"
   },
   {
    "at": "do",
    "kind": "also",
    "to": "/answers/hang-heavy-mirror-art-concrete-wall/",
-   "en": "The drill is at the wall: what about that mirror?",
-   "ru": "Дрель уже у стены: а зеркало?",
-   "uk": "Дриль уже біля стіни: а дзеркало?",
-   "es": "El taladro ya está en la pared: ¿y ese espejo?"
+   "en": "We hang heavy mirrors too: the price goes by size and weight",
+   "ru": "Тяжёлое зеркало мы тоже повесим: цена по размеру и весу",
+   "uk": "Важке дзеркало ми теж повісимо: ціна за розміром і вагою",
+   "es": "También colgamos espejos pesados: el precio va por tamaño y peso"
   },
   {
    "at": "faq",
@@ -1003,28 +1158,28 @@
    "at": "do",
    "kind": "also",
    "to": "/answers/handyman-pricing-visit-minimum-travel/",
-   "en": "The visit is from $[MIN]: how to get the most out of it",
-   "ru": "Выезд от $[MIN]: как взять от него максимум",
-   "uk": "Виїзд від $[MIN]: як узяти від нього максимум",
-   "es": "La visita desde $[MIN]: cómo aprovecharla al máximo"
+   "en": "Three different jobs in one visit take 10% off: how a visit is priced",
+   "ru": "Три разные задачи за один приезд дают скидку 10%: как считается выезд",
+   "uk": "Три різні роботи за один приїзд дають знижку 10%: як рахується виїзд",
+   "es": "Tres trabajos distintos en una visita dan 10% menos: cómo se cobra"
   },
   {
    "at": "more",
    "kind": "proof",
    "to": "/guides/wallpaper-small-hallway-pattern/",
-   "en": "Wallpaper in a small hallway: two rolls were not enough",
-   "ru": "Обои в маленьком коридоре: двух рулонов не хватило",
-   "uk": "Шпалери в маленькому коридорі: двох рулонів не вистачило",
-   "es": "Papel tapiz en un pasillo pequeño: dos rollos no alcanzaron"
+   "en": "Wallpaper in a small hallway: two rolls were not enough for us. Why",
+   "ru": "Обои в маленьком коридоре: нам не хватило двух рулонов. Почему",
+   "uk": "Шпалери в маленькому коридорі: нам не вистачило двох рулонів. Чому",
+   "es": "Papel tapiz en un pasillo pequeño: dos rollos no nos alcanzaron. Por qué"
   },
   {
    "at": "faq",
    "kind": "price",
    "to": "/answers/drywall-hole-patch-cost-condo/",
-   "en": "A hole in the wall: what we do for $[R3]",
-   "ru": "Дырка в стене: что мы сделаем за $[R3]",
-   "uk": "Дірка в стіні: що ми зробимо за $[R3]",
-   "es": "Un hueco en la pared: qué hacemos por $[R3]"
+   "en": "We patch a hole in the wall up to 6 inches for $[R3]: what that covers",
+   "ru": "Заделаем дыру в стене до 15 см за $[R3]: что входит в цену",
+   "uk": "Закладемо дірку в стіні до 15 см за $[R3]: що входить у ціну",
+   "es": "Reparamos un hueco de hasta 15 cm en la pared por $[R3]: qué incluye"
   }
  ],
  "/services/heavy-lifting/": [
@@ -1032,19 +1187,19 @@
    "at": "do",
    "kind": "same",
    "to": "/answers/condo-building-rules-handyman/",
-   "en": "Service elevator: what the building will ask",
-   "ru": "Грузовой лифт: что спросит здание",
-   "uk": "Вантажний ліфт: що запитає будинок",
-   "es": "Ascensor de servicio: qué pedirá el edificio"
+   "en": "Need the service elevator? What the building asks of you first",
+   "ru": "Нужен грузовой лифт? Что здание попросит у вас заранее",
+   "uk": "Потрібен вантажний ліфт? Що будинок попросить у вас заздалегідь",
+   "es": "¿Necesita el ascensor de servicio? Qué le pide el edificio antes"
   },
   {
    "at": "faq",
    "kind": "also",
    "to": "/answers/treadmill-fitness-equipment-assembly-cost/",
-   "en": "A treadmill to bring up and build: the price",
-   "ru": "Поднять и собрать дорожку: сколько стоит",
-   "uk": "Підняти і зібрати доріжку: скільки коштує",
-   "es": "Subir y armar una caminadora: el precio"
+   "en": "Bought a treadmill? We assemble it too: the price by model",
+   "ru": "Купили беговую дорожку? Мы её и соберём: цена по модели",
+   "uk": "Купили бігову доріжку? Ми її і складемо: ціна за моделлю",
+   "es": "¿Compró una caminadora? También la armamos: el precio según el modelo"
   }
  ],
  "/services/home-setup/": [
@@ -1052,19 +1207,28 @@
    "at": "do",
    "kind": "same",
    "to": "/answers/close-condo-for-summer-checklist/",
-   "en": "Six things to do before you lock the door",
-   "ru": "Шесть дел до того, как закрыть дверь",
-   "uk": "Шість справ до того, як зачинити двері",
-   "es": "Seis cosas antes de cerrar la puerta"
+   "en": "Six things before you leave for the summer: water, AC, balcony",
+   "ru": "Шесть дел перед отъездом на лето: вода, кондиционер, балкон",
+   "uk": "Шість справ перед від'їздом на літо: вода, кондиціонер, балкон",
+   "es": "Seis cosas antes de irse por el verano: agua, aire, balcón"
   },
   {
    "at": "faq",
    "kind": "same",
    "to": "/answers/storm-panels-hurricane-shutters-put-up/",
-   "en": "A storm in the forecast: who puts up the panels",
-   "ru": "В прогнозе шторм: кто поставит панели",
-   "uk": "У прогнозі шторм: хто поставить панелі",
-   "es": "Tormenta en el pronóstico: quién pone los paneles"
+   "en": "Book panels at the start of the season, not when the storm is on the news",
+   "ru": "Панели бронируют в начале сезона, а не когда шторм уже в новостях",
+   "uk": "Панелі бронюють на початку сезону, а не коли шторм уже в новинах",
+   "es": "Los paneles se reservan al inicio de la temporada, no con la tormenta encima"
+  },
+  {
+   "at": "more",
+   "kind": "also",
+   "to": "/answers/grill-patio-furniture-assembly-cost/",
+   "en": "A new grill or patio umbrella for the season? We assemble it: $[A9] to $[A9max]",
+   "ru": "Новый гриль или уличный зонт к сезону? Соберём за $[A9]–[[A9max]], по модели",
+   "uk": "Новий гриль чи вулична парасоля до сезону? Зберемо за $[A9]–[[A9max]], за моделлю",
+   "es": "¿Parrilla o sombrilla nueva para la temporada? La armamos por $[A9] a $[A9max]"
   }
  ],
  "/services/setup-day/": [
@@ -1072,28 +1236,28 @@
    "at": "steps",
    "kind": "proof",
    "to": "/furniture-reviews/hauoms-thacuok-lighted-vanity/",
-   "en": "A small vanity can take 4 hours, a queen bed one",
-   "ru": "Маленький столик может занять 4 часа, кровать queen один",
-   "uk": "Маленький столик може забрати 4 години, ліжко queen одну",
-   "es": "Un tocador pequeño puede llevar 4 horas; una cama queen, una"
+   "en": "We spent 4 hours on a small vanity and one on a queen bed. Why",
+   "ru": "Маленький столик мы собирали 4 часа, кровать queen один. Почему",
+   "uk": "Маленький столик ми складали 4 години, ліжко queen одну. Чому",
+   "es": "Un tocador pequeño nos llevó 4 horas; una cama queen, una. Por qué"
   },
   {
    "at": "do",
    "kind": "proof",
    "to": "/furniture-reviews/meble-aria-117-wardrobe/",
-   "en": "Why one wardrobe can take a whole day",
-   "ru": "Почему один шкаф может занять целый день",
-   "uk": "Чому одна шафа може забрати цілий день",
-   "es": "Por qué un solo armario puede llevar todo un día"
+   "en": "Why one wardrobe took the two of us more than seven hours",
+   "ru": "Почему один шкаф занял у нас двоих больше семи часов",
+   "uk": "Чому одна шафа забрала у нас двох понад сім годин",
+   "es": "Por qué un solo armario nos llevó a los dos más de siete horas"
   },
   {
    "at": "faq",
    "kind": "price",
    "to": "/answers/airbnb-rental-setup-cost-south-florida/",
-   "en": "A rental ready for guests: what the package costs",
-   "ru": "Квартира под аренду: сколько стоит пакет",
-   "uk": "Квартира під оренду: скільки коштує пакет",
-   "es": "Un alquiler listo para huéspedes: cuánto cuesta el paquete"
+   "en": "Setting up an Airbnb? The package price goes by number of bedrooms",
+   "ru": "Готовите квартиру под Airbnb? Цена пакета по числу спален",
+   "uk": "Готуєте квартиру під Airbnb? Ціна пакета за кількістю спалень",
+   "es": "¿Prepara un Airbnb? El precio del paquete va por número de dormitorios"
   }
  ]
 }

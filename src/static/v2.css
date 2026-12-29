@@ -355,23 +355,10 @@ html:has(.v2-reel[open]){overflow:hidden}
 .v2-chips [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
 .v2-chips [aria-pressed=true] b{color:#fff}
 .v2-builder .v2-all{margin-top:18px}
-.v2-builder .v2-all>summary,.v2-more-info summary{min-height:56px;padding:8px 0;font-size:15px;font-weight:600;letter-spacing:-.02em;justify-content:flex-start}
+.v2-builder .v2-all>summary{min-height:56px;padding:8px 0;font-size:15px;font-weight:600;letter-spacing:-.02em;justify-content:flex-start}
 .v2-builder .v2-all>summary .v2-ic{margin-left:0;transform:none}
 .v2-builder .v2-all[open]>summary .v2-ic{transform:rotate(180deg)}
 .v2-builder .v2-all details:not([open]) summary .v2-ic{transform:none}
-.v2-more-info summary{display:flex;align-items:center;gap:8px;list-style:none;cursor:pointer;color:var(--teal);min-height:48px}
-.v2-more-info summary::-webkit-details-marker{display:none}
-.v2-more-info summary .v2-ic{width:20px;transition:transform .2s}
-.v2-more-info[open] summary .v2-ic{transform:rotate(180deg)}
-.v2-more-info .v2-field+.v2-field{margin-top:17px}
-.v2-fields .v2-phone{font-size:17px;font-weight:600;letter-spacing:-.02em}
-.v2-fields .v2-phone input{min-height:64px;padding-inline:16px;font-size:24px;font-variant-numeric:tabular-nums}
-.v2-talk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding-top:18px;border-top:1px solid var(--line)}
-.v2-talk>p{grid-column:1/-1;margin:0;text-align:center;font-size:15px;font-weight:550}
-.v2-talk>div{display:grid;gap:8px;align-content:start;min-width:0}
-.v2-talk .v2-btn{width:100%;padding-inline:8px}
-.v2-talk small{color:var(--muted);font-size:14px;line-height:1.35;text-align:center;text-wrap:balance}
-@media(max-width:359px){.v2-talk .v2-btn{padding-inline:4px;font-size:14px;letter-spacing:-.02em}}
 .v2-picked{padding-top:14px;border-top:1px solid #cbc5b7}
 [data-visit-lines]{list-style:none;margin:0;padding:0}
 [data-visit-lines] li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:4px 12px;min-height:48px;font-size:15px;line-height:1.3;border-top:1px solid var(--line)}

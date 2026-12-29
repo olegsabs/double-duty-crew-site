@@ -12,6 +12,7 @@ from html import escape
 
 import furniture_reviews as FR
 import leaf_wall as LW
+import links as LK
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 with open(os.path.join(HERE, "guides.json"), encoding="utf-8") as _f:
@@ -53,14 +54,9 @@ def counter(b, g, c):
 
 def order(b, t, g, c):
     """The site's own form that already knows what the request is about."""
-    own = {**t, "form_h": escape(c["form_h"]), "f_photo": c["form_photo"]}
-    html, box = b.form(own, None, b.SVC_BY_SLUG[g["service"]][t["lang"]]["name"], escape(c["form_p"])), 'name="details" rows="3" maxlength="600">'
-    assert html.count(box) == 1, "the form has changed: the guide's request must still say what it is about"
-    # The photo here is of the job, not of a box with a model on it.
-    hints = b.ASK[t["lang"]]["photo"]
-    assert html.count(escape(hints[2])) == 1, "the form's photo hint has changed"
-    html = html.replace(escape(hints[2]), escape(hints[0]))
-    return html.replace(box, box + escape(g["subject"]))
+    return b.form({**t, "form_h": escape(c["form_h"])}, None, b.SVC_BY_SLUG[g["service"]][t["lang"]]["name"], escape(c["form_p"]), {
+        "send": g["subject"].rstrip(": "), "name": c["form_name"], "why": c["form_photo"],
+        "pic": f'/pick/{g["pick"]}-1.webp', "pic_l": f'/pick/{g["pick"]}-1-l.webp'})
 
 
 def brands(b, g, c):
@@ -96,7 +92,10 @@ def page(b, lang, g):
     scene = SCENES[g["slug"]](b, lang, g) if g["slug"] in SCENES else ""
     cards = "".join(f"<li><h3>{escape(h)}</h3><p>{escape(p)}</p>" + (f'<a class="btn btn-accent" href="#quote">{escape(go)}</a>' if how == "form"
                     else f'<a class="btn btn-light" href="{b.sms_href()}" data-ev="sms">{escape(go)}</a>') + "</li>" for h, p, go, how in c["next"])
-    hop = "".join(f'<p class="hop-p"><a class="hop" href="{b.PREFIX[lang]}{x["to"]}" data-ev="link_{x["kind"]}">{escape(x[lang])}</a></p>' for x in g["links"])
+    # A link stands under the step of "wall" where its question comes up ("s1" is the first one), or after the list ("end").
+    def on(at, tag=""):
+        return LK.anchors(b, lang, [x for x in g["links"] if x["at"] == at], tag)
+    wall = '<ol class="steps fr-list">' + "".join(f"<li><b>{escape(h)}</b> {escape(p)}{on(f's{i}')}</li>" for i, (h, p) in enumerate(c["wall"], 1)) + "</ol>" + on("end", "p")
     said, by = g["client_review"], c["client_by"]
     tr = f'<p class="fr-tr"><b>{escape(c["client_tr"][0])}</b> {escape(c["client_tr"][1])}</p>' if "client_tr" in c else ""
     html = b.head(t, f'{c["title"]} | {b.SITE["name"]}', c["desc"], path, paths, ld).replace("</head>", f"<style>{FR.CSS}{CSS}</style>\n</head>", 1)
@@ -121,7 +120,7 @@ def page(b, lang, g):
 {b.sec(escape(c['trick_h']), steps(c["trick"]) + f'<p class="from">{escape(c["trick_note"])}</p>', escape(c['trick_p']), sid="trick")}
 {scene}
 <section class="sec"><div class="wrap"><h2>{escape(c['shots_h'])}</h2>{shots(g["shots"])}</div></section>
-{b.sec(escape(c['wall_h']), steps(c["wall"]) + hop)}
+{b.sec(escape(c['wall_h']), wall)}
 {trouble(b, c)}
 {brands(b, g, c)}
 <section class="sec"><div class="wrap"><div class="fr-say"><h2>{escape(c['say_h'])}</h2><p>{escape(c['say'])}</p></div></div></section>

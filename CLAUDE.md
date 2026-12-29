@@ -4,6 +4,7 @@ Read before any change: `README.md` (how the site is built), then the principles
 
 - `principles/PRODUCT.md`: what the site is for, what it may promise, how it speaks
 - `principles/DESIGN.md`: how it looks and moves
+- `principles/LINKS.md`: the links between pages: words, places, how new ones appear
 - `principles/SECURITY.md`: what never goes into this repository, and how visitor data is handled
 
 If a change breaks a principle, change the principle in the same pull request and say why, or drop the change.

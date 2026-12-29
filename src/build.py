@@ -17,6 +17,7 @@ from urllib.parse import quote
 import datetime
 
 from prices import P, brief, check_sources, fill
+import ask_form
 
 SITE = {
     "name": "Double Duty Crew",
@@ -218,7 +219,7 @@ SERVICES = [
             "name": "Мелкий ремонт",
             "short": "Дыры в гипсокартоне, замена герметика, заедающие двери, петли шкафов, уплотнители, фурнитура.",
             "answer": f"Мелкий ремонт по фиксированным ценам: первая мелкая починка $[R1], каждая следующая $[R1x]; заделка гипсокартона или новый герметик у ванны $[R3]. Минимальный выезд ${VM}. Пришлите фото списка, и мы назовём общую сумму до приезда.",
-            "do": ["Заделать дыры и вмятины в гипсокартоне", "Заменить герметик у ванны, душа, на кухне", "Заедающие двери, петли шкафов, направляющие ящиков", "Уплотнители, пороги, глазки, стопоры", "Полотенцесушители, крючки и фурнитура"],
+            "do": ["Заделать дыры и вмятины в гипсокартоне", "Заменить герметик у ванны, душа, на кухне", "Заедающие двери, петли шкафов, направляющие ящиков", "Уплотнители, пороги, глазки, стопоры", "Полотенцедержатели, крючки и фурнитура"],
             "dont": ["Электрика, кроме замены лампочки", "Сантехника: протечки, трубы, унитазы, бойлеры", "Работы дороже $2,500, несущие конструкции и всё, что требует разрешения"],
             "faq": [("Можно весь список за один приезд?", "Да. Пришлите список с фото, назовём одну сумму."), ("Красите?", "Подкрашиваем свои заделки. Целые комнаты пока нет.")],
         },
@@ -851,94 +852,59 @@ def sec(title, body, sub="", cls="", sid=""):
             f'<header><h2>{title}</h2>{sub}</header><div>{body}</div></div></section>')
 
 
-# The request form asks for one tap and a phone number; the crew asks the rest in the conversation (principles/PRODUCT.md, 4).
-# Tiles name what people come for. Every service stays in the select behind them, which is also the way without scripts.
-PICK = ("furniture-assembly", "tv-mounting", "small-repairs", "heavy-lifting", "setup-day", "other")
+# The words of the request form; the form itself is in ask_form.py (principles/PRODUCT.md, 4).
 ASK = {
     "en": {"min_f": "Flat price agreed before we start. Visit minimum with furniture $[FVM].",
            "min_2": "Flat price agreed before we start. Visit minimum $[VM], with furniture $[FVM].",
-           "pick": "What do you need?", "names": ("Furniture", "TV on the wall", "Pictures, curtains, small fixes", "Something heavy", "A whole list", "Something else"),
+           "pick": "What do you need?",
            "p": "Tap a picture and leave your number. We reply within the hour, 8 am to 8 pm, and ask the rest then.",
            "p1": "Leave your number. We reply within the hour, 8 am to 8 pm, and ask the rest then.",
-           "more": "Add details, if you like", "or": "Or reach us right now", "name": "Your name",
+           "or": "Or reach us right now", "name": "Your name",
            "photo": ("Show us the job, and we name the exact price", "Snap the box label: the model gives you the exact price", "Snap the box label: we check it is the same model"), "call": "Ask your question and pick a day",
-           "ok": "We reply within the hour between 8 am and 8 pm, and first thing in the morning after that. A photo gets you a price faster: text it to "},
+           "ok": "We reply within the hour between 8 am and 8 pm, and first thing in the morning after that.",
+           "ok_photo": "A photo gets you a price faster: text it to"},
     "ru": {"min_f": "Цену согласуем до начала работ. Минимальный выезд с мебелью $[FVM].",
            "min_2": "Цену согласуем до начала работ. Минимальный выезд $[VM], с мебелью $[FVM].",
-           "pick": "Что сделать?", "names": ("Мебель", "Телевизор на стену", "Картины, шторы, мелочи", "Поднять тяжёлое", "Целый список дел", "Другое"),
+           "pick": "Что сделать?",
            "p": "Нажмите на картинку и оставьте номер. Ответим в течение часа, с 8:00 до 20:00, остальное спросим сами.",
            "p1": "Оставьте номер. Ответим в течение часа, с 8:00 до 20:00, остальное спросим сами.",
-           "more": "Добавить детали, если хочется", "or": "Или прямо сейчас", "name": "Имя",
+           "or": "Или прямо сейчас", "name": "Имя",
            "photo": ("Покажите задачу, и мы назовём точную цену", "Снимите этикетку на коробке: по модели назовём точную цену", "Снимите этикетку на коробке: проверим, та ли это модель"), "call": "Спросите голосом и сразу выберите день",
-           "ok": "С 8:00 до 20:00 ответим в течение часа, позже — утром. С фото назовём цену быстрее: отправьте его на "},
+           "ok": "С 8:00 до 20:00 ответим в течение часа, позже — утром.",
+           "ok_photo": "С фото назовём цену быстрее: отправьте его на"},
     "uk": {"min_f": "Ціну погоджуємо до початку робіт. Мінімальний виїзд із меблями $[FVM].",
            "min_2": "Ціну погоджуємо до початку робіт. Мінімальний виїзд $[VM], із меблями $[FVM].",
-           "pick": "Що зробити?", "names": ("Меблі", "Телевізор на стіну", "Картини, штори, дрібниці", "Підняти важке", "Цілий список справ", "Інше"),
+           "pick": "Що зробити?",
            "p": "Натисніть на картинку і залиште номер. Відповімо протягом години, з 8:00 до 20:00, решту запитаємо самі.",
            "p1": "Залиште номер. Відповімо протягом години, з 8:00 до 20:00, решту запитаємо самі.",
-           "more": "Додати деталі, якщо хочеться", "or": "Або просто зараз", "name": "Ім'я",
+           "or": "Або просто зараз", "name": "Ім'я",
            "photo": ("Покажіть завдання, і ми назвемо точну ціну", "Зніміть етикетку на коробці: за моделлю назвемо точну ціну", "Зніміть етикетку на коробці: перевіримо, чи це та модель"), "call": "Запитайте голосом і одразу оберіть день",
-           "ok": "З 8:00 до 20:00 відповімо протягом години, пізніше — вранці. З фото назвемо ціну швидше: надішліть його на "},
+           "ok": "З 8:00 до 20:00 відповімо протягом години, пізніше — вранці.",
+           "ok_photo": "З фото назвемо ціну швидше: надішліть його на"},
     "es": {"min_f": "Precio fijo acordado antes de empezar. Visita mínima con muebles $[FVM].",
            "min_2": "Precio fijo acordado antes de empezar. Visita mínima $[VM], con muebles $[FVM].",
-           "pick": "¿Qué necesita?", "names": ("Muebles", "TV en la pared", "Cuadros, cortinas, arreglos", "Algo pesado", "Una lista entera", "Otra cosa"),
+           "pick": "¿Qué necesita?",
            "p": "Toque una imagen y deje su número. Respondemos en menos de una hora, de 8 am a 8 pm, y lo demás lo preguntamos nosotros.",
            "p1": "Deje su número. Respondemos en menos de una hora, de 8 am a 8 pm, y lo demás lo preguntamos nosotros.",
-           "more": "Agregar detalles, si quiere", "or": "O contáctenos ahora mismo", "name": "Su nombre",
+           "or": "O contáctenos ahora mismo", "name": "Su nombre",
            "photo": ("Muéstrenos el trabajo y le decimos el precio exacto", "Fotografíe la etiqueta de la caja: con el modelo le damos el precio exacto", "Fotografíe la etiqueta de la caja: confirmamos que es el mismo modelo"), "call": "Pregunte lo que quiera y elija el día",
-           "ok": "Respondemos en menos de una hora entre 8 am y 8 pm, y a primera hora de la mañana fuera de ese horario. Con una foto le damos el precio más rápido: envíela al "},
+           "ok": "Respondemos en menos de una hora entre 8 am y 8 pm, y a primera hora de la mañana fuera de ese horario.",
+           "ok_photo": "Con una foto le damos el precio más rápido: envíela al"},
 }
 
 
 SERVICES_BY = {s["slug"]: s for s in SERVICES}
 
 
-def form(t, city=None, service=None, sub=None):
-    # Nothing is chosen for the visitor unless the page itself is about one service or one city.
-    # data-i lets a saved draft survive a language switch.
-    a = ASK[t["lang"]]
-    # What the photo is for: the exact price; on a review the price already stands, so only the model is checked.
-    why = a["photo"][2 if sub else 1 if service and service == SERVICES_BY["furniture-assembly"][t["lang"]]["name"] else 0]
-    def opt(n, picked=None):
-        return f"<option{' selected' if n == picked else ''}>{escape(n)}</option>"
-    pick = f'<option value="" disabled hidden{{}}>{escape(t["f_pick"])}</option>'
-    # data-key names the service the same way here and in the home page's form, so a saved draft finds it in either list.
-    svc_opts = pick.format("" if service else " selected")
-    svc_opts += "".join(f'<option data-key="{k}"{" selected" if n == service else ""}>{escape(n)}</option>'
-                        for k, n in [(s["slug"], s[t["lang"]]["name"]) for s in SERVICES] + [("other", t["f_other"])])
-    # Cities come grouped by county; option order is the same in every language, so a draft keeps its place.
-    city_opts = (pick.format("" if city in ALL_CITIES else " selected")
-                 + "".join(f'<optgroup label="{escape(county)}">' + "".join(opt(n, city) for n in cs) + "</optgroup>" for county, cs in COUNTIES)
-                 + opt(t['f_other'], city))
-    when_opts = pick.format(" selected") + "".join(opt(n) for n in t["f_when_opts"])
-    # The visit minimum of the page's own service. Where the visit may or may not include furniture, both are named.
-    low = {SVC_BY_SLUG["furniture-assembly"][t["lang"]]["name"]: "min_f", None: "min_2", **{SVC_BY_SLUG[k][t["lang"]]["name"]: "min_2" for k in ("home-setup", "setup-day")}}.get(service, "f_min")
-    f_min = escape({"f_min": t["f_min"], **a}[low].replace("[VM]", str(VM)).replace("[FVM]", str(FVM)))
-    f_photo = escape(t["f_photo"].replace("[PH]", SITE["phone_display"]))
-    tiles = "" if service else (
-        f'<fieldset class="pick" data-pick hidden><legend>{escape(a["pick"])}</legend><div>'
-        + "".join(f'<button type="button" data-key="{k}" aria-pressed="false" data-ev="pick"><img src="/pick/{k}-1.webp" width="400" height="340" alt="" loading="lazy" decoding="async"><span>{escape(n)}</span></button>'
-                  for k, n in zip(PICK, a["names"])) + "</div></fieldset>")
-    body = f"""<form id="qform" class="ask1" data-clarity-mask="True" {form_data({**t, "ok_p": a["ok"]})}>
-      {tiles}
-      <label{' hidden' if service else ''} data-svc>{t['f_service']}<select name="service">{svc_opts}</select></label>
-      <label class="tel">{escape(t['f_phone'])}<input name="phone" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" required></label>
-      <details class="more" data-more><summary data-ev="form_more">{escape(a['more'])}</summary><div>
-      <label>{t['f_details']}<textarea name="details" rows="3" maxlength="600"></textarea><small class="fnote">{f_photo}</small></label>
-      <label class="half">{t['f_city']}<select name="city">{city_opts}</select></label>
-      <label class="half">{t['f_when']}<select name="when">{when_opts}</select></label>
-      <label>{a['name']}<input name="name" maxlength="60" autocomplete="given-name"></label></div></details>
-      <input type="hidden" name="building">
-      <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
-      <label class="optin"><input type="checkbox" name="optin" value="yes"><span>{escape(t['optin'])} <a href="/privacy/">{escape(t['pp'])}</a> · <a href="/terms/">{escape(t['terms'])}</a></span></label>
-      <div class="ts" data-ts></div>
-      <button class="btn btn-accent btn-wide" type="submit">{t['api_send']}</button>
-      <p class="hint"><b>{f_min}</b> {t['api_hint']}</p>
-      <div class="talk"><p>{escape(a['or'])}</p>
-      <div><a class="btn btn-light" href="{sms_href()}" data-ev="sms" aria-describedby="why-photo">{escape(t['text_btn'])}</a><small id="why-photo">{escape(why)}</small></div>
-      <div><a class="btn btn-light" href="tel:{SITE['phone_e164']}" data-ev="call" aria-describedby="why-call">{escape(t['call_btn'])}</a><small id="why-call">{escape(a['call'])}</small></div></div>
-    </form>"""
-    return sec(t["form_h"], body, sub or a["p1" if service else "p"], "quote", "quote")
+def visit_min(t, service):
+    """The visit minimum of the page's own service. Where the visit may or may not include furniture, both are named."""
+    name = {k: SVC_BY_SLUG[k][t["lang"]]["name"] for k in ("furniture-assembly", "home-setup", "setup-day")}
+    key = {name["furniture-assembly"]: "min_f", None: "min_2", name["home-setup"]: "min_2", name["setup-day"]: "min_2"}.get(service, "f_min")
+    return {"f_min": t["f_min"], **ASK[t["lang"]]}[key].replace("[VM]", str(VM)).replace("[FVM]", str(FVM)).replace(" $", "\u00a0$")
+
+
+def form(t, city=None, service=None, sub=None, about=None):
+    return ask_form.form(sys.modules[__name__], t, city, service, sub, about)
 
 
 def faq_html(t, pairs, after=""):
@@ -1348,6 +1314,11 @@ def home_v2(lang):
     # Form: endpoint, Turnstile key and phone come from SITE, the city list is the full one.
     body = re.sub(r'<form method="post" action="/api/lead" id="qform"[^>]*>',
                   f'<form method="post" action="{SITE["lead_api"]}" id="qform" data-clarity-mask="True" {form_data(t)}>', body, count=1)
+    once("<!-- photos and phone: written by ask_form.py -->", ask_form.photo_row(sys.modules[__name__], lang, ASK[lang]["photo"][0]).replace(" data-why", f' data-v="{ASSET_V}" data-why', 1) + "\n    " + ask_form.phone_field(t))
+    once("<!-- fold: written by ask_form.py -->", ask_form.fold_head(lang))
+    once("<!-- when: written by ask_form.py -->", ask_form.when_chips(t, f'<option value="" disabled hidden selected>{escape(t["f_pick"])}</option>'))
+    once("<!-- talk: written by ask_form.py -->", ask_form.talk(sys.modules[__name__], t))
+    once("<!-- ask.js: written by home_v2() in build.py -->", f'<script src="/ask.js?v={ASK_V}" defer></script>')
     a = body.index('<select name="city">') + len('<select name="city">')
     old = body[a:body.index("</select>", a)]
     pick, other = re.search(r'<option data-i18n="choose"[^>]*>[^<]*</option>', old).group(0), re.search(r'<option data-i18n="city13"[^>]*>[^<]*</option>', old).group(0)
@@ -1393,6 +1364,7 @@ def home_v2(lang):
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 {v2_fonts}<link rel="stylesheet" href="/v2.css?v={V2_V}">
+<link rel="stylesheet" href="/ask.css?v={ASK_V}">
 {film_head}{tracking()}{ld(business_ld())}
 </head>
 {body}</html>
@@ -1750,7 +1722,7 @@ def landing(t, s, c, L):
 {sec(escape(L['steps_h']), f'<ol class="how">{steps}</ol>' + LK.on(_ME, t['lang'], me, 'steps'))}
 <section class="sec alt guarantee"><div class="wrap g-in">{MARK}<div><h2>{escape(L['g_h'])}</h2><p>{escape(L['g_p'])}</p></div></div></section>
 {sec(t['includes'], included + LK.on(_ME, t['lang'], me, 'do'))}
-{reviews_sec(t['lang'], s['slug'], slice(1, None))}
+{walls_sec(t['lang']) if s['slug'] == 'tv-mounting' else ''}{reviews_sec(t['lang'], s['slug'], slice(1, None))}
 {faq_html(t, c['faq'], LK.on(_ME, t['lang'], me, 'faq'))}
 {tv_guides(t['lang']) if s['slug'] == 'tv-mounting' else ''}{sec(escape(FR.HUB[t['lang']]), FR.links(sys.modules[__name__], t['lang'])) if s['slug'] == 'furniture-assembly' else ''}
 {form(t, service=c['name'])}
@@ -1792,6 +1764,7 @@ def ads_form(t, a, name):
     return sec(escape(a["form_h"]), body, escape(a["form_p"]), "quote", "quote")
 
 
+ASK_V = _h.sha1(b"".join(open(os.path.join(_STATIC, f), "rb").read() for f in ("ask.css", "ask.js"))).hexdigest()[:8]
 LP_V = _h.sha1(b"".join(open(os.path.join(_STATIC, f), "rb").read() for f in ("lp.css", "lp.js"))).hexdigest()[:8]
 
 
@@ -2233,6 +2206,41 @@ def hang_sec(lang):
     do = "".join(f"<li>{escape(x)}</li>" for x in h["do"])
     return sec(escape(h["h"]), f'<ul class="tiers">{rows}</ul><ul class="ticks">{do}</ul><p class="hint">{escape(h["note"])}</p>',
                escape(h["p"] + " " + h["ask"]), sid="hang")
+
+
+# Prices of everything else we put on a wall, on the TV page: the answers about shelves and curtain rods lead here.
+WALLS = {
+    "en": {"h": "Shelves, curtains and mirrors: the prices", "p": "Same visit, same two people. We hang on drywall and on concrete.",
+           "rows": [("$[W6]", "Up to 2 floating shelves", "Each extra shelf is $[W6x]. Metal studs in the wall add $[METALSHELF]."),
+                    ("$[W5]", "Curtain rod with the curtains hung", "First window. Each extra window is $[W5x]. A rod over 8 feet or over a sliding door: $[W5L]."),
+                    ("$[W7]", "Blinds or a shade", "First window. Each extra window is $[W7x]. With a battery motor: $[W7m], then $[W7mx]."),
+                    ("$[W3M]", "Mirror or picture, 24 to 48 inches", "Larger ones start at $[W3L], priced from a photo. Up to 5 small or medium pieces on one wall: $[W4].")],
+           "note": "The smallest visit is $[MIN], so it pays to put several things on one list. The shelves, rods and blinds themselves are not in the price. Work above 8 feet adds $[LADDER] once per visit."},
+    "ru": {"h": "Полки, шторы и зеркала: цены", "p": "Тот же приезд, те же двое мастеров. Вешаем и на гипсокартон, и на бетон.",
+           "rows": [("$[W6]", "До двух парящих полок", "Каждая следующая: $[W6x]. Стена на металлических стойках: +$[METALSHELF]."),
+                    ("$[W5]", "Карниз, шторы сразу повесим", "Первое окно. Каждое следующее: $[W5x]. Карниз длиннее 2,4 м или над раздвижной дверью: $[W5L]."),
+                    ("$[W7]", "Жалюзи или рулонная штора", "Первое окно. Каждое следующее: $[W7x]. С мотором на батарее: $[W7m], дальше по $[W7mx]."),
+                    ("$[W3M]", "Зеркало или картина от 60 до 120 см", "Крупнее: от $[W3L], цена по фото. До пяти маленьких или средних предметов на одной стене: $[W4].")],
+           "note": "Самый маленький выезд стоит $[MIN], поэтому выгодно собрать несколько дел в один список. Сами полки, карнизы и жалюзи в цену не входят. Работа выше 2,4 м: +$[LADDER] один раз за приезд."},
+    "uk": {"h": "Полиці, штори й дзеркала: ціни", "p": "Той самий приїзд, ті самі двоє майстрів. Вішаємо і на гіпсокартон, і на бетон.",
+           "rows": [("$[W6]", "До двох плаваючих полиць", "Кожна наступна: $[W6x]. Стіна на металевих стійках: +$[METALSHELF]."),
+                    ("$[W5]", "Карниз, штори одразу повісимо", "Перше вікно. Кожне наступне: $[W5x]. Карниз довший за 2,4 м або над розсувними дверима: $[W5L]."),
+                    ("$[W7]", "Жалюзі чи рулонна штора", "Перше вікно. Кожне наступне: $[W7x]. З мотором на батареї: $[W7m], далі по $[W7mx]."),
+                    ("$[W3M]", "Дзеркало чи картина від 60 до 120 см", "Більші: від $[W3L], ціна за фото. До п'яти малих або середніх предметів на одній стіні: $[W4].")],
+           "note": "Найменший виїзд коштує $[MIN], тож вигідно зібрати кілька справ в один список. Самі полиці, карнизи та жалюзі в ціну не входять. Робота вище 2,4 м: +$[LADDER] один раз за приїзд."},
+    "es": {"h": "Repisas, cortinas y espejos: los precios", "p": "La misma visita, las mismas dos personas. Colgamos en drywall y en concreto.",
+           "rows": [("$[W6]", "Hasta 2 repisas flotantes", "Cada repisa adicional: $[W6x]. Pared con perfiles metálicos: +$[METALSHELF]."),
+                    ("$[W5]", "Barra con las cortinas ya colgadas", "Primera ventana. Cada adicional: $[W5x]. Barra de más de 2.4 m o sobre una puerta corrediza: $[W5L]."),
+                    ("$[W7]", "Persianas o cortina enrollable", "Primera ventana. Cada adicional: $[W7x]. Con motor a batería: $[W7m], luego $[W7mx]."),
+                    ("$[W3M]", "Espejo o cuadro de 60 a 120 cm", "Los más grandes, desde $[W3L], con precio por foto. Hasta 5 piezas pequeñas o medianas en una pared: $[W4].")],
+           "note": "La visita más pequeña cuesta $[MIN], así que conviene juntar varias cosas en una lista. Las repisas, barras y persianas no están incluidas en el precio. El trabajo a más de 2.4 m suma $[LADDER] una vez por visita."},
+}
+
+
+def walls_sec(lang):
+    w = WALLS[lang]
+    rows = "".join(f"<li><b>{fill(a)}</b><div><h3>{escape(n)}</h3><p>{escape(fill(x))}</p></div></li>" for a, n, x in w["rows"])
+    return sec(escape(w["h"]), f'<ul class="tiers">{rows}</ul><p class="hint">{escape(fill(w["note"]))}</p>', escape(w["p"]), sid="walls")
 
 
 SERVICE_TITLE_AREA = "Miami, Fort Lauderdale, Palm Beach"
@@ -2966,8 +2974,8 @@ def main(out):
     with open(os.path.join(out, "three.module.min.js"), "wb") as f:
         f.write(lic.replace("Embedded fallback for a three-file preview. ", "").replace("ESM, gzip.", "ESM.").encode() + gzip.decompress(base64.b64decode(packed)))
     write(out, "/v2.js", v2[:v2.rindex("/*", 0, i)] + "function packedThree(){return ''}" + v2[j + 2:])  # its texts name prices
-    LK.check(_ME, set(urls), FR.REVIEWS, lambda r: FR.url(_ME, "en", r))
-    for f in ("styles.css", "app.js", "track.js", "photos.js", "photos.css", "lp.css", "lp.js", "mw.css", "mw.js", "fw.css", "fw.js", "ks.css", "ks.js", "cw.css", "cw.js", "season.css", "season.js", "v2.css", "foot.css", "film.css", "film.js", "film-service.css", "film-fraunces.woff2", "film-fraunces-OFL.txt", "coast.css", "coast.js", "favicon.svg", "og.png", "apple-touch-icon.png"):
+    LK.check(_ME, set(urls))
+    for f in ("styles.css", "app.js", "track.js", "photos.js", "photos.css", "ask.css", "ask.js", "lp.css", "lp.js", "mw.css", "mw.js", "fw.css", "fw.js", "ks.css", "ks.js", "cw.css", "cw.js", "season.css", "season.js", "v2.css", "foot.css", "film.css", "film.js", "film-service.css", "film-fraunces.woff2", "film-fraunces-OFL.txt", "coast.css", "coast.js", "favicon.svg", "og.png", "apple-touch-icon.png"):
         shutil.copy(os.path.join(here, "static", f), os.path.join(out, f))
     for f in NL.FILES if SITE["newsletter"] else ():
         shutil.copy(os.path.join(here, "static", f), os.path.join(out, f))
