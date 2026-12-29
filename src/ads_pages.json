@@ -1270,7 +1270,7 @@
     ],
     "alt": "A hole in the wall gets mesh, filler and paint, and is gone",
     "say": "Mesh, filler, sanding, paint. Then you forget where it was.",
-    "keep": "If anything we did is not right within 30 days, we come back and make it right free.",
+    "keep": "If our repair fails within 90 days, or something we mounted comes loose within 12 months, we come back and fix it free.",
     "small": "Patch up to 6 inches: $[R3]. Touch-up with your wall paint: +$[R3paint]."
    },
    "ask_h": "What is on your list?",
@@ -1643,7 +1643,7 @@
     "pack": "win-curtains",
     "alt": "Two brackets, a brass rod and linen curtains go up around a window with a sea view",
     "say": "Brackets, rod, curtains. Level, and high enough to make the room taller.",
-    "keep": "If anything we did is not right within 30 days, we come back and make it right free.",
+    "keep": "If a rod or shade we mounted comes loose within 12 months, we come back and fix it free.",
     "small": "A drawn example. One window: $[W5]. Each extra window: $[W5x].",
     "sizes": [
      4234,
@@ -1981,7 +1981,7 @@
     "pack": "win-walls",
     "alt": "A mirror and four pictures fly to a green wall, a laser line crosses them and they all turn level",
     "say": "First the layout, then the laser, then the holes. In that order.",
-    "keep": "If anything we did is not right within 30 days, we come back and make it right free.",
+    "keep": "If a hook or screw we put in comes loose within 12 months, we come back and fix it free.",
     "small": "A drawn example. Up to 5 pieces on one wall: $[W4], layout included.",
     "sizes": [
      4566,
@@ -2755,7 +2755,7 @@
     "pack": "win-movein",
     "alt": "A room full of boxes turns into a bedroom with a bed, a TV, curtains, a picture and a plant",
     "say": "Build, hang, clear the boxes. You come back to a home.",
-    "keep": "If anything we did is not right within 30 days, we come back and make it right free.",
+    "keep": "If something we mounted comes loose within 12 months, or something we assembled within 90 days, we come back and fix it free.",
     "small": "A drawn example. Two of us, up to 4 hours: $[B4h]. A full day: $[B4].",
     "sizes": [
      7240,
