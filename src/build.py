@@ -855,25 +855,33 @@ def sec(title, body, sub="", cls="", sid=""):
 # Tiles name what people come for. Every service stays in the select behind them, which is also the way without scripts.
 PICK = ("furniture-assembly", "tv-mounting", "small-repairs", "heavy-lifting", "setup-day", "other")
 ASK = {
-    "en": {"pick": "What do you need?", "names": ("Furniture", "TV on the wall", "Pictures, curtains, small fixes", "Something heavy", "A whole list", "Something else"),
+    "en": {"min_f": "Flat price agreed before we start. Visit minimum with furniture $[FVM].",
+           "min_2": "Flat price agreed before we start. Visit minimum $[VM], with furniture $[FVM].",
+           "pick": "What do you need?", "names": ("Furniture", "TV on the wall", "Pictures, curtains, small fixes", "Something heavy", "A whole list", "Something else"),
            "p": "Tap a picture and leave your number. We reply within the hour, 8 am to 8 pm, and ask the rest then.",
            "p1": "Leave your number. We reply within the hour, 8 am to 8 pm, and ask the rest then.",
            "more": "Add details, if you like", "or": "Or reach us right now", "name": "Your name",
            "photo": ("Show us the job, and we name the exact price", "Snap the box label: the model gives you the exact price", "Snap the box label: we check it is the same model"), "call": "Ask your question and pick a day",
            "ok": "We reply within the hour between 8 am and 8 pm, and first thing in the morning after that. A photo gets you a price faster: text it to "},
-    "ru": {"pick": "Что сделать?", "names": ("Мебель", "Телевизор на стену", "Картины, шторы, мелочи", "Поднять тяжёлое", "Целый список дел", "Другое"),
+    "ru": {"min_f": "Цену согласуем до начала работ. Минимальный выезд с мебелью $[FVM].",
+           "min_2": "Цену согласуем до начала работ. Минимальный выезд $[VM], с мебелью $[FVM].",
+           "pick": "Что сделать?", "names": ("Мебель", "Телевизор на стену", "Картины, шторы, мелочи", "Поднять тяжёлое", "Целый список дел", "Другое"),
            "p": "Нажмите на картинку и оставьте номер. Ответим в течение часа, с 8:00 до 20:00, остальное спросим сами.",
            "p1": "Оставьте номер. Ответим в течение часа, с 8:00 до 20:00, остальное спросим сами.",
            "more": "Добавить детали, если хочется", "or": "Или прямо сейчас", "name": "Имя",
            "photo": ("Покажите задачу, и мы назовём точную цену", "Снимите этикетку на коробке: по модели назовём точную цену", "Снимите этикетку на коробке: проверим, та ли это модель"), "call": "Спросите голосом и сразу выберите день",
            "ok": "С 8:00 до 20:00 ответим в течение часа, позже — утром. С фото назовём цену быстрее: отправьте его на "},
-    "uk": {"pick": "Що зробити?", "names": ("Меблі", "Телевізор на стіну", "Картини, штори, дрібниці", "Підняти важке", "Цілий список справ", "Інше"),
+    "uk": {"min_f": "Ціну погоджуємо до початку робіт. Мінімальний виїзд із меблями $[FVM].",
+           "min_2": "Ціну погоджуємо до початку робіт. Мінімальний виїзд $[VM], із меблями $[FVM].",
+           "pick": "Що зробити?", "names": ("Меблі", "Телевізор на стіну", "Картини, штори, дрібниці", "Підняти важке", "Цілий список справ", "Інше"),
            "p": "Натисніть на картинку і залиште номер. Відповімо протягом години, з 8:00 до 20:00, решту запитаємо самі.",
            "p1": "Залиште номер. Відповімо протягом години, з 8:00 до 20:00, решту запитаємо самі.",
            "more": "Додати деталі, якщо хочеться", "or": "Або просто зараз", "name": "Ім'я",
            "photo": ("Покажіть завдання, і ми назвемо точну ціну", "Зніміть етикетку на коробці: за моделлю назвемо точну ціну", "Зніміть етикетку на коробці: перевіримо, чи це та модель"), "call": "Запитайте голосом і одразу оберіть день",
            "ok": "З 8:00 до 20:00 відповімо протягом години, пізніше — вранці. З фото назвемо ціну швидше: надішліть його на "},
-    "es": {"pick": "¿Qué necesita?", "names": ("Muebles", "TV en la pared", "Cuadros, cortinas, arreglos", "Algo pesado", "Una lista entera", "Otra cosa"),
+    "es": {"min_f": "Precio fijo acordado antes de empezar. Visita mínima con muebles $[FVM].",
+           "min_2": "Precio fijo acordado antes de empezar. Visita mínima $[VM], con muebles $[FVM].",
+           "pick": "¿Qué necesita?", "names": ("Muebles", "TV en la pared", "Cuadros, cortinas, arreglos", "Algo pesado", "Una lista entera", "Otra cosa"),
            "p": "Toque una imagen y deje su número. Respondemos en menos de una hora, de 8 am a 8 pm, y lo demás lo preguntamos nosotros.",
            "p1": "Deje su número. Respondemos en menos de una hora, de 8 am a 8 pm, y lo demás lo preguntamos nosotros.",
            "more": "Agregar detalles, si quiere", "or": "O contáctenos ahora mismo", "name": "Su nombre",
@@ -903,7 +911,9 @@ def form(t, city=None, service=None, sub=None):
                  + "".join(f'<optgroup label="{escape(county)}">' + "".join(opt(n, city) for n in cs) + "</optgroup>" for county, cs in COUNTIES)
                  + opt(t['f_other'], city))
     when_opts = pick.format(" selected") + "".join(opt(n) for n in t["f_when_opts"])
-    f_min = escape(t["f_min"].replace("[VM]", str(VM)))
+    # The visit minimum of the page's own service. Where the visit may or may not include furniture, both are named.
+    low = {SVC_BY_SLUG["furniture-assembly"][t["lang"]]["name"]: "min_f", None: "min_2", **{SVC_BY_SLUG[k][t["lang"]]["name"]: "min_2" for k in ("home-setup", "setup-day")}}.get(service, "f_min")
+    f_min = escape({"f_min": t["f_min"], **a}[low].replace("[VM]", str(VM)).replace("[FVM]", str(FVM)))
     f_photo = escape(t["f_photo"].replace("[PH]", SITE["phone_display"]))
     tiles = "" if service else (
         f'<fieldset class="pick" data-pick hidden><legend>{escape(a["pick"])}</legend><div>'
