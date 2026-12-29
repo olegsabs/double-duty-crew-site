@@ -34,10 +34,6 @@
    "closet": [
     1400,
     1072
-   ],
-   "paint": [
-    1400,
-    2288
    ]
   },
   "rolls": {
@@ -100,8 +96,8 @@
      "fresh paint has to cure first, says York, a wallpaper maker"
     ],
     [
-     "1978",
-     "in homes built earlier, don't sand old paint without a lead test"
+     "1 sheet of glass",
+     "and a sharp knife: that is all the leaf trick needs"
     ]
    ],
    "why_h": "Why the rolls ran out",
@@ -150,8 +146,7 @@
     "joint": "Above a door. The straight line is a joint of two pieces, and the pattern does not meet along it. The leaves cross the line.",
     "leaf": "The corner of a door frame: a narrow leaf covers the place where the pieces meet.",
     "strip": "A narrow strip beside a door frame, put together from shapes.",
-    "closet": "The same trick from a few steps away.",
-    "paint": "Old paint beside the door frame: thick, bumpy, chipped in places. Photo taken during the work."
+    "closet": "The same trick from a few steps away."
    },
    "wall_h": "Before you open the roll",
    "wall": [
@@ -162,6 +157,10 @@
     [
      "Ask when it was painted.",
      "York wants new paint to cure for at least 4 weeks. Spoonflower, another maker, says 30 days."
+    ],
+    [
+     "Wipe the walls with a clean, dry cloth.",
+     "Always, right before you start. Dust and cobwebs keep the paper from sticking. Go over the corners, the edge at the ceiling and the tops of the door frames too."
     ],
     [
      "Draw a plumb line.",
@@ -179,12 +178,6 @@
      "Keep every scrap until the end.",
      "Your leaves come from there."
     ]
-   ],
-   "paint_h": "When it is better not to touch the paint",
-   "paint": [
-    "Next to one door frame the old paint was thick and bumpy. Wallpaper won't lie flat on that. The usual answer is to sand it.",
-    "We didn't. The building is older than 1978, and paint that old can contain lead. Sanding turns it into dust that is dangerous to breathe. The US Environmental Protection Agency says to treat such paint as lead paint until a test shows otherwise.",
-    "If your home was built before 1978, get a lead test before you sand or scrape anything. Until then it is safer to leave a bad strip painted and end the paper beside it."
    ],
    "say_h": "Would we do it again? Yes, and we would count better.",
    "say": "The cut-out leaves saved the job, and next time we will use them from the start on narrow pieces. The rolls we would count by strips, before anyone pays for them. Come close and you can still find a joint. We also don't know yet how the leaves will hold after a humid Florida summer: the work is new.",
@@ -216,7 +209,7 @@
    ],
    "next_p": "We work in Miami-Dade, Broward and Palm Beach. Live elsewhere? The trick is yours.",
    "src_h": "Who paid and where the facts come from",
-   "src": "Nobody paid for this page. The client bought the paper and paid us for the work. The story and the photos are ours. The rules about clean walls and 4 weeks come from York Wallcoverings, the 30 days from Spoonflower, the advice on lot numbers from Sherwin-Williams, the lead rule from the EPA. We read them in December 2026. Double Duty Crew is not affiliated with any of these companies.",
+   "src": "Nobody paid for this page. The client bought the paper and paid us for the work. The story and the photos are ours. The rules about clean walls and 4 weeks come from York Wallcoverings, the 30 days from Spoonflower, the advice on lot numbers from Sherwin-Williams. We read them in December 2026. Double Duty Crew is not affiliated with any of these companies.",
    "share_h": "Know someone about to wallpaper a hallway?",
    "share_p": "Send this before they buy the rolls.",
    "card": [
@@ -252,8 +245,8 @@
      "должна сохнуть свежая краска, пишет York, производитель обоев"
     ],
     [
-     "1978",
-     "если дом старше, не шлифуйте старую краску без теста на свинец"
+     "1 лист стекла",
+     "и острый нож: больше для приёма с листьями ничего не нужно"
     ]
    ],
    "why_h": "Почему не хватило рулонов",
@@ -302,8 +295,7 @@
     "joint": "Над дверью. Прямая линия это стык двух кусков, рисунок на нём не сходится. Листья пересекают линию.",
     "leaf": "Угол дверной рамы: узкий лист закрывает место, где сходятся куски.",
     "strip": "Узкая полоса у дверной рамы, собрана из фигур.",
-    "closet": "Тот же приём с нескольких шагов.",
-    "paint": "Старая краска у дверной рамы: толстая, бугристая, местами сколота. Снято во время работы."
+    "closet": "Тот же приём с нескольких шагов."
    },
    "wall_h": "До того как открыть рулон",
    "wall": [
@@ -314,6 +306,10 @@
     [
      "Узнайте, когда её красили.",
      "York просит дать новой краске не меньше 4 недель. Другой производитель, Spoonflower, пишет про 30 дней."
+    ],
+    [
+     "Протрите стены чистой сухой тряпкой.",
+     "Обязательно, прямо перед поклейкой. Из-за пыли и паутины обои держатся плохо. Пройдите и углы, и стык с потолком, и верх дверных рам."
     ],
     [
      "Отбейте вертикаль.",
@@ -331,12 +327,6 @@
      "Не выбрасывайте обрезки до самого конца.",
      "Листья вы возьмёте оттуда."
     ]
-   ],
-   "paint_h": "Когда краску лучше не трогать",
-   "paint": [
-    "У одной дверной рамы старая краска была толстой и бугристой. Ровно обои на такую не лягут. Обычно её шлифуют.",
-    "Мы не стали. Дом старше 1978 года, а в такой краске может быть свинец. От шлифовки он превращается в пыль, которой опасно дышать. Агентство по охране окружающей среды США (EPA) советует считать такую краску свинцовой, пока тест не покажет обратное.",
-    "Если ваш дом построен до 1978 года, сначала сделайте тест на свинец, а потом шлифуйте или скоблите. До теста безопаснее оставить плохую полосу крашеной и закончить обои рядом с ней."
    ],
    "say_h": "Сделали бы так снова? Да, только посчитали бы лучше.",
    "say": "Вырезанные листья спасли работу, и в следующий раз на узких кусках мы начнём сразу с них. А рулоны посчитаем по полосам, пока за них никто не заплатил. Если подойти вплотную, стык найти можно. И мы ещё не знаем, как листья переживут влажное лето Флориды: работа свежая.",
@@ -372,7 +362,7 @@
    ],
    "next_p": "Работаем в округах Майами-Дейд, Бровард и Палм-Бич. Живёте не здесь? Приём всё равно ваш.",
    "src_h": "Кто заплатил и откуда факты",
-   "src": "За эту страницу никто не платил. Заказчик купил обои и заплатил нам за работу. Рассказ и фото наши. Про чистую стену и 4 недели пишет York Wallcoverings, про 30 дней Spoonflower, про номер партии Sherwin-Williams, про свинец EPA. Мы читали их в декабре 2026 года. Double Duty Crew не связана ни с одной из этих компаний.",
+   "src": "За эту страницу никто не платил. Заказчик купил обои и заплатил нам за работу. Рассказ и фото наши. Про чистую стену и 4 недели пишет York Wallcoverings, про 30 дней Spoonflower, про номер партии Sherwin-Williams. Мы читали их в декабре 2026 года. Double Duty Crew не связана ни с одной из этих компаний.",
    "share_h": "Кто-то из знакомых собрался клеить обои в коридоре?",
    "share_p": "Отправьте ему это до покупки рулонов.",
    "card": [
@@ -408,8 +398,8 @@
      "має сохнути свіжа фарба, пише York, виробник шпалер"
     ],
     [
-     "1978",
-     "якщо будинок старший, не шліфуйте стару фарбу без тесту на свинець"
+     "1 аркуш скла",
+     "і гострий ніж: більше для прийому з листками нічого не треба"
     ]
    ],
    "why_h": "Чому не вистачило рулонів",
@@ -458,8 +448,7 @@
     "joint": "Над дверима. Пряма лінія це стик двох шматків, малюнок на ньому не сходиться. Листки перетинають лінію.",
     "leaf": "Кут дверної рами: вузький листок закриває місце, де сходяться шматки.",
     "strip": "Вузька смуга біля дверної рами, складена з фігур.",
-    "closet": "Той самий прийом за кілька кроків.",
-    "paint": "Стара фарба біля дверної рами: товста, горбиста, подекуди відколота. Знято під час роботи."
+    "closet": "Той самий прийом за кілька кроків."
    },
    "wall_h": "Перш ніж відкрити рулон",
    "wall": [
@@ -470,6 +459,10 @@
     [
      "Дізнайтеся, коли її фарбували.",
      "York просить дати новій фарбі щонайменше 4 тижні. Інший виробник, Spoonflower, пише про 30 днів."
+    ],
+    [
+     "Протріть стіни чистою сухою ганчіркою.",
+     "Обов'язково, просто перед поклейкою. Через пил і павутину шпалери тримаються погано. Пройдіть і кути, і стик зі стелею, і верх дверних рам."
     ],
     [
      "Відбийте вертикаль.",
@@ -487,12 +480,6 @@
      "Не викидайте обрізки до самого кінця.",
      "Листки ви візьмете звідти."
     ]
-   ],
-   "paint_h": "Коли фарбу краще не чіпати",
-   "paint": [
-    "Біля однієї дверної рами стара фарба була товстою й горбистою. Рівно шпалери на таку не ляжуть. Зазвичай її шліфують.",
-    "Ми не стали. Будинок старший за 1978 рік, а в такій фарбі може бути свинець. Від шліфування він перетворюється на пил, яким небезпечно дихати. Агентство з охорони довкілля США (EPA) радить вважати таку фарбу свинцевою, доки тест не покаже інше.",
-    "Якщо ваш будинок збудований до 1978 року, спершу зробіть тест на свинець, а потім шліфуйте чи шкребіть. До тесту безпечніше лишити погану смугу фарбованою і закінчити шпалери поруч із нею."
    ],
    "say_h": "Зробили б так знову? Так, тільки порахували б краще.",
    "say": "Вирізані листки врятували роботу, і наступного разу на вузьких шматках ми почнемо одразу з них. А рулони порахуємо за смугами, поки за них ніхто не заплатив. Якщо підійти впритул, стик знайти можна. І ми ще не знаємо, як листки переживуть вологе літо Флориди: робота свіжа.",
@@ -528,7 +515,7 @@
    ],
    "next_p": "Працюємо в округах Маямі-Дейд, Бровард і Палм-Біч. Живете не тут? Прийом усе одно ваш.",
    "src_h": "Хто заплатив і звідки факти",
-   "src": "За цю сторінку ніхто не платив. Замовник купив шпалери й заплатив нам за роботу. Розповідь і фото наші. Про чисту стіну і 4 тижні пише York Wallcoverings, про 30 днів Spoonflower, про номер партії Sherwin-Williams, про свинець EPA. Ми читали їх у грудні 2026 року. Double Duty Crew не пов'язана з жодною із цих компаній.",
+   "src": "За цю сторінку ніхто не платив. Замовник купив шпалери й заплатив нам за роботу. Розповідь і фото наші. Про чисту стіну і 4 тижні пише York Wallcoverings, про 30 днів Spoonflower, про номер партії Sherwin-Williams. Ми читали їх у грудні 2026 року. Double Duty Crew не пов'язана з жодною із цих компаній.",
    "share_h": "Хтось зі знайомих зібрався клеїти шпалери в коридорі?",
    "share_p": "Надішліть йому це до купівлі рулонів.",
    "card": [
@@ -564,8 +551,8 @@
      "debe curar la pintura nueva, según York, fabricante de papel tapiz"
     ],
     [
-     "1978",
-     "si la casa es anterior, no lije pintura vieja sin una prueba de plomo"
+     "1 vidrio",
+     "y un cúter afilado: el truco de las hojas no pide nada más"
     ]
    ],
    "why_h": "Por qué no alcanzaron los rollos",
@@ -614,8 +601,7 @@
     "joint": "Encima de una puerta. La línea recta es la unión de dos pedazos, y ahí el dibujo no coincide. Las hojas cruzan la línea.",
     "leaf": "La esquina de un marco: una hoja angosta tapa el lugar donde se juntan los pedazos.",
     "strip": "Una franja angosta junto al marco de una puerta, armada con figuras.",
-    "closet": "El mismo truco a unos pasos de distancia.",
-    "paint": "Pintura vieja junto al marco: gruesa, con bultos y saltada en partes. Foto tomada durante el trabajo."
+    "closet": "El mismo truco a unos pasos de distancia."
    },
    "wall_h": "Antes de abrir el rollo",
    "wall": [
@@ -626,6 +612,10 @@
     [
      "Pregunte cuándo la pintaron.",
      "York pide que la pintura nueva cure al menos 4 semanas. Otro fabricante, Spoonflower, habla de 30 días."
+    ],
+    [
+     "Limpie las paredes con un paño limpio y seco.",
+     "Siempre, justo antes de empezar. Con polvo y telarañas el papel no se pega bien. Pase también por las esquinas, el borde del techo y la parte de arriba de los marcos."
     ],
     [
      "Marque una línea vertical.",
@@ -643,12 +633,6 @@
      "Guarde todos los sobrantes hasta el final.",
      "De ahí salen sus hojas."
     ]
-   ],
-   "paint_h": "Cuándo es mejor no tocar la pintura",
-   "paint": [
-    "Junto a un marco, la pintura vieja era gruesa y con bultos. Ahí el papel no queda plano. Lo normal es lijarla.",
-    "No lo hicimos. El edificio es anterior a 1978, y una pintura así puede tener plomo. Al lijarla se vuelve un polvo peligroso de respirar. La Agencia de Protección Ambiental de EE. UU. (EPA) dice que se trate como pintura con plomo hasta que una prueba muestre lo contrario.",
-    "Si su casa se construyó antes de 1978, haga una prueba de plomo antes de lijar o raspar. Hasta entonces es más seguro dejar pintada la franja mala y terminar el papel al lado."
    ],
    "say_h": "¿Lo haríamos otra vez? Sí, y contaríamos mejor.",
    "say": "Las hojas recortadas salvaron el trabajo, y la próxima vez las usaremos desde el principio en los pedazos angostos. Los rollos los contaríamos por tiras, antes de que alguien los pague. De muy cerca todavía se encuentra alguna unión. Y aún no sabemos cómo aguantarán las hojas un verano húmedo de Florida: el trabajo es nuevo.",
@@ -684,7 +668,7 @@
    ],
    "next_p": "Trabajamos en Miami-Dade, Broward y Palm Beach. ¿Vive en otro lugar? El truco es suyo.",
    "src_h": "Quién pagó y de dónde salen los datos",
-   "src": "Nadie pagó por esta página. El cliente compró el papel y nos pagó el trabajo. La historia y las fotos son nuestras. Lo de la pared limpia y las 4 semanas es de York Wallcoverings, los 30 días son de Spoonflower, el número de lote de Sherwin-Williams y lo del plomo de la EPA. Los leímos en diciembre de 2026. Double Duty Crew no está afiliada a ninguna de estas empresas.",
+   "src": "Nadie pagó por esta página. El cliente compró el papel y nos pagó el trabajo. La historia y las fotos son nuestras. Lo de la pared limpia y las 4 semanas es de York Wallcoverings, los 30 días son de Spoonflower y el número de lote, de Sherwin-Williams. Los leímos en diciembre de 2026. Double Duty Crew no está afiliada a ninguna de estas empresas.",
    "share_h": "¿Conoce a alguien que va a empapelar un pasillo?",
    "share_p": "Envíeselo antes de que compre los rollos.",
    "card": [

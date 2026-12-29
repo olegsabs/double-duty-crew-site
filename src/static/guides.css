@@ -1,11 +1,6 @@
 .gd-text{max-width:66ch}
 .gd-text p+p{margin-top:16px}
 .gd-text p{line-height:1.6}
-.gd-side{display:grid;gap:clamp(24px,4vw,56px);margin-top:clamp(20px,2.4vw,32px);align-items:start}
-.gd-side figure{margin:0}
-.gd-side img{display:block;width:100%;height:auto;max-height:560px;object-fit:cover;border-radius:6px}
-.gd-side figcaption{margin-top:10px;font-size:15px;line-height:1.4;color:var(--muted)}
-@media(min-width:900px){.gd-side{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}}
 .gd-rolls{display:grid;gap:18px;padding:clamp(20px,2.4vw,30px);border:1px solid var(--line);border-radius:6px;background:#fff}
 .gd-rolls label{display:flex;flex-direction:column;justify-content:space-between;gap:8px;font-size:15px;line-height:1.35}
 .gd-rolls input{width:100%;min-height:50px;padding:0 14px;border:1px solid var(--rule);border-radius:4px;background:#fff;color:var(--ink);font:inherit;font-size:18px}

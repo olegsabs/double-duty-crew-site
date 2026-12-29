@@ -106,7 +106,6 @@ def page(b, lang, g):
 {scene}
 <section class="sec"><div class="wrap"><h2>{escape(c['shots_h'])}</h2>{shots(g["shots"])}</div></section>
 {b.sec(escape(c['wall_h']), steps(c["wall"]) + hop)}
-<section class="sec"><div class="wrap"><h2>{escape(c['paint_h'])}</h2><div class="gd-side"><div class="gd-text">{text(c["paint"])}</div>{FR.photo(g, c, "paint")}</div></div></section>
 <section class="sec"><div class="wrap"><div class="fr-say"><h2>{escape(c['say_h'])}</h2><p>{escape(c['say'])}</p></div></div></section>
 {b.sec(escape(c["client_h"]), f'<figure class="rv"><blockquote lang="en">{escape(said)}</blockquote>{tr}<figcaption><b>{escape(by[0])}</b> · {escape(by[1])}</figcaption></figure>')}
 <section class="sec" id="next"><div class="wrap"><h2>{escape(c["next_h"])}</h2><ul class="fr-next-steps">{cards}</ul><p class="fr-cap">{escape(c["next_p"])}</p></div></section>
