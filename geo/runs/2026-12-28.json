@@ -1,0 +1,220 @@
+{
+ "date": "2026-12-28",
+ "note": "Week 2. Google: one navigation per query, about 45 s apart, page 1 only (7-9 organic results), hl=en gl=us pws=0 (query 17 without pws=0), browser signed in to Google. First run that records AI Overview, so the total score is not comparable with 12-21; compare google_web alone. ChatGPT logged out: 1 answer (query 41), then only an ad and a login prompt for 42 and 17. Perplexity/Gemini not logged in. Measured before the page edits of the same day.",
+ "chatgpt_mode": "logged-out",
+ "scale": "3 = recommended first, 2 = named/listed, 1 = our page or profile cited as a source, 0 = absent, null = not measured",
+ "results": {
+  "17": {
+   "google_web": 0,
+   "google_ai_overview": 0,
+   "top": [
+    "Smart Space Innovations",
+    "TV Mount Squad",
+    "Express Mounting"
+   ]
+  },
+  "41": {
+   "google_web": 0,
+   "google_ai_overview": 0,
+   "top": [
+    "Reddit",
+    "handymanprosflorida.com",
+    "workedflorida.com"
+   ],
+   "chatgpt": 0
+  },
+  "42": {
+   "google_web": 0,
+   "google_ai_overview": 0,
+   "top": [
+    "Reddit",
+    "5starprosdmv.com",
+    "liztty.com"
+   ]
+  },
+  "43": {
+   "google_web": 0,
+   "google_ai_overview": 0,
+   "top": [
+    "Reddit",
+    "Instructables",
+    "Home Depot"
+   ]
+  },
+  "36": {
+   "google_web": 0,
+   "google_ai_overview": 0,
+   "top": [
+    "TaskRabbit",
+    "VanDeliveryApp",
+    "LoadUp"
+   ]
+  },
+  "23": {
+   "google_web": 2,
+   "google_ai_overview": 0,
+   "top": [
+    "Handyman Sergey",
+    "Sokolov Company LLC",
+    "Elkin - Handyman Services"
+   ],
+   "url": "https://doubledutycrew.com/answers/russian-ukrainian-speaking-handyman-miami/",
+   "insight": "Organic result 8 on page 1. The AI Overview names nine competitors from listings and directories, not us."
+  },
+  "1": {
+   "google_web": 0,
+   "google_ai_overview": 0,
+   "top": [
+    "Elkin - Handyman Services",
+    "FLATRATE HANDYMAN",
+    "Eugene Soul Handyman Miami"
+   ],
+   "google_local": 0
+  },
+  "7": {
+   "google_web": 0,
+   "google_ai_overview": 0,
+   "top": [
+    "TV Mount Hero",
+    "TV Mount Squad",
+    "Quick Mount TV"
+   ]
+  },
+  "9": {
+   "google_web": 0,
+   "google_ai_overview": 0,
+   "top": [
+    "Saga Furniture Assembly Service",
+    "Elite Assembly & Delivery",
+    "Yelp"
+   ]
+  },
+  "6": {
+   "google_web": 0,
+   "google_ai_overview": 0,
+   "top": [
+    "TVMOUNTEXPERTSLLC",
+    "The Tech Guy",
+    "TV Mount Hero"
+   ],
+   "google_local": 0
+  },
+  "25": {
+   "google_web": 0,
+   "google_ai_overview": 0,
+   "top": [
+    "South FL Handyman",
+    "Double Handyman",
+    "Mr. Handyman"
+   ]
+  },
+  "18": {
+   "google_web": 0,
+   "google_ai_overview": 0,
+   "top": [
+    "APLUS Property Care",
+    "Snowbird Property Care",
+    "Snowbird Condo Services"
+   ]
+  },
+  "5": {
+   "google_web": 0,
+   "google_ai_overview": 0,
+   "top": [
+    "Ben Sasson Handyman services",
+    "Hallandale Handyman",
+    "Yelp"
+   ],
+   "google_local": 0
+  },
+  "3": {
+   "google_web": 0,
+   "google_ai_overview": 0,
+   "top": [
+    "Mr. Handyman",
+    "Yelp",
+    "aventura-handyman.com"
+   ]
+  },
+  "29": {
+   "google_web": 3,
+   "google_ai_overview": 3,
+   "insight": "First AI Overview about us: base, area, phone, hours and prices taken from our site. Brand query, not in the score."
+  }
+ },
+ "gsc_web_7d": {
+  "clicks": 3,
+  "impressions": 329,
+  "ctr": 0.009,
+  "position": 70.9,
+  "top_pages": [
+   [
+    "/",
+    2,
+    6
+   ],
+   [
+    "/ru/areas/surfside/tv-mounting/",
+    1,
+    2
+   ],
+   [
+    "/tv/how-high-to-mount-tv/",
+    0,
+    218
+   ],
+   [
+    "/tv/tv-mount-types-fixed-tilt-full-motion/",
+    0,
+    23
+   ],
+   [
+    "/es/tv/how-high-to-mount-tv/",
+    0,
+    16
+   ],
+   [
+    "/areas/hallandale-beach/",
+    0,
+    11
+   ],
+   [
+    "/es/tv/tv-mount-types-fixed-tilt-full-motion/",
+    0,
+    7
+   ],
+   [
+    "/ru/tv/big-tv-86-inch-and-up/",
+    0,
+    5
+   ],
+   [
+    "/answers/condo-building-rules-handyman/",
+    0,
+    5
+   ],
+   [
+    "/tv/big-tv-86-inch-and-up/",
+    0,
+    5
+   ]
+  ]
+ },
+ "gsc_ai": {
+  "clicks": 0,
+  "impressions": 3,
+  "top_pages": [
+   [
+    "/privacy/",
+    0,
+    2
+   ],
+   [
+    "/",
+    0,
+    1
+   ]
+  ],
+  "note": "First AI impressions; the report now exists in the property: /search-console/performance/search-analytics/ai"
+ }
+}
