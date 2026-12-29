@@ -5,6 +5,7 @@ Never edit it by hand and never type a price of ours into a text: write the code
 
     $[W1]              → $199
     $[W1+W1c+A5]       → the sum; 2*A3n is two of them; a trailing @5 takes 5% off
+    $[B4h/2]           → the share of one of two people, rounded down
     [[W1]]             → 199, a bare number for an attribute
 
 The build stops on an unknown code and on a typed dollar amount that is not in NOT_OURS."""
@@ -15,7 +16,7 @@ import re
 HERE = os.path.dirname(os.path.abspath(__file__))
 P = json.load(open(os.path.join(HERE, "prices.json"), encoding="utf-8"))
 
-_SUM = r"[A-Z]\w*(?:[+-](?:\d+\*)?[A-Z]\w*)*(?:@\d+)?"
+_SUM = r"[A-Z]\w*(?:[+-](?:\d+\*)?[A-Z]\w*)*(?:@\d+|/\d+)?"
 _USD, _BARE = re.compile(rf"\$\[({_SUM})\]"), re.compile(rf"\[\[({_SUM})\]\]")
 # Dollar amounts that are not prices of ours: the legal limit of a job, the furniture-buying
 # budgets in the staging film, a zero.
@@ -26,12 +27,15 @@ SOURCES = ("build.py", "geo.py", "geo_answers2.py", "geo_answers3.py", "geo_area
 
 
 def value(expr):
+    expr, _, people = expr.partition("/")
     body, _, off = expr.partition("@")
     total = 0
     for sign, n, code in re.findall(r"([+-]?)(?:(\d+)\*)?([A-Z]\w*)", body):
         if code not in P:
             raise SystemExit(f"no price {code} in src/prices.json (in {expr})")
         total += (-1 if sign == "-" else 1) * int(n or 1) * P[code]
+    if people:
+        return total // int(people)
     return total - round(total * int(off) / 100) if off else total
 
 
