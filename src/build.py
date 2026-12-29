@@ -1375,6 +1375,7 @@ SETUP_P = {"day": P["B4"], "half": P["B4h"]}
 TV_P = {"base": P["W1"], "mid": P["W1L"], "big": P["W2"], "hard": P["W1a"], "motion": P["W1b"], "soundbar": P["W1c"], "cord": P["W1d"], "takedown": P["W1f"], "second_off": P["W1g"], "late": P["EVENING"]}
 FURN_P = [("bed", P["A1"]), ("kingbed", P["A1k"]), ("storagebed", P["A2"]), ("dresser", P["A3"]), ("dresser5", P["A3m"]), ("dresser7", P["A3l"]), ("nightstand", P["A3n"]), ("desk", P["A5"]),
           ("pax", P["A4"]), ("slider", P["A4s"]), ("crib", P["A6"]), ("outdoor", P["A7"]), ("antitip", P["S1"])]
+STILL_WHY = "Not with a full-motion arm: it moves and pulls the cover off the wall."
 LANDINGS = {
     "furniture-assembly": {
         "photos": ("end-tables", "nightstand", "rocking-chair", "playhouse", "playhouse-pool"),
@@ -1438,7 +1439,7 @@ LANDINGS = {
             "calc_h": "Build your price", "calc_p": "Pick what fits. This is the price you pay, set before we come.",
             "size": "TV size", "size_a": "Up to 55 in", "size_m": "56 to 65 in", "size_b": "66 to 85 in",
             "wall_tip": ("In a condo?", "Most towers here have concrete or block walls. Pick the second line, it adds ${p}."), "wall": "Wall", "wall_a": "Drywall on wood studs", "wall_b": "Concrete, block or metal studs",
-            "mount": "Mount", "mount_a": "Fixed or tilting", "mount_b": "Full-motion arm",
+            "mount": "Mount", "mount_a": "Fixed or tilting", "mount_b": "Full-motion arm", "cord_no": "Not with a full-motion arm: it moves and pulls the cover off the wall.",
             "extras": "Add to the visit", "soundbar": "Mount a soundbar", "cord": "Hide the cords (you buy the cover)", "takedown": "Take down the old TV",
             "second": "Second TV in the same visit", "second_note": "$[W1g] off the second one",
             "total": "Your price", "send": "Send me this price", "msg": "TV mounting from the price builder:",
@@ -1454,7 +1455,7 @@ LANDINGS = {
             "calc_h": "Соберите свою цену", "calc_p": "Отметьте, что подходит. Это цена, которую вы платите. Она известна до нашего приезда.",
             "size": "Диагональ", "size_a": "До 55 дюймов", "size_m": "От 56 до 65 дюймов", "size_b": "От 66 до 85 дюймов",
             "wall_tip": ("Живёте в кондо?", "В большинстве здешних башен стены из бетона или блока. Выберите вторую строку, это +${p}."), "wall": "Стена", "wall_a": "Гипсокартон на деревянных стойках", "wall_b": "Бетон, блок или металлические стойки",
-            "mount": "Кронштейн", "mount_a": "Фиксированный или наклонный", "mount_b": "Поворотный на рычаге",
+            "mount": "Кронштейн", "mount_a": "Фиксированный или наклонный", "mount_b": "Поворотный на рычаге", "cord_no": "С подвижным кронштейном не ставим: он двигается и срывает короб со стены.",
             "extras": "Добавить к визиту", "soundbar": "Повесить саундбар", "cord": "Спрятать провода (короб ваш)", "takedown": "Снять старый телевизор",
             "second": "Второй телевизор в тот же визит", "second_note": "на второй скидка $[W1g]",
             "total": "Ваша цена", "send": "Отправить эту цену", "msg": "Монтаж ТВ, расчёт с сайта:",
@@ -1470,7 +1471,7 @@ LANDINGS = {
             "calc_h": "Складіть свою ціну", "calc_p": "Позначте, що підходить. Це ціна, яку ви платите. Вона відома до нашого приїзду.",
             "size": "Діагональ", "size_a": "До 55 дюймів", "size_m": "Від 56 до 65 дюймів", "size_b": "Від 66 до 85 дюймів",
             "wall_tip": ("Живете в кондо?", "У більшості тутешніх веж стіни з бетону або блоку. Оберіть другий рядок, це +${p}."), "wall": "Стіна", "wall_a": "Гіпсокартон на дерев'яних стійках", "wall_b": "Бетон, блок або металеві стійки",
-            "mount": "Кронштейн", "mount_a": "Фіксований або нахильний", "mount_b": "Поворотний на важелі",
+            "mount": "Кронштейн", "mount_a": "Фіксований або нахильний", "mount_b": "Поворотний на важелі", "cord_no": "З рухомим кронштейном не ставимо: він рухається і зриває короб зі стіни.",
             "extras": "Додати до візиту", "soundbar": "Повісити саундбар", "cord": "Сховати дроти (короб ваш)", "takedown": "Зняти старий телевізор",
             "second": "Другий телевізор у той самий візит", "second_note": "на другий знижка $[W1g]",
             "total": "Ваша ціна", "send": "Надіслати цю ціну", "msg": "Монтаж ТВ, розрахунок із сайту:",
@@ -1486,7 +1487,7 @@ LANDINGS = {
             "calc_h": "Arme su precio", "calc_p": "Marque lo que aplica. Este es el precio que paga, definido antes de que lleguemos.",
             "size": "Tamaño del TV", "size_a": "Hasta 55 pulgadas", "size_m": "De 56 a 65 pulgadas", "size_b": "De 66 a 85 pulgadas",
             "wall_tip": ("¿Vive en un condominio?", "La mayoría de las torres de la zona tienen paredes de concreto o bloque. Elija la segunda línea, suma ${p}."), "wall": "Pared", "wall_a": "Drywall con montantes de madera", "wall_b": "Concreto, bloque o montantes de metal",
-            "mount": "Soporte", "mount_a": "Fijo o inclinable", "mount_b": "Brazo articulado",
+            "mount": "Soporte", "mount_a": "Fijo o inclinable", "mount_b": "Brazo articulado", "cord_no": "No va con un brazo articulado: se mueve y arranca la canaleta de la pared.",
             "extras": "Agregar a la visita", "soundbar": "Montar una barra de sonido", "cord": "Ocultar los cables (usted compra la canaleta)", "takedown": "Bajar el TV anterior",
             "second": "Segundo TV en la misma visita", "second_note": "$[W1g] menos en el segundo",
             "total": "Su precio", "send": "Enviarme este precio", "msg": "Montaje de TV, cálculo del sitio:",
@@ -1644,23 +1645,28 @@ def service_film(s, lang):
 TALL = ("playhouse", "playhouse-pool")
 
 
+def still_why(tag, why, cls="", usual=""):
+    """A line that says why the cord cover is off while a mount that moves is chosen (app.js, data-moves)."""
+    return f'<{tag}{f" class={chr(34)}{cls}{chr(34)}" if cls else ""} data-still-why="{escape(why)}">{escape(usual)}</{tag}>'
+
+
 def price_builder(t, s, c, L):
     """The price builder of a service with a landing; the total goes into the page's request form."""
     P = TV_P
     # assembly is priced by the model, so until we see the box label its prices read "from"
     frm = t["from"] + " " if s["slug"] == "furniture-assembly" else ""
-    def radio(group, label, price, checked=False, plus=True):
+    def radio(group, label, price, checked=False, plus=True, more=""):
         tag = (f"+${price}" if price else "$0") if plus else f"${price:,}"
         return (f'<label class="opt"><input type="radio" name="{group}" data-core data-p="{price}" data-label="{escape(label)}"'
-                f'{" checked" if checked else ""}><span>{escape(label)}</span><b>{tag}</b></label>')
-    def check(label, price):
-        return f'<label class="opt"><input type="checkbox" data-p="{price}" data-label="{escape(label)}"><span>{escape(label)}</span><b>+${price}</b></label>'
+                f'{" checked" if checked else ""}{more}><span>{escape(label)}</span><b>{tag}</b></label>')
+    def check(label, price, more=""):
+        return f'<label class="opt"><input type="checkbox"{more} data-p="{price}" data-label="{escape(label)}"><span>{escape(label)}</span><b>+${price}</b></label>'
     if s["slug"] == "tv-mounting":
         fields = (f"<fieldset><legend>{escape(L['size'])}</legend>{radio('size', L['size_a'], P['base'], True, False)}{radio('size', L['size_m'], P['mid'], False, False)}{radio('size', L['size_b'], P['big'], False, False)}</fieldset>"
                   f"<fieldset><legend>{escape(L['wall'])}</legend>{radio('wall', L['wall_a'], 0, True)}{radio('wall', L['wall_b'], P['hard'])}"
                   f'<p class="hint tip">{icon("home")}<span><b>{escape(L["wall_tip"][0])}</b> {escape(L["wall_tip"][1].replace("{p}", str(P["hard"])))}</span></p></fieldset>'
-                  f"<fieldset><legend>{escape(L['mount'])}</legend>{radio('mount', L['mount_a'], 0, True)}{radio('mount', L['mount_b'], P['motion'])}</fieldset>"
-                  f"<fieldset><legend>{escape(L['extras'])}</legend>{check(L['soundbar'], P['soundbar'])}{check(L['cord'], P['cord'])}{check(L['takedown'], P['takedown'])}"
+                  f"<fieldset><legend>{escape(L['mount'])}</legend>{radio('mount', L['mount_a'], 0, True)}{radio('mount', L['mount_b'], P['motion'], more=' data-moves')}</fieldset>"
+                  f"<fieldset><legend>{escape(L['extras'])}</legend>{check(L['soundbar'], P['soundbar'])}{check(L['cord'], P['cord'], ' data-still')}{still_why('p', L['cord_no'], 'hint')}{check(L['takedown'], P['takedown'])}"
                   f'<label class="opt"><input type="checkbox" data-second data-label="{escape(L["second"])}"><span>{escape(L["second"])}</span><b>{escape(L["second_note"])}</b></label></fieldset>')
         start, floor = P["base"], 0
     elif s["slug"] == "setup-day":
@@ -1809,7 +1815,7 @@ def ads_picks(a, body):
     for img, key, h, p, v in a["picks"]:
         assert f'data-label="{escape(key)}"' in body, (a["slug"], key)
         cards += (f'<li><button type="button" class="lp-card" data-pick="{escape(key)}" aria-pressed="false"><img src="/lp/{img}-640.webp" width="640" height="800" alt="" loading="lazy" decoding="async">'
-                  f'<span class="lp-price">{escape(v)}</span><span class="lp-add" aria-hidden="true"></span><span class="lp-cap"><b>{escape(h)}</b><span>{escape(p)}</span></span></button></li>')
+                  f'<span class="lp-price">{escape(v)}</span><span class="lp-add" aria-hidden="true"></span><span class="lp-cap"><b>{escape(h)}</b>{still_why("span", STILL_WHY, usual=p) if img == "cord" else f"<span>{escape(p)}</span>"}</span></button></li>')
     return (f'<section class="lp-picks" id="picks"><div class="wrap"><h2>{escape(a["picks_h"])}</h2><p class="sub">{escape(a["picks_p"])}</p></div>'
             f'<ul class="lp-strip">{cards}</ul></section>')
 
@@ -1871,8 +1877,10 @@ def ads_steps(t, a, name):
         second = price == "second"
         num = "" if second else f' data-p="{fill(price).lstrip("$")}"'
         pic = f'<img src="/lp/{img}.webp" width="480" height="360" alt="" loading="lazy" decoding="async">' if img else '<i class="ask-q" aria-hidden="true">?</i>'
-        return (f'<label class="ask-tile{"" if img else " wide"}"><input type="{kind}" name="{group}"{num}{" data-second" if second else ""}{" data-from" if by_model(code) else ""} data-code="{code}" data-label="{escape(label)}"{" checked" if on else ""}>'
-                f'{pic}<span><b>{escape(h)}</b>{f"<small>{escape(p)}</small>" if p else ""}<em>{escape(tag)}</em></span></label>')
+        moves = " data-moves" if code == "W1b" else " data-still" if code == "W1d" else ""
+        small = still_why("small", STILL_WHY, usual=p) if code == "W1d" else f"<small>{escape(p)}</small>" if p else ""
+        return (f'<label class="ask-tile{"" if img else " wide"}"><input type="{kind}" name="{group}"{num}{" data-second" if second else ""}{" data-from" if by_model(code) else ""}{moves} data-code="{code}" data-label="{escape(label)}"{" checked" if on else ""}>'
+                f'{pic}<span><b>{escape(h)}</b>{small}<em>{escape(tag)}</em></span></label>')
     P = TV_P
     is_tv = a["slug"] == "tv-mounting"
     size = ""

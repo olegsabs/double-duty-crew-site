@@ -2099,7 +2099,7 @@
        "img": "mirror-tile",
        "of": [
         [
-         "Large mirror or art, over 4 feet or 30 to 60 lb",
+         "Large mirror or art, over 4 feet or 30 lb, under 60 lb",
          "$[W3L]",
          "W3L"
         ]
@@ -2505,6 +2505,7 @@
          "A9"
         ]
        ],
+       "p": "Condo balcony: small electric only, by Florida fire code.",
        "from": true
       },
       {

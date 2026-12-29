@@ -251,7 +251,7 @@
     function set(el) {
       var rows = [].slice.call(el.querySelectorAll('[data-item]')), go = el.querySelector('[data-take]'), total = el.querySelector('[data-set-total]');
       var save = el.querySelector('[data-save]'), pic = el.querySelector('.set-wall'), fixed = el.dataset.fixed, gave = {}, took = false;
-      function has(r) { return r.getAttribute('aria-pressed') !== 'false'; }
+      function has(r) { return !r.disabled && r.getAttribute('aria-pressed') !== 'false'; }
       function tile(k) { return things.filter(function (t) { return t.key === k; })[0]; }
       function wants() {
         var w = {};

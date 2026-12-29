@@ -264,6 +264,9 @@ p{text-wrap:pretty}
 .calc-total{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:clamp(20px,2.2vw,28px);padding:18px 0 16px;border-top:1px solid var(--ink);font-weight:550}
 .calc-total output{font:500 clamp(40px,4vw,54px)/1 Fraunces,Georgia,serif;letter-spacing:-.05em;color:var(--text-coral);font-variant-numeric:tabular-nums}
 .hint{margin-top:14px;font-size:13px;line-height:1.5;color:var(--muted)}
+.hint:empty{display:none}
+.opt:has(input:disabled){opacity:.5;cursor:not-allowed}
+.opt+[data-still-why]{margin-top:6px}
 .hint b{font-weight:600;color:var(--ink)}
 .hint.tip{display:flex;gap:10px;align-items:flex-start;margin-top:10px;padding:10px 12px;border-radius:var(--r-field);background:var(--sand-2);color:var(--ink)}
 .hint.tip svg{flex:none;width:18px;height:18px;margin-top:1px;color:var(--teal)}
