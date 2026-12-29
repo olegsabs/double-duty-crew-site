@@ -846,10 +846,10 @@
    "at": "s2",
    "kind": "price",
    "to": "/answers/replace-door-lock-florida-handyman/",
-   "en": "Which door locks we change, and in which counties",
-   "ru": "Какие дверные замки мы меняем и в каких округах",
-   "uk": "Які дверні замки ми міняємо і в яких округах",
-   "es": "Qué cerraduras cambiamos y en qué condados"
+   "en": "Which door locks we change, and what it costs",
+   "ru": "Какие дверные замки мы меняем и сколько это стоит",
+   "uk": "Які дверні замки ми міняємо і скільки це коштує",
+   "es": "Qué cerraduras cambiamos y cuánto cuesta"
   },
   {
    "at": "s4",
@@ -1069,10 +1069,10 @@
    "at": "s4",
    "kind": "also",
    "to": "/answers/replace-door-lock-florida-handyman/",
-   "en": "A smart lock for your guests? We fit yours in Broward and Palm Beach: $[R2S]",
-   "ru": "Умный замок для гостей? Поставим ваш в округах Broward и Palm Beach: $[R2S]",
-   "uk": "Розумний замок для гостей? Поставимо ваш в округах Broward і Palm Beach: $[R2S]",
-   "es": "¿Cerradura inteligente para huéspedes? Instalamos la suya en Broward y Palm Beach: $[R2S]"
+   "en": "A smart lock for your guests? We fit yours in the old deadbolt holes: $[R2S]",
+   "ru": "Умный замок для гостей? Поставим ваш в отверстия старого засова: $[R2S]",
+   "uk": "Розумний замок для гостей? Поставимо ваш в отвори старого засува: $[R2S]",
+   "es": "¿Cerradura inteligente para huéspedes? Instalamos la suya sin taladrar: $[R2S]"
   },
   {
    "at": "end",
