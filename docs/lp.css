@@ -356,3 +356,9 @@ html:not(.ask-on) .set .btn{display:none}
   .sets.n1 h3{margin-right:0;font-size:46px}
   .set-say{padding:26px 28px 28px}
 }
+.ask-tile:has(input:disabled){cursor:not-allowed}
+.ask-tile:has(input:disabled) :is(img,em){opacity:.4}
+.ask-tile small:empty{display:none}
+.lp-card:disabled{cursor:not-allowed}
+.lp-card:disabled :is(img,.lp-price,.lp-add){opacity:.4}
+.set-row:disabled{opacity:.45;cursor:not-allowed;text-decoration:line-through}

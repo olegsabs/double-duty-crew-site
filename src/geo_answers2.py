@@ -103,7 +103,7 @@ ANSWERS2 = [
         "services": ["tv-mounting"],
         "en": {
             "q": "How do you hang a heavy mirror or art on a concrete condo wall, and what does it cost?",
-            "a": "A heavy mirror or artwork goes on a concrete wall with a hammer drill and concrete anchors or a French cleat, never on nails or adhesive hooks. Double Duty Crew charges $[W3M] for a medium piece (24-48 inches or 10-30 lb), from $[W3L] for a large one (over 48 inches or 30-60 lb) and from $[W3X] for an oversize piece (6 ft or 60 lb and up), with the firm price from a photo. A small piece is $[S1], but only together with another task, and a gallery wall is $[W4] for up to 5 pieces or $[W4B] for 6-10.",
+            "a": "A heavy mirror or artwork goes on a concrete wall with a hammer drill and concrete anchors or a French cleat, never on nails or adhesive hooks. Double Duty Crew charges $[W3M] for a medium piece (24-48 inches or 10-30 lb), from $[W3L] for a large one (over 48 inches, or over 30 and under 60 lb) and from $[W3X] for an oversize piece (6 ft or 60 lb and up), with the firm price from a photo. A small piece is $[S1], but only together with another task, and a gallery wall is $[W4] for up to 5 pieces or $[W4B] for 6-10.",
             "steps": ["Send a photo of the piece with its size and approximate weight, the hardware on the back, and a photo of the wall.",
                       "We check the wall for hidden wiring and pipes before drilling.",
                       "Heavy pieces get concrete anchors rated for the weight; long mirrors and oversize art usually get a cleat or several anchor points.",
@@ -113,7 +113,7 @@ ANSWERS2 = [
         },
         "ru": {
             "q": "Как повесить тяжёлое зеркало или картину на бетонную стену в кондо и сколько это стоит?",
-            "a": "Тяжёлое зеркало или картину вешают на бетон перфоратором на анкеры по бетону или на французскую планку, но не на гвозди и не на клеевые крючки. В Double Duty Crew средний предмет (24–48 дюймов или 10–30 фунтов) стоит $[W3M], большой (больше 48 дюймов или 30–60 фунтов) — от $[W3L], крупногабаритный (от 6 футов или от 60 фунтов) — от $[W3X], точная цена по фото. Маленький предмет — $[S1], но только вместе с другой задачей, а галерейная стена — $[W4] до 5 предметов или $[W4B] за 6–10.",
+            "a": "Тяжёлое зеркало или картину вешают на бетон перфоратором на анкеры по бетону или на французскую планку, но не на гвозди и не на клеевые крючки. В Double Duty Crew средний предмет (24–48 дюймов или 10–30 фунтов) стоит $[W3M], большой (больше 48 дюймов либо больше 30 и меньше 60 фунтов) — от $[W3L], крупногабаритный (от 6 футов или от 60 фунтов) — от $[W3X], точная цена по фото. Маленький предмет — $[S1], но только вместе с другой задачей, а галерейная стена — $[W4] до 5 предметов или $[W4B] за 6–10.",
             "steps": ["Пришлите фото предмета с размером и примерным весом, крепления на обороте и фото стены.",
                       "Перед сверлением проверяем стену на скрытую проводку и трубы.",
                       "Тяжёлое вешаем на анкеры по бетону под этот вес; длинные зеркала и крупные картины обычно — на планку или несколько точек крепления.",
@@ -123,7 +123,7 @@ ANSWERS2 = [
         },
         "uk": {
             "q": "Як повісити важке дзеркало чи картину на бетонну стіну в кондо і скільки це коштує?",
-            "a": "Важке дзеркало чи картину вішають на бетон перфоратором на анкери по бетону або на французьку планку, але не на цвяхи й не на клейові гачки. У Double Duty Crew середній предмет (24–48 дюймів або 10–30 фунтів) коштує $[W3M], великий (понад 48 дюймів або 30–60 фунтів) — від $[W3L], великогабаритний (від 6 футів або від 60 фунтів) — від $[W3X], точна ціна за фото. Маленький предмет — $[S1], але лише разом з іншим завданням, а галерейна стіна — $[W4] до 5 предметів або $[W4B] за 6–10.",
+            "a": "Важке дзеркало чи картину вішають на бетон перфоратором на анкери по бетону або на французьку планку, але не на цвяхи й не на клейові гачки. У Double Duty Crew середній предмет (24–48 дюймів або 10–30 фунтів) коштує $[W3M], великий (понад 48 дюймів або понад 30 і менше 60 фунтів) — від $[W3L], великогабаритний (від 6 футів або від 60 фунтів) — від $[W3X], точна ціна за фото. Маленький предмет — $[S1], але лише разом з іншим завданням, а галерейна стіна — $[W4] до 5 предметів або $[W4B] за 6–10.",
             "steps": ["Надішліть фото предмета з розміром і приблизною вагою, кріплення на звороті та фото стіни.",
                       "Перед свердлінням перевіряємо стіну на приховану проводку і труби.",
                       "Важке вішаємо на анкери по бетону під цю вагу; довгі дзеркала та великі картини зазвичай — на планку або кілька точок кріплення.",
@@ -133,7 +133,7 @@ ANSWERS2 = [
         },
         "es": {
             "q": "¿Cómo se cuelga un espejo o cuadro pesado en una pared de concreto de un condominio y cuánto cuesta?",
-            "a": "Un espejo o cuadro pesado se cuelga en concreto con rotomartillo y anclajes para concreto o con un listón francés, nunca con clavos ni ganchos adhesivos. Double Duty Crew cobra $[W3M] por una pieza mediana (24 a 48 pulgadas o 10 a 30 lb), desde $[W3L] por una grande (más de 48 pulgadas o 30 a 60 lb) y desde $[W3X] por una extra grande (6 pies o 60 lb en adelante), con el precio final por foto. Una pieza pequeña cuesta $[S1], solo junto con otro trabajo, y una pared de galería cuesta $[W4] hasta 5 piezas o $[W4B] de 6 a 10.",
+            "a": "Un espejo o cuadro pesado se cuelga en concreto con rotomartillo y anclajes para concreto o con un listón francés, nunca con clavos ni ganchos adhesivos. Double Duty Crew cobra $[W3M] por una pieza mediana (24 a 48 pulgadas o 10 a 30 lb), desde $[W3L] por una grande (más de 48 pulgadas, o más de 30 y menos de 60 lb) y desde $[W3X] por una extra grande (6 pies o 60 lb en adelante), con el precio final por foto. Una pieza pequeña cuesta $[S1], solo junto con otro trabajo, y una pared de galería cuesta $[W4] hasta 5 piezas o $[W4B] de 6 a 10.",
             "steps": ["Envíe una foto de la pieza con su tamaño y peso aproximado, los herrajes de atrás y una foto de la pared.",
                       "Revisamos la pared por cables y tuberías ocultos antes de perforar.",
                       "Las piezas pesadas llevan anclajes para concreto según su peso; los espejos largos y los cuadros extra grandes suelen llevar un listón o varios puntos de anclaje.",

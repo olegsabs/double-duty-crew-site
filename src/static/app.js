@@ -355,6 +355,24 @@
       outEl.textContent = (calc.dataset.from || '') + '$' + total.toLocaleString('en-US');
       return { total: total, parts: parts };
     }
+    // A mount that moves pulls the cord cover off the wall: with it the cover is off and a line says why.
+    // In the capture phase, so every sum and picture on the page is drawn after it.
+    var moves = calc.querySelector('[data-moves]'), still = calc.querySelector('[data-still]');
+    function cover() {
+      if (!moves || !still) return;
+      still.disabled = moves.checked;
+      if (moves.checked) still.checked = false;
+      document.querySelectorAll('[data-still-why]').forEach(function (e) {
+        if (e.usual === undefined) e.usual = e.textContent;
+        e.textContent = moves.checked ? e.dataset.stillWhy : e.usual;
+      });
+      document.querySelectorAll('[data-pick],[data-item]').forEach(function (b) {
+        if ((b.dataset.pick || b.dataset.label) === still.dataset.label) b.disabled = moves.checked;
+      });
+    }
+    cover();
+    window.addEventListener('pageshow', function () { cover(); sum(); });
+    calc.addEventListener('change', cover, true);
     calc.addEventListener('change', sum);
     calc.addEventListener('input', sum);
     sum();
