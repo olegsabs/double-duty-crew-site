@@ -2,6 +2,7 @@
 // POST /api/lead   the site form: Turnstile check, limits, raw save to KV, then a notice to the crew.
 // /api/photos*     photos a visitor sends from the page, see photos.js.
 // /api/pay*        card payment with a tip, see pay.js.
+// /api/news*      the newsletter's list, see news.js.
 // /api/money       the crew's sealed money snapshot, see money.js.
 // /api/hq*         the partners' shared HQ, sealed, behind their own passwords, see hq.js.
 // GET  /api/leads  the crew's own machine pulls saved leads (Bearer LEADS_PULL_KEY).
@@ -13,9 +14,11 @@
 
 import { handleHq } from './hq.js';
 import { handleMoney } from './money.js';
+import { handleNews } from './news.js';
 import { handlePay } from './pay.js';
 import { claimPhotos, handlePhotos } from './photos.js';
 
+export { NewsList } from './news.js';
 export { PhotoAlbum } from './photos.js';
 
 const VERIFY_URL = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
@@ -233,6 +236,8 @@ export async function handle(request, env, ctx, fetcher = fetch, now = new Date(
   if (path === '/api/leads' && request.method === 'GET') return listLeads(request, env, now);
   const photos = await handlePhotos(request, env, (token, ip) => verifyTurnstile(env, token, ip, fetcher));
   if (photos) return photos;
+  const news = await handleNews(request, env, (token, ip) => verifyTurnstile(env, token, ip, fetcher), now.getTime());
+  if (news) return news;
   const pay = await handlePay(request, env, fetcher);
   if (pay) return pay;
   const money = await handleMoney(request, env);

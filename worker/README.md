@@ -42,6 +42,20 @@ from 0 to 1, `zoom` from 1 to 10, `wide` is optional: true when the frame hangs 
 To put the button on a page: `<div data-photos></div>` on a page that has `#qform` and `app.js`. After each change the
 page gets a `ddc:photos` event on `document` with `detail.count`.
 
+## Newsletter
+
+`src/news.js`, the letter's words in `src/news-mail.js`. The site's block sends an email to `POST /api/news`; it is saved as `new` and becomes
+`in` only after the button behind the link in the confirmation letter. **Letters go to `in` only.** Leaving takes one tap and erases the address.
+The person may add a ZIP right after signing up; `near` says whether it is in our three counties. `src` and `utm_*` say where they came from.
+Everybody has a share code; `friends` counts those who came by it and confirmed.
+
+- Without the secret `RESEND_KEY` nothing is sent and the site says that the confirmation comes later. Once the key is set (and the domain in
+  `NEWS_FROM` is verified at the sender), everybody who waits gets one confirmation letter by themselves, 90 a day at most.
+- `GET /api/news/list?after=<next>` with `Authorization: Bearer <LEADS_PULL_KEY>`: totals and the people, 500 at a time, each with their own
+  `stop` link for the letter's text and `stop_post` for its `List-Unsubscribe` header (with `List-Unsubscribe-Post: List-Unsubscribe=One-Click`).
+- An issue of the newsletter is advertising in the eyes of the law (CAN-SPAM): it needs a postal address and the unsubscribe link in every copy.
+- Someone who does not confirm within 30 days of the letter is deleted.
+
 ## Card payment with a tip
 
 `doubledutycrew.com/pay/#<id>` shows the price and asks for a tip: 10, 20 or 30 percent in dollars, an own amount, or

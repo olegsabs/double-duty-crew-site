@@ -129,6 +129,7 @@ def page(b, lang, g):
 <section class="sec" id="next"><div class="wrap"><h2>{escape(c["next_h"])}</h2><ul class="fr-next-steps">{cards}</ul><p class="fr-cap">{escape(c["next_p"])}</p></div></section>
 {b.sec(escape(c['src_h']), f'<p>{escape(c["src"])}</p>')}
 {FR.share(b, lang, g, c)}
+{b.NL.block(b, lang, "guide")}
 </article>
 {order(b, t, g, c)}
 </main>

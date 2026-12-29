@@ -10,6 +10,8 @@ routes = [
 
 [vars]
 ALLOWED_ORIGINS = "https://doubledutycrew.com"
+NEWS_FROM = "Double Duty Crew <letters@doubledutycrew.com>"
+NEWS_REPLY_TO = "doubledutycrew@gmail.com"
 
 # Created 2026-12-21 with `npx wrangler kv namespace create LEADS`.
 [[kv_namespaces]]
@@ -21,14 +23,24 @@ id = "ed4793f583a14c499ce8b1297dd0e77b"
 name = "PHOTOS"
 class_name = "PhotoAlbum"
 
+# The newsletter's list: one object for everybody.
+[[durable_objects.bindings]]
+name = "NEWS"
+class_name = "NewsList"
+
 [[migrations]]
 tag = "photos-1"
 new_sqlite_classes = ["PhotoAlbum"]
+
+[[migrations]]
+tag = "news-1"
+new_sqlite_classes = ["NewsList"]
 
 # Secrets, set with `npx wrangler secret put <NAME>`, never committed:
 #   TURNSTILE_SECRET  the Turnstile widget's secret key
 #   LEADS_PULL_KEY    key the crew's own machine uses on GET /api/leads and for pay links
 #   STRIPE_KEY        restricted Stripe key, only Checkout Sessions: Write (pay links)
+#   RESEND_KEY        optional: sends the newsletter's confirmation letters; without it people wait on the list
 #   TG_BOT_TOKEN      optional: bot that posts the notice
 #   TG_CHAT_ID        optional: chat that gets the notice
 #   META_CAPI_TOKEN   optional: Conversions API token from Meta Events Manager
