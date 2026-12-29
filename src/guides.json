@@ -6,7 +6,7 @@
   "product": "Peel and stick wallpaper in a small hallway",
   "subject": "Wallpaper: ",
   "published": "2026-12-28",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "cover": "hall",
   "shots": [
    "joint",
@@ -78,7 +78,7 @@
    "eyebrow": "From our own job, by the people who hung it",
    "title": "Peel and stick wallpaper in a small hallway: when the pattern won't match",
    "h1": "Peel and stick wallpaper in a small hallway: what to do when the pattern won't match",
-   "desc": "A tiny hallway full of doors ate two rolls and wanted more. How to count rolls by strips, and how to hide a broken pattern with leaves cut from leftovers.",
+   "desc": "Two rolls were not enough for one tiny hallway. Count rolls by strips, hide a broken pattern, and see what 12 brands ask for, from NuWallpaper to Spoonflower.",
    "lead": "On narrow pieces, stop chasing the pattern. Hang what fits, then cut whole leaves or flowers out of the leftovers and stick them over the spots where the pattern breaks. That is how we finished a hallway where two rolls were not enough.",
    "meta": "Our job in Palm Beach County, finished December 28, 2026. Two people, two visits.",
    "ask": "Count your rolls",
@@ -209,7 +209,7 @@
    ],
    "next_p": "We work in Miami-Dade, Broward and Palm Beach. Live elsewhere? The trick is yours.",
    "src_h": "Who paid and where the facts come from",
-   "src": "Nobody paid for this page. The client bought the paper and paid us for the work. The story and the photos are ours. The rules about clean walls and 4 weeks come from York Wallcoverings, the 30 days from Spoonflower, the advice on lot numbers from Sherwin-Williams. We read them in December 2026. Double Duty Crew is not affiliated with any of these companies.",
+   "src": "Nobody paid for this page. The client bought the paper and paid us for the work. The story and the photos are ours. The rules about clean walls and 4 weeks come from York Wallcoverings, the 30 days from Spoonflower, the advice on lot numbers from Sherwin-Williams. We read them in December 2026. The brand table and the answers come from each maker's own instructions and product pages, read on December 29, 2026. Instructions change, so the sheet in your roll wins. Double Duty Crew is not affiliated with any of these companies.",
    "share_h": "Know someone about to wallpaper a hallway?",
    "share_p": "Send this before they buy the rolls.",
    "card": [
@@ -221,13 +221,115 @@
    "form_p": "Leave your number. We answer within an hour, 8 AM to 8 PM, look at your photos and name one price before the visit.",
    "form_photo": "After the request, text photos of the walls and the label on the roll to [PH].",
    "link": "Wallpaper in a small hallway: two rolls were not enough",
-   "follow": "New guides also go up on"
+   "follow": "New guides also go up on",
+   "trouble_h": "When it goes wrong",
+   "trouble_p": "Six problems people get stuck on. Where the advice is a maker's, we name the maker.",
+   "trouble": [
+    [
+     "The pattern doesn't match between two strips. What do I do?",
+     "Peel the strip back and lay it again: most of these papers allow that. Don't pull it. NuWallpaper, NextWall and Hygge & West all warn that stretched paper won't line up. Check the label too: with a drop match, the next strip usually starts half a repeat lower. If only a narrow piece is off, cover the break with a cut-out leaf."
+    ],
+    [
+     "I ran out of wallpaper. Can I just buy one more roll?",
+     "Yes, but look for the same lot or run number, or the color may differ. At Spoonflower every order is its own dye lot. If only narrow pieces are left to cover, try the leftovers and the cut-out leaves first."
+    ],
+    [
+     "The paper lifts at the corner. How do I stop it?",
+     "Makers disagree here. NuWallpaper says to cut the paper in the corner instead of wrapping it. Spoonflower says to wrap a few inches around. Follow the sheet that came with your roll. To save an edge that has already lifted, Wall Blush suggests pressing it down with the smoother, then a hairdryer on low."
+    ],
+    [
+     "How do I get rid of bubbles?",
+     "Smooth from the middle to the edges. If a bubble stays, lift the strip back to it and lay it again. Tempaper and Wall Blush also allow a tiny pinhole to let the air out."
+    ],
+    [
+     "A gap opened between the strips a few days later. Why?",
+     "NuWallpaper explains it: the paper shrinks back a little. That is why it asks you to overlap the strips by about 1/32 inch and never stretch them. A leaf over the gap should hide it too, but we have only used the trick on a pattern that didn't match."
+    ],
+    [
+     "My wall has orange peel texture. Will it hold?",
+     "Don't count on it. York, NuWallpaper and NextWall say no to textured walls. Tempaper stops at orange peel. Chasing Paper says even orange peel won't look its best. Stick up a sample and leave it for a few days before you buy the rolls."
+    ]
+   ],
+   "brands_h": "12 brands this trick can suit",
+   "brands_p": "All of them sell peel and stick paper with large leaves or flowers in the US. We have hung one of them, York. The rest are here by the type of paper, not from our own jobs.",
+   "brands_cols": [
+    "Brand",
+    "The next strip",
+    "Fresh paint",
+    "Watch out for"
+   ],
+   "brands": [
+    [
+     "Overlaps by a hair, about 1/32 in",
+     "4 weeks",
+     "This is the paper from our hallway. It won't hold on a textured wall."
+    ],
+    [
+     "Overlaps by about 1/32 in",
+     "4 weeks",
+     "It can shrink back and leave a gap if you skip the overlap or stretch it."
+    ],
+    [
+     "Lines up with the edge",
+     "4 weeks",
+     "Two sticky sides that touch are very hard to separate. All rolls need the same run number."
+    ],
+    [
+     "Lines up with the edge",
+     "Not stated",
+     "Pull it and the pattern won't align. Not for textured walls."
+    ],
+    [
+     "Not stated on the product page",
+     "Not stated",
+     "Needs a smooth wall that has been primed and painted."
+    ],
+    [
+     "By York's instructions, about 1/32 in",
+     "4 weeks, by York",
+     "Garden Party repeats every 24 in, so short pieces waste a lot."
+    ],
+    [
+     "Lines up with the edge. In rooms that heat up and cool down, overlaps by 1/8 in",
+     "30 days",
+     "Not for matte or flat paint."
+    ],
+    [
+     "Overlaps by about 1/2 in",
+     "30 days",
+     "Washable and no-VOC paints are out. Order everything at once."
+    ],
+    [
+     "Overlaps by about 1/2 in",
+     "4 weeks",
+     "Don't trim the overlap: the pattern is planned for it."
+    ],
+    [
+     "Lines up with the edge, or overlaps by about 1/16 in",
+     "4 weeks",
+     "Don't pull it, and don't let the sticky sides touch."
+    ],
+    [
+     "Edge to edge, no overlap",
+     "4 to 6 weeks",
+     "Orange peel and knockdown walls won't give a good result."
+    ],
+    [
+     "Edge to edge, no overlap",
+     "At least 2 weeks",
+     "Lay the first panels on the floor and check the match."
+    ]
+   ],
+   "brands_note": [
+    "Where the maker itself asks for an overlap, paper on paper is part of the plan, and a leaf over the joint is a small step further. Chasing Paper and Livette's ask for no overlap at all. There a leaf goes against the instructions, so keep it for a break you can't fix any other way. None of these makers has tested our trick or recommended it. Try it on a scrap first.",
+    "The trick won't suit stripes, geometric patterns, very small prints or grasscloth. Wallpaper hung with paste, such as Graham & Brown's paste-the-wall rolls, is another job: there the seams meet edge to edge, and we haven't tried the leaves on it."
+   ]
   },
   "ru": {
    "eyebrow": "С нашего заказа, от тех, кто клеил",
    "title": "Самоклеящиеся обои в маленьком коридоре: рисунок не сходится",
    "h1": "Самоклеящиеся обои в маленьком коридоре: что делать, если рисунок не сходится",
-   "desc": "Крошечный коридор из одних дверей съел два рулона и просил ещё. Как считать рулоны по полосам и как спрятать сбой рисунка вырезанными листьями.",
+   "desc": "На крошечный коридор не хватило двух рулонов. Как считать рулоны по полосам, спрятать сбой рисунка и что просят 12 брендов, от NuWallpaper до Spoonflower.",
    "lead": "На узких кусках не гонитесь за рисунком. Наклейте то, что подходит по размеру, а потом вырежьте из остатков целые листья или цветы и закройте ими места, где рисунок сбился. Так мы закончили коридор, на который не хватило двух рулонов.",
    "meta": "Наша работа в округе Палм-Бич, закончена 28 декабря 2026 года. Двое мастеров, два приезда.",
    "ask": "Посчитать рулоны",
@@ -362,7 +464,7 @@
    ],
    "next_p": "Работаем в округах Майами-Дейд, Бровард и Палм-Бич. Живёте не здесь? Приём всё равно ваш.",
    "src_h": "Кто заплатил и откуда факты",
-   "src": "За эту страницу никто не платил. Заказчик купил обои и заплатил нам за работу. Рассказ и фото наши. Про чистую стену и 4 недели пишет York Wallcoverings, про 30 дней Spoonflower, про номер партии Sherwin-Williams. Мы читали их в декабре 2026 года. Double Duty Crew не связана ни с одной из этих компаний.",
+   "src": "За эту страницу никто не платил. Заказчик купил обои и заплатил нам за работу. Рассказ и фото наши. Про чистую стену и 4 недели пишет York Wallcoverings, про 30 дней Spoonflower, про номер партии Sherwin-Williams. Мы читали их в декабре 2026 года. Таблица брендов и ответы взяты из инструкций и страниц самих производителей, мы читали их 29 декабря 2026 года. Инструкции меняются, поэтому главный тот листок, что лежит в вашем рулоне. Double Duty Crew не связана ни с одной из этих компаний.",
    "share_h": "Кто-то из знакомых собрался клеить обои в коридоре?",
    "share_p": "Отправьте ему это до покупки рулонов.",
    "card": [
@@ -374,13 +476,115 @@
    "form_p": "Оставьте номер. Ответим в течение часа, с 8:00 до 20:00, посмотрим фото и назовём одну цену до приезда.",
    "form_photo": "После заявки отправьте фото стен и этикетки рулона на [PH].",
    "link": "Обои в маленьком коридоре: двух рулонов не хватило",
-   "follow": "Новые статьи выкладываем и на"
+   "follow": "Новые статьи выкладываем и на",
+   "trouble_h": "Если что-то пошло не так",
+   "trouble_p": "Шесть мест, где люди застревают. Если совет даёт производитель, мы его называем.",
+   "trouble": [
+    [
+     "Рисунок не сходится между двумя полосами. Что делать?",
+     "Отклейте полосу и положите заново: большинство таких обоев это позволяет. Не тяните. NuWallpaper, NextWall и Hygge & West предупреждают, что растянутые обои не сойдутся. Посмотрите и на этикетку: если там drop match, следующая полоса обычно начинается на полшага рисунка ниже. Если сбился только узкий кусок, накройте сбой вырезанным листом."
+    ],
+    [
+     "Обоев не хватило. Можно просто докупить рулон?",
+     "Да, но ищите тот же номер партии (lot или run number), иначе цвет может отличаться. У Spoonflower каждый заказ это отдельная партия. Если остались только узкие куски, сначала попробуйте обрезки и вырезанные листья."
+    ],
+    [
+     "Обои отходят в углу. Как это остановить?",
+     "Тут производители спорят. NuWallpaper советует резать обои в углу, а не заворачивать. Spoonflower советует завернуть за угол на несколько дюймов. Делайте так, как написано в листке из вашего рулона. Если край уже отошёл, Wall Blush советует прижать его шпателем, а потом прогреть феном на слабом режиме."
+    ],
+    [
+     "Как убрать пузыри?",
+     "Разглаживайте от середины к краям. Если пузырь остался, отклейте полосу до него и положите снова. Tempaper и Wall Blush разрешают ещё проколоть его булавкой и выпустить воздух."
+    ],
+    [
+     "Через несколько дней между полосами появилась щель. Почему?",
+     "NuWallpaper объясняет: обои немного сжимаются обратно. Поэтому там просят класть полосы внахлёст примерно на 1/32 дюйма (меньше 1 мм) и не растягивать их. Лист поверх щели тоже должен её спрятать, но мы пробовали приём только там, где не сошёлся рисунок."
+    ],
+    [
+     "Стена с фактурой «апельсиновая корка». Обои удержатся?",
+     "Не рассчитывайте на это. York, NuWallpaper и NextWall против фактурных стен. Для Tempaper апельсиновая корка это предел. Chasing Paper пишет, что даже на ней хорошо не получится. Наклейте образец и подождите несколько дней, а потом покупайте рулоны."
+    ]
+   ],
+   "brands_h": "12 брендов, для которых приём может подойти",
+   "brands_p": "Все они продают в США самоклеящиеся обои с крупными листьями или цветами. Сами мы клеили один из них, York. Остальные здесь по типу обоев, а не по нашим заказам.",
+   "brands_cols": [
+    "Бренд",
+    "Следующая полоса",
+    "Свежая краска",
+    "На чём спотыкаются"
+   ],
+   "brands": [
+    [
+     "Внахлёст на волосок, около 1/32 дюйма (меньше 1 мм)",
+     "4 недели",
+     "Это обои из нашего коридора. На фактурной стене не держатся."
+    ],
+    [
+     "Внахлёст, около 1/32 дюйма (меньше 1 мм)",
+     "4 недели",
+     "Без нахлёста или если тянуть, обои сожмутся и оставят щель."
+    ],
+    [
+     "Вровень с краем",
+     "4 недели",
+     "Если липкие стороны слиплись, разделить их очень трудно. У всех рулонов нужен один run number."
+    ],
+    [
+     "Вровень с краем",
+     "Не указано",
+     "Потянете, и рисунок не сойдётся. Не для фактурных стен."
+    ],
+    [
+     "На странице товара не указано",
+     "Не указано",
+     "Нужна гладкая стена, загрунтованная и покрашенная."
+    ],
+    [
+     "По инструкции York, около 1/32 дюйма (меньше 1 мм)",
+     "4 недели, по York",
+     "У Garden Party рисунок повторяется каждые 24 дюйма (61 см): на коротких кусках много обрезков."
+    ],
+    [
+     "Вровень с краем. Где бывает то жарко, то холодно, внахлёст на 1/8 дюйма (3 мм)",
+     "30 дней",
+     "Не для матовой краски."
+    ],
+    [
+     "Внахлёст, около 1/2 дюйма (1 см)",
+     "30 дней",
+     "Не для моющейся краски и краски no-VOC. Заказывайте всё сразу."
+    ],
+    [
+     "Внахлёст, около 1/2 дюйма (1 см)",
+     "4 недели",
+     "Нахлёст не срезайте: рисунок рассчитан на него."
+    ],
+    [
+     "Вровень с краем или внахлёст, около 1/16 дюйма (1,5 мм)",
+     "4 недели",
+     "Не тяните и не давайте липким сторонам коснуться друг друга."
+    ],
+    [
+     "Край к краю, без нахлёста",
+     "4–6 недель",
+     "На фактуре orange peel и knockdown хорошо не выйдет."
+    ],
+    [
+     "Край к краю, без нахлёста",
+     "Не меньше 2 недель",
+     "Первые полосы разложите на полу и проверьте рисунок."
+    ]
+   ],
+   "brands_note": [
+    "Если производитель сам просит нахлёст, обои поверх обоев для него норма, и лист на стыке лишь небольшой шаг дальше. Chasing Paper и Livette's просят клеить совсем без нахлёста. Там лист идёт против инструкции, поэтому оставьте его для сбоя, который иначе не исправить. Никто из этих производителей наш приём не проверял и не советовал. Сначала попробуйте на обрезке.",
+    "Приём не подойдёт для полосок, геометрии, очень мелкого рисунка и обоев из натуральных волокон (grasscloth). Обои на клею, например рулоны Graham & Brown, где клеем мажут стену, это другая работа: там полосы встают край к краю, и листья мы на них не пробовали."
+   ]
   },
   "uk": {
    "eyebrow": "З нашого замовлення, від тих, хто клеїв",
    "title": "Самоклейні шпалери в маленькому коридорі: малюнок не сходиться",
    "h1": "Самоклейні шпалери в маленькому коридорі: що робити, якщо малюнок не сходиться",
-   "desc": "Крихітний коридор із самих дверей з'їв два рулони і просив ще. Як рахувати рулони за смугами і як сховати збій малюнка вирізаними листками.",
+   "desc": "На крихітний коридор не вистачило двох рулонів. Як рахувати рулони за смугами, сховати збій малюнка і що просять 12 брендів, від NuWallpaper до Spoonflower.",
    "lead": "На вузьких шматках не женіться за малюнком. Наклейте те, що підходить за розміром, а потім виріжте із залишків цілі листки або квіти й закрийте ними місця, де малюнок збився. Так ми закінчили коридор, на який не вистачило двох рулонів.",
    "meta": "Наша робота в окрузі Палм-Біч, закінчена 28 грудня 2026 року. Двоє майстрів, два приїзди.",
    "ask": "Порахувати рулони",
@@ -515,7 +719,7 @@
    ],
    "next_p": "Працюємо в округах Маямі-Дейд, Бровард і Палм-Біч. Живете не тут? Прийом усе одно ваш.",
    "src_h": "Хто заплатив і звідки факти",
-   "src": "За цю сторінку ніхто не платив. Замовник купив шпалери й заплатив нам за роботу. Розповідь і фото наші. Про чисту стіну і 4 тижні пише York Wallcoverings, про 30 днів Spoonflower, про номер партії Sherwin-Williams. Ми читали їх у грудні 2026 року. Double Duty Crew не пов'язана з жодною із цих компаній.",
+   "src": "За цю сторінку ніхто не платив. Замовник купив шпалери й заплатив нам за роботу. Розповідь і фото наші. Про чисту стіну і 4 тижні пише York Wallcoverings, про 30 днів Spoonflower, про номер партії Sherwin-Williams. Ми читали їх у грудні 2026 року. Таблиця брендів і відповіді взяті з інструкцій та сторінок самих виробників, ми читали їх 29 грудня 2026 року. Інструкції змінюються, тому головний той аркуш, що лежить у вашому рулоні. Double Duty Crew не пов'язана з жодною із цих компаній.",
    "share_h": "Хтось зі знайомих зібрався клеїти шпалери в коридорі?",
    "share_p": "Надішліть йому це до купівлі рулонів.",
    "card": [
@@ -527,13 +731,115 @@
    "form_p": "Залиште номер. Відповімо протягом години, з 8:00 до 20:00, подивимося фото й назвемо одну ціну до приїзду.",
    "form_photo": "Після заявки надішліть фото стін і етикетки рулону на [PH].",
    "link": "Шпалери в маленькому коридорі: двох рулонів не вистачило",
-   "follow": "Нові статті викладаємо й на"
+   "follow": "Нові статті викладаємо й на",
+   "trouble_h": "Якщо щось пішло не так",
+   "trouble_p": "Шість місць, де люди застрягають. Якщо пораду дає виробник, ми його називаємо.",
+   "trouble": [
+    [
+     "Малюнок не сходиться між двома смугами. Що робити?",
+     "Відклейте смугу й покладіть знову: більшість таких шпалер це дозволяє. Не тягніть. NuWallpaper, NextWall і Hygge & West попереджають, що розтягнуті шпалери не зійдуться. Гляньте й на етикетку: якщо там drop match, наступна смуга зазвичай починається на пів кроку малюнка нижче. Якщо збився лише вузький шматок, накрийте збій вирізаним листком."
+    ],
+    [
+     "Шпалер не вистачило. Можна просто докупити рулон?",
+     "Так, але шукайте той самий номер партії (lot або run number), інакше колір може відрізнятися. У Spoonflower кожне замовлення це окрема партія. Якщо лишилися тільки вузькі шматки, спершу спробуйте обрізки й вирізані листки."
+    ],
+    [
+     "Шпалери відходять у кутку. Як це зупинити?",
+     "Тут виробники сперечаються. NuWallpaper радить різати шпалери в кутку, а не загортати. Spoonflower радить загорнути за кут на кілька дюймів. Робіть так, як написано в аркуші з вашого рулону. Якщо край уже відійшов, Wall Blush радить притиснути його шпателем, а потім прогріти феном на слабкому режимі."
+    ],
+    [
+     "Як прибрати бульбашки?",
+     "Розгладжуйте від середини до країв. Якщо бульбашка лишилася, відклейте смугу до неї й покладіть знову. Tempaper і Wall Blush дозволяють ще проколоти її шпилькою і випустити повітря."
+    ],
+    [
+     "За кілька днів між смугами з'явилася щілина. Чому?",
+     "NuWallpaper пояснює: шпалери трохи стискаються назад. Тому там просять класти смуги внапуск приблизно на 1/32 дюйма (менше 1 мм) і не розтягувати їх. Листок поверх щілини теж має її сховати, але ми пробували прийом лише там, де не зійшовся малюнок."
+    ],
+    [
+     "Стіна з фактурою «апельсинова шкірка». Шпалери втримаються?",
+     "Не розраховуйте на це. York, NuWallpaper і NextWall проти фактурних стін. Для Tempaper апельсинова шкірка це межа. Chasing Paper пише, що навіть на ній добре не вийде. Наклейте зразок і почекайте кілька днів, а вже потім купуйте рулони."
+    ]
+   ],
+   "brands_h": "12 брендів, для яких прийом може підійти",
+   "brands_p": "Усі вони продають у США самоклейні шпалери з великим листям або квітами. Самі ми клеїли один із них, York. Решта тут за типом шпалер, а не за нашими замовленнями.",
+   "brands_cols": [
+    "Бренд",
+    "Наступна смуга",
+    "Свіжа фарба",
+    "На чому спотикаються"
+   ],
+   "brands": [
+    [
+     "Внапуск на волосинку, близько 1/32 дюйма (менше 1 мм)",
+     "4 тижні",
+     "Це шпалери з нашого коридору. На фактурній стіні не тримаються."
+    ],
+    [
+     "Внапуск, близько 1/32 дюйма (менше 1 мм)",
+     "4 тижні",
+     "Без напуску або якщо тягнути, шпалери стиснуться й лишать щілину."
+    ],
+    [
+     "Врівень із краєм",
+     "4 тижні",
+     "Якщо липкі боки злиплися, розділити їх дуже важко. Усі рулони мають бути з одним run number."
+    ],
+    [
+     "Врівень із краєм",
+     "Не вказано",
+     "Потягнете, і малюнок не зійдеться. Не для фактурних стін."
+    ],
+    [
+     "На сторінці товару не вказано",
+     "Не вказано",
+     "Потрібна гладка стіна, поґрунтована й пофарбована."
+    ],
+    [
+     "За інструкцією York, близько 1/32 дюйма (менше 1 мм)",
+     "4 тижні, за York",
+     "У Garden Party малюнок повторюється кожні 24 дюйми (61 см): на коротких шматках багато обрізків."
+    ],
+    [
+     "Врівень із краєм. Де буває то спекотно, то холодно, внапуск на 1/8 дюйма (3 мм)",
+     "30 днів",
+     "Не для матової фарби."
+    ],
+    [
+     "Внапуск, близько 1/2 дюйма (1 см)",
+     "30 днів",
+     "Не для мийної фарби та фарби no-VOC. Замовляйте все одразу."
+    ],
+    [
+     "Внапуск, близько 1/2 дюйма (1 см)",
+     "4 тижні",
+     "Напуск не зрізайте: малюнок розрахований на нього."
+    ],
+    [
+     "Врівень із краєм або внапуск, близько 1/16 дюйма (1,5 мм)",
+     "4 тижні",
+     "Не тягніть і не давайте липким бокам торкнутися один одного."
+    ],
+    [
+     "Край до краю, без напуску",
+     "4–6 тижнів",
+     "На фактурі orange peel і knockdown добре не вийде."
+    ],
+    [
+     "Край до краю, без напуску",
+     "Щонайменше 2 тижні",
+     "Перші смуги розкладіть на підлозі й перевірте малюнок."
+    ]
+   ],
+   "brands_note": [
+    "Якщо виробник сам просить напуск, шпалери поверх шпалер для нього норма, і листок на стику лише невеликий крок далі. Chasing Paper і Livette's просять клеїти зовсім без напуску. Там листок іде проти інструкції, тому лишіть його для збою, який інакше не виправити. Ніхто з цих виробників наш прийом не перевіряв і не радив. Спершу спробуйте на обрізку.",
+    "Прийом не підійде для смужок, геометрії, дуже дрібного малюнка та шпалер із натуральних волокон (grasscloth). Шпалери на клею, наприклад рулони Graham & Brown, де клеєм мастять стіну, це інша робота: там смуги стають край до краю, і листки ми на них не пробували."
+   ]
   },
   "es": {
    "eyebrow": "De un trabajo nuestro, contado por quienes lo pegaron",
    "title": "Papel tapiz autoadhesivo en un pasillo pequeño: el dibujo no coincide",
    "h1": "Papel tapiz autoadhesivo en un pasillo pequeño: qué hacer si el dibujo no coincide",
-   "desc": "Un pasillo diminuto lleno de puertas se comió dos rollos y pedía más. Cómo contar los rollos por tiras y cómo tapar el dibujo cortado con hojas recortadas.",
+   "desc": "Dos rollos no alcanzaron para un pasillo diminuto. Cuente los rollos por tiras, tape el dibujo cortado y vea qué piden 12 marcas, de NuWallpaper a Spoonflower.",
    "lead": "En los pedazos angostos, deje de perseguir el dibujo. Pegue lo que quepa, luego recorte hojas o flores enteras de los sobrantes y póngalas donde el dibujo se corta. Así terminamos un pasillo en el que dos rollos no alcanzaron.",
    "meta": "Trabajo nuestro en el condado de Palm Beach, terminado el 28 de diciembre de 2026. Dos personas, dos visitas.",
    "ask": "Contar los rollos",
@@ -668,7 +974,7 @@
    ],
    "next_p": "Trabajamos en Miami-Dade, Broward y Palm Beach. ¿Vive en otro lugar? El truco es suyo.",
    "src_h": "Quién pagó y de dónde salen los datos",
-   "src": "Nadie pagó por esta página. El cliente compró el papel y nos pagó el trabajo. La historia y las fotos son nuestras. Lo de la pared limpia y las 4 semanas es de York Wallcoverings, los 30 días son de Spoonflower y el número de lote, de Sherwin-Williams. Los leímos en diciembre de 2026. Double Duty Crew no está afiliada a ninguna de estas empresas.",
+   "src": "Nadie pagó por esta página. El cliente compró el papel y nos pagó el trabajo. La historia y las fotos son nuestras. Lo de la pared limpia y las 4 semanas es de York Wallcoverings, los 30 días son de Spoonflower y el número de lote, de Sherwin-Williams. Los leímos en diciembre de 2026. La tabla de marcas y las respuestas salen de las instrucciones y páginas de cada fabricante, leídas el 29 de diciembre de 2026. Las instrucciones cambian, así que manda la hoja que viene en su rollo. Double Duty Crew no está afiliada a ninguna de estas empresas.",
    "share_h": "¿Conoce a alguien que va a empapelar un pasillo?",
    "share_p": "Envíeselo antes de que compre los rollos.",
    "card": [
@@ -680,7 +986,123 @@
    "form_p": "Deje su número. Respondemos en menos de una hora, de 8 AM a 8 PM, miramos sus fotos y le damos un solo precio antes de la visita.",
    "form_photo": "Después de la solicitud, envíe fotos de las paredes y de la etiqueta del rollo al [PH].",
    "link": "Papel tapiz en un pasillo pequeño: dos rollos no alcanzaron",
-   "follow": "Las guías nuevas también salen en"
-  }
+   "follow": "Las guías nuevas también salen en",
+   "trouble_h": "Cuando algo sale mal",
+   "trouble_p": "Seis problemas en los que la gente se atasca. Si el consejo es de un fabricante, decimos de cuál.",
+   "trouble": [
+    [
+     "El dibujo no coincide entre dos tiras. ¿Qué hago?",
+     "Despegue la tira y póngala de nuevo: la mayoría de estos papeles lo permite. No la estire. NuWallpaper, NextWall y Hygge & West avisan que el papel estirado no va a coincidir. Mire también la etiqueta: si dice drop match, la tira siguiente suele empezar media repetición más abajo. Si solo falla un pedazo angosto, tape el corte con una hoja recortada."
+    ],
+    [
+     "Se me acabó el papel. ¿Puedo comprar un rollo más y ya?",
+     "Sí, pero busque el mismo número de lote (lot o run number), o el color puede variar. En Spoonflower cada pedido es un lote aparte. Si solo quedan pedazos angostos, pruebe antes con los sobrantes y las hojas recortadas."
+    ],
+    [
+     "El papel se levanta en la esquina. ¿Cómo lo evito?",
+     "Aquí los fabricantes no se ponen de acuerdo. NuWallpaper dice que corte el papel en la esquina en vez de doblarlo. Spoonflower dice que lo doble unas pulgadas hacia la otra pared. Siga la hoja que vino con su rollo. Si el borde ya se levantó, Wall Blush sugiere presionarlo con la espátula y luego usar un secador en temperatura baja."
+    ],
+    [
+     "¿Cómo quito las burbujas?",
+     "Alise del centro hacia los bordes. Si queda una burbuja, despegue la tira hasta ahí y póngala otra vez. Tempaper y Wall Blush también permiten un agujerito de alfiler para sacar el aire."
+    ],
+    [
+     "Unos días después se abrió un hueco entre las tiras. ¿Por qué?",
+     "NuWallpaper lo explica: el papel se encoge un poco. Por eso pide montar las tiras cerca de 1/32 de pulgada y no estirarlas nunca. Una hoja sobre el hueco también debería taparlo, pero solo hemos usado el truco donde el dibujo no coincidía."
+    ],
+    [
+     "Mi pared tiene textura de cáscara de naranja (orange peel). ¿Se va a sostener?",
+     "No cuente con eso. York, NuWallpaper y NextWall no recomiendan paredes con textura. Para Tempaper, la cáscara de naranja es el límite. Chasing Paper dice que ni siquiera ahí queda bien. Pegue una muestra y déjela unos días antes de comprar los rollos."
+    ]
+   ],
+   "brands_h": "12 marcas a las que puede servirles este truco",
+   "brands_p": "Todas venden en EE. UU. papel autoadhesivo con hojas o flores grandes. Nosotros hemos pegado una de ellas, York. Las demás están aquí por el tipo de papel, no por trabajos nuestros.",
+   "brands_cols": [
+    "Marca",
+    "La tira siguiente",
+    "Pintura nueva",
+    "Dónde se falla"
+   ],
+   "brands": [
+    [
+     "Montada apenas, cerca de 1/32 in",
+     "4 semanas",
+     "Es el papel de nuestro pasillo. No se sostiene en una pared con textura."
+    ],
+    [
+     "Montada cerca de 1/32 in",
+     "4 semanas",
+     "Si no la monta o la estira, puede encogerse y dejar un hueco."
+    ],
+    [
+     "Al ras del borde",
+     "4 semanas",
+     "Si dos lados adhesivos se tocan, es muy difícil separarlos. Todos los rollos deben tener el mismo run number."
+    ],
+    [
+     "Al ras del borde",
+     "No lo indica",
+     "Si la estira, el dibujo no coincide. No es para paredes con textura."
+    ],
+    [
+     "La página del producto no lo indica",
+     "No lo indica",
+     "Necesita una pared lisa, con imprimación y pintura."
+    ],
+    [
+     "Según las instrucciones de York, cerca de 1/32 in",
+     "4 semanas, según York",
+     "Garden Party se repite cada 24 in: en pedazos cortos se desperdicia mucho."
+    ],
+    [
+     "Al ras del borde. Si la temperatura del cuarto cambia mucho, montada 1/8 in",
+     "30 días",
+     "No es para pintura mate."
+    ],
+    [
+     "Montada cerca de 1/2 in",
+     "30 días",
+     "No sirve sobre pintura lavable ni no-VOC. Pida todo de una vez."
+    ],
+    [
+     "Montada cerca de 1/2 in",
+     "4 semanas",
+     "No recorte lo que queda montado: el dibujo cuenta con eso."
+    ],
+    [
+     "Al ras del borde, o montada cerca de 1/16 in",
+     "4 semanas",
+     "No la estire ni deje que los lados adhesivos se toquen."
+    ],
+    [
+     "Borde con borde, sin montar",
+     "De 4 a 6 semanas",
+     "En paredes orange peel o knockdown no queda bien."
+    ],
+    [
+     "Borde con borde, sin montar",
+     "2 semanas como mínimo",
+     "Ponga los primeros paneles en el piso y revise el dibujo."
+    ]
+   ],
+   "brands_note": [
+    "Si el fabricante mismo pide montar las tiras, el papel sobre papel ya es parte del plan, y una hoja sobre la unión es apenas un paso más. Chasing Paper y Livette's piden no montar nada. Ahí la hoja va contra las instrucciones, así que guárdela para un corte que no se pueda arreglar de otra forma. Ninguno de estos fabricantes ha probado ni recomendado nuestro truco. Pruébelo antes en un sobrante.",
+    "El truco no sirve con rayas, figuras geométricas, dibujos muy pequeños ni papel de fibras naturales (grasscloth). El papel que se pega con cola, como los rollos de Graham & Brown en los que se encola la pared, es otro trabajo: ahí las tiras van borde con borde, y no hemos probado las hojas."
+   ]
+  },
+  "brands": [
+   "York, Candice Olson",
+   "NuWallpaper",
+   "RoomMates",
+   "NextWall",
+   "Threshold (Target)",
+   "Rifle Paper Co.",
+   "Tempaper",
+   "Spoonflower",
+   "Wall Blush",
+   "Hygge & West",
+   "Chasing Paper",
+   "Livette's"
+  ]
  }
 ]
