@@ -35,7 +35,9 @@ Plus technical: `llms.txt`, AI crawlers allowed in `robots.txt`, IndexNow ping o
 3. **Ship site fixes** for gaps the site can close: a new answer page, a better first paragraph, a city × service pair, schema, sameAs. One PR, rebuilt `docs/`, rules checked (below).
 4. **Push human tasks** into the crew Telegram group, topic «🏗 Бизнес», through the HQ intake on Oleg's Mac: `POST http://127.0.0.1:8420/m/house/task` with `{key, text (RU), owner: oleg|vova|both, due, source: "geo"}`. Keys are stable (`geo:<lever>:<what>`), so re-sending is safe.
 5. **Feed the content factory.** A new question worth a video needs a page; link a tracked query to it with `page` in `queries.json`. Go through the `new` entries of `question-proposals.json` too. The build then lists it in `geo/questions.json` (see `ANSWER-LAYER.md`). If an answer cites our video, add `"video_cited": ["engine"]` to the query in the run file, or `"carousel_cited"` for a carousel post. Queries linked to a page with a video or a carousel are measured every week, or its effect stays unknown.
-6. **Report** to Oleg in one short message: score, delta, what shipped, what needs him.
+6. **Grow the links between pages** by `principles/LINKS.md`: `python3 src/links.py` prints the pages with the fewest ways in and the closest places for a link. Give three of them a new link, first the pages with
+   impressions in Search Console; on a full page it replaces the weakest one. Rewrite the lines of pages read 100+ times in 28 days whose `link_*` events are zero (GA4). Read every new line alone, in all four languages, before the pull request.
+7. **Report** to Oleg in one short message: score, delta, what shipped (with the number of new and rewritten links), what needs him.
 
 ## Rules (never break)
 

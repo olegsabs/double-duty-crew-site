@@ -706,28 +706,28 @@
     "to": "/answers/condo-building-rules-handyman/",
     "kind": "same",
     "at": "boxes",
-    "en": "Five of the boxes weigh 507 pounds together: what to ask your building about the elevator",
+    "en": "Five boxes weigh 507 pounds together: what to ask your building about the elevator",
     "ru": "Пять коробок вместе весят 507 фунтов (230 кг): что спросить у здания про лифт",
     "uk": "П'ять коробок разом важать 507 фунтів (230 кг): що запитати в будинку про ліфт",
-    "es": "Cinco de las cajas pesan juntas 507 libras (230 kg): qué preguntar en el edificio sobre el ascensor"
+    "es": "Cinco cajas pesan 507 libras (230 kg): qué preguntar al edificio sobre el ascensor"
    },
    {
     "to": "/answers/baby-proofing-anchor-furniture-tv/",
     "kind": "also",
     "at": "diy",
-    "en": "Why anchor a wardrobe 81 inches tall, and what holds it in a concrete wall?",
-    "ru": "Зачем крепить шкаф высотой 81 дюйм и что держит его в бетонной стене?",
-    "uk": "Навіщо кріпити шафу заввишки 81 дюйм і що тримає її в бетонній стіні?",
-    "es": "¿Por qué fijar un armario de 81 pulgadas de alto y qué lo sujeta en una pared de concreto?"
+    "en": "What anchors a tall wardrobe to a concrete wall, and what it costs",
+    "ru": "Чем крепят высокий шкаф к бетонной стене и сколько это стоит",
+    "uk": "Чим кріплять високу шафу до бетонної стіни і скільки це коштує",
+    "es": "Con qué se fija un armario alto a una pared de concreto y cuánto cuesta"
    },
    {
     "to": "/services/setup-day/",
     "kind": "also",
     "at": "choosing",
-    "en": "More than a wardrobe to build? One day, one price",
-    "ru": "Собирать надо не только шкаф? Один день, одна цена",
-    "uk": "Збирати треба не лише шафу? Один день, одна ціна",
-    "es": "¿Hay más que armar además del armario? Un día, un precio"
+    "en": "A bed, a TV, curtains waiting too? Two of us for a day, one price",
+    "ru": "Кроме шкафа ждут кровать, телевизор, шторы? Мы вдвоём на день, цена одна",
+    "uk": "Крім шафи чекають ліжко, телевізор, штори? Ми вдвох на день, ціна одна",
+    "es": "¿Además del armario hay cama, TV y cortinas? Los dos por un día, un precio"
    }
   ],
   "linked_from": [
@@ -809,32 +809,34 @@
     "to": "/answers/hide-tv-wires-condo/",
     "kind": "also",
     "at": "wires",
-    "en": "The same problem under a TV: how the wires get hidden",
-    "ru": "Та же беда под телевизором: как прячут провода",
-    "uk": "Та сама біда під телевізором: як ховають дроти",
-    "es": "El mismo problema debajo de un TV: cómo se esconden los cables"
+    "en": "Wires showing under your TV too? How they get hidden without opening the wall",
+    "ru": "Провода под телевизором тоже на виду? Как их прячут, не вскрывая стену",
+    "uk": "Дроти під телевізором теж на видноті? Як їх ховають, не розкриваючи стіну",
+    "es": "¿También se ven los cables bajo su TV? Cómo se esconden sin abrir la pared"
    },
    {
     "to": "/answers/furniture-assembly-cost-miami/",
     "kind": "price",
     "at": "diy",
-    "en": "And the bed, the dresser and the desk: what does each cost to assemble?",
-    "ru": "А кровать, комод и стол: сколько стоит собрать каждую вещь?",
-    "uk": "А ліжко, комод і стіл: скільки коштує зібрати кожну річ?",
-    "es": "¿Y la cama, la cómoda y el escritorio: cuánto cuesta armar cada uno?"
+    "en": "Rather keep your evening? What we charge to build a bed, a dresser, a desk",
+    "ru": "Жалко вечера? Сколько стоит у нас сборка кровати, комода, стола",
+    "uk": "Шкода вечора? Скільки коштує в нас складання ліжка, комода, стола",
+    "es": "¿Prefiere no gastar la tarde? Cuánto cobramos por armar cama, cómoda y escritorio"
    },
    {
     "to": "/services/setup-day/",
     "kind": "also",
     "at": "choosing",
-    "en": "A bed and a dresser too? One day, one price",
-    "ru": "Ещё кровать и комод? Один день, одна цена",
-    "uk": "Ще ліжко і комод? Один день, одна ціна",
-    "es": "¿También una cama y una cómoda? Un día, un precio"
+    "en": "Furnishing the whole room? Two of us for a day, price set in advance",
+    "ru": "Обставляете всю комнату? Мы вдвоём на день, цена известна заранее",
+    "uk": "Облаштовуєте всю кімнату? Ми вдвох на день, ціна відома заздалегідь",
+    "es": "¿Amuebla todo el cuarto? Los dos por un día, precio fijado de antemano"
    }
   ],
   "linked_from": [
-   "/services/furniture-assembly/", "/answers/furniture-assembly-cost-miami/", "/services/setup-day/"
+   "/services/furniture-assembly/",
+   "/answers/furniture-assembly-cost-miami/",
+   "/services/setup-day/"
   ],
   "en": {
    "eyebrow": "Reviewed by the people who built them",

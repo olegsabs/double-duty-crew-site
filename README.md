@@ -77,6 +77,11 @@ two widths each, no faces and nothing that tells the home apart. The share pictu
 `static/guides-rolls.js`. An interactive scene goes into `SCENES` and stands right after the trick.
 The wallpaper guide has one: the leaf wall, `src/leaf_wall.py`, files in `src/static/leaf-wall/`, how it is drawn, baked and built in `src/leaf_wall_3d/README.md`.
 
+## Links between pages (`src/links.py`, `src/links.json`)
+
+Rules for the words and the places: `principles/LINKS.md`. A new answer, guide or review goes out only with its own links and with two pages that lead to it; otherwise the build stops and prints the places
+where a link fits. `python3 src/links.py` shows the pages with the fewest ways in, `python3 src/links.py words` prints every line alone, `python3 src/test_links.py` checks the guard itself.
+
 ## Memory wall (`src/memory_wall.py`, `src/memory_wall.json`)
 
 A page of its own: 3, 5, 10 or 15 of the visitor's photos printed, framed and hung for one price. It is closed until the LLC exists.

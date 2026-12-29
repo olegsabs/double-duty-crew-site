@@ -68,10 +68,11 @@
    {
     "to": "/answers/drywall-hole-patch-cost-condo/",
     "kind": "price",
-    "en": "A hole in that wall first? What we do for $[R3]",
-    "ru": "Сначала дырка в стене? Что мы сделаем за $[R3]",
-    "uk": "Спершу дірка в стіні? Що ми зробимо за $[R3]",
-    "es": "¿Hay un hueco en esa pared? Qué hacemos por $[R3]"
+    "en": "A hole in that wall? We patch it before the wallpaper: up to 6 inches, $[R3]",
+    "ru": "В стене дырка? Заделаем её до поклейки обоев: до 15 см за $[R3]",
+    "uk": "У стіні дірка? Закладемо її, перш ніж клеїти шпалери: до 15 см за $[R3]",
+    "es": "¿Un hueco en la pared? Lo reparamos antes del papel tapiz: hasta 15 cm, $[R3]",
+    "at": "s1"
    }
   ],
   "en": {
