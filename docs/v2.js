@@ -692,11 +692,6 @@ const locales = {
     "Показати всі ціни",
     "Ver todos los precios"
   ],
-  "form.more": [
-    "Добавить детали, если хочется",
-    "Додати деталі, якщо хочеться",
-    "Agregar detalles, si quiere"
-  ],
   "tag.tv": [
     "Телевизор",
     "Телевізор",
@@ -758,9 +753,9 @@ const locales = {
     "Elige una tarea"
   ],
   "plan.otherHelp": [
-    "Опишите задачу ниже, и мы пришлём цену по SMS.",
-    "Опишіть завдання нижче, і ми надішлемо ціну в SMS.",
-    "Describe la tarea abajo y te enviaremos un precio por mensaje."
+    "Опишите задачу ниже, и мы назовём цену.",
+    "Опишіть завдання нижче, і ми назвемо ціну.",
+    "Describe la tarea abajo y te daremos un precio."
   ],
   "plan.summary": [
     "Ваш визит",
@@ -818,14 +813,14 @@ const locales = {
     "Tipo de pared"
   ],
   "plan.note": [
-    "Коснитесь предмета в комнате. До выезда подтвердим полную стоимость по SMS.",
-    "Торкніться предмета в кімнаті. До виїзду підтвердимо повну вартість у SMS.",
-    "Toca un objeto de la habitación. Confirmamos el precio total por mensaje antes de ir."
+    "Коснитесь предмета в комнате. Полную стоимость подтвердим до выезда.",
+    "Торкніться предмета в кімнаті. Повну вартість підтвердимо до виїзду.",
+    "Toca un objeto de la habitación. Confirmamos el precio total antes de ir."
   ],
   "plan.checkNote": [
-    "Проверим список и пришлём итоговую цену.",
-    "Перевіримо список і надішлемо остаточну ціну.",
-    "Revisaremos tu lista y te enviaremos un precio fijo."
+    "Проверим список и назовём итоговую цену.",
+    "Перевіримо список і назвемо остаточну ціну.",
+    "Revisaremos tu lista y te daremos un precio fijo."
   ],
   "plan.limit": [
     "Сократите комментарий, чтобы весь план вошёл в заявку.",
@@ -912,35 +907,15 @@ const locales = {
     "Заявка у нас.",
     "Recibido. Su solicitud ya está con nosotros."
   ],
+  "okPhoto": [
+    "С фото назовём цену быстрее: отправьте его на",
+    "З фото назвемо ціну швидше: надішліть його на",
+    "Con una foto le damos el precio más rápido: envíela al"
+  ],
   "okP": [
-    "С 8:00 до 20:00 пришлём фиксированную цену в течение часа, позже — утром. Фото поможет: отправьте его на ",
-    "З 8:00 до 20:00 надішлемо фіксовану ціну протягом години, пізніше — вранці. Фото допоможе: надішліть його на ",
-    "Le enviamos un precio fijo en menos de una hora entre 8 am y 8 pm, y a primera hora de la mañana fuera de ese horario. Una foto ayuda: envíela al "
-  ],
-  "talk.or": [
-    "Или прямо сейчас",
-    "Або просто зараз",
-    "O contáctenos ahora mismo"
-  ],
-  "talk.photo": [
-    "Прислать фото",
-    "Надіслати фото",
-    "Envíenos una foto"
-  ],
-  "talk.photoWhy": [
-    "Покажите задачу, и мы назовём точную цену",
-    "Покажіть завдання, і ми назвемо точну ціну",
-    "Muéstrenos el trabajo y le decimos el precio exacto"
-  ],
-  "talk.call": [
-    "Позвонить",
-    "Зателефонувати",
-    "Llamar"
-  ],
-  "talk.callWhy": [
-    "Спросите голосом и сразу выберите день",
-    "Запитайте голосом і одразу оберіть день",
-    "Pregunte lo que quiera y elija el día"
+    "С 8:00 до 20:00 ответим в течение часа, позже — утром.",
+    "З 8:00 до 20:00 відповімо протягом години, пізніше — вранці.",
+    "Respondemos en menos de una hora entre 8 am y 8 pm, y a primera hora de la mañana fuera de ese horario."
   ],
   "form.service": [
     "Услуга",
@@ -952,30 +927,15 @@ const locales = {
     "Місто",
     "Ciudad"
   ],
-  "form.when": [
-    "Когда",
-    "Коли",
-    "Cuándo"
-  ],
   "form.details": [
     "Что сделать",
     "Що зробити",
     "Qué hay que hacer"
   ],
-  "form.building": [
-    "Здание или название кондо (необязательно)",
-    "Будівля або назва кондо (необов'язково)",
-    "Edificio o nombre del condominio (opcional)"
-  ],
   "form.name": [
     "Имя",
     "Ім'я",
     "Su nombre"
-  ],
-  "form.phone": [
-    "Мобильный номер",
-    "Мобільний номер",
-    "Número de celular"
   ],
   "form.optin": [
     "Я согласен(на) получать SMS и звонки (в том числе от ИИ-ассистента) от Double Duty Crew по моей заявке. Частота сообщений бывает разной, может взиматься плата за сообщения и передачу данных. Ответьте STOP, чтобы отказаться, HELP, чтобы получить помощь.",
@@ -996,11 +956,6 @@ const locales = {
     "Условия SMS",
     "Умови SMS",
     "Términos de SMS"
-  ],
-  "form.photo": [
-    "Есть фото? Отправьте заявку, потом пришлите фото сообщением на (754) 231-0767.",
-    "Є фото? Надішліть заявку, потім надішліть фото повідомленням на (754) 231-0767.",
-    "¿Tiene una foto? Envíe la solicitud y luego mande la foto por mensaje al (754) 231-0767."
   ],
   "how.kicker": [
     "В вашей квартире",
@@ -1256,26 +1211,6 @@ const locales = {
     "Другое",
     "Інше",
     "Otra cosa"
-  ],
-  "when1": [
-    "Как можно скорее",
-    "Якнайшвидше",
-    "Lo antes posible"
-  ],
-  "when2": [
-    "На этой неделе",
-    "Цього тижня",
-    "Esta semana"
-  ],
-  "when3": [
-    "На следующей неделе",
-    "Наступного тижня",
-    "La próxima semana"
-  ],
-  "when4": [
-    "Пока только цена",
-    "Поки лише ціна",
-    "Solo quiero el precio"
   ],
   "page.title": [
     "Double Duty Crew | Услуги для квартир на юго-востоке Флориды",
@@ -1762,6 +1697,12 @@ function saveDraft() {
   draft.when = f.elements.when.selectedIndex;
   const c = f.elements.city;
   if (c.selectedIndex > 0) { if (c.selectedIndex === c.options.length - 1) draft.cityOther = 1; else draft.cityName = c.value; }
+  // What was typed, tapped and counted on the inner pages stays theirs (ask.js); this page's words go under an empty name.
+  let old = {};
+  try { old = JSON.parse(localStorage.getItem('ddc_draft')) || {}; } catch {}
+  draft.notes = { ...old.notes, '': draft.details };
+  draft.items = old.items;
+  draft.list = old.list;
   try { localStorage.setItem('ddc_draft', JSON.stringify(draft)); } catch {}
 }
 
@@ -1789,9 +1730,11 @@ function saveDraft() {
     form.elements.optin.checked = false;
     if (!draft?.t) return;
     if (Date.now() - draft.t > 7 * 864e5) return clearDraft();
-    for (const key of ['details', 'building', 'name', 'phone']) {
+    for (const key of ['building', 'name', 'phone']) {
       if (typeof draft[key] === 'string') form.elements[key].value = draft[key];
     }
+    // Words typed on another page belong to that page's request. A draft with neither notes nor a plan is an old one that mixed them.
+    notes.value = draft.notes?.[''] ?? (draft.plan ? draft.details : '') ?? '';
     // The service is saved by its key; a number is a draft from before the keys, and the first six places have not changed here.
     const options = [...form.elements.service.options];
     const picked = typeof draft.service === 'string' ? options.findIndex(o => o.dataset.key === draft.service) : draft.service;
@@ -1803,9 +1746,6 @@ function saveDraft() {
     else if (draft.cityName) [...c.options].forEach((o, i) => { if (i && o.value === draft.cityName) c.selectedIndex = i; });
     phone.setCustomValidity('');
     restorePlan(draft.plan ?? null);
-    // What was filled in earlier must be seen before it is sent again.
-    if (['details', 'building', 'name', 'city', 'when'].some(k => form.elements[k].value)
-      || (form.elements.service.value && !$('.v2-service').hidden)) $('.v2-more-info').open = true;
   }
   // The board in coast.js reads the city from the form; a restored draft sets it without a change event.
   const restored = () => { loadDraft(); document.dispatchEvent(new CustomEvent('v2draft')); };
@@ -1908,6 +1848,27 @@ function saveDraft() {
       startCheck();
     });
   }
+  // photos.js sends pictures before the request, each with a check of its own.
+  window.ddcHuman = cb => {
+    if (!onlineForm) return cb('');
+    const timer = setTimeout(() => verified(''), 45000);
+    const give = value => { clearTimeout(timer); waiting = null; token = ''; try { if (value && widget !== null) window.turnstile.reset(widget); } catch {} cb(value); };
+    if (token) return give(token);
+    waiting = give;
+    startCheck();
+  };
+  {
+    const row = form.querySelector('[data-photos]');
+    const load = () => {
+      const style = document.createElement('link'), script = document.createElement('script');
+      style.rel = 'stylesheet'; style.href = '/photos.css?v=' + row.dataset.v; script.src = '/photos.js?v=' + row.dataset.v;
+      document.head.append(style, script);
+    };
+    if (window.IntersectionObserver) {
+      const near = new IntersectionObserver(seen => { if (seen.some(e => e.isIntersecting)) { near.disconnect(); load(); } }, { rootMargin: '900px 0px' });
+      near.observe(row);
+    } else load();
+  }
   async function post(body) {
     const proof = await getToken();
     if (!proof) return null;
@@ -1933,7 +1894,7 @@ function saveDraft() {
   function fallback(body) {
     const where = [body.city, body.building].filter(Boolean).join(', ');
     const contact = [body.name, body.phone].filter(Boolean).join(', ');
-    message.value = [d.hi, [body.service, where].filter(Boolean).join(' — '), body.when, body.details,
+    message.value = [d.hi, [body.service, where].filter(Boolean).join(' — '), body.when, body.details, body.photos && window.ddcPhotos.url(),
       '— ' + contact, body.optin && d.optin].filter(Boolean).join('\n');
     const encoded = encodeURIComponent(message.value);
     const sms = 'sms:' + d.phone + '?&body=' + encoded;
@@ -1965,7 +1926,7 @@ function saveDraft() {
       phone: value('phone'), name: value('name'), service: value('service'),
       city: value('city'), building: value('building'), when: value('when'),
       details: planDetails().trim(), optin: !!data.get('optin'), website: value('website'),
-      lang: d.lang, page: location.pathname, attr, path: window.ddcPath?.()
+      lang: d.lang, page: location.pathname, attr, path: window.ddcPath?.(), photos: window.ddcPhotos?.ref()
     };
   }
   function setBusy(active) {
@@ -1978,12 +1939,15 @@ function saveDraft() {
   form.addEventListener('submit', async e => {
     e.preventDefault();
     if (busy) return;
-    const body = payload();
+    let body = payload();
     const digits = body.phone.replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '');
     phone.setCustomValidity(/^[2-9]\d{2}[2-9]\d{6}$/.test(digits) ? '' : d.phoneErr);
     if (!form.reportValidity()) return;
     sent.hidden = true;
     setBusy(true);
+    // Photos still on their way finish first, so the request carries them; no longer than 20 seconds.
+    if (window.ddcPhotos) await new Promise(done => window.ddcPhotos.settled(20000, done));
+    body = payload();
     const result = await post(body).catch(() => null);
     setBusy(false);
     token = '';
@@ -1991,12 +1955,14 @@ function saveDraft() {
     if (body.website) return;
     if (!result?.ok || !result.id) return fallback(body);
     track('lead', result.id);
+    sent.querySelector('[data-ok-photo]').hidden = !!body.photos;
     // A slow connection must not discard edits made since the submit click.
     if (JSON.stringify(body) === JSON.stringify(payload())) {
       form.reset();
       resetPlan();
       clearDraft();
     }
+    window.ddcPhotos?.sent();
     message.value = '';
     sent.querySelector('[data-msg-email]').removeAttribute('href');
     sent.querySelector('[data-msg-sms]').removeAttribute('href');

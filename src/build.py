@@ -17,6 +17,7 @@ from urllib.parse import quote
 import datetime
 
 from prices import P, brief, check_sources, fill
+import ask_form
 
 SITE = {
     "name": "Double Duty Crew",
@@ -850,94 +851,59 @@ def sec(title, body, sub="", cls="", sid=""):
             f'<header><h2>{title}</h2>{sub}</header><div>{body}</div></div></section>')
 
 
-# The request form asks for one tap and a phone number; the crew asks the rest in the conversation (principles/PRODUCT.md, 4).
-# Tiles name what people come for. Every service stays in the select behind them, which is also the way without scripts.
-PICK = ("furniture-assembly", "tv-mounting", "small-repairs", "heavy-lifting", "setup-day", "other")
+# The words of the request form; the form itself is in ask_form.py (principles/PRODUCT.md, 4).
 ASK = {
     "en": {"min_f": "Flat price agreed before we start. Visit minimum with furniture $[FVM].",
            "min_2": "Flat price agreed before we start. Visit minimum $[VM], with furniture $[FVM].",
-           "pick": "What do you need?", "names": ("Furniture", "TV on the wall", "Pictures, curtains, small fixes", "Something heavy", "A whole list", "Something else"),
+           "pick": "What do you need?",
            "p": "Tap a picture and leave your number. We reply within the hour, 8 am to 8 pm, and ask the rest then.",
            "p1": "Leave your number. We reply within the hour, 8 am to 8 pm, and ask the rest then.",
-           "more": "Add details, if you like", "or": "Or reach us right now", "name": "Your name",
+           "or": "Or reach us right now", "name": "Your name",
            "photo": ("Show us the job, and we name the exact price", "Snap the box label: the model gives you the exact price", "Snap the box label: we check it is the same model"), "call": "Ask your question and pick a day",
-           "ok": "We reply within the hour between 8 am and 8 pm, and first thing in the morning after that. A photo gets you a price faster: text it to "},
+           "ok": "We reply within the hour between 8 am and 8 pm, and first thing in the morning after that.",
+           "ok_photo": "A photo gets you a price faster: text it to"},
     "ru": {"min_f": "Цену согласуем до начала работ. Минимальный выезд с мебелью $[FVM].",
            "min_2": "Цену согласуем до начала работ. Минимальный выезд $[VM], с мебелью $[FVM].",
-           "pick": "Что сделать?", "names": ("Мебель", "Телевизор на стену", "Картины, шторы, мелочи", "Поднять тяжёлое", "Целый список дел", "Другое"),
+           "pick": "Что сделать?",
            "p": "Нажмите на картинку и оставьте номер. Ответим в течение часа, с 8:00 до 20:00, остальное спросим сами.",
            "p1": "Оставьте номер. Ответим в течение часа, с 8:00 до 20:00, остальное спросим сами.",
-           "more": "Добавить детали, если хочется", "or": "Или прямо сейчас", "name": "Имя",
+           "or": "Или прямо сейчас", "name": "Имя",
            "photo": ("Покажите задачу, и мы назовём точную цену", "Снимите этикетку на коробке: по модели назовём точную цену", "Снимите этикетку на коробке: проверим, та ли это модель"), "call": "Спросите голосом и сразу выберите день",
-           "ok": "С 8:00 до 20:00 ответим в течение часа, позже — утром. С фото назовём цену быстрее: отправьте его на "},
+           "ok": "С 8:00 до 20:00 ответим в течение часа, позже — утром.",
+           "ok_photo": "С фото назовём цену быстрее: отправьте его на"},
     "uk": {"min_f": "Ціну погоджуємо до початку робіт. Мінімальний виїзд із меблями $[FVM].",
            "min_2": "Ціну погоджуємо до початку робіт. Мінімальний виїзд $[VM], із меблями $[FVM].",
-           "pick": "Що зробити?", "names": ("Меблі", "Телевізор на стіну", "Картини, штори, дрібниці", "Підняти важке", "Цілий список справ", "Інше"),
+           "pick": "Що зробити?",
            "p": "Натисніть на картинку і залиште номер. Відповімо протягом години, з 8:00 до 20:00, решту запитаємо самі.",
            "p1": "Залиште номер. Відповімо протягом години, з 8:00 до 20:00, решту запитаємо самі.",
-           "more": "Додати деталі, якщо хочеться", "or": "Або просто зараз", "name": "Ім'я",
+           "or": "Або просто зараз", "name": "Ім'я",
            "photo": ("Покажіть завдання, і ми назвемо точну ціну", "Зніміть етикетку на коробці: за моделлю назвемо точну ціну", "Зніміть етикетку на коробці: перевіримо, чи це та модель"), "call": "Запитайте голосом і одразу оберіть день",
-           "ok": "З 8:00 до 20:00 відповімо протягом години, пізніше — вранці. З фото назвемо ціну швидше: надішліть його на "},
+           "ok": "З 8:00 до 20:00 відповімо протягом години, пізніше — вранці.",
+           "ok_photo": "З фото назвемо ціну швидше: надішліть його на"},
     "es": {"min_f": "Precio fijo acordado antes de empezar. Visita mínima con muebles $[FVM].",
            "min_2": "Precio fijo acordado antes de empezar. Visita mínima $[VM], con muebles $[FVM].",
-           "pick": "¿Qué necesita?", "names": ("Muebles", "TV en la pared", "Cuadros, cortinas, arreglos", "Algo pesado", "Una lista entera", "Otra cosa"),
+           "pick": "¿Qué necesita?",
            "p": "Toque una imagen y deje su número. Respondemos en menos de una hora, de 8 am a 8 pm, y lo demás lo preguntamos nosotros.",
            "p1": "Deje su número. Respondemos en menos de una hora, de 8 am a 8 pm, y lo demás lo preguntamos nosotros.",
-           "more": "Agregar detalles, si quiere", "or": "O contáctenos ahora mismo", "name": "Su nombre",
+           "or": "O contáctenos ahora mismo", "name": "Su nombre",
            "photo": ("Muéstrenos el trabajo y le decimos el precio exacto", "Fotografíe la etiqueta de la caja: con el modelo le damos el precio exacto", "Fotografíe la etiqueta de la caja: confirmamos que es el mismo modelo"), "call": "Pregunte lo que quiera y elija el día",
-           "ok": "Respondemos en menos de una hora entre 8 am y 8 pm, y a primera hora de la mañana fuera de ese horario. Con una foto le damos el precio más rápido: envíela al "},
+           "ok": "Respondemos en menos de una hora entre 8 am y 8 pm, y a primera hora de la mañana fuera de ese horario.",
+           "ok_photo": "Con una foto le damos el precio más rápido: envíela al"},
 }
 
 
 SERVICES_BY = {s["slug"]: s for s in SERVICES}
 
 
-def form(t, city=None, service=None, sub=None):
-    # Nothing is chosen for the visitor unless the page itself is about one service or one city.
-    # data-i lets a saved draft survive a language switch.
-    a = ASK[t["lang"]]
-    # What the photo is for: the exact price; on a review the price already stands, so only the model is checked.
-    why = a["photo"][2 if sub else 1 if service and service == SERVICES_BY["furniture-assembly"][t["lang"]]["name"] else 0]
-    def opt(n, picked=None):
-        return f"<option{' selected' if n == picked else ''}>{escape(n)}</option>"
-    pick = f'<option value="" disabled hidden{{}}>{escape(t["f_pick"])}</option>'
-    # data-key names the service the same way here and in the home page's form, so a saved draft finds it in either list.
-    svc_opts = pick.format("" if service else " selected")
-    svc_opts += "".join(f'<option data-key="{k}"{" selected" if n == service else ""}>{escape(n)}</option>'
-                        for k, n in [(s["slug"], s[t["lang"]]["name"]) for s in SERVICES] + [("other", t["f_other"])])
-    # Cities come grouped by county; option order is the same in every language, so a draft keeps its place.
-    city_opts = (pick.format("" if city in ALL_CITIES else " selected")
-                 + "".join(f'<optgroup label="{escape(county)}">' + "".join(opt(n, city) for n in cs) + "</optgroup>" for county, cs in COUNTIES)
-                 + opt(t['f_other'], city))
-    when_opts = pick.format(" selected") + "".join(opt(n) for n in t["f_when_opts"])
-    # The visit minimum of the page's own service. Where the visit may or may not include furniture, both are named.
-    low = {SVC_BY_SLUG["furniture-assembly"][t["lang"]]["name"]: "min_f", None: "min_2", **{SVC_BY_SLUG[k][t["lang"]]["name"]: "min_2" for k in ("home-setup", "setup-day")}}.get(service, "f_min")
-    f_min = escape({"f_min": t["f_min"], **a}[low].replace("[VM]", str(VM)).replace("[FVM]", str(FVM)))
-    f_photo = escape(t["f_photo"].replace("[PH]", SITE["phone_display"]))
-    tiles = "" if service else (
-        f'<fieldset class="pick" data-pick hidden><legend>{escape(a["pick"])}</legend><div>'
-        + "".join(f'<button type="button" data-key="{k}" aria-pressed="false" data-ev="pick"><img src="/pick/{k}-1.webp" width="400" height="340" alt="" loading="lazy" decoding="async"><span>{escape(n)}</span></button>'
-                  for k, n in zip(PICK, a["names"])) + "</div></fieldset>")
-    body = f"""<form id="qform" class="ask1" data-clarity-mask="True" {form_data({**t, "ok_p": a["ok"]})}>
-      {tiles}
-      <label{' hidden' if service else ''} data-svc>{t['f_service']}<select name="service">{svc_opts}</select></label>
-      <label class="tel">{escape(t['f_phone'])}<input name="phone" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" required></label>
-      <details class="more" data-more><summary data-ev="form_more">{escape(a['more'])}</summary><div>
-      <label>{t['f_details']}<textarea name="details" rows="3" maxlength="600"></textarea><small class="fnote">{f_photo}</small></label>
-      <label class="half">{t['f_city']}<select name="city">{city_opts}</select></label>
-      <label class="half">{t['f_when']}<select name="when">{when_opts}</select></label>
-      <label>{a['name']}<input name="name" maxlength="60" autocomplete="given-name"></label></div></details>
-      <input type="hidden" name="building">
-      <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
-      <label class="optin"><input type="checkbox" name="optin" value="yes"><span>{escape(t['optin'])} <a href="/privacy/">{escape(t['pp'])}</a> · <a href="/terms/">{escape(t['terms'])}</a></span></label>
-      <div class="ts" data-ts></div>
-      <button class="btn btn-accent btn-wide" type="submit">{t['api_send']}</button>
-      <p class="hint"><b>{f_min}</b> {t['api_hint']}</p>
-      <div class="talk"><p>{escape(a['or'])}</p>
-      <div><a class="btn btn-light" href="{sms_href()}" data-ev="sms" aria-describedby="why-photo">{escape(t['text_btn'])}</a><small id="why-photo">{escape(why)}</small></div>
-      <div><a class="btn btn-light" href="tel:{SITE['phone_e164']}" data-ev="call" aria-describedby="why-call">{escape(t['call_btn'])}</a><small id="why-call">{escape(a['call'])}</small></div></div>
-    </form>"""
-    return sec(t["form_h"], body, sub or a["p1" if service else "p"], "quote", "quote")
+def visit_min(t, service):
+    """The visit minimum of the page's own service. Where the visit may or may not include furniture, both are named."""
+    name = {k: SVC_BY_SLUG[k][t["lang"]]["name"] for k in ("furniture-assembly", "home-setup", "setup-day")}
+    key = {name["furniture-assembly"]: "min_f", None: "min_2", name["home-setup"]: "min_2", name["setup-day"]: "min_2"}.get(service, "f_min")
+    return {"f_min": t["f_min"], **ASK[t["lang"]]}[key].replace("[VM]", str(VM)).replace("[FVM]", str(FVM)).replace(" $", "\u00a0$")
+
+
+def form(t, city=None, service=None, sub=None, about=None):
+    return ask_form.form(sys.modules[__name__], t, city, service, sub, about)
 
 
 def faq_html(t, pairs, after=""):
@@ -1347,6 +1313,11 @@ def home_v2(lang):
     # Form: endpoint, Turnstile key and phone come from SITE, the city list is the full one.
     body = re.sub(r'<form method="post" action="/api/lead" id="qform"[^>]*>',
                   f'<form method="post" action="{SITE["lead_api"]}" id="qform" data-clarity-mask="True" {form_data(t)}>', body, count=1)
+    once("<!-- photos and phone: written by ask_form.py -->", ask_form.photo_row(sys.modules[__name__], lang, ASK[lang]["photo"][0]).replace(" data-why", f' data-v="{ASSET_V}" data-why', 1) + "\n    " + ask_form.phone_field(t))
+    once("<!-- fold: written by ask_form.py -->", ask_form.fold_head(lang))
+    once("<!-- when: written by ask_form.py -->", ask_form.when_chips(t, f'<option value="" disabled hidden selected>{escape(t["f_pick"])}</option>'))
+    once("<!-- talk: written by ask_form.py -->", ask_form.talk(sys.modules[__name__], t))
+    once("<!-- ask.js: written by home_v2() in build.py -->", f'<script src="/ask.js?v={ASK_V}" defer></script>')
     a = body.index('<select name="city">') + len('<select name="city">')
     old = body[a:body.index("</select>", a)]
     pick, other = re.search(r'<option data-i18n="choose"[^>]*>[^<]*</option>', old).group(0), re.search(r'<option data-i18n="city13"[^>]*>[^<]*</option>', old).group(0)
@@ -1392,6 +1363,7 @@ def home_v2(lang):
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 {v2_fonts}<link rel="stylesheet" href="/v2.css?v={V2_V}">
+<link rel="stylesheet" href="/ask.css?v={ASK_V}">
 {film_head}{tracking()}{ld(business_ld())}
 </head>
 {body}</html>
@@ -1791,6 +1763,7 @@ def ads_form(t, a, name):
     return sec(escape(a["form_h"]), body, escape(a["form_p"]), "quote", "quote")
 
 
+ASK_V = _h.sha1(b"".join(open(os.path.join(_STATIC, f), "rb").read() for f in ("ask.css", "ask.js"))).hexdigest()[:8]
 LP_V = _h.sha1(b"".join(open(os.path.join(_STATIC, f), "rb").read() for f in ("lp.css", "lp.js"))).hexdigest()[:8]
 
 
@@ -2961,7 +2934,7 @@ def main(out):
         f.write(lic.replace("Embedded fallback for a three-file preview. ", "").replace("ESM, gzip.", "ESM.").encode() + gzip.decompress(base64.b64decode(packed)))
     write(out, "/v2.js", v2[:v2.rindex("/*", 0, i)] + "function packedThree(){return ''}" + v2[j + 2:])  # its texts name prices
     LK.check(_ME, set(urls))
-    for f in ("styles.css", "app.js", "track.js", "photos.js", "photos.css", "lp.css", "lp.js", "mw.css", "mw.js", "fw.css", "fw.js", "ks.css", "ks.js", "cw.css", "cw.js", "season.css", "season.js", "v2.css", "foot.css", "film.css", "film.js", "film-service.css", "film-fraunces.woff2", "film-fraunces-OFL.txt", "coast.css", "coast.js", "favicon.svg", "og.png", "apple-touch-icon.png"):
+    for f in ("styles.css", "app.js", "track.js", "photos.js", "photos.css", "ask.css", "ask.js", "lp.css", "lp.js", "mw.css", "mw.js", "fw.css", "fw.js", "ks.css", "ks.js", "cw.css", "cw.js", "season.css", "season.js", "v2.css", "foot.css", "film.css", "film.js", "film-service.css", "film-fraunces.woff2", "film-fraunces-OFL.txt", "coast.css", "coast.js", "favicon.svg", "og.png", "apple-touch-icon.png"):
         shutil.copy(os.path.join(here, "static", f), os.path.join(out, f))
     shutil.copytree(os.path.join(here, "static", "work"), os.path.join(out, "work"), dirs_exist_ok=True)
     shutil.copytree(os.path.join(here, "static", "lp"), os.path.join(out, "lp"), dirs_exist_ok=True)  # stock photos of the ad pages, sources in src/lp_photos.json

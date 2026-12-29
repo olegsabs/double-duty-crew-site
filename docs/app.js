@@ -141,28 +141,55 @@
       cb(t);
     }, 45000);
   };
-  if (document.querySelector('[data-photos]')) {
+  function photos() {
+    if (photos.asked) return;
+    photos.asked = true;
     var ver = ((document.querySelector('script[src^="/app.js"]') || {}).src || '').split('?')[1] || '';
     var pcss = el('link'), pjs = el('script');
     pcss.rel = 'stylesheet'; pcss.href = '/photos.css?' + ver;
     pjs.src = '/photos.js?' + ver;
     document.head.appendChild(pcss); document.head.appendChild(pjs);
   }
+  // Inside the request form the button is needed only when the visitor gets near it.
+  var early = document.querySelector('[data-photos]:not(#qform [data-photos])'), inForm = document.querySelector('#qform [data-photos]');
+  if (early || (inForm && !window.IntersectionObserver)) photos();
+  else if (inForm) {
+    var near = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { near.disconnect(); photos(); } }, { rootMargin: '900px 0px' });
+    near.observe(inForm);
+  }
 
-  function received(f, id) {
-    var d = f.dataset;
+  function received(f, id, shown) {
+    var d = f.dataset, ask = f.ddcAsk;
     track('lead', id);
     var old = f.parentNode.querySelector('.sent');
     if (old) old.remove();
     var box = el('div', 'sent');
     box.setAttribute('role', 'status');
+    if (ask) {
+      box.className = 'sent done';
+      var pic = el('img');
+      pic.src = '/pick/other-1.webp'; pic.alt = ''; pic.width = 400; pic.height = 340;
+      box.appendChild(pic);
+    }
     box.appendChild(el('h3', '', d.okH));
     var p = el('p', '', d.okP + ' ');
-    var tel = el('a', '', d.phoneDisplay);
-    tel.href = 'sms:' + d.phone;
-    p.appendChild(tel);
-    p.appendChild(document.createTextNode('.'));
+    // The way to send a photo is for those who have not just sent one.
+    if (!ask || !shown) {
+      if (ask) p.appendChild(document.createTextNode(d.okPhoto + ' '));
+      var tel = el('a', '', d.phoneDisplay);
+      tel.href = 'sms:' + d.phone;
+      p.appendChild(tel);
+      p.appendChild(document.createTextNode('.'));
+    }
     box.appendChild(p);
+    if (ask) {
+      var again = el('button', 'ask-again', d.again);
+      again.type = 'button';
+      again.addEventListener('click', function () { box.remove(); f.hidden = false; f.scrollIntoView({ block: 'start', behavior: 'smooth' }); });
+      box.appendChild(again);
+      f.hidden = true;
+      ask.reset();
+    }
     if (d.more) {  // ad pages: the way to the whole site opens after the request
       var row = el('div', 'sent-row'), more = el('a', 'btn btn-line', d.more);
       more.href = d.moreUrl;
@@ -183,6 +210,7 @@
   // The city is stored by name (city names are not translated), so the list can grow or be
   // reordered; a draft from before that only knew a position, and its city is not restored.
   var DRAFT = 'ddc_draft', DRAFT_DAYS = 7;
+  // The new form (ask.js) keeps the visitor's words apart by page and adds the tapped pictures.
   function draftSave(f) {
     var d = { t: Date.now() };
     ['details', 'building', 'name', 'phone'].forEach(function (n) { if (f.elements[n]) d[n] = f.elements[n].value; });
@@ -191,6 +219,11 @@
     if (f.elements.when) d.when = f.elements.when.selectedIndex;
     var c = f.elements.city;
     if (c && c.selectedIndex > 0) { if (c.selectedIndex === c.options.length - 1) d.cityOther = 1; else d.cityName = c.value; }
+    if (f.ddcAsk) {
+      var old = {};
+      try { old = JSON.parse(localStorage.getItem(DRAFT) || '{}') || {}; } catch (e) {}
+      f.ddcAsk.save(d, old.t && Date.now() - old.t < DRAFT_DAYS * 864e5 ? old : {});
+    }
     try { localStorage.setItem(DRAFT, JSON.stringify(d)); } catch (e) {}
   }
   function draftLoad(f) {
@@ -199,12 +232,7 @@
     if (!d || !d.t || Date.now() - d.t > DRAFT_DAYS * 864e5) return;
     ['details', 'building', 'name', 'phone'].forEach(function (n) {
       var box = f.elements[n];
-      if (!box || !d[n]) return;
-      // A page about one piece names it in the details itself; notes from another page go under it.
-      var own = n === 'details' && box.defaultValue;
-      box.value = own && d[n].indexOf(own) < 0 ? own + '\n' + d[n] : d[n];
-      // Notes that travel with the request must be seen.
-      if (n === 'details' && box.value !== box.defaultValue) unfold(f);
+      if (box && d[n] && !(n === 'details' && f.ddcAsk)) box.value = d[n];
     });
     var c = f.elements.city, ci = 0;
     if (c && d.cityOther) ci = c.options.length - 1;
@@ -221,33 +249,9 @@
       var own = [].some.call(sel.options, function (o, i) { return i > 0 && o.defaultSelected; });
       if (!own) sel.selectedIndex = pos[n];
     });
+    if (f.ddcAsk) f.ddcAsk.load(d);
+    document.dispatchEvent(new CustomEvent('ddc:draft'));
     // The consent box is never restored: consent to texts is ticked by the person each time.
-  }
-  function unfold(f) { var m = f.querySelector('[data-more]'); if (m) m.open = true; }
-  // The request form's pictures: a tap sets the service in the select behind them, a second tap takes it back.
-  function tiles(f) {
-    var box = f.querySelector('[data-pick]'), sel = f.elements.service;
-    if (!box || !sel) return;
-    var btns = [].slice.call(box.querySelectorAll('button'));
-    function paint() {
-      var o = sel.options[sel.selectedIndex], key = o && !o.disabled && o.getAttribute('data-key');
-      var seen = !key;
-      btns.forEach(function (b) { var on = b.dataset.key === key; seen = seen || on; b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
-      // A service from a saved draft that has no picture stays visible in the select.
-      f.querySelector('[data-svc]').hidden = seen;
-    }
-    btns.forEach(function (b) {
-      b.addEventListener('click', function () {
-        var on = b.getAttribute('aria-pressed') === 'true';
-        [].forEach.call(sel.options, function (o, i) { if (on ? i === 0 : o.getAttribute('data-key') === b.dataset.key) sel.selectedIndex = i; });
-        sel.dispatchEvent(new Event('change', { bubbles: true }));
-      });
-    });
-    f.addEventListener('change', paint);
-    f.addEventListener('reset', function () { setTimeout(paint); });
-    window.addEventListener('pageshow', paint);
-    box.hidden = false;
-    paint();
   }
   function draftClear() { try { localStorage.removeItem(DRAFT); } catch (e) {} }
 
@@ -260,7 +264,6 @@
     // On Back the browser puts its own remembered form values in after this script ran, or shows
     // the page from its back/forward cache without running it at all. The saved draft is newer.
     window.addEventListener('pageshow', function () { draftLoad(q); });
-    tiles(q);
     if (api) q.addEventListener('focusin', function () { tsLoad(q); });
     q.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -268,7 +271,7 @@
       var b = (d.get('building') || '').trim();
       var where = [d.get('city'), b].filter(Boolean).join(', ');
       var lines = [q.dataset.hi, [d.get('service'), where].filter(Boolean).join(' — '), d.get('when')].filter(Boolean);
-      var det = (d.get('details') || '').trim();
+      var det = q.ddcAsk ? q.ddcAsk.details() : (d.get('details') || '').trim();
       if (det) lines.push(det);
       var name = (d.get('name') || '').trim();
       var phone = (d.get('phone') || '').trim();
@@ -314,8 +317,9 @@
           clearTimeout(timer);
           if (!out.ok) return fallback();
           btn.disabled = false; btn.textContent = label;
+          var shown = !!(pics && pics.ref());
           if (pics) pics.sent();
-          received(q, out.id);
+          received(q, out.id, shown);
         }).catch(function () { clearTimeout(timer); fallback(); });
       }); });
     });
@@ -359,9 +363,11 @@
       var r = sum();
       var qf = document.getElementById('qform');
       if (!qf) return;
-      qf.elements.details.value = calc.dataset.msg + '\n' + r.parts.join('\n') + '\n' + calc.dataset.totalLabel + ': ' + (calc.dataset.from || '') + '$' + r.total.toLocaleString('en-US');
+      var usd = (calc.dataset.from || '') + '$' + r.total.toLocaleString('en-US');
+      var list = calc.dataset.msg + '\n' + r.parts.join('\n') + '\n' + calc.dataset.totalLabel + ': ' + usd;
       [].forEach.call(qf.elements.service.options, function (o) { if (o.textContent === calc.dataset.service) o.selected = true; });
-      unfold(qf);
+      if (qf.ddcAsk) qf.ddcAsk.plan(usd, r.parts, list);
+      else qf.elements.details.value = list;
       draftSave(qf);
       track('calc');
       var quote = document.getElementById('quote');

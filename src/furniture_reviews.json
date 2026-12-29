@@ -186,7 +186,7 @@
    "next_p": "We assemble in Miami-Dade, Broward and Palm Beach. Live elsewhere? The tips above are yours.",
    "form_h": "Book assembly of this wardrobe",
    "form_p": "Meble Aria 117\", two assemblers, {work}. Leave your number. We confirm within an hour, 8 AM to 8 PM, and pick the day together.",
-   "form_photo": "Different model or set? After the request, text a photo of the label on the box to [PH]. It shows the model and the number of boxes.",
+   "form_name": "Assembly: Meble Aria 117\" wardrobe", "form_photo": "The label on the box, if your model or set is different",
    "form_when": "The wardrobe has not arrived yet",
    "bar": "Book assembly, {work}",
    "card": [
@@ -350,7 +350,7 @@
    "next_p": "Собираем в Miami-Dade, Broward и Palm Beach. Живёте в другом месте? Советы выше ваши.",
    "form_h": "Заказать сборку этого шкафа",
    "form_p": "Meble Aria 117\", двое сборщиков, {work}. Оставьте номер. Ответим в течение часа, с 8:00 до 20:00, и вместе выберем день.",
-   "form_photo": "Другая модель или комплект? После заявки пришлите фото этикетки с коробки на [PH]. На ней модель и число коробок.",
+   "form_name": "Сборка шкафа Meble Aria 117\"", "form_photo": "Этикетка на коробке, если у вас другая модель или комплект",
    "form_when": "Шкаф ещё не привезли",
    "bar": "Собрать за {work}",
    "card": [
@@ -514,7 +514,7 @@
    "next_p": "Збираємо в Miami-Dade, Broward і Palm Beach. Живете деінде? Поради вище ваші.",
    "form_h": "Замовити збирання цієї шафи",
    "form_p": "Meble Aria 117\", двоє складальників, {work}. Залиште номер. Відповімо протягом години, з 8:00 до 20:00, і разом оберемо день.",
-   "form_photo": "Інша модель чи комплект? Після заявки надішліть фото етикетки з коробки на [PH]. На ній модель і кількість коробок.",
+   "form_name": "Збирання шафи Meble Aria 117\"", "form_photo": "Етикетка на коробці, якщо у вас інша модель чи комплект",
    "form_when": "Шафу ще не привезли",
    "bar": "Зібрати за {work}",
    "card": [
@@ -678,7 +678,7 @@
    "next_p": "Montamos en Miami-Dade, Broward y Palm Beach. ¿Vive en otro lugar? Los consejos de arriba son suyos.",
    "form_h": "Reservar el montaje de este armario",
    "form_p": "Meble Aria 117\", dos montadores, {work}. Deje su número. Respondemos en una hora, de 8:00 a 20:00, y elegimos el día juntos.",
-   "form_photo": "¿Otro modelo o conjunto? Después de la solicitud, envíe una foto de la etiqueta de la caja al [PH]. Muestra el modelo y el número de cajas.",
+   "form_name": "Armado del armario Meble Aria 117\"", "form_photo": "La etiqueta de la caja, si su modelo o conjunto es otro",
    "form_when": "El armario aún no ha llegado",
    "bar": "Montaje por {work}",
    "card": [
@@ -1017,7 +1017,7 @@
    "next_p": "We assemble in Miami-Dade, Broward and Palm Beach. Live elsewhere? The tips above are yours.",
    "form_h": "Book assembly of a vanity",
    "form_p": "A vanity with a mirror and lights, from {work}. Leave your number. We answer within an hour, 8 AM to 8 PM, give you the exact price and pick the day together.",
-   "form_photo": "After the request, text a photo of the label on the box to [PH]. The model on it gives us the exact price.",
+   "form_name": "Assembly: vanity with lights", "form_photo": "The label on the box: the model gives you the exact price",
    "form_when": "The vanity has not arrived yet",
    "bar": "Book assembly, from {work}",
    "card": [
@@ -1207,7 +1207,7 @@
    "next_p": "Собираем в Miami-Dade, Broward и Palm Beach. Живёте в другом месте? Советы выше ваши.",
    "form_h": "Заказать сборку столика",
    "form_p": "Столик с зеркалом и подсветкой, от {work}. Оставьте номер. Ответим в течение часа, с 8:00 до 20:00, назовём точную цену и вместе выберем день.",
-   "form_photo": "После заявки пришлите фото этикетки с коробки на [PH]. По модели на ней назовём точную цену.",
+   "form_name": "Сборка столика с подсветкой", "form_photo": "Этикетка на коробке: по модели назовём точную цену",
    "form_when": "Столик ещё не привезли",
    "bar": "Собрать от {work}",
    "card": [
@@ -1397,7 +1397,7 @@
    "next_p": "Збираємо в Miami-Dade, Broward і Palm Beach. Живете в іншому місці? Поради вище ваші.",
    "form_h": "Замовити збирання столика",
    "form_p": "Столик із дзеркалом і підсвіткою, від {work}. Залиште номер. Відповімо протягом години, з 8:00 до 20:00, назвемо точну ціну і разом оберемо день.",
-   "form_photo": "Після заявки надішліть фото етикетки з коробки на [PH]. За моделлю на ній назвемо точну ціну.",
+   "form_name": "Збирання столика з підсвіткою", "form_photo": "Етикетка на коробці: за моделлю назвемо точну ціну",
    "form_when": "Столик ще не привезли",
    "bar": "Зібрати від {work}",
    "card": [
@@ -1587,7 +1587,7 @@
    "next_p": "Armamos en Miami-Dade, Broward y Palm Beach. ¿Vive en otro lugar? Los consejos de arriba son suyos.",
    "form_h": "Reservar el armado de un tocador",
    "form_p": "Tocador con espejo y luces, desde {work}. Deje su número. Respondemos en menos de una hora, de 8 AM a 8 PM, le damos el precio exacto y elegimos el día juntos.",
-   "form_photo": "Después de la solicitud, envíe una foto de la etiqueta de la caja al [PH]. Con el modelo le damos el precio exacto.",
+   "form_name": "Armado del tocador con luces", "form_photo": "La etiqueta de la caja: con el modelo le damos el precio exacto",
    "form_when": "El tocador todavía no llegó",
    "bar": "Armar desde {work}",
    "card": [
