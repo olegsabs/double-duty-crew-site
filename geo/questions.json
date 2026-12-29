@@ -713,23 +713,23 @@
     "uk": "Чи може майстер у Флориді замінити дверний замок або поставити розумний замок?",
     "es": "¿Un handyman puede cambiar una cerradura o instalar una cerradura inteligente en Florida?"
    },
-   "answer": "Double Duty Crew does this only in Broward and Palm Beach counties, not in Miami-Dade County. In Broward and Palm Beach we swap your lock for a like-for-like lock you supply for $79, and install your battery smart lock in the existing deadbolt holes, with no drilling, for $119. We never rekey locks; for rekeying, lockouts or anything in Miami-Dade, call a locksmith.",
+   "answer": "Yes, Double Duty Crew does this in Miami-Dade, Broward and Palm Beach counties. We swap your lock for a like-for-like lock you supply for $79, and install your battery smart lock in the existing deadbolt holes, with no drilling, for $119. We never rekey locks; for rekeying or a lockout, call a locksmith.",
    "steps": [
-    "Tell us the city and county first, then send a photo of the door edge and both sides of the current lock.",
+    "Tell us the city and send a photo of the door edge and both sides of the current lock.",
     "Buy the new lock or smart lock yourself; check that it fits the existing holes and the door thickness.",
     "We remove the old lock and fit the new one in the same holes, without drilling or cutting the door.",
     "For a smart lock we put in the batteries, check the bolt throws freely, and you pair it with your phone app.",
     "The visit minimum is $129, so a single lock is billed as $129 unless it is part of a bigger order; you pay after the job."
    ],
-   "limits": "No locks in Miami-Dade County, no rekeying, no drilling new holes. Many condos also require that the building keeps a key or code; check with the association.",
+   "limits": "No rekeying and no drilling new holes. Many condos also require that the building keeps a key or code; check with the association.",
    "spoken_facts": [
-    "Double Duty Crew does this only in Broward and Palm Beach counties, not in Miami-Dade County.",
-    "We never rekey locks; for rekeying, lockouts or anything in Miami-Dade, call a locksmith.",
-    "Tell us the city and county first, then send a photo of the door edge and both sides of the current lock.",
+    "Yes, Double Duty Crew does this in Miami-Dade, Broward and Palm Beach counties.",
+    "We never rekey locks; for rekeying or a lockout, call a locksmith.",
+    "Tell us the city and send a photo of the door edge and both sides of the current lock.",
     "Buy the new lock or smart lock yourself; check that it fits the existing holes and the door thickness.",
     "We remove the old lock and fit the new one in the same holes, without drilling or cutting the door.",
     "For a smart lock we put in the batteries, check the bolt throws freely, and you pair it with your phone app.",
-    "No locks in Miami-Dade County, no rekeying, no drilling new holes.",
+    "No rekeying and no drilling new holes.",
     "Many condos also require that the building keeps a key or code; check with the association."
    ],
    "tracked_queries": [],
