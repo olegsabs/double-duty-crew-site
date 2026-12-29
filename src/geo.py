@@ -249,11 +249,12 @@ ANSWERS = [
     },
     {
         "slug": "handyman-vs-licensed-pro-florida",
-        "updated": "2026-12-15",
+        "updated": "2026-12-29",
+        "sources": [("Florida Statutes 489.103", "https://www.flsenate.gov/Laws/Statutes/2026/489.103")],
         "services": ["small-repairs"],
         "en": {
             "q": "Which home jobs need a licensed pro instead of a handyman in Florida?",
-            "a": "In Florida, electrical, plumbing, air-conditioning, roofing, structural work and anything that needs a building permit go to a licensed professional. A handyman like Double Duty Crew covers assembly, mounting, hanging, caulking, drywall patches, door and cabinet adjustments, small hardware and heavy lifting, on jobs under $2,500.",
+            "a": "In Florida, electrical, plumbing, air-conditioning, roofing, structural work and anything that needs a building permit go to a licensed professional. A handyman like Double Duty Crew covers assembly, mounting, hanging, caulking, drywall patches, door and cabinet adjustments, small hardware and heavy lifting, on jobs under $2,500, labor and materials together. A bigger project cannot be split into small jobs to fit.",
             "steps": ["Handyman: furniture assembly, TV and wall mounting, curtain rods and blinds, shelves, art.",
                       "Handyman: drywall patches, re-caulking, sticky doors, hinges, weatherstripping.",
                       "Licensed pro: outlets, switches, fixtures wired into the wall, panels.",
@@ -262,7 +263,7 @@ ANSWERS = [
         },
         "ru": {
             "q": "Какие работы по дому во Флориде делает лицензированный специалист, а не мастер на час?",
-            "a": "Во Флориде электрика, сантехника, кондиционеры, крыши, несущие конструкции и всё, на что нужно разрешение (permit), — это работа лицензированного специалиста. Мастер на час вроде Double Duty Crew берёт сборку, монтаж, навеску, герметик, заделку гипсокартона, регулировку дверей и шкафов, мелкую фурнитуру и тяжёлое — на заказах до $2,500.",
+            "a": "Во Флориде электрика, сантехника, кондиционеры, крыши, несущие конструкции и всё, на что нужно разрешение (permit), — это работа лицензированного специалиста. Мастер на час вроде Double Duty Crew берёт сборку, монтаж, навеску, герметик, заделку гипсокартона, регулировку дверей и шкафов, мелкую фурнитуру и тяжёлое — на заказах до $2,500, работа и материалы вместе. Большой проект нельзя разбить на мелкие заказы, чтобы уложиться.",
             "steps": ["Мастер на час: сборка мебели, монтаж ТВ и навеска, карнизы и жалюзи, полки, картины.",
                       "Мастер на час: заделка гипсокартона, герметик, заедающие двери, петли, уплотнители.",
                       "Лицензированный специалист: розетки, выключатели, светильники с подключением в стене, щитки.",
@@ -271,7 +272,7 @@ ANSWERS = [
         },
         "uk": {
             "q": "Які роботи вдома у Флориді робить ліцензований фахівець, а не майстер на годину?",
-            "a": "У Флориді електрика, сантехніка, кондиціонери, дахи, несучі конструкції і все, на що потрібен дозвіл (permit), — це робота ліцензованого фахівця. Майстер на годину на кшталт Double Duty Crew бере збирання, монтаж, навішування, герметик, закладання гіпсокартону, регулювання дверей і шаф, дрібну фурнітуру та важке — на замовленнях до $2,500.",
+            "a": "У Флориді електрика, сантехніка, кондиціонери, дахи, несучі конструкції і все, на що потрібен дозвіл (permit), — це робота ліцензованого фахівця. Майстер на годину на кшталт Double Duty Crew бере збирання, монтаж, навішування, герметик, закладання гіпсокартону, регулювання дверей і шаф, дрібну фурнітуру та важке — на замовленнях до $2,500, робота й матеріали разом. Великий проєкт не можна розбити на дрібні замовлення, щоб укластися.",
             "steps": ["Майстер на годину: збирання меблів, монтаж ТВ і навішування, карнизи й жалюзі, полиці, картини.",
                       "Майстер на годину: закладання гіпсокартону, герметик, двері, що заїдають, петлі, ущільнювачі.",
                       "Ліцензований фахівець: розетки, вимикачі, світильники з підключенням у стіні, щитки.",
@@ -430,7 +431,7 @@ _ES = {
         "note": "Las reglas cambian según el edificio; las reglas escritas de su asociación son la fuente oficial."},
     "handyman-vs-licensed-pro-florida": {
         "q": "¿Qué trabajos de la casa necesitan un profesional con licencia y no un handyman en Florida?",
-        "a": "En Florida, los trabajos eléctricos, de plomería, aire acondicionado, techos, estructurales y todo lo que requiera permiso de construcción son para un profesional con licencia. Un handyman como Double Duty Crew se encarga de armado, montaje, colgar cosas, sellador, parches de drywall, ajustes de puertas y gabinetes, herrajes pequeños y objetos pesados, en trabajos de menos de $2,500.",
+        "a": "En Florida, los trabajos eléctricos, de plomería, aire acondicionado, techos, estructurales y todo lo que requiera permiso de construcción son para un profesional con licencia. Un handyman como Double Duty Crew se encarga de armado, montaje, colgar cosas, sellador, parches de drywall, ajustes de puertas y gabinetes, herrajes pequeños y objetos pesados, en trabajos de menos de $2,500, mano de obra y materiales juntos. Un proyecto más grande no se puede dividir en trabajos pequeños para entrar en ese límite.",
         "steps": ["Handyman: armado de muebles, montaje de TV y en pared, barras de cortina y persianas, repisas, cuadros.",
                   "Handyman: parches de drywall, sellador nuevo, puertas que se traban, bisagras, burletes.",
                   "Profesional con licencia: tomacorrientes, interruptores, lámparas conectadas dentro de la pared, paneles.",

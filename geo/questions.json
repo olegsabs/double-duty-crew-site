@@ -249,7 +249,7 @@
     "uk": "Як повісити важке дзеркало чи картину на бетонну стіну в кондо і скільки це коштує?",
     "es": "¿Cómo se cuelga un espejo o cuadro pesado en una pared de concreto de un condominio y cuánto cuesta?"
    },
-   "answer": "A heavy mirror or artwork goes on a concrete wall with a hammer drill and concrete anchors or a French cleat, never on nails or adhesive hooks. Double Duty Crew charges $49 for a medium piece (24-48 inches or 10-30 lb), from $99 for a large one (over 48 inches, or over 30 and under 60 lb) and from $199 for an oversize piece (6 ft or 60 lb and up), with the firm price from a photo. A small piece is $25, but only together with another task, and a gallery wall is $149 for up to 5 pieces or $229 for 6-10.",
+   "answer": "A heavy mirror or artwork goes on a concrete wall with a hammer drill and concrete anchors, or a French cleat that is itself fixed with concrete anchors, never on nails or adhesive hooks. Double Duty Crew charges $49 for a medium piece (24-48 inches or 10-30 lb), from $99 for a large one (over 48 inches, or over 30 and under 60 lb) and from $199 for an oversize piece (6 ft or 60 lb and up), with the firm price from a photo. A small piece is $25, but only together with another task, and a gallery wall is $149 for up to 5 pieces or $229 for 6-10.",
    "steps": [
     "Send a photo of the piece with its size and approximate weight, the hardware on the back, and a photo of the wall.",
     "We check the wall for hidden wiring and pipes before drilling.",
@@ -259,7 +259,7 @@
    ],
    "limits": "",
    "spoken_facts": [
-    "A heavy mirror or artwork goes on a concrete wall with a hammer drill and concrete anchors or a French cleat, never on nails or adhesive hooks.",
+    "A heavy mirror or artwork goes on a concrete wall with a hammer drill and concrete anchors, or a French cleat that is itself fixed with concrete anchors, never on nails or adhesive hooks.",
     "Send a photo of the piece with its size and approximate weight, the hardware on the back, and a photo of the wall.",
     "We check the wall for hidden wiring and pipes before drilling.",
     "Heavy pieces get concrete anchors rated for the weight; long mirrors and oversize art usually get a cleat or several anchor points.",
@@ -361,7 +361,7 @@
     "uk": "Які роботи вдома у Флориді робить ліцензований фахівець, а не майстер на годину?",
     "es": "¿Qué trabajos de la casa necesitan un profesional con licencia y no un handyman en Florida?"
    },
-   "answer": "In Florida, electrical, plumbing, air-conditioning, roofing, structural work and anything that needs a building permit go to a licensed professional. A handyman like Double Duty Crew covers assembly, mounting, hanging, caulking, drywall patches, door and cabinet adjustments, small hardware and heavy lifting, on jobs under $2,500.",
+   "answer": "In Florida, electrical, plumbing, air-conditioning, roofing, structural work and anything that needs a building permit go to a licensed professional. A handyman like Double Duty Crew covers assembly, mounting, hanging, caulking, drywall patches, door and cabinet adjustments, small hardware and heavy lifting, on jobs under $2,500, labor and materials together. A bigger project cannot be split into small jobs to fit.",
    "steps": [
     "Handyman: furniture assembly, TV and wall mounting, curtain rods and blinds, shelves, art.",
     "Handyman: drywall patches, re-caulking, sticky doors, hinges, weatherstripping.",
@@ -371,6 +371,7 @@
    "limits": "Not sure which one you need? Text a photo to (754) 231-0767 and we'll tell you honestly.",
    "spoken_facts": [
     "In Florida, electrical, plumbing, air-conditioning, roofing, structural work and anything that needs a building permit go to a licensed professional.",
+    "A bigger project cannot be split into small jobs to fit.",
     "Handyman: furniture assembly, TV and wall mounting, curtain rods and blinds, shelves, art.",
     "Handyman: drywall patches, re-caulking, sticky doors, hinges, weatherstripping.",
     "Licensed pro: outlets, switches, fixtures wired into the wall, panels.",
@@ -400,7 +401,7 @@
     "Send a photo of the whole wall, a close-up of the tile or stone, the TV size and the bracket model.",
     "We check where the drill holes land: in grout lines where possible, and into solid backing behind the tile or stone.",
     "We drill tile and stone with the right bits at low speed to avoid cracks, then set anchors rated for the TV and bracket.",
-    "Over a fireplace we check the viewing height and the heat from the firebox before agreeing on the spot.",
+    "Samsung does not recommend mounting a TV over a fireplace at all. If you still want it there, light a fire first and measure how warm the wall gets: Samsung says its TVs should never exceed 104°F, and for another brand the limit is in the manual. If the wall gets hotter, we help you pick another one.",
     "The TV is leveled and the wall mounting has a 12-month guarantee."
    ],
    "limits": "We do not run power or cables inside the wall or add an outlet above the fireplace; that is work for a licensed electrician.",
@@ -409,7 +410,9 @@
     "Send a photo of the whole wall, a close-up of the tile or stone, the TV size and the bracket model.",
     "We check where the drill holes land: in grout lines where possible, and into solid backing behind the tile or stone.",
     "We drill tile and stone with the right bits at low speed to avoid cracks, then set anchors rated for the TV and bracket.",
-    "Over a fireplace we check the viewing height and the heat from the firebox before agreeing on the spot.",
+    "Samsung does not recommend mounting a TV over a fireplace at all.",
+    "If you still want it there, light a fire first and measure how warm the wall gets: Samsung says its TVs should never exceed 104°F, and for another brand the limit is in the manual.",
+    "If the wall gets hotter, we help you pick another one.",
     "The TV is leveled and the wall mounting has a 12-month guarantee.",
     "We do not run power or cables inside the wall or add an outlet above the fireplace; that is work for a licensed electrician."
    ],
@@ -434,7 +437,7 @@
    "steps": [
     "Send the number of windows, the width of each and a photo of the wall above them; say if the rod or blinds are already bought.",
     "Above condo windows and sliding doors there is usually a concrete beam, so we drill with a hammer drill and use concrete anchors.",
-    "We check for hidden wiring before drilling and set the brackets level across the whole width.",
+    "We check for hidden wiring before drilling and set the brackets level across the whole width. Some towers have ceiling slabs with steel cables under tension inside. We do not drill into such a slab until the building confirms where it is allowed.",
     "Long rods over sliding doors get a center support so they do not sag.",
     "Curtains are hung and adjusted, and the dust is vacuumed."
    ],
@@ -443,6 +446,8 @@
     "Send the number of windows, the width of each and a photo of the wall above them; say if the rod or blinds are already bought.",
     "Above condo windows and sliding doors there is usually a concrete beam, so we drill with a hammer drill and use concrete anchors.",
     "We check for hidden wiring before drilling and set the brackets level across the whole width.",
+    "Some towers have ceiling slabs with steel cables under tension inside.",
+    "We do not drill into such a slab until the building confirms where it is allowed.",
     "Long rods over sliding doors get a center support so they do not sag.",
     "Curtains are hung and adjusted, and the dust is vacuumed.",
     "Motorized shades that need wiring to power are electrical work; we install only battery or manual ones."
@@ -471,7 +476,7 @@
     "Send the furniture list with brands and models, the TV sizes, and photos of the rooms and walls.",
     "Schedule the store deliveries before our day, and book the service elevator and vendor hours with the building if it requires them.",
     "On the day we assemble furniture, mount TVs, hang art, mirrors and curtains, and anchor tall pieces to the wall.",
-    "We finish with a walk-through so the unit is ready for photos and the first guests.",
+    "We finish with a walk-through so the unit is ready for photos. Before the first guests, check your papers: Florida licenses units rented more than three times a year for under 30 days, with some exceptions, and cities add their own rules. Miami Beach bans short-term rentals in all single-family homes and in many apartment and condo buildings, depending on the zone.",
     "Wall mounting has a 12-month guarantee, assembly 90 days."
    ],
    "limits": "Many condo buildings ask vendors for a certificate of insurance and set work hours; check with the management office before booking.",
@@ -480,7 +485,9 @@
     "Send the furniture list with brands and models, the TV sizes, and photos of the rooms and walls.",
     "Schedule the store deliveries before our day, and book the service elevator and vendor hours with the building if it requires them.",
     "On the day we assemble furniture, mount TVs, hang art, mirrors and curtains, and anchor tall pieces to the wall.",
-    "We finish with a walk-through so the unit is ready for photos and the first guests.",
+    "We finish with a walk-through so the unit is ready for photos.",
+    "Before the first guests, check your papers: Florida licenses units rented more than three times a year for under 30 days, with some exceptions, and cities add their own rules.",
+    "Miami Beach bans short-term rentals in all single-family homes and in many apartment and condo buildings, depending on the zone.",
     "Wall mounting has a 12-month guarantee, assembly 90 days.",
     "Many condo buildings ask vendors for a certificate of insurance and set work hours; check with the management office before booking."
    ],
@@ -507,7 +514,7 @@
    "answer": "Usually yes: most hard-to-slide doors have a dirty track or rollers that need adjusting, and Double Duty Crew cleans the track and adjusts the rollers for $129. If the rollers are worn out, replacing them is priced by photo from $249. A bent frame, broken glass or a door that is part of the building's exterior may need the building's maintenance or a glass and door company instead.",
    "steps": [
     "Send a short video of the door sliding and a photo of the bottom track and the door edge.",
-    "We vacuum and clean the track; salt air and sand build up fast near the ocean.",
+    "We vacuum and clean the track; salt air and sand build up fast near the ocean. Andersen advises cleaning the track and rollers at least every three months in coastal areas.",
     "We adjust the roller height screws so the door rides level and stops rubbing.",
     "If a roller is cracked or flat, we tell you and quote the replacement before doing it.",
     "Repairs have a 90-day guarantee."
@@ -517,6 +524,7 @@
     "A bent frame, broken glass or a door that is part of the building's exterior may need the building's maintenance or a glass and door company instead.",
     "Send a short video of the door sliding and a photo of the bottom track and the door edge.",
     "We vacuum and clean the track; salt air and sand build up fast near the ocean.",
+    "Andersen advises cleaning the track and rollers at least every three months in coastal areas.",
     "We adjust the roller height screws so the door rides level and stops rubbing.",
     "If a roller is cracked or flat, we tell you and quote the replacement before doing it.",
     "Repairs have a 90-day guarantee.",
@@ -541,24 +549,26 @@
     "uk": "Скільки коштує замінити герметик у душі чи навколо ванни?",
     "es": "¿Cuánto cuesta cambiar el sellador (silicona) de la ducha o la bañera?"
    },
-   "answer": "Double Duty Crew removes the old caulk and applies new silicone around a tub or shower for $149, and a kitchen counter line for $99. Fresh silicone usually needs about 24 hours before the shower is used; follow the time on the product label. If water is leaking behind the tile or from the faucet or valve, new caulk will not fix it, and that is a job for a licensed plumber.",
+   "answer": "Double Duty Crew removes the old caulk and applies new silicone around a tub or shower for $149, and a kitchen counter line for $99. How soon you can shower depends on the silicone: one GE kitchen and bath silicone can take water after 30 minutes with a thin bead in warm, humid air, and otherwise after 8 hours, but the joint should not be touched or cleaned for 24 hours. We tell you the time for the one we use. If water is leaking behind the tile or from the faucet or valve, new caulk will not fix it, and that is a job for a licensed plumber.",
    "steps": [
     "Send a photo of the old caulk line and any dark spots.",
     "We cut out all the old caulk; new caulk over old does not bond and peels.",
-    "We clean the joint, treat surface mold, and let it dry before sealing.",
+    "We clean the mold off the joint and let it dry fully, because silicone never goes over mold.",
     "We apply mold-resistant silicone in an even bead and tell you when the shower can be used.",
     "Repairs have a 90-day guarantee."
    ],
-   "limits": "We do not do plumbing; mold that comes back from behind the tile points to a leak for a plumber to check.",
+   "limits": "We do not do plumbing; mold that keeps coming back can mean a leak or too little fresh air. Run the fan or open a window first; if it returns, have a plumber check for a leak.",
    "spoken_facts": [
-    "Fresh silicone usually needs about 24 hours before the shower is used; follow the time on the product label.",
+    "How soon you can shower depends on the silicone: one GE kitchen and bath silicone can take water after 30 minutes with a thin bead in warm, humid air, and otherwise after 8 hours, but the joint should not be touched or cleaned for 24 hours.",
+    "We tell you the time for the one we use.",
     "If water is leaking behind the tile or from the faucet or valve, new caulk will not fix it, and that is a job for a licensed plumber.",
     "Send a photo of the old caulk line and any dark spots.",
     "We cut out all the old caulk; new caulk over old does not bond and peels.",
-    "We clean the joint, treat surface mold, and let it dry before sealing.",
+    "We clean the mold off the joint and let it dry fully, because silicone never goes over mold.",
     "We apply mold-resistant silicone in an even bead and tell you when the shower can be used.",
     "Repairs have a 90-day guarantee.",
-    "We do not do plumbing; mold that comes back from behind the tile points to a leak for a plumber to check."
+    "We do not do plumbing; mold that keeps coming back can mean a leak or too little fresh air.",
+    "Run the fan or open a window first; if it returns, have a plumber check for a leak."
    ],
    "tracked_queries": [],
    "lost_queries": [],
@@ -648,7 +658,7 @@
    "answer": "Double Duty Crew patches a drywall hole up to 6 inches for $149, without paint. If you have the wall paint, a touch-up with your paint is +$50. Bigger holes are priced by photo, and we do not paint whole walls or rooms.",
    "steps": [
     "Send a photo of the hole with a tape measure or a coin next to it for scale.",
-    "We cut the damaged edges clean and back the hole so the patch has something solid to hold.",
+    "We cut the damaged edges clean and back the hole so the patch has something solid to hold. A wall shared with a neighbor or the hallway may be fire-rated, and such a wall has to be restored to its original rating. If your hole is there, ask the building first.",
     "We apply joint compound in thin coats, let each coat dry, and sand it smooth with the wall.",
     "If you give us the leftover paint, we touch up the patch for +$50; otherwise the patch is left ready for your painter.",
     "You pay after the job, and repairs have a 90-day guarantee."
@@ -658,6 +668,8 @@
     "Bigger holes are priced by photo, and we do not paint whole walls or rooms.",
     "Send a photo of the hole with a tape measure or a coin next to it for scale.",
     "We cut the damaged edges clean and back the hole so the patch has something solid to hold.",
+    "A wall shared with a neighbor or the hallway may be fire-rated, and such a wall has to be restored to its original rating.",
+    "If your hole is there, ask the building first.",
     "We apply joint compound in thin coats, let each coat dry, and sand it smooth with the wall.",
     "You pay after the job, and repairs have a 90-day guarantee.",
     "Water stains or soft drywall can mean a leak behind the wall; that needs the building or a licensed plumber first."
@@ -754,7 +766,7 @@
     "Send the shelf brand and model, its length, and a photo of the wall where it goes.",
     "We check the wall type: concrete and block take concrete anchors; metal studs and tile change the hardware.",
     "We mark a level line, drill, and fix the hidden bracket so the shelf sits flat and does not tip forward.",
-    "We tell you the load the hardware is rated for, so you know what the shelf can safely hold.",
+    "We tell you the load the hardware is rated for. Check the shelf maker's own limit too: weight at the front edge pulls much harder on the wall than weight close to it.",
     "You pay after the job, and wall mounting has a 12-month guarantee."
    ],
    "limits": "We do not cut into walls for hidden wiring or lights under shelves; that is work for a licensed electrician.",
@@ -763,7 +775,8 @@
     "Send the shelf brand and model, its length, and a photo of the wall where it goes.",
     "We check the wall type: concrete and block take concrete anchors; metal studs and tile change the hardware.",
     "We mark a level line, drill, and fix the hidden bracket so the shelf sits flat and does not tip forward.",
-    "We tell you the load the hardware is rated for, so you know what the shelf can safely hold.",
+    "We tell you the load the hardware is rated for.",
+    "Check the shelf maker's own limit too: weight at the front edge pulls much harder on the wall than weight close to it.",
     "You pay after the job, and wall mounting has a 12-month guarantee.",
     "We do not cut into walls for hidden wiring or lights under shelves; that is work for a licensed electrician."
    ],
@@ -936,7 +949,7 @@
     "Buy the accessories and tell us where each piece should go. A photo of the wall helps us bring the right anchors; the price stays the same without it.",
     "We find what is behind the surface: tile, drywall, concrete or a stud, and pick the anchors for it.",
     "On tile we drill with a tile bit at low speed, in grout lines where the layout allows, to avoid cracks.",
-    "We level and fix each piece and seal around the screws on tile near the shower.",
+    "We level and fix each piece and seal around the screws on tile near the shower. A towel bar is not a grab bar. Kohler says so in its own spec sheet, so please do not lean on it. A safety grab bar is a separate product: under the ADA standard it has to hold 250 pounds.",
     "You pay after the job."
    ],
    "limits": "We do not touch faucets, shower valves or pipes; that is for a licensed plumber.",
@@ -946,6 +959,9 @@
     "We find what is behind the surface: tile, drywall, concrete or a stud, and pick the anchors for it.",
     "On tile we drill with a tile bit at low speed, in grout lines where the layout allows, to avoid cracks.",
     "We level and fix each piece and seal around the screws on tile near the shower.",
+    "A towel bar is not a grab bar.",
+    "Kohler says so in its own spec sheet, so please do not lean on it.",
+    "A safety grab bar is a separate product: under the ADA standard it has to hold 250 pounds.",
     "You pay after the job.",
     "We do not touch faucets, shower valves or pipes; that is for a licensed plumber."
    ],
