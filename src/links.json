@@ -370,6 +370,15 @@
    "ru": "Ждут сразу несколько картин? Повесим до пяти за $[W4]",
    "uk": "Чекають одразу кілька картин? Повісимо до п'яти за $[W4]",
    "es": "¿Varios cuadros en espera? Colgamos hasta 5 por $[W4]"
+  },
+  {
+   "at": "a",
+   "kind": "same",
+   "to": "/tools/picture-hanging-calculator/",
+   "en": "Light frames you hang yourself? Count where each nail goes, free",
+   "ru": "Лёгкие рамы вешаете сами? Посчитайте место каждого гвоздя, бесплатно",
+   "uk": "Легкі рами вішаєте самі? Порахуйте місце кожного цвяха, безкоштовно",
+   "es": "¿Marcos livianos que cuelga usted? Calcule gratis dónde va cada clavo"
   }
  ],
  "/answers/floating-shelves-concrete-wall-cost/": [
@@ -399,6 +408,15 @@
    "ru": "Полки, шторы, зеркала, телевизор: все наши цены на одной странице",
    "uk": "Полиці, штори, дзеркала, телевізор: усі наші ціни на одній сторінці",
    "es": "Repisas, cortinas, espejos, un TV: todos nuestros precios en una página"
+  },
+  {
+   "at": "s3",
+   "kind": "also",
+   "to": "/tools/picture-hanging-calculator/",
+   "en": "Pictures above the shelf? The calculator gives the height of the nails",
+   "ru": "Картины над полкой? Калькулятор назовёт высоту гвоздей от пола",
+   "uk": "Картини над полицею? Калькулятор назве висоту цвяхів від підлоги",
+   "es": "¿Cuadros sobre la repisa? La calculadora da la altura de los clavos"
   }
  ],
  "/answers/curtain-rods-blinds-concrete-condo/": [
