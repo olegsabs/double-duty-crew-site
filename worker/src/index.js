@@ -3,6 +3,7 @@
 // /api/photos*     photos a visitor sends from the page, see photos.js.
 // /api/pay*        card payment with a tip, see pay.js.
 // /api/news*      the newsletter's list, see news.js.
+// /api/puzzle     the counter of the 3D puzzles, see puzzle.js.
 // /api/money       the crew's sealed money snapshot, see money.js.
 // /api/hq*         the partners' shared HQ, sealed, behind their own passwords, see hq.js.
 // GET  /api/leads  the crew's own machine pulls saved leads (Bearer LEADS_PULL_KEY).
@@ -17,9 +18,11 @@ import { handleMoney } from './money.js';
 import { handleNews } from './news.js';
 import { handlePay } from './pay.js';
 import { claimPhotos, handlePhotos } from './photos.js';
+import { handlePuzzle } from './puzzle.js';
 
 export { NewsList } from './news.js';
 export { PhotoAlbum } from './photos.js';
+export { PuzzleCount } from './puzzle.js';
 
 const VERIFY_URL = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
 const MAX_BODY = 6000;
@@ -240,6 +243,8 @@ export async function handle(request, env, ctx, fetcher = fetch, now = new Date(
   if (news) return news;
   const pay = await handlePay(request, env, fetcher);
   if (pay) return pay;
+  const puzzle = await handlePuzzle(request, env, now.getTime());
+  if (puzzle) return puzzle;
   const money = await handleMoney(request, env);
   if (money) return money;
   const hq = await handleHq(request, env, now.getTime());

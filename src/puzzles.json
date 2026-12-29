@@ -1,0 +1,723 @@
+{
+ "on": false,
+ "count": false,
+ "preview": "/demo/puzzles-03d3a71b/",
+ "live": "/puzzles/",
+ "note": "count: true only after the Worker with /api/puzzle is deployed",
+ "en": {
+  "hub": {
+   "title": "3D puzzles from real homes",
+   "desc": "Four small puzzles from our work: what holds a TV, how long a wardrobe takes, five mistakes in a living room and frames over a sofa.",
+   "h1": "Would you spot it?",
+   "lead": "Small 3D puzzles from the homes we work in. A minute each, and nothing to install.",
+   "go": "Play"
+  },
+  "preview": "Preview. Not published yet. Nothing you type here is sent.",
+  "all": "All puzzles",
+  "check": "Check my answer",
+  "next": "Next puzzle",
+  "share": "Show a friend how you did",
+  "shared": "Link copied",
+  "save": "Keep the picture",
+  "gate_h": "Want to know why?",
+  "gate_p": "Leave your email. Our breakdown opens right here, and the next puzzle comes to your inbox.",
+  "demo_h": "This is where the breakdown opens",
+  "demo_p": "In the preview nothing was saved or sent.",
+  "why": "How we see it",
+  "fl": "If your home is in South Florida",
+  "ask": "Ask for a price",
+  "made": "Our own 3D, not a photo of a job.",
+  "you": "And you?",
+  "p": {
+   "tv": {
+    "title": "What holds the TV: three walls, three fasteners",
+    "desc": "Turn three walls in 3D, look inside the cut edge and pick what will hold a TV on each one.",
+    "card": "Three walls, three fasteners",
+    "card_p": "They look the same from the front. Turn them and look inside.",
+    "h1": "Three walls, one TV",
+    "lead": "From the front you can't tell them apart. Turn each wall, look at the cut edge and pick what will hold a 65-inch TV.",
+    "turn": "Turn the wall",
+    "wall": "Wall",
+    "opts": {
+     "anchor": "Concrete anchor",
+     "lag": "Lag screw into the stud",
+     "other": "Neither one. This wall needs its own plan"
+    },
+    "res": [
+     "None this time. The walls did their job hiding it.",
+     "One of three",
+     "Two of three",
+     "All three. You could come and work with us"
+    ],
+    "card_r": "I got {n} of 3 walls right",
+    "crowd": "{n} of 10 people get all three",
+    "out": [
+     [
+      "Concrete",
+      "We drill it with a hammer drill and set concrete anchors rated for the TV and the bracket. In a South Florida condo tower the outside walls are usually like this."
+     ],
+     [
+      "Drywall on wood studs",
+      "The drywall holds nothing. The lag screws go through it into the wood behind."
+     ],
+     [
+      "Drywall on metal studs",
+      "There is no wood for a lag screw to bite and no concrete for an anchor. The stud is a folded strip of thin steel. This wall takes different anchors, and a very large TV may need backing or another spot. In a condo tower the walls between rooms are often like this."
+     ]
+    ],
+    "fl": "A 56 to 65 inch TV on your bracket is $[W1L]. A concrete, block or metal-stud wall adds $[W1a]."
+   },
+   "minutes": {
+    "title": "How long does this wardrobe take to build?",
+    "desc": "Open a ten-foot wardrobe in 3D, slide its doors and guess how many hours two of us spent building it.",
+    "card": "Guess the hours",
+    "card_p": "Eight boxes, two people, one wardrobe. We guessed wrong too.",
+    "h1": "How long did it take two of us?",
+    "lead": "Ten feet of wardrobe came in eight boxes. Open it, slide the doors, count the shelves. Then guess the hours from arrival to leaving.",
+    "label": "Your guess",
+    "h": "h",
+    "m": "min",
+    "exact": "Spot on: about 7¼ hours",
+    "off": "About 7¼ hours. You were {d} off",
+    "better": "Closer than we were. Before the job we said four hours.",
+    "same": "We were just as far off. Before the job we said four hours.",
+    "worse": "We missed too: before the job we said four hours.",
+    "card_r": "My guess was {d} off",
+    "crowd": "{n} of 10 people guess closer than we did",
+    "out": [
+     [
+      "We guessed four hours",
+      "It took about 7¼, from arrival to leaving, with unpacking and any pauses. It was our first one, and it is one timing, not an average. For the next one we would say about 5½."
+     ],
+     [
+      "One panel, many roles",
+      "Almost every side panel fits left and right and comes drilled for every version at once. Only the manual says which holes are yours. We had to redo some of the work."
+     ],
+     [
+      "The finish takes time",
+      "The spare holes are capped one by one, and the mirrors arrived with glue on them."
+     ]
+    ],
+    "fl": "We price furniture before the visit, from a photo of the label on the box. This wardrobe is $[A4s+4*A4s] to assemble, $[A4s] for each of its five sections."
+   },
+   "five": {
+    "title": "Find five mistakes in this living room",
+    "desc": "A living room in 3D with five mistakes in what hangs on the walls and stands by them. Find them all.",
+    "card": "Five mistakes, one room",
+    "card_p": "Everything is up. Almost nothing is right.",
+    "h1": "Find five mistakes",
+    "lead": "Everything in this room is up. Five things were done wrong. Tap them, and each one gets fixed in front of you.",
+    "swipe": "Swipe to see the whole room",
+    "found": "{n} of 5",
+    "rest": "Show me the rest",
+    "miss": "That one is fine",
+    "alt": "A living room: a bookcase, a TV on the wall above a console, a mirror, curtains over a sliding door",
+    "res": "You found {n} of 5",
+    "all": "All five in {t}",
+    "card_r": "I found {n} of 5 mistakes",
+    "card_t": "I found all five in {t}",
+    "crowd": "{n} of 10 people find all five",
+    "names": {
+     "tv": "The TV hangs too high",
+     "cord": "Loose cords",
+     "cab": "A tall bookcase, not anchored",
+     "mir": "A heavy mirror on one nail",
+     "rod": "A long rod with no center support"
+    },
+    "out": {
+     "tv": "The middle of the screen belongs at about the eye level of someone sitting down, usually 40 to 45 inches (100 to 115 cm) from the floor. Try it with painter's tape before anyone drills.",
+     "cord": "A slim cover on the wall, painted to match, hides them without opening the wall.",
+     "cab": "Two brackets at the top keep it from tipping when somebody pulls a shelf or climbs on it.",
+     "mir": "A heavy mirror goes on anchors or on a cleat, never on a nail.",
+     "rod": "Over a sliding door the rod is long, so it needs a support in the middle. Otherwise it sags."
+    },
+    "fl": "Covering the cords on the wall is $[W1d] for the work, you buy the cover. A long rod over a sliding door is $[W5L]. Anchoring a bookcase is $[S1] when we are already there for another job. A visit starts at $[MIN]."
+   },
+   "sofa": {
+    "title": "Which frames fit over the sofa?",
+    "desc": "An 84-inch sofa, three sets of frames and only the photo sizes to go by. Which set stays inside the sofa's width?",
+    "card": "Will it fit over the sofa?",
+    "card_p": "Three sets of frames. Only one stays inside the sofa.",
+    "h1": "Will it fit over the sofa?",
+    "lead": "The sofa is 84 inches wide (213 cm). You are buying frames and know only the photo sizes. Which set stays inside the sofa's width?",
+    "opts": [
+     [
+      "Three frames",
+      "11 × 14, 16 × 20, 11 × 14 in"
+     ],
+     [
+      "Five of the same",
+      "five of 11 × 14 in"
+     ],
+     [
+      "Five around a big one",
+      "8 × 10, 11 × 14, 16 × 20, 11 × 14, 8 × 10 in"
+     ]
+    ],
+    "wide": "{w} in on the wall",
+    "yes": "Right. Only three frames stay inside",
+    "no": "That one sticks out. Only three frames stay inside",
+    "tap": "Tap a set to see it on the wall",
+    "card_r": [
+     "I got the sofa wall right",
+     "The sofa wall fooled me"
+    ],
+    "crowd": "{n} of 10 people get it right",
+    "stock": "The photos in the frames are stock pictures.",
+    "alt": "A green sofa under an empty wall",
+    "out": [
+     [
+      "The photo is not the frame",
+      "Our frames have a 2-inch mat and a wood border. That is almost 6 inches more than the photo, on every frame."
+     ],
+     [
+      "Then come the gaps",
+      "We leave a little over 2 inches between frames. Five frames have four gaps."
+     ],
+     [
+      "Add it up",
+      "By photo size alone all three sets look fine: 38, 55 and 54 inches. On the wall they are 59.6, 92.5 and 91.5. The sofa is 84."
+     ]
+    ],
+    "fl": "Hanging a gallery wall is $[W4] for up to 5 pieces and $[W4B] for 6 to 10. We mark the height and the level with you before we drill."
+   }
+  }
+ },
+ "ru": {
+  "hub": {
+   "title": "3D-задачки из настоящих квартир",
+   "desc": "Четыре маленькие задачки из нашей работы: на чём держится телевизор, сколько собирать шкаф, пять ошибок в гостиной и рамки над диваном.",
+   "h1": "А вы бы заметили?",
+   "lead": "Маленькие 3D-задачки из квартир, где мы работаем. По минуте на каждую, ставить ничего не нужно.",
+   "go": "Играть"
+  },
+  "preview": "Закрытый показ. Страница ещё не опубликована, и то, что вы здесь введёте, никуда не уходит.",
+  "all": "Все задачки",
+  "check": "Проверить",
+  "next": "Следующая задачка",
+  "share": "Показать другу свой результат",
+  "shared": "Ссылка скопирована",
+  "save": "Сохранить картинку",
+  "gate_h": "Хотите знать почему?",
+  "gate_p": "Оставьте почту. Разбор откроется прямо здесь, а следующая задачка придёт письмом.",
+  "demo_h": "Здесь открывается разбор",
+  "demo_p": "В закрытом показе ничего не сохранилось и не ушло.",
+  "why": "Как это видим мы",
+  "fl": "Если ваш дом в Южной Флориде",
+  "ask": "Узнать цену",
+  "made": "Это наше 3D, а не фото с заказа.",
+  "you": "А вы?",
+  "p": {
+   "tv": {
+    "title": "На чём держится телевизор: три стены, три крепежа",
+    "desc": "Поверните три стены в 3D, загляните в срез и выберите, что удержит телевизор на каждой.",
+    "card": "Три стены, три крепежа",
+    "card_p": "Спереди они одинаковые. Поверните и загляните внутрь.",
+    "h1": "Три стены, один телевизор",
+    "lead": "Спереди их не различить. Поверните каждую, посмотрите на срез и выберите, что удержит телевизор на 65 дюймов.",
+    "turn": "Поверните стену",
+    "wall": "Стена",
+    "opts": {
+     "anchor": "Анкер по бетону",
+     "lag": "Глухарь в стойку",
+     "other": "Ни то ни другое. Тут нужен свой способ"
+    },
+    "res": [
+     "В этот раз мимо. Стены хорошо прячут, что у них внутри.",
+     "Одна из трёх",
+     "Две из трёх",
+     "Все три. Хоть сейчас к нам в бригаду"
+    ],
+    "card_r": "Мой результат: {n} из 3",
+    "crowd": "Все три угадывают {n} из 10",
+    "out": [
+     [
+      "Бетон",
+      "Сверлим перфоратором и ставим анкеры по бетону, рассчитанные на вес телевизора с кронштейном. В высотках Южной Флориды такие обычно наружные стены."
+     ],
+     [
+      "Гипсокартон на деревянных стойках",
+      "Сам гипсокартон ничего не держит. Глухари проходят сквозь него в дерево."
+     ],
+     [
+      "Гипсокартон на металлических стойках",
+      "Глухарю не во что вкрутиться, анкеру не за что зацепиться: стойка согнута из тонкой стали. Здесь нужен другой крепёж, а очень большому телевизору может понадобиться усиление или другое место. В высотках такие часто стены между комнатами."
+     ]
+    ],
+    "fl": "Повесить телевизор 56–65 дюймов на ваш кронштейн стоит $[W1L]. Бетон, блок или металлические стойки добавляют $[W1a]."
+   },
+   "minutes": {
+    "title": "Сколько собирать такой шкаф?",
+    "desc": "Откройте в 3D трёхметровый шкаф, подвигайте двери и угадайте, сколько часов мы собирали его вдвоём.",
+    "card": "Угадайте часы",
+    "card_p": "Восемь коробок, двое мастеров, один шкаф. Мы тоже промахнулись.",
+    "h1": "Сколько часов мы его собирали?",
+    "lead": "Три метра шкафа приехали в восьми коробках. Откройте его, подвигайте двери, посчитайте полки. И угадайте, сколько прошло от приезда до ухода, если работать вдвоём.",
+    "label": "Ваш ответ",
+    "h": "ч",
+    "m": "мин",
+    "exact": "В точку: около 7¼ часа",
+    "off": "Около 7¼ часа. Вы ошиблись на {d}",
+    "better": "Это точнее, чем мы. До работы мы сказали «четыре часа».",
+    "same": "Мы ошиблись ровно на столько же. До работы сказали «четыре часа».",
+    "worse": "Мы тоже промахнулись: до работы сказали «четыре часа».",
+    "card_r": "Ошибка в моей догадке: {d}",
+    "crowd": "Точнее нас угадывают {n} из 10",
+    "out": [
+     [
+      "Мы думали, четыре часа",
+      "Вышло около 7¼ от приезда до ухода, вместе с распаковкой и паузами. Мы собирали его впервые, и это один замер, а не среднее. На следующий заложили бы часов 5½."
+     ],
+     [
+      "Одна стенка на все случаи",
+      "Почти каждая подходит и справа, и слева, и просверлена сразу под все варианты. Какие отверстия ваши, знает только инструкция. Часть нам пришлось перекручивать."
+     ],
+     [
+      "Возня в конце",
+      "Лишние отверстия закрывают накладками по одному, а с зеркал пришлось оттирать клей."
+     ]
+    ],
+    "fl": "Цену на сборку называем до приезда, по фото этикетки на коробке. Собрать такой шкаф стоит $[A4s+4*A4s]: по $[A4s] за каждую из пяти секций."
+   },
+   "five": {
+    "title": "Найдите пять ошибок в гостиной",
+    "desc": "Гостиная в 3D, где пять вещей повесили и поставили неправильно. Найдите все.",
+    "card": "Одна комната, пять ошибок",
+    "card_p": "Всё висит. Почти всё неправильно.",
+    "h1": "Найдите пять ошибок",
+    "lead": "В этой комнате всё уже висит и стоит, но пять вещей сделаны неправильно. Нажмите на ошибку, и она исправится у вас на глазах.",
+    "swipe": "Листайте вбок, чтобы увидеть всю комнату",
+    "found": "{n} из 5",
+    "rest": "Показать остальные",
+    "miss": "Тут всё в порядке",
+    "alt": "Гостиная: стеллаж, телевизор на стене над тумбой, зеркало, шторы над раздвижной дверью",
+    "res": "Найдено {n} из 5",
+    "all": "Все пять за {t}",
+    "card_r": "Мой результат: {n} из 5 ошибок",
+    "card_t": "Все пять ошибок за {t}",
+    "crowd": "Все пять находят {n} из 10",
+    "names": {
+     "tv": "Телевизор висит слишком высоко",
+     "cord": "Провода болтаются",
+     "cab": "Высокий стеллаж не закреплён",
+     "mir": "Тяжёлое зеркало на одном гвозде",
+     "rod": "Длинный карниз без опоры посередине"
+    },
+    "out": {
+     "tv": "Середине экрана место примерно на уровне глаз сидящего человека, обычно это 100–115 см от пола. До сверления проверьте малярным скотчем.",
+     "cord": "Тонкий короб по стене, покрашенный в её цвет, прячет их, и стену вскрывать не надо.",
+     "cab": "Два уголка наверху не дадут ему упасть, когда кто-то потянет полку или полезет по ней.",
+     "mir": "Тяжёлое зеркало вешают на анкеры или на планку, но не на гвоздь.",
+     "rod": "Над раздвижной дверью карниз длинный, и ему нужна опора посередине. Иначе он провиснет."
+    },
+    "fl": "Спрятать провода в короб по стене стоит $[W1d] за работу, короб покупаете вы. Длинный карниз над раздвижной дверью $[W5L]. Закрепить стеллаж $[S1], если мы уже приехали по другому делу. Выезд от $[MIN]."
+   },
+   "sofa": {
+    "title": "Какие рамки влезут над диваном?",
+    "desc": "Диван 84 дюйма, три набора рамок, и известны только размеры фото. Какой набор не выйдет за край дивана?",
+    "card": "Влезет над диваном?",
+    "card_p": "Три набора рамок. За край дивана не выходит только один.",
+    "h1": "Влезет над диваном?",
+    "lead": "Диван шириной 84 дюйма (213 см). Вы покупаете рамки и знаете только размеры фото. Какой набор не выйдет за край дивана?",
+    "opts": [
+     [
+      "Три рамки",
+      "11 × 14, 16 × 20, 11 × 14 дюймов"
+     ],
+     [
+      "Пять одинаковых",
+      "пять по 11 × 14 дюймов"
+     ],
+     [
+      "Пять вокруг большой",
+      "8 × 10, 11 × 14, 16 × 20, 11 × 14, 8 × 10 дюймов"
+     ]
+    ],
+    "wide": "на стене {w} дюйма",
+    "yes": "Верно. Не выходят за край только три рамки",
+    "no": "Этот набор торчит. Не выходят за край только три рамки",
+    "tap": "Нажмите на набор, чтобы увидеть его на стене",
+    "card_r": [
+     "Стена над диваном мне покорилась",
+     "Стена над диваном меня обманула"
+    ],
+    "crowd": "Верно отвечают {n} из 10",
+    "stock": "Фотографии в рамках стоковые.",
+    "alt": "Зелёный диван под пустой стеной",
+    "out": [
+     [
+      "Фото меньше рамки",
+      "У наших рамок паспарту в 2 дюйма и деревянный кант. Это почти 6 дюймов (15 см) сверх фото, и так у каждой рамки."
+     ],
+     [
+      "Потом идут промежутки",
+      "Между рамками мы оставляем чуть больше 2 дюймов. У пяти рамок таких промежутков четыре."
+     ],
+     [
+      "Сложите",
+      "Если считать по фото, проходят все три набора: 38, 55 и 54 дюйма. На стене выходит 59,6, 92,5 и 91,5. А диван 84."
+     ]
+    ],
+    "fl": "Повесить стену из рамок стоит $[W4] до 5 штук и $[W4B] за 6–10. Высоту и уровень отмечаем вместе с вами до того, как сверлить."
+   }
+  }
+ },
+ "uk": {
+  "hub": {
+   "title": "3D-задачки зі справжніх осель",
+   "desc": "Чотири маленькі задачки з нашої роботи: на чому тримається телевізор, скільки збирати шафу, п'ять помилок у вітальні та рамки над диваном.",
+   "h1": "А ви б помітили?",
+   "lead": "Маленькі 3D-задачки з осель, де ми працюємо. По хвилині на кожну, встановлювати нічого не треба.",
+   "go": "Грати"
+  },
+  "preview": "Закритий показ. Сторінку ще не опубліковано, і те, що ви тут введете, нікуди не піде.",
+  "all": "Усі задачки",
+  "check": "Перевірити",
+  "next": "Наступна задачка",
+  "share": "Показати другові свій результат",
+  "shared": "Посилання скопійовано",
+  "save": "Зберегти картинку",
+  "gate_h": "Хочете знати чому?",
+  "gate_p": "Залиште пошту. Розбір відкриється просто тут, а наступна задачка прийде листом.",
+  "demo_h": "Тут відкривається розбір",
+  "demo_p": "У закритому показі нічого не збереглося і не пішло.",
+  "why": "Як це бачимо ми",
+  "fl": "Якщо ваш дім у Південній Флориді",
+  "ask": "Дізнатися ціну",
+  "made": "Це наше 3D, а не фото із замовлення.",
+  "you": "А ви?",
+  "p": {
+   "tv": {
+    "title": "На чому тримається телевізор: три стіни, три кріплення",
+    "desc": "Поверніть три стіни в 3D, зазирніть у зріз і виберіть, що втримає телевізор на кожній.",
+    "card": "Три стіни, три кріплення",
+    "card_p": "Спереду вони однакові. Поверніть і зазирніть усередину.",
+    "h1": "Три стіни, один телевізор",
+    "lead": "Спереду їх не розрізнити. Поверніть кожну, подивіться на зріз і виберіть, що втримає телевізор на 65 дюймів.",
+    "turn": "Поверніть стіну",
+    "wall": "Стіна",
+    "opts": {
+     "anchor": "Анкер по бетону",
+     "lag": "Глухар у стійку",
+     "other": "Ні те, ні інше. Тут потрібен свій спосіб"
+    },
+    "res": [
+     "Цього разу повз. Стіни добре ховають, що в них усередині.",
+     "Одна з трьох",
+     "Дві з трьох",
+     "Усі три. Хоч зараз до нас у бригаду"
+    ],
+    "card_r": "Мій результат: {n} з 3",
+    "crowd": "Усі три вгадують {n} з 10",
+    "out": [
+     [
+      "Бетон",
+      "Свердлимо перфоратором і ставимо анкери по бетону, розраховані на вагу телевізора з кронштейном. У висотках Південної Флориди такі зазвичай зовнішні стіни."
+     ],
+     [
+      "Гіпсокартон на дерев'яних стійках",
+      "Сам гіпсокартон нічого не тримає. Глухарі проходять крізь нього в дерево."
+     ],
+     [
+      "Гіпсокартон на металевих стійках",
+      "Глухарю нема в що вкрутитися, анкеру нема за що зачепитися: стійка зігнута з тонкої сталі. Тут потрібне інше кріплення, а дуже великому телевізору може знадобитися підсилення або інше місце. У висотках такі часто стіни між кімнатами."
+     ]
+    ],
+    "fl": "Повісити телевізор 56–65 дюймів на ваш кронштейн коштує $[W1L]. Бетон, блок або металеві стійки додають $[W1a]."
+   },
+   "minutes": {
+    "title": "Скільки збирати таку шафу?",
+    "desc": "Відчиніть у 3D триметрову шафу, посуньте двері та вгадайте, скільки годин ми збирали її вдвох.",
+    "card": "Вгадайте години",
+    "card_p": "Вісім коробок, двоє майстрів, одна шафа. Ми теж схибили.",
+    "h1": "Скільки годин ми її збирали?",
+    "lead": "Три метри шафи приїхали у восьми коробках. Відчиніть її, посуньте двері, порахуйте полиці. І вгадайте, скільки минуло від приїзду до від'їзду, якщо працювати вдвох.",
+    "label": "Ваша відповідь",
+    "h": "год",
+    "m": "хв",
+    "exact": "Влучно: близько 7¼ години",
+    "off": "Близько 7¼ години. Ви помилилися на {d}",
+    "better": "Це точніше, ніж ми. До роботи ми сказали «чотири години».",
+    "same": "Ми помилилися рівно на стільки ж. До роботи сказали «чотири години».",
+    "worse": "Ми теж схибили: до роботи сказали «чотири години».",
+    "card_r": "Похибка моєї здогадки: {d}",
+    "crowd": "Точніше за нас вгадують {n} з 10",
+    "out": [
+     [
+      "Ми думали, чотири години",
+      "Вийшло близько 7¼ від приїзду до від'їзду, разом із розпакуванням і паузами. Ми збирали її вперше, і це один замір, а не середнє. На наступну заклали б годин 5½."
+     ],
+     [
+      "Одна стінка на всі випадки",
+      "Майже кожна підходить і справа, і зліва, і просвердлена одразу під усі варіанти. Які отвори ваші, знає тільки інструкція. Частину нам довелося перекручувати."
+     ],
+     [
+      "Морока наприкінці",
+      "Зайві отвори закривають накладками по одному, а із дзеркал довелося відтирати клей."
+     ]
+    ],
+    "fl": "Ціну на збирання називаємо до приїзду, за фото етикетки на коробці. Зібрати таку шафу коштує $[A4s+4*A4s]: по $[A4s] за кожну з п'яти секцій."
+   },
+   "five": {
+    "title": "Знайдіть п'ять помилок у вітальні",
+    "desc": "Вітальня в 3D, де п'ять речей повісили й поставили неправильно. Знайдіть усі.",
+    "card": "Одна кімната, п'ять помилок",
+    "card_p": "Усе висить. Майже все неправильно.",
+    "h1": "Знайдіть п'ять помилок",
+    "lead": "У цій кімнаті все вже висить і стоїть, але п'ять речей зроблено неправильно. Натисніть на помилку, і вона виправиться у вас на очах.",
+    "swipe": "Гортайте вбік, щоб побачити всю кімнату",
+    "found": "{n} з 5",
+    "rest": "Показати решту",
+    "miss": "Тут усе гаразд",
+    "alt": "Вітальня: стелаж, телевізор на стіні над тумбою, дзеркало, штори над розсувними дверима",
+    "res": "Знайдено {n} з 5",
+    "all": "Усі п'ять за {t}",
+    "card_r": "Мій результат: {n} з 5 помилок",
+    "card_t": "Усі п'ять помилок за {t}",
+    "crowd": "Усі п'ять знаходять {n} з 10",
+    "names": {
+     "tv": "Телевізор висить зависоко",
+     "cord": "Дроти теліпаються",
+     "cab": "Високий стелаж не закріплено",
+     "mir": "Важке дзеркало на одному цвяху",
+     "rod": "Довгий карниз без опори посередині"
+    },
+    "out": {
+     "tv": "Середині екрана місце приблизно на рівні очей людини, що сидить, зазвичай це 100–115 см від підлоги. До свердління перевірте малярною стрічкою.",
+     "cord": "Тонкий короб по стіні, пофарбований у її колір, ховає їх, і стіну розкривати не треба.",
+     "cab": "Два кутники вгорі не дадуть йому впасти, коли хтось потягне полицю або полізе по ній.",
+     "mir": "Важке дзеркало вішають на анкери або на планку, але не на цвях.",
+     "rod": "Над розсувними дверима карниз довгий, і йому потрібна опора посередині. Інакше він провисне."
+    },
+    "fl": "Сховати дроти в короб по стіні коштує $[W1d] за роботу, короб купуєте ви. Довгий карниз над розсувними дверима $[W5L]. Закріпити стелаж $[S1], якщо ми вже приїхали в іншій справі. Виїзд від $[MIN]."
+   },
+   "sofa": {
+    "title": "Які рамки влізуть над диваном?",
+    "desc": "Диван 84 дюйми, три набори рамок, і відомі тільки розміри фото. Який набір не вийде за край дивана?",
+    "card": "Влізе над диваном?",
+    "card_p": "Три набори рамок. За край дивана не виходить тільки один.",
+    "h1": "Влізе над диваном?",
+    "lead": "Диван завширшки 84 дюйми (213 см). Ви купуєте рамки і знаєте тільки розміри фото. Який набір не вийде за край дивана?",
+    "opts": [
+     [
+      "Три рамки",
+      "11 × 14, 16 × 20, 11 × 14 дюймів"
+     ],
+     [
+      "П'ять однакових",
+      "п'ять по 11 × 14 дюймів"
+     ],
+     [
+      "П'ять навколо великої",
+      "8 × 10, 11 × 14, 16 × 20, 11 × 14, 8 × 10 дюймів"
+     ]
+    ],
+    "wide": "на стіні {w} дюйма",
+    "yes": "Правильно. За край не виходять тільки три рамки",
+    "no": "Цей набір стирчить. За край не виходять тільки три рамки",
+    "tap": "Натисніть на набір, щоб побачити його на стіні",
+    "card_r": [
+     "Стіна над диваном мені скорилася",
+     "Стіна над диваном мене обманула"
+    ],
+    "crowd": "Правильно відповідають {n} з 10",
+    "stock": "Фотографії в рамках стокові.",
+    "alt": "Зелений диван під порожньою стіною",
+    "out": [
+     [
+      "Фото менше за рамку",
+      "У наших рамок паспарту у 2 дюйми та дерев'яний кант. Це майже 6 дюймів (15 см) понад фото, і так у кожної рамки."
+     ],
+     [
+      "Далі йдуть проміжки",
+      "Між рамками ми лишаємо трохи більше ніж 2 дюйми. У п'яти рамок таких проміжків чотири."
+     ],
+     [
+      "Додайте",
+      "Якщо рахувати за фото, проходять усі три набори: 38, 55 і 54 дюйми. На стіні виходить 59,6, 92,5 і 91,5. А диван 84."
+     ]
+    ],
+    "fl": "Повісити стіну з рамок коштує $[W4] до 5 штук і $[W4B] за 6–10. Висоту й рівень позначаємо разом з вами до того, як свердлити."
+   }
+  }
+ },
+ "es": {
+  "hub": {
+   "title": "Acertijos 3D de casas reales",
+   "desc": "Cuatro acertijos de nuestro trabajo: qué sostiene un TV, cuánto tarda un armario, cinco errores en una sala y cuadros sobre un sofá.",
+   "h1": "¿Usted lo notaría?",
+   "lead": "Pequeños acertijos 3D de las casas donde trabajamos. Un minuto cada uno y nada que instalar.",
+   "go": "Jugar"
+  },
+  "preview": "Vista previa. Aún no está publicada y nada de lo que escriba aquí se envía.",
+  "all": "Todos los acertijos",
+  "check": "Comprobar",
+  "next": "Siguiente acertijo",
+  "share": "Mostrar mi resultado a un amigo",
+  "shared": "Enlace copiado",
+  "save": "Guardar la imagen",
+  "gate_h": "¿Quiere saber por qué?",
+  "gate_p": "Deje su correo. La explicación se abre aquí mismo y el próximo acertijo le llega por correo.",
+  "demo_h": "Aquí se abre la explicación",
+  "demo_p": "En la vista previa no se guardó ni se envió nada.",
+  "why": "Cómo lo vemos nosotros",
+  "fl": "Si su casa está en el sur de Florida",
+  "ask": "Pedir precio",
+  "made": "Es nuestro 3D, no una foto de un trabajo.",
+  "you": "¿Y usted?",
+  "p": {
+   "tv": {
+    "title": "Qué sostiene el TV: tres paredes, tres fijaciones",
+    "desc": "Gire tres paredes en 3D, mire el corte y elija qué sostendrá un TV en cada una.",
+    "card": "Tres paredes, tres fijaciones",
+    "card_p": "De frente son iguales. Gírelas y mire adentro.",
+    "h1": "Tres paredes, un TV",
+    "lead": "De frente no se distinguen. Gire cada una, mire el corte y elija qué sostendrá un TV de 65 pulgadas.",
+    "turn": "Gire la pared",
+    "wall": "Pared",
+    "opts": {
+     "anchor": "Anclaje para concreto",
+     "lag": "Tirafondo en el montante",
+     "other": "Ninguno. Esta pared necesita su propio plan"
+    },
+    "res": [
+     "Esta vez ninguna. Las paredes esconden bien lo que llevan dentro.",
+     "Una de tres",
+     "Dos de tres",
+     "Las tres. Podría trabajar con nosotros"
+    ],
+    "card_r": "Acerté {n} de 3 paredes",
+    "crowd": "{n} de cada 10 aciertan las tres",
+    "out": [
+     [
+      "Concreto",
+      "Perforamos con rotomartillo y ponemos anclajes para concreto, calculados para el peso del TV y del soporte. En las torres del sur de Florida las paredes exteriores suelen ser así."
+     ],
+     [
+      "Drywall con montantes de madera",
+      "El drywall no sostiene nada. Los tirafondos lo atraviesan y entran en la madera."
+     ],
+     [
+      "Drywall con montantes metálicos",
+      "No hay madera para el tirafondo ni concreto para el anclaje: el montante es una lámina fina de acero doblada. Esta pared lleva otros anclajes, y un TV muy grande puede necesitar refuerzo u otro lugar. En las torres, las paredes entre cuartos suelen ser así."
+     ]
+    ],
+    "fl": "Un TV de 56 a 65 pulgadas en su soporte cuesta $[W1L]. En concreto, bloque o montantes metálicos se suman $[W1a]."
+   },
+   "minutes": {
+    "title": "¿Cuánto se tarda en armar este armario?",
+    "desc": "Abra en 3D un armario de tres metros, deslice las puertas y adivine cuántas horas nos llevó armarlo entre dos.",
+    "card": "Adivine las horas",
+    "card_p": "Ocho cajas, dos personas, un armario. Nosotros también fallamos.",
+    "h1": "¿Cuántas horas nos llevó?",
+    "lead": "Tres metros de armario llegaron en ocho cajas. Ábralo, deslice las puertas, cuente los estantes. Y adivine cuánto pasó desde la llegada hasta la salida, trabajando dos personas.",
+    "label": "Su respuesta",
+    "h": "h",
+    "m": "min",
+    "exact": "Exacto: unas 7¼ horas",
+    "off": "Unas 7¼ horas. Falló por {d}",
+    "better": "Más cerca que nosotros. Antes del trabajo dijimos cuatro horas.",
+    "same": "Fallamos por lo mismo. Antes del trabajo dijimos cuatro horas.",
+    "worse": "Nosotros también fallamos: antes del trabajo dijimos cuatro horas.",
+    "card_r": "Fallé por {d}",
+    "crowd": "{n} de cada 10 se acercan más que nosotros",
+    "out": [
+     [
+      "Pensamos que serían cuatro horas",
+      "Fueron unas 7¼, desde la llegada hasta la salida, con el desempaque y las pausas. Era el primero que armábamos y es una sola medición, no un promedio. Para el próximo calcularíamos unas 5½."
+     ],
+     [
+      "Un panel para todo",
+      "Casi todos los laterales sirven a la izquierda y a la derecha y vienen perforados para todas las versiones. Solo el manual dice qué agujeros son los suyos. Tuvimos que rehacer una parte."
+     ],
+     [
+      "El final también lleva tiempo",
+      "Los agujeros sobrantes se tapan uno por uno y los espejos llegaron con pegamento."
+     ]
+    ],
+    "fl": "Damos el precio antes de la visita, con una foto de la etiqueta de la caja. Armar este armario cuesta $[A4s+4*A4s]: $[A4s] por cada una de sus cinco secciones."
+   },
+   "five": {
+    "title": "Encuentre cinco errores en esta sala",
+    "desc": "Una sala en 3D con cinco cosas mal colgadas o mal puestas. Encuéntrelas todas.",
+    "card": "Una sala, cinco errores",
+    "card_p": "Todo está colgado. Casi nada está bien.",
+    "h1": "Encuentre cinco errores",
+    "lead": "En esta sala ya está todo en su sitio, pero cinco cosas se hicieron mal. Toque cada error y se corrige delante de usted.",
+    "swipe": "Deslice para ver toda la sala",
+    "found": "{n} de 5",
+    "rest": "Mostrar los demás",
+    "miss": "Eso está bien",
+    "alt": "Una sala: un librero, un TV en la pared sobre una consola, un espejo y cortinas sobre una puerta corrediza",
+    "res": "Encontró {n} de 5",
+    "all": "Los cinco en {t}",
+    "card_r": "Encontré {n} de 5 errores",
+    "card_t": "Encontré los cinco en {t}",
+    "crowd": "{n} de cada 10 encuentran los cinco",
+    "names": {
+     "tv": "El TV está demasiado alto",
+     "cord": "Cables sueltos",
+     "cab": "Un librero alto sin fijar",
+     "mir": "Un espejo pesado en un solo clavo",
+     "rod": "Una barra larga sin apoyo central"
+    },
+    "out": {
+     "tv": "El centro de la pantalla va más o menos a la altura de los ojos de una persona sentada, normalmente a 100 o 115 cm del piso. Pruébelo con cinta de pintor antes de perforar.",
+     "cord": "Una canaleta fina, pintada del color de la pared, los oculta sin abrir la pared.",
+     "cab": "Dos escuadras arriba evitan que se vuelque cuando alguien tira de un estante o se sube.",
+     "mir": "Un espejo pesado va con anclajes o en un riel, nunca en un clavo.",
+     "rod": "Sobre una puerta corrediza la barra es larga y necesita un apoyo en el centro. Si no, se vence."
+    },
+    "fl": "Ocultar los cables en una canaleta cuesta $[W1d] por el trabajo; la canaleta la compra usted. Una barra larga sobre una puerta corrediza, $[W5L]. Fijar un librero, $[S1] si ya estamos allí por otro trabajo. La visita empieza en $[MIN]."
+   },
+   "sofa": {
+    "title": "¿Qué cuadros caben sobre el sofá?",
+    "desc": "Un sofá de 84 pulgadas, tres juegos de marcos y solo las medidas de las fotos. ¿Cuál no se sale del ancho del sofá?",
+    "card": "¿Cabe sobre el sofá?",
+    "card_p": "Tres juegos de marcos. Solo uno no se sale del sofá.",
+    "h1": "¿Cabe sobre el sofá?",
+    "lead": "El sofá mide 84 pulgadas de ancho (213 cm). Va a comprar marcos y solo conoce las medidas de las fotos. ¿Qué juego no se sale del ancho del sofá?",
+    "opts": [
+     [
+      "Tres marcos",
+      "11 × 14, 16 × 20, 11 × 14 pulgadas"
+     ],
+     [
+      "Cinco iguales",
+      "cinco de 11 × 14 pulgadas"
+     ],
+     [
+      "Cinco con uno grande",
+      "8 × 10, 11 × 14, 16 × 20, 11 × 14, 8 × 10 pulgadas"
+     ]
+    ],
+    "wide": "{w} pulgadas en la pared",
+    "yes": "Correcto. Solo los tres marcos no se salen",
+    "no": "Ese se sale. Solo los tres marcos no se salen",
+    "tap": "Toque un juego para verlo en la pared",
+    "card_r": [
+     "Acerté la pared del sofá",
+     "La pared del sofá me engañó"
+    ],
+    "crowd": "{n} de cada 10 aciertan",
+    "stock": "Las fotos de los marcos son de archivo.",
+    "alt": "Un sofá verde bajo una pared vacía",
+    "out": [
+     [
+      "La foto no es el marco",
+      "Nuestros marcos llevan un paspartú de 2 pulgadas y un borde de madera. Son casi 6 pulgadas (15 cm) más que la foto, en cada marco."
+     ],
+     [
+      "Después vienen los espacios",
+      "Entre marcos dejamos un poco más de 2 pulgadas. Cinco marcos tienen cuatro espacios."
+     ],
+     [
+      "Súmelo",
+      "Por la medida de las fotos caben los tres juegos: 38, 55 y 54 pulgadas. En la pared son 59.6, 92.5 y 91.5. El sofá mide 84."
+     ]
+    ],
+    "fl": "Colgar una pared de cuadros cuesta $[W4] hasta 5 piezas y $[W4B] de 6 a 10. Marcamos la altura y el nivel con usted antes de perforar."
+   }
+  }
+ }
+}
