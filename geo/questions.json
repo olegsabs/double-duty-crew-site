@@ -136,8 +136,8 @@
    "answer": "For an experienced assembler, an IKEA bed frame usually takes 1 to 2 hours and a PAX wardrobe frame with doors takes 2 to 4 hours, more with many drawers and interior fittings. Double Duty Crew prices assembly by the model: bed frame up to queen from $149 (king from $239), PAX from $169 per section, visit minimum with furniture $149, and anchors tall pieces to the wall for $25 each.",
    "steps": [
     "Send the IKEA order list or a photo of the boxes; we send the total before coming.",
-    "IKEA lets you build a PAX frame lying down or standing up; the ceiling decides. The deep 93-inch frame can be raised from the floor only under a ceiling higher than 8 feet (244 cm); under a lower one it is built standing. Two people are faster either way.",
-    "Tall furniture is anchored to the wall against tip-over; in concrete we use concrete anchors.",
+    "IKEA lets you build a PAX frame lying down or standing up; the ceiling decides. The deep 93-inch frame can be raised from the floor only under a ceiling higher than 8 feet (244 cm); under a lower one it is built standing. Doors need room too. For the 93-inch frame IKEA asks for a ceiling of at least 237 cm (93 3/8 inches) with hinged doors or none, and 240 cm (94 1/2 inches) with sliding doors. Lights on top need more. Two people are faster either way.",
+    "Tall furniture is anchored to the wall against tip-over. IKEA calls tip-over one of the most serious safety issues in home furnishing, and its guide matches the fixing to the wall: a screw into a wood stud, a plug in drywall without a stud or in solid masonry, a toggle in a hollow wall. In concrete we use concrete anchors.",
     "Boxes and packaging are broken down and taken to your building's trash room."
    ],
    "limits": "",
@@ -146,8 +146,13 @@
     "Send the IKEA order list or a photo of the boxes; we send the total before coming.",
     "IKEA lets you build a PAX frame lying down or standing up; the ceiling decides.",
     "The deep 93-inch frame can be raised from the floor only under a ceiling higher than 8 feet (244 cm); under a lower one it is built standing.",
+    "Doors need room too.",
+    "For the 93-inch frame IKEA asks for a ceiling of at least 237 cm (93 3/8 inches) with hinged doors or none, and 240 cm (94 1/2 inches) with sliding doors.",
+    "Lights on top need more.",
     "Two people are faster either way.",
-    "Tall furniture is anchored to the wall against tip-over; in concrete we use concrete anchors.",
+    "Tall furniture is anchored to the wall against tip-over.",
+    "IKEA calls tip-over one of the most serious safety issues in home furnishing, and its guide matches the fixing to the wall: a screw into a wood stud, a plug in drywall without a stud or in solid masonry, a toggle in a hollow wall.",
+    "In concrete we use concrete anchors.",
     "Boxes and packaging are broken down and taken to your building's trash room."
    ],
    "tracked_queries": [
@@ -216,15 +221,19 @@
    "steps": [
     "Send the brand and model, a photo of the label on every box, and the number of drawers and doors.",
     "We reply with a fixed total: each piece at its menu price, then the 5% or 10% volume discount as its own line.",
-    "Two people assemble tall and heavy pieces, which is faster and safer for wardrobes and big dressers.",
-    "Tall dressers and wardrobes should be anchored to the wall against tip-over; in a concrete condo we use concrete anchors.",
+    "Two people assemble tall and heavy pieces, which is faster and safer for wardrobes and big dressers. IKEA itself says the largest KALLAX, about 72 by 72 inches, needs two people. It comes in four boxes, and two of them weigh about 69 pounds each.",
+    "Tall dressers and wardrobes should be anchored to the wall against tip-over; in a concrete condo we use concrete anchors. Check the box: IKEA packs the wall bracket with BILLY and KALLAX, but not the screws and plugs for your wall. Its instructions warn that furniture tipping over can cause serious or fatal injuries, so do not skip this step.",
     "You pay after the job, and assembly has a 90-day guarantee."
    ],
    "limits": "A vanity with a mirror and lights, grills and fitness equipment are priced by model, not by these lines.",
    "spoken_facts": [
     "Send the brand and model, a photo of the label on every box, and the number of drawers and doors.",
     "Two people assemble tall and heavy pieces, which is faster and safer for wardrobes and big dressers.",
+    "IKEA itself says the largest KALLAX, about 72 by 72 inches, needs two people.",
+    "It comes in four boxes, and two of them weigh about 69 pounds each.",
     "Tall dressers and wardrobes should be anchored to the wall against tip-over; in a concrete condo we use concrete anchors.",
+    "Check the box: IKEA packs the wall bracket with BILLY and KALLAX, but not the screws and plugs for your wall.",
+    "Its instructions warn that furniture tipping over can cause serious or fatal injuries, so do not skip this step.",
     "You pay after the job, and assembly has a 90-day guarantee.",
     "A vanity with a mirror and lights, grills and fitness equipment are priced by model, not by these lines."
    ],
@@ -438,8 +447,8 @@
     "Send the number of windows, the width of each and a photo of the wall above them; say if the rod or blinds are already bought.",
     "Above condo windows and sliding doors there is usually a concrete beam, so we drill with a hammer drill and use concrete anchors.",
     "We check for hidden wiring before drilling and set the brackets level across the whole width. Some towers have ceiling slabs with steel cables under tension inside. We do not drill into such a slab until the building confirms where it is allowed.",
-    "Long rods over sliding doors get a center support so they do not sag.",
-    "Curtains are hung and adjusted, and the dust is vacuumed."
+    "Long rods over sliding doors get a center support so they do not sag. Buying the rod yourself? IKEA's rule for fabric curtains is at least 6 inches past the window on each side. For brackets it counts two up to 55 inches, three up to 110 inches and four beyond that.",
+    "Curtains are hung and adjusted, and the dust is vacuumed. Choosing the length? Curtains that just touch the floor need exact measuring. About an inch above it, IKEA says, they slide more easily and stay cleaner. Washable fabric may shrink a little, so leave a small allowance."
    ],
    "limits": "Motorized shades that need wiring to power are electrical work; we install only battery or manual ones. A battery-motor shade is $149 for the first window and $99 for each extra one.",
    "spoken_facts": [
@@ -449,7 +458,14 @@
     "Some towers have ceiling slabs with steel cables under tension inside.",
     "We do not drill into such a slab until the building confirms where it is allowed.",
     "Long rods over sliding doors get a center support so they do not sag.",
+    "Buying the rod yourself?",
+    "IKEA's rule for fabric curtains is at least 6 inches past the window on each side.",
+    "For brackets it counts two up to 55 inches, three up to 110 inches and four beyond that.",
     "Curtains are hung and adjusted, and the dust is vacuumed.",
+    "Choosing the length?",
+    "Curtains that just touch the floor need exact measuring.",
+    "About an inch above it, IKEA says, they slide more easily and stay cleaner.",
+    "Washable fabric may shrink a little, so leave a small allowance.",
     "Motorized shades that need wiring to power are electrical work; we install only battery or manual ones."
    ],
    "tracked_queries": [
@@ -589,7 +605,7 @@
    },
    "answer": "Yes. Double Duty Crew anchors furniture or a TV against tip-over for $25 each or 5 for $99, installs a hardware-mounted baby gate for $59 plus $39 for each extra gate, and fits a set of up to 10 cabinet and drawer locks for $79. The full nursery package (crib assembly, a dresser up to 4 drawers with its anchor, one gate and curtains on one window) is $419.",
    "steps": [
-    "Walk through the rooms and list every dresser, bookcase, wardrobe and TV a child could pull on.",
+    "Walk through the rooms and list every dresser, bookcase, wardrobe and TV a child could pull on. Is a TV standing on a dresser? IKEA's instructions for the HEMNES 8-drawer and STORKLINTA 6-drawer dressers say never to do that. They warn that children have died from furniture tip-over, and say to always install the anti-tip device, open one drawer at a time and keep the heaviest things at the bottom.",
     "Send photos of the furniture and of the walls behind it, and the spots where you want gates.",
     "In concrete condo walls we drill with a hammer drill and set concrete anchors; the straps go to a solid part of the furniture.",
     "Top-of-stairs gates must be hardware-mounted, not pressure-mounted; we fix them into the wall or frame.",
@@ -599,6 +615,9 @@
    "spoken_facts": [
     "Yes.",
     "Walk through the rooms and list every dresser, bookcase, wardrobe and TV a child could pull on.",
+    "Is a TV standing on a dresser?",
+    "IKEA's instructions for the HEMNES 8-drawer and STORKLINTA 6-drawer dressers say never to do that.",
+    "They warn that children have died from furniture tip-over, and say to always install the anti-tip device, open one drawer at a time and keep the heaviest things at the bottom.",
     "Send photos of the furniture and of the walls behind it, and the spots where you want gates.",
     "In concrete condo walls we drill with a hammer drill and set concrete anchors; the straps go to a solid part of the furniture.",
     "Top-of-stairs gates must be hardware-mounted, not pressure-mounted; we fix them into the wall or frame.",
@@ -908,7 +927,7 @@
     "uk": "Можете поставити мої штормові панелі перед ураганом?",
     "es": "¿Pueden poner mis paneles contra huracanes antes de una tormenta?"
    },
-   "answer": "Yes, if they are your own panels and the tracks are already on the building: Double Duty Crew puts up or takes down storm panels on existing tracks, priced by photo from $249. We do not install new tracks or shutters, and we do no roof or window work. Demand jumps when a storm is forecast, so book early in hurricane season rather than when the cone is on the news.",
+   "answer": "Yes, if they are your own panels and the tracks are already on the building: Double Duty Crew puts up or takes down storm panels on existing tracks, priced by photo from $249. We do not install new tracks or shutters, and we do no roof or window work. Demand jumps when a storm is forecast, so book early in hurricane season rather than when the cone is on the news. The National Hurricane Center issues a hurricane watch 48 hours before it expects tropical-storm-force winds and a warning 36 hours before. By the warning, all preparations should be complete. If officials order you to evacuate, leave at once.",
    "steps": [
     "Send photos of the panels, how they are stored and labeled, and the windows and doors with their tracks.",
     "We agree the price and a date; one booking can cover putting them up and taking them down after the storm.",
@@ -916,16 +935,20 @@
     "After the storm we take them down, stack them back in storage and send you photos.",
     "Work above 8 ft on a ladder adds $40 per visit; you pay after the job."
    ],
-   "limits": "Your panels and existing tracks only. In a condo, the association's rules decide who installs shutters and when; check with the building first.",
+   "limits": "Your panels and existing tracks only. In a condo, the association's rules decide who installs shutters and when; check with the building first. Florida law makes every residential condo board adopt hurricane protection specifications for its buildings, so ask the office for a copy.",
    "spoken_facts": [
     "We do not install new tracks or shutters, and we do no roof or window work.",
     "Demand jumps when a storm is forecast, so book early in hurricane season rather than when the cone is on the news.",
+    "The National Hurricane Center issues a hurricane watch 48 hours before it expects tropical-storm-force winds and a warning 36 hours before.",
+    "By the warning, all preparations should be complete.",
+    "If officials order you to evacuate, leave at once.",
     "Send photos of the panels, how they are stored and labeled, and the windows and doors with their tracks.",
     "We agree the price and a date; one booking can cover putting them up and taking them down after the storm.",
     "We carry the panels from storage and set each one in its labeled spot on the existing tracks with your fasteners.",
     "After the storm we take them down, stack them back in storage and send you photos.",
     "Your panels and existing tracks only.",
-    "In a condo, the association's rules decide who installs shutters and when; check with the building first."
+    "In a condo, the association's rules decide who installs shutters and when; check with the building first.",
+    "Florida law makes every residential condo board adopt hurricane protection specifications for its buildings, so ask the office for a copy."
    ],
    "tracked_queries": [],
    "lost_queries": [],
