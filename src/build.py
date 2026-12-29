@@ -2460,6 +2460,7 @@ import answer_videos as AV  # noqa: E402
 import answer_carousels as AC  # noqa: E402
 import furniture_reviews as FR  # noqa: E402
 import guides as GD  # noqa: E402
+import tools as TL  # noqa: E402
 import newsletter as NL
 import links as LK  # noqa: E402
 
@@ -2793,6 +2794,7 @@ def llms_txt():
     lines += ["", "## City services", ""] + [f"- [{G.CS_T[sv]['en']['h1'].format(c=a['city'])}]({SITE['domain']}{cs_url('en', a['slug'], sv)})" for a in CS_AREAS for sv in G.CITY_SERVICES]
     lines += ["", "## Double Duty TV", "", f"- [{G.TV_HUB['en']['h1']}]({SITE['domain']}{tv_url('en')}): {G.TV_HUB['en']['lead']}"] + [f"- [{a['en']['q']}]({SITE['domain']}{tv_url('en', a['slug'])})" for a in G.TV_ARTICLES]
     lines += ["", "## Furniture we built and reviewed", ""] + [f"- [{r['en']['link']}]({SITE['domain']}{FR.url(sys.modules[__name__], 'en', r)}): {r['en']['lead']}" for r in FR.REVIEWS]
+    lines += ["", "## Free tools", ""] + [f"- [{x['en']['h1']}]({SITE['domain']}{TL.url(sys.modules[__name__], 'en', x)}): {x['en']['desc']}" for x in TL.TOOLS]
     lines += ["", "## Guides from our own jobs", ""] + [f"- [{g['en']['link']}]({SITE['domain']}{GD.url(sys.modules[__name__], 'en', g)}): {g['en']['lead']}" for g in GD.GUIDES]
     lines += ["", "## Newsletter", "", f"- [{NL.W['en']['title']}]({SITE['domain']}/newsletter/): {NL.W['en']['desc']}"] if SITE["newsletter"] else []
     lines += ["", "## Reviews (verbatim, from our public profiles)", ""] + [f'- "{txt}" — {who}, {src}' for txt, who, src in REVIEWS]
@@ -2966,6 +2968,8 @@ def main(out):
             write(out, FR.url(_me, lang, r), FR.page(_me, lang, r)); urls.append(FR.url(_me, lang, r))
         for g in GD.GUIDES:
             write(out, GD.url(_me, lang, g), GD.page(_me, lang, g)); urls.append(GD.url(_me, lang, g))
+        for tool in TL.TOOLS:
+            write(out, TL.url(_me, lang, tool), TL.page(_me, lang, tool)); urls.append(TL.url(_me, lang, tool))
         if SITE["newsletter"]:
             write(out, NL.url(_me, lang), NL.page(_me, lang)); urls.append(NL.url(_me, lang))
             write(out, NL.url(_me, lang) + "letter/", NL.letter(_me, lang))  # opened from our letters, not in the sitemap
@@ -3023,6 +3027,7 @@ def main(out):
     groups += [{l: cs_url(l, a["slug"], sv) for l in LANGS} for a in CS_AREAS for sv in G.CITY_SERVICES]
     groups += [{l: FR.hub_url(_me, l) for l in LANGS}] + [{l: FR.url(_me, l, r) for l in LANGS} for r in FR.REVIEWS]
     groups += [{l: GD.url(_me, l, g) for l in LANGS} for g in GD.GUIDES]
+    groups += [{l: TL.url(_me, l, tool) for l in LANGS} for tool in TL.TOOLS]
     groups += [{l: tv_url(l) for l in LANGS}] + [{l: tv_url(l, a["slug"]) for l in LANGS} for a in G.TV_ARTICLES]
     groups += [{l: NL.url(_me, l) for l in LANGS}] if SITE["newsletter"] else []
     groups += [{l: puzzles.url(_me, l, p) for l in LANGS} for p in ("", *puzzles.SLUG)] if puzzles.ON else []

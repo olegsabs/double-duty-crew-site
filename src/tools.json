@@ -1,0 +1,368 @@
+[
+ {
+  "slug": "picture-hanging-calculator",
+  "service": "small-repairs",
+  "published": "2026-12-29",
+  "updated": "2026-12-29",
+  "fields": {
+   "count": [
+    3,
+    1,
+    8
+   ],
+   "width": [
+    16,
+    4,
+    80
+   ],
+   "height": [
+    20,
+    4,
+    80
+   ],
+   "gap": [
+    2,
+    0,
+    12
+   ],
+   "drop": [
+    2,
+    0,
+    20
+   ],
+   "span": [
+    120,
+    12,
+    480
+   ],
+   "base": [
+    0,
+    6,
+    60
+   ]
+  },
+  "links": [
+   {
+    "to": "/answers/hang-heavy-mirror-art-concrete-wall/",
+    "kind": "price",
+    "at": "drill",
+    "en": "A heavy mirror on a concrete wall? What we charge, by size and weight",
+    "ru": "Тяжёлое зеркало на бетонной стене? Сколько мы берём: по размеру и весу",
+    "uk": "Важке дзеркало на бетонній стіні? Скільки ми беремо: за розміром і вагою",
+    "es": "¿Un espejo pesado en pared de concreto? Cuánto cobramos, según tamaño y peso"
+   }
+  ],
+  "en": {
+   "title": "Picture hanging calculator: where the nails go",
+   "desc": "Free picture hanging calculator. Enter the size of your frames and the wall or sofa: get the height of the nails from the floor and the spot of each one, with a drawing to scale.",
+   "eyebrow": "Free tool",
+   "h1": "Picture hanging calculator",
+   "lead": "Tell it your frames and your wall. It tells you how high the nails go and where each one sits, so the row lands level and centered on the first try.",
+   "over_h": "Where do the frames go?",
+   "over": {
+    "wall": "On a bare wall",
+    "base": "Above a sofa or console"
+   },
+   "fields": {
+    "count": "Frames in the row",
+    "width": "Width of one frame, inches",
+    "height": "Height of one frame, inches",
+    "gap": "Gap between frames, inches",
+    "drop": "From the top of the frame to the wire pulled tight, inches",
+    "span": "Width of the wall, inches",
+    "span_base": "Width of the furniture, inches",
+    "base": "Height of the furniture, inches"
+   },
+   "out": {
+    "y": "from the floor to every nail",
+    "x_wall": "Each nail, measured from the left edge of the wall:",
+    "x_base": "Each nail, measured from the left edge of the furniture:",
+    "rule_wall": "The middle of the frames sits 57 inches from the floor, the height many galleries hang at.",
+    "rule_base": "The bottom of the frames sits 8 inches above the furniture. Decorators usually name 6 to 10.",
+    "high": "The frames end up close to an 8-foot ceiling: check the height of yours.",
+    "wide": "The row is {row} wide and does not fit. Take fewer frames or a smaller gap.",
+    "bad": "One of the numbers is empty or out of range.",
+    "draw": "Drawing of the wall with the frames and the nails",
+    "scale": "Drawn to scale on an 8-foot wall. The red dots are the nails."
+   },
+   "how_h": "How it counts",
+   "how": [
+    [
+     "The height.",
+     "On a bare wall the middle of the frame goes 57 inches from the floor. Above furniture the bottom of the frame goes 8 inches above it."
+    ],
+    [
+     "The nail is lower than the top of the frame.",
+     "Pull the wire on the back up with a finger and measure from it to the top edge. The calculator takes that off, so the frame ends up where you planned, not lower."
+    ],
+    [
+     "Left to right.",
+     "The whole row, frames and gaps together, is centered on the wall or on the furniture. Each nail sits on the middle of its frame."
+    ]
+   ],
+   "how_note": "This is plain geometry for frames of one size in one row. A frame with two hooks needs two nails at the same height: measure between the hooks and put half of that on each side of the spot.",
+   "drill_h": "Before you make a hole",
+   "drill_p": "What we do on every wall job, and what you can do yourself.",
+   "drill": [
+    "Check what is inside the wall where you drill: wiring and pipes often run straight up and down from outlets and switches.",
+    "A concrete or block wall takes a hammer drill and concrete anchors. A nail will not go in.",
+    "A heavy mirror or large art never hangs on a nail or an adhesive hook: it gets anchors rated for its weight, or a cleat.",
+    "Mark every spot, hold a level across the marks and look from across the room. Then drill."
+   ],
+   "faq": [
+    [
+     "How high should a picture hang?",
+     "Many galleries put the middle of the picture 57 inches from the floor, which is about eye level for a standing adult. Above a sofa, a console or a bed the furniture decides: decorators usually leave 6 to 10 inches between it and the bottom of the frame."
+    ],
+    [
+     "How much space goes between frames in a row?",
+     "Two to three inches is common for frames of one size. What matters more is that every gap is the same: the eye catches an uneven gap before anything else."
+    ],
+    [
+     "Where exactly does the nail go?",
+     "Not at the top of the frame. The wire or the hook sits lower, so the nail goes lower by the same amount. Pull the wire tight toward the top, measure from the wire to the top edge and enter that number: the calculator takes it off."
+    ],
+    [
+     "Do you hang pictures for people?",
+     "Yes, in Miami-Dade, Broward and Palm Beach counties in Florida. A gallery wall of up to 5 pieces is $[W4], 6 to 10 pieces is $[W4B], and one medium mirror or picture on concrete is $[W3M]. We agree the layout with you before the first hole."
+    ]
+   ],
+   "form_h": "In South Florida? We hang it for you",
+   "form_p": "Up to 5 pieces on one wall for $[W4], marked with a laser and checked with a level. We work in Miami-Dade, Broward and Palm Beach."
+  },
+  "ru": {
+   "title": "Калькулятор развески картин: где забивать гвозди",
+   "desc": "Бесплатный калькулятор развески картин. Введите размер рам и ширину стены или дивана: получите высоту гвоздей от пола и место каждого, с чертежом в масштабе.",
+   "eyebrow": "Бесплатный инструмент",
+   "h1": "Калькулятор развески картин",
+   "lead": "Назовите размер рам и стены. Калькулятор скажет, на какой высоте забивать гвозди и где место каждого, чтобы ряд с первого раза встал ровно и по центру.",
+   "over_h": "Где будут висеть рамы?",
+   "over": {
+    "wall": "На пустой стене",
+    "base": "Над диваном или консолью"
+   },
+   "fields": {
+    "count": "Сколько рам в ряду",
+    "width": "Ширина одной рамы, дюймы",
+    "height": "Высота одной рамы, дюймы",
+    "gap": "Расстояние между рамами, дюймы",
+    "drop": "От верха рамы до натянутой проволоки, дюймы",
+    "span": "Ширина стены, дюймы",
+    "span_base": "Ширина мебели, дюймы",
+    "base": "Высота мебели, дюймы"
+   },
+   "out": {
+    "y": "от пола до каждого гвоздя",
+    "x_wall": "Каждый гвоздь, от левого края стены:",
+    "x_base": "Каждый гвоздь, от левого края мебели:",
+    "rule_wall": "Середина рам окажется в 57 дюймах (145 см) от пола: на такой высоте вешают многие галереи.",
+    "rule_base": "Низ рам окажется на 8 дюймов (20 см) выше мебели. Декораторы обычно называют от 6 до 10 дюймов.",
+    "high": "Рамы выходят почти под потолок высотой 8 футов (244 см): проверьте высоту своего.",
+    "wide": "Ряд шириной {row} не помещается. Возьмите меньше рам или уменьшите расстояние.",
+    "bad": "Одно из чисел пустое или выходит за пределы.",
+    "draw": "Чертёж стены с рамами и гвоздями",
+    "scale": "Чертёж в масштабе, стена высотой 8 футов (244 см). Красные точки показывают гвозди."
+   },
+   "how_h": "Как он считает",
+   "how": [
+    [
+     "Высота.",
+     "На пустой стене середина рамы встаёт в 57 дюймах (145 см) от пола. Над мебелью низ рамы встаёт на 8 дюймов (20 см) выше неё."
+    ],
+    [
+     "Гвоздь ниже верха рамы.",
+     "Подтяните проволоку на обороте пальцем вверх и измерьте от неё до верхнего края. Калькулятор вычитает это число, и рама встаёт там, где вы задумали, а не ниже."
+    ],
+    [
+     "Слева направо.",
+     "Весь ряд, рамы вместе с промежутками, встаёт по центру стены или мебели. Каждый гвоздь приходится на середину своей рамы."
+    ]
+   ],
+   "how_note": "Это простая геометрия для рам одного размера в один ряд. Раме с двумя петлями нужны два гвоздя на одной высоте: измерьте расстояние между петлями и отложите по половине в обе стороны от точки.",
+   "drill_h": "Прежде чем сверлить",
+   "drill_p": "Что мы делаем на каждой стене и что вы можете сделать сами.",
+   "drill": [
+    "Проверьте, что внутри стены в месте отверстия: проводка и трубы часто идут строго вверх и вниз от розеток и выключателей.",
+    "Бетонной или блочной стене нужны перфоратор и анкеры по бетону. Гвоздь в неё не войдёт.",
+    "Тяжёлое зеркало или большую картину не вешают на гвоздь или клейкий крючок: им нужны анкеры под их вес или планка.",
+    "Отметьте все точки, приложите к ним уровень и посмотрите с другого конца комнаты. Потом сверлите."
+   ],
+   "faq": [
+    [
+     "На какой высоте вешать картину?",
+     "Многие галереи ставят середину картины в 57 дюймах (145 см) от пола: это примерно уровень глаз стоящего взрослого. Над диваном, консолью или кроватью высоту задаёт мебель: декораторы обычно оставляют от 6 до 10 дюймов (15–25 см) между ней и низом рамы."
+    ],
+    [
+     "Какое расстояние оставлять между рамами в ряду?",
+     "Для рам одного размера обычно берут 2–3 дюйма (5–8 см). Важнее, чтобы все промежутки были одинаковыми: неровный промежуток глаз замечает раньше всего остального."
+    ],
+    [
+     "Где именно забивать гвоздь?",
+     "Не на уровне верха рамы. Проволока или петля находятся ниже, значит, и гвоздь ниже на столько же. Натяните проволоку к верху, измерьте от неё до верхнего края и введите это число: калькулятор его вычтет."
+    ],
+    [
+     "Вы вешаете картины на заказ?",
+     "Да, в округах Miami-Dade, Broward и Palm Beach во Флориде. Галерея до 5 предметов стоит $[W4], от 6 до 10 предметов $[W4B], одно среднее зеркало или картина на бетоне $[W3M]. Раскладку согласуем с вами до первого отверстия."
+    ]
+   ],
+   "form_h": "Вы в Южной Флориде? Повесим за вас",
+   "form_p": "До 5 предметов на одной стене за $[W4]: размечаем лазером и проверяем уровнем. Работаем в Miami-Dade, Broward и Palm Beach."
+  },
+  "uk": {
+   "title": "Калькулятор розвішування картин: де забивати цвяхи",
+   "desc": "Безкоштовний калькулятор розвішування картин. Введіть розмір рам і ширину стіни чи дивана: отримаєте висоту цвяхів від підлоги й місце кожного, з кресленням у масштабі.",
+   "eyebrow": "Безкоштовний інструмент",
+   "h1": "Калькулятор розвішування картин",
+   "lead": "Назвіть розмір рам і стіни. Калькулятор скаже, на якій висоті забивати цвяхи й де місце кожного, щоб ряд з першого разу став рівно й по центру.",
+   "over_h": "Де висітимуть рами?",
+   "over": {
+    "wall": "На порожній стіні",
+    "base": "Над диваном чи консоллю"
+   },
+   "fields": {
+    "count": "Скільки рам у ряду",
+    "width": "Ширина однієї рами, дюйми",
+    "height": "Висота однієї рами, дюйми",
+    "gap": "Відстань між рамами, дюйми",
+    "drop": "Від верху рами до натягнутого дроту, дюйми",
+    "span": "Ширина стіни, дюйми",
+    "span_base": "Ширина меблів, дюйми",
+    "base": "Висота меблів, дюйми"
+   },
+   "out": {
+    "y": "від підлоги до кожного цвяха",
+    "x_wall": "Кожен цвях, від лівого краю стіни:",
+    "x_base": "Кожен цвях, від лівого краю меблів:",
+    "rule_wall": "Середина рам опиниться за 57 дюймів (145 см) від підлоги: на такій висоті вішають багато галерей.",
+    "rule_base": "Низ рам опиниться на 8 дюймів (20 см) вище меблів. Декоратори зазвичай називають від 6 до 10 дюймів.",
+    "high": "Рами виходять майже під стелю заввишки 8 футів (244 см): перевірте висоту своєї.",
+    "wide": "Ряд завширшки {row} не вміщується. Візьміть менше рам або зменште відстань.",
+    "bad": "Одне з чисел порожнє або виходить за межі.",
+    "draw": "Креслення стіни з рамами та цвяхами",
+    "scale": "Креслення в масштабі, стіна заввишки 8 футів (244 см). Червоні точки показують цвяхи."
+   },
+   "how_h": "Як він рахує",
+   "how": [
+    [
+     "Висота.",
+     "На порожній стіні середина рами стає за 57 дюймів (145 см) від підлоги. Над меблями низ рами стає на 8 дюймів (20 см) вище за них."
+    ],
+    [
+     "Цвях нижче за верх рами.",
+     "Підтягніть дріт на звороті пальцем угору й виміряйте від нього до верхнього краю. Калькулятор віднімає це число, і рама стає там, де ви задумали, а не нижче."
+    ],
+    [
+     "Зліва направо.",
+     "Увесь ряд, рами разом із проміжками, стає по центру стіни чи меблів. Кожен цвях припадає на середину своєї рами."
+    ]
+   ],
+   "how_note": "Це проста геометрія для рам одного розміру в один ряд. Рамі з двома петлями потрібні два цвяхи на одній висоті: виміряйте відстань між петлями й відкладіть по половині в обидва боки від точки.",
+   "drill_h": "Перш ніж свердлити",
+   "drill_p": "Що ми робимо на кожній стіні і що ви можете зробити самі.",
+   "drill": [
+    "Перевірте, що всередині стіни в місці отвору: проводка й труби часто йдуть прямо вгору і вниз від розеток та вимикачів.",
+    "Бетонній чи блоковій стіні потрібні перфоратор та анкери для бетону. Цвях у неї не ввійде.",
+    "Важке дзеркало чи велику картину не вішають на цвях або клейкий гачок: їм потрібні анкери під їхню вагу або планка.",
+    "Позначте всі точки, прикладіть до них рівень і подивіться з іншого кінця кімнати. Потім свердліть."
+   ],
+   "faq": [
+    [
+     "На якій висоті вішати картину?",
+     "Багато галерей ставлять середину картини за 57 дюймів (145 см) від підлоги: це приблизно рівень очей дорослого, який стоїть. Над диваном, консоллю чи ліжком висоту задають меблі: декоратори зазвичай лишають від 6 до 10 дюймів (15–25 см) між ними та низом рами."
+    ],
+    [
+     "Яку відстань лишати між рамами в ряду?",
+     "Для рам одного розміру зазвичай беруть 2–3 дюйми (5–8 см). Важливіше, щоб усі проміжки були однакові: нерівний проміжок око помічає раніше за все інше."
+    ],
+    [
+     "Де саме забивати цвях?",
+     "Не на рівні верху рами. Дріт чи петля розташовані нижче, отже, і цвях нижче на стільки ж. Натягніть дріт до верху, виміряйте від нього до верхнього краю і введіть це число: калькулятор його відніме."
+    ],
+    [
+     "Ви вішаєте картини на замовлення?",
+     "Так, в округах Miami-Dade, Broward і Palm Beach у Флориді. Галерея до 5 предметів коштує $[W4], від 6 до 10 предметів $[W4B], одне середнє дзеркало чи картина на бетоні $[W3M]. Розкладку погоджуємо з вами до першого отвору."
+    ]
+   ],
+   "form_h": "Ви в Південній Флориді? Повісимо за вас",
+   "form_p": "До 5 предметів на одній стіні за $[W4]: розмічаємо лазером і перевіряємо рівнем. Працюємо в Miami-Dade, Broward і Palm Beach."
+  },
+  "es": {
+   "title": "Calculadora para colgar cuadros: dónde va cada clavo",
+   "desc": "Calculadora gratis para colgar cuadros. Ponga el tamaño de los marcos y de la pared o el sofá: obtenga la altura de los clavos desde el piso y el lugar de cada uno, con un dibujo a escala.",
+   "eyebrow": "Herramienta gratis",
+   "h1": "Calculadora para colgar cuadros",
+   "lead": "Dígale sus marcos y su pared. Le dice a qué altura van los clavos y dónde va cada uno, para que la fila quede nivelada y centrada al primer intento.",
+   "over_h": "¿Dónde van los marcos?",
+   "over": {
+    "wall": "En una pared libre",
+    "base": "Sobre un sofá o una consola"
+   },
+   "fields": {
+    "count": "Marcos en la fila",
+    "width": "Ancho de un marco, pulgadas",
+    "height": "Alto de un marco, pulgadas",
+    "gap": "Espacio entre marcos, pulgadas",
+    "drop": "Del borde superior al alambre tensado, pulgadas",
+    "span": "Ancho de la pared, pulgadas",
+    "span_base": "Ancho del mueble, pulgadas",
+    "base": "Altura del mueble, pulgadas"
+   },
+   "out": {
+    "y": "del piso a cada clavo",
+    "x_wall": "Cada clavo, medido desde el borde izquierdo de la pared:",
+    "x_base": "Cada clavo, medido desde el borde izquierdo del mueble:",
+    "rule_wall": "El centro de los marcos queda a 57 pulgadas del piso, la altura a la que cuelgan muchas galerías.",
+    "rule_base": "La base de los marcos queda 8 pulgadas sobre el mueble. Los decoradores suelen hablar de 6 a 10.",
+    "high": "Los marcos quedan cerca de un techo de 8 pies: revise la altura del suyo.",
+    "wide": "La fila mide {row} de ancho y no cabe. Use menos marcos o un espacio menor.",
+    "bad": "Uno de los números está vacío o fuera de rango.",
+    "draw": "Dibujo de la pared con los marcos y los clavos",
+    "scale": "Dibujo a escala en una pared de 8 pies. Los puntos rojos son los clavos."
+   },
+   "how_h": "Cómo calcula",
+   "how": [
+    [
+     "La altura.",
+     "En una pared libre, el centro del marco va a 57 pulgadas del piso. Sobre un mueble, la base del marco va 8 pulgadas por encima."
+    ],
+    [
+     "El clavo va más abajo que el borde del marco.",
+     "Jale el alambre de atrás hacia arriba con un dedo y mida de ahí al borde superior. La calculadora resta esa medida, y el marco queda donde usted lo pensó, no más abajo."
+    ],
+    [
+     "De izquierda a derecha.",
+     "Toda la fila, marcos y espacios juntos, queda centrada en la pared o en el mueble. Cada clavo cae en el centro de su marco."
+    ]
+   ],
+   "how_note": "Es geometría simple para marcos del mismo tamaño en una fila. Un marco con dos ganchos necesita dos clavos a la misma altura: mida entre los ganchos y ponga la mitad a cada lado del punto.",
+   "drill_h": "Antes de hacer un hueco",
+   "drill_p": "Lo que hacemos en cada pared, y lo que usted puede hacer por su cuenta.",
+   "drill": [
+    "Revise qué hay dentro de la pared donde va a perforar: los cables y los tubos suelen subir y bajar en línea recta desde enchufes e interruptores.",
+    "Una pared de concreto o de bloque pide rotomartillo y anclajes para concreto. Un clavo no entra.",
+    "Un espejo pesado o un cuadro grande nunca va en un clavo ni en un gancho adhesivo: lleva anclajes para su peso o un listón.",
+    "Marque todos los puntos, ponga un nivel sobre las marcas y mire desde el otro lado del cuarto. Luego perfore."
+   ],
+   "faq": [
+    [
+     "¿A qué altura se cuelga un cuadro?",
+     "Muchas galerías ponen el centro del cuadro a 57 pulgadas del piso, más o menos a la altura de los ojos de un adulto de pie. Sobre un sofá, una consola o una cama manda el mueble: los decoradores suelen dejar de 6 a 10 pulgadas entre el mueble y la base del marco."
+    ],
+    [
+     "¿Cuánto espacio se deja entre marcos en una fila?",
+     "De 2 a 3 pulgadas es lo común para marcos del mismo tamaño. Importa más que todos los espacios sean iguales: el ojo nota un espacio desigual antes que cualquier otra cosa."
+    ],
+    [
+     "¿Dónde va exactamente el clavo?",
+     "No a la altura del borde del marco. El alambre o el gancho quedan más abajo, así que el clavo baja lo mismo. Tense el alambre hacia arriba, mida de ahí al borde superior y ponga ese número: la calculadora lo resta."
+    ],
+    [
+     "¿Ustedes cuelgan cuadros?",
+     "Sí, en los condados de Miami-Dade, Broward y Palm Beach, en Florida. Una pared de galería de hasta 5 piezas cuesta $[W4], de 6 a 10 piezas $[W4B], y un espejo o cuadro mediano en concreto $[W3M]. Acordamos la distribución con usted antes del primer hueco. Hablamos inglés, ruso y ucraniano, y recibimos mensajes en español."
+    ]
+   ],
+   "form_h": "¿Está en el sur de Florida? Los colgamos por usted",
+   "form_p": "Hasta 5 piezas en una pared por $[W4], marcadas con láser y revisadas con nivel. Trabajamos en Miami-Dade, Broward y Palm Beach."
+  }
+ }
+]

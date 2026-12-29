@@ -54,6 +54,13 @@ earlier versions stay, a page without an entry is built as before, and the build
 not to this site. Do not create pages under `/lens/`; the site only keeps it out of search
 (`robots.txt` in `src/build.py`).
 
+## Free tools (`src/tools.py`, `src/tools.json`)
+
+`/tools/<slug>/`: a page that counts something for the visitor, in four languages. People far from Florida use it too, so the request form at the end
+says where we work. The first one, the picture hanging calculator, gives the height of the nails and the spot of each. Python counts the first result
+(`hang()`), `src/static/tools-hang.js` counts the same way after every change of a field; change both together. A habit of galleries or decorators is named
+as theirs. Tools are in the sitemap and in `llms.txt`; at least two pages lead to each (`src/links.json`).
+
 ## Furniture reviews (`src/furniture_reviews.py`, `src/furniture_reviews.json`)
 
 `/furniture-reviews/<slug>/`: a review of one piece by the people who built it, in four languages. The rules stand at the top of the module:
