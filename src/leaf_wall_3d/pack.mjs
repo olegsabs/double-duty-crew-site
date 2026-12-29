@@ -1,0 +1,5 @@
+import {NodeIO} from '@gltf-transform/core';import {ALL_EXTENSIONS} from '@gltf-transform/extensions';import {weld,meshopt} from '@gltf-transform/functions';import {MeshoptEncoder} from 'meshoptimizer';
+await MeshoptEncoder.ready;const io=new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({'meshopt.encoder':MeshoptEncoder});
+const d=await io.read(process.argv[2]),R=d.getRoot();for(const m of R.listMeshes())for(const p of m.listPrimitives()){const b=p.getAttribute('TEXCOORD_1');if(b){p.setAttribute('TEXCOORD_0',b);p.setAttribute('TEXCOORD_1',null)}if(process.argv[4]=='flat')p.setAttribute('NORMAL',null);else p.setAttribute('TEXCOORD_0',null)}
+await d.transform(weld(),meshopt({encoder:MeshoptEncoder,level:'high',quantizePosition:15,quantizeTexcoord:14,quantizeNormal:10}));await io.write(process.argv[3],d);
+for(const n of R.listNodes())console.log(n.getName(),n.getMesh()?.listPrimitives().map(p=>p.getMaterial()?.getName()+':'+p.listSemantics()+p.getAttribute('POSITION').getCount()).join(' '))
