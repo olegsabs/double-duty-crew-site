@@ -2517,6 +2517,17 @@ ANY_JOB = ("condo-building-rules-handyman", "handyman-vs-licensed-pro-florida", 
 _ME = sys.modules[__name__]
 
 
+SOURCES_WORD = {"en": "Sources", "ru": "Источники", "uk": "Джерела", "es": "Fuentes"}
+
+
+def sources_line(lang, a):
+    """Outside pages a figure on an answer comes from: makers, laws, agencies. Never a store page for the goods."""
+    src = a.get("sources")
+    if not src:
+        return ""
+    return f'<p class="from">{SOURCES_WORD[lang]}: ' + ", ".join(f'<a href="{escape(u)}" rel="noopener">{escape(n)}</a>' for n, u in src) + "</p>"
+
+
 def answer_page(lang, a):
     t, at, c = T[lang], G.ANSWER_T[lang], a[lang]
     path, paths = answer_url(lang, a["slug"]), {l: answer_url(l, a["slug"]) for l in LANGS}
@@ -2530,6 +2541,7 @@ def answer_page(lang, a):
         return LK.on(_ME, lang, me, at, tag)
     steps = "".join(f"<li>{escape(x)}{on(f's{i + 1}', '')}</li>" for i, x in enumerate(c["steps"]))
     note = (f'<p class="from">{escape(c["note"])}</p>' if c["note"] else "") + on("note")
+    note += sources_line(lang, a)
     # The form already knows the job when the answer is about one; the general answers keep the pictures.
     known = None if a["slug"] in ANY_JOB else SVC_BY_SLUG[a["services"][0]][lang]["name"]
     qa_ld = {"@context": "https://schema.org", "@type": "FAQPage", "@id": url + "#faq", "inLanguage": lang,
@@ -2677,6 +2689,7 @@ def tv_article(lang, a):
         return LK.on(_ME, lang, f"/tv/{a['slug']}/", at, tag)
     steps = "".join(f"<li>{escape(x)}{on(f's{i + 1}', '')}</li>" for i, x in enumerate(c["steps"]))
     note = (f'<p class="from">{escape(c["note"])}</p>' if c["note"] else "") + on("note")
+    note += sources_line(lang, a)
     body = "".join(sec(escape(h2), f"<p>{escape(p)}</p>{on(f'h{i}')}") for i, (h2, p) in enumerate(c["sections"]))
     if a.get("sizes"):  # screen edges by size, center of a 16:9 screen at 42 in
         half = lambda d: d * 9 / 337 ** .5 / 2

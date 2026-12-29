@@ -17,6 +17,10 @@ price and checks that all pages follow, in all four languages.
 
 Rules: no "moving"/"movers" wording (trademark), never claim "licensed"/"contractor", no electrical or plumbing services, no fake reviews.
 
+## Outside sources on answers (`"sources"` in `src/geo*.py`)
+
+An answer in `/answers/` or `/tv/` that states a maker's figure, a law or an agency's advice lists where it comes from: `"sources": [("Name", "https://...")]` next to its `slug`. The page shows them as one line under the note. Only the maker's own support page, the law or the agency: no store page for the goods, no blog. Open the source before you add it.
+
 ## Answer videos (`src/answer_videos.json`)
 
 A short video can sit on a page of `/answers/`, between the direct answer and the steps. A page without an entry is built as before.
