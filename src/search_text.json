@@ -282,5 +282,591 @@
    "title": "Збирання бігових доріжок і домашніх тренажерів",
    "desc": "Бігова доріжка, велотренажер чи силова рама: збираємо вдвох, від $[A10] до $[A10max]. Надішліть модель і фото коробок. Без електромонтажу."
   }
+ },
+ "/services/furniture-assembly/": {
+  "en": {
+   "title": "Furniture Assembly in Miami and Fort Lauderdale: Prices",
+   "desc": "Bed frame up to queen from $[A1], dresser from $[A3], IKEA PAX from $[A4] per section. Send a photo of the box label and get a firm price first."
+  },
+  "es": {
+   "title": "Armado de muebles en Miami y Fort Lauderdale: precios",
+   "desc": "Cama hasta queen desde $[A1], cómoda desde $[A3], IKEA PAX desde $[A4] por sección. Envíe una foto de la etiqueta y le damos el precio antes de ir."
+  },
+  "ru": {
+   "title": "Сборка мебели в Майами и Форт-Лодердейле: цены",
+   "desc": "Кровать до queen от $[A1], комод от $[A3], IKEA PAX от $[A4] за секцию. Пришлите фото этикетки на коробке, и мы назовём цену до приезда."
+  },
+  "uk": {
+   "title": "Збирання меблів у Маямі та Форт-Лодердейлі: ціни",
+   "desc": "Ліжко до queen від $[A1], комод від $[A3], IKEA PAX від $[A4] за секцію. Надішліть фото етикетки на коробці, і ми назвемо ціну до приїзду."
+  }
+ },
+ "/services/setup-day/": {
+  "en": {
+   "title": "Setup Day: Furniture, TV and Art Done in One Visit",
+   "desc": "Furniture assembled, TVs, art and curtains hung, packaging taken out. Half day with two of us $[B4h], full day $[B4]. One task from $[MIN]."
+  },
+  "es": {
+   "title": "Setup Day: muebles, TV y cuadros en una sola visita",
+   "desc": "Armamos muebles, colgamos TV, cuadros y cortinas y sacamos los empaques. Medio día con los dos $[B4h], día completo $[B4]. Una tarea desde $[MIN]."
+  },
+  "ru": {
+   "title": "Setup Day: мебель, телевизор и картины за один визит",
+   "desc": "Соберём мебель, повесим ТВ, картины и шторы, вынесем упаковку. Полдня вдвоём $[B4h], целый день $[B4]. Одна работа от $[MIN]."
+  },
+  "uk": {
+   "title": "Setup Day: меблі, телевізор і картини за один візит",
+   "desc": "Зберемо меблі, повісимо ТВ, картини й штори, винесемо упаковку. Пів дня вдвох $[B4h], цілий день $[B4]. Одна робота від $[MIN]."
+  }
+ },
+ "/services/tv-mounting/": {
+  "en": {
+   "title": "TV Mounting in Miami and Fort Lauderdale: Flat Prices",
+   "desc": "One TV up to 55 inches on your mount from $[W1], 56 to 65 inches $[W1L]. Concrete, block or metal studs add $[W1a]. See your price before we come."
+  },
+  "es": {
+   "title": "Instalación de TV en la pared, Miami y Fort Lauderdale",
+   "desc": "Un TV de hasta 55 pulgadas en su soporte desde $[W1], de 56 a 65 pulgadas $[W1L]. Concreto, bloque o montantes metálicos suman $[W1a]."
+  },
+  "ru": {
+   "title": "Повесить телевизор в Майами и Форт-Лодердейле: цены",
+   "desc": "Один ТВ до 55 дюймов на вашем кронштейне от $[W1], 56–65 дюймов $[W1L]. Бетон, блок или металлические стойки: +$[W1a]. Цена известна до приезда."
+  },
+  "uk": {
+   "title": "Повісити телевізор у Маямі та Форт-Лодердейлі: ціни",
+   "desc": "Один ТВ до 55 дюймів на вашому кронштейні від $[W1], 56–65 дюймів $[W1L]. Бетон, блок або металеві стійки: +$[W1a]. Ціна відома до приїзду."
+  }
+ },
+ "/services/small-repairs/": {
+  "en": {
+   "title": "Small Home Repairs in Miami and Fort Lauderdale: Prices",
+   "desc": "First small fix $[R1], each extra one $[R1x], drywall patch $[R3]. Visit minimum $[MIN]. Send a photo of your list and get one total before we come."
+  },
+  "es": {
+   "title": "Reparaciones menores en Miami y Fort Lauderdale: precios",
+   "desc": "Primer arreglo pequeño $[R1], cada adicional $[R1x], parche de drywall $[R3]. Visita mínima $[MIN]. Envíe una foto de su lista y le damos el total."
+  },
+  "ru": {
+   "title": "Мелкий ремонт в Майами и Форт-Лодердейле: цены",
+   "desc": "Первая мелкая починка $[R1], каждая следующая $[R1x], заделка гипсокартона $[R3]. Минимальный выезд $[MIN]. Пришлите фото списка, назовём сумму."
+  },
+  "uk": {
+   "title": "Дрібний ремонт у Маямі та Форт-Лодердейлі: ціни",
+   "desc": "Перша дрібна робота $[R1], кожна наступна $[R1x], латка гіпсокартону $[R3]. Мінімальний виїзд $[MIN]. Надішліть фото списку, назвемо суму."
+  }
+ },
+ "/": {
+  "en": {
+   "title": "South Florida Condo Handyman | Double Duty Crew",
+   "desc": "TVs mounted, furniture assembled, small repairs and storm prep by a two-person crew. We agree on the price first. Visits from $[MIN]."
+  },
+  "es": {
+   "title": "Handyman en el sur de Florida | Double Duty Crew",
+   "desc": "Instalamos su TV, armamos muebles y hacemos reparaciones menores entre dos personas. Precio acordado antes de empezar. Visitas desde $[MIN]."
+  },
+  "ru": {
+   "title": "Мастер на час в Южной Флориде | Double Duty Crew",
+   "desc": "Повесим телевизор, соберём мебель, сделаем мелкий ремонт, подготовим к шторму. Работаем вдвоём, цену согласуем заранее. Выезд от $[MIN]."
+  },
+  "uk": {
+   "title": "Майстер на годину, Південна Флорида | Double Duty Crew",
+   "desc": "Повісимо телевізор, зберемо меблі, зробимо дрібний ремонт, підготуємо до шторму. Працюємо вдвох, ціну узгодимо заздалегідь. Виїзд від $[MIN]."
+  }
+ },
+ "/services/home-setup/": {
+  "en": {
+   "title": "Snowbird Home Setup & Storm Prep: South Florida",
+   "desc": "Open or close your unit from $[H3] for 1.5 hours with two people and a photo report. Storm panels on existing tracks are priced by photo."
+  },
+  "es": {
+   "title": "Preparación de casas de temporada en el sur de Florida",
+   "desc": "Abrimos o cerramos su unidad desde $[H3]: 1.5 horas de los dos y un reporte con fotos. Sus paneles para tormentas en rieles existentes se cotizan por foto."
+  },
+  "ru": {
+   "title": "Подготовка квартиры к сезону и шторму во Флориде",
+   "desc": "Откроем или закроем квартиру на сезон от $[H3] за 1,5 часа вдвоём, с фотоотчётом. Ваши штормовые панели на готовых направляющих: цена по фото."
+  },
+  "uk": {
+   "title": "Підготовка квартири до сезону й шторму у Флориді",
+   "desc": "Відкриємо або закриємо квартиру на сезон від $[H3] за 1,5 години вдвох, з фотозвітом. Ваші штормові панелі на готових напрямних: ціна за фото."
+  }
+ },
+ "/services/closets/": {
+  "en": {
+   "title": "Closet & IKEA PAX Installation: South Florida",
+   "desc": "Wall-hung closet systems such as elfa, IKEA BOAXEL or ClosetMaid installed from $[W9]. IKEA PAX from $[A4] per section. One total before we come."
+  },
+  "es": {
+   "title": "Instalación de clósets e IKEA PAX en el sur de Florida",
+   "desc": "Instalamos sistemas de clóset como elfa, IKEA BOAXEL o ClosetMaid desde $[W9]. IKEA PAX desde $[A4] por sección. Le damos el total antes de ir."
+  },
+  "ru": {
+   "title": "Установка гардеробных и шкафов IKEA PAX во Флориде",
+   "desc": "Навесные системы elfa, IKEA BOAXEL или ClosetMaid: установка от $[W9]. Шкаф IKEA PAX от $[A4] за секцию. Общую сумму назовём до приезда."
+  },
+  "uk": {
+   "title": "Встановлення гардеробних і шаф IKEA PAX у Флориді",
+   "desc": "Навісні системи elfa, IKEA BOAXEL або ClosetMaid: встановлення від $[W9]. Шафа IKEA PAX від $[A4] за секцію. Загальну суму назвемо до приїзду."
+  }
+ },
+ "/services/heavy-lifting/": {
+  "en": {
+   "title": "Heavy Lifting & Furniture Rearranging: South Florida",
+   "desc": "Two people carry and rearrange heavy items inside your home or building: $[L1] for up to 2 hours. We don't load trucks or transport items."
+  },
+  "es": {
+   "title": "Reacomodo de muebles pesados en el sur de Florida",
+   "desc": "Dos personas cargan y reacomodan objetos pesados dentro de su casa o edificio: $[L1] hasta 2 horas. No cargamos camiones ni transportamos."
+  },
+  "ru": {
+   "title": "Перестановка тяжёлой мебели в Южной Флориде",
+   "desc": "Вдвоём перенесём и переставим тяжёлые вещи внутри дома или здания: $[L1] до 2 часов. Грузовики не загружаем, вещи не перевозим."
+  },
+  "uk": {
+   "title": "Переставляння важких меблів у Південній Флориді",
+   "desc": "Удвох перенесемо й переставимо важкі речі всередині дому чи будівлі: $[L1] до 2 годин. Вантажівки не завантажуємо, речі не перевозимо."
+  }
+ },
+ "/tools/picture-hanging-calculator/": {
+  "en": {
+   "title": "Free Picture Hanging Calculator: Nail Positions",
+   "desc": "Find each nail's height and position to hang frames on a wall or above a sofa. The free calculator provides a to-scale drawing."
+  },
+  "es": {
+   "title": "Calculadora gratis para colgar cuadros",
+   "desc": "Calcule la altura y posición de cada clavo según el tamaño de sus marcos y el ancho de la pared o del sofá. Incluye un dibujo a escala."
+  },
+  "ru": {
+   "title": "Бесплатный калькулятор развески картин",
+   "desc": "Рассчитайте высоту и положение каждого гвоздя по размерам рам, стены или дивана. Калькулятор покажет чертёж в масштабе."
+  },
+  "uk": {
+   "title": "Безкоштовний калькулятор розвішування картин",
+   "desc": "Розрахуйте висоту й положення кожного цвяха за розмірами рам, стіни чи дивана. Калькулятор покаже креслення в масштабі."
+  }
+ },
+ "/areas/miami/": {
+  "en": {
+   "title": "Miami Handyman for Condos & Homes",
+   "desc": "Handyman for high-rise condos in Brickell, Downtown and Edgewater. We plan Miami visits ahead. Flat price before we start, visit minimum $[MIN]."
+  },
+  "es": {
+   "title": "Handyman en Miami para casas y condominios",
+   "desc": "Pida un handyman para Brickell, Downtown y Edgewater. Visita mínima de $[MIN] y precio fijo antes del trabajo; programe con antelación."
+  },
+  "ru": {
+   "title": "Мастер на час в Майами: квартиры и дома",
+   "desc": "Мастер на час в Brickell, Downtown и Edgewater. Выезд от $[MIN], планируем заранее. Стоимость согласуем до начала работ."
+  },
+  "uk": {
+   "title": "Майстер на годину в Маямі: квартири й будинки",
+   "desc": "Майстер у Brickell, Downtown та Edgewater. Виїзд від $[MIN], плануємо завчасно. Ціну узгодимо до початку робіт."
+  }
+ },
+ "/areas/miami-beach/": {
+  "en": {
+   "title": "Miami Beach Handyman for Condos & Houses",
+   "desc": "Get help in condos along Collins Avenue or Art Deco buildings in South Beach. Visit minimum $[MIN]; receive a photo report after every job."
+  },
+  "es": {
+   "title": "Handyman en Miami Beach para su vivienda",
+   "desc": "Pida ayuda para condominios en Collins Avenue y edificios Art Deco de South Beach. Visita mínima de $[MIN], con reporte de fotos."
+  },
+  "ru": {
+   "title": "Мастер на час в Майами-Бич: кондо и дома",
+   "desc": "Поможем в кондо на Collins Avenue и зданиях ар-деко в South Beach. Выезд от $[MIN], фотоотчёт после работы."
+  },
+  "uk": {
+   "title": "Майстер на годину в Маямі-Біч: кондо й будинки",
+   "desc": "Допоможемо в кондо на Collins Avenue та будівлях ар-деко в South Beach. Виїзд від $[MIN], фотозвіт після роботи."
+  }
+ },
+ "/areas/fort-lauderdale/": {
+  "en": {
+   "title": "Fort Lauderdale Handyman for Condos & Canal Homes",
+   "desc": "Book help for downtown or beach condos and canal-side homes. Visit minimum $[MIN]; flat price before we start."
+  },
+  "es": {
+   "title": "Handyman en Fort Lauderdale para su casa",
+   "desc": "Pida ayuda para condominios del centro, la playa y casas junto a canales. Visita mínima de $[MIN] y precio fijo antes de empezar."
+  },
+  "ru": {
+   "title": "Мастер на час в Форт-Лодердейле: кондо и дома",
+   "desc": "Работаем в кондо у пляжа, в центре и домах у каналов. Выезд от $[MIN], цена фиксируется до начала работ."
+  },
+  "uk": {
+   "title": "Майстер на годину у Форт-Лодердейлі",
+   "desc": "Працюємо в кондо біля пляжу, у центрі та будинках біля каналів. Виїзд від $[MIN], ціну узгодимо завчасно."
+  }
+ },
+ "/areas/sunny-isles-beach/": {
+  "en": {
+   "title": "Sunny Isles Beach Handyman for Oceanfront Condos",
+   "desc": "Handyman for the oceanfront towers along Collins Avenue, including seasonal homes. We are minutes away. Visit minimum $[MIN], photo report after."
+  },
+  "es": {
+   "title": "Handyman en Sunny Isles Beach para condominios",
+   "desc": "Pida ayuda para su condominio frente al mar en Collins Avenue, aunque viva aquí solo por temporadas. Visita mínima de $[MIN]."
+  },
+  "ru": {
+   "title": "Мастер на час в Санни-Айлс-Бич: кондо у океана",
+   "desc": "Помощь в кондо на Collins Avenue, в том числе для сезонных владельцев. Выезд от $[MIN], после работы пришлём фотоотчёт."
+  },
+  "uk": {
+   "title": "Майстер на годину в Санні-Айлс-Біч: кондо",
+   "desc": "Допомога в кондо на Collins Avenue, зокрема для сезонних власників. Виїзд від $[MIN], після роботи надішлемо фотозвіт."
+  }
+ },
+ "/areas/aventura/": {
+  "en": {
+   "title": "Aventura Handyman for Condos & Gated Communities",
+   "desc": "Handyman for condo towers and gated communities around the mall and the Intracoastal. We are based next door. Visit minimum $[MIN]."
+  },
+  "es": {
+   "title": "Handyman en Aventura: condominios y comunidades",
+   "desc": "Pida ayuda para su condominio o comunidad cerrada cerca del mall o el Intracoastal. Visita mínima de $[MIN]."
+  },
+  "ru": {
+   "title": "Мастер на час в Авентуре: кондо и комплексы",
+   "desc": "Помощь в кондо и закрытых жилых комплексах у молла и Intracoastal. Минимальный выезд $[MIN]. Мы базируемся по соседству."
+  },
+  "uk": {
+   "title": "Майстер на годину в Авентурі: житлові комплекси",
+   "desc": "Допоможемо в кондо та закритих житлових комплексах біля торгового центру й Intracoastal. Мінімальний виїзд $[MIN]. Наша база поруч."
+  }
+ },
+ "/areas/hallandale-beach/": {
+  "en": {
+   "title": "Hallandale Beach Handyman: Local Home Help",
+   "desc": "This is our home base: Ocean Drive, Three Islands, Golden Isles. The fastest slots are here. Flat price before we start, visit minimum $[MIN]."
+  },
+  "es": {
+   "title": "Handyman local en Hallandale Beach",
+   "desc": "Pida un handyman local en Ocean Drive, Three Islands o Golden Isles. Visita mínima de $[MIN], con precio fijo antes del trabajo."
+  },
+  "ru": {
+   "title": "Мастер на час в Халландейл-Бич: помощь рядом",
+   "desc": "Мы местные: выезжаем на Ocean Drive, в Three Islands и Golden Isles. Выезд от $[MIN], цену согласуем до начала работ."
+  },
+  "uk": {
+   "title": "Майстер на годину в Галландейл-Біч: допомога поруч",
+   "desc": "Ми місцеві: виїжджаємо на Ocean Drive, у Three Islands і Golden Isles. Виїзд від $[MIN], ціну узгодимо до початку робіт."
+  }
+ },
+ "/areas/hollywood/": {
+  "en": {
+   "title": "Handyman in Hollywood, FL: Vacation Rental Setup",
+   "desc": "We assemble furniture and mount TVs in Hollywood rentals along the Broadwalk and A1A. Flat price before we start."
+  },
+  "es": {
+   "title": "Handyman en Hollywood, FL: alquileres vacacionales",
+   "desc": "Armamos muebles e instalamos televisores en alquileres del Broadwalk y la A1A. Reciba un precio fijo antes de empezar."
+  },
+  "ru": {
+   "title": "Мастер на час в Hollywood: подготовка жилья",
+   "desc": "Собираем мебель и вешаем ТВ в посуточном жилье вдоль Broadwalk и A1A. Фиксируем цену до начала работ."
+  },
+  "uk": {
+   "title": "Майстер на годину в Hollywood: підготовка житла",
+   "desc": "Збираємо меблі та вішаємо ТВ у житлі для подобової оренди вздовж Broadwalk і A1A. Фіксуємо ціну до початку робіт."
+  }
+ },
+ "/areas/bal-harbour/": {
+  "en": {
+   "title": "Handyman in Bal Harbour, FL: Condo TV Mounting",
+   "desc": "We mount TVs, mirrors and art on concrete in Bal Harbour. We check building work hours and service-elevator rules before the visit."
+  },
+  "es": {
+   "title": "Handyman en Bal Harbour: instalación de TV en condominios",
+   "desc": "Instalamos televisores, espejos y cuadros sobre concreto en Bal Harbour. Coordinamos el horario de trabajo y las reglas del ascensor."
+  },
+  "ru": {
+   "title": "Мастер на час в Bal Harbour: монтаж ТВ",
+   "desc": "Вешаем ТВ, зеркала и картины на бетон в Bal Harbour. Заранее уточняем правила грузового лифта и часы работ в здании."
+  },
+  "uk": {
+   "title": "Майстер на годину в Bal Harbour: монтаж ТВ",
+   "desc": "Вішаємо ТВ, дзеркала й картини на бетон у Bal Harbour. Заздалегідь уточнюємо правила вантажного ліфта та години робіт."
+  }
+ },
+ "/areas/surfside/": {
+  "en": {
+   "title": "Handyman in Surfside, FL: TV and Furniture",
+   "desc": "We mount TVs and assemble furniture in Surfside's oceanfront condos and houses west of Collins Avenue. Prices are agreed before work."
+  },
+  "es": {
+   "title": "Handyman en Surfside, FL: TV y muebles",
+   "desc": "Instalamos televisores y armamos muebles en condominios frente al mar y casas al oeste de Collins Avenue. Reciba un precio fijo."
+  },
+  "ru": {
+   "title": "Мастер на час в Surfside: ТВ и мебель",
+   "desc": "Вешаем ТВ и собираем мебель в кондо Surfside у океана и домах к западу от Collins Avenue. Согласуем цену заранее."
+  },
+  "uk": {
+   "title": "Майстер на годину в Surfside: ТВ і меблі",
+   "desc": "Вішаємо ТВ та збираємо меблі в кондомініумах Surfside біля океану і будинках на захід від Collins Avenue. Ціну погоджуємо заздалегідь."
+  }
+ },
+ "/areas/bay-harbor-islands/": {
+  "en": {
+   "title": "Handyman in Bay Harbor Islands: TV and Furniture",
+   "desc": "We assemble furniture and mount TVs in east-island condos and west-island homes in Bay Harbor Islands. Flat price before we start."
+  },
+  "es": {
+   "title": "Handyman en Bay Harbor Islands: TV y muebles",
+   "desc": "Armamos muebles e instalamos televisores en condominios de la isla este y casas de la isla oeste en Bay Harbor Islands. Le damos un precio fijo."
+  },
+  "ru": {
+   "title": "Мастер на час в Bay Harbor Islands: ТВ и мебель",
+   "desc": "Собираем мебель и вешаем ТВ в кондо восточного острова и частных домах западного острова Bay Harbor Islands. Цену согласуем заранее."
+  },
+  "uk": {
+   "title": "Майстер на годину в Bay Harbor Islands: ТВ і меблі",
+   "desc": "Збираємо меблі та вішаємо ТВ у кондо східного острова і приватних будинках західного острова Bay Harbor Islands. Ціну погоджуємо заздалегідь."
+  }
+ },
+ "/areas/golden-beach/": {
+  "en": {
+   "title": "Handyman in Golden Beach, FL: Patio Furniture",
+   "desc": "We assemble patio furniture, rearrange heavy items and prepare Golden Beach's single-family homes for storms. Flat price before we start."
+  },
+  "es": {
+   "title": "Handyman en Golden Beach: muebles de patio",
+   "desc": "Armamos muebles de patio, reacomodamos objetos pesados y preparamos casas unifamiliares de Golden Beach para tormentas. Le damos un precio fijo."
+  },
+  "ru": {
+   "title": "Мастер на час в Golden Beach: мебель для патио",
+   "desc": "Собираем уличную мебель и переставляем тяжёлые вещи в частных домах Golden Beach. Помогаем подготовиться к шторму."
+  },
+  "uk": {
+   "title": "Майстер на годину в Golden Beach: меблі для патіо",
+   "desc": "Збираємо вуличні меблі та переставляємо важкі речі у приватних будинках Golden Beach. Допомагаємо підготуватися до шторму."
+  }
+ },
+ "/areas/north-miami-beach/": {
+  "en": {
+   "title": "Handyman in North Miami Beach: Furniture and TV",
+   "desc": "We assemble furniture and mount TVs in North Miami Beach homes, townhouses and low-rise apartments west of Aventura."
+  },
+  "es": {
+   "title": "Handyman en North Miami Beach: TV y muebles",
+   "desc": "Armamos muebles e instalamos televisores en casas, townhouses y apartamentos de pocos pisos al oeste de Aventura. Le damos un precio fijo."
+  },
+  "ru": {
+   "title": "Мастер на час в North Miami Beach: ТВ и мебель",
+   "desc": "Собираем мебель и вешаем ТВ в частных домах, таунхаусах и малоэтажных апартаментах к западу от Aventura. Цена согласуется заранее."
+  },
+  "uk": {
+   "title": "Майстер на годину в North Miami Beach: ТВ і меблі",
+   "desc": "Збираємо меблі та вішаємо ТВ у приватних будинках, таунхаусах і малоповерхових апартаментах на захід від Aventura. Ціна наперед."
+  }
+ },
+ "/areas/dania-beach/": {
+  "en": {
+   "title": "Handyman in Dania Beach: TV & Furniture",
+   "desc": "Get handyman help for townhouses and condos in Dania Beach, between Hollywood and the Fort Lauderdale airport. Visit minimum $[MIN]."
+  },
+  "es": {
+   "title": "Handyman en Dania Beach: TV y muebles",
+   "desc": "Pida instalación de TV y armado de muebles en Dania Beach, cerca del aeropuerto de Fort Lauderdale. Visita mínima $[MIN]."
+  },
+  "ru": {
+   "title": "Мастер на час в Dania Beach: ТВ и мебель",
+   "desc": "Монтаж ТВ и сборка мебели в таунхаусах и кондо Dania Beach, между Hollywood и аэропортом Fort Lauderdale. Выезд от $[MIN]."
+  },
+  "uk": {
+   "title": "Майстер на годину в Dania Beach: ТВ і меблі",
+   "desc": "Монтаж ТВ і збирання меблів у таунхаусах і кондо Dania Beach, між Hollywood та аеропортом Fort Lauderdale. Виїзд від $[MIN]."
+  }
+ },
+ "/areas/lauderdale-by-the-sea/": {
+  "en": {
+   "title": "Handyman in Lauderdale-by-the-Sea: Condo Help",
+   "desc": "Get handyman help for low-rise condos and seasonal homes in Lauderdale-by-the-Sea. Visit minimum $[MIN]; price agreed before work."
+  },
+  "es": {
+   "title": "Handyman en Lauderdale-by-the-Sea: condominios",
+   "desc": "Pida ayuda para su condominio o casa de temporada en Lauderdale-by-the-Sea. Visita mínima $[MIN], con precio fijo antes de empezar."
+  },
+  "ru": {
+   "title": "Мастер на час в Lauderdale-by-the-Sea: кондо",
+   "desc": "Поможем с работами в невысоких кондо и сезонных домах Lauderdale-by-the-Sea. Минимальный выезд $[MIN]; цену согласуем заранее."
+  },
+  "uk": {
+   "title": "Майстер на годину в Lauderdale-by-the-Sea: кондо",
+   "desc": "Допоможемо з роботами в невисоких кондо та сезонних оселях Lauderdale-by-the-Sea. Виїзд від $[MIN]; ціну погодимо заздалегідь."
+  }
+ },
+ "/areas/pompano-beach/": {
+  "en": {
+   "title": "Handyman in Pompano Beach: TV & Furniture",
+   "desc": "We mount TVs, assemble furniture and do small repairs for A1A condos and canal-side homes in Pompano Beach. Visit minimum $[MIN]."
+  },
+  "es": {
+   "title": "Handyman en Pompano Beach: TV y muebles",
+   "desc": "Pida instalación de TV y armado de muebles para su condominio sobre la A1A o casa junto a los canales de Pompano Beach. Visita mínima $[MIN]."
+  },
+  "ru": {
+   "title": "Мастер на час в Pompano Beach: ТВ и мебель",
+   "desc": "Монтаж ТВ, сборка мебели и мелкие работы в кондо вдоль A1A и домах на каналах Pompano Beach. Минимальный выезд $[MIN]."
+  },
+  "uk": {
+   "title": "Майстер на годину в Pompano Beach: ТВ і меблі",
+   "desc": "Монтаж ТВ, збирання меблів та дрібні роботи в кондо вздовж A1A і будинках на каналах Pompano Beach. Мінімальний виїзд $[MIN]."
+  }
+ },
+ "/areas/deerfield-beach/": {
+  "en": {
+   "title": "Handyman in Deerfield Beach: TV & Furniture",
+   "desc": "TVs mounted, furniture assembled and small repairs done in condos near the Deerfield Beach pier and in inland homes. Visit minimum $[MIN]."
+  },
+  "es": {
+   "title": "Handyman en Deerfield Beach: TV y muebles",
+   "desc": "Pida instalación de TV, armado de muebles y reparaciones para condominios cerca del muelle de Deerfield Beach. Visita mínima $[MIN]."
+  },
+  "ru": {
+   "title": "Мастер на час в Deerfield Beach: ТВ и мебель",
+   "desc": "Монтаж ТВ, сборка мебели и мелкий ремонт в кондо у пирса Deerfield Beach и частных домах города. Минимальный выезд $[MIN]."
+  },
+  "uk": {
+   "title": "Майстер на годину в Deerfield Beach: ТВ і меблі",
+   "desc": "Монтаж ТВ, збирання меблів і дрібний ремонт у кондо біля пірса Deerfield Beach та приватних будинках. Мінімальний виїзд $[MIN]."
+  }
+ },
+ "/areas/boca-raton/": {
+  "en": {
+   "title": "Boca Raton Handyman: Furniture & Fitness Equipment",
+   "desc": "Patio sets, grills and fitness equipment assembled in Boca Raton on our route days. An order of $[ROUTEDAY] or more opens its own day here."
+  },
+  "es": {
+   "title": "Handyman en Boca Raton: muebles y equipos de gimnasio",
+   "desc": "Armamos muebles de patio, parrillas y equipos de ejercicio en días de ruta. Con un pedido de $[ROUTEDAY] o más, podemos dedicarle un día."
+  },
+  "ru": {
+   "title": "Мастер в Бока-Ратоне: мебель и тренажёры",
+   "desc": "Собираем садовую мебель, грили и тренажёры в Бока-Ратоне в дни выездов по району. Заказ от $[ROUTEDAY] позволяет выделить отдельный день."
+  },
+  "uk": {
+   "title": "Майстер у Бока-Ратоні: меблі й тренажери",
+   "desc": "Збираємо садові меблі, грилі й тренажери в Бока-Ратоні у дні виїздів районом. Замовлення від $[ROUTEDAY] дозволяє виділити окремий день."
+  }
+ },
+ "/areas/delray-beach/": {
+  "en": {
+   "title": "Delray Beach Handyman: Downtown Home Setup",
+   "desc": "Furniture assembled, TVs, shelves and curtain rods mounted in homes and townhouses near Atlantic Avenue. We come to Delray Beach on route days."
+  },
+  "es": {
+   "title": "Handyman en Delray Beach: muebles y TV",
+   "desc": "Armamos sus muebles e instalamos televisores, repisas y barras de cortina cerca de Atlantic Avenue. Visitamos Delray Beach en días de ruta."
+  },
+  "ru": {
+   "title": "Мастер в Делрей-Бич: сборка мебели и монтаж ТВ",
+   "desc": "В домах возле Atlantic Avenue соберём мебель, установим ТВ, полки и карнизы. В Делрей-Бич приезжаем в дни выездов по району."
+  },
+  "uk": {
+   "title": "Майстер у Делрей-Біч: збирання меблів і монтаж ТВ",
+   "desc": "У будинках біля Atlantic Avenue зберемо меблі, встановимо ТВ, полиці й карнизи. До Делрей-Біч приїжджаємо в дні виїздів районом."
+  }
+ },
+ "/areas/boynton-beach/": {
+  "en": {
+   "title": "Boynton Beach Handyman: Repairs & Storm Prep",
+   "desc": "Furniture assembly, wall hanging and small repairs grouped into one visit for planned communities. Storm prep too. We come on route days."
+  },
+  "es": {
+   "title": "Handyman en Boynton Beach: reparaciones y tormentas",
+   "desc": "Agrupe armado de muebles, instalación en pared y reparaciones menores en su comunidad. Preparamos su hogar para tormentas en días de ruta."
+  },
+  "ru": {
+   "title": "Мастер в Бойнтон-Бич: ремонт и подготовка к шторму",
+   "desc": "В жилых комплексах соберём мебель, закрепим предметы на стенах и сделаем мелкий ремонт за один приезд. Работаем по маршрутным дням."
+  },
+  "uk": {
+   "title": "Майстер у Бойнтон-Біч: ремонт і підготовка до шторму",
+   "desc": "У житлових комплексах зберемо меблі, закріпимо предмети на стінах і зробимо дрібний ремонт за один приїзд. Працюємо в дні виїздів районом."
+  }
+ },
+ "/areas/highland-beach/": {
+  "en": {
+   "title": "Highland Beach Handyman: Seasonal Condo Setup",
+   "desc": "We open and close your condo along A1A, bring balcony furniture inside for the season and send photos. Visits are on route days."
+  },
+  "es": {
+   "title": "Handyman en Highland Beach: condominios de temporada",
+   "desc": "Preparamos su condominio en la A1A para su llegada o salida. Guardamos los muebles del balcón y enviamos fotos. Visitamos en días de ruta."
+  },
+  "ru": {
+   "title": "Мастер в Хайленд-Бич: подготовка кондо к сезону",
+   "desc": "Подготовим кондо вдоль A1A к вашему приезду или отъезду, уберём мебель с балкона внутрь и пришлём фото. Приезжаем по маршруту."
+  },
+  "uk": {
+   "title": "Майстер у Гайленд-Біч: підготовка кондо до сезону",
+   "desc": "Підготуємо кондо вздовж A1A до вашого приїзду чи від'їзду, занесемо меблі з балкона й надішлемо фото. Приїжджаємо за маршрутом."
+  }
+ },
+ "/furniture-reviews/": {
+  "en": {
+   "desc": "We review only what we built ourselves: hours it took, what annoyed us, full cost with assembly. Every review has a 3D model you can turn."
+  },
+  "es": {
+   "desc": "Reseñamos solo lo que armamos nosotros: horas, lo que nos molestó y el costo con armado. Cada reseña trae un modelo 3D que se puede girar."
+  },
+  "ru": {
+   "desc": "Пишем только о том, что собрали сами: сколько часов ушло, что раздражало, полная цена со сборкой. В каждом обзоре 3D-модель, её можно повернуть."
+  },
+  "uk": {
+   "desc": "Пишемо лише про те, що зібрали самі: скільки годин пішло, що дратувало, повна ціна зі збиранням. У кожному огляді 3D-модель, її можна повернути."
+  }
+ },
+ "/furniture-reviews/hauoms-thacuok-lighted-vanity/": {
+  "en": {
+   "desc": "Two lighted vanities, HAUOMS and Thacuok, reviewed by assemblers: about four hours each, what we didn't like, full cost and which one to buy."
+  },
+  "es": {
+   "desc": "Dos tocadores con luces, HAUOMS y Thacuok: unas cuatro horas de armado cada uno, lo que no nos gustó, el costo total y cuál comprar."
+  },
+  "ru": {
+   "desc": "Два туалетных столика с подсветкой, HAUOMS и Thacuok: около четырёх часов сборки на каждый, что не понравилось, полная цена и какой взять."
+  },
+  "uk": {
+   "desc": "Два туалетні столики з підсвіткою, HAUOMS і Thacuok: близько чотирьох годин збирання на кожен, що не сподобалося, повна ціна і який узяти."
+  }
+ },
+ "/furniture-reviews/meble-aria-117-wardrobe/": {
+  "en": {
+   "desc": "Meble Aria 117\" wardrobe, reviewed by its assemblers: about 7¼ hours for two, eight boxes, what is wrong with the manual, full cost, who should skip it."
+  },
+  "es": {
+   "desc": "Armario Meble Aria 117\": unas 7¼ horas entre dos, ocho cajas, qué falla en el manual, el costo total con armado y a quién no le conviene."
+  },
+  "ru": {
+   "desc": "Шкаф Meble Aria 117\": около 7¼ часа вдвоём, восемь коробок, что не так с инструкцией, полная цена со сборкой и кому он не нужен."
+  },
+  "uk": {
+   "desc": "Шафа Meble Aria 117\": близько 7¼ години вдвох, вісім коробок, що не так з інструкцією, повна ціна зі збиранням і кому вона не потрібна."
+  }
+ },
+ "/guides/wallpaper-small-hallway-pattern/": {
+  "en": {
+   "desc": "Two rolls were not enough for one tiny hallway. Count rolls by strips, hide a broken pattern, and see what 12 wallpaper brands ask for."
+  },
+  "es": {
+   "desc": "Dos rollos no alcanzaron para un pasillo diminuto. Cuente los rollos por tiras, disimule el dibujo cortado y vea qué piden 12 marcas."
+  },
+  "uk": {
+   "desc": "На крихітний коридор не вистачило двох рулонів. Як рахувати рулони за смугами, сховати збій малюнка і що просять 12 брендів шпалер."
+  }
+ },
+ "/newsletter/": {
+  "es": {
+   "desc": "Un acertijo 3D, un truco de un trabajo real o una reseña honesta de muebles, de dos personas que arman y reparan. Gratis, máximo una carta por semana."
+  },
+  "ru": {
+   "desc": "3D-задачка, приём с настоящего заказа или честный обзор мебели от двух мастеров, которые собирают и чинят. Бесплатно, не чаще раза в неделю."
+  },
+  "uk": {
+   "desc": "3D-задачка, прийом зі справжнього замовлення або чесний огляд меблів від двох майстрів. Безкоштовно, не частіше разу на тиждень."
+  }
  }
 }
