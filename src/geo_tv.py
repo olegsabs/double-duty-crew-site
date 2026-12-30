@@ -220,7 +220,7 @@ TV_ARTICLES = [
             "steps": ["Busque el patrón VESA (la distancia entre los agujeros de la parte trasera) y el peso del TV en el manual o en la etiqueta.",
                       "Elija un soporte que indique ese patrón VESA y una capacidad de carga bastante mayor que el peso del TV; en un brazo articulado también cuenta la palanca.",
                       "Díganos de qué es la pared: montantes de madera, concreto o bloque, o drywall sobre montantes metálicos, como la mayoría de las paredes interiores de los condominios en torres.",
-                      "Use su propio soporte o se lo conseguimos nosotros; el soporte se paga aparte, al costo que confirma un socio.",
+                      "Use su propio soporte o se lo conseguimos nosotros; el soporte se paga aparte.",
                       "Montamos, nivelamos y probamos el TV; el montaje en pared tiene 12 meses de garantía."],
             "note": "Un soporte articulado sobre montantes metálicos se cotiza solo por foto, porque el brazo pone mucha carga en una pared delgada.",
             "sections": [
