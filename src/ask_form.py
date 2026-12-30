@@ -35,24 +35,70 @@ THINGS = {
     "closet-two": ("A wide one", "Широкий шкаф", "Широка шафа", "Uno ancho"),
     "closet-wall": ("The whole wall", "Шкаф во всю стену", "Шафа на всю стіну", "Toda la pared"),
     "closet-open": ("Open shelves and rods", "Открытые полки и штанги", "Відкриті полиці та штанги", "Repisas y barras abiertas"),
+    "caulk": ("Tub or shower caulk", "Герметик в ванной", "Герметик у ванній", "Sellado de bañera"),
+    "shade": ("Blinds or shades", "Жалюзи", "Жалюзі", "Persianas"),
+    "anchor": ("Anchor furniture", "Закрепить мебель", "Закріпити меблі", "Anclar muebles"),
+    "gate": ("Baby gate", "Детские ворота", "Дитячі ворота", "Puerta para bebé"),
+    "childlock": ("Cabinet locks", "Замки на шкафчики", "Замки на шафки", "Seguros de gabinete"),
+    "bath": ("Towel bar, hooks", "Держатели, крючки", "Тримачі, гачки", "Toallero, ganchos"),
+    "lock": ("Door lock", "Дверной замок", "Дверний замок", "Cerradura"),
+    "slider": ("Sliding glass door", "Раздвижная дверь", "Розсувні двері", "Puerta corrediza"),
+    "grill": ("Grill", "Гриль", "Гриль", "Parrilla"),
+    "patio": ("Patio set", "Уличная мебель", "Вуличні меблі", "Juego de patio"),
+    "treadmill": ("Fitness gear", "Тренажёр", "Тренажер", "Equipo de gimnasio"),
+    "screen": ("Projector screen", "Экран проектора", "Екран проєктора", "Pantalla de proyector"),
     "else": ("Something else", "Другое", "Інше", "Otra cosa"),
 }
 PIC = {"else": "other", "tv": "tv-mounting", "pictures": "small-repairs", "bed": "furniture-assembly", "sofa": "heavy-lifting", "boxes": "setup-day"}
 
 # What a thing costs at least: a code of the price menu (prices.json). No code, no price on the tile.
 COST = {"bed": "A1", "wardrobe": "A4", "dresser": "A3", "desk": "A5", "crib": "A6", "tv": "W1", "pictures": "W3M", "mirror": "W3M", "shelf": "W6",
-        "curtains": "W5", "hole": "R3", "door": "R5", "cabinet": "R1"}
+        "curtains": "W5", "hole": "R3", "door": "R5", "cabinet": "R1", "caulk": "R4", "shade": "W7", "anchor": "S1", "gate": "S2", "childlock": "S3",
+        "bath": "R1", "lock": "R2", "slider": "R6", "grill": "A9", "patio": "A7", "treadmill": "A10"}
 PRICED = ("furniture-assembly", "tv-mounting", "small-repairs")   # elsewhere the same things are carried or counted by the day
 
 # service: (question, the things to tap)
 SOME = {
     "furniture-assembly": (("What are we building?", "Что собираем?", "Що збираємо?", "¿Qué armamos?"), ("bed", "wardrobe", "dresser", "desk", "crib", "else")),
     "tv-mounting": (("What goes on the wall?", "Что вешаем?", "Що вішаємо?", "¿Qué colgamos?"), ("tv", "pictures", "mirror", "shelf", "curtains", "else")),
-    "small-repairs": (("What should we hang or fix?", "Что повесить или починить?", "Що повісити чи полагодити?", "¿Qué colgamos o arreglamos?"), ("pictures", "curtains", "hole", "door", "cabinet", "wallpaper")),
+    "small-repairs": (("What should we hang or fix?", "Что повесить или починить?", "Що повісити чи полагодити?", "¿Qué colgamos o arreglamos?"), ("pictures", "curtains", "hole", "door", "lock", "caulk", "cabinet", "wallpaper", "else")),
     "heavy-lifting": (("What needs lifting?", "Что поднять или переставить?", "Що підняти чи переставити?", "¿Qué hay que levantar?"), ("sofa", "wardrobe", "bed", "dresser", "table", "boxes")),
     "setup-day": (("What is on the list?", "Что в списке?", "Що у списку?", "¿Qué hay en la lista?"), ("bed", "tv", "pictures", "curtains", "shelf", "sofa")),
     "home-setup": (("What are we getting ready for?", "К чему готовим квартиру?", "До чого готуємо квартиру?", "¿Para qué preparamos su casa?"), ("arrive", "leave", "storm")),
     "closets": (("Which one looks like yours?", "Что похоже на ваш?", "Що схоже на ваш?", "¿Cuál se parece al suyo?"), ("closet-one", "closet-two", "closet-wall", "closet-open")),
+}
+# A guide about one job opens the form with that job already tapped and its neighbours beside it, at the price the guide itself names.
+# page: (service of the request, the things to tap, the first of them is chosen; "thing:CODE" takes another line of the menu, a question of its own or None)
+WALL = ("tv", "shelf", "pictures", "mirror", "curtains", "else")
+SAFE = ("What should we make safe?", "Что сделать безопасным?", "Що зробити безпечним?", "¿Qué hacemos seguro?")
+TOPIC = {
+    "baby-proofing-anchor-furniture-tv": ("small-repairs", ("anchor", "gate", "childlock", "shade", "shelf", "else"), SAFE),
+    "bathroom-accessories-towel-bar-install": ("small-repairs", ("bath", "caulk", "mirror", "shelf", "door", "else"), None),
+    "recaulk-shower-tub-cost": ("small-repairs", ("caulk", "bath", "mirror", "door", "cabinet", "else"), None),
+    "door-sticks-wont-latch-fix": ("small-repairs", ("door", "lock", "cabinet", "hole", "pictures", "else"), None),
+    "replace-door-lock-florida-handyman": ("small-repairs", ("lock", "door", "cabinet", "hole", "pictures", "else"), None),
+    "drywall-hole-patch-cost-condo": ("small-repairs", ("hole", "wallpaper", "pictures", "door", "curtains", "else"), None),
+    "sliding-glass-door-hard-to-slide": ("small-repairs", ("slider", "door", "lock", "shade", "hole", "else"), None),
+    "curtain-rods-blinds-concrete-condo": ("tv-mounting", ("curtains", "shade", "pictures", "mirror", "shelf", "tv"), None),
+    "hang-heavy-mirror-art-concrete-wall": ("tv-mounting", ("mirror:W3L", "pictures", "shelf", "curtains", "tv", "else"), None),
+    "floating-shelves-concrete-wall-cost": ("tv-mounting", ("shelf", "pictures", "mirror", "curtains", "tv", "else"), None),
+    "hide-tv-wires-condo": ("tv-mounting", WALL, None),
+    "mount-tv-concrete-wall-condo": ("tv-mounting", WALL, None),
+    "tv-mounting-cost-sunny-isles-aventura": ("tv-mounting", WALL, None),
+    "mount-tv-over-fireplace-tile-stone": ("tv-mounting", ("tv:W2X",) + WALL[1:], None),
+    "big-tv-86-inch-and-up": ("tv-mounting", ("tv:W2X",) + WALL[1:], None),
+    "how-high-to-mount-tv": ("tv-mounting", WALL, None),
+    "tv-brands-samsung-lg-sony-mounting": ("tv-mounting", WALL, None),
+    "tv-mount-types-fixed-tilt-full-motion": ("tv-mounting", WALL, None),
+    "projector-screen-installation": ("tv-mounting", ("screen", "tv", "shelf", "pictures", "mirror", "else"), None),
+    "ikea-pax-assembly-time": ("furniture-assembly", ("wardrobe", "bed", "dresser", "desk", "crib", "else"), None),
+    "grill-patio-furniture-assembly-cost": ("furniture-assembly", ("grill", "patio", "treadmill", "desk", "bed", "else"), None),
+    "treadmill-fitness-equipment-assembly-cost": ("furniture-assembly", ("treadmill", "desk", "bed", "dresser", "grill", "else"), None),
+    "storm-panels-hurricane-shutters-put-up": ("home-setup", ("storm:H2", "arrive", "leave"), None),
+    "condo-balcony-hurricane-prep": ("home-setup", ("storm:H3", "arrive", "leave"), None),
+    "close-condo-for-summer-checklist": ("home-setup", ("leave:H3", "arrive", "storm"), None),
+    "airbnb-rental-setup-cost-south-florida": ("setup-day", ("", "bed", "tv", "pictures", "curtains", "shelf", "sofa"), None),   # a whole flat: nothing chosen
+    "closet-system-installation-elfa-boaxel": ("closets", ("closet-open:W9", "closet-one", "closet-two", "closet-wall"), None),
 }
 # the first question: service, name on the tile
 FIRST = (
@@ -98,13 +144,22 @@ def tile(name, img, attrs, price=""):
             f'<span>{escape(name)}</span>{f"<small>{escape(price)}</small>" if price else ""}</button>')
 
 
-def some(b, t, key, shown):
+def some(b, t, key, shown, topic=None):
     lang = t["lang"]
     i, (q, things) = LANGS.index(lang), SOME[key]
-    cost = {n: f'{t["from"]} ${b.P[COST[n]]}' for n in things if key in PRICED and n in COST}
-    tiles = "".join(tile(THINGS[n][i], pic(n), f'data-item="{n}" data-ev="pick_{n.replace("-", "_")}"', cost.get(n, "")) for n in things)
-    return (f'<fieldset class="ask-q" data-some="{key}"{"" if shown else " hidden"}><legend tabindex="-1">{escape(q[i])} <small>{escape(say("many", lang))}</small></legend>'
-            f'<div class="ask-tiles n{len(things)}">{tiles}</div></fieldset>')
+    if topic:
+        things, q = TOPIC[topic][1], TOPIC[topic][2] or q
+    tiles = ""
+    for n, thing in enumerate(things):
+        if not thing:
+            continue
+        name, _, code = thing.partition(":")
+        code = code or (COST.get(name) if key in PRICED else None)
+        on = " data-on" if topic and n == 0 else ""      # chosen when the page opens and again after a request is sent
+        one = tile(THINGS[name][i], pic(name), f'data-item="{name}" data-ev="pick_{name.replace("-", "_")}"{on}', f'{t["from"]} ${b.P[code]}' if code else "")
+        tiles += one.replace('aria-pressed="false"', 'aria-pressed="true"') if on else one
+    return (f'<fieldset class="ask-q" data-some="{key}"{f' data-keep="{topic}"' if topic else ""}{"" if shown else " hidden"}><legend tabindex="-1">{escape(q[i])} <small>{escape(say("many", lang))}</small></legend>'
+            f'<div class="ask-tiles n{len([x for x in things if x])}">{tiles}</div></fieldset>')
 
 
 def card(lang, head, img, name, price, change):
@@ -142,10 +197,12 @@ def talk(b, t):
             f'<a href="{b.sms_href()}" data-ev="sms">{b.icon("msg")}<span><b>{escape(say("text", lang))}</b><small>{escape(say("text_why", lang))}</small></span></a></div>')
 
 
-def form(b, t, city=None, service=None, sub=None, about=None):
-    """service: the name of the page's own service. about: the one thing the page is about,
+def form(b, t, city=None, service=None, sub=None, about=None, topic=None):
+    """service: the name of the page's own service. topic: the slug of a guide about one job (TOPIC). about: the one thing the page is about,
     {"send": what the crew reads, "name": what the visitor reads, "pic", "pic_l", "price", "why": what to photograph}."""
     lang, a, i = t["lang"], b.ASK[t["lang"]], LANGS.index(t["lang"])
+    if topic := topic if topic in TOPIC else None:
+        service = b.SVC_BY_SLUG[TOPIC[topic][0]][lang]["name"]
     known = next((s["slug"] for s in b.SERVICES if s[lang]["name"] == service), "other" if service else "")
     price = {s["slug"]: b.price_label(s, t) for s in b.SERVICES}
 
@@ -166,7 +223,11 @@ def form(b, t, city=None, service=None, sub=None, about=None):
         ask = card(lang, say("yours", lang), about["pic"], about["name"], about.get("price", ""), False)
         scene, tag = about.get("pic_l", about["pic"]), about.get("price", "")
     elif known in SOME:
-        ask, scene, tag = some(b, t, known, True), pic(picture_of(known), True), price[known]
+        ask, scene, tag = some(b, t, known, True, topic), pic(picture_of(known), True), price[known]
+        if topic and TOPIC[topic][1][0]:
+            lead, _, code = TOPIC[topic][1][0].partition(":")
+            code = code or COST.get(lead)
+            scene, tag = pic(lead, True), f'{t["from"]} ${b.P[code]}' if code else ""
     elif known:
         ask, scene, tag = "", pic("other", True), ""
     else:

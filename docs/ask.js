@@ -147,7 +147,7 @@
       if (!old.notes && old.plan && old.details) d.notes[''] = old.details;
       d.notes[page] = f.elements.details.value;
       d.details = d.notes[''] || '';
-      sets.forEach(function (s) { d.items[s.dataset.some] = on(s).map(function (b) { return b.dataset.item; }); });
+      sets.forEach(function (s) { d.items[s.dataset.keep || s.dataset.some] = on(s).map(function (b) { return b.dataset.item; }); });
       if (old.plan) d.plan = old.plan;                        // the rooms of the home page
       d.list = plan || (old.list && old.list.key !== service() ? old.list : null);
     },
@@ -155,13 +155,13 @@
       var words = d.notes || (d.plan ? { '': d.details } : {});   // without either it is an old draft that mixed pages
       if (typeof words[page] === 'string') f.elements.details.value = words[page];
       sets.forEach(function (s) {
-        var keep = d.items && d.items[s.dataset.some];
+        var keep = d.items && d.items[s.dataset.keep || s.dataset.some];   // a guide about one job keeps its own answers
         if (keep) all('[data-item]', s).forEach(function (b) { b.setAttribute('aria-pressed', keep.indexOf(b.dataset.item) < 0 ? 'false' : 'true'); });
       });
       if (d.list && own && !about && d.list.key === service()) plan = d.list;
     },
     plan: function (sum, parts, text) { plan = { key: service(), sum: sum, list: parts.join(', '), text: text }; paint(); },
-    reset: function () { plan = null; last = ''; all('[data-item]').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); }); paint(); look(); }
+    reset: function () { plan = null; last = ''; all('[data-item]').forEach(function (b) { b.setAttribute('aria-pressed', b.hasAttribute('data-on') ? 'true' : 'false'); }); paint(); look(); }
   };
   f.addEventListener('change', paint);
   f.addEventListener('input', fold);

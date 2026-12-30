@@ -900,8 +900,8 @@ def visit_min(t, service):
     return {"f_min": t["f_min"], **ASK[t["lang"]]}[key].replace("[VM]", str(VM)).replace("[FVM]", str(FVM)).replace(" $", "\u00a0$")
 
 
-def form(t, city=None, service=None, sub=None, about=None):
-    return ask_form.form(sys.modules[__name__], t, city, service, sub, about)
+def form(t, city=None, service=None, sub=None, about=None, topic=None):
+    return ask_form.form(sys.modules[__name__], t, city, service, sub, about, topic)
 
 
 def faq_html(t, pairs, after=""):
@@ -2567,7 +2567,7 @@ def answer_page(lang, a):
 </div></section>
 {media_sec}{sec(escape(at['steps']), f'<ol class="steps">{steps}</ol>{note}{on("end")}')}
 </article>
-{form(t, service=known)}
+{form(t, service=known, topic=a["slug"])}
 </main>
 """
     return html + footer(t)
@@ -2716,7 +2716,7 @@ def tv_article(lang, a):
 {body}
 {sec(escape(at['steps']), f'<ol class="steps">{steps}</ol>{note}{on("end")}')}
 </article>
-{form(t, None, SVC_BY_SLUG['tv-mounting'][lang]['name'])}
+{form(t, None, SVC_BY_SLUG['tv-mounting'][lang]['name'], topic=a['slug'])}
 </main>
 """
     return html + footer(t)

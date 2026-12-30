@@ -77,8 +77,9 @@ Stores and brands are named in words, never linked. After the verdict come three
 `src/ask_form.py` writes the form of every inner page and lends its parts to the home page; `src/static/ask.css` and `ask.js` are its look and behaviour, `app.js` (home page: `v2.js`) sends it and keeps the draft. The ad pages in `/lp/` have a form of their own.
 
 - `form(b, t, service=...)` asks what exactly (`SOME`), with no service it first asks what kind of work (`FIRST`), and with `about={...}` it shows one named thing and asks nothing.
+- `topic=<slug>`: a guide about one job (`TOPIC`) opens with that job chosen, its neighbours beside it and the price the guide names. A new guide about one job gets a line there; a general one asks as before.
 - Prices on the tiles are menu codes (`COST`). The line under the button names the visit minimum of the page's own service (`visit_min()` in `build.py`).
-- The draft keeps the visitor's words apart by page (`notes`), the tapped tiles by service (`items`).
+- The draft keeps the visitor's words apart by page (`notes`), the tapped tiles by service, or by guide where the guide has its own set (`items`).
 - Pictures: `src/static/pick/`, our own 3D, see `src/ask_3d/`.
 
 ## Guides (`src/guides.py`, `src/guides.json`)
