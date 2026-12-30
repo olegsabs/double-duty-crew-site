@@ -66,7 +66,7 @@ EXTRA_AREAS = [
                     "Поруч із нашою базою, тож одне невелике завдання легко вписується в день"]},
      "es": {"lead": "A pesar del nombre, North Miami Beach está casi toda tierra adentro, al oeste de Aventura: casas unifamiliares, townhouses, apartamentos de pocos pisos y condominios. Limita con Aventura, a poca distancia al sur de nuestra base en Hallandale Beach.",
             "pts": ["Casas de familia: cunas, literas, escritorios y clósets armados y anclados a la pared",
-                    "Alquileres entre inquilinos: parches de drywall, sellador nuevo, puertas ajustadas, persianas y barras de cortina cambiadas",
+                    "Alquileres entre inquilinos: reparación de drywall, sellador nuevo, puertas ajustadas, persianas y barras de cortina cambiadas",
                     "Cerca de nuestra base, así que un trabajo pequeño cabe fácilmente en el día"]}},
     {"slug": "miami", "city": "Miami",
      "en": {"lead": "In Miami we mostly work in the high-rise condos of Brickell, Downtown and Edgewater along Biscayne Bay, and in the houses of the older neighborhoods around them. It is a longer drive south from our base in Hallandale Beach, so we plan these visits ahead.",

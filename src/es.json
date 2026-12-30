@@ -183,7 +183,7 @@
    ]
   },
   "tv-mounting": {
-   "name": "Montaje de TV y pared",
+   "name": "TV y montaje en pared",
    "short": "TVs, repisas, espejos, cuadros, barras de cortina y persianas, en drywall o concreto.",
    "answer": "El montaje de TV en {CITY} empieza en $[W1] por un TV de hasta 55 pulgadas en su soporte; de 56 a 65 pulgadas cuesta $[W1L]. En paredes de concreto, bloque o montantes metálicos, como en la mayoría de los condominios del sur de Florida, se suman $[W1a].",
    "do": [
@@ -209,7 +209,7 @@
   },
   "heavy-lifting": {
    "name": "Levantar y reacomodar objetos pesados",
-   "short": "Dos pares de manos fuertes: reacomodar cuartos, llevar al depósito del edificio, entrar un sofá nuevo.",
+   "short": "Dos pares de manos fuertes: reacomodar cuartos, llevar al depósito del edificio, meter un sofá nuevo.",
    "answer": "Un equipo de dos personas para objetos pesados cuesta $[L1] hasta 2 horas, $[L1h3] hasta 3 y $[L1h4] hasta 4. Llevamos y reacomodamos dentro de su casa y su edificio; no cargamos camiones ni transportamos objetos.",
    "do": [
     "Reacomodar muebles dentro de su casa o condominio",
@@ -235,7 +235,7 @@
   },
   "small-repairs": {
    "name": "Reparaciones menores",
-   "short": "Parches de drywall, sellador nuevo, puertas que se traban, bisagras, burletes, herrajes.",
+   "short": "Reparación de drywall, sellador nuevo, puertas que se traban, bisagras, burletes, herrajes.",
    "answer": "Las reparaciones menores tienen precio fijo: el primer arreglo pequeño $[R1] y cada adicional $[R1x]; un parche de drywall o resellar una tina $[R3]. La visita mínima es de $[MIN]. Envíe una foto de la lista y le damos un total antes de ir.",
    "do": [
     "Huecos y golpes en drywall parchados y lijados",
