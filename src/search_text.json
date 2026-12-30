@@ -156,5 +156,131 @@
    "title": "Мастер на час или лицензированный специалист?",
    "desc": "Электрика, сантехника, кондиционеры, крыша, несущие конструкции и работы с разрешением во Флориде: только лицензированный специалист."
   }
+ },
+ "/answers/storm-panels-hurricane-shutters-put-up/": {
+  "en": {
+   "title": "Hurricane Storm Panel Installation & Removal",
+   "desc": "We put up or take down your own hurricane panels on existing tracks, from $[H2] by photo. Book early. No new tracks, roof or window work."
+  },
+  "es": {
+   "title": "Colocación y retiro de paneles para huracanes",
+   "desc": "Colocamos o retiramos sus paneles en rieles existentes desde $[H2], según las fotos. Reserve con tiempo. No instalamos rieles nuevos."
+  },
+  "ru": {
+   "title": "Установка и снятие штормовых панелей от урагана",
+   "desc": "Поставим или снимем ваши штормовые панели на готовых направляющих: от $[H2] по фото. Бронируйте заранее. Новые направляющие не ставим."
+  },
+  "uk": {
+   "title": "Встановлення та зняття штормових панелей",
+   "desc": "Поставимо або знімемо ваші штормові панелі на готових напрямних: від $[H2] за фото. Бронюйте завчасно. Нові напрямні не ставимо."
+  }
+ },
+ "/answers/sliding-glass-door-hard-to-slide/": {
+  "en": {
+   "title": "Sliding Glass Door Hard to Slide? Cost to Fix It",
+   "desc": "Track cleaning and roller adjustment for $[R6]. Roller replacement from $[R6rollers] by photo. Check condo rules before replacing parts."
+  },
+  "es": {
+   "title": "¿Puerta corrediza dura? Precio de limpieza y ajuste",
+   "desc": "Limpieza del riel y ajuste de rodillos por $[R6]. Cambio de rodillos desde $[R6rollers], según fotos. Consulte antes las reglas del condominio."
+  },
+  "ru": {
+   "title": "Раздвижная стеклянная дверь туго ездит: цена ремонта",
+   "desc": "Чистка направляющей и регулировка роликов: $[R6]. Замена роликов от $[R6rollers] по фото. Перед заменой деталей уточните правила здания."
+  },
+  "uk": {
+   "title": "Розсувні скляні двері туго їздять: ціна ремонту",
+   "desc": "Очищення напрямної та регулювання роликів: $[R6]. Заміна роликів від $[R6rollers] за фото. Перед заміною деталей уточніть правила будинку."
+  }
+ },
+ "/answers/ikea-pax-assembly-time/": {
+  "en": {
+   "title": "IKEA PAX and Bed Assembly: Time and Cost",
+   "desc": "A PAX frame with doors takes an experienced assembler 2 to 4 hours, a bed frame 1 to 2. PAX from $[A4] per section. Send your IKEA order list."
+  },
+  "es": {
+   "title": "Armado de IKEA PAX y camas: tiempo y costo",
+   "desc": "Un armador con experiencia tarda de 2 a 4 horas en un PAX con puertas y de 1 a 2 en una cama. PAX desde $[A4] por sección. Envíe su lista de IKEA."
+  },
+  "ru": {
+   "title": "Сборка IKEA PAX и кроватей: время и цена",
+   "desc": "PAX с дверями опытный сборщик собирает за 2–4 часа, каркас кровати за 1–2 часа. PAX от $[A4] за секцию. Пришлите список заказа IKEA."
+  },
+  "uk": {
+   "title": "Збирання IKEA PAX і ліжок: час і ціна",
+   "desc": "PAX із дверцятами досвідчений збирач збирає за 2–4 години, каркас ліжка за 1–2. PAX від $[A4] за секцію. Надішліть список замовлення IKEA."
+  }
+ },
+ "/answers/airbnb-rental-setup-cost-south-florida/": {
+  "en": {
+   "title": "Airbnb Setup Cost in South Florida: Furniture, TV, Art",
+   "desc": "Furniture assembled, TV and art hung in your rental: $[P2studio] for a studio, $[P2br1] for a 1-bedroom, $[P2br2] for a 2-bedroom. One task from $[MIN]."
+  },
+  "es": {
+   "title": "Preparar un Airbnb en el sur de Florida: precio",
+   "desc": "Muebles armados, TV y cuadros colgados en su alquiler: estudio $[P2studio], 1 dormitorio $[P2br1], 2 dormitorios $[P2br2]. Una sola tarea desde $[MIN]."
+  },
+  "ru": {
+   "title": "Подготовка квартиры под Airbnb: мебель, ТВ, цена",
+   "desc": "Соберём мебель, повесим ТВ и картины в квартире под аренду: студия $[P2studio], одна спальня $[P2br1], две $[P2br2]. Одна задача от $[MIN]."
+  },
+  "uk": {
+   "title": "Підготовка квартири під Airbnb: меблі, ТВ, ціна",
+   "desc": "Зберемо меблі, повісимо ТВ і картини у квартирі під оренду: студія $[P2studio], одна спальня $[P2br1], дві $[P2br2]. Одне завдання від $[MIN]."
+  }
+ },
+ "/tv/how-high-to-mount-tv/": {
+  "en": {
+   "title": "How High to Mount a TV: Height Chart, 43 to 85 Inches",
+   "desc": "Put the center of the screen at seated eye level, about 40-45 inches from the floor. Chart with top and bottom edges for 43 to 85 inch TVs."
+  },
+  "es": {
+   "title": "¿A qué altura colgar el TV? Tabla de 43 a 85 pulgadas",
+   "desc": "Ponga el centro de la pantalla a la altura de sus ojos al sentarse: entre 40 y 45 pulgadas (100-115 cm) del piso. Tabla para TV de 43 a 85 pulgadas."
+  },
+  "ru": {
+   "title": "На какой высоте вешать телевизор: таблица 43–85 дюймов",
+   "desc": "Центр экрана ставят на уровень глаз сидя: примерно 100–115 см от пола. Таблица верхнего и нижнего края для телевизоров 43–85 дюймов."
+  },
+  "uk": {
+   "title": "На якій висоті вішати телевізор: таблиця 43–85 дюймів",
+   "desc": "Центр екрана ставлять на рівень очей сидячи: приблизно 100–115 см від підлоги. Таблиця верхнього й нижнього краю для телевізорів 43–85 дюймів."
+  }
+ },
+ "/tv/tv-mount-types-fixed-tilt-full-motion/": {
+  "en": {
+   "title": "TV Mounts: Fixed vs. Tilting vs. Full-Motion",
+   "desc": "Fixed mounts sit close to the wall, tilting mounts help with higher TVs, and full-motion mounts swivel for corners and several viewing angles."
+  },
+  "es": {
+   "title": "Soporte de TV fijo, inclinable o articulado: ¿cuál?",
+   "desc": "El fijo queda pegado a la pared, el inclinable sirve para un TV más alto y el articulado gira para esquinas o para verlo desde varios lugares."
+  },
+  "ru": {
+   "title": "Кронштейн для ТВ: фиксированный, наклонный, поворотный",
+   "desc": "Фиксированный держит ТВ у стены, наклонный нужен, когда экран висит высоко, а поворотный подходит для углов и просмотра с разных мест."
+  },
+  "uk": {
+   "title": "Кронштейн для ТВ: фіксований, похилий чи поворотний",
+   "desc": "Фіксований тримає ТВ біля стіни, похилий потрібен, коли екран висить високо, а поворотний підходить для кутів і перегляду з різних місць."
+  }
+ },
+ "/answers/treadmill-fitness-equipment-assembly-cost/": {
+  "en": {
+   "title": "Treadmill, Exercise Bike and Home Gym Assembly",
+   "desc": "Treadmill, exercise bike and gym rack assembly by two of us: $[A10] to $[A10max]. Send the model and photos of the boxes. No electrical work."
+  },
+  "es": {
+   "title": "Armado de caminadoras, bicicletas y equipos de gimnasio",
+   "desc": "Armamos caminadoras, bicicletas estáticas y racks entre dos personas: de $[A10] a $[A10max]. Envíe el modelo y fotos de las cajas. Sin trabajos eléctricos."
+  },
+  "ru": {
+   "title": "Сборка беговых дорожек и домашних тренажёров",
+   "desc": "Беговая дорожка, велотренажёр или силовая рама: собираем вдвоём, от $[A10] до $[A10max]. Пришлите модель и фото коробок. Без электромонтажа."
+  },
+  "uk": {
+   "title": "Збирання бігових доріжок і домашніх тренажерів",
+   "desc": "Бігова доріжка, велотренажер чи силова рама: збираємо вдвох, від $[A10] до $[A10max]. Надішліть модель і фото коробок. Без електромонтажу."
+  }
  }
 }
