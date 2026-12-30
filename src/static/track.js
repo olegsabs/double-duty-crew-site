@@ -48,6 +48,9 @@
   };
   window.ddcVisit = {
     kind: p.now || 'direct', visits: p.visits, pages: p.pages, before: Number(p.act) || 0,
+    // Five visits and not one press of a finger or a button: a program that walks the site, not a person.
+    walker: function () { return p.visits > 4 && !p.taps; },
+    tap: function () { if (!p.taps) { p.taps = 1; keep(); } },
     spent: function (sec) { p.act = this.before + sec; keep(); },
     // True once per visit for each name, on whichever page it happens.
     once: function (name) { if (p.said.indexOf(name) >= 0) return false; p.said.push(name); keep(); return true; },
@@ -129,11 +132,13 @@
   if (q) {
     var started = false, seen = {};
     var own = function (el) { return !!(el && el.name && el.name !== 'website' && el.name !== 'wall'); };
-    q.addEventListener('focusin', function (e) {
-      if (!started && own(e.target)) { started = true; send('quote_start', { page_type: kind }, 'FormStart'); }
-    });
+    var begin = function () { if (!started) { started = true; send('quote_start', { page_type: kind }, 'FormStart'); } };
+    q.addEventListener('focusin', function (e) { if (own(e.target)) begin(); });
     q.addEventListener('change', function (e) {
       var n = e.target && e.target.name;
+      // A tap on a picture fills its field by script and never focuses it. The coast map fills the city the
+      // same way, and that is not a request yet.
+      if (own(e.target) && (e.isTrusted || n !== 'city')) begin();
       if (own(e.target) && !seen[n]) { seen[n] = true; send('form_field', { field: n }); }
     });
     q.addEventListener('submit', function () { send('form_send_try', { fields: Object.keys(seen).length }); }, true);
@@ -199,6 +204,7 @@
   ['pointerdown', 'pointermove', 'touchstart', 'wheel', 'keydown'].forEach(function (n) {
     addEventListener(n, function (e) { if (e.isTrusted) input = Date.now(); }, { passive: true, capture: true });
   });
+  addEventListener('pointerdown', function (e) { if (e.isTrusted && visit) visit.tap(); }, { passive: true, capture: true });
   addEventListener('scroll', function () { if (input) input = Date.now(); }, { passive: true });
 
   // How close the visitor is to ordering, by what they did and never by who they are:
@@ -208,7 +214,7 @@
     send('seg_' + name, { page_type: kind });
     tag('segment', name);
   }
-  function human() { return !!(input && active + (visit ? visit.before : 0) >= 5 && !navigator.webdriver); }
+  function human() { return !!(input && active + (visit ? visit.before : 0) >= 5 && !navigator.webdriver && !(visit && visit.walker())); }
   var hot = false, warm = false;
   document.addEventListener('ddc:track', function (e) { if (/^(lead|call|sms|email)$/.test((e.detail || {}).name)) hot = true; });
   document.addEventListener('focusin', function (e) { if (e.target.closest && e.target.closest('#qform') && /^(phone|name|city|building)$/.test(e.target.name)) hot = true; });
