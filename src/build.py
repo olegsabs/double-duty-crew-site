@@ -212,7 +212,7 @@ SERVICES = [
             "short": "Drywall patches, re-caulking, sticky doors, cabinet hinges, weatherstripping, hardware.",
             "answer": f"Small repairs have flat prices: the first small fix is $[R1] and each extra one is $[R1x]; a drywall patch or a re-caulked tub is $[R3]. The visit minimum is ${VM}. Send a photo of the list and we'll send one total before we come.",
             "do": ["Drywall holes and dents patched and sanded", "Bathtub, shower and kitchen re-caulking", "Doors that stick or don't latch, cabinet hinges, drawer slides", "Your new door lock in the same holes: $[R2], a battery smart lock $[R2S]", "Weatherstripping, door sweeps, peepholes, door stops", "Towel bars, hooks and other hardware"],
-            "dont": ["Electrical work of any kind beyond changing a light bulb", "Plumbing work: leaks, pipes, toilets, water heaters", "Any job over $2,500, structural work or work that needs a permit"],
+            "dont": ["Electrical work of any kind beyond changing a light bulb", "Plumbing work: leaks, pipes, toilets, water heaters", "Any job of $2,500 or more, structural work or work that needs a permit"],
             "faq": [("Can you do a whole punch list in one visit?", "Yes. Text us the list with photos and we'll send one flat total."), ("Do you paint?", "Touch-ups after our own patches, yes. Whole rooms, not yet.")],
         },
         "ru": {
@@ -220,7 +220,7 @@ SERVICES = [
             "short": "Дыры в гипсокартоне, замена герметика, заедающие двери, петли шкафов, уплотнители, фурнитура.",
             "answer": f"Мелкий ремонт по фиксированным ценам: первая мелкая починка $[R1], каждая следующая $[R1x]; заделка гипсокартона или новый герметик у ванны $[R3]. Минимальный выезд ${VM}. Пришлите фото списка, и мы назовём общую сумму до приезда.",
             "do": ["Заделать дыры и вмятины в гипсокартоне", "Заменить герметик у ванны, душа, на кухне", "Заедающие двери, петли шкафов, направляющие ящиков", "Ваш новый дверной замок в те же отверстия: $[R2], умный на батарейках $[R2S]", "Уплотнители, пороги, глазки, стопоры", "Полотенцедержатели, крючки и фурнитура"],
-            "dont": ["Электрика, кроме замены лампочки", "Сантехника: протечки, трубы, унитазы, бойлеры", "Работы дороже $2,500, несущие конструкции и всё, что требует разрешения"],
+            "dont": ["Электрика, кроме замены лампочки", "Сантехника: протечки, трубы, унитазы, бойлеры", "Работы от $2,500, несущие конструкции и всё, что требует разрешения"],
             "faq": [("Можно весь список за один приезд?", "Да. Пришлите список с фото, назовём одну сумму."), ("Красите?", "Подкрашиваем свои заделки. Целые комнаты пока нет.")],
         },
     },
@@ -328,7 +328,7 @@ T = {
         "rv_read": "Client reviews", "rv_leave": "Leave a review", "rv_more": "All reviews",
         "reviews_p": "Real reviews from real clients, word for word from Thumbtack. More on our profiles:",
         "dont_h": "What we don't do",
-        "dont": ["Electrical or plumbing work", "Jobs over $2,500, structural work or anything that needs a permit", "We are a handyman service, not a contractor"],
+        "dont": ["Electrical or plumbing work", "Jobs of $2,500 or more, structural work or anything that needs a permit", "We are a handyman service, not a contractor"],
         "faq_h": "Questions",
         "faq": [
             ("How much does a handyman cost in Hallandale Beach?", f"Each task has a flat price and the visit minimum is ${VM}. TV mounting is $[W1] for a TV up to 55 inches and $[W1L] for 56-65 inches, a bed frame up to queen starts at $[A1], the first small fix is $[R1]. Three or more different tasks in one visit get 10% off, up to $[CAP]."),
@@ -388,7 +388,7 @@ T = {
         "rv_read": "Отзывы клиентов", "rv_leave": "Оставить отзыв", "rv_more": "Все отзывы",
         "reviews_p": "Настоящие отзывы реальных клиентов, дословно с Thumbtack. Остальные в профилях:",
         "dont_h": "Чего не делаем",
-        "dont": ["Электрика и сантехника", "Работы дороже $2,500, несущие конструкции и всё, что требует разрешения", "Мы сервис мастеров на час, а не подрядчик"],
+        "dont": ["Электрика и сантехника", "Работы от $2,500, несущие конструкции и всё, что требует разрешения", "Мы сервис мастеров на час, а не подрядчик"],
         "faq_h": "Вопросы",
         "faq": [
             ("Сколько стоит мастер на час в Hallandale Beach?", f"У каждой работы фиксированная цена, минимальный выезд ${VM}. Монтаж ТВ до 55 дюймов $[W1], 56–65 дюймов $[W1L], сборка каркаса кровати до queen от $[A1], первая мелкая починка $[R1]. Три и больше разных работ за один приезд: скидка 10%, до $[CAP]."),
@@ -448,7 +448,7 @@ X = {
         "pp": "Privacy Policy",
         "terms": "SMS Terms",
         "skip": "Skip to content", "miles": "3 counties", "privacy": "Privacy",
-        "fine": f"{SITE['name']} is a handyman service. We do not perform electrical, plumbing or permitted work and we do not take jobs over $2,500.",
+        "fine": f"{SITE['name']} is a handyman service. We do not perform electrical, plumbing or permitted work and we only take jobs under $2,500, materials included.",
         "pm_h": "For property managers, realtors and designers",
         "pm_p": "Send the punch list for a unit and we handle it in one visit. You and the owner both get the price in writing before we start and a photo report when we finish.",
         "pm": [("One contact", "The same two people on every job, reachable by text, call or email."), ("Clear paperwork", "Written price up front, itemized receipt after the job."), ("Owner away", "We arrange access with the front desk or with you and send photos of every step.")],
@@ -469,7 +469,7 @@ X = {
         "pp": "Политика конфиденциальности",
         "terms": "Условия SMS",
         "skip": "К содержимому", "miles": "3 округа", "privacy": "Конфиденциальность",
-        "fine": f"{SITE['name']} — сервис мастеров на час. Мы не делаем электрику, сантехнику и работы, требующие разрешения, и не берём заказы дороже $2,500.",
+        "fine": f"{SITE['name']} — сервис мастеров на час. Мы не делаем электрику, сантехнику и работы, требующие разрешения, и берём только заказы дешевле $2,500 вместе с материалами.",
         "pm_h": "Управляющим, риелторам и дизайнерам",
         "pm_p": "Пришлите список работ по квартире, сделаем его за один приезд. Вы и владелец получаете цену письменно до начала и фотоотчёт по окончании.",
         "pm": [("Один контакт", "Каждый раз одни и те же двое, на связи по SMS, телефону и почте."), ("Понятные документы", "Цена письменно заранее, чек с расшифровкой после работы."), ("Владелец в отъезде", "Договоримся о доступе с ресепшеном или с вами и пришлём фото каждого шага.")],
@@ -490,7 +490,7 @@ X = {
         "pp": "Політика конфіденційності",
         "terms": "Умови SMS",
         "skip": "До вмісту", "miles": "3 округи", "privacy": "Конфіденційність",
-        "fine": f"{SITE['name']} — сервіс майстрів на годину. Ми не робимо електрику, сантехніку та роботи, що потребують дозволу, і не беремо замовлення дорожчі за $2,500.",
+        "fine": f"{SITE['name']} — сервіс майстрів на годину. Ми не робимо електрику, сантехніку та роботи, що потребують дозволу, і беремо лише замовлення, дешевші за $2,500 разом із матеріалами.",
         "pm_h": "Керуючим, рієлторам і дизайнерам",
         "pm_p": "Надішліть список робіт по квартирі, зробимо його за один приїзд. Ви і власник отримуєте ціну письмово до початку і фотозвіт після завершення.",
         "pm": [("Один контакт", "Щоразу ті самі двоє, на зв'язку через SMS, телефон і пошту."), ("Зрозумілі документи", "Ціна письмово наперед, чек із розшифровкою після роботи."), ("Власник у від'їзді", "Домовимося про доступ із ресепшеном або з вами і надішлемо фото кожного кроку.")],
@@ -511,7 +511,7 @@ X = {
         "pp": "Política de privacidad",
         "terms": "Términos de SMS",
         "skip": "Ir al contenido", "miles": "3 condados", "privacy": "Privacidad",
-        "fine": f"{SITE['name']} es un servicio de handyman. No hacemos trabajos eléctricos, de plomería ni que requieran permiso, y no aceptamos trabajos de más de $2,500.",
+        "fine": f"{SITE['name']} es un servicio de handyman. No hacemos trabajos eléctricos, de plomería ni que requieran permiso, y solo aceptamos trabajos de menos de $2,500, materiales incluidos.",
         "pm_h": "Para administradores, realtors y diseñadores",
         "pm_p": "Envíe la lista de pendientes de una unidad y la resolvemos en una visita. Usted y el dueño reciben el precio por escrito antes de empezar y un reporte con fotos al terminar.",
         "pm": [("Un solo contacto", "Las mismas dos personas en cada trabajo, por mensaje, llamada o correo."), ("Papeles claros", "Precio por escrito antes, recibo detallado después del trabajo."), ("Dueño de viaje", "Coordinamos el acceso con recepción o con usted y enviamos fotos de cada paso.")],
@@ -2550,7 +2550,8 @@ def answer_page(lang, a):
              "mainEntity": [{"@type": "Question", "name": c["q"], "acceptedAnswer": {"@type": "Answer", "text": c["a"] + " " + " ".join(c["steps"])}}]}
     howto = {"@context": "https://schema.org", "@type": "HowTo", "name": c["q"], "inLanguage": lang,
              "step": [{"@type": "HowToStep", "position": i + 1, "text": x} for i, x in enumerate(c["steps"])]}
-    html = head(t, f'{c["q"]} | {SITE["name"]}', brief(c["a"]), path, paths, [qa_ld, howto] + ([AV.video_ld(lang, a["slug"], SITE["domain"], url)] if video else []))
+    # An answer may carry its own search title and description; the question stays as the heading.
+    html = head(t, f'{c.get("title") or c["q"]} | {SITE["name"]}', c.get("desc") or brief(c["a"]), path, paths, [qa_ld, howto] + ([AV.video_ld(lang, a["slug"], SITE["domain"], url)] if video else []))
     if video:
         html = html.replace("</head>", f'<link rel="stylesheet" href="/av.css?v={AV_V}">\n<script src="/av.js?v={AV_V}" defer></script>\n</head>', 1)
     if carousel:
@@ -2823,7 +2824,7 @@ def llms_txt():
              f"- Phone / text: {SITE['phone_display']}", f"- Email: {SITE['email']}", f"- Hours: {SITE['hours_en']}",
              f"- Prices: flat price per task (furniture assembly is priced by the model, firm after a photo of the box label), visit minimum ${VM}; TV mounting $[W1] up to 55 inches, $[W1L] for 56-65 inches (concrete or metal studs +$[W1a]); bed frame assembly up to queen from $[A1] (king from $[A1k]), visit minimum with furniture $[MINF]; first small fix $[R1]; season open or close from $[H3]; Setup Day for people moving in: the two of us for up to 8 hours on site $[B4], Setup Half Day up to 4 hours $[B4h] (assembly, TVs, art, mirrors and curtains hung, everything placed, packaging out, vacuum, photo report).",
              "- Payment: card, Zelle, cash after the job.",
-             "- Not offered: electrical, plumbing, permitted or structural work, jobs over $2,500. Handyman service, not a contractor.",
+             "- Not offered: electrical, plumbing, permitted or structural work, jobs of $2,500 or more. Handyman service, not a contractor.",
              "- Areas: all of Southeast Florida (Miami-Dade, Broward and Palm Beach counties): " + ", ".join(ALL_CITIES) + ".", "", "## Services", ""]
     for s in SERVICES:
         lines.append(f"- [{s['en']['name']}]({SITE['domain']}{svc_url('en', s['slug'])}): {s['en']['answer']}")

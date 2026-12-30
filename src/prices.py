@@ -44,10 +44,23 @@ def fill(text):
     return _BARE.sub(lambda m: str(value(m[1])), text)
 
 
-def brief(text, size=155):
-    """A search description: never cut inside a word or a price («$1» instead of «$149»)."""
+_SENTENCE_END = re.compile(r'(?:(?<=[^\W\d_]{3}[.!?])|(?<=\d[.!?]))\s+(?=[^\W\d_a-zа-яёіїєґ]|[¿¡«"$\d])')
+
+
+def brief(text, size=155, least=70):
+    """A search description that ends where a sentence ends.
+
+    The text is cut after the last whole sentence that fits. A dot counts as the end of a sentence only
+    after a word of three letters or more, or a number, and before a capital letter, a digit or an opening mark, so
+    «$2.50», «in.» and «St. Lucie» do not end one. If no sentence of at least `least` characters fits,
+    the text is cut at the last whole word and gets «…». Never cut inside a word or a price."""
     text = fill(text)
-    return text if len(text) <= size else text[:size + 1].rsplit(" ", 1)[0].rstrip(" ,;:—–(")
+    if len(text) <= size:
+        return text
+    ends = [m.start() for m in _SENTENCE_END.finditer(text) if least <= m.start() <= size]
+    if ends:
+        return text[:ends[-1]]
+    return text[:size].rsplit(" ", 1)[0].rstrip(" ,;:—–(.") + "…"
 
 
 def check_sources():

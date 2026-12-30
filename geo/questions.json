@@ -15,7 +15,7 @@
    "steps": [
     "Tell us the TV size, the bracket type (fixed, tilting or full-motion) and send a photo of the wall.",
     "We check the wall for hidden wiring and pipes before drilling.",
-    "We drill with a hammer drill and set concrete screws or sleeve anchors rated for the TV and bracket weight.",
+    "We drill with a hammer drill and set concrete screws or sleeve anchors rated for the TV and bracket weight. The wall matters as much as the anchors. For one of its large mounts SANUS asks for a wall that can hold five times the weight of the TV and mount together, and says drywall alone will not do.",
     "The TV is leveled, cables are tidied in a paintable surface cover, and dust is vacuumed.",
     "Before the visit, ask your building about drilling hours, walls where drilling is not allowed and whether vendors need a certificate of insurance (COI)."
    ],
@@ -27,6 +27,8 @@
     "Tell us the TV size, the bracket type (fixed, tilting or full-motion) and send a photo of the wall.",
     "We check the wall for hidden wiring and pipes before drilling.",
     "We drill with a hammer drill and set concrete screws or sleeve anchors rated for the TV and bracket weight.",
+    "The wall matters as much as the anchors.",
+    "For one of its large mounts SANUS asks for a wall that can hold five times the weight of the TV and mount together, and says drywall alone will not do.",
     "The TV is leveled, cables are tidied in a paintable surface cover, and dust is vacuumed.",
     "Before the visit, ask your building about drilling hours, walls where drilling is not allowed and whether vendors need a certificate of insurance (COI).",
     "Relocating an outlet or running power inside the wall is electrical work for a licensed electrician; we don't do it."
@@ -446,7 +448,7 @@
    "steps": [
     "Send the number of windows, the width of each and a photo of the wall above them; say if the rod or blinds are already bought.",
     "Above condo windows and sliding doors there is usually a concrete beam, so we drill with a hammer drill and use concrete anchors.",
-    "We check for hidden wiring before drilling and set the brackets level across the whole width. Some towers have ceiling slabs with steel cables under tension inside. We do not drill into such a slab until the building confirms where it is allowed.",
+    "We check for hidden wiring before drilling and set the brackets level across the whole width. Some towers have ceiling slabs with steel cables under tension inside. We do not drill into such a slab until the building confirms where it is allowed. The cables can lie less than an inch below the surface, so even a short screw can reach one.",
     "Long rods over sliding doors get a center support so they do not sag. Buying the rod yourself? IKEA's rule for fabric curtains is at least 6 inches past the window on each side. For brackets it counts two up to 55 inches, three up to 110 inches and four beyond that.",
     "Curtains are hung and adjusted, and the dust is vacuumed. Choosing the length? Curtains that just touch the floor need exact measuring. About an inch above it, IKEA says, they slide more easily and stay cleaner. Washable fabric may shrink a little, so leave a small allowance."
    ],
@@ -457,6 +459,7 @@
     "We check for hidden wiring before drilling and set the brackets level across the whole width.",
     "Some towers have ceiling slabs with steel cables under tension inside.",
     "We do not drill into such a slab until the building confirms where it is allowed.",
+    "The cables can lie less than an inch below the surface, so even a short screw can reach one.",
     "Long rods over sliding doors get a center support so they do not sag.",
     "Buying the rod yourself?",
     "IKEA's rule for fabric curtains is at least 6 inches past the window on each side.",
@@ -643,7 +646,7 @@
    "answer": "Double Duty Crew charges a fixed price per task, not by the hour, with a visit minimum of $129. Travel is included within about 20 miles of Hallandale Beach; farther away we come on a day our route is already in your area, an order of $600 or more opens a route day by itself, and an urgent off-route visit is +$70. Evenings after 6 PM or Sundays add $30, ladder work above 8 feet adds $40, and 3 or more different tasks in one visit get 10% off, up to $60.",
    "steps": [
     "Send a list of the tasks with photos; you get one total with each task priced before we come.",
-    "If the tasks add up to less than $129, the visit is $129; if more, you pay the sum.",
+    "If the tasks add up to less than $129, the visit is $129; if more, you pay the sum. If the visit includes furniture assembly, the minimum is $149.",
     "The evening/Sunday, ladder and urgent-travel amounts are charged once per visit, on top of the total.",
     "Extra work found on site is done only after you agree to the price in writing.",
     "You pay after the job. Wall mounting has a 12-month guarantee; assembly and repairs 90 days."
@@ -718,14 +721,15 @@
     "If a hinge, handle or door closer is broken, we tell you the price before replacing it with the part you have or one you approve.",
     "You pay after the job, and repairs have a 90-day guarantee."
    ],
-   "limits": "A swollen or warped door that needs planing, or a fire-rated entry door in a condo, may need the building's approval first.",
+   "limits": "A swollen or warped door that needs planing may need the building's approval first. A fire-rated entry door is stricter: a change beyond what the fire-door standard allows has to go to the lab that certified the door.",
    "spoken_facts": [
     "Send a short video of the door closing and a photo of the latch side and the hinges.",
     "We tighten loose hinge screws and, where the screw holes are stripped, set longer screws into the frame.",
     "We adjust the strike plate so the latch catches cleanly, without slamming the door.",
     "If a hinge, handle or door closer is broken, we tell you the price before replacing it with the part you have or one you approve.",
     "You pay after the job, and repairs have a 90-day guarantee.",
-    "A swollen or warped door that needs planing, or a fire-rated entry door in a condo, may need the building's approval first."
+    "A swollen or warped door that needs planing may need the building's approval first.",
+    "A fire-rated entry door is stricter: a change beyond what the fire-door standard allows has to go to the lab that certified the door."
    ],
    "tracked_queries": [],
    "lost_queries": [],
@@ -821,7 +825,7 @@
     "Send the design or parts list from the store, the closet measurements, and a photo of the empty closet walls.",
     "We check the wall: concrete, block, drywall on wood studs or on metal studs each take different anchors.",
     "We hang the top track level, then the standards, shelves, baskets and rods to your plan.",
-    "We load-test the shelves and rods by hand before we leave.",
+    "Before we leave, we check that everything sits firmly. How much it holds is set by the maker for each part: IKEA gives 71 lb for a metal BOAXEL shelf 31½ by 15¾ inches and 55 lb for a clothes rail 31½ inches wide.",
     "You pay after the job; the firm price is agreed from the photo before we come."
    ],
    "limits": "We install systems you have bought; we do not design or build custom carpentry closets.",
@@ -830,7 +834,8 @@
     "Send the design or parts list from the store, the closet measurements, and a photo of the empty closet walls.",
     "We check the wall: concrete, block, drywall on wood studs or on metal studs each take different anchors.",
     "We hang the top track level, then the standards, shelves, baskets and rods to your plan.",
-    "We load-test the shelves and rods by hand before we leave.",
+    "Before we leave, we check that everything sits firmly.",
+    "How much it holds is set by the maker for each part: IKEA gives 71 lb for a metal BOAXEL shelf 31½ by 15¾ inches and 55 lb for a clothes rail 31½ inches wide.",
     "You pay after the job; the firm price is agreed from the photo before we come.",
     "We install systems you have bought; we do not design or build custom carpentry closets."
    ],

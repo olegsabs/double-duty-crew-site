@@ -11,6 +11,8 @@ ANSWERS3 = [
         "sources": [("Gypsum Association, GA-225", "https://gypsumpublications.com/product/repair-of-fire-resistance-rated-gypsum-panel-product-systems-ga-225-2025-pdf-download/")],
         "services": ["small-repairs"],
         "en": {
+            "title": "Drywall hole repair cost in a South Florida condo",
+            "desc": "A drywall hole up to 6 inches: $[R3] without paint, touch-up with your paint +$[R3paint]. Bigger holes are priced by photo. Shared wall? Ask the building.",
             "q": "How much does it cost to patch a hole in drywall?",
             "a": "Double Duty Crew patches a drywall hole up to 6 inches for $[R3], without paint. If you have the wall paint, a touch-up with your paint is +$[R3paint]. Bigger holes are priced by photo, and we do not paint whole walls or rooms.",
             "steps": ["Send a photo of the hole with a tape measure or a coin next to it for scale.",
@@ -21,6 +23,8 @@ ANSWERS3 = [
             "note": "Water stains or soft drywall can mean a leak behind the wall; that needs the building or a licensed plumber first.",
         },
         "ru": {
+            "title": "Сколько стоит заделать дыру в гипсокартоне",
+            "desc": "Дыра в гипсокартоне до 6 дюймов (15 см): $[R3] без покраски, подкрасить вашей краской +$[R3paint]. Дыры больше считаем по фото.",
             "q": "Сколько стоит заделать дыру в гипсокартоне?",
             "a": "Double Duty Crew заделывает дыру в гипсокартоне до 6 дюймов (около 15 см) за $[R3], без покраски. Если у вас есть краска от стены, подкраска вашей краской +$[R3paint]. Дыры больше считаются по фото, а целые стены и комнаты мы не красим.",
             "steps": ["Пришлите фото дыры, рядом рулетка или монета для масштаба.",
@@ -31,6 +35,8 @@ ANSWERS3 = [
             "note": "Пятна от воды или мягкий гипсокартон могут означать протечку за стеной; сначала нужен управляющий здания или лицензированный сантехник.",
         },
         "uk": {
+            "title": "Скільки коштує закласти дірку в гіпсокартоні",
+            "desc": "Дірка в гіпсокартоні до 6 дюймів (15 см): $[R3] без фарбування, підфарбувати вашою фарбою +$[R3paint]. Більші дірки рахуємо за фото.",
             "q": "Скільки коштує закласти дірку в гіпсокартоні?",
             "a": "Double Duty Crew закладає дірку в гіпсокартоні до 6 дюймів (близько 15 см) за $[R3], без фарбування. Якщо у вас є фарба від стіни, підфарбування вашою фарбою +$[R3paint]. Більші дірки рахуються за фото, а цілі стіни й кімнати ми не фарбуємо.",
             "steps": ["Надішліть фото дірки, поруч рулетка або монета для масштабу.",
@@ -41,6 +47,8 @@ ANSWERS3 = [
             "note": "Плями від води або м'який гіпсокартон можуть означати протікання за стіною; спершу потрібен керуючий будівлі або ліцензований сантехнік.",
         },
         "es": {
+            "title": "¿Cuánto cuesta reparar un hueco en drywall?",
+            "desc": "Hueco en drywall de hasta 6 pulgadas: $[R3] sin pintura, retoque con su pintura +$[R3paint]. Los más grandes se cotizan por foto.",
             "q": "¿Cuánto cuesta reparar un hueco en la pared de drywall?",
             "a": "Double Duty Crew repara un hueco de hasta 6 pulgadas en drywall por $[R3], sin pintura. Si usted tiene la pintura de la pared, el retoque con su pintura cuesta +$[R3paint]. Los huecos más grandes se cotizan por foto, y no pintamos paredes ni cuartos completos.",
             "steps": ["Envíe una foto del hueco con una cinta métrica o una moneda al lado para ver el tamaño.",
@@ -54,7 +62,8 @@ ANSWERS3 = [
     # 2. Door rubs or won't latch (R5, R1)
     {
         "slug": "door-sticks-wont-latch-fix",
-        "updated": "2026-12-22",
+        "updated": "2026-12-29",
+        "sources": [("Steel Door Institute", "https://steeldoor.org/common-field-issues-fire-doors-frames/")],
         "services": ["small-repairs"],
         "en": {
             "q": "My door rubs or won't latch. Can a handyman fix it, and what does it cost?",
@@ -64,7 +73,7 @@ ANSWERS3 = [
                       "We adjust the strike plate so the latch catches cleanly, without slamming the door.",
                       "If a hinge, handle or door closer is broken, we tell you the price before replacing it with the part you have or one you approve.",
                       "You pay after the job, and repairs have a 90-day guarantee."],
-            "note": "A swollen or warped door that needs planing, or a fire-rated entry door in a condo, may need the building's approval first.",
+            "note": "A swollen or warped door that needs planing may need the building's approval first. A fire-rated entry door is stricter: a change beyond what the fire-door standard allows has to go to the lab that certified the door.",
         },
         "ru": {
             "q": "Дверь трётся или не защёлкивается. Может ли мастер это починить и сколько это стоит?",
@@ -74,7 +83,7 @@ ANSWERS3 = [
                       "Регулируем ответную планку, чтобы защёлка срабатывала чётко, без хлопка дверью.",
                       "Если петля, ручка или доводчик сломаны, называем цену до замены на вашу деталь или ту, что вы одобрите.",
                       "Оплата после работы, на ремонт гарантия 90 дней."],
-            "note": "Разбухшую или покоробленную дверь, которую нужно строгать, или противопожарную входную дверь в кондо может понадобиться сначала согласовать со зданием.",
+            "note": "Разбухшую или покоробленную дверь, которую нужно строгать, может понадобиться сначала согласовать со зданием. С противопожарной входной дверью строже: изменения сверх стандарта решает лаборатория, которая сертифицировала дверь.",
         },
         "uk": {
             "q": "Двері труться або не зачиняються на клямку. Чи може майстер це полагодити і скільки це коштує?",
@@ -84,7 +93,7 @@ ANSWERS3 = [
                       "Регулюємо відповідну планку, щоб клямка спрацьовувала чітко, без грюкання дверима.",
                       "Якщо завіса, ручка чи дотягувач зламані, називаємо ціну до заміни на вашу деталь або ту, яку ви погодите.",
                       "Оплата після роботи, на ремонт гарантія 90 днів."],
-            "note": "Набряклі чи покороблені двері, які треба стругати, чи протипожежні вхідні двері в кондо, можливо, спершу треба погодити з будівлею.",
+            "note": "Набряклі чи покороблені двері, які треба стругати, можливо, спершу треба погодити з будівлею. З протипожежними вхідними дверима суворіше: зміни понад стандарт вирішує лабораторія, яка сертифікувала двері.",
         },
         "es": {
             "q": "Mi puerta roza o no cierra bien. ¿Un handyman la puede arreglar y cuánto cuesta?",
@@ -94,7 +103,7 @@ ANSWERS3 = [
                       "Ajustamos la placa del cerradero para que el pestillo enganche bien, sin tener que tirar la puerta.",
                       "Si una bisagra, manija o cierrapuertas está roto, le damos el precio antes de cambiarlo por su pieza o una que usted apruebe.",
                       "Paga después del trabajo, y las reparaciones tienen 90 días de garantía."],
-            "note": "Una puerta hinchada o torcida que hay que cepillar, o una puerta de entrada cortafuego en un condominio, puede requerir primero la aprobación del edificio.",
+            "note": "Una puerta hinchada o torcida que hay que cepillar puede requerir primero la aprobación del edificio. Con una puerta de entrada cortafuego es más estricto: un cambio que la norma no permite debe consultarse con el laboratorio que certificó la puerta.",
         },
     },
     # 3. Lock swap / smart lock (R2, R2S), all three counties since 2026-12-29
@@ -149,6 +158,8 @@ ANSWERS3 = [
         "updated": "2026-12-29",
         "services": ["tv-mounting"],
         "en": {
+            "title": "Floating shelf installation on concrete: cost",
+            "desc": "Up to 2 floating shelves: $[W6], each extra one $[W6x]. Concrete costs no more, tile is priced by photo. The visit minimum is $[MIN].",
             "q": "How much does it cost to install floating shelves on a concrete wall?",
             "a": "Double Duty Crew installs up to 2 floating shelves for $[W6] and each extra shelf for $[W6x], and a concrete or block wall does not change the price. We drill with a hammer drill and set concrete anchors, but how much a shelf can hold depends on its own bracket and the maker's weight rating, not only on the wall. Drywall on metal studs adds $[METALSHELF] per shelf set, and tile is priced by photo.",
             "steps": ["Send the shelf brand and model, its length, and a photo of the wall where it goes.",
@@ -159,6 +170,8 @@ ANSWERS3 = [
             "note": "We do not cut into walls for hidden wiring or lights under shelves; that is work for a licensed electrician.",
         },
         "ru": {
+            "title": "Парящие полки на бетонную стену: цена монтажа",
+            "desc": "До двух парящих полок: $[W6], каждая следующая $[W6x]. За бетон не доплачиваете, плитку считаем по фото. Минимум выезда $[MIN].",
             "q": "Сколько стоит повесить парящие полки на бетонную стену?",
             "a": "Double Duty Crew вешает до 2 парящих полок за $[W6], каждую следующую за $[W6x], и бетонная или блочная стена цену не меняет. Сверлим перфоратором и ставим анкеры по бетону, но сколько выдержит полка, зависит от её крепления и нагрузки, указанной производителем, а не только от стены. Гипсокартон на металлическом профиле +$[METALSHELF] за комплект полок, плитка — по фото.",
             "steps": ["Пришлите бренд и модель полки, её длину и фото стены, где она будет.",
@@ -169,6 +182,8 @@ ANSWERS3 = [
             "note": "Стены под скрытую проводку или подсветку полок мы не штробим; это работа лицензированного электрика.",
         },
         "uk": {
+            "title": "Плаваючі полиці на бетонну стіну: ціна монтажу",
+            "desc": "До двох плаваючих полиць: $[W6], кожна наступна $[W6x]. За бетон не доплачуєте, плитку рахуємо за фото. Мінімум виїзду $[MIN].",
             "q": "Скільки коштує повісити плаваючі полиці на бетонну стіну?",
             "a": "Double Duty Crew вішає до 2 плаваючих полиць за $[W6], кожну наступну за $[W6x], і бетонна чи блочна стіна ціну не змінює. Свердлимо перфоратором і ставимо анкери по бетону, але скільки витримає полиця, залежить від її кріплення та навантаження, вказаного виробником, а не лише від стіни. Гіпсокартон на металевому профілі +$[METALSHELF] за комплект полиць, плитка — за фото.",
             "steps": ["Надішліть бренд і модель полиці, її довжину та фото стіни, де вона буде.",
@@ -179,6 +194,8 @@ ANSWERS3 = [
             "note": "Стіни під приховану проводку чи підсвітку полиць ми не штробимо; це робота ліцензованого електрика.",
         },
         "es": {
+            "title": "Instalar repisas flotantes en concreto: precio",
+            "desc": "Hasta 2 repisas flotantes: $[W6], cada una adicional $[W6x]. El concreto no suma; el azulejo se cotiza por foto. La visita mínima es de $[MIN].",
             "q": "¿Cuánto cuesta instalar repisas flotantes en una pared de concreto?",
             "a": "Double Duty Crew instala hasta 2 repisas flotantes por $[W6] y cada repisa adicional por $[W6x], y una pared de concreto o bloque no cambia el precio. Taladramos con rotomartillo y ponemos anclajes para concreto, pero el peso que aguanta una repisa depende de su propio soporte y de la capacidad que indica el fabricante, no solo de la pared. El drywall sobre perfiles metálicos suma $[METALSHELF] por juego de repisas, y la cerámica se cotiza por foto.",
             "steps": ["Envíe la marca y el modelo de la repisa, su largo y una foto de la pared donde va.",
@@ -192,45 +209,53 @@ ANSWERS3 = [
     # 5. Closet systems (W9, A4)
     {
         "slug": "closet-system-installation-elfa-boaxel",
-        "updated": "2026-12-22",
+        "updated": "2026-12-29",
         "services": ["closets", "furniture-assembly"],
         "en": {
+            "title": "Elfa, ClosetMaid and IKEA BOAXEL installation",
+            "desc": "We install the closet system you bought, Elfa, ClosetMaid or IKEA BOAXEL: from $[W9], priced by photo. IKEA PAX: from $[A4] per section.",
             "q": "Do you install closet systems like Elfa, ClosetMaid or Boaxel?",
             "a": "Yes: Double Duty Crew installs wall-hung closet systems and shelving such as Elfa, ClosetMaid and IKEA Boaxel, priced by photo from $[W9]. If you would rather have a freestanding wardrobe, an IKEA PAX or similar large wardrobe starts at $[A4] per section. The firm price depends on the closet width, the number of rails and shelves, and the wall type.",
             "steps": ["Send the design or parts list from the store, the closet measurements, and a photo of the empty closet walls.",
                       "We check the wall: concrete, block, drywall on wood studs or on metal studs each take different anchors.",
                       "We hang the top track level, then the standards, shelves, baskets and rods to your plan.",
-                      "We load-test the shelves and rods by hand before we leave.",
+                      "Before we leave, we check that everything sits firmly. How much it holds is set by the maker for each part: IKEA gives 71 lb for a metal BOAXEL shelf 31½ by 15¾ inches and 55 lb for a clothes rail 31½ inches wide.",
                       "You pay after the job; the firm price is agreed from the photo before we come."],
             "note": "We install systems you have bought; we do not design or build custom carpentry closets.",
         },
         "ru": {
+            "title": "Монтаж гардеробных Elfa, ClosetMaid и BOAXEL",
+            "desc": "Поставим купленную вами систему Elfa, ClosetMaid или IKEA BOAXEL: от $[W9], цена по фото. IKEA PAX: от $[A4] за секцию.",
             "q": "Вы устанавливаете гардеробные системы вроде Elfa, ClosetMaid или Boaxel?",
             "a": "Да: Double Duty Crew устанавливает навесные гардеробные системы и стеллажи вроде Elfa, ClosetMaid и IKEA Boaxel, цена по фото, от $[W9]. Если вам удобнее отдельно стоящий шкаф, IKEA PAX или похожий большой шкаф стоит от $[A4] за секцию. Точная цена зависит от ширины гардеробной, количества штанг и полок и типа стены.",
             "steps": ["Пришлите проект или список деталей из магазина, размеры гардеробной и фото пустых стен.",
                       "Проверяем стену: бетон, блок, гипсокартон на деревянном или металлическом каркасе — у каждой свои анкеры.",
                       "Вешаем верхнюю рейку по уровню, затем стойки, полки, корзины и штанги по вашему плану.",
-                      "Перед уходом проверяем полки и штанги нагрузкой руками.",
+                      "Перед уходом проверяем, что всё сидит крепко. Сколько выдержит каждая деталь, указывает производитель: у IKEA это 71 фунт (32 кг) для металлической полки BOAXEL 31½ на 15¾ дюйма и 55 фунтов (25 кг) для штанги шириной 31½ дюйма.",
                       "Оплата после работы; точную цену согласуем по фото до приезда."],
             "note": "Ставим купленные вами системы; гардеробные на заказ мы не проектируем и не делаем столярку.",
         },
         "uk": {
+            "title": "Монтаж гардеробних Elfa, ClosetMaid та BOAXEL",
+            "desc": "Поставимо куплену вами систему Elfa, ClosetMaid чи IKEA BOAXEL: від $[W9], ціна за фото. IKEA PAX: від $[A4] за секцію.",
             "q": "Ви встановлюєте гардеробні системи на кшталт Elfa, ClosetMaid чи Boaxel?",
             "a": "Так: Double Duty Crew встановлює навісні гардеробні системи та стелажі на кшталт Elfa, ClosetMaid та IKEA Boaxel, ціна за фото, від $[W9]. Якщо вам зручніша окрема шафа, IKEA PAX або схожа велика шафа коштує від $[A4] за секцію. Точна ціна залежить від ширини гардеробної, кількості штанг і полиць та типу стіни.",
             "steps": ["Надішліть проєкт або список деталей із магазину, розміри гардеробної та фото порожніх стін.",
                       "Перевіряємо стіну: бетон, блок, гіпсокартон на дерев'яному чи металевому каркасі — у кожної свої анкери.",
                       "Вішаємо верхню рейку за рівнем, потім стійки, полиці, кошики та штанги за вашим планом.",
-                      "Перед від'їздом перевіряємо полиці та штанги навантаженням руками.",
+                      "Перед від'їздом перевіряємо, що все сидить міцно. Скільки витримає кожна деталь, вказує виробник: в IKEA це 71 фунт (32 кг) для металевої полиці BOAXEL 31½ на 15¾ дюйма і 55 фунтів (25 кг) для штанги завширшки 31½ дюйма.",
                       "Оплата після роботи; точну ціну погоджуємо за фото до приїзду."],
             "note": "Ставимо куплені вами системи; гардеробні на замовлення ми не проєктуємо і столярку не робимо.",
         },
         "es": {
+            "title": "Instalación de clósets Elfa, ClosetMaid y BOAXEL",
+            "desc": "Instalamos el sistema de clóset que usted compró, Elfa, ClosetMaid o IKEA BOAXEL: desde $[W9], según foto. IKEA PAX: desde $[A4] por sección.",
             "q": "¿Instalan sistemas de clóset como Elfa, ClosetMaid o Boaxel?",
             "a": "Sí: Double Duty Crew instala sistemas de clóset y repisas colgados en la pared como Elfa, ClosetMaid e IKEA Boaxel, cotizados por foto desde $[W9]. Si prefiere un ropero independiente, un IKEA PAX o un ropero grande similar cuesta desde $[A4] por sección. El precio final depende del ancho del clóset, la cantidad de barras y repisas y el tipo de pared.",
             "steps": ["Envíe el diseño o la lista de piezas de la tienda, las medidas del clóset y una foto de las paredes vacías.",
                       "Revisamos la pared: concreto, bloque, drywall sobre madera o sobre perfiles metálicos llevan anclajes distintos.",
                       "Colgamos el riel superior a nivel y luego los soportes, repisas, canastas y barras según su plan.",
-                      "Antes de irnos probamos las repisas y barras con carga a mano.",
+                      "Antes de irnos revisamos que todo quede firme. Cuánto aguanta lo fija el fabricante para cada pieza: IKEA indica 71 lb (32 kg) para una repisa metálica BOAXEL de 31½ por 15¾ pulgadas y 55 lb (25 kg) para una barra de 31½ pulgadas.",
                       "Paga después del trabajo; el precio final se acuerda por foto antes de la visita."],
             "note": "Instalamos sistemas que usted compró; no diseñamos ni fabricamos clósets de carpintería a medida.",
         },
