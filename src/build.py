@@ -2430,8 +2430,8 @@ AREAS_ES = {
                  "pts": ["¿Le llegaron muebles nuevos? Los armamos, los colocamos y llevamos las cajas al cuarto de basura", "Toda una lista de pendientes en una visita: bisagras, sellador, topes, repisas, persianas", "Visitas el mismo día o al siguiente cuando la agenda lo permite"]},
     "golden-beach": {"lead": "Golden Beach es un pueblo tranquilo de casas unifamiliares entre el mar y el Intracoastal, sin torres. Está justo entre Sunny Isles y nuestra base en Hallandale Beach.",
                      "pts": ["Muebles de exterior y de patio armados y colocados", "Piezas pesadas cargadas y reacomodadas por dos personas, con pisos protegidos", "Preparación para tormentas: muebles de exterior adentro, puertas y ventanas revisadas, fotos para usted"]},
-    "hallandale-beach": {"lead": "Hallandale Beach es nuestra base: condominios frente al mar en Ocean Drive, los barrios Three Islands y Golden Isles, y todo lo que hay entre ellos. Al ser locales, aquí están los horarios más rápidos.",
-                         "pts": ["A menudo el mismo día, porque aquí empezamos y terminamos la jornada", "Reglas de condominio, ascensores de servicio y cuartos de basura son nuestra rutina diaria", "Aceptamos trabajos de una sola cosa: un TV, una cuna, una puerta que se traba"]},
+    "hallandale-beach": {"lead": "Hallandale Beach es nuestra base: condominios frente al mar en Ocean Drive, los barrios Three Islands y Golden Isles, y todo lo que hay entre ellos. Somos locales y aquí solemos tener horarios libres antes.",
+                         "pts": ["A menudo el mismo día, porque aquí empezamos y terminamos la jornada", "Reglas de condominio, ascensores de servicio y cuartos de basura son nuestra rutina diaria", "También aceptamos trabajos pequeños: un TV, una cuna, una puerta que se traba"]},
 }
 for _a in AREAS:
     _a["es"] = AREAS_ES[_a["slug"]]

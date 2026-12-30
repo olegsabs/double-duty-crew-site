@@ -153,7 +153,7 @@ ANSWERS2 = [
             "q": "¿Cómo se cuelga un espejo o cuadro pesado en una pared de concreto de un condominio y cuánto cuesta?",
             "a": "Un espejo o cuadro pesado se cuelga en concreto con rotomartillo y anclajes para concreto, o con un listón francés fijado a su vez con anclajes para concreto, nunca con clavos ni ganchos adhesivos. Double Duty Crew cobra $[W3M] por una pieza mediana (24 a 48 pulgadas o 10 a 30 lb), desde $[W3L] por una grande (más de 48 pulgadas, o más de 30 y menos de 60 lb) y desde $[W3X] por una extra grande (6 pies o 60 lb en adelante), con el precio final por foto. Una pieza pequeña cuesta $[S1], solo junto con otro trabajo, y una pared de galería cuesta $[W4] hasta 5 piezas o $[W4B] de 6 a 10.",
             "steps": ["Envíe una foto de la pieza con su tamaño y peso aproximado, los herrajes de atrás y una foto de la pared.",
-                      "Revisamos la pared por cables y tuberías ocultos antes de perforar.",
+                      "Antes de perforar revisamos si hay cables o tuberías ocultos en la pared.",
                       "Las piezas pesadas llevan anclajes para concreto según su peso; los espejos largos y los cuadros extra grandes suelen llevar un listón o varios puntos de anclaje.",
                       "Marcamos la altura y el nivel con usted antes de perforar y luego aspiramos el polvo.",
                       "El montaje en pared tiene 12 meses de garantía."],
