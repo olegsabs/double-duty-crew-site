@@ -98,7 +98,7 @@
   "dont_h": "Lo que no hacemos",
   "dont": [
    "Trabajos eléctricos o de plomería",
-   "Trabajos de más de $2,500, estructurales o que requieran permiso",
+   "Trabajos de $2,500 o más, estructurales o que requieran permiso",
    "Somos un servicio de handyman"
   ],
   "faq_h": "Preguntas",
@@ -248,7 +248,7 @@
    "dont": [
     "Cualquier trabajo eléctrico más allá de cambiar un bombillo",
     "Plomería: fugas, tuberías, inodoros, calentadores de agua",
-    "Trabajos de más de $2,500, estructurales o que requieran permiso"
+    "Trabajos de $2,500 o más, estructurales o que requieran permiso"
    ],
    "faq": [
     [
