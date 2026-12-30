@@ -135,10 +135,10 @@
     "uk": "Скільки часу займає збирання шафи IKEA PAX або ліжка IKEA?",
     "es": "¿Cuánto tiempo toma armar un clóset IKEA PAX o una cama IKEA?"
    },
-   "answer": "For an experienced assembler, an IKEA bed frame usually takes 1 to 2 hours and a PAX wardrobe frame with doors takes 2 to 4 hours, more with many drawers and interior fittings. Double Duty Crew prices assembly by the model: bed frame up to queen from $149 (king from $239), PAX from $169 per section, visit minimum with furniture $149, and anchors tall pieces to the wall for $25 each.",
+   "answer": "For an experienced assembler, an IKEA bed frame usually takes 1 to 2 hours and a PAX wardrobe frame with doors takes 2 to 4 hours, more with many drawers and interior fittings. Double Duty Crew prices assembly by the model: bed frame up to queen from $149 (king from $239), PAX from $169 per section, visit minimum with furniture $149. Fixing a PAX to the wall is part of its price; other tall pieces are anchored for $25 each.",
    "steps": [
     "Send the IKEA order list or a photo of the boxes; we send the total before coming.",
-    "IKEA lets you build a PAX frame lying down or standing up; the ceiling decides. The deep 93-inch frame can be raised from the floor only under a ceiling higher than 8 feet (244 cm); under a lower one it is built standing. Doors need room too. For the 93-inch frame IKEA asks for a ceiling of at least 237 cm (93 3/8 inches) with hinged doors or none, and 240 cm (94 1/2 inches) with sliding doors. Lights on top need more. Two people are faster either way.",
+    "IKEA now sells a PAX frame that is built standing and fixed to the wall with its own rail. The tall one needs a ceiling of at least 93 1/4 inches, or 94 1/2 inches with sliding doors; the lower one needs 79 1/2 or 80 3/4 inches. The older PAX could also be built on the floor, but the 93-inch frame then needs at least 8 feet (244 cm) of ceiling to stand up. Not sure which one you have? Send a photo of the box label. Lights on top need more. Two people are faster either way.",
     "Tall furniture is anchored to the wall against tip-over. IKEA calls tip-over one of the most serious safety issues in home furnishing, and its guide matches the fixing to the wall: a screw into a wood stud, a plug in drywall without a stud or in solid masonry, a toggle in a hollow wall. In concrete we use concrete anchors.",
     "Boxes and packaging are broken down and taken to your building's trash room."
    ],
@@ -146,10 +146,11 @@
    "spoken_facts": [
     "For an experienced assembler, an IKEA bed frame usually takes 1 to 2 hours and a PAX wardrobe frame with doors takes 2 to 4 hours, more with many drawers and interior fittings.",
     "Send the IKEA order list or a photo of the boxes; we send the total before coming.",
-    "IKEA lets you build a PAX frame lying down or standing up; the ceiling decides.",
-    "The deep 93-inch frame can be raised from the floor only under a ceiling higher than 8 feet (244 cm); under a lower one it is built standing.",
-    "Doors need room too.",
-    "For the 93-inch frame IKEA asks for a ceiling of at least 237 cm (93 3/8 inches) with hinged doors or none, and 240 cm (94 1/2 inches) with sliding doors.",
+    "IKEA now sells a PAX frame that is built standing and fixed to the wall with its own rail.",
+    "The tall one needs a ceiling of at least 93 1/4 inches, or 94 1/2 inches with sliding doors; the lower one needs 79 1/2 or 80 3/4 inches.",
+    "The older PAX could also be built on the floor, but the 93-inch frame then needs at least 8 feet (244 cm) of ceiling to stand up.",
+    "Not sure which one you have?",
+    "Send a photo of the box label.",
     "Lights on top need more.",
     "Two people are faster either way.",
     "Tall furniture is anchored to the wall against tip-over.",
