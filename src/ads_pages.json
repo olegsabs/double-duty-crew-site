@@ -215,7 +215,7 @@
     {
      "id": "move",
      "h": "Should the TV move?",
-     "note": "Use your own mount, or we pick one up at store cost.",
+     "note": "You provide the mount; we send a link to one that fits.",
      "tiles": [
       [
        "radio",
@@ -1933,7 +1933,7 @@
   "faq": [
    [
     "My photo tiles came down. Can you put them back?",
-    "Yes. Photo tiles like Mixtiles, canvases, picture sets: we hang what you already bought. We clean the wall, mark the layout with a laser and put the whole set back, level. Up to 5 pieces on one wall are $[W4], 6 to 10 are $[W4B]. New strips are yours, or we bring them at cost."
+    "Yes. Photo tiles like Mixtiles, canvases, picture sets: we hang what you already bought. We clean the wall, mark the layout with a laser and put the whole set back, level. Up to 5 pieces on one wall are $[W4], 6 to 10 are $[W4B]. New strips are yours; we tell you which to get."
    ],
    [
     "Will it hold on drywall?",
