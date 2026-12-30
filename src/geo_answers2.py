@@ -166,6 +166,14 @@ ANSWERS2 = [
         "updated": "2026-12-29",
         "sources": [("Post-Tensioning Institute", "https://www.post-tensioning.org/education/ptapplications/repair.aspx"), ("PTI Journal, December 2017", "https://www.post-tensioning.org/Portals/13/Files/PDFs/Publications/Reprints/2017%20December/Leistikow-reprint.pdf")],
         "services": ["tv-mounting"],
+        # Our own photos, shown with the client's consent: windows and shades only, no name, no city.
+        "work": {
+            "photos": ("roller-shade-large", "roller-shade-rehung"),
+            "en": ("Two shades, one visit, our photos", ("A new roller shade, about 93 by 130 inches, on a wall of glass. December 2026.", "Same visit: a shade taken down and hung again inside the window opening.")),
+            "ru": ("Две шторы за один визит, наши фото", ("Новая рулонная штора примерно 93 на 130 дюймов (2,4 на 3,3 м) на стеклянной стене. Декабрь 2026.", "Тот же визит: штору сняли и заново повесили в проёме окна.")),
+            "uk": ("Дві штори за один візит, наші фото", ("Нова рулонна штора приблизно 93 на 130 дюймів (2,4 на 3,3 м) на скляній стіні. Грудень 2026.", "Той самий візит: штору зняли й знову повісили в прорізі вікна.")),
+            "es": ("Dos cortinas en una visita, fotos nuestras", ("Una cortina enrollable nueva, de unas 93 por 130 pulgadas (2,4 por 3,3 m), en una pared de vidrio. Diciembre de 2026.", "La misma visita: una cortina desmontada y vuelta a colgar dentro del hueco de la ventana.")),
+        },
         "en": {
             "title": "Curtain rod and blinds installation in a condo: cost",
             "desc": "Curtain rod with curtains: $[W5] for the first window. Blinds or a shade: $[W7]. The visit minimum is $[MIN]. Send window widths and a photo of the wall.",

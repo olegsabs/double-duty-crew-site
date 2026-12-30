@@ -2539,6 +2539,17 @@ def sources_line(lang, a):
     return f'<p class="from">{SOURCES_WORD[lang]}: ' + ", ".join(f'<a href="{escape(u)}" rel="noopener">{escape(n)}</a>' for n, u in src) + "</p>"
 
 
+def job_photos(lang, w):
+    """Photos of a real job of ours on a guide: {"photos": names in /work/, lang: (heading, captions)}."""
+    if not w:
+        return ""
+    heading, caps = w[lang]
+    figs = "".join(f'<figure><img src="/work/{n}-640.jpg" srcset="/work/{n}-640.jpg 640w, /work/{n}-1200.jpg 1200w" sizes="(min-width:620px) 45vw, 92vw" '
+                   f'width="1200" height="900" loading="lazy" decoding="async" alt="{escape(cap)}"><figcaption>{escape(cap)}</figcaption></figure>'
+                   for n, cap in zip(w["photos"], caps, strict=True))
+    return "\n" + sec(escape(heading), f'<div class="work-grid">{figs}</div>', cls="work")
+
+
 def answer_page(lang, a):
     t, at, c = T[lang], G.ANSWER_T[lang], a[lang]
     path, paths = answer_url(lang, a["slug"]), {l: answer_url(l, a["slug"]) for l in LANGS}
@@ -2576,7 +2587,7 @@ def answer_page(lang, a):
   <p class="from">{escape(at['updated'])}: <time datetime="{a['updated']}">{a['updated']}</time> · {SITE['name']} · <a href="tel:{SITE['phone_e164']}">{SITE['phone_display']}</a></p>
   <div class="cta"><a class="btn btn-accent" href="#quote">{t['quote_btn']}{icon("right")}</a><a class="btn btn-light" href="{sms_href()}" data-ev="sms">{t['text_btn']}</a></div>
 </div></section>
-{media_sec}{sec(escape(at['steps']), f'<ol class="steps">{steps}</ol>{note}{on("end")}')}
+{media_sec}{sec(escape(at['steps']), f'<ol class="steps">{steps}</ol>{note}{on("end")}')}{job_photos(lang, a.get("work"))}
 </article>
 {form(t, service=known, topic=a["slug"])}
 </main>
