@@ -196,6 +196,10 @@
     "$[MIN], the visit minimum. The first small fix is $[R1] and each extra one is $[R1x], so a second one fits into the same $[MIN]."
    ],
    [
+    "What if you can't tell the price from a photo?",
+    "For repairs with something hidden, like an old door or damaged drywall, we name a price range before the visit. On site we look first and give you a firm price before we start. If you decide not to go ahead, you pay only the visit minimum, $[MIN]. TV mounting and furniture assembly by model have a firm price from the start."
+   ],
+   [
     "My sliding balcony door is hard to open. Can you help?",
     "Yes. We clean the track and adjust the rollers for $[R6]. If the rollers are worn out, replacing them starts at $[R6rollers], priced from a photo."
    ],
@@ -216,6 +220,10 @@
    [
     "У меня одна мелочь. Сколько выйдет?",
     "$[MIN], это минимум за выезд. Первая мелочь стоит $[R1], каждая следующая $[R1x], поэтому вторая помещается в те же $[MIN]."
+   ],
+   [
+    "А если по фото цену не понять?",
+    "Если в ремонте что-то скрыто, например старая дверь или повреждённый гипсокартон, до приезда называем вилку. На месте сначала смотрим и называем твёрдую цену до начала работы. Если вы решите не делать, платите только минимальный выезд, $[MIN]. У навески ТВ и сборки мебели по модели цена твёрдая сразу."
    ],
    [
     "Балконная дверь еле ездит. Поможете?",
@@ -240,6 +248,10 @@
     "$[MIN], це мінімум за виїзд. Перша дрібниця коштує $[R1], кожна наступна $[R1x], тож друга вміщується в ті самі $[MIN]."
    ],
    [
+    "А якщо з фото ціну не зрозуміти?",
+    "Якщо в ремонті щось приховано, наприклад старі двері чи пошкоджений гіпсокартон, до приїзду називаємо діапазон. На місці спершу дивимося і називаємо тверду ціну до початку роботи. Якщо ви вирішите не робити, платите лише мінімальний виїзд, $[MIN]. Для монтажу ТВ і збирання меблів за моделлю ціна тверда одразу."
+   ],
+   [
     "Балконні двері ледве їздять. Допоможете?",
     "Так. Чистимо рейку й регулюємо ролики за $[R6]. Якщо ролики стерлися, заміна від $[R6rollers], ціну назвемо за фото."
    ],
@@ -260,6 +272,10 @@
    [
     "Solo tengo un arreglo pequeño. ¿Cuánto sale?",
     "$[MIN], la visita mínima. El primer arreglo pequeño cuesta $[R1] y cada uno más $[R1x], así que un segundo cabe en los mismos $[MIN]."
+   ],
+   [
+    "¿Y si no se puede saber el precio por una foto?",
+    "En reparaciones con algo oculto, como una puerta vieja o un drywall dañado, damos un rango de precio antes de la visita. En el lugar primero revisamos y le damos un precio firme antes de empezar. Si decide no seguir, paga solo la visita mínima, $[MIN]. El montaje de TV y el armado de muebles por modelo tienen precio firme desde el principio."
    ],
    [
     "La puerta corrediza del balcón cuesta abrirla. ¿Ayudan?",

@@ -236,7 +236,7 @@
   "small-repairs": {
    "name": "Reparaciones menores",
    "short": "Reparación de drywall, sellador nuevo, puertas que se traban, bisagras, burletes, herrajes.",
-   "answer": "Las reparaciones menores tienen precio fijo: el primer arreglo pequeño $[R1] y cada adicional $[R1x]; un parche de drywall o resellar una tina $[R3]. La visita mínima es de $[MIN]. Envíe una foto de la lista y le damos un total antes de ir.",
+   "answer": "Las reparaciones menores tienen precio fijo: el primer arreglo pequeño $[R1] y cada adicional $[R1x]; un parche de drywall o resellar una tina $[R3]. La visita mínima es de $[MIN]. Envíe una foto de la lista y le damos un total antes de ir. Si por la foto no se puede saber, primero le damos un rango y, en el lugar, un precio firme antes de empezar.",
    "do": [
     "Huecos y golpes en drywall parchados y lijados",
     "Sellador nuevo en bañera, ducha y cocina",
