@@ -178,24 +178,27 @@
     "uk": "Як закрити кондо у Флориді на літо? (чек-лист для сезонних власників)",
     "es": "¿Cómo cierro mi condominio del sur de Florida para el verano? (lista para snowbirds)"
    },
-   "answer": "Before leaving a South Florida condo for the summer: shut the main water valve, set the AC to keep humidity down rather than turning it off, empty or prop open the fridge, bring balcony furniture inside, unplug electronics, and arrange for someone to check the unit after storms. Double Duty Crew does a closing visit from $295 with a photo report.",
+   "answer": "Before leaving a South Florida condo for the summer: shut the main water valve (not if the unit has fire sprinklers), set the AC to keep humidity down rather than turning it off, empty or prop open the fridge, bring balcony furniture inside, unplug electronics, and arrange for someone to check the unit after storms. Double Duty Crew does a closing visit from $295 with a photo report.",
    "steps": [
-    "Water: main valve off, ice maker off, water heater set per your building's rules.",
+    "Water: main valve off, unless your unit has fire sprinklers. Then leave the main valve open and close the valves to the washer, dishwasher, sinks and toilets. Ice maker off, water heater set per your building's rules.",
     "Air: a fresh filter and the AC left on, not off. FPL's away checklist says 77 °F for a condo or apartment; for months away its energy expert says 78–82 °F, with humidity kept below 60%.",
     "Kitchen: fridge emptied and cleaned, or left running with nothing perishable.",
     "Balcony: furniture, plants and anything loose brought inside before hurricane season, except a propane cylinder: it must never be stored indoors.",
     "Electronics unplugged, windows and doors locked, photos of every room for your records.",
-    "Leave a key and contact with the front desk or your manager for storm checks."
+    "Leave a key and contact with the front desk or your manager for storm checks. FPL suggests having someone check the home every two weeks."
    ],
    "limits": "AC, plumbing or electrical problems we find go on the photo report for a licensed pro; we don't repair them.",
    "spoken_facts": [
-    "Before leaving a South Florida condo for the summer: shut the main water valve, set the AC to keep humidity down rather than turning it off, empty or prop open the fridge, bring balcony furniture inside, unplug electronics, and arrange for someone to check the unit after storms.",
-    "Water: main valve off, ice maker off, water heater set per your building's rules.",
+    "Before leaving a South Florida condo for the summer: shut the main water valve (not if the unit has fire sprinklers), set the AC to keep humidity down rather than turning it off, empty or prop open the fridge, bring balcony furniture inside, unplug electronics, and arrange for someone to check the unit after storms.",
+    "Water: main valve off, unless your unit has fire sprinklers.",
+    "Then leave the main valve open and close the valves to the washer, dishwasher, sinks and toilets.",
+    "Ice maker off, water heater set per your building's rules.",
     "Air: a fresh filter and the AC left on, not off.",
     "Kitchen: fridge emptied and cleaned, or left running with nothing perishable.",
     "Balcony: furniture, plants and anything loose brought inside before hurricane season, except a propane cylinder: it must never be stored indoors.",
     "Electronics unplugged, windows and doors locked, photos of every room for your records.",
     "Leave a key and contact with the front desk or your manager for storm checks.",
+    "FPL suggests having someone check the home every two weeks.",
     "AC, plumbing or electrical problems we find go on the photo report for a licensed pro; we don't repair them."
    ],
    "tracked_queries": [
