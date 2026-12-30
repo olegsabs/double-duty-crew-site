@@ -1,0 +1,162 @@
+{
+ "/tv/": {
+  "es": {
+   "title": "Montaje de TV en Miami, Broward y Palm Beach",
+   "desc": "Montar un TV de hasta 55 pulgadas en su soporte cuesta $[W1], y de 56 a 65 pulgadas, $[W1L]. Vamos a Miami-Dade, Broward y Palm Beach."
+  },
+  "ru": {
+   "title": "Монтаж телевизора в Майами, Броварде и Палм-Бич",
+   "desc": "Повесить телевизор до 55 дюймов на ваш кронштейн: $[W1], 56–65 дюймов: $[W1L]. Работаем в Майами-Дейд, Броварде и Палм-Бич."
+  }
+ },
+ "/tv/projector-screen-installation/": {
+  "en": {
+   "title": "Projector and screen installation in South Florida",
+   "desc": "We mount projectors on concrete or drywall and hang fixed-frame, pull-down and plug-in motorized screens. Priced by photo of the wall or ceiling."
+  },
+  "es": {
+   "title": "Instalación de proyector y pantalla en Florida",
+   "desc": "Instalamos proyectores en concreto o drywall y pantallas fijas, enrollables y motorizadas con enchufe. El precio se da por foto de la pared o el techo."
+  },
+  "ru": {
+   "title": "Установка проектора и экрана в Южной Флориде",
+   "desc": "Крепим проектор к бетону или гипсокартону и вешаем экраны: на раме, рулонные и моторизованные с вилкой. Цену называем по фото стены или потолка."
+  },
+  "uk": {
+   "title": "Встановлення проєктора й екрана, Південна Флорида",
+   "desc": "Кріпимо проєктор до бетону чи гіпсокартону й вішаємо екрани: на рамі, рулонні та моторизовані з вилкою. Ціну називаємо за фото стіни або стелі."
+  }
+ },
+ "/answers/tv-mounting-cost-sunny-isles-aventura/": {
+  "en": {
+   "title": "TV mounting cost in Sunny Isles Beach and Aventura",
+   "desc": "One TV up to 55 inches on your bracket is $[W1], and 56-65 inches is $[W1L]. Concrete, block or metal-stud walls, common in condo towers, add $[W1a]."
+  },
+  "es": {
+   "title": "¿Cuánto cuesta montar un TV en Sunny Isles Beach?",
+   "desc": "Un TV de hasta 55 pulgadas en su soporte cuesta $[W1], y de 56 a 65 pulgadas, $[W1L]. Concreto, bloque o montantes metálicos suman $[W1a]."
+  },
+  "ru": {
+   "title": "Сколько стоит повесить телевизор в Sunny Isles Beach",
+   "desc": "Телевизор до 55 дюймов на ваш кронштейн: $[W1], 56–65 дюймов: $[W1L]. Бетон, блок или металлические стойки добавляют $[W1a]."
+  },
+  "uk": {
+   "title": "Скільки коштує повісити телевізор у Sunny Isles Beach",
+   "desc": "Телевізор до 55 дюймів на ваш кронштейн: $[W1], 56–65 дюймів: $[W1L]. Бетон, блок або металеві стійки додають $[W1a]."
+  }
+ },
+ "/answers/furniture-assembly-cost-miami/": {
+  "en": {
+   "title": "Furniture assembly cost in Miami and Fort Lauderdale",
+   "desc": "A bed frame up to queen starts at $[A1], a dresser at $[A3], a desk, table or TV stand at $[A5]. The visit minimum with furniture is $[MINF]."
+  },
+  "es": {
+   "title": "¿Cuánto cuesta armar muebles en Miami?",
+   "desc": "Base de cama hasta queen desde $[A1], cómoda desde $[A3], escritorio, mesa o mueble de TV desde $[A5]. La visita mínima con muebles es de $[MINF]."
+  },
+  "ru": {
+   "title": "Сколько стоит сборка мебели в Майами",
+   "desc": "Каркас кровати до queen от $[A1], комод от $[A3], стол или тумба под ТВ от $[A5]. Минимальный выезд с мебелью $[MINF]. Точная цена по фото этикетки."
+  },
+  "uk": {
+   "title": "Скільки коштує збирання меблів у Маямі",
+   "desc": "Каркас ліжка до queen від $[A1], комод від $[A3], стіл або тумба під ТВ від $[A5]. Мінімальний виїзд із меблями $[MINF]. Точна ціна за фото етикетки."
+  }
+ },
+ "/answers/condo-building-rules-handyman/": {
+  "en": {
+   "title": "Condo rules to check before a handyman visit",
+   "desc": "Most oceanfront condo towers set work hours and require booking the service elevator. What to ask your management office before a visit or delivery."
+  },
+  "es": {
+   "title": "Reglas del condominio antes de una visita o entrega",
+   "desc": "La mayoría de las torres frente al mar fija horarios de trabajo y exige reservar el ascensor de servicio. Qué preguntar a la administración antes."
+  },
+  "ru": {
+   "title": "Правила кондо в Майами перед визитом мастера",
+   "desc": "Большинство башен у океана задают часы работ и требуют бронировать грузовой лифт. Что спросить у управляющей компании до визита или доставки."
+  },
+  "uk": {
+   "title": "Правила кондо в Маямі перед візитом майстра",
+   "desc": "Більшість веж біля океану встановлюють години робіт і вимагають бронювати вантажний ліфт. Що спитати в керуючої компанії до візиту чи доставки."
+  }
+ },
+ "/answers/russian-ukrainian-speaking-handyman-miami/": {
+  "en": {
+   "title": "Russian and Ukrainian speaking handyman near Miami",
+   "desc": "Double Duty Crew is a two-person crew that speaks English, Russian and Ukrainian. A flat price per task, visit minimum $[MIN]. Based in Hallandale Beach."
+  },
+  "es": {
+   "title": "Handyman que habla ruso y ucraniano cerca de Miami",
+   "desc": "Double Duty Crew son dos personas que hablan inglés, ruso y ucraniano. Precio fijo por tarea, visita mínima de $[MIN]. Base en Hallandale Beach."
+  },
+  "ru": {
+   "title": "Русскоязычный мастер на час в Майами и Sunny Isles",
+   "desc": "Нас двое, говорим по-русски, по-украински и по-английски. Фиксированная цена за задачу, минимальный выезд $[MIN]. База в Hallandale Beach."
+  },
+  "uk": {
+   "title": "Україномовний майстер на годину в Маямі",
+   "desc": "Нас двоє, говоримо українською, російською та англійською. Фіксована ціна за завдання, мінімальний виїзд $[MIN]. База в Hallandale Beach."
+  }
+ },
+ "/answers/close-condo-for-summer-checklist/": {
+  "en": {
+   "title": "How to close a South Florida condo for the summer",
+   "desc": "Shut the main water valve, leave the AC on against humidity, empty the fridge, clear the balcony. A closing visit with a photo report is from $[H3]."
+  },
+  "es": {
+   "title": "Cómo cerrar su condominio de Florida en verano",
+   "desc": "Cierre la llave principal del agua, deje el aire encendido contra la humedad y vacíe la nevera. Visita de cierre con reporte de fotos desde $[H3]."
+  },
+  "ru": {
+   "title": "Как закрыть кондо в Южной Флориде на лето",
+   "desc": "Перекройте воду, оставьте кондиционер включённым против сырости, освободите холодильник и балкон. Закроем квартиру с фотоотчётом от $[H3]."
+  },
+  "uk": {
+   "title": "Як закрити кондо в Південній Флориді на літо",
+   "desc": "Перекрийте воду, залиште кондиціонер увімкненим проти вологи, звільніть холодильник і балкон. Закриємо квартиру з фотозвітом від $[H3]."
+  }
+ },
+ "/answers/bathroom-accessories-towel-bar-install/": {
+  "en": {
+   "title": "Towel bar, hooks and shower rod installation cost",
+   "desc": "A bathroom set of 2 to 4 pieces is $[W8], and drilling into tile adds $[W8tile] for the whole set. The visit minimum is $[MIN] if it is the only job."
+  },
+  "es": {
+   "title": "Instalar toalleros, ganchos y barra de ducha: precio",
+   "desc": "Un juego de baño de 2 a 4 piezas cuesta $[W8], y taladrar azulejo suma $[W8tile] por todo el juego. La visita mínima es de $[MIN] si es el único trabajo."
+  },
+  "ru": {
+   "title": "Повесить полотенцедержатель и крючки: цена",
+   "desc": "Набор для ванной из 2–4 предметов: $[W8], сверление плитки +$[W8tile] за весь набор. Если других работ нет, действует минимальный выезд $[MIN]."
+  },
+  "uk": {
+   "title": "Повісити тримач для рушників і гачки: ціна",
+   "desc": "Набір для ванної з 2–4 предметів: $[W8], свердління плитки +$[W8tile] за весь набір. Якщо інших робіт немає, діє мінімальний виїзд $[MIN]."
+  }
+ },
+ "/answers/hide-tv-wires-condo/": {
+  "es": {
+   "title": "Ocultar los cables del TV en un condominio",
+   "desc": "En una pared de concreto los cables van en una canaleta delgada que se pinta, sobre la superficie. El trabajo cuesta $[W1d] y usted compra la canaleta."
+  },
+  "ru": {
+   "title": "Как спрятать провода от телевизора в кондо",
+   "desc": "На бетонной стене провода убирают в тонкий короб поверх стены, его можно покрасить. Работа стоит $[W1d], короб покупаете вы."
+  },
+  "uk": {
+   "title": "Як сховати дроти від телевізора в кондо",
+   "desc": "На бетонній стіні дроти ховають у тонкий короб поверх стіни, його можна пофарбувати. Робота коштує $[W1d], короб купуєте ви."
+  }
+ },
+ "/answers/handyman-vs-licensed-pro-florida/": {
+  "es": {
+   "title": "¿Handyman o profesional con licencia en Florida?",
+   "desc": "Electricidad, plomería, aire acondicionado, techos, estructura y todo lo que requiera permiso van en Florida a un profesional con licencia."
+  },
+  "ru": {
+   "title": "Мастер на час или лицензированный специалист?",
+   "desc": "Электрика, сантехника, кондиционеры, крыша, несущие конструкции и работы с разрешением во Флориде: только лицензированный специалист."
+  }
+ }
+}

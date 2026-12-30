@@ -17,6 +17,10 @@ price and checks that all pages follow, in all four languages.
 
 Rules: no "moving"/"movers" wording (trademark), never claim "licensed"/"contractor", no electrical or plumbing services, no fake reviews.
 
+## Search titles and descriptions (`src/search_text.json`)
+
+A page in `/answers/` or `/tv/` shows its question as the browser title and the start of its lead as the search description, cut by `brief()` at the end of a sentence. When that is too long or says too little, give the page its own text in `src/search_text.json`: the English path of the page, then the language, then `title` (up to 60 characters) and `desc` (up to 155 with the prices filled in, prices as menu codes). The heading on the page does not change. The `/tv/` hub takes only `desc`. City pages have no entry: their first sentence in `CS_T[...]["lead"]` is the description, so keep it between 70 and 155 characters.
+
 ## Outside sources on answers (`"sources"` in `src/geo*.py`)
 
 An answer in `/answers/` or `/tv/` that states a maker's figure, a law or an agency's advice lists where it comes from: `"sources": [("Name", "https://...")]` next to its `slug`. The page shows them as one line under the note. Only the maker's own support page, the law or the agency: no store page for the goods, no blog. Open the source before you add it.

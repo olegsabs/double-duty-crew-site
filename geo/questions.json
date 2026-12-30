@@ -181,7 +181,7 @@
    "answer": "Before leaving a South Florida condo for the summer: shut the main water valve, set the AC to keep humidity down rather than turning it off, empty or prop open the fridge, bring balcony furniture inside, unplug electronics, and arrange for someone to check the unit after storms. Double Duty Crew does a closing visit from $295 with a photo report.",
    "steps": [
     "Water: main valve off, ice maker off, water heater set per your building's rules.",
-    "Air: AC left on a humidity-safe setting (many owners use the high 70s to low 80s °F) and a fresh filter.",
+    "Air: a fresh filter and the AC left on, not off. FPL's away checklist says 77 °F for a condo or apartment; for months away its energy expert says 78–82 °F, with humidity kept below 60%.",
     "Kitchen: fridge emptied and cleaned, or left running with nothing perishable.",
     "Balcony: furniture, plants and anything loose brought inside before hurricane season, except a propane cylinder: it must never be stored indoors.",
     "Electronics unplugged, windows and doors locked, photos of every room for your records.",
@@ -191,7 +191,7 @@
    "spoken_facts": [
     "Before leaving a South Florida condo for the summer: shut the main water valve, set the AC to keep humidity down rather than turning it off, empty or prop open the fridge, bring balcony furniture inside, unplug electronics, and arrange for someone to check the unit after storms.",
     "Water: main valve off, ice maker off, water heater set per your building's rules.",
-    "Air: AC left on a humidity-safe setting (many owners use the high 70s to low 80s °F) and a fresh filter.",
+    "Air: a fresh filter and the AC left on, not off.",
     "Kitchen: fridge emptied and cleaned, or left running with nothing perishable.",
     "Balcony: furniture, plants and anything loose brought inside before hurricane season, except a propane cylinder: it must never be stored indoors.",
     "Electronics unplugged, windows and doors locked, photos of every room for your records.",
@@ -300,7 +300,7 @@
    },
    "answer": "Bring everything off the balcony that wind can lift: furniture, planters, the grill, decor and cushions. Do not bring a propane cylinder inside: indoors a leak can cause a fire or an explosion. Close and lock sliding doors, lower blinds, move valuables away from glass, and follow your building's shutter and evacuation instructions. If you are away, Double Duty Crew can do the storm prep and send photos, from $295.",
    "steps": [
-    "Balcony cleared completely; heavy planters moved inside by two people. The propane cylinder comes off the grill and stays out of the condo, the storage room and the garage: ask your building or a propane dealer where it can go before the storm.",
+    "Balcony cleared completely; heavy planters moved inside by two people. The propane cylinder comes off the grill and stays out of the condo, the storage room and the garage: ask your building or a propane dealer where it can go before the storm. When: a hurricane watch means hurricane conditions are possible within 48 hours, a warning means they are expected within 36. The National Weather Service says to prepare to bring in furniture and loose items at the watch.",
     "Sliding doors locked, towels at door tracks where water gets in.",
     "Shutters or panels: your building's rules decide who installs them; we can help with ones that need no tools beyond the building's instructions.",
     "Fridge set cold, electronics unplugged, photos of each room sent to you.",
@@ -313,6 +313,8 @@
     "Close and lock sliding doors, lower blinds, move valuables away from glass, and follow your building's shutter and evacuation instructions.",
     "Balcony cleared completely; heavy planters moved inside by two people.",
     "The propane cylinder comes off the grill and stays out of the condo, the storage room and the garage: ask your building or a propane dealer where it can go before the storm.",
+    "When: a hurricane watch means hurricane conditions are possible within 48 hours, a warning means they are expected within 36.",
+    "The National Weather Service says to prepare to bring in furniture and loose items at the watch.",
     "Sliding doors locked, towels at door tracks where water gets in.",
     "Shutters or panels: your building's rules decide who installs them; we can help with ones that need no tools beyond the building's instructions.",
     "Fridge set cold, electronics unplugged, photos of each room sent to you.",
