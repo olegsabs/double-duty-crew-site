@@ -1318,7 +1318,8 @@ def home_v2(lang):
                   lambda m: m.group(1) + escape(v2_text(lang, m.group(2), unescape(m.group(3))), quote=False), body)
     body = re.sub(r'alt="([^"]*)" data-alt="([^"]+)"',
                   lambda m: f'alt="{escape(v2_text(lang, m.group(2), unescape(m.group(1))))}" data-alt="{m.group(2)}"', body)
-    title = v2_text(lang, "page.title", re.search(r"<title[^>]*>([^<]*)", src).group(1))
+    own = SEARCH_TEXT.get(alt["en"], {}).get(lang, {})  # the home page writes its own head, so it reads the file itself
+    title = own.get("title") or v2_text(lang, "page.title", re.search(r"<title[^>]*>([^<]*)", src).group(1))
 
     # Links: service-area and review pages exist per language, privacy and terms only once.
     body = re.sub(r'href="/(areas|review)/', lambda m: f'href="{PREFIX[lang]}/{m.group(1)}/', body)
@@ -1351,7 +1352,7 @@ def home_v2(lang):
         film_head = f'<link rel="stylesheet" href="/film.css?v={FILM_V}">\n' + FILM_HEAD
 
     alts = "".join(f'<link rel="alternate" hreflang="{l}" href="{SITE["domain"]}{alt[l]}">\n' for l in LANGS)
-    desc = t["desc"]
+    desc = own.get("desc") or t["desc"]
     # The fonts are files (shared with the inner pages), fetched next to the stylesheet instead of inside it.
     v2_fonts = "".join(f'<link rel="preload" href="/fonts/{f}.woff2" as="font" type="font/woff2" crossorigin>\n' for f in
                        ["inter-var-latin", "fraunces-500-latin"] + (["inter-var-cyrillic"] if lang in ("ru", "uk") else []))
