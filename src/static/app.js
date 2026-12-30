@@ -352,8 +352,14 @@
       if (total && total < floor) total = floor;
       var second = calc.querySelector('[data-second]');
       if (second && second.checked) { total += core - (+calc.dataset.off); parts.push(second.dataset.label); }
-      outEl.textContent = (calc.dataset.from || '') + '$' + total.toLocaleString('en-US');
-      return { total: total, parts: parts };
+      // A full-motion arm on metal studs has no ready price: it is quoted by a photo of the wall and the mount's model.
+      var metal = calc.querySelector('[data-metal]'), arm = calc.querySelector('[data-moves]'), ask = calc.querySelector('[data-photo-only]');
+      var byPhoto = !!(metal && arm && ask && metal.checked && arm.checked);
+      if (ask) ask.hidden = !byPhoto;
+      if (byPhoto) parts.push(ask.textContent);
+      var usd = byPhoto && metal.dataset.metal === 'only' ? ask.dataset.short : (calc.dataset.from || '') + '$' + total.toLocaleString('en-US');
+      outEl.textContent = usd;
+      return { total: total, parts: parts, usd: usd };
     }
     // A mount that moves pulls the cord cover off the wall: with it the cover is off and a line says why.
     // In the capture phase, so every sum and picture on the page is drawn after it.
@@ -381,7 +387,7 @@
       var r = sum();
       var qf = document.getElementById('qform');
       if (!qf) return;
-      var usd = (calc.dataset.from || '') + '$' + r.total.toLocaleString('en-US');
+      var usd = r.usd;
       var list = calc.dataset.msg + '\n' + r.parts.join('\n') + '\n' + calc.dataset.totalLabel + ': ' + usd;
       [].forEach.call(qf.elements.service.options, function (o) { if (o.textContent === calc.dataset.service) o.selected = true; });
       if (qf.ddcAsk) qf.ddcAsk.plan(usd, r.parts, list);

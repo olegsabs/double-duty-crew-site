@@ -94,21 +94,21 @@
     "uk": "Чи може майстер на годину сховати дроти від телевізора в стіні кондо?",
     "es": "¿Un handyman puede esconder los cables del TV en la pared de un condominio?"
    },
-   "answer": "Yes. On a concrete condo wall the wires go into a slim paintable cover on the surface, because solid concrete has no hollow space to run them through. A handyman can do that in the same visit as the TV; at Double Duty Crew the work is $59 and you buy the cover. Cutting into the wall to run cables or power inside it, or adding an outlet behind the TV, is electrical work that needs a licensed electrician, and in a condo usually the association's approval too.",
+   "answer": "Yes, on the wall, not inside it. On a concrete condo wall the wires go into a slim paintable cover on the surface, because solid concrete has no hollow space to run them through. A handyman can do that in the same visit as the TV; at Double Duty Crew the work is $59 and you buy the cover. Cutting into the wall to run cables or power inside it, or adding an outlet behind the TV, is electrical work that needs a licensed electrician, and in a condo usually the association's approval too.",
    "steps": [
     "Surface cover: a slim channel from the TV down to the outlet, painted to match the wall.",
-    "The TV's own HDMI cable can share the cover; the power cord stays a power cord.",
+    "The TV's own HDMI cable can share the cover; the power cord never goes inside the wall.",
     "A console or shelf under the TV can hide the rest.",
     "For an outlet behind the TV, hire a licensed electrician first; we mount the TV after.",
     "Do not cut a channel into condo concrete on your own: it can hide steel, pipes or cables, and the wall may belong to the building."
    ],
    "limits": "Double Duty Crew does surface cable covers only and no electrical work.",
    "spoken_facts": [
-    "Yes.",
+    "Yes, on the wall, not inside it.",
     "On a concrete condo wall the wires go into a slim paintable cover on the surface, because solid concrete has no hollow space to run them through.",
     "Cutting into the wall to run cables or power inside it, or adding an outlet behind the TV, is electrical work that needs a licensed electrician, and in a condo usually the association's approval too.",
     "Surface cover: a slim channel from the TV down to the outlet, painted to match the wall.",
-    "The TV's own HDMI cable can share the cover; the power cord stays a power cord.",
+    "The TV's own HDMI cable can share the cover; the power cord never goes inside the wall.",
     "A console or shelf under the TV can hide the rest.",
     "For an outlet behind the TV, hire a licensed electrician first; we mount the TV after.",
     "Do not cut a channel into condo concrete on your own: it can hide steel, pipes or cables, and the wall may belong to the building.",
@@ -179,10 +179,10 @@
     "uk": "Як закрити кондо у Флориді на літо? (чек-лист для сезонних власників)",
     "es": "¿Cómo cierro mi condominio del sur de Florida para el verano? (lista para snowbirds)"
    },
-   "answer": "Before leaving a South Florida condo for the summer: shut the main water valve (not if the unit has fire sprinklers), set the AC to keep humidity down rather than turning it off, empty or prop open the fridge, bring balcony furniture inside, unplug electronics, and arrange for someone to check the unit after storms. Double Duty Crew does a closing visit from $295 with a photo report.",
+   "answer": "Before leaving a South Florida condo for the summer: shut the main water valve (not if the unit has fire sprinklers), set the AC to keep humidity down rather than turning it off, empty the fridge and, if you switch it off, prop its doors open, bring balcony furniture inside, unplug electronics, and arrange for someone to check the unit after storms. Double Duty Crew does a closing visit from $295 with a photo report.",
    "steps": [
     "Water: main valve off, unless your unit has fire sprinklers. Then leave the main valve open and close the valves to the washer, dishwasher, sinks and toilets. Ice maker off, water heater set per your building's rules.",
-    "Air: a fresh filter and the AC left on, not off. FPL's away checklist says 77 °F for a condo or apartment; for months away its energy expert says 78–82 °F, with humidity kept below 60%.",
+    "Air: a fresh filter and the AC left on, not off. FPL's away checklist says 77 °F for a condo or apartment with a non-programmable thermostat; for months away its energy expert says 78–82 °F, with humidity kept below 60%.",
     "Kitchen: fridge emptied and cleaned, or left running with nothing perishable.",
     "Balcony: furniture, plants and anything loose brought inside before hurricane season, except a propane cylinder: it must never be stored indoors.",
     "Electronics unplugged, windows and doors locked, photos of every room for your records.",
@@ -190,7 +190,7 @@
    ],
    "limits": "AC, plumbing or electrical problems we find go on the photo report for a licensed pro; we don't repair them.",
    "spoken_facts": [
-    "Before leaving a South Florida condo for the summer: shut the main water valve (not if the unit has fire sprinklers), set the AC to keep humidity down rather than turning it off, empty or prop open the fridge, bring balcony furniture inside, unplug electronics, and arrange for someone to check the unit after storms.",
+    "Before leaving a South Florida condo for the summer: shut the main water valve (not if the unit has fire sprinklers), set the AC to keep humidity down rather than turning it off, empty the fridge and, if you switch it off, prop its doors open, bring balcony furniture inside, unplug electronics, and arrange for someone to check the unit after storms.",
     "Water: main valve off, unless your unit has fire sprinklers.",
     "Then leave the main valve open and close the valves to the washer, dishwasher, sinks and toilets.",
     "Ice maker off, water heater set per your building's rules.",
@@ -764,7 +764,7 @@
     "For a smart lock we put in the batteries, check the bolt throws freely, and you pair it with your phone app.",
     "The visit minimum is $129, so a single lock is billed as $129 unless it is part of a bigger order; you pay after the job."
    ],
-   "limits": "No rekeying and no drilling new holes. Many condos also require that the building keeps a key or code; check with the association.",
+   "limits": "No rekeying and no drilling new holes. A condo may require that the building keeps a key or code, and a door to a shared hallway may be a fire door with its own lock rules; check with the association before you buy.",
    "spoken_facts": [
     "Yes, Double Duty Crew does this in Miami-Dade, Broward and Palm Beach counties.",
     "We never rekey locks; for rekeying or a lockout, call a locksmith.",
@@ -773,7 +773,7 @@
     "We remove the old lock and fit the new one in the same holes, without drilling or cutting the door.",
     "For a smart lock we put in the batteries, check the bolt throws freely, and you pair it with your phone app.",
     "No rekeying and no drilling new holes.",
-    "Many condos also require that the building keeps a key or code; check with the association."
+    "A condo may require that the building keeps a key or code, and a door to a shared hallway may be a fire door with its own lock rules; check with the association before you buy."
    ],
    "tracked_queries": [],
    "lost_queries": [],

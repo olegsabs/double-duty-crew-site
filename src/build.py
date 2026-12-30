@@ -1393,6 +1393,7 @@ LADDER = (("$[MIN]", ""), ("$[B2]", ""), ("$[B3]", ""), ("$[B4h]", "$[B4h/2]"), 
 TV_P = {"base": P["W1"], "mid": P["W1L"], "big": P["W2"], "hard": P["W1a"], "motion": P["W1b"], "soundbar": P["W1c"], "cord": P["W1d"], "takedown": P["W1f"], "second_off": P["W1g"], "late": P["EVENING"]}
 FURN_P = [("bed", P["A1"]), ("kingbed", P["A1k"]), ("storagebed", P["A2"]), ("dresser", P["A3"]), ("dresser5", P["A3m"]), ("dresser7", P["A3l"]), ("nightstand", P["A3n"]), ("desk", P["A5"]),
           ("pax", P["A4"]), ("slider", P["A4s"]), ("crib", P["A6"]), ("outdoor", P["A7"]), ("antitip", P["S1"])]
+METAL_ARM = "On metal studs a full-motion arm is priced only by a photo of the wall and the mount's model. The price shown holds for concrete and block."
 STILL_WHY = "Not with a full-motion arm: it moves and pulls the cover off the wall."
 LANDINGS = {
     "furniture-assembly": {
@@ -1414,7 +1415,7 @@ LANDINGS = {
             "h1": "Сборка мебели, цена за предмет известна заранее",
             "calc_h": "Соберите свою цену", "calc_p": "Укажите, сколько чего. Это цены «от»: точную назовём до приезда по фото этикетки на коробке.",
             "items_h": "Что собрать",
-            "items": {"bed": "Каркас кровати до queen", "kingbed": "Каркас кровати king", "dresser": "Комод до 4 ящиков", "dresser5": "Комод, 5–6 ящиков", "storagebed": "Кровать с ящиками, двухъярусная или чердак", "dresser7": "Комод от 7 ящиков", "nightstand": "Тумбочка", "desk": "Стол или тумба под ТВ", "pax": "Шкаф IKEA PAX, за секцию", "slider": "Большой шкаф-купе, за секцию", "crib": "Детская кроватка", "outdoor": "Комплект уличной мебели", "antitip": "Закрепить высокий предмет к стене"},
+            "items": {"bed": "Каркас кровати до queen", "kingbed": "Каркас кровати king", "dresser": "Комод до 4 ящиков", "dresser5": "Комод, 5–6 ящиков", "storagebed": "Кровать с ящиками, двухъярусная или кровать-чердак", "dresser7": "Комод от 7 ящиков", "nightstand": "Тумбочка", "desk": "Стол или тумба под ТВ", "pax": "Шкаф IKEA PAX, за секцию", "slider": "Большой шкаф-купе, за секцию", "crib": "Детская кроватка", "outdoor": "Комплект уличной мебели", "antitip": "Закрепить высокий предмет к стене"},
             "total": "Ваша цена", "send": "Узнать точную цену", "msg": "Сборка мебели, расчёт с сайта:", "volume": "Сборка {sum}, скидка за объём {pct}%: −{off}",
             "note": "Три-четыре предмета за один выезд: скидка 5% на сборку, от пяти предметов 10%. Минимальный выезд с мебелью $[MINF]. Вечером и в воскресенье +$[EVENING]. Чего-то нет в списке? Пришлите фото или ссылку, назовём фиксированную цену.",
             "photos_h": "Наша работа, а не картинка из интернета",
@@ -1427,7 +1428,7 @@ LANDINGS = {
             "h1": "Збирання меблів, ціна за предмет відома заздалегідь",
             "calc_h": "Складіть свою ціну", "calc_p": "Вкажіть, скільки чого. Це ціни «від»: точну назвемо до приїзду за фото етикетки на коробці.",
             "items_h": "Що зібрати",
-            "items": {"bed": "Каркас ліжка до queen", "kingbed": "Каркас ліжка king", "dresser": "Комод до 4 шухляд", "dresser5": "Комод, 5–6 шухляд", "storagebed": "Ліжко з шухлядами, двоярусне або горище", "dresser7": "Комод від 7 шухляд", "nightstand": "Тумбочка", "desk": "Стіл або тумба під ТВ", "pax": "Шафа IKEA PAX, за секцію", "slider": "Велика шафа-купе, за секцію", "crib": "Дитяче ліжечко", "outdoor": "Комплект вуличних меблів", "antitip": "Закріпити високий предмет до стіни"},
+            "items": {"bed": "Каркас ліжка до queen", "kingbed": "Каркас ліжка king", "dresser": "Комод до 4 шухляд", "dresser5": "Комод, 5–6 шухляд", "storagebed": "Ліжко з шухлядами, двоярусне або ліжко-горище", "dresser7": "Комод від 7 шухляд", "nightstand": "Тумбочка", "desk": "Стіл або тумба під ТВ", "pax": "Шафа IKEA PAX, за секцію", "slider": "Велика шафа-купе, за секцію", "crib": "Дитяче ліжечко", "outdoor": "Комплект вуличних меблів", "antitip": "Закріпити високий предмет до стіни"},
             "total": "Ваша ціна", "send": "Дізнатися точну ціну", "msg": "Збирання меблів, розрахунок із сайту:", "volume": "Збирання {sum}, знижка за обсяг {pct}%: −{off}",
             "note": "Три-чотири предмети за один виїзд: знижка 5% на збирання, від п’яти предметів 10%. Мінімальний виїзд із меблями $[MINF]. Увечері та в неділю +$[EVENING]. Чогось немає у списку? Надішліть фото або посилання, назвемо фіксовану ціну.",
             "photos_h": "Наша робота, а не картинка з інтернету",
@@ -1456,7 +1457,7 @@ LANDINGS = {
             "h1": "Your TV on the wall, flat price",
             "calc_h": "Build your price", "calc_p": "Pick what fits. This is the price you pay, set before we come.",
             "size": "TV size", "size_a": "Up to 55 in", "size_m": "56 to 65 in", "size_b": "66 to 85 in",
-            "wall_tip": ("In a condo?", "Most towers here have concrete or block walls. Pick the second line, it adds ${p}."), "wall": "Wall", "wall_a": "Drywall on wood studs", "wall_b": "Concrete, block or metal studs",
+            "wall_tip": ("In a condo?", "Most towers here have concrete or block walls. Pick the second line, it adds ${p}."), "wall": "Wall", "wall_a": "Drywall on wood studs", "wall_b": "Concrete or block", "wall_c": "Drywall on metal studs", "photo": "By photo", "photo_note": "A full-motion arm on metal studs is priced only by a photo of the wall and the mount's model. Send both with your request.",
             "mount": "Mount", "mount_a": "Fixed or tilting", "mount_b": "Full-motion arm", "cord_no": "Not with a full-motion arm: it moves and pulls the cover off the wall.",
             "extras": "Add to the visit", "soundbar": "Mount a soundbar", "cord": "Hide the cords (you buy the cover)", "takedown": "Take down the old TV",
             "second": "Second TV in the same visit", "second_note": "$[W1g] off the second one",
@@ -1472,7 +1473,7 @@ LANDINGS = {
             "h1": "Телевизор на стене, цена известна заранее",
             "calc_h": "Соберите свою цену", "calc_p": "Отметьте, что подходит. Это цена, которую вы платите. Она известна до нашего приезда.",
             "size": "Диагональ", "size_a": "До 55 дюймов", "size_m": "От 56 до 65 дюймов", "size_b": "От 66 до 85 дюймов",
-            "wall_tip": ("Живёте в кондо?", "В большинстве здешних башен стены из бетона или блока. Выберите вторую строку, это +${p}."), "wall": "Стена", "wall_a": "Гипсокартон на деревянных стойках", "wall_b": "Бетон, блок или металлические стойки",
+            "wall_tip": ("Живёте в кондо?", "В большинстве здешних башен стены из бетона или блока. Выберите вторую строку, это +${p}."), "wall": "Стена", "wall_a": "Гипсокартон на деревянных стойках", "wall_b": "Бетон или блок", "wall_c": "Гипсокартон на металлических стойках", "photo": "По фото", "photo_note": "Поворотный кронштейн на металлических стойках считаем только по фото стены и модели кронштейна. Пришлите их в заявке.",
             "mount": "Кронштейн", "mount_a": "Фиксированный или наклонный", "mount_b": "Поворотный на рычаге", "cord_no": "С подвижным кронштейном не ставим: он двигается и срывает короб со стены.",
             "extras": "Добавить к визиту", "soundbar": "Повесить саундбар", "cord": "Спрятать провода (короб ваш)", "takedown": "Снять старый телевизор",
             "second": "Второй телевизор в тот же визит", "second_note": "на второй скидка $[W1g]",
@@ -1488,7 +1489,7 @@ LANDINGS = {
             "h1": "Телевізор на стіні, ціна відома заздалегідь",
             "calc_h": "Складіть свою ціну", "calc_p": "Позначте, що підходить. Це ціна, яку ви платите. Вона відома до нашого приїзду.",
             "size": "Діагональ", "size_a": "До 55 дюймів", "size_m": "Від 56 до 65 дюймів", "size_b": "Від 66 до 85 дюймів",
-            "wall_tip": ("Живете в кондо?", "У більшості тутешніх веж стіни з бетону або блоку. Оберіть другий рядок, це +${p}."), "wall": "Стіна", "wall_a": "Гіпсокартон на дерев'яних стійках", "wall_b": "Бетон, блок або металеві стійки",
+            "wall_tip": ("Живете в кондо?", "У більшості тутешніх веж стіни з бетону або блоку. Оберіть другий рядок, це +${p}."), "wall": "Стіна", "wall_a": "Гіпсокартон на дерев'яних стійках", "wall_b": "Бетон або блок", "wall_c": "Гіпсокартон на металевих стійках", "photo": "За фото", "photo_note": "Поворотний кронштейн на металевих стійках рахуємо лише за фото стіни та моделлю кронштейна. Надішліть їх у заявці.",
             "mount": "Кронштейн", "mount_a": "Фіксований або нахильний", "mount_b": "Поворотний на важелі", "cord_no": "З рухомим кронштейном не ставимо: він рухається і зриває короб зі стіни.",
             "extras": "Додати до візиту", "soundbar": "Повісити саундбар", "cord": "Сховати дроти (короб ваш)", "takedown": "Зняти старий телевізор",
             "second": "Другий телевізор у той самий візит", "second_note": "на другий знижка $[W1g]",
@@ -1504,7 +1505,7 @@ LANDINGS = {
             "h1": "Su TV en la pared, a precio fijo",
             "calc_h": "Arme su precio", "calc_p": "Marque lo que aplica. Este es el precio que paga, definido antes de que lleguemos.",
             "size": "Tamaño del TV", "size_a": "Hasta 55 pulgadas", "size_m": "De 56 a 65 pulgadas", "size_b": "De 66 a 85 pulgadas",
-            "wall_tip": ("¿Vive en un condominio?", "La mayoría de las torres de la zona tienen paredes de concreto o bloque. Elija la segunda línea, suma ${p}."), "wall": "Pared", "wall_a": "Drywall con montantes de madera", "wall_b": "Concreto, bloque o montantes de metal",
+            "wall_tip": ("¿Vive en un condominio?", "La mayoría de las torres de la zona tienen paredes de concreto o bloque. Elija la segunda línea, suma ${p}."), "wall": "Pared", "wall_a": "Drywall con montantes de madera", "wall_b": "Concreto o bloque", "wall_c": "Drywall con montantes de metal", "photo": "Por foto", "photo_note": "Un brazo articulado sobre montantes de metal se cotiza solo con una foto de la pared y el modelo del soporte. Envíelos con su solicitud.",
             "mount": "Soporte", "mount_a": "Fijo o inclinable", "mount_b": "Brazo articulado", "cord_no": "No va con un brazo articulado: se mueve y arranca la canaleta de la pared.",
             "extras": "Agregar a la visita", "soundbar": "Montar una barra de sonido", "cord": "Ocultar los cables (usted compra la canaleta)", "takedown": "Bajar el TV anterior",
             "second": "Segundo TV en la misma visita", "second_note": "$[W1g] menos en el segundo",
@@ -1680,10 +1681,12 @@ def price_builder(t, s, c, L):
     def check(label, price, more=""):
         return f'<label class="opt"><input type="checkbox"{more} data-p="{price}" data-label="{escape(label)}"><span>{escape(label)}</span><b>+${price}</b></label>'
     if s["slug"] == "tv-mounting":
+        metal_row = radio('wall', L['wall_c'], P['hard'], more=' data-metal="only"')
+        photo_note = f'<p class="hint" data-photo-only data-short="{escape(L["photo"])}" hidden>{escape(L["photo_note"])}</p>'
         fields = (f"<fieldset><legend>{escape(L['size'])}</legend>{radio('size', L['size_a'], P['base'], True, False)}{radio('size', L['size_m'], P['mid'], False, False)}{radio('size', L['size_b'], P['big'], False, False)}</fieldset>"
-                  f"<fieldset><legend>{escape(L['wall'])}</legend>{radio('wall', L['wall_a'], 0, True)}{radio('wall', L['wall_b'], P['hard'])}"
+                  f"<fieldset><legend>{escape(L['wall'])}</legend>{radio('wall', L['wall_a'], 0, True)}{radio('wall', L['wall_b'], P['hard'])}{metal_row}"
                   f'<p class="hint tip">{icon("home")}<span><b>{escape(L["wall_tip"][0])}</b> {escape(L["wall_tip"][1].replace("{p}", str(P["hard"])))}</span></p></fieldset>'
-                  f"<fieldset><legend>{escape(L['mount'])}</legend>{radio('mount', L['mount_a'], 0, True)}{radio('mount', L['mount_b'], P['motion'], more=' data-moves')}</fieldset>"
+                  f"<fieldset><legend>{escape(L['mount'])}</legend>{radio('mount', L['mount_a'], 0, True)}{radio('mount', L['mount_b'], P['motion'], more=' data-moves')}{photo_note}</fieldset>"
                   f"<fieldset><legend>{escape(L['extras'])}</legend>{check(L['soundbar'], P['soundbar'])}{check(L['cord'], P['cord'], ' data-still')}{still_why('p', L['cord_no'], 'hint')}{check(L['takedown'], P['takedown'])}"
                   f'<label class="opt"><input type="checkbox" data-second data-label="{escape(L["second"])}"><span>{escape(L["second"])}</span><b>{escape(L["second_note"])}</b></label></fieldset>')
         start, floor = P["base"], 0
@@ -1905,7 +1908,7 @@ def ads_steps(t, a, name):
         second = price == "second"
         num = "" if second else f' data-p="{fill(price).lstrip("$")}"'
         pic = f'<img src="/lp/{img}.webp" width="480" height="360" alt="" loading="lazy" decoding="async">' if img else '<i class="ask-q" aria-hidden="true">?</i>'
-        moves = " data-moves" if code == "W1b" else " data-still" if code == "W1d" else ""
+        moves = " data-moves" if code == "W1b" else " data-still" if code == "W1d" else " data-metal" if code == "W1a" else ""
         small = still_why("small", STILL_WHY, usual=p) if code == "W1d" else f"<small>{escape(p)}</small>" if p else ""
         return (f'<label class="ask-tile{"" if img else " wide"}"><input type="{kind}" name="{group}"{num}{" data-second" if second else ""}{" data-from" if by_model(code) else ""}{moves} data-code="{code}" data-label="{escape(label)}"{" checked" if on else ""}>'
                 f'{pic}<span><b>{escape(h)}</b>{small}<em>{escape(tag)}</em></span></label>')
@@ -1921,6 +1924,8 @@ def ads_steps(t, a, name):
     for i, q in enumerate(v["q"], 1):
         many = q.get("many")
         note = f'<p class="ask-note">{escape(q["note"])}</p>' if q.get("note") else ""
+        if any(not isinstance(x, dict) and x[4] == "W1b" for x in q.get("tiles", ())):
+            note += f'<p class="ask-note" data-photo-only hidden>{escape(METAL_ARM)}</p>'
         go = (f'<button type="button" class="btn btn-accent btn-wide" data-next data-none="{escape(many[0])}" data-some="{escape(many[1])}">{escape(many[0])}</button>' if many
               else f'<button type="button" class="btn btn-accent btn-wide" data-next>{escape(q["go"])}</button>' if q.get("go")
               else '<button type="button" class="ask-keys" data-next>Next</button>')
@@ -2385,18 +2390,18 @@ AREAS = [
      "uk": {"lead": "Sunny Isles Beach — це стіна веж біля океану вздовж Collins Avenue, де багато власників живуть лише частину року, і велика російськомовна та україномовна громада. Ми за кілька хвилин на північ, у Hallandale Beach.",
             "pts": ["У більшості веж бетонні стіни: привозимо потрібний перфоратор і анкери для ТВ, полиць і карнизів", "Відкриємо квартиру до вашого прильоту і закриємо при від'їзді, з фотозвітом", "Українською, російською та англійською: з вами, керуючим і ресепшеном"]}},
     {"slug": "bal-harbour", "city": "Bal Harbour",
-     "en": {"lead": "Bal Harbour is a small village of oceanfront condominiums at the north end of Collins Avenue. Buildings here run on strict rules, so we plan every visit around them.",
+     "en": {"lead": "Bal Harbour is a small village of oceanfront condominiums at the northern tip of the Miami Beach barrier island. Buildings here run on strict rules, so we plan every visit around them.",
             "pts": ["We ask the building for its work hours and service-elevator rules before we come", "Floors, corners and elevator protected; packaging leaves with us", "Art, mirrors and TVs hung level on concrete, with wires in a paintable cover"]},
-     "ru": {"lead": "Bal Harbour — небольшой посёлок кондоминиумов у океана на северном конце Collins Avenue. Здания здесь живут по строгим правилам, и мы планируем каждый приезд под них.",
+     "ru": {"lead": "Bal Harbour — небольшой посёлок кондоминиумов у океана на северной оконечности острова, где стоит Miami Beach. Здания здесь живут по строгим правилам, и мы планируем каждый приезд под них.",
             "pts": ["До приезда уточняем у здания часы работ и правила грузового лифта", "Пол, углы и лифт под защитой; упаковку забираем", "Картины, зеркала и ТВ вешаем по уровню на бетон, провода в кабель-канале под покраску"]},
-     "uk": {"lead": "Bal Harbour — невелике селище кондомініумів біля океану на північному кінці Collins Avenue. Будівлі тут живуть за суворими правилами, і ми плануємо кожен приїзд під них.",
+     "uk": {"lead": "Bal Harbour — невелике селище кондомініумів біля океану на північному краю острова, де стоїть Miami Beach. Будівлі тут живуть за суворими правилами, і ми плануємо кожен приїзд під них.",
             "pts": ["До приїзду уточнюємо в будівлі години робіт і правила вантажного ліфта", "Підлога, кути і ліфт під захистом; пакування забираємо", "Картини, дзеркала і ТВ вішаємо за рівнем на бетон, дроти в кабель-каналі під фарбування"]}},
     {"slug": "aventura", "city": "Aventura",
-     "en": {"lead": "Aventura is condo towers and gated communities around the mall and the Intracoastal, with many seasonal residents. It is the city next door to our base in Hallandale Beach.",
+     "en": {"lead": "Aventura is condo towers and gated communities around the mall and the Intracoastal, with many seasonal residents. It is the city next door to our base in Hallandale Beach. In Aventura we drill Monday to Saturday; on Sundays and holidays we come for quiet assembly only.",
             "pts": ["New furniture delivered? We assemble it, place it and take the boxes to the trash room", "A whole punch list in one visit: hinges, caulk, door stops, shelves, blinds", "Same-day or next-day visits when the schedule allows"]},
-     "ru": {"lead": "Aventura — это башни кондо и закрытые комьюнити вокруг молла и Intracoastal, где много сезонных жителей. Это соседний город с нашей базой в Hallandale Beach.",
+     "ru": {"lead": "Aventura — это башни кондо и закрытые комьюнити вокруг молла и Intracoastal, где много сезонных жителей. Это соседний город с нашей базой в Hallandale Beach. В Aventura сверлим с понедельника по субботу, а в воскресенье и праздники приезжаем только на тихую сборку.",
             "pts": ["Привезли новую мебель? Соберём, расставим и отнесём коробки в мусорную комнату", "Весь список мелочей за один приезд: петли, герметик, стопоры, полки, жалюзи", "В тот же или на следующий день, если есть окно"]},
-     "uk": {"lead": "Aventura — це вежі кондо і закриті ком'юніті навколо молу та Intracoastal, де багато сезонних мешканців. Це сусіднє місто з нашою базою в Hallandale Beach.",
+     "uk": {"lead": "Aventura — це вежі кондо і закриті ком'юніті навколо молу та Intracoastal, де багато сезонних мешканців. Це сусіднє місто з нашою базою в Hallandale Beach. У Aventura свердлимо з понеділка по суботу, а в неділю та свята приїжджаємо лише на тихе складання.",
             "pts": ["Привезли нові меблі? Зберемо, розставимо і віднесемо коробки до сміттєвої кімнати", "Увесь список дрібниць за один приїзд: петлі, герметик, стопори, полиці, жалюзі", "Того ж або наступного дня, якщо є вікно"]}},
     {"slug": "golden-beach", "city": "Golden Beach",
      "en": {"lead": "Golden Beach is a quiet town of single-family homes between the ocean and the Intracoastal, with no towers. It sits right between Sunny Isles and our base in Hallandale Beach.",
@@ -2426,7 +2431,7 @@ AREAS_ES = {
                           "pts": ["Paredes de concreto en la mayoría de las torres: traemos el taladro y los anclajes correctos para TVs, repisas y barras de cortina", "Abrimos la unidad antes de que llegue y la cerramos cuando se va, con reporte de fotos", "Coordinamos en inglés con usted, su administrador y la recepción"]},
     "bal-harbour": {"lead": "Bal Harbour es un pequeño pueblo de condominios frente al mar en el extremo norte de Collins Avenue. Los edificios tienen reglas estrictas, así que planeamos cada visita según ellas.",
                     "pts": ["Antes de ir, pedimos al edificio su horario de trabajo y las reglas del ascensor de servicio", "Pisos, esquinas y ascensor protegidos; el embalaje se va con nosotros", "Cuadros, espejos y TVs nivelados sobre concreto, con cables en canaleta pintable"]},
-    "aventura": {"lead": "Aventura son torres de condominios y comunidades cerradas alrededor del mall y el Intracoastal, con muchos residentes de temporada. Es la ciudad vecina de nuestra base en Hallandale Beach.",
+    "aventura": {"lead": "Aventura son torres de condominios y comunidades cerradas alrededor del mall y el Intracoastal, con muchos residentes de temporada. Es la ciudad vecina de nuestra base en Hallandale Beach. En Aventura perforamos de lunes a sábado; los domingos y festivos vamos solo a armar muebles sin ruido.",
                  "pts": ["¿Le llegaron muebles nuevos? Los armamos, los colocamos y llevamos las cajas al cuarto de basura", "Toda una lista de pendientes en una visita: bisagras, sellador, topes, repisas, persianas", "Visitas el mismo día o al siguiente cuando la agenda lo permite"]},
     "golden-beach": {"lead": "Golden Beach es un pueblo tranquilo de casas unifamiliares entre el mar y el Intracoastal, sin torres. Está justo entre Sunny Isles y nuestra base en Hallandale Beach.",
                      "pts": ["Muebles de exterior y de patio armados y colocados", "Piezas pesadas cargadas y reacomodadas por dos personas, con pisos protegidos", "Preparación para tormentas: muebles de exterior adentro, puertas y ventanas revisadas, fotos para usted"]},

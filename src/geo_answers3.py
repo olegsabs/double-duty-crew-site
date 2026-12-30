@@ -119,7 +119,7 @@ ANSWERS3 = [
                       "We remove the old lock and fit the new one in the same holes, without drilling or cutting the door.",
                       "For a smart lock we put in the batteries, check the bolt throws freely, and you pair it with your phone app.",
                       "The visit minimum is $[MIN], so a single lock is billed as $[MIN] unless it is part of a bigger order; you pay after the job."],
-            "note": "No rekeying and no drilling new holes. Many condos also require that the building keeps a key or code; check with the association.",
+            "note": "No rekeying and no drilling new holes. A condo may require that the building keeps a key or code, and a door to a shared hallway may be a fire door with its own lock rules; check with the association before you buy.",
         },
         "ru": {
             "q": "Может ли мастер во Флориде заменить дверной замок или поставить умный замок?",
@@ -129,7 +129,7 @@ ANSWERS3 = [
                       "Снимаем старый замок и ставим новый в те же отверстия, не сверля и не подрезая дверь.",
                       "В умный замок вставляем батарейки, проверяем, что засов ходит свободно, а подключение к приложению делаете вы.",
                       "Минимальный выезд $[MIN], поэтому один замок без других работ стоит $[MIN]; оплата после работы."],
-            "note": "Никакой перекодировки и никаких новых отверстий. Во многих кондо здание должно иметь ключ или код; уточните в ассоциации.",
+            "note": "Никакой перекодировки и никаких новых отверстий. Здание может требовать ключ или код, а дверь в общий коридор может быть противопожарной, и к замку на ней свои требования; уточните в ассоциации до покупки.",
         },
         "uk": {
             "q": "Чи може майстер у Флориді замінити дверний замок або поставити розумний замок?",
@@ -139,7 +139,7 @@ ANSWERS3 = [
                       "Знімаємо старий замок і ставимо новий у ті самі отвори, не свердлячи й не підрізаючи двері.",
                       "У розумний замок вставляємо батарейки, перевіряємо, що засув ходить вільно, а під'єднання до застосунку робите ви.",
                       "Мінімальний виїзд $[MIN], тож один замок без інших робіт коштує $[MIN]; оплата після роботи."],
-            "note": "Жодного перекодування і жодних нових отворів. У багатьох кондо будівля має мати ключ або код; уточніть в асоціації.",
+            "note": "Жодного перекодування і жодних нових отворів. Будівля може вимагати ключ або код, а двері до спільного коридору можуть бути протипожежними, і до замка на них свої вимоги; уточніть в асоціації до купівлі.",
         },
         "es": {
             "q": "¿Un handyman puede cambiar una cerradura o instalar una cerradura inteligente en Florida?",
@@ -149,7 +149,7 @@ ANSWERS3 = [
                       "Quitamos la cerradura vieja y colocamos la nueva en los mismos agujeros, sin taladrar ni cortar la puerta.",
                       "En la cerradura inteligente ponemos las baterías y verificamos que el cerrojo corra libre; usted la vincula con la app de su teléfono.",
                       "La visita mínima es $[MIN], así que una sola cerradura sin otros trabajos se cobra $[MIN]; paga después del trabajo."],
-            "note": "No cambiamos combinaciones ni hacemos agujeros nuevos. Muchos condominios exigen que el edificio tenga una llave o el código; consulte con la asociación.",
+            "note": "No cambiamos combinaciones ni hacemos agujeros nuevos. El edificio puede exigir una llave o el código, y una puerta que da al pasillo común puede ser cortafuego, con sus propias reglas para la cerradura; consulte con la asociación antes de comprar.",
         },
     },
     # 4. Floating shelves on concrete (W6)

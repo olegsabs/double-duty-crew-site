@@ -174,7 +174,7 @@ TV_ARTICLES = [
                       "Tell us the wall type: wood studs, concrete or block, or drywall on metal studs, as in most high-rise condo inner walls.",
                       "Use your own mount, or we pick one up; the mount is extra, at a cost a partner confirms.",
                       "We mount, level and test the TV; wall mounting has a 12-month guarantee."],
-            "note": "A full-motion mount with a TV over 55 inches on metal studs is priced by photo only, because the arm puts a large load on a thin wall.",
+            "note": "A full-motion mount on metal studs is priced by photo only, because the arm puts a large load on a thin wall.",
             "sections": [
                 ("Fixed mounts", "A fixed mount holds the TV close to the wall and does not move. It is the simplest and cleanest option when the screen faces the sofa directly and the center of the screen is near seated eye level. It is also the least load on the wall."),
                 ("Tilting mounts", "A tilting mount lets the top of the TV angle forward a few degrees. It helps when the TV hangs higher than eye level, such as in a bedroom or over a fireplace, and it can reduce glare from a window. It sits slightly farther from the wall than a fixed mount."),
@@ -190,7 +190,7 @@ TV_ARTICLES = [
                       "Скажите нам, какая стена: деревянный каркас, бетон или блок, или гипсокартон на металлическом профиле, как в большинстве внутренних стен кондо в высотках.",
                       "Кронштейн ваш, или мы его привезём; он оплачивается отдельно, стоимость подтверждает партнёр.",
                       "Вешаем, выставляем по уровню и проверяем телевизор; на монтаж на стену гарантия 12 месяцев."],
-            "note": "Поворотный кронштейн с телевизором больше 55 дюймов на металлическом профиле считаем только по фото: рука даёт большую нагрузку на тонкую стену.",
+            "note": "Поворотный кронштейн на металлическом профиле считаем только по фото: рука даёт большую нагрузку на тонкую стену.",
             "sections": [
                 ("Фиксированный кронштейн", "Держит телевизор близко к стене и не двигается. Самый простой и аккуратный вариант, когда экран смотрит прямо на диван, а центр экрана — примерно на уровне глаз сидящего. И самая маленькая нагрузка на стену."),
                 ("Наклонный кронштейн", "Позволяет наклонить верх телевизора вперёд на несколько градусов. Помогает, когда телевизор висит выше уровня глаз — в спальне или над камином — и может убрать блики от окна. Отстоит от стены чуть дальше фиксированного."),
@@ -206,7 +206,7 @@ TV_ARTICLES = [
                       "Скажіть нам, яка стіна: дерев'яний каркас, бетон чи блок, або гіпсокартон на металевому профілі, як у більшості внутрішніх стін кондо у висотках.",
                       "Кронштейн ваш, або ми його привеземо; він оплачується окремо, вартість підтверджує партнер.",
                       "Вішаємо, виставляємо за рівнем і перевіряємо телевізор; на монтаж на стіну гарантія 12 місяців."],
-            "note": "Поворотний кронштейн із телевізором понад 55 дюймів на металевому профілі рахуємо лише за фото: рука дає велике навантаження на тонку стіну.",
+            "note": "Поворотний кронштейн на металевому профілі рахуємо лише за фото: рука дає велике навантаження на тонку стіну.",
             "sections": [
                 ("Фіксований кронштейн", "Тримає телевізор близько до стіни й не рухається. Найпростіший і найохайніший варіант, коли екран дивиться просто на диван, а центр екрана — приблизно на рівні очей того, хто сидить. І найменше навантаження на стіну."),
                 ("Похилий кронштейн", "Дає нахилити верх телевізора вперед на кілька градусів. Допомагає, коли телевізор висить вище рівня очей — у спальні чи над каміном — і може прибрати відблиски від вікна. Відступає від стіни трохи далі, ніж фіксований."),
@@ -222,7 +222,7 @@ TV_ARTICLES = [
                       "Díganos de qué es la pared: montantes de madera, concreto o bloque, o drywall sobre montantes metálicos, como la mayoría de las paredes interiores de los condominios en torres.",
                       "Use su propio soporte o se lo conseguimos nosotros; el soporte se paga aparte, al costo que confirma un socio.",
                       "Montamos, nivelamos y probamos el TV; el montaje en pared tiene 12 meses de garantía."],
-            "note": "Un soporte articulado con un TV de más de 55 pulgadas sobre montantes metálicos se cotiza solo por foto, porque el brazo pone mucha carga en una pared delgada.",
+            "note": "Un soporte articulado sobre montantes metálicos se cotiza solo por foto, porque el brazo pone mucha carga en una pared delgada.",
             "sections": [
                 ("Soportes fijos", "Un soporte fijo mantiene el TV cerca de la pared y no se mueve. Es la opción más simple y limpia cuando la pantalla mira directo al sofá y el centro queda cerca de la altura de los ojos de quien está sentado. También es la que menos carga ejerce sobre la pared."),
                 ("Soportes inclinables", "Un soporte inclinable deja inclinar la parte de arriba del TV unos grados hacia adelante. Ayuda cuando el TV queda más alto que los ojos, como en un dormitorio o sobre una chimenea, y puede reducir reflejos de una ventana. Queda un poco más separado de la pared que uno fijo."),
