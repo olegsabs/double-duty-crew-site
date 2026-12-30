@@ -1195,7 +1195,7 @@ const locales = {
   "service2": [
     "Монтаж ТВ и навеска",
     "Монтаж ТВ і навішування",
-    "Montaje de TV y pared"
+    "TV y montaje en pared"
   ],
   "service3": [
     "Тяжёлое: поднять, переставить, занести",

@@ -437,7 +437,7 @@ _ES = {
         "q": "¿Qué trabajos de la casa necesitan un profesional con licencia y no un handyman en Florida?",
         "a": "En Florida, los trabajos eléctricos, de plomería, aire acondicionado, techos, estructurales y todo lo que requiera permiso de construcción son para un profesional con licencia. Un handyman como Double Duty Crew se encarga de armado, montaje, colgar cosas, sellador, parches de drywall, ajustes de puertas y gabinetes, herrajes pequeños y objetos pesados, en trabajos de menos de $2,500, mano de obra y materiales juntos. Un proyecto más grande no se puede dividir en trabajos pequeños para entrar en ese límite.",
         "steps": ["Handyman: armado de muebles, montaje de TV y en pared, barras de cortina y persianas, repisas, cuadros.",
-                  "Handyman: parches de drywall, sellador nuevo, puertas que se traban, bisagras, burletes.",
+                  "Handyman: reparación de drywall, sellador nuevo, puertas que se traban, bisagras, burletes.",
                   "Profesional con licencia: tomacorrientes, interruptores, lámparas conectadas dentro de la pared, paneles.",
                   "Profesional con licencia: fugas, tuberías, inodoros, calentadores de agua, reparación de aire acondicionado, techos, ventanas, todo lo estructural o con permiso."],
         "note": "¿No sabe cuál necesita? Envíe una foto al (754) 231-0767 y le decimos honestamente."},
