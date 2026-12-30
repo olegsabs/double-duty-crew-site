@@ -686,8 +686,18 @@ def fit_title(title):
     return title
 
 
+# Own search titles and descriptions, by the English path of the page and by language. A page or a language
+# without an entry keeps the title and the description its own code gives it.
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "search_text.json"), encoding="utf-8") as _f:
+    SEARCH_TEXT = json.load(_f)
+
+
 def head(t, title, desc, path, paths, extra_ld=()):
     lang = t["lang"]
+    own = SEARCH_TEXT.get(paths.get("en", path), {}).get(lang, {})
+    if own.get("title"):
+        title = f'{own["title"]} | {SITE["name"]}'
+    desc = own.get("desc") or desc
     title = fit_title(title)
     dom = SITE["domain"]
     alts = "".join(f'<link rel="alternate" hreflang="{l}" href="{dom}{paths[l]}">\n' for l in LANGS)
@@ -1308,7 +1318,8 @@ def home_v2(lang):
                   lambda m: m.group(1) + escape(v2_text(lang, m.group(2), unescape(m.group(3))), quote=False), body)
     body = re.sub(r'alt="([^"]*)" data-alt="([^"]+)"',
                   lambda m: f'alt="{escape(v2_text(lang, m.group(2), unescape(m.group(1))))}" data-alt="{m.group(2)}"', body)
-    title = v2_text(lang, "page.title", re.search(r"<title[^>]*>([^<]*)", src).group(1))
+    own = SEARCH_TEXT.get(alt["en"], {}).get(lang, {})  # the home page writes its own head, so it reads the file itself
+    title = own.get("title") or v2_text(lang, "page.title", re.search(r"<title[^>]*>([^<]*)", src).group(1))
 
     # Links: service-area and review pages exist per language, privacy and terms only once.
     body = re.sub(r'href="/(areas|review)/', lambda m: f'href="{PREFIX[lang]}/{m.group(1)}/', body)
@@ -1341,7 +1352,7 @@ def home_v2(lang):
         film_head = f'<link rel="stylesheet" href="/film.css?v={FILM_V}">\n' + FILM_HEAD
 
     alts = "".join(f'<link rel="alternate" hreflang="{l}" href="{SITE["domain"]}{alt[l]}">\n' for l in LANGS)
-    desc = t["desc"]
+    desc = own.get("desc") or t["desc"]
     # The fonts are files (shared with the inner pages), fetched next to the stylesheet instead of inside it.
     v2_fonts = "".join(f'<link rel="preload" href="/fonts/{f}.woff2" as="font" type="font/woff2" crossorigin>\n' for f in
                        ["inter-var-latin", "fraunces-500-latin"] + (["inter-var-cyrillic"] if lang in ("ru", "uk") else []))
@@ -2517,11 +2528,6 @@ ANY_JOB = ("condo-building-rules-handyman", "handyman-vs-licensed-pro-florida", 
 _ME = sys.modules[__name__]
 
 
-# Own search titles and descriptions, by the English path of the page and by language. A page or a language
-# without an entry keeps the question as its title and the cut lead as its description.
-with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "search_text.json"), encoding="utf-8") as _f:
-    SEARCH_TEXT = json.load(_f)
-
 SOURCES_WORD = {"en": "Sources", "ru": "Источники", "uk": "Джерела", "es": "Fuentes"}
 
 
@@ -2556,8 +2562,7 @@ def answer_page(lang, a):
     howto = {"@context": "https://schema.org", "@type": "HowTo", "name": c["q"], "inLanguage": lang,
              "step": [{"@type": "HowToStep", "position": i + 1, "text": x} for i, x in enumerate(c["steps"])]}
     # An answer may carry its own search title and description; the question stays as the heading.
-    st = {**c, **SEARCH_TEXT.get(me, {}).get(lang, {})}
-    html = head(t, f'{st.get("title") or c["q"]} | {SITE["name"]}', st.get("desc") or brief(c["a"]), path, paths, [qa_ld, howto] + ([AV.video_ld(lang, a["slug"], SITE["domain"], url)] if video else []))
+    html = head(t, f'{c.get("title") or c["q"]} | {SITE["name"]}', c.get("desc") or brief(c["a"]), path, paths, [qa_ld, howto] + ([AV.video_ld(lang, a["slug"], SITE["domain"], url)] if video else []))
     if video:
         html = html.replace("</head>", f'<link rel="stylesheet" href="/av.css?v={AV_V}">\n<script src="/av.js?v={AV_V}" defer></script>\n</head>', 1)
     if carousel:
@@ -2665,8 +2670,7 @@ def tv_hub(lang):
           "serviceType": "TV mounting", "provider": {"@id": SITE["domain"] + "/#business"}, "inLanguage": lang,
           "areaServed": [{"@type": "AdministrativeArea", "name": f"{c} County, FL"} for c, _ in COUNTIES],
           "offers": {"@type": "Offer", "price": svc["price_from"], "priceCurrency": "USD"}}
-    st = SEARCH_TEXT.get("/tv/", {}).get(lang, {})
-    html = head(t, h["title"], st.get("desc") or brief(h["lead"]), path, paths, [ld])  # the hub keeps its own title
+    html = head(t, h["title"], brief(h["lead"]), path, paths, [ld])
     html += f"""<main id="main">
 <section class="hero hero-text"><div class="wrap">
   <h1>{escape(h['h1'])}</h1>
@@ -2710,8 +2714,7 @@ def tv_article(lang, a):
               "author": {"@id": SITE["domain"] + "/#business"}, "publisher": {"@id": SITE["domain"] + "/#business"}}
     qa_ld = {"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": lang, "url": url,
              "mainEntity": [{"@type": "Question", "name": c["q"], "acceptedAnswer": {"@type": "Answer", "text": c["a"]}}]}
-    st = SEARCH_TEXT.get(f"/tv/{a['slug']}/", {}).get(lang, {})
-    html = head(t, f'{st.get("title") or c["q"]} | {h["h1"]}', st.get("desc") or brief(c["a"]), path, paths, [art_ld, qa_ld])
+    html = head(t, f'{c["q"]} | {h["h1"]}', brief(c["a"]), path, paths, [art_ld, qa_ld])
     html += f"""<main id="main">
 <article>
 <section class="hero hero-text"><div class="wrap">

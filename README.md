@@ -19,7 +19,7 @@ Rules: no "moving"/"movers" wording (trademark), never claim "licensed"/"contrac
 
 ## Search titles and descriptions (`src/search_text.json`)
 
-A page in `/answers/` or `/tv/` shows its question as the browser title and the start of its lead as the search description, cut by `brief()` at the end of a sentence. When that is too long or says too little, give the page its own text in `src/search_text.json`: the English path of the page, then the language, then `title` (up to 60 characters) and `desc` (up to 155 with the prices filled in, prices as menu codes). The heading on the page does not change. The `/tv/` hub takes only `desc`. City pages have no entry: their first sentence in `CS_T[...]["lead"]` is the description, so keep it between 70 and 155 characters.
+Every page takes its browser title and search description from its own code; in `/answers/` and `/tv/` that is the question and the start of the lead, cut by `brief()` at the end of a sentence. When that is too long or says too little, give the page its own text in `src/search_text.json`: the English path of the page (`/` for the home page), then the language, then `title` (up to 60 characters, optional) and `desc` (up to 155 with the prices filled in, prices as menu codes, optional). `head()` reads the file for every page and the home page reads it in `home_v2()`, so any page can have an entry. The home page's `title` is used whole, without the brand added after it. The heading on the page does not change. A city page needs an entry under its own path; without one, the first sentence of its template lead is the description, so keep that sentence between 70 and 155 characters.
 
 ## Outside sources on answers (`"sources"` in `src/geo*.py`)
 

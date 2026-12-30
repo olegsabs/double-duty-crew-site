@@ -1,11 +1,9 @@
 {
  "/tv/": {
   "es": {
-   "title": "Montaje de TV en Miami, Broward y Palm Beach",
    "desc": "Montar un TV de hasta 55 pulgadas en su soporte cuesta $[W1], y de 56 a 65 pulgadas, $[W1L]. Vamos a Miami-Dade, Broward y Palm Beach."
   },
   "ru": {
-   "title": "Монтаж телевизора в Майами, Броварде и Палм-Бич",
    "desc": "Повесить телевизор до 55 дюймов на ваш кронштейн: $[W1], 56–65 дюймов: $[W1L]. Работаем в Майами-Дейд, Броварде и Палм-Бич."
   }
  },
