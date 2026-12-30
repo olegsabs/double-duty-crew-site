@@ -656,6 +656,7 @@
     "Send a list of the tasks with photos; you get one total with each task priced before we come.",
     "If the tasks add up to less than $129, the visit is $129; if more, you pay the sum. If the visit includes furniture assembly, the minimum is $149.",
     "The evening/Sunday, ladder and urgent-travel amounts are charged once per visit, on top of the total.",
+    "Repairs with something hidden get a price range first, then a firm price on site before we start. If you decide not to go ahead, you pay only the visit minimum, $129.",
     "Extra work found on site is done only after you agree to the price in writing.",
     "You pay after the job. Wall mounting has a 12-month guarantee; assembly and repairs 90 days."
    ],
@@ -663,6 +664,7 @@
    "spoken_facts": [
     "Send a list of the tasks with photos; you get one total with each task priced before we come.",
     "The evening/Sunday, ladder and urgent-travel amounts are charged once per visit, on top of the total.",
+    "Repairs with something hidden get a price range first, then a firm price on site before we start.",
     "Extra work found on site is done only after you agree to the price in writing.",
     "You pay after the job.",
     "Wall mounting has a 12-month guarantee; assembly and repairs 90 days.",

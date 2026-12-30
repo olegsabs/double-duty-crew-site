@@ -210,7 +210,7 @@ SERVICES = [
         "en": {
             "name": "Small home repairs",
             "short": "Drywall patches, re-caulking, sticky doors, cabinet hinges, weatherstripping, hardware.",
-            "answer": f"Small repairs have flat prices: the first small fix is $[R1] and each extra one is $[R1x]; a drywall patch or a re-caulked tub is $[R3]. The visit minimum is ${VM}. Send a photo of the list and we'll send one total before we come.",
+            "answer": f"Small repairs have flat prices: the first small fix is $[R1] and each extra one is $[R1x]; a drywall patch or a re-caulked tub is $[R3]. The visit minimum is ${VM}. Send a photo of the list and we'll send one total before we come. If something can't be judged from a photo, you get a price range first and a firm price on site before we start.",
             "do": ["Drywall holes and dents patched and sanded", "Bathtub, shower and kitchen re-caulking", "Doors that stick or don't latch, cabinet hinges, drawer slides", "Your new door lock in the same holes: $[R2], a battery smart lock $[R2S]", "Weatherstripping, door sweeps, peepholes, door stops", "Towel bars, hooks and other hardware"],
             "dont": ["Electrical work of any kind beyond changing a light bulb", "Plumbing work: leaks, pipes, toilets, water heaters", "Any job of $2,500 or more, structural work or work that needs a permit"],
             "faq": [("Can you do a whole punch list in one visit?", "Yes. Text us the list with photos and we'll send one flat total."), ("Do you paint?", "Touch-ups after our own patches, yes. Whole rooms, not yet.")],
@@ -218,7 +218,7 @@ SERVICES = [
         "ru": {
             "name": "Мелкий ремонт",
             "short": "Дыры в гипсокартоне, замена герметика, заедающие двери, петли шкафов, уплотнители, фурнитура.",
-            "answer": f"Мелкий ремонт по фиксированным ценам: первая мелкая починка $[R1], каждая следующая $[R1x]; заделка гипсокартона или новый герметик у ванны $[R3]. Минимальный выезд ${VM}. Пришлите фото списка, и мы назовём общую сумму до приезда.",
+            "answer": f"Мелкий ремонт по фиксированным ценам: первая мелкая починка $[R1], каждая следующая $[R1x]; заделка гипсокартона или новый герметик у ванны $[R3]. Минимальный выезд ${VM}. Пришлите фото списка, и мы назовём общую сумму до приезда. Если по фото не понять, сначала назовём вилку, а твёрдую цену на месте, до начала работы.",
             "do": ["Заделать дыры и вмятины в гипсокартоне", "Заменить герметик у ванны, душа, на кухне", "Заедающие двери, петли шкафов, направляющие ящиков", "Ваш новый дверной замок в те же отверстия: $[R2], умный на батарейках $[R2S]", "Уплотнители, пороги, глазки, стопоры", "Полотенцедержатели, крючки и фурнитура"],
             "dont": ["Электрика, кроме замены лампочки", "Сантехника: протечки, трубы, унитазы, бойлеры", "Работы от $2,500, несущие конструкции и всё, что требует разрешения"],
             "faq": [("Можно весь список за один приезд?", "Да. Пришлите список с фото, назовём одну сумму."), ("Красите?", "Подкрашиваем свои заделки. Целые комнаты пока нет.")],
