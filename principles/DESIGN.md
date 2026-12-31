@@ -2,7 +2,7 @@
 
 Tokens live in `:root` of `src/static/styles.css` (inner pages) and `src/static/v2.css` (home page), with the same values in both. Use them, do not add new colors, radii or shadows.
 
-1. **The signature is the price tag pinned to the object.** White tag, coral price, thin stem, dot. A new scene shows its price the same way.
+1. **The signature is the price tag pinned to the object.** White tag, coral price, thin stem, dot. A new scene shows its price the same way. On city pages the tag is also a link: a tap puts that thing into the request.
 2. **One coral button per screen.** The second action is outlined. Coral is an accent, never a background for sections.
 3. **Two typefaces.** Fraunces for headlines in English and Spanish. It has no Cyrillic, so Russian and Ukrainian headlines are Inter. Text is Inter. Fonts are served from our own `/fonts/`.
 4. **One icon hand.** 24 grid, 1.65 line, round ends, `currentColor`, no fills. No emoji or symbols in place of icons.

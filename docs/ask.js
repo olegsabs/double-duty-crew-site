@@ -133,6 +133,33 @@
     });
   }
 
+  // A price tag on the picture at the top of a city page: the thing is already tapped when the form comes into sight.
+  if (!rooms) [].forEach.call(document.querySelectorAll('a[data-want]'), function (a) {
+    a.addEventListener('click', function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+      if (service() !== a.dataset.want) {
+        // The form holds one kind of work; what was tapped before stays in the request as a line of the note, in sight.
+        var words = f.elements.details, kept = on(set());
+        kept.forEach(function (b) {
+          b.setAttribute('aria-pressed', 'false');
+          words.value = (words.value + '\n+ ' + one('span', b).textContent.trim()).trim();
+        });
+        [].forEach.call(sel.options, function (o, i) { if (o.getAttribute('data-key') === a.dataset.want) sel.selectedIndex = i; });
+      }
+      fire();
+      var s = set();
+      if (!s || s.hidden) return;                              // a list from the price builder is already there: only go to it
+      var b = one('[data-item="' + a.dataset.thing + '"]', s);
+      b.setAttribute('aria-pressed', 'true');
+      f.elements.details.value = f.elements.details.value.split('\n').filter(function (l) { return l !== '+ ' + one('span', b).textContent.trim(); }).join('\n');
+      last = a.dataset.thing;
+      fire();
+      e.preventDefault();
+      lead(one('legend', s));
+      if (s.offsetHeight > innerHeight - 110) b.scrollIntoView({ block: 'center' });   // a phone on its side: the tapped thing itself
+    });
+  });
+
   var about = f.dataset.about || '', page = about || (own ? service() : '');
   if (!rooms) f.ddcAsk = {
     // What the crew reads: the thing the page is about, the tapped things, the list from the price builder, the visitor's own words.

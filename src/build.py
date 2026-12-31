@@ -2468,6 +2468,32 @@ def area_others(lang, a):
     return sec(escape(AREA_T[lang]["all"]), link_list(others, cols=True))
 
 
+# The first screen of a city page: one of our 3D rooms with price tags on the things we put up or build. A tag is a link to the
+# request; ask.js also taps that thing in the form, so the visitor lands on an answer already given.
+# picture: (alt in four languages, (service, thing of ask_form.THINGS, left, top, where the tag stands: up, low, and which edge holds the stem))
+CITY_ROOM = {
+    "home": (("Room with a bed, a desk and a TV on the wall", "Комната с кроватью, столом и телевизором на стене", "Кімната з ліжком, столом і телевізором на стіні", "Habitación con cama, escritorio y TV en la pared"),
+             (("furniture-assembly", "bed", 22, 46, "up"), ("tv-mounting", "tv", 70, 35, "up"), ("furniture-assembly", "desk", 84, 68, "low right"))),
+    "wall": (("Living room with a TV, shelves and curtains", "Гостиная с телевизором, полками и шторами", "Вітальня з телевізором, полицями і шторами", "Sala con TV, repisas y cortinas"),
+             (("tv-mounting", "tv", 39, 33, "up"), ("tv-mounting", "shelf", 83, 36, "right"), ("tv-mounting", "curtains", 9, 66, "left"))),
+    "furniture": (("Bedroom with a bed and a dresser", "Спальня с кроватью и комодом", "Спальня з ліжком і комодом", "Dormitorio con cama y cómoda"),
+                  (("furniture-assembly", "bed", 45, 72, "up"), ("furniture-assembly", "dresser", 90, 57, "right"))),
+}
+CITY_NOTE = {"en": "Tap a price and it goes into your request. Example room, not a photo of our job.",
+             "ru": "Нажмите на ценник, и он попадёт в заявку. Комната для примера, это не фото нашей работы.",
+             "uk": "Натисніть на цінник, і він потрапить у заявку. Кімната для прикладу, це не фото нашої роботи.",
+             "es": "Toque un precio y pasa a su solicitud. Habitación de ejemplo, no es una foto de nuestro trabajo."}
+
+
+def city_room(lang, name):
+    i, (alt, tags) = ask_form.LANGS.index(lang), CITY_ROOM[name]
+    links = "".join(f'<a class="tag {side}" href="#quote" data-want="{svc}" data-thing="{thing}" data-ev="city_{thing}" style="--x:{x}%;--y:{y}%">'
+                    f'{escape(ask_form.THINGS[thing][i])} <span>{T[lang]["from"]} <b>${P[ask_form.COST[thing]]}</b></span><i></i></a>' for svc, thing, x, y, side in tags)
+    return (f'<figure class="city-room"><div class="shot"><img src="/rooms/city-{name}-r1.webp" srcset="/rooms/city-{name}-r1-s.webp 720w, /rooms/city-{name}-r1.webp 1200w" '
+            f'sizes="(min-width:1240px) 570px, (min-width:900px) 46vw, 92vw" width="1200" height="1000" alt="{escape(alt[i])}">{links}</div>'
+            f'<figcaption>{escape(CITY_NOTE[lang])}</figcaption></figure>')
+
+
 def area_page(lang, a):
     t, at, c, city = T[lang], AREA_T[lang], a[lang], a["city"]
     path, paths = area_url(lang, a["slug"]), {l: area_url(l, a["slug"]) for l in LANGS}
@@ -2480,13 +2506,13 @@ def area_page(lang, a):
               "areaServed": {"@type": "City", "name": f"{city}, FL"}}
     html = head(t, f"{at['title'].format(c=city)} | {SITE['name']}", c["lead"], path, paths, [svc_ld, faq_ld(faq)])
     html += f"""<main id="main">
-<section class="hero hero-text"><div class="wrap">
+<section class="hero hero-text"><div class="wrap land-grid"><div>
   <a class="back" href="{t['home']}#areas">{at['all']}</a>
   <h1>{escape(at['h1'].format(c=city))}</h1>
   <p class="lead">{escape(c['lead'])}</p>
   <p class="from">{escape(t['from_line'])}</p>
   <div class="cta"><a class="btn btn-accent" href="#quote">{t['quote_btn']}{icon("right")}</a><a class="btn btn-light" href="{sms_href()}" data-ev="sms">{t['text_btn']}</a></div>
-</div></section>
+</div>{city_room(lang, "home")}</div></section>
 {sec(escape(at['svc'].format(c=city)), f'<div class="cards">{cards}</div>{area_extra(lang, a)}')}
 {sec(escape(at['why'].format(c=city)), f'<ul class="ticks">{pts}</ul>')}
 {reviews_sec(lang, 'city')}
@@ -2640,13 +2666,13 @@ def city_service_page(lang, area, svc_slug):
               "offers": {"@type": "Offer", "price": s["price_from"], "priceCurrency": "USD"}}
     html = head(t, ct["title"].format(c=city), brief(lead), path, paths, [svc_ld, faq_ld(faq)])
     html += f"""<main id="main">
-<section class="hero hero-text"><div class="wrap">
+<section class="hero hero-text"><div class="wrap land-grid"><div>
   <a class="back" href="{area_url(lang, area['slug'])}">{escape(AREA_T[lang]['h1'].format(c=city))}</a>
   <h1>{escape(ct['h1'].format(c=city))}</h1>
   <p class="lead">{escape(lead)}</p>
   <p class="price big">{price_label(s, t)}</p>
   <div class="cta"><a class="btn btn-accent" href="#quote">{t['quote_btn']}{icon("right")}</a><a class="btn btn-light" href="{sms_href()}" data-ev="sms">{t['text_btn']}</a></div>
-</div></section>
+</div>{city_room(lang, "wall" if svc_slug == "tv-mounting" else "furniture")}</div></section>
 {sec(t['includes'], f'<ul class="ticks">{do}</ul>')}
 {sec(escape(AREA_T[lang]['why'].format(c=city)), f'<ul class="ticks">{pts}</ul>')}
 {reviews_sec(lang, svc_slug, slice(3))}
