@@ -31,7 +31,9 @@ SITE = {
     "hours_uk": "Щодня, 8:00–20:00; у неділю приїжджаємо з 13:30. Того ж дня, якщо є вікно.",
     "hours_es": "Todos los días, 8 am – 8 pm; los domingos, visitas desde la 1:30 pm. Visitas el mismo día cuando la agenda lo permite.",
     "hours_ru": "Каждый день, 8:00–20:00; в воскресенье приезжаем с 13:30. В тот же день, если есть окно.",
-    "opening": "Mo-Su 08:00-20:00",
+    # The same hours for machines (JSON-LD); keep in step with hours_* above: on Sunday the first visit is at 1:30 pm.
+    "opening": [(["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "08:00", "20:00"),
+                (["Sunday"], "13:30", "20:00")],
     # Fill in when known. Empty values are skipped everywhere.
     "google_review_url": "",  # from GBP after verification: "Ask for reviews" link
     "google_profile_url": "",
@@ -656,8 +658,9 @@ def business_ld():
                        "Snowbird condo opening and closing", "Hurricane preparation for condos", "Small home repairs"],
         "contactPoint": {"@type": "ContactPoint", "telephone": SITE["phone_e164"], "contactType": "customer service",
                          "availableLanguage": ["English", "Russian", "Ukrainian"], "areaServed": "US-FL"},
-        "openingHours": SITE["opening"],
-        "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "08:00", "closes": "20:00"}],
+        "openingHours": [f"{days[0][:2]}{'-' + days[-1][:2] if len(days) > 1 else ''} {a}-{b}" for days, a, b in SITE["opening"]],
+        "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": days, "opens": a, "closes": b}
+                                      for days, a, b in SITE["opening"]],
         "geo": {"@type": "GeoCoordinates", "latitude": SITE["geo"][0], "longitude": SITE["geo"][1]},
         "image": SITE["domain"] + "/og.png",
         "logo": SITE["domain"] + "/apple-touch-icon.png",
