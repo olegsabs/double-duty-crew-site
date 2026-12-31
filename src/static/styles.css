@@ -132,6 +132,23 @@ p{text-wrap:pretty}
 .tag b{font-weight:700;font-size:1.08em;color:var(--text-coral)}
 .tag i{position:absolute;left:50%;top:100%;width:1px;height:11cqh;background:#fff;filter:drop-shadow(0 1px 3px #14201f59)}
 .tag i::after{content:"";position:absolute;left:50%;top:100%;width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px #ffffff55;transform:translate(-50%,-50%)}
+/* City pages: the same tag, here a link that puts the thing into the request */
+.city-room{margin:0}
+.city-room .shot{aspect-ratio:6/5}
+.city-room figcaption{margin-top:12px;font-size:13px;line-height:1.45;color:var(--muted)}
+.city-room .tag{min-height:44px;align-items:center;color:var(--ink);text-decoration:none;--s:9cqh;transform:translate(-50%,calc(-100% - var(--s)))}
+.city-room .tag i{height:var(--s)}
+.city-room .tag.left{transform:translate(-14px,calc(-100% - var(--s)))}
+.city-room .tag.left i{left:14px}
+.city-room .tag.right{transform:translate(calc(14px - 100%),calc(-100% - var(--s)))}
+.city-room .tag.right i{left:calc(100% - 14px)}
+.city-room .tag.low{transform:translate(-50%,var(--s))}
+.city-room .tag.low.right{transform:translate(calc(14px - 100%),var(--s))}
+.city-room .tag.low i{top:auto;bottom:100%}
+.city-room .tag.low i::after{top:0}
+.city-room .tag:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+@media(hover:hover){.city-room .tag{transition:background .25s,box-shadow .25s}.city-room .tag:hover{background:#fff;box-shadow:0 8px 28px #14201f3d}}
+@media(max-width:600px){.city-room .tag{flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;padding:6px 11px;line-height:1.2}}
 @media(prefers-reduced-motion:no-preference){
   .tag{animation:tag .7s var(--ease) .35s both}
   @keyframes tag{from{opacity:0;translate:0 6px}}
