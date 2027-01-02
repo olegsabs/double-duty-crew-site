@@ -3175,6 +3175,8 @@ def main(out):
     shutil.copy(os.path.join(here, "static", "pay.html"), os.path.join(out, "pay", "index.html"))
     os.makedirs(os.path.join(out, "money"))  # the crew's sealed money page; worker/src/money.js
     shutil.copy(os.path.join(here, "static", "money.html"), os.path.join(out, "money", "index.html"))
+    os.makedirs(os.path.join(out, "money", "v2"))  # its new look, unlisted and empty until HQ sends the part it draws
+    shutil.copy(os.path.join(here, "static", "money-v2.html"), os.path.join(out, "money", "v2", "index.html"))
     os.makedirs(os.path.join(out, "hq"))  # the partners' HQ behind passwords; worker/src/hq.js
     shutil.copy(os.path.join(here, "static", "hq.html"), os.path.join(out, "hq", "index.html"))
     os.makedirs(os.path.join(out, "hq", "how"))  # how to put it on the phone's home screen

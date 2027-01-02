@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Учёт | Double Duty Crew</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f6f2ea">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<!-- The new look of /money/. It opens with the same link and stays empty until HQ sends the part
+     it draws (`live`). No analytics, no outside fonts: the address holds the crew's private key. -->
+<style>
+:root{--ink:#14201f;--sand:#f6f2ea;--paper:#fffcf7;--line:#d8d0c0;--coral:#ab412c;--teal:#2f6f6a;--muted:#465652;color-scheme:light}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--sand);color:var(--ink);font:400 17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+main{max-width:600px;margin:0 auto;padding:12px 16px 64px}
+p{margin:0}small{font-size:14px;color:var(--muted)}
+button{font:inherit;color:inherit;background:none;border:0;min-height:44px;cursor:pointer}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--teal);outline-offset:2px;border-radius:6px}
+#tabs{display:grid;grid-template-columns:repeat(6,auto);font-size:14px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--paper)}
+#tabs button{padding:0 2px}#tabs [aria-pressed=true]{background:var(--ink);color:#fff;font-weight:600}
+#bars{display:flex;gap:2px;overflow-x:auto;margin:18px -16px 0;padding:0 16px;scrollbar-width:none}
+#bars button{flex:0 0 44px;padding:0;display:grid;grid-template-rows:88px 24px;font-size:14px;color:var(--muted)}
+#bars i{position:relative;display:block}#bars i::before{content:"";position:absolute;left:0;right:0;top:66%;border-top:1px solid var(--line)}
+#bars b{position:absolute;left:10px;right:10px;border-radius:3px;background:var(--teal);opacity:.4}
+#bars .neg b{background:var(--coral)}#bars [aria-pressed=true] b{opacity:1}
+#bars [aria-pressed=true]{color:var(--ink);font-weight:700}
+#head{display:flex;align-items:center;justify-content:space-between;margin-top:10px}
+#head button{width:44px;font-size:26px;line-height:1}#head button:disabled{opacity:.25}
+#head h1{font-size:19px;font-weight:600;margin:0;text-align:center}
+.net{text-align:center;padding:6px 0 22px}
+.net strong{display:block;font-size:clamp(44px,14vw,60px);line-height:1.1;letter-spacing:-.04em;font-weight:680;font-variant-numeric:tabular-nums}
+.neg strong,.minus{color:var(--coral)}.good{color:var(--teal)}
+details{border-top:1px solid var(--line)}
+summary,.row{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:11px 0}
+summary{cursor:pointer;list-style:none;min-height:48px}summary::-webkit-details-marker{display:none}
+summary>:first-child{display:grid;grid-template-columns:20px 1fr}
+summary>:first-child::before{content:"";width:8px;height:8px;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(-45deg);margin-top:8px;transition:transform .22s}
+details[open]>summary>:first-child::before{transform:rotate(45deg);margin-top:5px}
+summary>:first-child small{grid-column:2}
+summary>:last-child,.row>:last-child{flex:none;white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}
+.top{border-top:1px solid var(--ink)}.top:last-of-type{border-bottom:1px solid var(--ink)}
+.top>summary{font-size:20px;font-weight:650;padding:15px 0}.top>summary small{font-weight:400}
+.in{padding:0 0 10px 20px}.in .in{padding-bottom:12px}
+.row{padding:8px 0;border-top:1px solid var(--line)}.row small{display:block}
+.in>.row:first-child,.in>details:first-child{border-top:0}
+.row.sum{font-weight:650;border-top-color:var(--ink)}.row.dim{color:var(--muted)}
+.note{font-size:14px;color:var(--muted);padding:8px 0}
+#mode{display:flex;gap:22px;margin-bottom:10px}#mode button{padding:0;font-size:21px;font-weight:650;color:var(--muted);border-bottom:3px solid transparent}#mode [aria-pressed=true]{color:var(--ink);border-color:var(--coral)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:14px 0 20px}.two strong{display:block;font-size:clamp(25px,7.6vw,32px);line-height:1.15;letter-spacing:-.02em;font-weight:680;font-variant-numeric:tabular-nums}.two .soft strong{color:var(--muted);font-weight:500}
+.way{list-style:none;margin:0;padding:0 0 14px}.way li{position:relative;padding:0 0 18px 30px}.way li::before{content:"";position:absolute;left:5px;top:7px;width:12px;height:12px;border-radius:50%;border:2px solid var(--muted);background:var(--sand);z-index:1}
+.way li:not(:last-child)::after{content:"";position:absolute;left:12px;top:12px;bottom:-10px;border-left:2px solid var(--line)}
+.way .past::before{background:var(--teal);border-color:var(--teal)}.way .now::before{background:var(--coral);border-color:var(--coral)}.way .leg::before{display:none}.way .leg{color:var(--muted);font-size:15px}.way .leg.now{color:var(--ink)}
+.way .pt{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.way .pt>:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}.way .pt b{font-size:20px;font-weight:650}.way small{display:block}
+.st{display:inline-block;margin-top:5px;padding:3px 10px;border-radius:99px;font-size:14px;border:1px solid var(--line)}.st.go,.st.work{background:#f3dcd5;border-color:#e3b9ad}.st.wait{background:#f4e6bf;border-color:#dfc987}.st.paid{background:#cfe3dc;border-color:#a9cabf}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+header{display:flex;justify-content:space-between;align-items:center}header b{font-size:17px}
+#lang button{padding:0 10px;color:var(--muted)}#lang [aria-pressed=true]{color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:5px}
+#state{color:var(--muted);font-size:14px;margin:0 0 14px}#state.bad{background:var(--coral);color:#fff;padding:12px 14px;border-radius:12px;font-size:16px}
+</style>
+</head>
+<body>
+<main>
+<header><b>Double Duty Crew</b><div id="lang"><button data-l="ru">RU</button><button data-l="uk">UK</button></div></header>
+<p id="state" role="status">…</p>
+<div id="mode" hidden><button data-m="today"></button><button data-m="money"></button></div>
+<div id="tabs" hidden></div>
+<div id="bars"></div>
+<div id="head" hidden><button id="prev">‹</button><h1></h1><button id="next">›</button></div>
+<div id="page"></div>
+</main>
+<script>
+const T = {
+ru: { title: "Учёт бригады", load: "Открываю учёт…", nokey: "Ссылка неполная. Открой её кнопкой из темы «💰 Финансы».", none: "Не открылось. Возьми свежую ссылку в теме «💰 Финансы».", net: "Нет связи. Показываю последнее, что загрузилось.",
+ off: "Новый вид ещё не включён. Учёт открывается по прежней ссылке.", upd: "Обновлено {t}", stale: "HQ молчит с {t}. Цифры могли устареть.",
+ today: "Сегодня", money: "Деньги", day: "День", week: "Неделя", month: "Месяц", quarter: "Квартал", year: "Год", all: "Всё", prev: "Раньше", next: "Позже", qn: "{n}-й квартал {y}", yn: "{y} год", alln: "С {a} по {b}",
+ oleg: "Олег", vova: "Вова", plan: "По графику", go: "Едем", work: "В работе", away: "Отъехали", wait: "Сделано, ждём оплату", paid: "Оплачено", pre: "оплачено заранее", card: "деньги едут из Stripe", noprice: "цены нет", part: "уже оплачено {m}",
+ firm: "Уже твёрдо", firmn: "чистыми за открытый день", left: "Ещё ждём", leftn: "в итог и долг не входит", home: "Дом", out: "выезд {t}", notout: "ещё не выезжали", back: "дома с {t}", road: "в дороге, уже {n} миль", roadn: "зафиксируется, когда приедем", miles: "{n} миль", extra: "Магазины и дорога домой", nojobs: "На сегодня заказов нет.",
+ car: "Машина Вовы", driven: "{n} миль проехали", unknown: "телефон ещё не прислал дорогу", rate: "{n} миль × {r}", carn: "Считаем весь путь от дома до дома, вместе с магазинами.", booked: "Уже записана в книгу.", firmf: "Из чего твёрдая сумма", inbook: "В книге за открытый день", carf: "только пройденные участки",
+ net1: "чистыми", came: "Пришло", spent: "Ушло", lead: "Лиды", mat: "Материалы и инструмент", food: "Еда на работе", park: "Парковка", toll: "Платные дороги", subs: "Подписки и связь", stripe: "Комиссия Stripe", nocame: "Клиенты не платили.", nospent: "Трат не было.", refund: "вернули", pocket: "Вернулось на баланс Thumbtack", pocketn: "снять нельзя, уйдёт на следующие лиды", pocketin: "в прибыль и долг не входит", paidby: "платил {w}", fromday: "за {d}", tip: "чаевые", other: "Без имени", gas: "Бензин при {p} за галлон", wear: "Износ, страховка, обслуживание", inside: "Что внутри мили", insiden: "оценка, к сумме не прибавляется",
+ debt: "Долг Вове по бригаде", debtn: "без дома и займов", ahead: "Вова получил вперёд", was: "Было", half: "Половина Вовы от прибыли", vspent: "Вова заплатил своими", gave: "{a} отдал {b}", vgot: "Вова сам получил от клиентов", diff: "Поправка по книге", round: "Округление до цента", keep: "Половина Вовы в резерве", keepn: "остаётся в кассе на лиды", now: "Стало", coming: "Ещё едет из Stripe", comingn: "доля Вовы {m} придёт в долг вместе с деньгами",
+ give: "Отдать Вове сейчас", giveb: "Вова должен отдать", given: "бригада, дом и займы вместе", crew: "Бригада", house: "Дом, общие покупки", loan: "Личные займы", othercur: "Займы в другой валюте", draw: "Взяли из своей доли", drawn: "личное, в расходы не входит",
+ open: "Открыт, цифры ещё меняются", closed: "Закрыт, цифры больше не меняются", said: "Сверка", ok: "сходится", question: "есть вопрос", silent: "ещё не ответил", bank: "Банк", thumbtack: "Thumbtack", agree: "сошлось", differ: "не сошлось",
+ nodays: "Дни по новому правилу ещё готовятся. Пока они на прежней странице учёта.",
+ m: { cash: "кэш", zelle: "Zelle", card: "карта", thumbtack: "Thumbtack", apple_cash: "Apple Cash" }, dat: { oleg: "Олегу", vova: "Вове" } },
+uk: { title: "Облік бригади", load: "Відкриваю облік…", nokey: "Посилання неповне. Відкрий його кнопкою з теми «💰 Финансы».", none: "Не відкрилося. Візьми свіже посилання в темі «💰 Финансы».", net: "Немає зв'язку. Показую останнє, що завантажилося.",
+ off: "Новий вигляд ще не ввімкнено. Облік відкривається за попереднім посиланням.", upd: "Оновлено {t}", stale: "HQ мовчить з {t}. Цифри могли застаріти.",
+ today: "Сьогодні", money: "Гроші", day: "День", week: "Тиждень", month: "Місяць", quarter: "Квартал", year: "Рік", all: "Усе", prev: "Раніше", next: "Пізніше", qn: "{n}-й квартал {y}", yn: "{y} рік", alln: "З {a} по {b}",
+ oleg: "Олег", vova: "Вова", plan: "За графіком", go: "Їдемо", work: "У роботі", away: "Від'їхали", wait: "Зроблено, чекаємо оплату", paid: "Оплачено", pre: "оплачено наперед", card: "гроші йдуть зі Stripe", noprice: "ціни немає", part: "уже оплачено {m}",
+ firm: "Уже твердо", firmn: "чистими за відкритий день", left: "Ще чекаємо", leftn: "у підсумок і борг не входить", home: "Дім", out: "виїзд {t}", notout: "ще не виїжджали", back: "удома з {t}", road: "у дорозі, уже {n} миль", roadn: "зафіксується, коли приїдемо", miles: "{n} миль", extra: "Магазини й дорога додому", nojobs: "На сьогодні замовлень немає.",
+ car: "Машина Вови", driven: "{n} миль проїхали", unknown: "телефон ще не надіслав дорогу", rate: "{n} миль × {r}", carn: "Рахуємо весь шлях від дому до дому, разом із магазинами.", booked: "Уже записано в книгу.", firmf: "З чого тверда сума", inbook: "У книзі за відкритий день", carf: "лише пройдені ділянки",
+ net1: "чистими", came: "Надійшло", spent: "Пішло", lead: "Ліди", mat: "Матеріали та інструмент", food: "Їжа на роботі", park: "Паркування", toll: "Платні дороги", subs: "Підписки та зв'язок", stripe: "Комісія Stripe", nocame: "Клієнти не платили.", nospent: "Витрат не було.", refund: "повернули", pocket: "Повернулося на баланс Thumbtack", pocketn: "зняти не можна, піде на наступні ліди", pocketin: "у прибуток і борг не входить", paidby: "платив {w}", fromday: "за {d}", tip: "чайові", other: "Без імені", gas: "Бензин при {p} за галон", wear: "Знос, страховка, обслуговування", inside: "Що всередині милі", insiden: "оцінка, до суми не додається",
+ debt: "Борг Вові по бригаді", debtn: "без дому та позик", ahead: "Вова отримав наперед", was: "Було", half: "Половина Вови від прибутку", vspent: "Вова заплатив своїми", gave: "{a} віддав {b}", vgot: "Вова сам отримав від клієнтів", diff: "Поправка за книгою", round: "Округлення до цента", keep: "Половина Вови в резерві", keepn: "лишається в касі на ліди", now: "Стало", coming: "Ще йде зі Stripe", comingn: "частка Вови {m} прийде в борг разом із грошима",
+ give: "Віддати Вові зараз", giveb: "Вова має віддати", given: "бригада, дім і позики разом", crew: "Бригада", house: "Дім, спільні покупки", loan: "Особисті позики", othercur: "Позики в іншій валюті", draw: "Взяли зі своєї частки", drawn: "особисте, у витрати не входить",
+ open: "Відкрито, цифри ще змінюються", closed: "Закрито, цифри більше не змінюються", said: "Звірка", ok: "сходиться", question: "є питання", silent: "ще не відповів", bank: "Банк", thumbtack: "Thumbtack", agree: "зійшлося", differ: "не зійшлося",
+ nodays: "Дні за новим правилом ще готуються. Поки вони на попередній сторінці обліку.",
+ m: { cash: "готівка", zelle: "Zelle", card: "картка", thumbtack: "Thumbtack", apple_cash: "Apple Cash" }, dat: { oleg: "Олегу", vova: "Вові" } } };
+const $ = (s) => document.querySelector(s);
+const [ID, KEY, WHO] = location.hash.slice(1).split(".");
+let lang = WHO === "v" ? "uk" : "ru", data = null, problem = "", box = "", mode = "today", view = "day", at = "";
+const opened = new Set();
+try { lang = localStorage.getItem("ddc-money-lang") || lang; } catch (e) {}
+const t = (k, v = {}) => T[lang][k].replace(/\{(\w)\}/g, (s, n) => v[n]);
+// Half a cent always goes up, whatever the binary tail of the number is.
+const cents = (n) => Math.sign(n) * Math.round(Math.abs(n) * 100 + 1e-6) / 100;
+const usd = (n) => (cents(n) < 0 ? "−" : "") + "$" + Math.abs(cents(n)).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const sg = (n) => (cents(n) > 0 ? "+" : "") + usd(n);
+const num = (n) => String(Math.round(n * 10) / 10);
+const sum = (rows, f = (o) => o.amount) => rows.reduce((s, o) => s + f(o), 0);
+const dm = (s) => s ? s.slice(8, 10) + "." + s.slice(5, 7) : "";
+const noon = (s) => new Date(s + "T12:00:00Z"), fmt = (s, o) => noon(s).toLocaleDateString(lang, { timeZone: "UTC", ...o }), cap = (s) => s[0].toUpperCase() + s.slice(1);
+const long = (s) => fmt(s, { day: "numeric", month: "long" });
+const NY = { timeZone: "America/New_York", hour: "2-digit", minute: "2-digit" };
+const clock = (ms) => new Date(ms).toLocaleTimeString(lang, NY), stamp = (s) => new Date(s).toLocaleString(lang, { ...NY, day: "2-digit", month: "2-digit" });
+// every text of the book goes in as text, never as markup
+function el(tag, cls, ...kids) { const e = document.createElement(tag); if (cls) e.className = cls; e.append(...kids.filter((k) => k !== null && k !== undefined && k !== "")); return e; }
+const row = (a, b, note, cls) => el("div", "row " + (cls || ""), el("span", "", a, note ? el("small", "", note) : null), el("span", "", b));
+const note = (s) => el("p", "note", s);
+function fold(key, cls, name, small, value, kids) {
+  const d = el("details", cls, el("summary", "", el("span", "", el("span", "", name), small ? el("small", "", small) : null), el("span", "", value)), el("div", "in", ...kids.filter(Boolean)));
+  d.open = opened.has(key); d.ontoggle = () => d.open ? opened.add(key) : opened.delete(key);
+  return d;
+}
+
+// ---- today
+function today() {
+  const d = data.live.today, rate = data.live.car.rate, mi = d.miles, cost = (n) => usd(n * rate);
+  const list = el("ol", "way"), pt = (a, b) => el("div", "pt", el("span", "", a), el("span", "", b || ""));
+  const leg = (n) => el("li", "leg", pt(t("miles", { n: num(n) }), cost(n)));
+  const road = () => el("li", "leg now", pt(t("road", { n: mi.road }), "≈ " + cost(mi.road)), el("small", "", t("roadn")));
+  list.append(el("li", d.out ? "past" : "", pt(t("home"), d.out ? t("out", { t: clock(d.out) }) : t("notout"))));
+  let driving = mi.road !== null, legs = 0;
+  for (const s of d.stops) {
+    const been = !["plan", "go"].includes(s.state);
+    if (been && s.miles) { list.append(leg(s.miles)); legs += s.miles; }
+    if (!been && driving) { list.append(road()); driving = false; }
+    const extra = s.card ? t("card") : s.paid && s.state !== "paid" ? t("pre") : !s.paid && s.got > 0 ? t("part", { m: usd(s.got) }) : "";
+    list.append(el("li", s.state === "plan" ? "" : ["paid", "wait"].includes(s.state) ? "past" : "now",
+      el("div", "pt", el("b", "", s.client), el("span", "", s.price === null ? t("noprice") : usd(s.price))),
+      el("small", "", [s.arrive ? clock(s.arrive) + (s.leave ? "–" + clock(s.leave) : "") : s.planned ? clock(s.planned) : "", s.service].filter(Boolean).join(" · ")),
+      el("span", "st " + (s.state === "away" ? "work" : s.state), t(s.state)), extra ? el("small", "", extra) : null));
+  }
+  if (driving) list.append(road());
+  if (d.back) list.append(el("li", "past", t("back", { t: clock(d.back) })));
+  const rest = Math.round((mi.firm - legs) * 10) / 10;
+  const kids = d.stops.filter((s) => s.miles && !["plan", "go"].includes(s.state)).map((s) => row("→ " + s.client, cost(s.miles), t("rate", { n: num(s.miles), r: Math.round(rate * 100) + "¢" })));
+  if (rest >= 0.1) kids.push(row(t("extra"), cost(rest), t("rate", { n: num(rest), r: Math.round(rate * 100) + "¢" })));
+  if (mi.road) kids.push(row(t("road", { n: mi.road }), "≈ " + cost(mi.road), t("roadn"), "dim"));
+  kids.push(note(t("carn") + (d.booked ? " " + t("booked") : "")));
+  const col = (cls, a, b, c) => el("div", cls, el("span", "", a), el("strong", b < 0 ? "minus" : "", usd(b)), el("small", "", c));
+  return [el("div", "two", col("", t("firm"), d.firm, t("firmn")), col("soft", t("left"), d.left, t("leftn"))),
+    d.stops.length ? list : note(t("nojobs")),
+    d.stops.length ? fold("t-car", "top", t("car"), mi.known ? t("driven", { n: num(mi.firm) }) : t("unknown"), usd(d.car), kids) : null,
+    fold("t-firm", "top", t("firmf"), "", usd(d.firm), [row(t("inbook"), usd(d.base)), d.booked ? null : row(t("car"), usd(-d.car), t("carf")), row(t("firm"), usd(d.firm), "", "sum")]),
+    give()];
+}
+function give() {
+  const g = data.live.give, back = g.total < -0.004;
+  return fold("give", "top", t(back ? "giveb" : "give"), t("given"), usd(Math.abs(g.total)), [row(t("crew"), usd(g.crew)), row(t("house"), sg(g.house)), row(t("loan"), sg(g.loan)), g.keep ? row(t("keep"), usd(-g.keep), t("keepn")) : null, row(t(back ? "giveb" : "give"), usd(Math.abs(g.total)), "", "sum"),
+    ...Object.entries(g.other).map(([c, n]) => row(t("othercur"), n.toLocaleString(lang) + " " + c, "", "dim")), g.coming ? note(t("comingn", { m: usd(g.coming) })) : null]);
+}
+
+// ---- days and periods. The figures of a day are HQ's own: a period only adds its days up.
+const IN = ["income", "tip"], OUT = ["fee", "expense"], CATS = ["lead", "car", "mat", "food", "park", "toll", "subs", "stripe"];
+const monday = (s) => { const d = noon(s); d.setUTCDate(d.getUTCDate() - (d.getUTCDay() + 6) % 7); return d.toISOString().slice(0, 10); };
+const quarter = (s) => Math.ceil(s.slice(5, 7) / 3);
+const KEYS = { day: (s) => s, week: monday, month: (s) => s.slice(0, 7), quarter: (s) => s.slice(0, 4) + "-Q" + quarter(s), year: (s) => s.slice(0, 4), all: () => "all" };
+const NAME = { day: (d) => cap(fmt(d[0].day, { weekday: "long", day: "numeric", month: "long" })), week: (d) => long(d[0].day) + " – " + long(d.at(-1).day), month: (d) => cap(fmt(d[0].day, { month: "long" })) + " " + d[0].day.slice(0, 4),
+  quarter: (d) => t("qn", { n: quarter(d[0].day), y: d[0].day.slice(0, 4) }), year: (d) => t("yn", { y: d[0].day.slice(0, 4) }), all: (d) => t("alln", { a: dm(d[0].day), b: dm(d.at(-1).day) }) };
+const by = (rows, f) => { const m = new Map(); for (const o of rows) m.set(f(o), [...(m.get(f(o)) || []), o]); return m; };
+function said(s) {
+  return s && ["oleg", "vova"].map((p) => row(t(p), t((s[p] && (s[p].answer || s[p])) === "ok" ? "ok" : s[p] ? "question" : "silent")));
+}
+function money() {
+  const days = data.live.days;
+  if (!days || !days.length) return [note(t("nodays")), give()];
+  const all = days.slice().sort((a, b) => a.day < b.day ? -1 : 1), groups = [...by(all, (d) => KEYS[view](d.day)).values()];
+  let i = groups.findIndex((g) => g.some((d) => d.day === at)); if (i < 0) i = groups.length - 1;
+  const g = groups[i], one = view === "day", last = g.at(-1), rows = g.flatMap((d) => d.rows.map((o) => ({ ...o, on: d.day })));
+  const go = (n) => { at = groups[n].at(-1).day; draw(); };
+  $("#head h1").textContent = NAME[view](g);
+  $("#prev").disabled = !i; $("#next").disabled = i === groups.length - 1; $("#prev").onclick = () => go(i - 1); $("#next").onclick = () => go(i + 1);
+  bars(groups, i, go);
+  const came = rows.filter((o) => IN.includes(o.kind)), spent = rows.filter((o) => OUT.includes(o.kind) && !o.pocket), pocket = rows.filter((o) => OUT.includes(o.kind) && o.pocket), net = sum(g, (d) => d.net), total = (k) => sum(g, (d) => d[k]);
+  const when = (o) => one ? (o.day && o.day !== o.on ? t("fromday", { d: dm(o.day) }) : "") : dm(o.on);
+  const line = (name, o, sign = 1) => row(name, usd(sign * o.amount), [when(o), T[lang].m[o.method], OUT.includes(o.kind) ? o.amount < 0 ? t("refund") : t("paidby", { w: t(o.who) }) : "", IN.includes(o.kind) ? o.kind === "tip" ? t("tip") : o.note : ""].filter(Boolean).join(" · "));
+  const clients = [...by(came, (o) => o.client || t("other"))].map(([n, x]) => x.length === 1 ? line(n, x[0]) : fold("j-" + n, "", n, "", usd(sum(x)), x.map((o) => line(o.note || t(o.kind === "tip" ? "tip" : "came"), o))));
+  const cats = CATS.map((c) => { const x = spent.filter((o) => (o.cat || "mat") === c); return x.length ? fold("c-" + c, "", t(c), "", usd(sum(x)), [...x.map((o) => line(o.note || t(c), o)), c === "car" ? inside(sum(x)) : null]) : null; }).filter(Boolean);
+  const pays = rows.filter((o) => o.kind === "payout"), draws = rows.filter((o) => o.kind === "draw"), to = (o) => o.to || (o.who === "oleg" ? "vova" : "oleg");
+  const vspent = sum(spent.filter((o) => o.who === "vova")), vgot = sum(came.filter((o) => o.who === "vova")), was = g[0].debt_was, now = last.debt_now, half = total("half");
+  const diff = cents(now - was - half - vspent + vgot + sum(pays, (o) => to(o) === "vova" ? o.amount : -o.amount));
+  const period = (data.live.periods || []).find((p) => p.kind === view && p.key === KEYS[view](last.day)), state = one ? last.state : period && period.state, word = one ? last.said : period && period.said;
+  return [el("div", "net" + (net < 0 ? " neg" : ""), el("strong", "", usd(net)), el("small", "", [t("net1"), state ? t(state).toLowerCase() : ""].filter(Boolean).join(" · "))),
+    fold("came", "top", t("came"), "", usd(total("came")), clients.length ? clients : [note(t("nocame"))]),
+    pocket.length ? fold("pocket", "top", t("pocket"), t("pocketn"), usd(-sum(pocket)), [...pocket.map((o) => row(o.note || t("lead"), usd(-o.amount), when(o))), note(t("pocketin"))]) : null,
+    fold("spent", "top", t("spent"), "", usd(total("spent")), cats.length ? cats : [note(t("nospent"))]),
+    fold("debt", "top", t("debt"), now < -0.004 ? t("ahead") : t("debtn"), usd(now), [row(t("was"), usd(was)), row(t("half"), sg(half)), row(t("vspent"), sg(vspent)), vgot ? row(t("vgot"), usd(-vgot)) : null,
+      ...pays.map((o) => row(t("gave", { a: t(o.who), b: T[lang].dat[to(o)] }), sg(to(o) === "vova" ? -o.amount : o.amount), when(o))), Math.abs(diff) >= 0.02 ? row(t(Math.abs(diff) <= g.length * 0.01 ? "round" : "diff"), sg(diff)) : null, row(t("now"), usd(now), "", "sum")]),
+    draws.length ? fold("draw", "top", t("draw"), t("drawn"), usd(sum(draws)), [...by(draws, (o) => o.who)].map(([p, x]) => row(t(p), usd(sum(x))))) : null,
+    last === all.at(-1) ? give() : null,
+    word ? fold("said", "top", t("said"), "", "", [...said(word), ...Object.entries((period && period.checks) || {}).map(([k, v]) => row(T[lang][k] && typeof T[lang][k] === "string" ? t(k) : k, t(v === true || v === "ok" ? "agree" : "differ")))]) : null];
+}
+function inside(cost) {
+  const c = data.live.car, gas = cost / c.rate * c.gas / c.mpg;
+  return fold("mile", "", t("inside"), t("insiden"), "", [row(t("gas", { p: usd(c.gas) }), usd(gas), "", "dim"), row(t("wear"), usd(cost - gas), "", "dim")]);
+}
+function bars(groups, i, go) {
+  const box = $("#bars"), shown = groups.slice(-60), first = groups.length - shown.length, top = Math.max(1, ...shown.map((g) => Math.abs(sum(g, (d) => d.net))));
+  box.replaceChildren(...(view === "all" ? [] : shown.map((g, k) => {
+    const n = sum(g, (d) => d.net), b = el("b"), up = n >= 0, h = Math.max(2, Math.abs(n) / top * (up ? 56 : 28));
+    b.style.height = h + "px"; b.style[up ? "bottom" : "top"] = up ? "34%" : "66%";
+    const d = g.at(-1).day, button = el("button", up ? "" : "neg", el("i", "", b), el("span", "", view === "quarter" ? "Q" + quarter(d) : view === "year" ? d.slice(0, 4) : view === "month" ? d.slice(5, 7) + "." + d.slice(2, 4) : view === "week" ? dm(g[0].day) : String(+d.slice(8))));
+    button.setAttribute("aria-pressed", first + k === i); button.setAttribute("aria-label", NAME[view](g) + ": " + usd(n)); button.onclick = () => go(first + k);
+    return button;
+  })));
+  const on = box.querySelector("[aria-pressed=true]"); if (on) box.scrollLeft = on.offsetLeft - box.clientWidth / 2;
+}
+
+// ---- the page
+function draw() {
+  document.documentElement.lang = lang; document.title = t("title") + " | Double Duty Crew";
+  for (const b of $("#lang").children) b.setAttribute("aria-pressed", b.dataset.l === lang);
+  const s = $("#state"), old = data && Date.now() - Date.parse(data.updated) > 2 * 3600e3, ready = !!(data && data.live);
+  s.className = old || (problem && !data) ? "bad" : "";
+  s.textContent = !data ? t(problem || "load") : t(old ? "stale" : "upd", { t: stamp(data.updated) }) + (problem ? ". " + t(problem) : "");
+  const days = ready && mode === "money" && !!(data.live.days || []).length;
+  $("#mode").hidden = !ready; $("#tabs").hidden = $("#head").hidden = !days;
+  if (!days) $("#bars").replaceChildren();
+  for (const b of $("#mode").children) { b.textContent = t(b.dataset.m); b.setAttribute("aria-pressed", b.dataset.m === mode); b.onclick = () => { mode = b.dataset.m; draw(); }; }
+  $("#tabs").replaceChildren(...Object.keys(KEYS).map((v) => { const b = el("button", "", t(v)); b.setAttribute("aria-pressed", v === view); b.onclick = () => { view = v; draw(); }; return b; }));
+  $("#prev").setAttribute("aria-label", t("prev")); $("#next").setAttribute("aria-label", t("next"));
+  if (data) $("#page").replaceChildren(...(ready ? (mode === "today" ? today() : money()).filter(Boolean) : [note(t("off"))]));
+}
+const raw = (s) => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
+async function load() {
+  if (!ID || !KEY) { problem = "nokey"; return draw(); }
+  try {
+    const r = await fetch("/api/money?id=" + encodeURIComponent(ID), { cache: "no-store" });
+    if (r.status === 404) { problem = "none"; return draw(); }
+    if (!r.ok) throw new Error("http");
+    const got = (await r.json()).box, same = got === box && !problem;
+    problem = "";
+    if (same) return;
+    const b = raw(got);
+    try {
+      const key = await crypto.subtle.importKey("raw", raw(KEY), "AES-GCM", false, ["decrypt"]);
+      data = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: b.slice(0, 12) }, key, b.slice(12))));
+    } catch (e) { problem = "none"; return draw(); }
+    box = got;
+    draw();
+  } catch (e) { problem = "net"; draw(); }
+}
+$("#lang").onclick = (e) => { const l = e.target.dataset.l; if (!l) return; lang = l; try { localStorage.setItem("ddc-money-lang", l); } catch (x) {} draw(); };
+draw(); load();
+setInterval(() => { if (!document.hidden) load(); }, 60000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
+</script>
+</body>
+</html>
