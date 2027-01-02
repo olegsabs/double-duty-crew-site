@@ -482,6 +482,13 @@ DIST.update(EXTRA_DIST)
 HOUSE_TOWNS = {"golden-beach"}
 CS_Q2_HOUSES = {"en": "Can you drill the concrete walls in {c} houses?", "ru": "Сверлите бетонные стены в домах {c}?",
                 "uk": "Свердлите бетонні стіни в будинках {c}?", "es": "¿Pueden perforar las paredes de concreto de las casas de {c}?"}
+# Furniture assembly there: no building trash room. lang -> (old "do" line, new line, answer to the boxes question)
+CS_HOUSES_FURNITURE = {
+    "en": ("Packaging broken down and taken to your building's trash room", "Packaging broken down and left with your bins", "Yes. Packaging is broken down and left with your bins or at the curb, as you prefer."),
+    "ru": ("Упаковку разбираем и относим в мусорную комнату здания", "Упаковку разбираем и складываем у ваших мусорных баков", "Да. Упаковку разбираем и складываем у ваших мусорных баков или у обочины, как вам удобнее."),
+    "uk": ("Пакування розбираємо і відносимо у сміттєву кімнату будівлі", "Пакування розбираємо і складаємо біля ваших сміттєвих баків", "Так. Пакування розбираємо і складаємо біля ваших сміттєвих баків або біля узбіччя, як вам зручніше."),
+    "es": ("Desarmamos el embalaje y lo llevamos al cuarto de basura del edificio", "Desarmamos el embalaje y lo dejamos junto a sus botes de basura", "Sí. Desarmamos el embalaje y lo dejamos junto a sus botes de basura o en la acera, como usted prefiera."),
+}
 CS_CITIES = ["sunny-isles-beach", "bal-harbour", "aventura", "golden-beach", "hallandale-beach",
              "miami-beach", "fort-lauderdale", "hollywood"]
 
