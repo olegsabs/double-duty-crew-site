@@ -2666,7 +2666,8 @@ def city_service_page(lang, area, svc_slug):
     d = G.DIST[area["slug"]][lang]
     path, paths = cs_url(lang, area["slug"], svc_slug), {l: cs_url(l, area["slug"], svc_slug) for l in LANGS}
     lead = ct["lead"].format(c=city, d=d)
-    faq = [(ct["q1"].format(c=city), ct["a1"]), (ct["q2"].format(c=city), ct["a2"])]
+    q2 = G.CS_Q2_HOUSES[lang] if svc_slug == "tv-mounting" and area["slug"] in G.HOUSE_TOWNS else ct["q2"]
+    faq = [(ct["q1"].format(c=city), ct["a1"]), (q2.format(c=city), ct["a2"])]
     do = "".join(f"<li>{escape(x)}</li>" for x in s[lang]["do"])
     pts = "".join(f"<li>{escape(x)}</li>" for x in area[lang]["pts"])
     answers = link_list([(a[lang]["q"], answer_url(lang, a["slug"])) for a in G.ANSWERS if svc_slug in a["services"]])

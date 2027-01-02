@@ -569,6 +569,15 @@
    "ru": "Отметьте диагональ и стену своего телевизора, увидите цену работы",
    "uk": "Позначте діагональ і стіну свого телевізора, побачите ціну роботи",
    "es": "Marque el tamaño y la pared de su TV, vea el precio del trabajo"
+  },
+  {
+   "at": "s1",
+   "kind": "also",
+   "to": "/answers/soundbar-distance-below-tv/",
+   "en": "Soundbar from the same brand? The gap its maker asks for",
+   "ru": "Саундбар той же марки? Какой зазор просит производитель",
+   "uk": "Саундбар тієї ж марки? Яку відстань просить виробник",
+   "es": "¿Barra de sonido de la misma marca? El espacio que pide"
   }
  ],
  "/tv/projector-screen-installation/": [
@@ -598,6 +607,15 @@
    "ru": "Решили всё-таки взять телевизор? Цена по диагонали и стене",
    "uk": "Вирішили все-таки взяти телевізор? Ціна за діагоналлю і стіною",
    "es": "¿Al final prefiere un TV? El precio según tamaño y pared"
+  },
+  {
+   "at": "h1",
+   "kind": "also",
+   "to": "/answers/how-high-to-hang-curtain-rods/",
+   "en": "Curtains to darken the room? How high the rod goes",
+   "ru": "Нужны шторы, чтобы затемнить комнату? Высота карниза",
+   "uk": "Потрібні штори, щоб затемнити кімнату? Висота карниза",
+   "es": "¿Cortinas para oscurecer la sala? A qué altura va la barra"
   }
  ],
  "/tv/big-tv-86-inch-and-up/": [
@@ -665,6 +683,15 @@
    "ru": "Соберите список: сколько стоит каждая мелочь",
    "uk": "Складіть список: скільки коштує кожна дрібниця",
    "es": "Haga su lista: cuánto cuesta cada arreglo"
+  },
+  {
+   "at": "s1",
+   "kind": "also",
+   "to": "/answers/closet-door-off-track/",
+   "en": "Closet door off its track? One more line for your list",
+   "ru": "Дверь шкафа сошла с рельса? Добавьте её в список",
+   "uk": "Двері шафи зійшли з рейки? Додайте їх до списку",
+   "es": "¿La puerta del clóset se salió del riel? Añádala a la lista"
   }
  ],
  "/answers/door-sticks-wont-latch-fix/": [
@@ -694,6 +721,15 @@
    "ru": "Двери, петли шкафов, дыры в стене: цена каждой починки",
    "uk": "Двері, петлі шаф, дірки в стіні: ціна кожного ремонту",
    "es": "Puertas, bisagras de gabinetes, huecos en la pared: el precio de cada arreglo"
+  },
+  {
+   "at": "s1",
+   "kind": "same",
+   "to": "/answers/closet-door-off-track/",
+   "en": "Closet door came off its track? How to put it back",
+   "ru": "Дверь шкафа сошла с рельса? Как поставить обратно",
+   "uk": "Двері шафи зійшли з рейки? Як поставити назад",
+   "es": "¿La puerta del clóset se salió del riel? Cómo ponerla"
   }
  ],
  "/answers/sliding-glass-door-hard-to-slide/": [
@@ -866,6 +902,15 @@
    "ru": "Остальное из списка: сколько стоит каждое дело",
    "uk": "Решта списку: скільки коштує кожна справа",
    "es": "El resto de la lista: cuánto cuesta cada cosa"
+  },
+  {
+   "at": "s3",
+   "kind": "same",
+   "to": "/answers/how-much-weight-drywall-anchors-hold/",
+   "en": "Drywall behind the towel bar? Weight chart for anchors",
+   "ru": "За держателем гипсокартон? Таблица веса для дюбелей",
+   "uk": "За тримачем гіпсокартон? Таблиця ваги для дюбелів",
+   "es": "¿Drywall detrás del toallero? Tabla de peso de anclajes"
   }
  ],
  "/answers/handyman-vs-licensed-pro-florida/": [
@@ -1370,6 +1415,15 @@
    "ru": "Металлические стойки в стене кондо: как их находим и что на них держится",
    "uk": "Металеві стійки у стіні кондо: як їх знаходимо і що на них тримається",
    "es": "Montantes de metal en la pared del condominio: cómo los encontramos y qué sostienen"
+  },
+  {
+   "at": "s6",
+   "kind": "same",
+   "to": "/answers/anchor-furniture-concrete-wall/",
+   "en": "Concrete wall behind it? How to anchor furniture there",
+   "ru": "За ним бетонная стена? Как закрепить мебель к бетону",
+   "uk": "За ним бетонна стіна? Як закріпити меблі до бетону",
+   "es": "¿Detrás hay concreto? Cómo anclar ahí un mueble"
   }
  ],
  "/answers/ikea-besta-wall-mount/": [
@@ -1390,6 +1444,24 @@
    "ru": "Посмотрите, сколько стоит сборка мебели",
    "uk": "Подивіться, скільки коштує збирання меблів",
    "es": "Vea cuánto cuesta armar sus muebles"
+  },
+  {
+   "at": "s4",
+   "kind": "same",
+   "to": "/answers/anchor-furniture-concrete-wall/",
+   "en": "The wall is concrete? Drill, plug and screw for furniture",
+   "ru": "Стена бетонная? Какие бур, дюбель и шуруп для мебели",
+   "uk": "Стіна бетонна? Які бур, дюбель і шуруп для меблів",
+   "es": "¿La pared es de concreto? Broca, anclaje y tornillo"
+  },
+  {
+   "at": "s5",
+   "kind": "same",
+   "to": "/answers/how-much-weight-drywall-anchors-hold/",
+   "en": "Only drywall there? How many pounds one anchor takes",
+   "ru": "Там только гипсокартон? Сколько фунтов держит дюбель",
+   "uk": "Там лише гіпсокартон? Скільки фунтів тримає дюбель",
+   "es": "¿Solo hay drywall? Cuántas libras aguanta un anclaje"
   }
  ],
  "/answers/blackout-curtains-sliding-glass-door/": [
@@ -1410,6 +1482,15 @@
    "ru": "Посмотрите наши цены на монтаж",
    "uk": "Подивіться наші ціни на монтаж",
    "es": "Vea nuestros precios de montaje"
+  },
+  {
+   "at": "s2",
+   "kind": "same",
+   "to": "/answers/how-high-to-hang-curtain-rods/",
+   "en": "Rod height for 84, 96 and 108-inch curtains",
+   "ru": "Высота карниза для штор 84, 96 и 108 дюймов",
+   "uk": "Висота карниза для штор 84, 96 і 108 дюймів",
+   "es": "Altura de la barra para cortinas de 84, 96 y 108"
   }
  ],
  "/answers/outlet-behind-tv/": [
@@ -1477,6 +1558,227 @@
    "ru": "Выберите размер телевизора и стену, увидите цену",
    "uk": "Оберіть розмір телевізора і стіну, побачите ціну",
    "es": "Elija el tamaño del TV y la pared y vea el precio"
+  },
+  {
+   "at": "s1",
+   "kind": "same",
+   "to": "/answers/mount-tv-plaster-wall-miami-beach/",
+   "en": "An older building with plaster walls? How to tell what is inside",
+   "ru": "Старый дом со штукатуркой? Как понять, что внутри стены",
+   "uk": "Старий будинок зі штукатуркою? Як зрозуміти, що в стіні",
+   "es": "¿Edificio antiguo con paredes de yeso? Cómo saber qué hay dentro"
+  }
+ ],
+ "/answers/how-high-to-hang-curtain-rods/": [
+  {
+   "at": "s6",
+   "kind": "same",
+   "to": "/answers/blackout-curtains-sliding-glass-door/",
+   "en": "A sliding glass door? Blackout curtains: which rod to buy",
+   "ru": "Раздвижная дверь? Шторы блэкаут: какой карниз купить",
+   "uk": "Розсувні двері? Штори блекаут: який карниз купити",
+   "es": "¿Puerta corrediza? Cortinas blackout: qué barra comprar"
+  },
+  {
+   "at": "a",
+   "kind": "price",
+   "to": "/answers/curtain-rods-blinds-concrete-condo/",
+   "en": "Several windows? See the price of rods and blinds",
+   "ru": "Окон несколько? Цены на карнизы и жалюзи",
+   "uk": "Вікон кілька? Ціни на карнизи та жалюзі",
+   "es": "¿Varias ventanas? Vea precios de barras y persianas"
+  },
+  {
+   "at": "end",
+   "kind": "down",
+   "to": "/services/tv-mounting/",
+   "en": "See our wall mounting prices",
+   "ru": "Посмотрите наши цены на монтаж",
+   "uk": "Подивіться наші ціни на монтаж",
+   "es": "Vea nuestros precios de montaje"
+  }
+ ],
+ "/answers/soundbar-distance-below-tv/": [
+  {
+   "at": "s4",
+   "kind": "same",
+   "to": "/tv/how-high-to-mount-tv/",
+   "en": "How high the TV itself should go: chart by screen size",
+   "ru": "На какой высоте вешать сам телевизор: таблица по диагонали",
+   "uk": "На якій висоті вішати сам телевізор: таблиця за діагоналлю",
+   "es": "A qué altura va el TV: tabla por tamaño de pantalla"
+  },
+  {
+   "at": "s5",
+   "kind": "same",
+   "to": "/answers/tv-mount-loose-tilting-forward/",
+   "en": "The TV mount itself moves? Check this before adding weight",
+   "ru": "Сам кронштейн шатается? Проверьте до того, как вешать ещё",
+   "uk": "Сам кронштейн хитається? Перевірте, перш ніж вішати ще",
+   "es": "¿El soporte se mueve? Revíselo antes de agregar peso"
+  },
+  {
+   "at": "end",
+   "kind": "down",
+   "to": "/services/tv-mounting/",
+   "en": "Tick your TV size and the soundbar, see one price",
+   "ru": "Отметьте диагональ и саундбар, увидите общую цену",
+   "uk": "Позначте діагональ і саундбар, побачите загальну ціну",
+   "es": "Marque su TV y la barra de sonido, vea un solo precio"
+  }
+ ],
+ "/answers/tv-mount-loose-tilting-forward/": [
+  {
+   "at": "s2",
+   "kind": "same",
+   "to": "/tv/tv-mount-types-fixed-tilt-full-motion/",
+   "en": "Fixed, tilting or full-motion: which mount moves and how",
+   "ru": "Фиксированный, наклонный, поворотный: что и как двигается",
+   "uk": "Фіксований, похилий, поворотний: що і як рухається",
+   "es": "Fijo, inclinable o articulado: qué soporte se mueve y cómo"
+  },
+  {
+   "at": "s5",
+   "kind": "same",
+   "to": "/answers/mount-tv-plaster-wall-miami-beach/",
+   "en": "Old plaster instead of drywall? Find out what is behind it",
+   "ru": "Не гипсокартон, а старая штукатурка? Узнайте, что за ней",
+   "uk": "Не гіпсокартон, а стара штукатурка? Дізнайтеся, що за нею",
+   "es": "¿Yeso antiguo y no drywall? Averigüe qué hay detrás"
+  },
+  {
+   "at": "s6",
+   "kind": "same",
+   "to": "/answers/mount-tv-concrete-wall-condo/",
+   "en": "Mounting a TV on a concrete condo wall: how it is done",
+   "ru": "Телевизор на бетонной стене кондо: как это делают",
+   "uk": "Телевізор на бетонній стіні кондо: як це роблять",
+   "es": "TV en una pared de concreto: cómo se hace"
+  },
+  {
+   "at": "end",
+   "kind": "down",
+   "to": "/services/tv-mounting/",
+   "en": "New mount instead? See the price for your TV size",
+   "ru": "Нужен новый кронштейн? Цена для вашей диагонали",
+   "uk": "Потрібен новий кронштейн? Ціна для вашої діагоналі",
+   "es": "¿Mejor uno nuevo? Vea el precio para su TV"
+  }
+ ],
+ "/answers/how-much-weight-drywall-anchors-hold/": [
+  {
+   "at": "a",
+   "kind": "price",
+   "to": "/answers/floating-shelves-concrete-wall-cost/",
+   "en": "Shelves on concrete or drywall: what the job costs",
+   "ru": "Полки на бетон или гипсокартон: сколько стоит работа",
+   "uk": "Полиці на бетон чи гіпсокартон: скільки коштує робота",
+   "es": "Repisas en concreto o drywall: cuánto cuesta el trabajo"
+  },
+  {
+   "at": "s6",
+   "kind": "same",
+   "to": "/answers/tv-mount-loose-tilting-forward/",
+   "en": "TV mount already loose in the drywall? What to check",
+   "ru": "Кронштейн телевизора шатается в гипсокартоне? Что проверить",
+   "uk": "Кронштейн телевізора хитається в гіпсокартоні? Що перевірити",
+   "es": "¿El soporte del TV ya está flojo en el drywall? Qué revisar"
+  },
+  {
+   "at": "end",
+   "kind": "down",
+   "to": "/services/small-repairs/",
+   "en": "See the prices for shelves, pictures and small repairs",
+   "ru": "Посмотрите цены на полки, картины и мелкий ремонт",
+   "uk": "Подивіться ціни на полиці, картини та дрібний ремонт",
+   "es": "Vea precios de repisas, cuadros y reparaciones"
+  }
+ ],
+ "/answers/closet-door-off-track/": [
+  {
+   "at": "a",
+   "kind": "price",
+   "to": "/answers/door-sticks-wont-latch-fix/",
+   "en": "A regular door rubs or will not latch? What the fix costs",
+   "ru": "Обычная дверь трёт или не закрывается? Сколько стоит",
+   "uk": "Звичайні двері труть чи не зачиняються? Скільки коштує",
+   "es": "¿Una puerta común roza o no cierra? Cuánto cuesta"
+  },
+  {
+   "at": "end",
+   "kind": "down",
+   "to": "/services/small-repairs/",
+   "en": "More small jobs waiting? See the price of each",
+   "ru": "Накопились мелкие дела? Посмотрите цену каждого",
+   "uk": "Назбиралися дрібні справи? Подивіться ціну кожної",
+   "es": "¿Más arreglos pendientes? Vea el precio de cada uno"
+  }
+ ],
+ "/answers/anchor-furniture-concrete-wall/": [
+  {
+   "at": "a",
+   "kind": "same",
+   "to": "/answers/baby-proofing-anchor-furniture-tv/",
+   "en": "Small children at home? What else to secure besides furniture",
+   "ru": "Дома маленькие дети? Что закрепить, кроме мебели",
+   "uk": "Удома малі діти? Що закріпити, крім меблів",
+   "es": "¿Niños pequeños en casa? Qué más asegurar además de los muebles"
+  },
+  {
+   "at": "s1",
+   "kind": "same",
+   "to": "/answers/how-much-weight-drywall-anchors-hold/",
+   "en": "Turns out to be drywall? How much one anchor holds",
+   "ru": "Оказался гипсокартон? Сколько держит один дюбель",
+   "uk": "Виявився гіпсокартон? Скільки тримає один дюбель",
+   "es": "¿Resultó ser drywall? Cuánto aguanta un anclaje"
+  },
+  {
+   "at": "end",
+   "kind": "down",
+   "to": "/services/furniture-assembly/",
+   "en": "New furniture to build and anchor? See prices by model",
+   "ru": "Мебель ещё надо собрать? Посмотрите цены по модели",
+   "uk": "Меблі ще треба скласти? Подивіться ціни за моделлю",
+   "es": "¿Falta armar el mueble? Vea precios por modelo"
+  }
+ ],
+ "/answers/mount-tv-plaster-wall-miami-beach/": [
+  {
+   "at": "a",
+   "kind": "same",
+   "to": "/answers/mount-tv-concrete-wall-condo/",
+   "en": "Bare concrete or block instead of plaster? How a TV goes up",
+   "ru": "Не штукатурка, а бетон или блок? Как вешают телевизор",
+   "uk": "Не штукатурка, а бетон чи блок? Як вішають телевізор",
+   "es": "¿Concreto o bloque en vez de yeso? Cómo se cuelga el TV"
+  },
+  {
+   "at": "s1",
+   "kind": "same",
+   "to": "/answers/mount-tv-metal-studs-condo/",
+   "en": "Metal studs behind the wall? Which mounts are allowed",
+   "ru": "За стеной металлические стойки? Какой кронштейн можно",
+   "uk": "За стіною металеві стійки? Який кронштейн можна",
+   "es": "¿Montantes de metal tras la pared? Qué soporte se permite"
+  },
+  {
+   "at": "note",
+   "kind": "also",
+   "to": "/answers/soundbar-distance-below-tv/",
+   "en": "A soundbar under the TV too? How many inches to leave",
+   "ru": "Под телевизором будет саундбар? Какой оставить зазор",
+   "uk": "Під телевізором буде саундбар? Яку лишити відстань",
+   "es": "¿También barra de sonido? Cuántas pulgadas dejar"
+  },
+  {
+   "at": "end",
+   "kind": "down",
+   "to": "/services/tv-mounting/",
+   "en": "Prices by TV size, before you send the photo",
+   "ru": "Цены по диагонали, ещё до того как вы пришлёте фото",
+   "uk": "Ціни за діагоналлю, ще до того як ви надішлете фото",
+   "es": "Precios por tamaño de TV, antes de enviar la foto"
   }
  ]
 }
