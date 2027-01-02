@@ -446,4 +446,415 @@ ANSWERS3 = [
             "note": "No tocamos llaves, válvulas de ducha ni tuberías; eso es para un plomero con licencia.",
         },
     },
+    {'slug': 'mount-tv-metal-studs-condo',
+     'updated': '2027-01-02',
+     'services': ['tv-mounting'],
+     'sources': [('SANUS, steel stud kit manual', 'https://shop.sanus.com/assets/products/ssmk1/documents/SSMK1_manual_6901_002390.pdf')],
+     'en': {'title': 'How to Mount a TV on Metal Studs in a Condo',
+            'desc': 'Yes, with a flat or tilting mount and hardware made for steel studs. What the wall needs, what to avoid, and our price: a metal stud wall adds $[W1a].',
+            'q': 'Can you mount a TV on metal studs?',
+            'a': 'Yes, if the mount and its hardware are made for steel studs and the TV is within their weight limit. A flat or tilting mount is the safer choice, because an arm pulls on the wall. At '
+                 'Double Duty Crew mounting one TV up to 55 inches on your mount is $[W1], 56-65 inches is $[W1L], and a metal-stud wall adds $[W1a].',
+            'steps': ['Find out what the wall is. In condo towers here the outside walls are usually concrete or block, while the walls between rooms are often drywall on metal studs. Not sure? Send us '
+                      'a photo of the wall.',
+                      'Look at the stud and the drywall. SANUS, for its steel stud kit, asks for 2x4 studs of at least 25 gauge and drywall at least 1/2 inch thick on each side. Other makers set their '
+                      'own limits.',
+                      'Use the hardware the mount maker names for steel. The SANUS kit goes into the center of the studs, and its manual says it was not designed to be used in drywall alone. The kit '
+                      'fits only the SANUS mounts listed in that manual.',
+                      'Add up the weight: TV, mount and anything attached to them. SANUS says the wall must hold five times the weight of the TV and mount together, and it gives a separate limit for '
+                      'each of its mounts.',
+                      "Think twice about a full-motion arm, and check its maker's rule. SANUS does not recommend one in steel studs, because the studs can twist. Peerless-AV allows some of its arms "
+                      'there, but only with its own metal stud wall plate and up to the weight printed for that arm. With no such part for your mount, choose a flat or tilting one, or a concrete wall.',
+                      'Want a full-motion mount on metal studs? Send a photo of the wall and the mount model first. You pay after the job, and wall mounting has a 12-month guarantee.'],
+            'note': "The numbers from SANUS are for its own kit, not for every mount. If the wall does not meet the maker's conditions, we suggest another wall or another mount."},
+     'es': {'title': 'Instalar un TV en montantes metálicos en un condominio',
+            'desc': 'Sí, con un soporte fijo o inclinable y herrajes para montantes metálicos. Qué necesita la pared, qué evitar y nuestro precio: suma $[W1a].',
+            'q': '¿Se puede instalar un TV en montantes metálicos?',
+            'a': 'Sí, si el soporte y sus herrajes están hechos para montantes metálicos y el TV no pasa del peso permitido. Un soporte fijo o inclinable es la opción más segura, porque un brazo tira de '
+                 'la pared. En Double Duty Crew instalar un TV de hasta 55 pulgadas en su soporte cuesta $[W1], de 56 a 65 pulgadas $[W1L], y una pared con montantes metálicos suma $[W1a].',
+            'steps': ['Averigüe de qué es la pared. En las torres de condominios de aquí las paredes exteriores suelen ser de concreto o bloque, y las que separan los cuartos son a menudo de drywall '
+                      'sobre montantes metálicos. ¿No está seguro? Envíenos una foto de la pared.',
+                      'Revise el montante y el drywall. Para su kit de montantes de acero, SANUS pide montantes 2x4 de calibre 25 como mínimo y drywall de al menos 1/2 pulgada (13 mm) en cada lado. '
+                      'Otros fabricantes ponen sus propios límites.',
+                      'Use los herrajes que el fabricante del soporte indica para acero. El kit de SANUS va en el centro de los montantes, y su manual dice que no fue diseñado para usarse solo en '
+                      'drywall. El kit sirve únicamente para los soportes SANUS que figuran en ese manual.',
+                      'Sume el peso: el TV, el soporte y lo que lleven sujeto. SANUS dice que la pared debe aguantar cinco veces el peso del TV y el soporte juntos, y da un límite distinto para cada uno '
+                      'de sus soportes.',
+                      'Piense dos veces antes de elegir un brazo articulado y revise la regla de su fabricante. SANUS no lo recomienda en montantes de acero, porque se pueden torcer. Peerless-AV permite '
+                      'algunos de sus brazos, pero solo con su propia placa para montantes metálicos y hasta el peso indicado para ese brazo. Si su soporte no tiene esa pieza, elija uno fijo o '
+                      'inclinable, o una pared de concreto.',
+                      '¿Quiere un soporte articulado sobre montantes metálicos? Envíe primero una foto de la pared y el modelo del soporte. Usted paga después del trabajo, y la instalación en pared '
+                      'tiene 12 meses de garantía.'],
+            'note': 'Las cifras de SANUS son para su propio kit, no para cualquier soporte. Si la pared no cumple las condiciones del fabricante, le proponemos otra pared u otro soporte.'},
+     'ru': {'title': 'Телевизор на гипсокартон с металлическим профилем',
+            'desc': 'Можно, если кронштейн и крепёж рассчитаны на стальной профиль. Какой должна быть стена, чего избегать и цена: такая стена +$[W1a].',
+            'q': 'Можно ли повесить телевизор на металлический профиль?',
+            'a': 'Можно, если кронштейн и крепёж рассчитаны на стальной профиль, а телевизор не тяжелее, чем они допускают. Надёжнее фиксированный или наклонный кронштейн: выдвижная рука тянет стену на '
+                 'себя. В Double Duty Crew монтаж одного телевизора до 55 дюймов на ваш кронштейн стоит $[W1], 56–65 дюймов $[W1L], стена на металлическом профиле +$[W1a].',
+            'steps': ['Узнайте, какая у вас стена. В здешних башнях наружные стены обычно из бетона или блока, а стены между комнатами часто из гипсокартона на металлическом профиле. Не уверены? '
+                      'Пришлите фото стены.',
+                      'Проверьте профиль и гипсокартон. Для своего набора под стальной профиль SANUS требует стойки 2x4 толщиной не меньше 25 gauge и гипсокартон не тоньше 13 мм (1/2 дюйма) с каждой '
+                      'стороны. У других производителей свои пределы.',
+                      'Берите крепёж, который производитель кронштейна назвал для стали. Набор SANUS ставится по центру стоек, и в инструкции сказано, что он не предназначен для одного гипсокартона. '
+                      'Подходит он только к кронштейнам SANUS из списка в этой инструкции.',
+                      'Посчитайте вес: телевизор, кронштейн и всё, что на них висит. SANUS пишет, что стена должна выдерживать пятикратный вес телевизора вместе с кронштейном, и для каждого своего '
+                      'кронштейна указывает отдельный предел.',
+                      'Подумайте дважды насчёт выдвижного кронштейна и проверьте правило его производителя. SANUS не советует такие на стальном профиле: он может скрутиться. Peerless-AV разрешает '
+                      'некоторые свои модели, но только со своей пластиной для металлического профиля и до веса, указанного для этой модели. Если для вашего кронштейна такой детали нет, берите '
+                      'фиксированный или наклонный либо выбирайте бетонную стену.',
+                      'Нужен поворотный кронштейн на металлическом профиле? Сначала пришлите фото стены и модель кронштейна. Оплата после работы, на монтаж на стену гарантия 12 месяцев.'],
+            'note': 'Цифры SANUS относятся к её собственному набору, а не к любому кронштейну. Если стена не подходит под условия производителя, предложим другую стену или другой кронштейн.'},
+     'uk': {'title': 'Телевізор на гіпсокартон з металевим профілем',
+            'desc': 'Можна, якщо кронштейн і кріплення розраховані на сталевий профіль. Якою має бути стіна, чого уникати й ціна: така стіна +$[W1a].',
+            'q': 'Чи можна повісити телевізор на металевий профіль?',
+            'a': 'Можна, якщо кронштейн і кріплення розраховані на сталевий профіль, а телевізор не важчий, ніж вони допускають. Надійніший фіксований або похилий кронштейн: висувна рука тягне стіну на '
+                 'себе. У Double Duty Crew монтаж одного телевізора до 55 дюймів на ваш кронштейн коштує $[W1], 56–65 дюймів $[W1L], стіна на металевому профілі +$[W1a].',
+            'steps': ['Дізнайтеся, яка у вас стіна. У тутешніх вежах зовнішні стіни зазвичай з бетону або блока, а стіни між кімнатами часто з гіпсокартону на металевому профілі. Не впевнені? Надішліть '
+                      'фото стіни.',
+                      'Перевірте профіль і гіпсокартон. Для свого набору під сталевий профіль SANUS вимагає стійки 2x4 завтовшки не менше 25 gauge і гіпсокартон не тонший за 13 мм (1/2 дюйма) з кожного '
+                      'боку. В інших виробників свої межі.',
+                      'Беріть кріплення, яке виробник кронштейна назвав для сталі. Набір SANUS ставиться по центру стійок, і в інструкції сказано, що він не призначений для самого лише гіпсокартону. '
+                      'Підходить він тільки до кронштейнів SANUS зі списку в цій інструкції.',
+                      "Порахуйте вагу: телевізор, кронштейн і все, що на них висить. SANUS пише, що стіна має витримувати п'ятикратну вагу телевізора разом із кронштейном, і для кожного свого кронштейна "
+                      'вказує окрему межу.',
+                      'Подумайте двічі щодо висувного кронштейна й перевірте правило його виробника. SANUS не радить такі на сталевому профілі: він може скрутитися. Peerless-AV дозволяє деякі свої '
+                      'моделі, але лише зі своєю пластиною для металевого профілю й до ваги, вказаної для цієї моделі. Якщо для вашого кронштейна такої деталі немає, беріть фіксований або похилий чи '
+                      'обирайте бетонну стіну.',
+                      'Потрібен поворотний кронштейн на металевому профілі? Спершу надішліть фото стіни й модель кронштейна. Оплата після роботи, на монтаж на стіну гарантія 12 місяців.'],
+            'note': 'Цифри SANUS стосуються її власного набору, а не будь-якого кронштейна. Якщо стіна не відповідає умовам виробника, запропонуємо іншу стіну або інший кронштейн.'}},
+    {'slug': 'tv-mount-height-bedroom',
+     'updated': '2027-01-02',
+     'services': ['tv-mounting'],
+     'sources': [('Samsung, before you mount', 'https://news.samsung.com/za/what-you-need-to-know-when-youre-mounting-a-tv'),
+                 ('Samsung, mounting height', 'https://www.samsung.com/us/support/answer/ANS10006945/'),
+                 ('Samsung, wall mounting', 'https://www.samsung.com/uk/support/tv-audio-video/how-to-mount-a-samsung-tv/')],
+     'en': {'title': 'Bedroom TV Height: Measure It From Your Pillow',
+            'desc': 'Living room numbers do not fit a bed. Lie down, find your eye line, tape the outline, then drill. Mounting up to 55 inches starts at $[W1].',
+            'q': 'How high should a TV be mounted in a bedroom?',
+            'a': 'There is no single number for a bedroom. Samsung says eye level is different on a couch and in bed, and its 42 inches to the center is for someone on a standard couch. So measure from '
+                 'your own pillow, tape the outline on the wall and check it before drilling. A mount that tilts helps when the TV has to hang high. Double Duty Crew mounts a TV up to 55 inches from '
+                 '$[W1] and a 56-65 inch one from $[W1L], on your bracket.',
+            'steps': ['Get into bed the way you really watch: with your usual pillows, lying back or sitting against the headboard. If two of you watch, check both sides.',
+                      'Look straight ahead without lifting your chin and have someone mark that spot on the wall. That is your starting point for the center of the screen.',
+                      'Tape the outline of the TV around the mark. If a dresser stands below and there is not enough room, Samsung suggests about 4 to 6 inches between the furniture and the TV. Its UK '
+                      'guide asks for at least 10 cm (about 4 inches) of air on every side.',
+                      'Check the outline from the pillow, and with the closet and bedroom doors open. If the TV ends up higher than your eye line, choose a mount that tilts down, and check the tilt in '
+                      'its manual.',
+                      'Look at the window. Samsung advises against hanging the TV directly facing it, because of glare.',
+                      'Send us a photo with the tape on the wall, the TV model and the bracket model. We mount to your mark and level the TV.'],
+            'note': 'Follow the manuals of both the TV and the mount. Samsung warns that a TV that is not mounted correctly may slide or fall and cause serious injury.'},
+     'es': {'title': 'Altura del TV en el dormitorio: mida desde la almohada',
+            'desc': 'Las medidas de la sala no sirven para la cama. Acuéstese, marque la altura de sus ojos y pruebe con cinta. Montaje hasta 55 pulgadas desde $[W1].',
+            'q': '¿A qué altura se monta un TV en el dormitorio?',
+            'a': 'No hay una medida única para el dormitorio. Samsung dice que la altura de los ojos no es la misma en el sofá que en la cama, y sus 42 pulgadas (107 cm) hasta el centro son para una '
+                 'persona sentada en un sofá normal. Mida desde su almohada, marque el contorno con cinta y revíselo antes de perforar. Si el TV debe quedar alto, ayuda un soporte que se inclina. Double '
+                 'Duty Crew monta un TV de hasta 55 pulgadas desde $[W1] y uno de 56 a 65 pulgadas desde $[W1L], en su soporte.',
+            'steps': ['Acuéstese como ve la televisión de verdad: con sus almohadas de siempre, recostado o sentado contra la cabecera. Si la ven dos personas, revise los dos lados.',
+                      'Mire al frente sin levantar la barbilla y pida que alguien marque ese punto en la pared. Es el punto de partida para el centro de la pantalla.',
+                      'Marque con cinta el contorno del TV alrededor de ese punto. Si abajo hay una cómoda y falta espacio, Samsung sugiere dejar entre 4 y 6 pulgadas (10 a 15 cm) entre el mueble y el '
+                      'TV. Su guía británica pide al menos 10 cm (unas 4 pulgadas) de aire por cada lado.',
+                      'Revise el contorno desde la almohada y también con las puertas del clóset y del cuarto abiertas. Si el TV queda más alto que sus ojos, elija un soporte que se incline hacia abajo '
+                      'y compruebe la inclinación en su manual.',
+                      'Fíjese en la ventana. Samsung aconseja no colgar el TV justo frente a ella, por los reflejos.',
+                      'Envíenos una foto con la cinta en la pared, el modelo del TV y el del soporte. Montamos según su marca y nivelamos el TV.'],
+            'note': 'Siga los manuales del TV y del soporte. Samsung advierte que un TV mal montado puede deslizarse o caerse y causar lesiones graves.'},
+     'ru': {'title': 'Высота телевизора в спальне: меряем от подушки',
+            'desc': 'Цифры для гостиной в спальне не подходят. Лягте, отметьте уровень глаз, наклейте контур и только потом сверлите. До 55 дюймов от $[W1].',
+            'q': 'На какой высоте вешать телевизор в спальне?',
+            'a': 'Одной цифры для спальни нет. Samsung пишет, что уровень глаз на диване и в кровати разный, а её 42 дюйма (107 см) до центра экрана рассчитаны на человека на обычном диване. Поэтому '
+                 'меряйте от своей подушки, наклейте контур на стену и проверьте его до сверления. Если телевизор приходится вешать высоко, поможет кронштейн с наклоном. Double Duty Crew вешает '
+                 'телевизор до 55 дюймов от $[W1], 56–65 дюймов от $[W1L], на ваш кронштейн.',
+            'steps': ['Лягте так, как смотрите на самом деле: с привычными подушками, полулёжа или сидя у изголовья. Если смотрите вдвоём, проверьте обе стороны кровати.',
+                      'Посмотрите прямо, не поднимая подбородок, и попросите отметить эту точку на стене. От неё и считайте центр экрана.',
+                      'Наклейте вокруг отметки контур телевизора. Если внизу стоит комод и места мало, Samsung советует оставить между мебелью и телевизором 4–6 дюймов (10–15 см). В её британской '
+                      'инструкции просят не меньше 10 см воздуха с каждой стороны.',
+                      'Проверьте контур с подушки, а ещё с открытыми дверями шкафа и комнаты. Если телевизор оказался выше уровня глаз, берите кронштейн с наклоном вниз и посмотрите угол в его '
+                      'инструкции.',
+                      'Учтите окно. Samsung не советует вешать телевизор прямо напротив него: будут блики.',
+                      'Пришлите нам фото с контуром на стене, модель телевизора и модель кронштейна. Вешаем по вашей отметке и выставляем по уровню.'],
+            'note': 'Следуйте инструкциям и телевизора, и кронштейна. Samsung предупреждает: неправильно закреплённый телевизор может соскользнуть или упасть и серьёзно травмировать.'},
+     'uk': {'title': 'Висота телевізора в спальні: міряємо від подушки',
+            'desc': 'Цифри для вітальні в спальні не підходять. Ляжте, позначте рівень очей, наклейте контур і лише тоді свердліть. До 55 дюймів від $[W1].',
+            'q': 'На якій висоті вішати телевізор у спальні?',
+            'a': 'Однієї цифри для спальні немає. Samsung пише, що рівень очей на дивані та в ліжку різний, а її 42 дюйми (107 см) до центру екрана розраховані на людину на звичайному дивані. Тож '
+                 'міряйте від своєї подушки, наклейте контур на стіну й перевірте його до свердління. Якщо телевізор доводиться вішати високо, допоможе кронштейн із нахилом. Double Duty Crew вішає '
+                 'телевізор до 55 дюймів від $[W1], 56–65 дюймів від $[W1L], на ваш кронштейн.',
+            'steps': ["Ляжте так, як дивитеся насправді: зі звичними подушками, напівлежачи або сидячи біля узголів'я. Якщо дивитеся вдвох, перевірте обидва боки ліжка.",
+                      'Подивіться прямо, не піднімаючи підборіддя, і попросіть позначити цю точку на стіні. Від неї й рахуйте центр екрана.',
+                      'Наклейте навколо позначки контур телевізора. Якщо внизу стоїть комод і місця мало, Samsung радить лишити між меблями й телевізором 4–6 дюймів (10–15 см). У її британській '
+                      'інструкції просять щонайменше 10 см повітря з кожного боку.',
+                      'Перевірте контур із подушки, а ще з відчиненими дверима шафи й кімнати. Якщо телевізор опинився вище за рівень очей, беріть кронштейн із нахилом униз і подивіться кут у його '
+                      'інструкції.',
+                      'Зважте на вікно. Samsung не радить вішати телевізор прямо навпроти нього: будуть відблиски.',
+                      'Надішліть нам фото з контуром на стіні, модель телевізора й модель кронштейна. Вішаємо за вашою позначкою і виставляємо за рівнем.'],
+            'note': 'Дотримуйтеся інструкцій і телевізора, і кронштейна. Samsung попереджає: неправильно закріплений телевізор може зісковзнути або впасти й серйозно травмувати.'}},
+    {'slug': 'ikea-kallax-wall-mount',
+     'updated': '2027-01-02',
+     'services': ['furniture-assembly'],
+     'sources': [('IKEA, KALLAX buying guide, January 2026', 'https://www.ikea.com/us/en/files/pdf/9d/d5/9dd5cb95/kallax_jan_2026.pdf'),
+                 ('IKEA, wall and screw guide', 'https://www.ikea.com/us/en/customer-service/creating-safer-homes-together-pub8fa27050/')],
+     'en': {'title': 'IKEA KALLAX on the Wall: Which Sizes Can Hang',
+            'desc': 'IKEA says which KALLAX sizes can hang and which it lists only for the floor. Two weight limits people mix up, and what your wall decides.',
+            'q': 'Can you hang an IKEA KALLAX on the wall?',
+            'a': 'Some sizes, yes. IKEA says the one-cube, 1x2, 2x2, 1x4 and 3x3 units can be hung on the wall. For the 2x4, 3x4, 4x4 and 5x5 it does not say so; those stand on the floor and must be '
+                 'secured against tipping. How much a hung unit holds depends on your wall, IKEA says. Send Double Duty Crew the article number and a photo of the wall, and we will tell you first '
+                 'whether we can hang it.',
+            'steps': ['Find the article number on the label or the receipt, not just the number of cubes. Colors and years differ.',
+                      'Check the size in inches. Can hang: about 16 x 16, 30 x 16, 30 x 30, 16 x 58 and 44 x 44. On the floor: 30 x 58, 44 x 58, 58 x 58 and 72 x 72. For the 44 x 44 only the buying '
+                      'guide says so, with no wall limit, so check its instructions first.',
+                      'Do not mix up two limits. 29 lb is for one shelf. For the whole hung unit IKEA lists other numbers: about 44 lb for the 30 x 30 and about 66 lb for the 16 x 58. Do not multiply 29 '
+                      'by the number of cubes.',
+                      'Find out what the wall is made of. IKEA says different walls need different hardware and sells it separately. Concrete, wood studs and metal studs are three different jobs.',
+                      'Follow the instructions for your own unit. If you are not sure about the wall, IKEA says to seek professional advice.',
+                      'Keeping it on the floor? Secure it to the wall anyway. We do that for $[S1] per piece; the visit minimum with furniture is $[MINF].'],
+            'note': 'IKEA warns of a falling hazard: a hung unit must be securely anchored. A strap against tipping is not made to carry a unit on the wall.'},
+     'es': {'title': 'IKEA KALLAX en la pared: qué tamaños se cuelgan',
+            'desc': 'Qué tamaños de KALLAX permite colgar IKEA y cuáles ofrece solo para el piso. Dos límites de peso que se confunden y lo que decide su pared.',
+            'q': '¿Se puede colgar un KALLAX de IKEA en la pared?',
+            'a': 'Algunos tamaños, sí. IKEA indica que los módulos de un cubo, 1x2, 2x2, 1x4 y 3x3 se pueden colgar en la pared. De los de 2x4, 3x4, 4x4 y 5x5 no lo dice; esos van en el piso y deben '
+                 'fijarse contra vuelcos. Cuánto peso aguanta un módulo colgado depende de la pared, según IKEA. Envíe a Double Duty Crew el número de artículo y una foto de la pared, y primero le '
+                 'diremos si podemos colgarlo.',
+            'steps': ['Busque el número de artículo en la etiqueta o el recibo, no solo la cantidad de cubos. Cambia según el color y el año.',
+                      'Revise la medida en pulgadas. Se pueden colgar: unas 16 x 16, 30 x 16, 30 x 30, 16 x 58 y 44 x 44. En el piso: 30 x 58, 44 x 58, 58 x 58 y 72 x 72. Para el de 44 x 44 solo lo dice '
+                      'la guía de compra, sin límite de peso en pared; revise antes sus instrucciones.',
+                      'No confunda dos límites. 29 lb (13 kg) es para un estante. Para todo el módulo colgado IKEA da otros números: unas 44 lb (20 kg) para el de 30 x 30 y unas 66 lb (30 kg) para el de '
+                      '16 x 58. No multiplique 29 por la cantidad de cubos.',
+                      'Averigüe de qué es la pared. IKEA dice que cada tipo de pared pide herrajes distintos, que se venden aparte. El concreto, los montantes de madera y los de metal son tres trabajos '
+                      'diferentes.',
+                      'Siga las instrucciones de su módulo. Si tiene dudas sobre la pared, IKEA dice que consulte a un profesional.',
+                      '¿Lo deja en el piso? Fíjelo a la pared de todos modos. Lo hacemos por $[S1] la pieza; la visita mínima con muebles es de $[MINF].'],
+            'note': 'IKEA advierte del riesgo de caída: un módulo colgado debe quedar bien anclado. Una correa contra vuelcos no está hecha para sostener el módulo en la pared.'},
+     'ru': {'title': 'IKEA KALLAX на стену: какие размеры можно вешать',
+            'desc': 'Какие размеры KALLAX IKEA разрешает вешать, а какие предлагает только для пола. Два предела веса, которые путают, и что решает стена.',
+            'q': 'Можно ли повесить стеллаж IKEA KALLAX на стену?',
+            'a': 'Некоторые размеры можно. IKEA пишет, что на стену вешают модули на одну ячейку, 1x2, 2x2, 1x4 и 3x3. Про 2x4, 3x4, 4x4 и 5x5 она этого не пишет: они стоят на полу, и их нужно закрепить '
+                 'от опрокидывания. Сколько выдержит висящий модуль, зависит от стены, говорит IKEA. Пришлите Double Duty Crew номер артикула и фото стены: сначала скажем, можем ли мы его повесить.',
+            'steps': ['Найдите номер артикула на этикетке или в чеке, а не только число ячеек. У разных цветов и годов он разный.',
+                      'Проверьте размер в дюймах. Можно вешать: примерно 16 x 16, 30 x 16, 30 x 30, 16 x 58 и 44 x 44. На полу: 30 x 58, 44 x 58, 58 x 58 и 72 x 72. Про 44 x 44 это сказано только в '
+                      'каталоге, без предела веса на стене, поэтому сначала сверьтесь с его инструкцией.',
+                      'Не путайте два предела. 29 фунтов (13 кг) — это на одну полку. Для всего висящего модуля IKEA даёт другие числа: около 44 фунтов (20 кг) для 30 x 30 и около 66 фунтов (30 кг) для '
+                      '16 x 58. Умножать 29 на число ячеек нельзя.',
+                      'Узнайте, из чего стена. IKEA пишет, что разным стенам нужен разный крепёж, и продаётся он отдельно. Бетон, деревянные стойки и металлические стойки — три разные работы.',
+                      'Следуйте инструкции к своему модулю. Если в стене не уверены, IKEA советует обратиться к профессионалу.',
+                      'Оставляете на полу? Всё равно закрепите его к стене. Мы делаем это за $[S1] за предмет; минимальный выезд с мебелью $[MINF].'],
+            'note': 'IKEA предупреждает о риске падения: висящий модуль должен быть надёжно закреплён. Ремешок от опрокидывания не рассчитан на то, чтобы держать модуль на стене.'},
+     'uk': {'title': 'IKEA KALLAX на стіну: які розміри можна вішати',
+            'desc': 'Які розміри KALLAX IKEA дозволяє вішати, а які пропонує лише для підлоги. Дві межі ваги, які плутають, і що вирішує стіна.',
+            'q': 'Чи можна повісити стелаж IKEA KALLAX на стіну?',
+            'a': 'Деякі розміри можна. IKEA пише, що на стіну вішають модулі на одну комірку, 1x2, 2x2, 1x4 і 3x3. Про 2x4, 3x4, 4x4 і 5x5 вона цього не пише: вони стоять на підлозі, і їх треба '
+                 'закріпити від перекидання. Скільки витримає підвішений модуль, залежить від стіни, каже IKEA. Надішліть Double Duty Crew номер артикулу й фото стіни: спершу скажемо, чи можемо ми його '
+                 'повісити.',
+            'steps': ['Знайдіть номер артикулу на етикетці або в чеку, а не лише кількість комірок. У різних кольорів і років він різний.',
+                      'Перевірте розмір у дюймах. Можна вішати: приблизно 16 x 16, 30 x 16, 30 x 30, 16 x 58 і 44 x 44. На підлозі: 30 x 58, 44 x 58, 58 x 58 і 72 x 72. Про 44 x 44 це сказано лише в '
+                      'каталозі, без межі ваги на стіні, тож спершу звірте з його інструкцією.',
+                      'Не плутайте дві межі. 29 фунтів (13 кг) — це на одну полицю. Для всього підвішеного модуля IKEA дає інші числа: близько 44 фунтів (20 кг) для 30 x 30 і близько 66 фунтів (30 кг) '
+                      'для 16 x 58. Множити 29 на кількість комірок не можна.',
+                      "Дізнайтеся, з чого стіна. IKEA пише, що різним стінам потрібне різне кріплення, і продається воно окремо. Бетон, дерев'яні стійки й металеві стійки — три різні роботи.",
+                      'Дотримуйтеся інструкції до свого модуля. Якщо не впевнені в стіні, IKEA радить звернутися до фахівця.',
+                      'Лишаєте на підлозі? Усе одно закріпіть його до стіни. Ми робимо це за $[S1] за предмет; мінімальний виїзд із меблями $[MINF].'],
+            'note': 'IKEA попереджає про ризик падіння: підвішений модуль має бути надійно закріплений. Ремінець від перекидання не розрахований на те, щоб тримати модуль на стіні.'}},
+    {'slug': 'ikea-besta-wall-mount',
+     'updated': '2027-01-02',
+     'services': ['furniture-assembly'],
+     'sources': [('IKEA, BESTA suspension rail, instructions', 'https://www.ikea.com/us/en/assembly_instructions/besta-suspension-rail-silver-color__AA-2246670-3-100.pdf'),
+                 ('IKEA Sweden, load on the wall', 'https://www.ikea.com/se/en/customer-service/knowledge/articles/8ed747d6-c09b-4950-994b-de4c3cd1fb37.html')],
+     'en': {'title': 'IKEA BESTÅ Wall Mount: Rails, Studs and Weight',
+            'desc': 'One rail for a narrow frame, two for a wide one, none for the TV bench. What IKEA says about studs, ceiling gap and weight before you drill.',
+            'q': 'How do you mount an IKEA BESTÅ on the wall?',
+            'a': "With IKEA's own suspension rail: one for a frame 23⅝ inches wide, two for one 47¼ inches wide. The rail is sold separately and does not fit BESTÅ TV benches. IKEA says to attach it to "
+                 'a wall stud and to leave at least 2 inches between the frame and the ceiling. How much it holds depends on the wall. Send Double Duty Crew the article numbers and a photo of the wall, '
+                 'and we will tell you first whether we can hang it.',
+            'steps': ['Check that you have a frame, not a TV bench. IKEA says its suspension rail cannot be used with BESTÅ TV benches.',
+                      'Count the rails by width: one for 23⅝ inches, two for 47¼ inches. They are not in the box with the frame.',
+                      'Measure up to the ceiling. The frame needs at least 2 inches of free space above it, or it cannot be put on the rail.',
+                      'Find out what the wall is made of. The US product page speaks of wall studs. IKEA in Sweden says the brackets must suit your wall material and that the load also depends on how '
+                      'the weight is spread and whether the wall is straight.',
+                      'Do not plan the load from the label. The 44 lb per surface that IKEA gives is for a frame standing on the floor. For a hung frame it gives no single number.',
+                      'After hanging, keep checking. IKEA says to check the fastenings regularly and tighten them when needed.'],
+            'note': 'IKEA warns of a falling hazard: a hung frame must be securely anchored, and if you are uncertain, seek professional advice.'},
+     'es': {'title': 'IKEA BESTÅ en la pared: rieles, montantes y peso',
+            'desc': 'Un riel para el módulo angosto, dos para el ancho, ninguno para el mueble de TV. Lo que dice IKEA de montantes, techo y peso antes de perforar.',
+            'q': '¿Cómo se cuelga un BESTÅ de IKEA en la pared?',
+            'a': 'Con el riel de suspensión de IKEA: uno para la estructura de 23⅝ pulgadas (60 cm) de ancho y dos para la de 47¼ (120 cm). El riel se vende aparte y no sirve para los muebles de TV '
+                 'BESTÅ. IKEA dice que se fije a un montante de la pared y que queden al menos 2 pulgadas (5 cm) hasta el techo. Cuánto aguanta depende de la pared. Envíe a Double Duty Crew los números '
+                 'de artículo y una foto de la pared, y primero le diremos si podemos colgarlo.',
+            'steps': ['Compruebe que tiene una estructura y no un mueble de TV. IKEA dice que su riel no se puede usar con los muebles de TV BESTÅ.',
+                      'Cuente los rieles según el ancho: uno para 23⅝ pulgadas, dos para 47¼. No vienen en la caja de la estructura.',
+                      'Mida hasta el techo. La estructura necesita al menos 2 pulgadas (5 cm) libres arriba; si no, no se puede montar en el riel.',
+                      'Averigüe de qué es la pared. La página de IKEA en EE. UU. habla de montantes. IKEA en Suecia dice que los herrajes deben ser los adecuados para su pared y que la carga depende '
+                      'también de cómo se reparte el peso y de si la pared está recta.',
+                      'No calcule la carga por la etiqueta. Las 44 lb (20 kg) por superficie que da IKEA son para una estructura apoyada en el piso. Para una colgada no da un número único.',
+                      'Después de colgarlo, siga revisando. IKEA dice que se comprueben las fijaciones con regularidad y se aprieten cuando haga falta.'],
+            'note': 'IKEA advierte del riesgo de caída: una estructura colgada debe quedar bien anclada y, si tiene dudas, consulte a un profesional.'},
+     'ru': {'title': 'IKEA BESTÅ на стену: рейки, стойки и вес',
+            'desc': 'Одна рейка на узкий каркас, две на широкий, для тумбы под ТВ не подходит. Что IKEA пишет о стойках, потолке и весе до сверления.',
+            'q': 'Как повесить шкаф IKEA BESTÅ на стену?',
+            'a': 'На подвесную рейку самой IKEA: одна для каркаса шириной 23⅝ дюйма (60 см), две для 47¼ дюйма (120 см). Рейка продаётся отдельно и не подходит к тумбам под телевизор BESTÅ. IKEA пишет, '
+                 'что её крепят к стойке в стене, а до потолка оставляют не меньше 2 дюймов (5 см). Сколько она выдержит, зависит от стены. Пришлите Double Duty Crew номера артикулов и фото стены: '
+                 'сначала скажем, можем ли мы его повесить.',
+            'steps': ['Проверьте, что у вас каркас, а не тумба под телевизор. IKEA пишет, что с тумбами BESTÅ эту рейку использовать нельзя.',
+                      'Посчитайте рейки по ширине: одна на 23⅝ дюйма, две на 47¼. В коробке с каркасом их нет.',
+                      'Измерьте расстояние до потолка. Над каркасом нужно не меньше 2 дюймов (5 см), иначе его не надеть на рейку.',
+                      'Узнайте, из чего стена. На американской странице IKEA речь о стойках в стене. Шведская IKEA пишет, что крепёж должен подходить к вашей стене, а нагрузка зависит ещё и от того, как '
+                      'распределён вес и ровная ли стена.',
+                      'Не считайте нагрузку по этикетке. 44 фунта (20 кг) на поверхность IKEA указывает для каркаса, который стоит на полу. Для висящего одного числа она не даёт.',
+                      'После монтажа проверяйте дальше. IKEA советует регулярно осматривать крепления и подтягивать их при необходимости.'],
+            'note': 'IKEA предупреждает о риске падения: висящий каркас должен быть надёжно закреплён, а при сомнениях нужно обратиться к профессионалу.'},
+     'uk': {'title': 'IKEA BESTÅ на стіну: рейки, стійки й вага',
+            'desc': 'Одна рейка на вузький каркас, дві на широкий, для тумби під ТВ не підходить. Що IKEA пише про стійки, стелю й вагу до свердління.',
+            'q': 'Як повісити шафу IKEA BESTÅ на стіну?',
+            'a': 'На підвісну рейку самої IKEA: одна для каркаса завширшки 23⅝ дюйма (60 см), дві для 47¼ дюйма (120 см). Рейка продається окремо й не підходить до тумб під телевізор BESTÅ. IKEA пише, '
+                 'що її кріплять до стійки в стіні, а до стелі лишають щонайменше 2 дюйми (5 см). Скільки вона витримає, залежить від стіни. Надішліть Double Duty Crew номери артикулів і фото стіни: '
+                 'спершу скажемо, чи можемо ми її повісити.',
+            'steps': ['Перевірте, що у вас каркас, а не тумба під телевізор. IKEA пише, що з тумбами BESTÅ цю рейку використовувати не можна.',
+                      'Порахуйте рейки за шириною: одна на 23⅝ дюйма, дві на 47¼. У коробці з каркасом їх немає.',
+                      'Виміряйте відстань до стелі. Над каркасом потрібно щонайменше 2 дюйми (5 см), інакше його не надіти на рейку.',
+                      'Дізнайтеся, з чого стіна. На американській сторінці IKEA йдеться про стійки в стіні. Шведська IKEA пише, що кріплення має підходити до вашої стіни, а навантаження залежить ще й '
+                      'від того, як розподілено вагу і чи рівна стіна.',
+                      'Не рахуйте навантаження за етикеткою. 44 фунти (20 кг) на поверхню IKEA вказує для каркаса, який стоїть на підлозі. Для підвішеного одного числа вона не дає.',
+                      'Після монтажу перевіряйте далі. IKEA радить регулярно оглядати кріплення й підтягувати їх за потреби.'],
+            'note': 'IKEA попереджає про ризик падіння: підвішений каркас має бути надійно закріплений, а якщо є сумніви, треба звернутися до фахівця.'}},
+    {'slug': 'blackout-curtains-sliding-glass-door',
+     'updated': '2027-01-02',
+     'services': ['tv-mounting'],
+     'sources': [('IKEA, curtain rail buying guide, October 2025', 'https://www.ikea.com/us/en/files/pdf/95/0f/950fadc6/vidga_oct_2025.pdf'),
+                 ('Post-Tensioning Institute', 'https://www.post-tensioning.org/education/ptapplications/repair.aspx')],
+     'en': {'title': 'Blackout Curtains for a Sliding Glass Door: Sizes',
+            'desc': 'How wide the rod should be, wall or ceiling, how many brackets and where light still gets in. Rod over a sliding door with curtains hung: $[W5L].',
+            'q': 'How do you hang blackout curtains over a sliding glass door?',
+            'a': "Take a rod wider than the door. IKEA's rule for fabric curtains is at least 6 inches past the opening on each side, so a 72-inch door needs about 84 inches and three brackets. Mount it "
+                 'on the wall about 6 inches above the door, or on the ceiling to leave smaller gaps for light. Double Duty Crew hangs a rod over a sliding glass door, with the curtains, for $[W5L].',
+            'steps': ['Measure the width of the whole door, both panels. Add at least 6 inches on each side. That covers the glass and lets the curtains open fully.',
+                      'Choose wall or ceiling. IKEA says wall-mounted curtains usually sit about 6 inches above the opening. Ceiling-mounted ones can hang close to the glass and leave smaller gaps for '
+                      'light.',
+                      "Count the brackets by the length of the rod: two up to 55 inches, three from 55 to 110, four beyond that. That is IKEA's rule for a stable rod. Blackout fabric is often heavy, so "
+                      'check the weight limit of your own rod too.',
+                      'Look at the door handle. If it sticks out, the curtain needs more distance from the wall. For its own rails IKEA suggests the longer 4¾-inch bracket when a handle or sill gets in '
+                      'the way.',
+                      'Close the sides. The light that is left comes in around the edges. IKEA has corner pieces that bring the curtain back to the wall; some rods from other makers curve to the wall.',
+                      'Ask your building before anyone drills the ceiling. Some towers have steel cables under tension inside the slab, and we do not drill there until the building confirms where it is '
+                      'allowed. For a ceiling track, send us a photo first.'],
+            'note': 'Curtains make a room much darker, but a rod on the wall still leaves some light at the top. No curtain replaces storm protection for the glass.'},
+     'es': {'title': 'Cortinas blackout para puerta corrediza: medidas',
+            'desc': 'Qué ancho debe tener la barra, pared o techo, cuántos soportes y por dónde entra luz. Barra sobre puerta corrediza, con cortinas: $[W5L].',
+            'q': '¿Cómo se cuelgan cortinas blackout sobre una puerta corrediza de vidrio?',
+            'a': 'Elija una barra más ancha que la puerta. La regla de IKEA para cortinas de tela es al menos 6 pulgadas (15 cm) más por cada lado, así que una puerta de 72 pulgadas (183 cm) pide unas '
+                 '84 (213 cm) y tres soportes. Póngala en la pared, unas 6 pulgadas por encima de la puerta, o en el techo para que entre menos luz. Double Duty Crew instala una barra sobre una puerta '
+                 'corrediza, con las cortinas colgadas, por $[W5L].',
+            'steps': ['Mida el ancho de toda la puerta, con los dos paneles. Sume al menos 6 pulgadas (15 cm) por cada lado. Así se cubre el vidrio y las cortinas se abren del todo.',
+                      'Elija pared o techo. IKEA dice que en la pared se colocan normalmente unas 6 pulgadas (15 cm) por encima del hueco. En el techo pueden quedar cerca del vidrio y dejan pasar menos '
+                      'luz.',
+                      'Cuente los soportes según el largo de la barra: dos hasta 55 pulgadas (140 cm), tres de 55 a 110 (280 cm) y cuatro si es más larga. Es la regla de IKEA para una barra estable. La '
+                      'tela blackout suele pesar; revise también el límite de peso de su barra.',
+                      'Mire la manija de la puerta. Si sobresale, la cortina necesita más distancia de la pared. Para sus propios rieles, IKEA sugiere el soporte largo de 4¾ pulgadas (12 cm) cuando '
+                      'estorba una manija o un alféizar.',
+                      'Cierre los lados. La luz que queda entra por los bordes. IKEA tiene piezas de esquina que llevan la cortina hasta la pared; algunas barras de otras marcas se curvan hacia ella.',
+                      'Pregunte a su edificio antes de perforar el techo. Algunas torres tienen cables de acero tensados dentro de la losa, y ahí no perforamos hasta que el edificio confirme dónde se '
+                      'permite. Para un riel de techo, envíenos primero una foto.'],
+            'note': 'Las cortinas oscurecen mucho el cuarto, pero una barra en la pared todavía deja pasar algo de luz por arriba. Ninguna cortina reemplaza la protección del vidrio contra tormentas.'},
+     'ru': {'title': 'Плотные шторы на раздвижную дверь: размеры',
+            'desc': 'Какой ширины нужен карниз, стена или потолок, сколько опор и где останется свет. Карниз над раздвижной дверью со шторами: $[W5L].',
+            'q': 'Как повесить шторы блэкаут на раздвижную стеклянную дверь?',
+            'a': 'Берите карниз шире двери. Для тканевых штор IKEA советует запас не меньше 6 дюймов (15 см) с каждой стороны: для двери 72 дюйма (183 см) нужен карниз около 84 дюймов (213 см) и три '
+                 'кронштейна. Вешайте на стену примерно на 6 дюймов выше двери или на потолок, тогда щели для света меньше. Double Duty Crew вешает карниз над раздвижной стеклянной дверью вместе со '
+                 'шторами за $[W5L].',
+            'steps': ['Измерьте ширину всей двери, обе створки. Прибавьте не меньше 6 дюймов (15 см) с каждой стороны. Так шторы закроют стекло и смогут полностью открываться.',
+                      'Выберите стену или потолок. IKEA пишет, что на стене карниз обычно вешают примерно на 6 дюймов (15 см) выше проёма. С потолка шторы можно пустить близко к стеклу, и щели для света '
+                      'будут меньше.',
+                      'Посчитайте кронштейны по длине карниза: два до 55 дюймов (140 см), три от 55 до 110 (280 см), четыре, если длиннее. Это правило IKEA для устойчивого карниза. Ткань блэкаут часто '
+                      'тяжёлая, поэтому проверьте и предел веса своего карниза.',
+                      'Посмотрите на ручку двери. Если она выступает, шторе нужно больше места от стены. Для своих шин IKEA советует длинный кронштейн 4¾ дюйма (12 см), когда мешает ручка или '
+                      'подоконник.',
+                      'Закройте бока. Оставшийся свет идёт по краям. У IKEA есть угловые детали, которые подводят штору к стене; у других марок бывают карнизы, загнутые к стене.',
+                      'Спросите в здании, прежде чем сверлить потолок. В некоторых башнях внутри плиты проходят натянутые стальные тросы, и мы не сверлим там, пока дом не подтвердит, где это можно. Для '
+                      'потолочной шины сначала пришлите нам фото.'],
+            'note': 'Со шторами в комнате станет намного темнее, но при карнизе на стене немного света останется сверху. Никакие шторы не заменяют защиту стекла от шторма.'},
+     'uk': {'title': 'Щільні штори на розсувні двері: розміри',
+            'desc': 'Якої ширини потрібен карниз, стіна чи стеля, скільки опор і де лишиться світло. Карниз над розсувними дверима зі шторами: $[W5L].',
+            'q': 'Як повісити штори блекаут на розсувні скляні двері?',
+            'a': 'Беріть карниз ширший за двері. Для тканинних штор IKEA радить запас щонайменше 6 дюймів (15 см) з кожного боку: для дверей 72 дюйми (183 см) потрібен карниз близько 84 дюймів (213 см) '
+                 'і три кронштейни. Вішайте на стіну приблизно на 6 дюймів вище дверей або на стелю, тоді щілини для світла менші. Double Duty Crew вішає карниз над розсувними скляними дверима разом зі '
+                 'шторами за $[W5L].',
+            'steps': ['Виміряйте ширину всіх дверей, обидві стулки. Додайте щонайменше 6 дюймів (15 см) з кожного боку. Так штори закриють скло й зможуть повністю відкриватися.',
+                      'Виберіть стіну чи стелю. IKEA пише, що на стіні карниз зазвичай вішають приблизно на 6 дюймів (15 см) вище прорізу. Зі стелі штори можна пустити близько до скла, і щілини для '
+                      'світла будуть менші.',
+                      'Порахуйте кронштейни за довжиною карниза: два до 55 дюймів (140 см), три від 55 до 110 (280 см), чотири, якщо довший. Це правило IKEA для стійкого карниза. Тканина блекаут часто '
+                      'важка, тож перевірте й межу ваги свого карниза.',
+                      'Подивіться на ручку дверей. Якщо вона виступає, шторі потрібно більше місця від стіни. Для своїх шин IKEA радить довгий кронштейн 4¾ дюйма (12 см), коли заважає ручка чи '
+                      'підвіконня.',
+                      'Закрийте боки. Світло, що лишилося, йде по краях. В IKEA є кутові деталі, які підводять штору до стіни; в інших марок бувають карнизи, загнуті до стіни.',
+                      'Запитайте в будівлі, перш ніж свердлити стелю. У деяких вежах усередині плити проходять натягнуті сталеві троси, і ми не свердлимо там, доки будинок не підтвердить, де це можна. '
+                      'Для стельової шини спершу надішліть нам фото.'],
+            'note': 'Зі шторами в кімнаті стане значно темніше, але з карнизом на стіні трохи світла лишиться зверху. Жодні штори не замінюють захист скла від шторму.'}},
+    {'slug': 'outlet-behind-tv',
+     'updated': '2027-01-02',
+     'services': ['tv-mounting'],
+     'sources': [('Florida DBPR, what requires a license', 'https://ula.myfloridalicense.com/what-requires-a-license/'),
+                 ('Florida DBPR, electrical contractors', 'https://www2.myfloridalicense.com/reg/documents/Electrical-Contractors-Brochure-English.pdf'),
+                 ('SANUS, in-wall power kit manual', 'https://www.sanus.com/assets/products/elm805/documents/ELM805_B1_6901_002001_rev01.pdf'),
+                 ('Legrand, Wiremold CordMate II', 'https://www.legrand.us/p/print/C210.pdf')],
+     'en': {'title': 'Outlet Behind a TV: Where It Goes and Who Adds It',
+            'desc': 'A new outlet is a job for an electrician, before the TV goes up. How to pick the spot, and what to do without one: a cord cover for $[W1d].',
+            'q': 'Can a handyman put an outlet behind a wall-mounted TV?',
+            'a': 'No. In Florida adding an outlet for pay takes a licensed electrical contractor. Double Duty Crew does no electrical work. Pick the TV and the mount first, have the electrician place '
+                 "the outlet inside the TV's outline but clear of the mount, and then we hang the TV. Without a new outlet, we run the cord down the wall in a paintable cover to the outlet you already "
+                 'have: $[W1d] for the work, with the TV.',
+            'steps': ['Choose the TV and the mount first. Tape the outline of the TV on the wall at the height you want and mark where the wall plate will sit.',
+                      'Look for the free spot inside the outline. SANUS, in the manual of its power kit, says the outlet plate should be hidden behind the TV and must not get in the way of the mount. We '
+                      'found no single height in inches from a maker: it depends on your TV.',
+                      'Hire a licensed electrical contractor for the outlet. The state says adding outlets needs an electrical license and that most such jobs typically require a permit, so check with '
+                      'your building department. You can look up the license at MyFloridaLicense.com.',
+                      'In a condo, ask the association before anyone opens a wall. Hours and approvals are different in every building.',
+                      'Keep the order: electrician first, TV second. Then the plug can be reached and the plate does not land on top of the outlet.',
+                      "No new outlet? A cord cover on the wall is the simple way. Legrand says its CordMate II is only for protecting cords and low-voltage cables, so the TV's own cord goes in it and "
+                      'plugs into an existing outlet. It is not for new wiring.'],
+            'note': 'Double Duty Crew mounts the TV and covers cords on the wall; you buy the cord cover. We do not add or move outlets and do not run power inside a wall.'},
+     'es': {'title': 'Tomacorriente detrás del TV: dónde va y quién lo pone',
+            'desc': 'Un tomacorriente nuevo es trabajo de electricista, antes de colgar el TV. Cómo elegir el lugar y la opción sin obra: canaleta por $[W1d].',
+            'q': '¿Un handyman puede poner un tomacorriente detrás de un TV en la pared?',
+            'a': 'No. En Florida, agregar un tomacorriente por pago requiere un contratista eléctrico con licencia. Double Duty Crew no hace trabajo eléctrico. Elija primero el TV y el soporte, pida al '
+                 'electricista que ponga el tomacorriente dentro del contorno del TV, sin estorbar al soporte, y después colgamos el TV. Si no quiere uno nuevo, llevamos el cable por la pared en una '
+                 'canaleta pintable hasta el tomacorriente que ya tiene: $[W1d] el trabajo, junto con el TV.',
+            'steps': ['Elija primero el TV y el soporte. Marque con cinta el contorno del TV a la altura que quiere y señale dónde irá la placa del soporte.',
+                      'Busque el espacio libre dentro del contorno. SANUS, en el manual de su kit de corriente, dice que la placa debe quedar oculta detrás del TV y no estorbar el montaje. No '
+                      'encontramos una altura única de un fabricante: depende de su TV.',
+                      'Contrate a un contratista eléctrico con licencia. El estado dice que agregar tomacorrientes requiere licencia y que la mayoría de estos trabajos normalmente necesita permiso; '
+                      'consulte con el departamento de construcción. La licencia se puede verificar en MyFloridaLicense.com.',
+                      'En un condominio, pregunte a la asociación antes de abrir una pared. Los horarios y las aprobaciones cambian en cada edificio.',
+                      'Respete el orden: primero el electricista, después el TV. Así se alcanza el enchufe y la placa no queda encima del tomacorriente.',
+                      '¿Sin tomacorriente nuevo? Lo sencillo es una canaleta sobre la pared. Legrand dice que su CordMate II es solo para proteger cordones y cables de bajo voltaje: el cable del propio '
+                      'TV va dentro y se enchufa en un tomacorriente existente. No es para instalación nueva.'],
+            'note': 'Double Duty Crew monta el TV y cubre los cables sobre la pared; la canaleta la compra usted. No agregamos ni movemos tomacorrientes y no pasamos corriente por dentro de la pared.'},
+     'ru': {'title': 'Розетка за телевизором: где её ставить и кто это делает',
+            'desc': 'Новую розетку ставит электрик, до того как повесят телевизор. Как выбрать место и что делать без неё: кабель-канал за $[W1d].',
+            'q': 'Может ли мастер на час поставить розетку за телевизором на стене?',
+            'a': 'Нет. Во Флориде за плату новую розетку добавляет только лицензированный электрик. Double Duty Crew электрику не делает. Сначала выберите телевизор и кронштейн, затем электрик ставит '
+                 'розетку внутри контура телевизора, но не под кронштейном, а потом мы вешаем телевизор. Без новой розетки проводим шнур по стене в кабель-канале под покраску до вашей розетки: работа '
+                 '$[W1d] вместе с телевизором.',
+            'steps': ['Сначала выберите телевизор и кронштейн. Наклейте на стену контур телевизора на нужной высоте и отметьте, где будет пластина кронштейна.',
+                      'Найдите свободное место внутри контура. SANUS в инструкции к своему набору питания пишет, что накладка розетки должна прятаться за телевизором и не мешать креплению. Единой высоты '
+                      'в дюймах мы у производителей не нашли: она зависит от вашего телевизора.',
+                      'Наймите лицензированного электрика. Штат пишет, что для добавления розеток нужна лицензия, а на большинство таких работ обычно требуется разрешение: уточните в строительном отделе '
+                      'города. Лицензию можно проверить на MyFloridaLicense.com.',
+                      'В кондо спросите ассоциацию, прежде чем вскрывать стену. Часы работ и согласования в каждом здании свои.',
+                      'Соблюдайте порядок: сначала электрик, потом телевизор. Тогда до вилки можно достать, а пластина не окажется поверх розетки.',
+                      'Без новой розетки? Самое простое — кабель-канал по стене. Legrand пишет, что её CordMate II предназначен только для защиты шнуров и слаботочных кабелей: в него кладут шнур самого '
+                      'телевизора и включают в имеющуюся розетку. Для новой проводки он не подходит.'],
+            'note': 'Double Duty Crew вешает телевизор и закрывает шнуры на стене, кабель-канал покупаете вы. Мы не добавляем и не переносим розетки и не ведём питание внутри стены.'},
+     'uk': {'title': 'Розетка за телевізором: де її ставити і хто це робить',
+            'desc': 'Нову розетку ставить електрик, до того як повісять телевізор. Як вибрати місце і що робити без неї: кабель-канал за $[W1d].',
+            'q': 'Чи може майстер на годину поставити розетку за телевізором на стіні?',
+            'a': 'Ні. У Флориді за плату нову розетку додає лише ліцензований електрик. Double Duty Crew електрику не робить. Спершу виберіть телевізор і кронштейн, потім електрик ставить розетку '
+                 'всередині контуру телевізора, але не під кронштейном, а тоді ми вішаємо телевізор. Без нової розетки проводимо шнур по стіні в кабель-каналі під фарбування до вашої розетки: робота '
+                 '$[W1d] разом із телевізором.',
+            'steps': ['Спершу виберіть телевізор і кронштейн. Наклейте на стіну контур телевізора на потрібній висоті й позначте, де буде пластина кронштейна.',
+                      'Знайдіть вільне місце всередині контуру. SANUS в інструкції до свого набору живлення пише, що накладка розетки має ховатися за телевізором і не заважати кріпленню. Єдиної висоти в '
+                      'дюймах ми у виробників не знайшли: вона залежить від вашого телевізора.',
+                      'Найміть ліцензованого електрика. Штат пише, що для додавання розеток потрібна ліцензія, а на більшість таких робіт зазвичай потрібен дозвіл: уточніть у будівельному відділі міста. '
+                      'Ліцензію можна перевірити на MyFloridaLicense.com.',
+                      'У кондо запитайте асоціацію, перш ніж відкривати стіну. Години робіт і погодження в кожній будівлі свої.',
+                      'Дотримуйтеся порядку: спершу електрик, потім телевізор. Тоді до вилки можна дістатися, а пластина не опиниться поверх розетки.',
+                      'Без нової розетки? Найпростіше — кабель-канал по стіні. Legrand пише, що її CordMate II призначений лише для захисту шнурів і слабкострумових кабелів: у нього кладуть шнур самого '
+                      'телевізора й вмикають у наявну розетку. Для нової проводки він не підходить.'],
+            'note': 'Double Duty Crew вішає телевізор і закриває шнури на стіні, кабель-канал купуєте ви. Ми не додаємо й не переносимо розетки і не ведемо живлення всередині стіни.'}},
 ]

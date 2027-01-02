@@ -151,17 +151,26 @@
    "ru": "Как замерить гардеробную за десять минут и что даст ваш бюджет",
    "uk": "Як заміряти гардеробну за десять хвилин і що дасть ваш бюджет",
    "es": "Cómo medir su clóset en diez minutos y qué le da su presupuesto"
+  },
+  {
+   "at": "s4",
+   "kind": "also",
+   "to": "/answers/ikea-besta-wall-mount/",
+   "en": "BESTÅ on the wall: what IKEA asks of the wall before it hangs",
+   "ru": "BESTÅ на стене: что IKEA требует от стены",
+   "uk": "BESTÅ на стіні: що IKEA вимагає від стіни",
+   "es": "BESTÅ en la pared: qué le pide IKEA a la pared"
   }
  ],
  "/answers/baby-proofing-anchor-furniture-tv/": [
   {
    "at": "a",
-   "kind": "also",
-   "to": "/answers/curtain-rods-blinds-concrete-condo/",
-   "en": "Blinds or a shade for the nursery? $[W7] the first window, $[W7x] each extra",
-   "ru": "Жалюзи или рулонная штора в детскую? $[W7] за первое окно, $[W7x] за каждое следующее",
-   "uk": "Жалюзі чи рулонна штора в дитячу? $[W7] за перше вікно, $[W7x] за кожне наступне",
-   "es": "¿Persianas para el cuarto del bebé? $[W7] la primera ventana, $[W7x] cada adicional"
+   "kind": "same",
+   "to": "/answers/ikea-kallax-wall-mount/",
+   "en": "KALLAX on the wall or on the floor: what IKEA says for each size",
+   "ru": "KALLAX на стене или на полу: что IKEA говорит про каждый размер",
+   "uk": "KALLAX на стіні чи на підлозі: що IKEA каже про кожен розмір",
+   "es": "KALLAX en la pared o en el piso: qué dice IKEA para cada tamaño"
   },
   {
    "at": "s1",
@@ -278,15 +287,6 @@
    "es": "Montar el TV en sí: $[W1] hasta 55 pulgadas; en concreto o bloque se suman $[W1a]"
   },
   {
-   "at": "s3",
-   "kind": "also",
-   "to": "/answers/floating-shelves-concrete-wall-cost/",
-   "en": "A floating shelf under the TV: up to 2 for $[W6], same price on concrete",
-   "ru": "Парящая полка под телевизор: до двух за $[W6], бетон цену не меняет",
-   "uk": "Плаваюча полиця під телевізор: до двох за $[W6], бетон ціну не змінює",
-   "es": "Una repisa flotante bajo el TV: hasta 2 por $[W6], igual en concreto"
-  },
-  {
    "at": "s4",
    "kind": "same",
    "to": "/answers/handyman-vs-licensed-pro-florida/",
@@ -303,6 +303,15 @@
    "ru": "Отметьте телевизор и короб для проводов, увидите общую цену",
    "uk": "Позначте телевізор і короб для дротів, побачите загальну ціну",
    "es": "Marque el TV y la canaleta, vea un solo precio"
+  },
+  {
+   "at": "note",
+   "kind": "same",
+   "to": "/answers/outlet-behind-tv/",
+   "en": "Outlet behind the TV: where it goes and who adds it",
+   "ru": "Розетка за телевизором: где её ставить и кто делает",
+   "uk": "Розетка за телевізором: де її ставити і хто робить",
+   "es": "Tomacorriente detrás del TV: dónde va y quién lo pone"
   }
  ],
  "/answers/mount-tv-over-fireplace-tile-stone/": [
@@ -446,6 +455,15 @@
    "ru": "За тот же приезд повесим полки и зеркала: посмотрите цены",
    "uk": "За той самий приїзд повісимо полиці й дзеркала: подивіться ціни",
    "es": "En la misma visita colgamos repisas y espejos: vea los precios"
+  },
+  {
+   "at": "s4",
+   "kind": "same",
+   "to": "/answers/blackout-curtains-sliding-glass-door/",
+   "en": "Blackout curtains on a sliding glass door: which rod to buy",
+   "ru": "Шторы блэкаут на раздвижную дверь: какой карниз купить",
+   "uk": "Штори блекаут на розсувні двері: який карниз купити",
+   "es": "Cortinas blackout en puerta corrediza: qué barra comprar"
   }
  ],
  "/tv/how-high-to-mount-tv/": [
@@ -468,15 +486,6 @@
    "es": "Un TV sobre la chimenea: qué cambian la piedra, el azulejo y el calor"
   },
   {
-   "at": "h1",
-   "kind": "same",
-   "to": "/tv/projector-screen-installation/",
-   "en": "A projector instead of a TV? We mount it and line the picture up with the screen",
-   "ru": "Проектор вместо телевизора? Повесим его и выставим картинку по экрану",
-   "uk": "Проєктор замість телевізора? Повісимо його й виставимо зображення по екрану",
-   "es": "¿Proyector en lugar de TV? Lo instalamos y alineamos la imagen con la pantalla"
-  },
-  {
    "at": "end",
    "kind": "down",
    "to": "/services/tv-mounting/",
@@ -484,6 +493,15 @@
    "ru": "Отметили место? Посмотрите цену для своей диагонали",
    "uk": "Позначили місце? Подивіться ціну для своєї діагоналі",
    "es": "¿Ya marcó el lugar? Vea el precio para su tamaño"
+  },
+  {
+   "at": "h1",
+   "kind": "same",
+   "to": "/answers/tv-mount-height-bedroom/",
+   "en": "TV in the bedroom: measure the height from your pillow",
+   "ru": "Телевизор в спальне: меряем высоту от подушки",
+   "uk": "Телевізор у спальні: міряємо висоту від подушки",
+   "es": "TV en el dormitorio: mida la altura desde la almohada"
   }
  ],
  "/tv/tv-mount-types-fixed-tilt-full-motion/": [
@@ -705,6 +723,15 @@
    "ru": "Двери, герметик, дыры в стене: наши мелкие ремонты с ценами",
    "uk": "Двері, герметик, дірки в стіні: наші дрібні ремонти з цінами",
    "es": "Puertas, sellador, huecos en la pared: nuestros arreglos con precios"
+  },
+  {
+   "at": "s1",
+   "kind": "also",
+   "to": "/answers/blackout-curtains-sliding-glass-door/",
+   "en": "Blackout curtains over the sliding door: how wide and how high the rod goes",
+   "ru": "Плотные шторы над раздвижной дверью: какой ширины карниз и на какой высоте",
+   "uk": "Щільні штори над розсувними дверима: якої ширини карниз і на якій висоті",
+   "es": "Cortinas blackout sobre la puerta corrediza: qué ancho y a qué altura va la barra"
   }
  ],
  "/answers/recaulk-shower-tub-cost/": [
@@ -1276,6 +1303,180 @@
    "ru": "Готовите квартиру под Airbnb? Цена пакета по числу спален",
    "uk": "Готуєте квартиру під Airbnb? Ціна пакета за кількістю спалень",
    "es": "¿Prepara un Airbnb? El precio del paquete va por número de dormitorios"
+  }
+ ],
+ "/answers/tv-mount-height-bedroom/": [
+  {
+   "at": "a",
+   "kind": "same",
+   "to": "/tv/how-high-to-mount-tv/",
+   "en": "Living room instead? TV height chart by screen size",
+   "ru": "А в гостиной? Таблица высоты по диагонали экрана",
+   "uk": "А у вітальні? Таблиця висоти за діагоналлю екрана",
+   "es": "¿Es para la sala? Tabla de altura según el tamaño del TV"
+  },
+  {
+   "at": "s4",
+   "kind": "same",
+   "to": "/tv/tv-mount-types-fixed-tilt-full-motion/",
+   "en": "Which mount tilts the screen toward your eyes",
+   "ru": "Какой кронштейн наклонит экран к глазам",
+   "uk": "Який кронштейн нахилить екран до очей",
+   "es": "Qué soporte inclina la pantalla hacia sus ojos"
+  },
+  {
+   "at": "end",
+   "kind": "down",
+   "to": "/services/tv-mounting/",
+   "en": "Marked the spot? See the price for your TV size",
+   "ru": "Отметили место? Посмотрите цену для своей диагонали",
+   "uk": "Позначили місце? Подивіться ціну для своєї діагоналі",
+   "es": "¿Ya marcó el lugar? Vea el precio para su tamaño"
+  },
+  {
+   "at": "s5",
+   "kind": "also",
+   "to": "/tv/projector-screen-installation/",
+   "en": "A projector instead of a TV? We mount it and line the picture up with the screen",
+   "ru": "Проектор вместо телевизора? Повесим и выровняем картинку по экрану",
+   "uk": "Проєктор замість телевізора? Повісимо і вирівняємо картинку по екрану",
+   "es": "¿Proyector en lugar de TV? Lo montamos y alineamos la imagen con la pantalla"
+  }
+ ],
+ "/answers/ikea-kallax-wall-mount/": [
+  {
+   "at": "a",
+   "kind": "same",
+   "to": "/answers/ikea-besta-wall-mount/",
+   "en": "Hanging a BESTÅ instead? It needs its own rail",
+   "ru": "Вешаете BESTÅ? Для него нужна своя рейка",
+   "uk": "Вішаєте BESTÅ? Для неї потрібна своя рейка",
+   "es": "¿Es un BESTÅ? Necesita su propio riel"
+  },
+  {
+   "at": "end",
+   "kind": "down",
+   "to": "/services/furniture-assembly/",
+   "en": "See what furniture assembly costs",
+   "ru": "Посмотрите, сколько стоит сборка мебели",
+   "uk": "Подивіться, скільки коштує збирання меблів",
+   "es": "Vea cuánto cuesta armar sus muebles"
+  },
+  {
+   "at": "s4",
+   "kind": "same",
+   "to": "/answers/mount-tv-metal-studs-condo/",
+   "en": "Metal studs in a condo wall: how we find them and what holds on them",
+   "ru": "Металлические стойки в стене кондо: как их находим и что на них держится",
+   "uk": "Металеві стійки у стіні кондо: як їх знаходимо і що на них тримається",
+   "es": "Montantes de metal en la pared del condominio: cómo los encontramos y qué sostienen"
+  }
+ ],
+ "/answers/ikea-besta-wall-mount/": [
+  {
+   "at": "a",
+   "kind": "same",
+   "to": "/answers/ikea-kallax-wall-mount/",
+   "en": "Hanging a KALLAX instead? Check its size first",
+   "ru": "Вешаете KALLAX? Сначала проверьте размер",
+   "uk": "Вішаєте KALLAX? Спершу перевірте розмір",
+   "es": "¿Es un KALLAX? Revise primero la medida"
+  },
+  {
+   "at": "end",
+   "kind": "down",
+   "to": "/services/furniture-assembly/",
+   "en": "See what furniture assembly costs",
+   "ru": "Посмотрите, сколько стоит сборка мебели",
+   "uk": "Подивіться, скільки коштує збирання меблів",
+   "es": "Vea cuánto cuesta armar sus muebles"
+  }
+ ],
+ "/answers/blackout-curtains-sliding-glass-door/": [
+  {
+   "at": "a",
+   "kind": "price",
+   "to": "/answers/curtain-rods-blinds-concrete-condo/",
+   "en": "More windows? See the price of rods, blinds and shades",
+   "ru": "Окон несколько? Цены на карнизы, жалюзи и рулонные шторы",
+   "uk": "Вікон кілька? Ціни на карнизи, жалюзі та рулонні штори",
+   "es": "¿Más ventanas? Vea precios de barras, persianas y cortinas"
+  },
+  {
+   "at": "end",
+   "kind": "down",
+   "to": "/services/tv-mounting/",
+   "en": "See our wall mounting prices",
+   "ru": "Посмотрите наши цены на монтаж",
+   "uk": "Подивіться наші ціни на монтаж",
+   "es": "Vea nuestros precios de montaje"
+  }
+ ],
+ "/answers/outlet-behind-tv/": [
+  {
+   "at": "s6",
+   "kind": "same",
+   "to": "/answers/hide-tv-wires-condo/",
+   "en": "How we hide TV wires on a condo wall",
+   "ru": "Как мы прячем провода телевизора на стене кондо",
+   "uk": "Як ми ховаємо дроти телевізора на стіні кондо",
+   "es": "Cómo escondemos los cables del TV en un condominio"
+  },
+  {
+   "at": "end",
+   "kind": "down",
+   "to": "/services/tv-mounting/",
+   "en": "Outlet ready? See the price for your TV size",
+   "ru": "Розетка готова? Посмотрите цену для своей диагонали",
+   "uk": "Розетка готова? Подивіться ціну для своєї діагоналі",
+   "es": "¿Ya está el tomacorriente? Vea el precio para su TV"
+  },
+  {
+   "at": "s2",
+   "kind": "same",
+   "to": "/answers/mount-tv-metal-studs-condo/",
+   "en": "Metal studs behind the drywall? What a TV mount needs there",
+   "ru": "За гипсокартоном металлические стойки? Что там нужно кронштейну",
+   "uk": "За гіпсокартоном металеві стійки? Що там потрібно кронштейну",
+   "es": "¿Montantes de metal detrás del drywall? Qué necesita ahí el soporte"
+  },
+  {
+   "at": "s1",
+   "kind": "same",
+   "to": "/answers/tv-mount-height-bedroom/",
+   "en": "TV in the bedroom: measure the height from your pillow",
+   "ru": "Телевизор в спальне: меряем высоту от подушки",
+   "uk": "Телевізор у спальні: міряємо висоту від подушки",
+   "es": "TV en el dormitorio: mida la altura desde la almohada"
+  }
+ ],
+ "/answers/mount-tv-metal-studs-condo/": [
+  {
+   "at": "s3",
+   "kind": "same",
+   "to": "/answers/outlet-behind-tv/",
+   "en": "Outlet behind the TV: where it goes and who adds it",
+   "ru": "Розетка за телевизором: где ей быть и кто её ставит",
+   "uk": "Розетка за телевізором: де їй бути і хто її ставить",
+   "es": "Tomacorriente detrás del TV: dónde va y quién lo instala"
+  },
+  {
+   "at": "s5",
+   "kind": "same",
+   "to": "/tv/tv-mount-types-fixed-tilt-full-motion/",
+   "en": "Fixed, tilting or full-motion: how much each mount loads the wall",
+   "ru": "Фиксированный, наклонный или поворотный: как каждый нагружает стену",
+   "uk": "Фіксований, похилий чи поворотний: як кожен навантажує стіну",
+   "es": "Fijo, inclinable o articulado: cuánto carga la pared cada soporte"
+  },
+  {
+   "at": "end",
+   "kind": "down",
+   "to": "/services/tv-mounting/",
+   "en": "Pick your TV size and wall, see the price",
+   "ru": "Выберите размер телевизора и стену, увидите цену",
+   "uk": "Оберіть розмір телевізора і стіну, побачите ціну",
+   "es": "Elija el tamaño del TV y la pared y vea el precio"
   }
  ]
 }
