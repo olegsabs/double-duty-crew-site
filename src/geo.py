@@ -478,6 +478,10 @@ DIST.update(EXTRA_DIST)
 
 # ---- 2026-12-24: fewer city x service pages (Google scaled-content guidance). Only cities with real
 # demand keep their own TV / furniture pages; the rest point to the city page (stub redirects in build.py).
+# Towns of single-family homes only: the city pages must not speak of condos there.
+HOUSE_TOWNS = {"golden-beach"}
+CS_Q2_HOUSES = {"en": "Can you drill the concrete walls in {c} houses?", "ru": "Сверлите бетонные стены в домах {c}?",
+                "uk": "Свердлите бетонні стіни в будинках {c}?", "es": "¿Pueden perforar las paredes de concreto de las casas de {c}?"}
 CS_CITIES = ["sunny-isles-beach", "bal-harbour", "aventura", "golden-beach", "hallandale-beach",
              "miami-beach", "fort-lauderdale", "hollywood"]
 

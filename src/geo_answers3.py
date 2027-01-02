@@ -857,4 +857,495 @@ ANSWERS3 = [
                       'Без нової розетки? Найпростіше — кабель-канал по стіні. Legrand пише, що її CordMate II призначений лише для захисту шнурів і слабкострумових кабелів: у нього кладуть шнур самого '
                       'телевізора й вмикають у наявну розетку. Для нової проводки він не підходить.'],
             'note': 'Double Duty Crew вішає телевізор і закриває шнури на стіні, кабель-канал купуєте ви. Ми не додаємо й не переносимо розетки і не ведемо живлення всередині стіни.'}},
+    {'slug': 'anchor-furniture-concrete-wall',
+     'updated': '2027-01-02',
+     'services': ['furniture-assembly'],
+     'sources': [('IKEA, wall and screw guide', 'https://www.ikea.com/us/en/customer-service/creating-safer-homes-together-pub8fa27050/'),
+                 ('IKEA, PAX instructions', 'https://www.ikea.com/us/en/assembly_instructions/pax-wardrobe-frame-white__AA-1289393-10-100.pdf'),
+                 ('IKEA, HEMNES instructions', 'https://www.ikea.com/us/en/assembly_instructions/hemnes-8-drawer-dresser-white-stain__AA-2406539-5-100.pdf')],
+     'en': {'title': 'How to Anchor Furniture to a Concrete Wall',
+            'desc': 'Use the restraint from the box, a hammer drill with a masonry bit, and a plug and screw made for solid walls. Or we do it: $[S1] a piece, 5 for $[S1x5].',
+            'q': 'How do you anchor a dresser or wardrobe to a concrete wall?',
+            'a': 'Use the anti-tip restraint that came with the furniture and fix it with a plug and screw made for solid walls, in a hole made with a hammer drill and a masonry bit. The screws for the '
+                 'wall are often not in the box. Double Duty Crew does it for $[S1] per piece, or $[S1x5] for five. The visit minimum with furniture is $[MINF].',
+            'steps': ['Check that the wall really is concrete. In condo towers here the outside walls are usually concrete or block, while walls between rooms are often drywall on metal studs, and those '
+                      'need other hardware.',
+                      'Ask your building when you may drill and whether any walls are off limits. Look for wiring and pipes before you make a hole.',
+                      'Get the wall hardware. With one of its PAX frames IKEA says the screws and plugs for the wall are not included. For a solid wall it gives an example: an 8 mm (5/16 inch) plug with '
+                      'a screw.',
+                      'Drill. IKEA suggests a proper hammer drill with a masonry bit. Match the bit to the plug and clean the dust out of the hole.',
+                      "Fix the restraint where the furniture's own instructions show, then pull on the piece. If anything moves, do it again.",
+                      'Keep the rules for daily use. For the HEMNES 8-drawer dresser IKEA says never to put a TV on top and to keep the heaviest things in the lowest drawers.'],
+            'note': 'An anchor lowers the risk of tip-over but does not remove it. Do not let children climb on drawers, doors or shelves.'},
+     'es': {'title': 'Cómo anclar muebles a una pared de concreto',
+            'desc': 'Con la sujeción de la caja, un rotomartillo con broca para mampostería y un taco para pared maciza. O lo hacemos por $[S1] la pieza, 5 por $[S1x5].',
+            'q': '¿Cómo se ancla una cómoda o un clóset a una pared de concreto?',
+            'a': 'Use la sujeción antivuelco que vino con el mueble y fíjela con un taco y un tornillo para pared maciza, en un agujero hecho con rotomartillo y broca para mampostería. Los tornillos '
+                 'para la pared muchas veces no vienen en la caja. Double Duty Crew lo hace por $[S1] la pieza, o $[S1x5] por cinco. La visita mínima con muebles es de $[MINF].',
+            'steps': ['Compruebe que la pared es de concreto. En las torres de condominios de aquí las paredes exteriores suelen ser de concreto o bloque, y las que separan los cuartos son a menudo de '
+                      'drywall sobre montantes metálicos, que llevan otros herrajes.',
+                      'Pregunte a su edificio cuándo se puede taladrar y si hay paredes prohibidas. Busque cables y tuberías antes de hacer el agujero.',
+                      'Consiga los herrajes para la pared. En una de sus estructuras PAX, IKEA indica que los tornillos y tacos para la pared no están incluidos. Para una pared maciza da un ejemplo: un '
+                      'taco de 8 mm (5/16 de pulgada) con tornillo.',
+                      'Taladre. IKEA sugiere un buen rotomartillo con broca para mampostería. Use una broca de la medida del taco y saque el polvo del agujero.',
+                      'Fije la sujeción donde lo muestran las instrucciones del mueble y después tire de él. Si algo se mueve, repita el trabajo.',
+                      'Siga las reglas de uso diario. Para la cómoda HEMNES de 8 cajones, IKEA dice que nunca se ponga un TV encima y que lo más pesado vaya en los cajones de abajo.'],
+            'note': 'El anclaje reduce el riesgo de vuelco, pero no lo elimina. No deje que los niños se suban a cajones, puertas ni estantes.'},
+     'ru': {'title': 'Как закрепить мебель на бетонной стене',
+            'desc': 'Нужны крепление из коробки, перфоратор со сверлом по камню и дюбель для сплошной стены. Или сделаем мы: $[S1] за предмет, 5 за $[S1x5].',
+            'q': 'Как закрепить комод или шкаф на бетонной стене?',
+            'a': 'Возьмите крепление от опрокидывания из комплекта мебели и закрепите его дюбелем с шурупом для сплошной стены. Отверстие делают перфоратором со сверлом по камню. Шурупов для стены в '
+                 'коробке часто нет. Double Duty Crew сделает это за $[S1] за предмет или $[S1x5] за пять. Минимальный выезд с мебелью $[MINF].',
+            'steps': ['Убедитесь, что стена действительно бетонная. В здешних башнях наружные стены обычно из бетона или блока, а стены между комнатами часто из гипсокартона на металлическом профиле, и '
+                      'для них нужен другой крепёж.',
+                      'Спросите в здании, когда можно сверлить и есть ли стены, которые сверлить нельзя. До сверления проверьте, нет ли там проводки и труб.',
+                      'Подберите крепёж для стены. Для одного из каркасов PAX IKEA указывает, что шурупы и дюбели для стены в комплект не входят. Для сплошной стены она приводит пример: дюбель 8 мм '
+                      '(5/16 дюйма) с шурупом.',
+                      'Сверлите. IKEA советует хороший перфоратор со сверлом по камню. Сверло берите по размеру дюбеля, пыль из отверстия уберите.',
+                      'Закрепите крепление там, где показывает инструкция мебели, и потяните мебель на себя. Если что-то шатается, переделайте.',
+                      'Соблюдайте правила на каждый день. Для комода HEMNES с 8 ящиками IKEA пишет: никогда не ставить сверху телевизор, а самое тяжёлое держать в нижних ящиках.'],
+            'note': 'Крепление снижает риск опрокидывания, но не убирает его совсем. Не давайте детям залезать на ящики, двери и полки.'},
+     'uk': {'title': 'Як закріпити меблі на бетонній стіні',
+            'desc': 'Потрібні кріплення з коробки, перфоратор зі свердлом по каменю й дюбель для суцільної стіни. Або зробимо ми: $[S1] за предмет, 5 за $[S1x5].',
+            'q': 'Як закріпити комод або шафу на бетонній стіні?',
+            'a': 'Візьміть кріплення від перекидання з комплекту меблів і закріпіть його дюбелем із шурупом для суцільної стіни. Отвір роблять перфоратором зі свердлом по каменю. Шурупів для стіни в '
+                 "коробці часто немає. Double Duty Crew зробить це за $[S1] за предмет або $[S1x5] за п'ять. Мінімальний виїзд із меблями $[MINF].",
+            'steps': ['Переконайтеся, що стіна справді бетонна. У тутешніх вежах зовнішні стіни зазвичай з бетону або блока, а стіни між кімнатами часто з гіпсокартону на металевому профілі, і для них '
+                      'потрібне інше кріплення.',
+                      'Запитайте в будівлі, коли можна свердлити і чи є стіни, які свердлити не можна. До свердління перевірте, чи немає там проводки й труб.',
+                      'Підберіть кріплення для стіни. Для одного з каркасів PAX IKEA вказує, що шурупи й дюбелі для стіни до комплекту не входять. Для суцільної стіни вона наводить приклад: дюбель 8 мм '
+                      '(5/16 дюйма) із шурупом.',
+                      'Свердліть. IKEA радить хороший перфоратор зі свердлом по каменю. Свердло беріть за розміром дюбеля, пил з отвору приберіть.',
+                      'Закріпіть кріплення там, де показує інструкція меблів, і потягніть меблі на себе. Якщо щось хитається, переробіть.',
+                      'Дотримуйтеся правил на кожен день. Для комода HEMNES з 8 шухлядами IKEA пише: ніколи не ставити зверху телевізор, а найважче тримати в нижніх шухлядах.'],
+            'note': 'Кріплення зменшує ризик перекидання, але не усуває його повністю. Не дозволяйте дітям залазити на шухляди, двері й полиці.'}},
+    {'slug': 'mount-tv-plaster-wall-miami-beach',
+     'updated': '2027-01-02',
+     'services': ['tv-mounting'],
+     'sources': [('National Park Service, Preservation Brief 21', 'https://home.nps.gov/orgs/1739/upload/preservation-brief-21-flat-plaster.pdf'),
+                 ('Zircon, stud finders on plaster', 'https://uk.zircon.com/faq/zircon-stud-finders-work-lath-plaster-walls/'),
+                 ('SANUS, LLL1 manual', 'https://www.sanus.com/assets/products/lll1/documents/LLL1_IM_250411.pdf'),
+                 ('EPA, lead paint rule', 'https://www.epa.gov/lead/renovation-repair-and-painting-program-contractors')],
+     'en': {'title': 'Can You Mount a TV on a Plaster Wall in Miami Beach?',
+            'desc': 'Often yes, but it depends on what is behind the plaster: block, wood or metal. How to tell, which mounts say no, and what to send us before the visit.',
+            'q': 'Can you mount a TV on a plaster wall in an older Miami Beach building?',
+            'a': 'Often yes, but the plaster itself does not hold the TV. What matters is what is behind it: masonry, wood strips on studs, or metal mesh. Some mounts are not allowed on plaster over '
+                 'lath at all. Send Double Duty Crew a photo of the wall and the TV model, and we tell you if it can be done and the price before we come.',
+            'steps': ['Find out what is behind the plaster. In old buildings it was put straight onto masonry, or onto wood, metal or gypsum lath, says the National Park Service. The age of the building '
+                      'does not tell you which one you have.',
+                      'Do not trust a basic stud finder here. Zircon says its simple models are not recommended for plaster and lath. A metal scan can show the column of nails along a stud, but metal '
+                      'mesh in the wall can hide it.',
+                      "Read the wall page in your mount's manual. The SANUS LLL1 manual, for example, says not to install it into plaster and lath walls.",
+                      'Look at the plaster. If it is loose, bowed or cracked, find the reason and repair it before anything heavy goes up.',
+                      'If the building is from before 1978, ask about lead paint. EPA has rules for paid work that disturbs paint in such homes. Minor jobs up to six square feet of paint per room are an '
+                      'exception.',
+                      'Ask the building about drilling hours and walls you may not drill. Then send us the photos. You pay after the job, and wall mounting has a 12-month guarantee.'],
+            'note': 'If the wall cannot hold the TV safely, we say so and suggest another wall or a stand.'},
+     'es': {'title': '¿Se puede instalar un TV en una pared de yeso antigua?',
+            'desc': 'Muchas veces sí, pero depende de lo que hay detrás del yeso: bloque, madera o metal. Cómo saberlo y qué enviarnos antes de la visita.',
+            'q': '¿Se puede instalar un TV en una pared de yeso de un edificio antiguo de Miami Beach?',
+            'a': 'Muchas veces sí, pero el yeso por sí solo no sostiene el TV. Importa lo que hay detrás: mampostería, listones de madera sobre montantes o malla metálica. Algunos soportes no se '
+                 'permiten en yeso sobre listones. Envíe a Double Duty Crew una foto de la pared y el modelo del TV, y le decimos si se puede hacer y el precio antes de ir.',
+            'steps': ['Averigüe qué hay detrás del yeso. En los edificios antiguos se aplicaba directamente sobre la mampostería o sobre una base de madera, metal o placa de yeso, según el Servicio de '
+                      'Parques Nacionales. La edad del edificio no le dice cuál tiene usted.',
+                      'No confíe en un detector de montantes básico. Zircon dice que sus modelos sencillos no se recomiendan para yeso sobre listones. Un detector de metal puede mostrar la columna de '
+                      'clavos de un montante, pero una malla metálica en la pared puede ocultarla.',
+                      'Lea en el manual de su soporte la página sobre paredes. El manual del SANUS LLL1, por ejemplo, dice que no se instale en paredes de yeso sobre listones.',
+                      'Mire el estado del yeso. Si está suelto, abombado o agrietado, busque la causa y repárelo antes de colgar algo pesado.',
+                      'Si el edificio es anterior a 1978, pregunte por la pintura con plomo. La EPA tiene reglas para trabajos pagados que afectan la pintura en esas viviendas. Los trabajos menores, de '
+                      'hasta seis pies cuadrados de pintura por habitación, son una excepción.',
+                      'Pregunte al edificio por el horario para taladrar y las paredes donde no se permite. Después envíenos las fotos. Usted paga después del trabajo, y la instalación en pared tiene 12 '
+                      'meses de garantía.'],
+            'note': 'Si la pared no puede sostener el TV con seguridad, se lo decimos y le proponemos otra pared o una base.'},
+     'ru': {'title': 'Телевизор на старую штукатурку в Miami Beach: можно ли',
+            'desc': 'Часто можно, но всё решает то, что за штукатуркой: блок, дерево или металл. Как это узнать и что прислать нам до визита.',
+            'q': 'Можно ли повесить телевизор на оштукатуренную стену в старом доме Miami Beach?',
+            'a': 'Часто можно, но сама штукатурка телевизор не держит. Важно, что за ней: кладка, деревянные рейки по стойкам или металлическая сетка. Некоторые кронштейны на штукатурку по рейкам '
+                 'ставить нельзя. Пришлите Double Duty Crew фото стены и модель телевизора: до приезда скажем, можно ли это сделать, и назовём цену.',
+            'steps': ['Узнайте, что за штукатуркой. В старых домах её клали прямо на кладку или на основу из деревянных реек, металла либо гипсовых листов, пишет Служба национальных парков США. По '
+                      'возрасту дома основу не определить.',
+                      'Не полагайтесь на простой искатель стоек. Zircon пишет, что его базовые модели не рекомендованы для штукатурки по рейкам. Поиск металла может показать ряд гвоздей вдоль стойки, но '
+                      'металлическая сетка в стене способна его скрыть.',
+                      'Прочитайте в инструкции кронштейна страницу о стенах. Например, в инструкции SANUS LLL1 сказано не ставить его на штукатурку по рейкам.',
+                      'Осмотрите штукатурку. Если она отходит, вздулась или потрескалась, сначала найдите причину и почините, а потом вешайте тяжёлое.',
+                      'Если дом построен до 1978 года, спросите про свинцовую краску. У EPA есть правила для платных работ, которые затрагивают краску в таких домах. Мелкие работы, до шести квадратных '
+                      'футов краски на комнату, составляют исключение.',
+                      'Спросите в здании, в какие часы можно сверлить и какие стены сверлить нельзя. Затем пришлите нам фото. Оплата после работы, на монтаж на стену гарантия 12 месяцев.'],
+            'note': 'Если стена не удержит телевизор безопасно, так и скажем и предложим другую стену или подставку.'},
+     'uk': {'title': 'Телевізор на стару штукатурку в Miami Beach: чи можна',
+            'desc': 'Часто можна, але все вирішує те, що за штукатуркою: блок, дерево чи метал. Як це дізнатися і що надіслати нам до візиту.',
+            'q': 'Чи можна повісити телевізор на оштукатурену стіну в старому будинку Miami Beach?',
+            'a': "Часто можна, але сама штукатурка телевізор не тримає. Важливо, що за нею: кладка, дерев'яні рейки по стійках чи металева сітка. Деякі кронштейни на штукатурку по рейках ставити не "
+                 'можна. Надішліть Double Duty Crew фото стіни й модель телевізора: до приїзду скажемо, чи можна це зробити, і назвемо ціну.',
+            'steps': ["Дізнайтеся, що за штукатуркою. У старих будинках її клали просто на кладку або на основу з дерев'яних рейок, металу чи гіпсових листів, пише Служба національних парків США. За "
+                      'віком будинку основу не визначити.',
+                      'Не покладайтеся на простий шукач стійок. Zircon пише, що його базові моделі не рекомендовані для штукатурки по рейках. Пошук металу може показати ряд цвяхів уздовж стійки, але '
+                      'металева сітка в стіні здатна його приховати.',
+                      'Прочитайте в інструкції кронштейна сторінку про стіни. Наприклад, в інструкції SANUS LLL1 сказано не ставити його на штукатурку по рейках.',
+                      'Огляньте штукатурку. Якщо вона відходить, здулася або потріскалася, спершу знайдіть причину й полагодьте, а потім вішайте важке.',
+                      'Якщо будинок збудовано до 1978 року, запитайте про свинцеву фарбу. EPA має правила для платних робіт, які зачіпають фарбу в таких будинках. Дрібні роботи, до шести квадратних '
+                      'футів фарби на кімнату, є винятком.',
+                      'Запитайте в будівлі, у які години можна свердлити і які стіни свердлити не можна. Потім надішліть нам фото. Оплата після роботи, на монтаж на стіну гарантія 12 місяців.'],
+            'note': 'Якщо стіна не втримає телевізор безпечно, так і скажемо й запропонуємо іншу стіну або підставку.'}},
+    {'slug': 'how-high-to-hang-curtain-rods',
+     'updated': '2027-01-02',
+     'services': ['tv-mounting'],
+     'sources': [('IKEA, curtain rod buying guide, July 2024', 'https://www.ikea.com/us/en/files/pdf/fb/62/fb62dedf/betydlig_racka_hugad_jul_2024.pdf'),
+                 ('Bali, drapery measuring guide', 'https://www.baliblinds.com/globalassets/3.-documents/measuring-guides/bali-drapery-measuring-guide.pdf')],
+     'en': {'title': 'How High to Hang Curtain Rods for 84, 96, 108 Inches',
+            'desc': 'Rod height by curtain length: 85 inches for 84-inch curtains, 97 for 96, 109 for 108. One rod hung with curtains: $[W5], visit minimum $[MIN].',
+            'q': 'How high should you hang a curtain rod?',
+            'a': "About 6 inches above the window is IKEA's usual height for a rod on the wall. If you already have the curtains, let their length decide: for a hem about an inch off the floor, the rod "
+                 'goes at about 85 inches for 84-inch curtains, 97 for 96-inch and 109 for 108-inch. Double Duty Crew hangs a rod with the curtains for $[W5] for the first window; the visit minimum is '
+                 '$[MIN].',
+            'steps': ['Measure from the floor to the top of the window, then to the ceiling. The rod has to fit between the two. Measure the floor at both ends of the window, because floors are not '
+                      'always level.',
+                      'Match the curtain. Curtain length plus one inch gives the height of the top of the rod: 84 inches makes 85, 90 makes 91, 96 makes 97, 108 makes 109. This works when the fabric '
+                      'starts at the top of the rod.',
+                      'Curtains on rings hang lower than the rod. Bali measures those from the bottom of the ring, so add the height of the ring. Hold one curtain up before anyone drills.',
+                      'Check your ceiling. An 8-foot ceiling is 96 inches, so 96-inch curtains are too long for it unless you hem them; 84 or 90 fit. A 9-foot ceiling takes 96, and 108-inch curtains '
+                      'need more than 9 feet.',
+                      "No curtains yet? Pick the height first, then buy the length. Bali's minimum is 4 to 5 inches above the glass for a plain curtain rod and 6½ to 7 inches for a decorative pole.",
+                      'Leave room at the sides too: IKEA asks for at least 6 inches past the window on each side for fabric curtains. For the wall, send us a photo. Above condo windows there is often '
+                      'concrete, and we bring the drill and anchors for it.'],
+            'note': 'A rod over 8 feet long or over a sliding glass door is $[W5L]. A rod hung higher than 8 feet is ladder work and adds $[LADDER] once per visit, so with 96-inch curtains count on it.'},
+     'es': {'title': 'A qué altura colgar la barra de cortina: 84, 96 y 108',
+            'desc': 'Altura de la barra según la cortina: 85 pulgadas para una de 84, 97 para 96, 109 para 108. Barra con cortinas: $[W5], visita mínima $[MIN].',
+            'q': '¿A qué altura se cuelga la barra de la cortina?',
+            'a': 'En la pared, lo habitual según IKEA es unas 6 pulgadas (15 cm) por encima de la ventana. Si ya tiene las cortinas, el largo decide: para que queden a una pulgada del piso, la barra va '
+                 'a unas 85 pulgadas (216 cm) con cortinas de 84, a 97 (246 cm) con las de 96 y a 109 (277 cm) con las de 108. Double Duty Crew instala una barra con sus cortinas por $[W5] la primera '
+                 'ventana; la visita mínima es de $[MIN].',
+            'steps': ['Mida del piso al borde superior de la ventana y luego hasta el techo. La barra debe caber entre los dos. Mida en los dos extremos de la ventana, porque el piso no siempre está '
+                      'nivelado.',
+                      'Parta de la cortina. El largo más una pulgada da la altura de la parte superior de la barra: 84 da 85, 90 da 91, 96 da 97 y 108 da 109. Sirve cuando la tela empieza en lo alto de '
+                      'la barra.',
+                      'Con argollas, la cortina cuelga más abajo que la barra. Bali mide esas cortinas desde la parte inferior de la argolla, así que sume la altura de la argolla. Sostenga una cortina '
+                      'en su lugar antes de perforar.',
+                      'Revise el techo. Un techo de 8 pies mide 96 pulgadas (244 cm): las cortinas de 96 le quedan largas si no les hace el dobladillo; las de 84 o 90 caben. Con 9 pies caben las de 96, '
+                      'y las de 108 necesitan más de 9 pies.',
+                      '¿Aún no tiene cortinas? Elija primero la altura y después compre el largo. El mínimo de Bali es de 4 a 5 pulgadas (10 a 13 cm) sobre el vidrio para una barra sencilla y de 6½ a 7 '
+                      '(17 a 18 cm) para una decorativa.',
+                      'Deje espacio también a los lados: IKEA pide al menos 6 pulgadas (15 cm) más que la ventana por cada lado para cortinas de tela. Para la pared, envíenos una foto. Sobre las '
+                      'ventanas de un condominio suele haber concreto, y llevamos el taladro y los anclajes para eso.'],
+            'note': 'Una barra de más de 8 pies de largo o sobre una puerta corrediza de vidrio cuesta $[W5L]. Si la barra va a más de 8 pies de altura, se trabaja con escalera y se suman $[LADDER] una '
+                    'vez por visita; con cortinas de 96 pulgadas, téngalo en cuenta.'},
+     'ru': {'title': 'На какой высоте вешать карниз: по длине штор',
+            'desc': 'Высота карниза по длине штор: 216 см для штор 84 дюйма, 246 для 96, 277 для 108. Карниз со шторами: $[W5], минимум выезда $[MIN].',
+            'q': 'На какой высоте вешать карниз для штор?',
+            'a': 'На стене карниз, по данным IKEA, обычно вешают примерно на 6 дюймов (15 см) выше окна. Если шторы уже куплены, решает их длина: чтобы низ был в дюйме от пола, карниз нужен на высоте '
+                 'около 85 дюймов (216 см) для штор 84 дюйма, 97 (246 см) для 96 и 109 (277 см) для 108. Double Duty Crew вешает карниз вместе со шторами за $[W5] за первое окно; минимум выезда $[MIN].',
+            'steps': ['Измерьте высоту от пола до верха окна, затем до потолка. Карниз должен поместиться между ними. Мерьте от пола с обоих краёв окна: пол не всегда ровный.',
+                      'Считайте от шторы. Длина шторы плюс один дюйм (2,5 см) даёт высоту верха карниза: 84 дюйма дают 85, 90 дают 91, 96 дают 97, 108 дают 109. Это верно, когда ткань начинается от '
+                      'верха карниза.',
+                      'Шторы на кольцах висят ниже карниза. Bali мерит их от низа кольца, поэтому прибавьте высоту кольца. Прежде чем сверлить, приложите одну штору к стене.',
+                      'Проверьте потолок. Потолок 8 футов это 96 дюймов (244 см): шторы 96 дюймов для него длинные, их придётся подшивать, а 84 или 90 подойдут. При потолке 9 футов подойдут шторы 96, а '
+                      'для 108 нужно больше 9 футов.',
+                      'Штор ещё нет? Сначала выберите высоту, потом покупайте длину. У Bali минимум 4–5 дюймов (10–13 см) над стеклом для простого карниза и 6½–7 (17–18 см) для декоративного.',
+                      'Оставьте место и по бокам: для тканевых штор IKEA просит не меньше 6 дюймов (15 см) с каждой стороны окна. Пришлите фото стены. Над окнами в кондо часто бетон, дрель и анкеры для '
+                      'него мы привезём.'],
+            'note': 'Карниз длиннее 8 футов (2,4 м) или над раздвижной стеклянной дверью стоит $[W5L]. Если карниз висит выше 8 футов, это работа со стремянки: плюс $[LADDER] один раз за визит. Со '
+                    'шторами 96 дюймов учитывайте эту доплату.'},
+     'uk': {'title': 'На якій висоті вішати карниз: за довжиною штор',
+            'desc': 'Висота карниза за довжиною штор: 216 см для штор 84 дюйми, 246 для 96, 277 для 108. Карниз зі шторами: $[W5], мінімум візиту $[MIN].',
+            'q': 'На якій висоті вішати карниз для штор?',
+            'a': 'На стіні карниз, за даними IKEA, зазвичай вішають приблизно на 6 дюймів (15 см) вище вікна. Якщо штори вже куплені, вирішує їхня довжина: щоб низ був за дюйм від підлоги, карниз '
+                 'потрібен на висоті близько 85 дюймів (216 см) для штор 84 дюйми, 97 (246 см) для 96 і 109 (277 см) для 108. Double Duty Crew вішає карниз разом зі шторами за $[W5] за перше вікно; '
+                 'мінімум візиту $[MIN].',
+            'steps': ['Виміряйте висоту від підлоги до верху вікна, потім до стелі. Карниз має поміститися між ними. Міряйте від підлоги з обох країв вікна: підлога не завжди рівна.',
+                      'Рахуйте від штори. Довжина штори плюс один дюйм (2,5 см) дає висоту верху карниза: 84 дюйми дають 85, 90 дають 91, 96 дають 97, 108 дають 109. Це правильно, коли тканина '
+                      'починається від верху карниза.',
+                      'Штори на кільцях висять нижче карниза. Bali міряє їх від низу кільця, тому додайте висоту кільця. Перш ніж свердлити, прикладіть одну штору до стіни.',
+                      'Перевірте стелю. Стеля 8 футів це 96 дюймів (244 см): штори 96 дюймів для неї задовгі, їх доведеться підшивати, а 84 або 90 підійдуть. За стелі 9 футів підійдуть штори 96, а для '
+                      '108 потрібно більше 9 футів.',
+                      'Штор ще немає? Спершу оберіть висоту, потім купуйте довжину. У Bali мінімум 4–5 дюймів (10–13 см) над склом для простого карниза і 6½–7 (17–18 см) для декоративного.',
+                      'Залиште місце й з боків: для тканинних штор IKEA просить щонайменше 6 дюймів (15 см) з кожного боку вікна. Надішліть фото стіни. Над вікнами в кондо часто бетон, дриль і анкери '
+                      'для нього ми привеземо.'],
+            'note': 'Карниз довший за 8 футів (2,4 м) або над розсувними скляними дверима коштує $[W5L]. Якщо карниз висить вище 8 футів, це робота з драбини: плюс $[LADDER] один раз за візит. Зі '
+                    'шторами 96 дюймів враховуйте цю доплату.'}},
+    {'slug': 'soundbar-distance-below-tv',
+     'updated': '2027-01-02',
+     'services': ['tv-mounting'],
+     'sources': [('Sonos Arc Ultra', 'https://www.sonos.com/en-us/guides/arcultra'),
+                 ('Sonos Beam', 'https://www.sonos.com/en-us/guides/sonos-pro/beam'),
+                 ('Bose Smart Soundbar', 'https://support.bose.com/article/ssb-soundbar-speaker-placement-and-positioning'),
+                 ('Samsung Australia', 'https://www.samsung.com/au/support/tv-audio-video/installing-wall-mount-soundbar/'),
+                 ('SANUS SA405', 'https://www.sanus.com/assets/products/sa405/documents/SA405_6901_602051.pdf')],
+     'en': {'title': 'How Far Below the TV to Mount a Soundbar',
+            'desc': 'The gap by brand: Sonos Arc Ultra and Bose 4 inches, Samsung 2, Sonos Beam 1. Wall or TV bracket. Soundbar with your TV mounting: $[W1c].',
+            'q': 'How far below the TV should a soundbar be mounted?',
+            'a': 'Between 1 and 4 inches, depending on the model. Sonos asks for at least 4 inches between the TV and an Arc Ultra, and 1 inch above a Beam. Bose asks for at least 4 inches for its Smart '
+                 'Soundbar, Samsung for at least 2. Your own manual decides. Double Duty Crew mounts a soundbar for $[W1c] in the same visit as your TV; on its own, the visit minimum of $[MIN] applies.',
+            'steps': ['Find the gap for your model. A soundbar with speakers on top needs that space open: Bose says not to block them.',
+                      'Leave room at the ends. Sonos wants at least 1 foot from each end of an Arc Ultra or a Beam to a wall or anything else in the way.',
+                      'Do not confuse the soundbar with its bracket. For the Arc Ultra, the top of the wall bracket goes 5.5 inches below the TV, so that the soundbar itself ends up at least 4 inches '
+                      'below.',
+                      'Plan the height together with the TV. Add the gap and the height of the soundbar below the screen, then see what is left above the console. Too little? Raise the TV a bit or stand '
+                      'the soundbar on the console.',
+                      'Choose the wall or the TV. On the wall the soundbar stays put. A bracket that hangs it from the TV mount moves with the screen, which suits a full-motion arm. SANUS limits its '
+                      'SA405 to a 15-pound soundbar, and everything together must stay under the limit of your TV mount.',
+                      'Use the bracket made for your soundbar and anchors made for your wall. Samsung says to check that the wall can hold the weight, and to connect the cables before the soundbar goes '
+                      'up. Keep hanging cables away from children: a pull can bring it down.'],
+            'note': 'Buy the soundbar bracket yourself, it is often sold separately. We plug the soundbar into an outlet you already have; a new outlet is work for an electrician.'},
+     'es': {'title': 'A qué distancia del TV se instala la barra de sonido',
+            'desc': 'Distancia por marca: Sonos Arc Ultra y Bose 4 pulgadas, Samsung 2, Sonos Beam 1. En la pared o en el TV. Junto con su TV: $[W1c].',
+            'q': '¿A qué distancia debajo del TV se instala la barra de sonido?',
+            'a': 'Entre 1 y 4 pulgadas (2,5 a 10 cm), según el modelo. Sonos pide al menos 4 pulgadas entre el TV y una Arc Ultra, y 1 pulgada libre encima de una Beam. Bose pide al menos 4 para su '
+                 'Smart Soundbar y Samsung al menos 2. Decide el manual de la suya. Double Duty Crew instala la barra de sonido por $[W1c] en la misma visita que el TV; si es el único trabajo, se aplica '
+                 'la visita mínima de $[MIN].',
+            'steps': ['Busque la distancia de su modelo. Una barra con parlantes en la parte de arriba necesita ese espacio libre: Bose pide no taparlos.',
+                      'Deje espacio a los lados. Sonos pide al menos 1 pie (30 cm) entre cada extremo de una Arc Ultra o una Beam y la pared u otro obstáculo.',
+                      'No confunda la barra con su soporte. En la Arc Ultra, la parte superior del soporte de pared va 5,5 pulgadas (14 cm) debajo del TV, para que la barra quede al menos 4 pulgadas (10 '
+                      'cm) debajo.',
+                      'Calcule la altura junto con el TV. Debajo de la pantalla sume la separación y el alto de la barra, y vea cuánto queda sobre el mueble. ¿Queda poco? Suba un poco el TV o ponga la '
+                      'barra sobre el mueble.',
+                      'Elija la pared o el TV. En la pared, la barra queda fija. Un soporte que la cuelga del soporte del TV se mueve con la pantalla, útil con un brazo articulado. SANUS limita su SA405 '
+                      'a una barra de 15 libras (6,8 kg), y todo junto debe pesar menos que el límite del soporte del TV.',
+                      'Use el soporte hecho para su barra y los anclajes para su pared. Samsung pide comprobar que la pared aguante el peso y conectar los cables antes de colgar la barra. Mantenga los '
+                      'cables lejos de los niños: un tirón puede hacerla caer.'],
+            'note': 'El soporte de la barra lo compra usted; a menudo se vende por separado. La conectamos a un tomacorriente que ya tenga; uno nuevo es trabajo de un electricista.'},
+     'ru': {'title': 'На каком расстоянии от телевизора вешать саундбар',
+            'desc': 'Зазор по маркам: Sonos Arc Ultra и Bose 10 см, Samsung 5, Sonos Beam 2,5. На стену или на кронштейн ТВ. Вместе с телевизором: $[W1c].',
+            'q': 'На каком расстоянии под телевизором вешать саундбар?',
+            'a': 'От 1 до 4 дюймов (2,5–10 см), зависит от модели. Sonos просит не меньше 4 дюймов между телевизором и Arc Ultra и 1 дюйм над Beam. Bose для Smart Soundbar просит не меньше 4 дюймов, '
+                 'Samsung не меньше 2. Решает инструкция к вашей модели. Double Duty Crew вешает саундбар за $[W1c] в один визит с телевизором; если это единственная работа, действует минимум выезда '
+                 '$[MIN].',
+            'steps': ['Найдите зазор для своей модели. Если динамики сверху, место над ними должно быть свободно: Bose просит их не закрывать.',
+                      'Оставьте место по бокам. Sonos просит не меньше 1 фута (30 см) от каждого края Arc Ultra или Beam до стены или другого препятствия.',
+                      'Не путайте саундбар с его кронштейном. У Arc Ultra верх настенного кронштейна ставят на 5,5 дюйма (14 см) ниже телевизора, тогда сам саундбар будет не ближе 4 дюймов (10 см).',
+                      'Считайте высоту вместе с телевизором. Под экраном сложите зазор и высоту саундбара и посмотрите, сколько остаётся до тумбы. Мало? Поднимите телевизор чуть выше или поставьте '
+                      'саундбар на тумбу.',
+                      'Выберите: стена или телевизор. На стене саундбар неподвижен. Если подвесить его к кронштейну телевизора, он поворачивается вместе с экраном, это удобно с поворотным кронштейном. '
+                      'SANUS допускает для SA405 саундбар до 15 фунтов (6,8 кг), а общий вес должен быть меньше предела кронштейна телевизора.',
+                      'Берите кронштейн для своего саундбара и анкеры для своей стены. Samsung просит убедиться, что стена выдержит вес, и подключить кабели до подвески. Уберите кабели от детей: если '
+                      'потянуть, саундбар может упасть.'],
+            'note': 'Кронштейн для саундбара покупаете вы, его часто продают отдельно. Подключаем к розетке, которая уже есть; новая розетка это работа электрика.'},
+     'uk': {'title': 'На якій відстані від телевізора вішати саундбар',
+            'desc': 'Відстань за марками: Sonos Arc Ultra і Bose 10 см, Samsung 5, Sonos Beam 2,5. На стіну чи на кронштейн ТВ. Разом із телевізором: $[W1c].',
+            'q': 'На якій відстані під телевізором вішати саундбар?',
+            'a': 'Від 1 до 4 дюймів (2,5–10 см), залежить від моделі. Sonos просить щонайменше 4 дюйми між телевізором і Arc Ultra та 1 дюйм над Beam. Bose для Smart Soundbar просить щонайменше 4 дюйми, '
+                 'Samsung щонайменше 2. Вирішує інструкція до вашої моделі. Double Duty Crew вішає саундбар за $[W1c] в один візит із телевізором; якщо це єдина робота, діє мінімум візиту $[MIN].',
+            'steps': ['Знайдіть відстань для своєї моделі. Якщо динаміки зверху, місце над ними має бути вільним: Bose просить їх не закривати.',
+                      'Залиште місце з боків. Sonos просить щонайменше 1 фут (30 см) від кожного краю Arc Ultra або Beam до стіни чи іншої перешкоди.',
+                      'Не плутайте саундбар із його кронштейном. У Arc Ultra верх настінного кронштейна ставлять на 5,5 дюйма (14 см) нижче телевізора, тоді сам саундбар буде не ближче 4 дюймів (10 см).',
+                      'Рахуйте висоту разом із телевізором. Під екраном складіть відстань і висоту саундбара та подивіться, скільки лишається до тумби. Мало? Підніміть телевізор трохи вище або поставте '
+                      'саундбар на тумбу.',
+                      'Оберіть: стіна чи телевізор. На стіні саундбар нерухомий. Якщо підвісити його до кронштейна телевізора, він повертається разом з екраном, це зручно з поворотним кронштейном. SANUS '
+                      'допускає для SA405 саундбар до 15 фунтів (6,8 кг), а загальна вага має бути меншою за межу кронштейна телевізора.',
+                      'Беріть кронштейн для свого саундбара й анкери для своєї стіни. Samsung просить переконатися, що стіна витримає вагу, і під’єднати кабелі до підвішування. Приберіть кабелі від '
+                      'дітей: якщо потягнути, саундбар може впасти.'],
+            'note': 'Кронштейн для саундбара купуєте ви, його часто продають окремо. Підключаємо до розетки, яка вже є; нова розетка це робота електрика.'}},
+    {'slug': 'tv-mount-loose-tilting-forward',
+     'updated': '2027-01-02',
+     'services': ['tv-mounting'],
+     'sources': [('SANUS VLF828 manual', 'https://www.sanus.com/assets/products/vlf828/documents/VLF828_IM_240926.pdf'),
+                 ('SANUS VLT7 manual', 'https://www.sanus.com/assets/products/vlt7/documents/VLT7_B2_IM_230313.pdf'),
+                 ('SANUS VML41 manual', 'https://www.sanus.com/assets/products/vml41/documents/VML41_6901_002447.pdf')],
+     'en': {'title': 'TV Mount Loose or Tilting Forward: What to Check',
+            'desc': 'Is it the tilt screw or the wall? How to tell, what you can tighten yourself and when the TV has to come down. Remounting is priced by photo.',
+            'q': 'Why is my TV mount loose or tilting forward?',
+            'a': 'Look at the wall first. If the plate stays tight to the wall and only the screen drops forward, the tilt tension is usually too low, and many mounts have a knob or screw for it. If the '
+                 'plate moves, or a gap has opened between it and the wall, the anchors are letting go: keep people away from the TV and have it taken down. Send Double Duty Crew two photos, and we '
+                 'price the repair before we come.',
+            'steps': ['Look from the side without pulling on the TV. Is the wall plate flat against the wall all around? New cracks, dust under the mount or a gap mean a wall problem, not a tilt '
+                      'problem.',
+                      'The plate is firm, but the screen drops? SANUS says a TV should move easily and then stay in place. On its VLF828 and VLT7 mounts you turn the tilt tension knob. On another brand, '
+                      'look for the tilt screw in your manual.',
+                      'The screen is crooked? Many mounts have a leveling screw, but the way to use it differs. On the VLF828 one screw is loosened first and must be tightened again, because it holds '
+                      'the TV on the arm. On the VML41 the TV comes off before leveling.',
+                      'The TV shifts or lifts off its rail? Check the lock. The VML41 has a safety latch that must be locked so that the TV stays on the wall plate.',
+                      'The plate is loose? Do not just tighten the same bolts: if the anchor has torn the drywall, it will not hold again. SANUS says drywall alone will not hold the weight of a TV, and '
+                      'the wall must support five times the weight of the TV and the mount together.',
+                      'Send us a photo of the whole TV and one from the side, with the gap if there is one, plus the TV size and the wall type. Two of us take the TV down, look at what is behind the '
+                      'plate and mount it again on studs or in concrete.'],
+            'note': 'For comparison, mounting a TV up to 55 inches on your bracket is $[W1] on wood studs, and concrete, block or metal studs add $[W1a]. Never use damaged mount parts again; ask the '
+                    'maker for new ones.'},
+     'es': {'title': 'Soporte de TV flojo o inclinado: qué revisar',
+            'desc': '¿Es el tornillo de inclinación o la pared? Cómo saberlo, qué puede apretar usted y cuándo hay que bajar el TV. El precio lo damos por foto.',
+            'q': '¿Por qué el soporte de mi TV está flojo o se inclina hacia adelante?',
+            'a': 'Mire primero la pared. Si la placa sigue firme contra la pared y solo cae la pantalla, lo más común es que falte tensión en la inclinación, y muchos soportes tienen una perilla o un '
+                 'tornillo para eso. Si la placa se mueve o se separó de la pared, los anclajes están cediendo: aleje a las personas del TV y haga que lo bajen. Envíe dos fotos a Double Duty Crew y le '
+                 'damos el precio antes de ir.',
+            'steps': ['Mire de lado, sin tirar del TV. ¿La placa está pegada a la pared en todo el borde? Grietas nuevas, polvo debajo del soporte o una separación indican un problema de pared, no de '
+                      'inclinación.',
+                      '¿La placa está firme, pero la pantalla cae? SANUS dice que el TV debe moverse con facilidad y luego quedarse en su lugar. En sus soportes VLF828 y VLT7 se gira la perilla de '
+                      'tensión. En otra marca, busque en su manual el tornillo de inclinación.',
+                      '¿La pantalla está torcida? Muchos soportes tienen un tornillo de nivelación, pero cada uno se usa distinto. En el VLF828 primero se afloja un tornillo que después hay que apretar '
+                      'otra vez, porque sujeta el TV al brazo. En el VML41 se quita el TV antes de nivelar.',
+                      '¿El TV se corre o se levanta del riel? Revise el seguro. El VML41 tiene un seguro que debe quedar cerrado para que el TV no salga de la placa.',
+                      '¿La placa está floja? No basta con apretar los mismos pernos: si el anclaje rompió el drywall, no volverá a sostener. SANUS advierte que el drywall solo no aguanta el peso de un '
+                      'TV y que la pared debe soportar cinco veces el peso del TV y el soporte juntos.',
+                      'Envíenos una foto de todo el TV y otra de lado, con la separación si la hay, además del tamaño del TV y el tipo de pared. Entre dos bajamos el TV, vemos qué hay detrás de la placa '
+                      'y lo montamos de nuevo en montantes o en concreto.'],
+            'note': 'Como referencia, montar un TV de hasta 55 pulgadas en su soporte cuesta $[W1] en montantes de madera; concreto, bloque o montantes metálicos suman $[W1a]. No vuelva a usar piezas '
+                    'dañadas del soporte; pida otras al fabricante.'},
+     'ru': {'title': 'Кронштейн телевизора шатается или клонится вперёд',
+            'desc': 'Дело в винте наклона или в стене? Как понять, что можно подтянуть самому и когда телевизор пора снимать. Цену назовём по фото.',
+            'q': 'Почему кронштейн телевизора шатается или экран клонится вперёд?',
+            'a': 'Сначала посмотрите на стену. Если пластина плотно прижата к стене, а вниз клонится только экран, чаще всего ослабла регулировка наклона, для неё у многих кронштейнов есть ручка или '
+                 'винт. Если пластина двигается или между ней и стеной появилась щель, крепёж выходит из стены: не подпускайте людей к телевизору, его нужно снять. Пришлите в Double Duty Crew два фото, '
+                 'цену назовём до приезда.',
+            'steps': ['Посмотрите сбоку, не тяните за телевизор. Пластина прилегает к стене по всему краю? Новые трещины, пыль под кронштейном или щель говорят о проблеме в стене, а не в наклоне.',
+                      'Пластина держится, а экран опускается? SANUS пишет, что телевизор должен легко двигаться и затем оставаться на месте. У её кронштейнов VLF828 и VLT7 для этого подкручивают ручку '
+                      'натяжения. У другой марки найдите винт наклона в инструкции.',
+                      'Экран висит криво? У многих кронштейнов есть винт выравнивания, но порядок у всех разный. У VLF828 сначала ослабляют один винт, а потом обязательно затягивают: он держит телевизор '
+                      'на рычаге. У VML41 перед выравниванием телевизор снимают.',
+                      'Телевизор сдвигается или приподнимается на планке? Проверьте защёлку. У VML41 она должна быть закрыта, чтобы телевизор не сошёл с пластины.',
+                      'Шатается сама пластина? Просто подтянуть те же болты мало: если анкер порвал гипсокартон, он больше не удержит. SANUS предупреждает, что один гипсокартон не выдержит вес '
+                      'телевизора, а стена должна держать впятеро больше, чем весят телевизор и кронштейн вместе.',
+                      'Пришлите фото телевизора целиком и сбоку, со щелью, если она есть, а также диагональ и тип стены. Мы вдвоём снимем телевизор, посмотрим, что за пластиной, и закрепим его заново в '
+                      'стойки или в бетон.'],
+            'note': 'Для сравнения: монтаж телевизора до 55 дюймов на ваш кронштейн стоит $[W1] на деревянных стойках, бетон, блок или металлические стойки добавляют $[W1a]. Повреждённые детали '
+                    'кронштейна больше не используйте, запросите новые у производителя.'},
+     'uk': {'title': 'Кронштейн телевізора хитається чи хилиться вперед',
+            'desc': 'Річ у гвинті нахилу чи в стіні? Як зрозуміти, що можна підтягнути самому і коли телевізор час знімати. Ціну назвемо за фото.',
+            'q': 'Чому кронштейн телевізора хитається або екран хилиться вперед?',
+            'a': 'Спершу подивіться на стіну. Якщо пластина щільно притиснута до стіни, а вниз хилиться лише екран, найчастіше ослабло регулювання нахилу, для нього в багатьох кронштейнів є ручка або '
+                 'гвинт. Якщо пластина рухається або між нею і стіною з’явилася щілина, кріплення виходить зі стіни: не підпускайте людей до телевізора, його треба зняти. Надішліть у Double Duty Crew '
+                 'два фото, ціну назвемо до приїзду.',
+            'steps': ['Подивіться збоку, не тягніть за телевізор. Пластина прилягає до стіни по всьому краю? Нові тріщини, пил під кронштейном або щілина вказують на проблему в стіні, а не в нахилі.',
+                      'Пластина тримається, а екран опускається? SANUS пише, що телевізор має легко рухатися, а потім лишатися на місці. У її кронштейнів VLF828 і VLT7 для цього підкручують ручку '
+                      'натягу. В іншої марки знайдіть гвинт нахилу в інструкції.',
+                      'Екран висить криво? У багатьох кронштейнів є гвинт вирівнювання, але порядок у всіх різний. У VLF828 спершу послаблюють один гвинт, а потім обов’язково затягують: він тримає '
+                      'телевізор на важелі. У VML41 перед вирівнюванням телевізор знімають.',
+                      'Телевізор зсувається або піднімається на планці? Перевірте засувку. У VML41 вона має бути закрита, щоб телевізор не зійшов із пластини.',
+                      'Хитається сама пластина? Просто підтягнути ті самі болти мало: якщо анкер порвав гіпсокартон, він більше не втримає. SANUS попереджає, що сам гіпсокартон не витримає ваги '
+                      'телевізора, а стіна має тримати вп’ятеро більше, ніж важать телевізор і кронштейн разом.',
+                      'Надішліть фото телевізора повністю і збоку, зі щілиною, якщо вона є, а також діагональ і тип стіни. Ми вдвох знімемо телевізор, подивимося, що за пластиною, і закріпимо його '
+                      'заново в стійки або в бетон.'],
+            'note': 'Для порівняння: монтаж телевізора до 55 дюймів на ваш кронштейн коштує $[W1] на дерев’яних стійках, бетон, блок або металеві стійки додають $[W1a]. Пошкоджені деталі кронштейна '
+                    'більше не використовуйте, запитайте нові у виробника.'}},
+    {'slug': 'how-much-weight-drywall-anchors-hold',
+     'updated': '2027-01-02',
+     'services': ['small-repairs'],
+     'sources': [('ITW Buildex, 2026 catalog, page 29', 'https://www.itwbuildex.com/media/sxvpapan/itw-buildex-2026-product-catalog.pdf'),
+                 ('Toggler, SNAPTOGGLE data sheet', 'https://toggler.com/wp-content/uploads/2025/10/SNAPTOGGLE%C2%AE-Heavy-Duty-Toggle-Bolts-2024_compressed.pdf')],
+     'en': {'title': 'How Much Weight Can Drywall Anchors Hold? By Type',
+            'desc': "Makers' numbers for half-inch drywall: plastic 30 lb, metal 40, toggle bolt 238 at breaking point. Plan on a quarter. Two shelves hung: $[W6].",
+            'q': 'How much weight can drywall anchors hold?',
+            'a': "In half-inch drywall a light plastic anchor broke out at about 30 pounds, a zinc screw-in one at 40 and a SNAPTOGGLE bolt at 238, by the makers' own tests. Those are breaking points, "
+                 'not safe loads. Toggler points to a quarter of the test load, so plan on roughly 7, 10 and 59 pounds. For anything heavy, use a stud. Double Duty Crew hangs up to two floating shelves '
+                 'for $[W6].',
+            'steps': ['Check the thickness of your drywall. ITW Buildex gives its light plastic anchor 25 pounds in 3/8-inch drywall, 30 in half-inch and 40 in 5/8-inch.',
+                      'Compare types in half-inch drywall, breaking point by the makers: light plastic 30 pounds, light zinc 40, medium-duty 50, Twist-N-Lock 75, heavy-duty E-Z Toggle 85, SNAPTOGGLE 238 '
+                      'with the 3/16-inch bolt and 265 with the 1/4-inch.',
+                      'Take a quarter of the number. In the same order that is about 7, 10, 12, 18, 21, 59 and 66 pounds for one anchor pulled straight out of the wall.',
+                      'Take off more for depth. Toggler says the hold drops as the load sits farther from the wall, so a deep shelf pulls harder than a flat picture of the same weight.',
+                      'Mind old or damp drywall. Both makers warn that age, moisture or the condition of the wall change the result. If the wall is soft or has been wet, do not trust the chart.',
+                      'For a TV, look for studs or concrete. ITW Buildex prints a plain warning on these anchors: do not use for mounting televisions.'],
+            'note': 'The quarter rule comes from Toggler; applying it to the ITW anchors is our arithmetic. The limit on the package of your own anchor comes first.'},
+     'es': {'title': 'Cuánto peso aguantan los anclajes para drywall',
+            'desc': 'Datos de fabricantes en drywall de ½ pulgada: plástico 30 libras, metal 40, SNAPTOGGLE 238 al romperse. Cuente con un cuarto. Repisas: $[W6].',
+            'q': '¿Cuánto peso aguantan los anclajes para drywall?',
+            'a': 'En drywall de media pulgada, según las pruebas de los fabricantes, un anclaje ligero de plástico cedió con unas 30 libras (14 kg), uno de zinc con 40 (18 kg) y un perno SNAPTOGGLE con '
+                 '238 (108 kg). Es el punto de rotura, no una carga segura. Toggler recomienda contar con un cuarto: unas 7, 10 y 59 libras. Para algo pesado, busque un montante. Double Duty Crew '
+                 'instala hasta dos repisas flotantes por $[W6].',
+            'steps': ['Revise el grosor del drywall. ITW Buildex da a su anclaje ligero de plástico 25 libras en drywall de 3/8, 30 en el de media pulgada y 40 en el de 5/8.',
+                      'Compare los tipos en drywall de media pulgada, punto de rotura según el fabricante: plástico ligero 30 libras, zinc ligero 40, uso medio 50, Twist-N-Lock 75, E-Z Toggle de uso '
+                      'pesado 85, SNAPTOGGLE 238 con perno de 3/16 y 265 con el de 1/4.',
+                      'Cuente con un cuarto. En el mismo orden son unas 7, 10, 12, 18, 21, 59 y 66 libras por anclaje, si la carga tira recto hacia afuera.',
+                      'Descuente más por la profundidad. Toggler dice que la resistencia baja cuanto más lejos de la pared está la carga: una repisa honda tira más que un cuadro plano del mismo peso.',
+                      'Cuidado con el drywall viejo o húmedo. Los dos fabricantes advierten que la edad, la humedad o el estado de la pared cambian el resultado. Si la pared está blanda o estuvo mojada, '
+                      'no se fíe de la tabla.',
+                      'Para un TV, busque montantes o concreto. ITW Buildex lo advierte claramente en estos anclajes: no usar para montar televisores.'],
+            'note': 'La regla del cuarto es de Toggler; aplicarla a los anclajes de ITW es cálculo nuestro. Manda siempre el límite del paquete de su anclaje.'},
+     'ru': {'title': 'Сколько выдерживает дюбель в гипсокартоне: по типам',
+            'desc': 'Данные производителей для гипсокартона ½ дюйма: пластик 14 кг, цинк 18, SNAPTOGGLE 108 на разрыв. Считайте четверть. Две полки: $[W6].',
+            'q': 'Сколько веса выдерживает дюбель в гипсокартоне?',
+            'a': 'В гипсокартоне полдюйма, по испытаниям самих производителей, лёгкий пластиковый дюбель вырвало примерно при 30 фунтах (14 кг), цинковый при 40 (18 кг), а болт SNAPTOGGLE при 238 (108 '
+                 'кг). Это нагрузка на разрыв, а не рабочая. Toggler советует брать четверть: около 3, 4,5 и 27 кг. Для тяжёлого ищите стойку. Double Duty Crew вешает до двух навесных полок за $[W6].',
+            'steps': ['Узнайте толщину гипсокартона. Для лёгкого пластикового дюбеля ITW Buildex даёт 25 фунтов (11 кг) в листе 3/8 дюйма, 30 (14 кг) в листе ½ и 40 (18 кг) в листе 5/8.',
+                      'Сравните типы в листе ½ дюйма, нагрузка на разрыв по данным производителей: лёгкий пластик 14 кг, лёгкий цинк 18, средний 23, Twist-N-Lock 34, усиленный E-Z Toggle 39, SNAPTOGGLE '
+                      '108 с болтом 3/16 дюйма и 120 с болтом ¼.',
+                      'Возьмите четверть. В том же порядке это около 3, 4,5, 5,5, 8, 9,5, 27 и 30 кг на один дюбель, если груз тянет прямо от стены.',
+                      'Сделайте поправку на глубину. Toggler пишет, что чем дальше груз от стены, тем слабее держит крепёж: глубокая полка тянет сильнее, чем плоская картина того же веса.',
+                      'Осторожнее со старым и сырым гипсокартоном. Оба производителя предупреждают, что возраст, влага или состояние стены меняют результат. Если стена мягкая или намокала, таблице не '
+                      'верьте.',
+                      'Для телевизора ищите стойки или бетон. ITW Buildex прямо пишет об этих дюбелях: не использовать для монтажа телевизоров.'],
+            'note': 'Правило четверти даёт Toggler, к дюбелям ITW его применили мы сами. Главнее всего предел на упаковке вашего дюбеля.'},
+     'uk': {'title': 'Скільки тримає дюбель у гіпсокартоні: за типами',
+            'desc': 'Дані виробників для гіпсокартону ½ дюйма: пластик 14 кг, цинк 18, SNAPTOGGLE 108 на розрив. Рахуйте чверть. Дві полиці: $[W6].',
+            'q': 'Скільки ваги витримує дюбель у гіпсокартоні?',
+            'a': 'У гіпсокартоні пів дюйма, за випробуваннями самих виробників, легкий пластиковий дюбель вирвало приблизно за 30 фунтів (14 кг), цинковий за 40 (18 кг), а болт SNAPTOGGLE за 238 (108 '
+                 'кг). Це навантаження на розрив, а не робоче. Toggler радить брати чверть: близько 3, 4,5 і 27 кг. Для важкого шукайте стійку. Double Duty Crew вішає до двох навісних полиць за $[W6].',
+            'steps': ['Дізнайтеся товщину гіпсокартону. Для легкого пластикового дюбеля ITW Buildex дає 25 фунтів (11 кг) у листі 3/8 дюйма, 30 (14 кг) у листі ½ і 40 (18 кг) у листі 5/8.',
+                      'Порівняйте типи в листі ½ дюйма, навантаження на розрив за даними виробників: легкий пластик 14 кг, легкий цинк 18, середній 23, Twist-N-Lock 34, посилений E-Z Toggle 39, '
+                      'SNAPTOGGLE 108 з болтом 3/16 дюйма і 120 з болтом ¼.',
+                      'Візьміть чверть. У тому самому порядку це близько 3, 4,5, 5,5, 8, 9,5, 27 і 30 кг на один дюбель, якщо вантаж тягне прямо від стіни.',
+                      'Зробіть поправку на глибину. Toggler пише, що чим далі вантаж від стіни, то слабше тримає кріплення: глибока полиця тягне сильніше, ніж пласка картина тієї самої ваги.',
+                      'Обережніше зі старим і вологим гіпсокартоном. Обидва виробники попереджають, що вік, волога або стан стіни змінюють результат. Якщо стіна м’яка або намокала, таблиці не вірте.',
+                      'Для телевізора шукайте стійки або бетон. ITW Buildex прямо пише про ці дюбелі: не використовувати для монтажу телевізорів.'],
+            'note': 'Правило чверті дає Toggler, до дюбелів ITW його застосували ми самі. Найголовніша межа на упаковці вашого дюбеля.'}},
+    {'slug': 'closet-door-off-track',
+     'updated': '2027-01-02',
+     'services': ['small-repairs'],
+     'sources': [('Johnson Hardware, 2200F sliding doors', 'https://johnsonhardware.com/Content/Images/uploaded/Installation/SD/IN2200FS.pdf'),
+                 ('Johnson Hardware, 111SD sliding doors', 'https://johnsonhardware.com/Content/Images/uploaded/Installation/SD/IN111BYP.pdf'),
+                 ('Johnson Hardware, 1700 folding doors', 'https://johnsonhardware.com/Content/Images/uploaded/Installation/FD/IN1700FD.pdf')],
+     'en': {'title': 'Closet Door Off Track: How to Put It Back',
+            'desc': 'Sliding or folding door: how it goes back on the track, why it keeps coming off and which part to check. Send a photo and we tell you the price before we come.',
+            'q': 'How do you put a closet door back on its track?',
+            'a': 'A sliding door usually hangs from rollers at the top: tilt the bottom toward you, lift it, set the rollers on the rail and let the door swing down into its floor guide. A folding door '
+                 'stands on a pin at the bottom and turns on another at the top, and both have to sit in their sockets. Send Double Duty Crew a photo of the door and its track, and we tell you the price before we come.',
+            'steps': ['Take the door off fully if it hangs by one roller. A mirrored door is heavy, so have a second person hold it. Some of them roll on wheels at the bottom instead, so look first.',
+                      'Look at the rollers and the rail. A cracked wheel, a loose screw or a bent rail will throw the door off again, so fix that first.',
+                      'Sliding doors go in one at a time, the rear one first. Johnson Hardware shows it for its 2200F set: tilt the door, rest the hangers on the rear rail, then do the same with the '
+                      'front door on the front rail.',
+                      'Set the height. On that set the hangers go to the top of their slots for installing, and then you adjust them. The door should clear the floor and close evenly along the frame.',
+                      'Check the floor guide. It keeps the doors in line and does not carry them. If it is missing or loose, the bottom swings and the rollers jump. On carpet Johnson adds a riser under '
+                      'the guide.',
+                      'Folding door: seat the top pin first. On the Johnson 1700 the top pin locks into the track and the bottom one drops into a spring-loaded bracket on the jamb. If the bracket has '
+                      'shifted, the door drops out again.'],
+            'note': 'Buy parts for your own door. Johnson makes the 2200F set only for 1-3/8-inch doors up to 75 pounds and the 111SD for doors up to 150, so rollers that look alike may not fit. Send a '
+                    'photo of the top and bottom corner, and we tell you what to buy.'},
+     'es': {'title': 'Puerta de clóset fuera del riel: cómo colocarla',
+            'desc': 'Corrediza o plegable: cómo vuelve al riel, por qué se sale otra vez y qué pieza revisar. Envíe una foto y le decimos el precio antes de ir.',
+            'q': '¿Cómo se vuelve a poner la puerta del clóset en el riel?',
+            'a': 'Una puerta corrediza casi siempre cuelga de unas ruedas arriba: incline la parte de abajo hacia usted, levántela, apoye las ruedas en el riel y déjela bajar hasta la guía del piso. Una '
+                 'puerta plegable se apoya en un perno abajo y gira en otro arriba; los dos deben estar en su lugar. Envíe a Double Duty Crew una foto de la puerta y su riel, y le decimos el precio antes de ir.',
+            'steps': ['Si la puerta cuelga de una sola rueda, quítela del todo. Una puerta con espejo pesa mucho: que otra persona la sostenga. Algunas ruedan sobre ruedas de abajo; mire antes de '
+                      'levantarla.',
+                      'Mire las ruedas y el riel. Una rueda rota, un tornillo flojo o un riel doblado la sacarán otra vez; arregle eso primero.',
+                      'Las corredizas se ponen de una en una, primero la de atrás. Así lo muestra Johnson Hardware en su juego 2200F: incline la puerta, apoye los colgadores en el riel trasero y repita '
+                      'con la de adelante en el riel delantero.',
+                      'Ajuste la altura. En ese juego los colgadores se suben al máximo para instalar y después se regulan. La puerta no debe rozar el piso y debe cerrar pareja contra el marco.',
+                      'Revise la guía del piso. Mantiene las puertas alineadas, no carga su peso. Si falta o está floja, la parte de abajo se mueve y las ruedas saltan. Sobre alfombra, Johnson agrega un '
+                      'suplemento debajo de la guía.',
+                      'Puerta plegable: coloque primero el perno de arriba. En la Johnson 1700 se traba en el riel, y el de abajo entra en un soporte con resorte fijado al marco. Si ese soporte se '
+                      'corrió, la puerta se sale otra vez.'],
+            'note': 'Compre piezas para su puerta. Johnson hace el juego 2200F solo para puertas de 1-3/8 de pulgada y hasta 75 libras (34 kg), y el 111SD para puertas de hasta 150 (68 kg): unas ruedas '
+                    'parecidas pueden no servir. Envíe una foto de la esquina de arriba y la de abajo y le decimos qué comprar.'},
+     'ru': {'title': 'Дверь шкафа сошла с рельса: как поставить обратно',
+            'desc': 'Раздвижная или складная дверь: как вернуть её на рельс, почему слетает снова и что проверить. Пришлите фото, и мы назовём цену до приезда.',
+            'q': 'Как поставить дверь шкафа обратно на рельс?',
+            'a': 'Раздвижная дверь обычно висит на верхних роликах: наклоните низ к себе, приподнимите дверь, поставьте ролики на рельс и опустите её в напольную направляющую. Складная дверь стоит на '
+                 'нижнем штыре и поворачивается на верхнем, оба должны сидеть в гнёздах. Пришлите Double Duty Crew фото двери и направляющей, и мы назовём цену до приезда.',
+            'steps': ['Если дверь висит на одном ролике, снимите её полностью. Зеркальная дверь тяжёлая, пусть её придержит второй человек. Некоторые такие двери едут на нижних колёсах, посмотрите '
+                      'заранее.',
+                      'Осмотрите ролики и рельс. Из-за треснувшего колеса, ослабшего винта или погнутого рельса дверь слетит снова, сначала исправьте это.',
+                      'Раздвижные двери ставят по одной, первой заднюю. Так показывает Johnson Hardware для комплекта 2200F: наклоните дверь, поставьте подвесы на задний рельс, потом так же переднюю на '
+                      'передний.',
+                      'Отрегулируйте высоту. В этом комплекте на время установки подвесы поднимают до верха прорезей, а потом подстраивают. Дверь не должна задевать пол и должна ровно прилегать к раме.',
+                      'Проверьте направляющую на полу. Она держит двери в линию, а не несёт их вес. Если её нет или она шатается, низ гуляет и ролики соскакивают. На ковре Johnson ставит под неё '
+                      'подкладку.',
+                      'Складная дверь: сначала вставьте верхний штырь. У Johnson 1700 он защёлкивается в рельсе, а нижний входит в подпружиненный кронштейн на косяке. Если кронштейн сместился, дверь '
+                      'выпадет опять.'],
+            'note': 'Детали покупайте под свою дверь. Комплект 2200F Johnson делает только для дверей толщиной 1-3/8 дюйма (35 мм) и весом до 75 фунтов (34 кг), а 111SD для дверей до 150 (68 кг), '
+                    'поэтому похожие ролики могут не подойти. Пришлите фото верхнего и нижнего угла, скажем, что купить.'},
+     'uk': {'title': 'Двері шафи зійшли з рейки: як поставити назад',
+            'desc': 'Розсувні чи складні двері: як повернути на рейку, чому злітають знову і що перевірити. Надішліть фото, і ми назвемо ціну до приїзду.',
+            'q': 'Як поставити двері шафи назад на рейку?',
+            'a': 'Розсувні двері зазвичай висять на верхніх роликах: нахиліть низ до себе, підніміть двері, поставте ролики на рейку й опустіть їх у напрямну на підлозі. Складні двері стоять на нижньому '
+                 'штирі й повертаються на верхньому, обидва мають сидіти в гніздах. Надішліть Double Duty Crew фото дверей і напрямної, і ми назвемо ціну до приїзду.',
+            'steps': ['Якщо двері висять на одному ролику, зніміть їх повністю. Дзеркальні двері важкі, нехай їх притримає друга людина. Деякі такі двері їдуть на нижніх колесах, подивіться заздалегідь.',
+                      'Огляньте ролики й рейку. Через тріснуте колесо, ослаблений гвинт або погнуту рейку двері злетять знову, спершу виправте це.',
+                      'Розсувні двері ставлять по одних, першими задні. Так показує Johnson Hardware для комплекту 2200F: нахиліть двері, поставте підвіси на задню рейку, потім так само передні на '
+                      'передню.',
+                      'Відрегулюйте висоту. У цьому комплекті на час встановлення підвіси піднімають до верху прорізів, а потім підлаштовують. Двері не мають зачіпати підлогу й мають рівно прилягати до '
+                      'рами.',
+                      'Перевірте напрямну на підлозі. Вона тримає двері в лінію, а не несе їхню вагу. Якщо її немає або вона хитається, низ гуляє й ролики зіскакують. На килимі Johnson ставить під неї '
+                      'підкладку.',
+                      'Складні двері: спершу вставте верхній штир. У Johnson 1700 він заклацується в рейці, а нижній входить у підпружинений кронштейн на одвірку. Якщо кронштейн змістився, двері '
+                      'випадуть знову.'],
+            'note': 'Деталі купуйте під свої двері. Комплект 2200F Johnson робить лише для дверей завтовшки 1-3/8 дюйма (35 мм) і вагою до 75 фунтів (34 кг), а 111SD для дверей до 150 (68 кг), тож схожі '
+                    'ролики можуть не підійти. Надішліть фото верхнього й нижнього кута, скажемо, що купити.'}},
 ]
