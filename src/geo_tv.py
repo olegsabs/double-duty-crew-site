@@ -445,8 +445,8 @@ TV_ARTICLES = [
     # 5. Mounting height (common guidance; W1, W2X, W1b)
     {
         "slug": "how-high-to-mount-tv",
-        "updated": "2026-12-29",
-        "sources": [("Samsung", "https://www.samsung.com/au/support/tv-audio-video/things-to-consider-before-mounting-the-tv-on-a-wall/"), ("Sony", "https://helpguide.sony.net/tv/iaepm1/v1/en/1_2_4_tips_on_placement.html")],
+        "updated": "2027-01-02",
+        "sources": [("Samsung", "https://www.samsung.com/au/support/tv-audio-video/things-to-consider-before-mounting-the-tv-on-a-wall/"), ("Sony", "https://helpguide.sony.net/tv/iaepm1/v1/en/1_2_4_tips_on_placement.html"), ("Samsung, TV over a fireplace", "https://www.samsung.com/us/support/answer/ANS10006945/"), ("THX, where to position a TV", "https://www.thx.com/questions/where-and-how-should-i-position-my-tv-in-my-living-room/")],
         "sizes": [43, 50, 55, 65, 75, 85],
         "en": {
             "size_h": 'TV height chart by screen size', "size_p": 'Measured from the floor, with the center of the screen at 42 inches (107 cm). This is plain geometry for a 16:9 screen; the frame adds a little. Move every number up or down by the same amount if your eye level is different.',
@@ -466,6 +466,7 @@ TV_ARTICLES = [
                 ("Mark before drilling", "Painter's tape on the wall costs nothing and prevents holes in the wrong place. Mark the outline of the TV, check it from every seat, and then let us mount to the mark. One TV up to 55 inches is $[W1], 56-65 inches is $[W1L], and a full-motion mount adds $[W1b]."),
                 ('How high should a 65-inch TV be?', 'With the center at 42 inches, the bottom edge of a 65-inch TV is about 26 inches from the floor and the top edge about 58 inches. If a console stands under it, 42 inches may be too low. Samsung then advises mounting the TV about 4 to 6 inches above the furniture. Measure a soundbar too, because it needs its own space.'),
                 ('The mount does not go at the center mark', 'On many TVs the mounting holes are not in the middle of the back. Before drilling, measure from the holes to the top and bottom edges of your TV, then move the bracket so the screen, not the bracket, lands on your mark.'),
+                ("TV over a fireplace: a worked example", "Say the mantel is 54 inches from the floor and you leave 4 inches above it. A 65-inch screen is about 32 inches tall, so its center lands at 74 inches, 32 inches higher than the usual 42. From 10 feet away you look up at about 15 degrees, from 8 feet at about 18. THX suggests 15 degrees or less above or below the center of the screen. Heat comes before height: Samsung does not recommend mounting a TV over a fireplace and says its TVs should never get hotter than 104°F. Before you decide, light the fire and measure the temperature on that spot. The manuals of your fireplace and TV have the last word on the gap."),
             ],
         },
         "ru": {
@@ -486,6 +487,7 @@ TV_ARTICLES = [
                 ("Отметьте до сверления", "Малярный скотч на стене ничего не стоит и спасает от дырок не в том месте. Отметьте контур телевизора, проверьте со всех мест и дайте нам повесить по отметке. Один телевизор до 55 дюймов — $[W1], 56–65 дюймов — $[W1L], поворотный кронштейн +$[W1b]."),
                 ('На какой высоте вешать телевизор 65 дюймов?', 'Если центр на 107 см, нижний край телевизора 65 дюймов окажется примерно в 26 дюймах (66 см) от пола, верхний примерно в 58 дюймах (147 см). Если под телевизором стоит тумба, 42 дюймов (107 см) может не хватить. Тогда Samsung советует вешать телевизор примерно на 4-6 дюймов (10-15 см) выше мебели. Саундбар тоже измерьте: ему нужно своё место.'),
                 ('Кронштейн вешают не по отметке центра', 'У многих телевизоров крепёжные отверстия не посередине задней стенки. До сверления измерьте расстояние от отверстий до верхнего и нижнего края и сдвиньте кронштейн так, чтобы на отметку попал экран, а не кронштейн.'),
+                ("Телевизор над камином: пример с числами", "Допустим, каминная полка на высоте 54 дюйма (137 см), и над ней вы оставляете 4 дюйма (10 см). Экран 65 дюймов высотой около 32 дюймов (81 см), значит, его центр окажется на 74 дюймах (188 см): на 32 дюйма (81 см) выше обычных 42 (107 см). С 10 футов (3 м) вы смотрите вверх под углом около 15 градусов, с 8 футов (2,4 м) около 18. THX советует не больше 15 градусов вверх или вниз от центра экрана. Но сначала жар, потом высота: Samsung не рекомендует вешать телевизор над камином и пишет, что он не должен нагреваться выше 104°F (40 °C). Прежде чем решать, разожгите камин и измерьте температуру в этом месте. Последнее слово о зазоре за инструкциями к вашему камину и телевизору."),
             ],
         },
         "uk": {
@@ -506,6 +508,7 @@ TV_ARTICLES = [
                 ("Позначте до свердління", "Малярний скотч на стіні нічого не коштує й рятує від дірок не в тому місці. Позначте контур телевізора, перевірте з усіх місць і дайте нам повісити за позначкою. Один телевізор до 55 дюймів — $[W1], 56–65 дюймів — $[W1L], поворотний кронштейн +$[W1b]."),
                 ('На якій висоті вішати телевізор 65 дюймів?', 'Якщо центр на 107 см, нижній край телевізора 65 дюймів буде приблизно за 66 см від підлоги, верхній приблизно за 147 см. Якщо під телевізором стоїть тумба, 42 дюймів (107 см) може не вистачити. Тоді Samsung радить вішати телевізор приблизно на 4-6 дюймів (10-15 см) вище меблів. Саундбар теж виміряйте: йому потрібне своє місце.'),
                 ('Кронштейн вішають не за позначкою центра', 'У багатьох телевізорів кріпильні отвори не посередині задньої стінки. До свердління виміряйте відстань від отворів до верхнього й нижнього краю та зсуньте кронштейн так, щоб на позначку потрапив екран, а не кронштейн.'),
+                ("Телевізор над каміном: приклад із числами", "Припустімо, камінна полиця на висоті 54 дюйми (137 см), і над нею ви лишаєте 4 дюйми (10 см). Екран 65 дюймів заввишки близько 32 дюймів (81 см), тож його центр буде на 74 дюймах (188 см): на 32 дюйми (81 см) вище за звичні 42 (107 см). З 10 футів (3 м) ви дивитеся вгору під кутом близько 15 градусів, з 8 футів (2,4 м) близько 18. THX радить не більше ніж 15 градусів угору чи вниз від центру екрана. Але спершу жар, потім висота: Samsung не рекомендує вішати телевізор над каміном і пише, що він не має нагріватися вище 104°F (40 °C). Перш ніж вирішувати, розпаліть камін і виміряйте температуру в цьому місці. Останнє слово про відстань за інструкціями до вашого каміна й телевізора."),
             ],
         },
         "es": {
@@ -526,6 +529,7 @@ TV_ARTICLES = [
                 ("Marque antes de perforar", "La cinta de pintor en la pared no cuesta nada y evita agujeros en el lugar equivocado. Marque el contorno del TV, compruébelo desde cada asiento y deje que montemos en la marca. Un TV de hasta 55 pulgadas cuesta $[W1], de 56 a 65 pulgadas $[W1L], y el soporte articulado suma $[W1b]."),
                 ('¿A qué altura va un TV de 65 pulgadas?', 'Con el centro a 107 cm, el borde inferior de un TV de 65 pulgadas queda a unos 66 cm del piso y el superior a unos 147 cm. Si hay un mueble debajo, 42 pulgadas (107 cm) pueden ser poco. En ese caso Samsung aconseja montar el TV unas 4 a 6 pulgadas (10-15 cm) por encima del mueble. Mida también la barra de sonido, porque necesita su propio espacio.'),
                 ('El soporte no va en la marca del centro', 'En muchos TV los agujeros de montaje no están en el medio de la parte trasera. Antes de perforar, mida desde los agujeros hasta los bordes superior e inferior y mueva el soporte para que la pantalla, y no el soporte, quede en su marca.'),
+                ("TV sobre la chimenea: un ejemplo con números", "Supongamos que la repisa de la chimenea está a 54 pulgadas (137 cm) del piso y usted deja 4 pulgadas (10 cm) por encima. Una pantalla de 65 pulgadas mide unas 32 (81 cm) de alto, así que su centro queda a 74 pulgadas (188 cm), 32 pulgadas (81 cm) más arriba de las 42 (107 cm) habituales. Desde 10 pies (3 m) usted mira hacia arriba unos 15 grados; desde 8 pies (2,4 m), unos 18. THX sugiere 15 grados o menos por encima o por debajo del centro de la pantalla. Primero el calor, después la altura: Samsung no recomienda montar un TV sobre una chimenea y dice que sus televisores nunca deben pasar de 104°F (40 °C). Antes de decidir, encienda la chimenea y mida la temperatura en ese lugar. Sobre el espacio que debe quedar, mandan los manuales de su chimenea y de su TV."),
             ],
         },
     },
