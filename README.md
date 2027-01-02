@@ -76,6 +76,11 @@ only what we assembled ourselves, our own photos (`src/static/furniture-reviews/
 Stores and brands are named in words, never linked. After the verdict come three next steps (still choosing, already bought, stuck), and the form below already knows the piece and our price.
 `hours` are the three bars: our guess, what it took, our estimate for the next one. `work` is our price as a menu code (`5*A4s`).
 
+## The partners' money page (`src/static/money.html`, `src/static/money-v2.html`)
+
+`/money/` shows a snapshot that the crew's own machine seals; the key is only in the link (`worker/src/money.js`). `/money/v2/` is its new look: the same link
+and snapshot, and it says "not turned on yet" until the snapshot has the part it draws (`live`). Both stay out of search. Never put a real figure or client into either file.
+
 ## Request form
 
 `src/ask_form.py` writes the form of every inner page and lends its parts to the home page; `src/static/ask.css` and `ask.js` are its look and behaviour, `app.js` (home page: `v2.js`) sends it and keeps the draft. The ad pages in `/lp/` have a form of their own.
