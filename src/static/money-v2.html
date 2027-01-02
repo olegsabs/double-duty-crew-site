@@ -152,8 +152,8 @@ function today() {
   const col = (cls, a, b, c) => el("div", cls, el("span", "", a), el("strong", b < 0 ? "minus" : "", usd(b)), el("small", "", c));
   return [el("div", "two", col("", t("firm"), d.firm, t("firmn")), col("soft", t("left"), d.left, t("leftn"))),
     d.stops.length ? list : note(t("nojobs")),
-    d.stops.length ? fold("t-car", "top", t("car"), mi.known ? t("driven", { n: num(mi.firm) }) : t("unknown"), usd(d.car), kids) : null,
-    fold("t-firm", "top", t("firmf"), "", usd(d.firm), [row(t("inbook"), usd(d.base)), d.booked ? null : row(t("car"), usd(-d.car), t("carf")), row(t("firm"), usd(d.firm), "", "sum")]),
+    d.stops.length || d.miles.known ? fold("t-car", "top", t("car"), mi.known ? t("driven", { n: num(mi.firm) }) : t("unknown"), usd(d.car), kids) : null,
+    fold("t-firm", "top", t("firmf"), "", usd(d.firm), [row(t("inbook"), usd(d.base)), d.car_due ? row(t("car"), usd(-d.car_due), t("carf")) : null, row(t("firm"), usd(d.firm), "", "sum")]),
     give()];
 }
 function give() {
