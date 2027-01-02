@@ -179,7 +179,7 @@
    "en": "Before we drill into concrete: what to ask your building",
    "ru": "Прежде чем мы начнём сверлить бетон: что узнать у здания",
    "uk": "Перш ніж ми почнемо свердлити бетон: що дізнатися в будинку",
-   "es": "Antes de que taladremos concreto: qué preguntar al edificio"
+   "es": "Antes de perforar el concreto: qué preguntar a la administración"
   },
   {
    "at": "end",
@@ -197,7 +197,7 @@
    "kind": "price",
    "to": "/answers/tv-mounting-cost-sunny-isles-aventura/",
    "en": "Wires, a soundbar, a second TV: what each adds to the bill",
-   "ru": "Провода, саундбар, второй телевизор: сколько добавит каждое",
+   "ru": "Провода, саундбар, второй телевизор: сколько стоит каждая добавка",
    "uk": "Дроти, саундбар, другий телевізор: скільки додасть кожне",
    "es": "Cables, barra de sonido, un segundo TV: cuánto suma cada cosa"
   },
@@ -351,7 +351,7 @@
    "en": "A TV hangs on the same kind of anchors: what it costs on concrete",
    "ru": "На таких же анкерах висит и телевизор: сколько это стоит на бетоне",
    "uk": "На таких самих анкерах висить і телевізор: скільки це коштує на бетоні",
-   "es": "Un TV cuelga de anclajes iguales: cuánto cuesta montarlo en concreto"
+   "es": "Un TV también va con anclajes para concreto: cuánto cuesta montarlo"
   },
   {
    "at": "s4",
@@ -360,7 +360,7 @@
    "en": "While we are drilling: a curtain rod with curtains, first window $[W5]",
    "ru": "Пока мы сверлим: повесим карниз со шторами, первое окно $[W5]",
    "uk": "Поки ми свердлимо: повісимо карниз зі шторами, перше вікно $[W5]",
-   "es": "Ya que taladramos: una barra con sus cortinas, primera ventana $[W5]"
+   "es": "En la misma visita: instalar una barra con sus cortinas, $[W5] la primera ventana"
   },
   {
    "at": "end",
@@ -497,7 +497,7 @@
    "es": "Un brazo articulado en concreto: qué lo sostiene"
   },
   {
-   "at": "h3",
+   "at": "h4",
    "kind": "same",
    "to": "/tv/tv-brands-samsung-lg-sony-mounting/",
    "en": "OLED, The Frame, 85 inches: what we handle differently",
@@ -590,7 +590,7 @@
    "en": "Service elevator, work hours, front desk list: what to ask the building",
    "ru": "Грузовой лифт, часы работ, список на ресепшене: что спросить у здания",
    "uk": "Вантажний ліфт, години робіт, список на рецепції: що запитати в будинку",
-   "es": "Ascensor de servicio, horarios, lista en recepción: qué preguntar al edificio"
+   "es": "Ascensor de servicio, horarios, lista en recepción: qué preguntar a la administración"
   },
   {
    "at": "h3",
@@ -666,7 +666,7 @@
    "en": "The visit is $[MIN] anyway: what else fits in it",
    "ru": "Выезд всё равно $[MIN]: что ещё в него уместить",
    "uk": "Виїзд усе одно $[MIN]: що ще в нього вмістити",
-   "es": "La visita cuesta $[MIN] igual: qué más cabe"
+   "es": "La visita mínima es de $[MIN]: qué más se puede incluir"
   },
   {
    "at": "end",
@@ -823,7 +823,7 @@
    "es": "Un solo gancho sale en $[MIN]. Cómo se calcula la visita mínima"
   },
   {
-   "at": "s4",
+   "at": "s5",
    "kind": "also",
    "to": "/answers/recaulk-shower-tub-cost/",
    "en": "Black caulk around the tub? We replace it with fresh silicone for $[R4]",

@@ -57,7 +57,7 @@
    "desc": "Free picture hanging calculator. Enter the size of your frames and the wall or sofa: get the height of the nails from the floor and the spot of each one, with a drawing to scale.",
    "eyebrow": "Free tool",
    "h1": "Picture hanging calculator",
-   "lead": "Tell it your frames and your wall. It tells you how high the nails go and where each one sits, so the row lands level and centered on the first try.",
+   "lead": "Enter the size of your frames and the width of your wall. The calculator tells you how high the nails go and where each one sits, so the row lands level and centered on the first try.",
    "over_h": "Where do the frames go?",
    "over": {
     "wall": "On a bare wall",
@@ -85,7 +85,7 @@
     "draw": "Drawing of the wall with the frames and the nails",
     "scale": "Drawn to scale on an 8-foot wall. The red dots are the nails."
    },
-   "how_h": "How it counts",
+   "how_h": "How the calculator works",
    "how": [
     [
      "The height.",
@@ -105,7 +105,7 @@
    "drill_p": "What we do on every wall job, and what you can do yourself.",
    "drill": [
     "Check what is inside the wall where you drill: wiring and pipes often run straight up and down from outlets and switches.",
-    "A concrete or block wall takes a hammer drill and concrete anchors. A nail will not go in.",
+    "A concrete or block wall takes a hammer drill and concrete anchors. An ordinary nail will not go in.",
     "A heavy mirror or large art never hangs on a nail or an adhesive hook: it gets anchors rated for its weight, or a cleat.",
     "Mark every spot, hold a level across the marks and look from across the room. Then drill."
    ],
@@ -135,7 +135,7 @@
    "desc": "Бесплатный калькулятор развески картин. Введите размер рам и ширину стены или дивана: получите высоту гвоздей от пола и место каждого, с чертежом в масштабе.",
    "eyebrow": "Бесплатный инструмент",
    "h1": "Калькулятор развески картин",
-   "lead": "Назовите размер рам и стены. Калькулятор скажет, на какой высоте забивать гвозди и где место каждого, чтобы ряд с первого раза встал ровно и по центру.",
+   "lead": "Введите размеры рам и ширину стены. Калькулятор скажет, на какой высоте забивать гвозди и где место каждого, чтобы ряд с первого раза встал ровно и по центру.",
    "over_h": "Где будут висеть рамы?",
    "over": {
     "wall": "На пустой стене",
@@ -167,7 +167,7 @@
    "how": [
     [
      "Высота.",
-     "На пустой стене середина рамы встаёт в 57 дюймах (145 см) от пола. Над мебелью низ рамы встаёт на 8 дюймов (20 см) выше неё."
+     "На пустой стене середина рамы будет в 57 дюймах (145 см) от пола. Над мебелью низ рамы встаёт на 8 дюймов (20 см) выше неё."
     ],
     [
      "Гвоздь ниже верха рамы.",
@@ -183,7 +183,7 @@
    "drill_p": "Что мы делаем на каждой стене и что вы можете сделать сами.",
    "drill": [
     "Проверьте, что внутри стены в месте отверстия: проводка и трубы часто идут строго вверх и вниз от розеток и выключателей.",
-    "Бетонной или блочной стене нужны перфоратор и анкеры по бетону. Гвоздь в неё не войдёт.",
+    "Бетонной или блочной стене нужны перфоратор и анкеры по бетону. Обычный гвоздь в неё не войдёт.",
     "Тяжёлое зеркало или большую картину не вешают на гвоздь или клейкий крючок: им нужны анкеры под их вес или планка.",
     "Отметьте все точки, приложите к ним уровень и посмотрите с другого конца комнаты. Потом сверлите."
    ],
@@ -213,7 +213,7 @@
    "desc": "Безкоштовний калькулятор розвішування картин. Введіть розмір рам і ширину стіни чи дивана: отримаєте висоту цвяхів від підлоги й місце кожного, з кресленням у масштабі.",
    "eyebrow": "Безкоштовний інструмент",
    "h1": "Калькулятор розвішування картин",
-   "lead": "Назвіть розмір рам і стіни. Калькулятор скаже, на якій висоті забивати цвяхи й де місце кожного, щоб ряд з першого разу став рівно й по центру.",
+   "lead": "Введіть розміри рам і ширину стіни. Калькулятор скаже, на якій висоті забивати цвяхи й де місце кожного, щоб ряд з першого разу став рівно й по центру.",
    "over_h": "Де висітимуть рами?",
    "over": {
     "wall": "На порожній стіні",
@@ -261,7 +261,7 @@
    "drill_p": "Що ми робимо на кожній стіні і що ви можете зробити самі.",
    "drill": [
     "Перевірте, що всередині стіни в місці отвору: проводка й труби часто йдуть прямо вгору і вниз від розеток та вимикачів.",
-    "Бетонній чи блоковій стіні потрібні перфоратор та анкери для бетону. Цвях у неї не ввійде.",
+    "Бетонній чи блоковій стіні потрібні перфоратор та анкери для бетону. Звичайний цвях у неї не ввійде.",
     "Важке дзеркало чи велику картину не вішають на цвях або клейкий гачок: їм потрібні анкери під їхню вагу або планка.",
     "Позначте всі точки, прикладіть до них рівень і подивіться з іншого кінця кімнати. Потім свердліть."
    ],
@@ -291,7 +291,7 @@
    "desc": "Calculadora gratis para colgar cuadros. Ponga el tamaño de los marcos y de la pared o el sofá: obtenga la altura de los clavos desde el piso y el lugar de cada uno, con un dibujo a escala.",
    "eyebrow": "Herramienta gratis",
    "h1": "Calculadora para colgar cuadros",
-   "lead": "Dígale sus marcos y su pared. Le dice a qué altura van los clavos y dónde va cada uno, para que la fila quede nivelada y centrada al primer intento.",
+   "lead": "Introduzca las medidas de los marcos y de la pared. La calculadora le dice a qué altura van los clavos y dónde va cada uno, para que la fila quede nivelada y centrada al primer intento.",
    "over_h": "¿Dónde van los marcos?",
    "over": {
     "wall": "En una pared libre",
@@ -339,7 +339,7 @@
    "drill_p": "Lo que hacemos en cada pared, y lo que usted puede hacer por su cuenta.",
    "drill": [
     "Revise qué hay dentro de la pared donde va a perforar: los cables y los tubos suelen subir y bajar en línea recta desde enchufes e interruptores.",
-    "Una pared de concreto o de bloque pide rotomartillo y anclajes para concreto. Un clavo no entra.",
+    "Para una pared de concreto o de bloque hacen falta un rotomartillo y anclajes para concreto. Un clavo común no entra.",
     "Un espejo pesado o un cuadro grande nunca va en un clavo ni en un gancho adhesivo: lleva anclajes para su peso o un listón.",
     "Marque todos los puntos, ponga un nivel sobre las marcas y mire desde el otro lado del cuarto. Luego perfore."
    ],
