@@ -36,7 +36,7 @@ def page(lang):
 
 off = built({})
 assert "av.js" not in off and not [p for p, t in off.items() if "data-av=" in t or "VideoObject" in t], "video on a site without videos"
-assert "YouTube" not in off["privacy/index.html"]
+assert "loaded from YouTube" not in off["privacy/index.html"]  # the footer links to our channel on every page
 
 with tempfile.TemporaryDirectory() as posters:
     AV.POSTERS = posters

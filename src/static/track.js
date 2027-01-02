@@ -22,7 +22,7 @@
     if (tag) return { kind: 'tag', name: tag };
     if (/(^|\.)(google|bing|duckduckgo|yahoo|ecosia|yandex|baidu)\.[a-z.]+$|^search\.brave\.com$/.test(host)
       && !/^(mail|docs|accounts|drive)\./.test(host)) return { kind: 'search', name: host };
-    if (/(^|\.)(facebook|instagram|threads|tiktok|youtube|nextdoor|reddit|pinterest|linkedin|x)\.(com|net)$|^t\.(co|me)$/.test(host)) return { kind: 'social', name: host };
+    if (/(^|\.)(facebook|instagram|threads|tiktok|youtube|nextdoor|reddit|pinterest|linkedin|substack|x)\.(com|net)$|^t\.(co|me)$/.test(host)) return { kind: 'social', name: host };
     if (qs.get('fbclid')) return { kind: 'social', name: 'facebook' };
     return host ? { kind: 'link', name: host.slice(0, 60) } : { kind: 'direct', name: '' };
   }

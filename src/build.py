@@ -44,6 +44,10 @@ SITE = {
     "yelp_url": "",
     "facebook_url": "https://www.facebook.com/profile.php?id=61597432566043",
     "nextdoor_url": "https://nextdoor.com/page/double-duty-crew-oakland-park-fl/",
+    "instagram_url": "https://www.instagram.com/doubledutycrew/",
+    "threads_url": "https://www.threads.com/@doubledutycrew",
+    "youtube_url": "https://www.youtube.com/@doubledutycrew",
+    "substack_url": "https://doubledutycrew.substack.com",
     # Messengers, analytics and search verification: empty = not shown / not loaded.
     "whatsapp_e164": "",       # digits only with country code, e.g. "17542310767"
     "telegram_username": "",   # without @
@@ -623,6 +627,12 @@ def profiles():
     return [(n, u) for n, u in p if u]
 
 
+def socials():
+    """Where we post. Kept apart from profiles(): those stand under the reviews, and nobody can leave a review here."""
+    p = [("Instagram", SITE["instagram_url"]), ("YouTube", SITE["youtube_url"]), ("Threads", SITE["threads_url"]), ("Substack", SITE["substack_url"])]
+    return [(n, u) for n, u in p if u]
+
+
 def sms_href(body=""):
     return f"sms:{SITE['phone_e164']}" + (f"?&body={body}" if body else "")
 
@@ -665,7 +675,7 @@ def business_ld():
         "image": SITE["domain"] + "/og.png",
         "logo": SITE["domain"] + "/apple-touch-icon.png",
         "paymentAccepted": "Credit card, Zelle, Cash",
-        "sameAs": [u for _, u in profiles()],
+        "sameAs": [u for _, u in profiles() + socials()],
         "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Handyman services", "itemListElement": offers},
     }
 
@@ -821,7 +831,7 @@ def evening(t):
     pic = lambda m, cls: (f'<picture><source media="(max-width:699px)" srcset="/rooms/eve/{m}-r1-s.webp"><img{cls} src="/rooms/eve/{m}-r1.webp" width="2400" height="744" alt="" loading="lazy" decoding="async"></picture>')
     two = lambda s: "".join(f"<span>{escape(x)}</span> " for x in re.split(r"(?<=\.) ", s))  # one sentence, one line
     svcs = "".join(f'<a href="{svc_url(lang, s["slug"])}" data-ev="service_page">{escape(s[lang]["name"])}</a>' for s in SERVICES)
-    say = "".join(f'<a href="{u}" rel="noopener"' + (f' data-ev="{e}"' if e else "") + f">{n}</a>" for n, u, e in messengers() + [(n, u, "") for n, u in profiles()])
+    say = "".join(f'<a href="{u}" rel="noopener"' + (f' data-ev="{e}"' if e else "") + f">{n}</a>" for n, u, e in messengers() + [(n, u, "") for n, u in profiles() + socials()])
     return f"""<footer class="eve"><link rel="stylesheet" href="/foot.css?v={FOOT_V}">
   <div class="eve-room">{pic("on", "")}{pic("off", ' class="eve-off"')}
     <label class="eve-sw"><input type="checkbox" aria-label="{escape(lamp)}: {escape(off.lower())}" data-ev="lamp" autocomplete="off"><span class="eve-a" aria-hidden="true">{bulb}{escape(off)}</span><span class="eve-b" aria-hidden="true">{bulb}{escape(on)}</span></label></div>
@@ -2893,7 +2903,7 @@ def llms_txt():
     lines += ["", "## Guides from our own jobs", ""] + [f"- [{g['en']['link']}]({SITE['domain']}{GD.url(sys.modules[__name__], 'en', g)}): {g['en']['lead']}" for g in GD.GUIDES]
     lines += ["", "## Newsletter", "", f"- [{NL.W['en']['title']}]({SITE['domain']}/newsletter/): {NL.W['en']['desc']}"] if SITE["newsletter"] else []
     lines += ["", "## Reviews (verbatim, from our public profiles)", ""] + [f'- "{txt}" — {who}, {src}' for txt, who, src in REVIEWS]
-    lines += ["", "## Profiles", ""] + [f"- {n}: {u}" for n, u in profiles()]
+    lines += ["", "## Profiles", ""] + [f"- {n}: {u}" for n, u in profiles() + socials()]
     lines += ["", "## Other languages", "", f"- [Русская версия]({SITE['domain']}/ru/)", f"- [Українська версія]({SITE['domain']}/uk/)", f"- [Versión en español]({SITE['domain']}/es/)"]
     return "\n".join(lines) + "\n"
 
