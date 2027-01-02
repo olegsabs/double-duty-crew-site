@@ -2667,8 +2667,12 @@ def city_service_page(lang, area, svc_slug):
     path, paths = cs_url(lang, area["slug"], svc_slug), {l: cs_url(l, area["slug"], svc_slug) for l in LANGS}
     lead = ct["lead"].format(c=city, d=d)
     q2 = G.CS_Q2_HOUSES[lang] if svc_slug == "tv-mounting" and area["slug"] in G.HOUSE_TOWNS else ct["q2"]
-    faq = [(ct["q1"].format(c=city), ct["a1"]), (q2.format(c=city), ct["a2"])]
-    do = "".join(f"<li>{escape(x)}</li>" for x in s[lang]["do"])
+    a2, do_list = ct["a2"], list(s[lang]["do"])
+    if svc_slug == "furniture-assembly" and area["slug"] in G.HOUSE_TOWNS:
+        was, now, a2 = G.CS_HOUSES_FURNITURE[lang]
+        do_list[do_list.index(was)] = now  # a missing line stops the build
+    faq = [(ct["q1"].format(c=city), ct["a1"]), (q2.format(c=city), a2)]
+    do = "".join(f"<li>{escape(x)}</li>" for x in do_list)
     pts = "".join(f"<li>{escape(x)}</li>" for x in area[lang]["pts"])
     answers = link_list([(a[lang]["q"], answer_url(lang, a["slug"])) for a in G.ANSWERS if svc_slug in a["services"]])
     svc_ld = {"@context": "https://schema.org", "@type": "Service", "name": ct["h1"].format(c=city), "description": lead,
