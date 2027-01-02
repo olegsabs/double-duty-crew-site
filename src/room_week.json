@@ -1,0 +1,353 @@
+{
+ "on": false,
+ "live": "/room-of-the-week/",
+ "preview": "/demo/room-7c41e9d2/",
+ "en": {
+  "title": "The room of the week",
+  "desc": "An empty living room, $500 and a menu of real jobs with real prices. Tap a job and the room changes.",
+  "closed": "Private preview. This page is not published, and nothing you type here is sent.",
+  "h1": "Just moved in. You have $500. What comes first?",
+  "done_h1": "Your living room",
+  "alt": "A living room in 3D that changes with every job you choose",
+  "left": "left",
+  "go": "Done",
+  "jobs": {
+   "tv": "Hang the TV",
+   "cord": "Hide the cords",
+   "bar": "Mount the soundbar",
+   "dresser": "Build the dresser",
+   "anchor": "Anchor the dresser",
+   "curtain": "Hang the curtains",
+   "shelf": "Put up two shelves",
+   "art": "Hang the picture"
+  },
+  "need": {
+   "tv": "Hang the TV first",
+   "dresser": "Build the dresser first"
+  },
+  "from_": "from {p}",
+  "short": "{p} short",
+  "on": "done",
+  "tip": {
+   "start": "Tap anything in the room. There is not enough money for everything.",
+   "dresser": "The dresser is not fixed to the wall. It can tip over on a child.",
+   "tv": "The TV is up. So are its cords.",
+   "left": "Tap a finished job to get its money back."
+  },
+  "style": {
+   "cinema": [
+    "Movie night",
+    "The screen, the sound and not a cord in sight."
+   ],
+   "safe": [
+    "Safety first",
+    "Nothing in this room can tip over."
+   ],
+   "cozy": [
+    "Cozy first",
+    "It feels like home before the TV is even up."
+   ],
+   "save": [
+    "The saver",
+    "Most of the money is still yours."
+   ],
+   "none": [
+    "The boxes can wait",
+    "You kept all $500."
+   ],
+   "mix": [
+    "A bit of everything",
+    "The room is already livable."
+   ]
+  },
+  "spent": "{s} of $500",
+  "loose": "The dresser is still not fixed to the wall.",
+  "hold": "Hold to see it before",
+  "again": "Start over",
+  "friend": "What would a friend do with $500?",
+  "friend_msg": "This is my living room for $500. What would you do?",
+  "copied": "Link copied",
+  "as_friend": "Open it as your friend will",
+  "came": "A friend has done this room. Your turn: same room, same $500.",
+  "you": "You",
+  "pal": "Your friend",
+  "order": "I want this at home",
+  "zip": "ZIP code of the home",
+  "zip_go": "Continue",
+  "zip_bad": "Five digits, please.",
+  "zip_no": "We only work in South Florida for now. The next room is still yours on Saturday.",
+  "o_h": "Your request is ready",
+  "o_total": "Total",
+  "o_min": "Our visit minimum is {p}, so this set comes to {p}.",
+  "o_fine": "TV up to 55 inches on your bracket, wood studs. You buy the cord cover. The dresser price is firm after a photo of the box label.",
+  "o_go": "Open the request",
+  "o_demo": "On the open page this button fills in our request form. In the preview nothing is sent.",
+  "o_text": "From the room of the week",
+  "mail_h": "A new room on Saturday",
+  "mail_p": "One room a week, by email.",
+  "bad": "Please check the email address.",
+  "demo": "In the preview nothing was saved or sent.",
+  "made": "This is our own 3D, not a photo of a job. The prices are from our menu."
+ },
+ "ru": {
+  "title": "Комната недели",
+  "desc": "Пустая гостиная, $500 и меню настоящих работ с настоящими ценами. Нажмите на работу, и комната изменится.",
+  "closed": "Закрытый показ. Страница ещё не опубликована, и то, что вы здесь введёте, никуда не уходит.",
+  "h1": "Новоселье. У вас $500. С чего начнёте?",
+  "done_h1": "Ваша гостиная",
+  "alt": "Гостиная в 3D, которая меняется после каждой выбранной работы",
+  "left": "осталось",
+  "go": "Готово",
+  "jobs": {
+   "tv": "Повесить телевизор",
+   "cord": "Спрятать провода",
+   "bar": "Повесить саундбар",
+   "dresser": "Собрать комод",
+   "anchor": "Прикрутить комод к стене",
+   "curtain": "Повесить шторы",
+   "shelf": "Повесить две полки",
+   "art": "Повесить картину"
+  },
+  "need": {
+   "tv": "Сначала телевизор",
+   "dresser": "Сначала комод"
+  },
+  "from_": "от {p}",
+  "short": "Не хватает {p}",
+  "on": "сделано",
+  "tip": {
+   "start": "Нажмите на любую вещь в комнате. На всё денег не хватит.",
+   "dresser": "Комод не прикручен к стене. Он может упасть на ребёнка.",
+   "tv": "Телевизор висит. Провода тоже.",
+   "left": "Нажмите на сделанное ещё раз, и деньги вернутся."
+  },
+  "style": {
+   "cinema": [
+    "Вечер кино",
+    "Экран, звук и ни одного провода."
+   ],
+   "safe": [
+    "Безопасность прежде всего",
+    "В этой комнате ничего не опрокинется."
+   ],
+   "cozy": [
+    "Сначала уют",
+    "Телевизор подождёт, а дома уже хорошо."
+   ],
+   "save": [
+    "Бережливый хозяин",
+    "Большая часть денег осталась у вас."
+   ],
+   "none": [
+    "Коробки подождут",
+    "Все $500 остались у вас."
+   ],
+   "mix": [
+    "Всего понемногу",
+    "В этой комнате уже можно жить."
+   ]
+  },
+  "spent": "{s} из $500",
+  "loose": "Комод так и не прикручен к стене.",
+  "hold": "Держите, чтобы увидеть, как было",
+  "again": "Обставить заново",
+  "friend": "А что бы сделал друг на $500?",
+  "friend_msg": "Это моя гостиная на $500. А что бы сделали вы?",
+  "copied": "Ссылка скопирована",
+  "as_friend": "Открыть глазами друга",
+  "came": "Друг уже обставил эту комнату. Теперь вы: та же комната, те же $500.",
+  "you": "Вы",
+  "pal": "Друг",
+  "order": "Хочу так у себя",
+  "zip": "Индекс дома (ZIP)",
+  "zip_go": "Дальше",
+  "zip_bad": "Нужно пять цифр.",
+  "zip_no": "Пока мы работаем только в Южной Флориде. Но новая комната в субботу всё равно ваша.",
+  "o_h": "Заявка готова",
+  "o_total": "Итого",
+  "o_min": "Минимум за выезд {p}, поэтому этот набор стоит {p}.",
+  "o_fine": "Телевизор до 55 дюймов на ваш кронштейн, стена на деревянных стойках. Короб для проводов покупаете вы. Цена комода станет точной после фото этикетки на коробке.",
+  "o_go": "Открыть заявку",
+  "o_demo": "На открытой странице эта кнопка заполнит нашу форму заявки. В закрытом показе ничего не уходит.",
+  "o_text": "Из «Комнаты недели»",
+  "mail_h": "Новая комната в субботу",
+  "mail_p": "Одна комната в неделю, письмом.",
+  "bad": "Проверьте адрес почты.",
+  "demo": "В закрытом показе ничего не сохранилось и не ушло.",
+  "made": "Это наше 3D, а не фото с заказа. Цены из нашего меню."
+ },
+ "uk": {
+  "title": "Кімната тижня",
+  "desc": "Порожня вітальня, $500 і меню справжніх робіт зі справжніми цінами. Натисніть на роботу, і кімната зміниться.",
+  "closed": "Закритий показ. Сторінку ще не опубліковано, і те, що ви тут введете, нікуди не піде.",
+  "h1": "Новосілля. У вас $500. З чого почнете?",
+  "done_h1": "Ваша вітальня",
+  "alt": "Вітальня в 3D, яка змінюється після кожної обраної роботи",
+  "left": "залишилось",
+  "go": "Готово",
+  "jobs": {
+   "tv": "Повісити телевізор",
+   "cord": "Сховати дроти",
+   "bar": "Повісити саундбар",
+   "dresser": "Зібрати комод",
+   "anchor": "Прикрутити комод до стіни",
+   "curtain": "Повісити штори",
+   "shelf": "Повісити дві полиці",
+   "art": "Повісити картину"
+  },
+  "need": {
+   "tv": "Спершу телевізор",
+   "dresser": "Спершу комод"
+  },
+  "from_": "від {p}",
+  "short": "Бракує {p}",
+  "on": "зроблено",
+  "tip": {
+   "start": "Натисніть на будь-яку річ у кімнаті. На все грошей не вистачить.",
+   "dresser": "Комод не прикручений до стіни. Він може впасти на дитину.",
+   "tv": "Телевізор висить. Дроти теж.",
+   "left": "Натисніть на зроблене ще раз, і гроші повернуться."
+  },
+  "style": {
+   "cinema": [
+    "Вечір кіно",
+    "Екран, звук і жодного дроту."
+   ],
+   "safe": [
+    "Безпека понад усе",
+    "У цій кімнаті ніщо не перекинеться."
+   ],
+   "cozy": [
+    "Спершу затишок",
+    "Телевізор почекає, а вдома вже добре."
+   ],
+   "save": [
+    "Ощадливий господар",
+    "Більша частина грошей лишилася у вас."
+   ],
+   "none": [
+    "Коробки почекають",
+    "Усі $500 лишилися у вас."
+   ],
+   "mix": [
+    "Усього потроху",
+    "У цій кімнаті вже можна жити."
+   ]
+  },
+  "spent": "{s} із $500",
+  "loose": "Комод так і не прикручений до стіни.",
+  "hold": "Тримайте, щоб побачити, як було",
+  "again": "Облаштувати знову",
+  "friend": "А що зробив би друг на $500?",
+  "friend_msg": "Це моя вітальня на $500. А що зробили б ви?",
+  "copied": "Посилання скопійовано",
+  "as_friend": "Відкрити очима друга",
+  "came": "Друг уже облаштував цю кімнату. Тепер ви: та сама кімната, ті самі $500.",
+  "you": "Ви",
+  "pal": "Друг",
+  "order": "Хочу так у себе",
+  "zip": "Індекс дому (ZIP)",
+  "zip_go": "Далі",
+  "zip_bad": "Потрібно п'ять цифр.",
+  "zip_no": "Поки що ми працюємо лише в Південній Флориді. Але нова кімната в суботу все одно ваша.",
+  "o_h": "Заявка готова",
+  "o_total": "Разом",
+  "o_min": "Мінімум за виїзд {p}, тому цей набір коштує {p}.",
+  "o_fine": "Телевізор до 55 дюймів на ваш кронштейн, стіна на дерев'яних стійках. Короб для дротів купуєте ви. Ціна комода стане точною після фото етикетки на коробці.",
+  "o_go": "Відкрити заявку",
+  "o_demo": "На відкритій сторінці ця кнопка заповнить нашу форму заявки. У закритому показі нічого не надсилається.",
+  "o_text": "З «Кімнати тижня»",
+  "mail_h": "Нова кімната в суботу",
+  "mail_p": "Одна кімната на тиждень, листом.",
+  "bad": "Перевірте адресу пошти.",
+  "demo": "У закритому показі нічого не збереглося і не пішло.",
+  "made": "Це наше 3D, а не фото із замовлення. Ціни з нашого меню."
+ },
+ "es": {
+  "title": "La sala de la semana",
+  "desc": "Una sala vacía, $500 y un menú de trabajos reales con precios reales. Toque un trabajo y la sala cambia.",
+  "closed": "Vista previa. Aún no está publicada y nada de lo que escriba aquí se envía.",
+  "h1": "Recién mudados. Tiene $500. ¿Qué hace primero?",
+  "done_h1": "Su sala",
+  "alt": "Una sala en 3D que cambia con cada trabajo que usted elige",
+  "left": "quedan",
+  "go": "Listo",
+  "jobs": {
+   "tv": "Colgar el TV",
+   "cord": "Ocultar los cables",
+   "bar": "Montar la barra de sonido",
+   "dresser": "Armar la cómoda",
+   "anchor": "Fijar la cómoda a la pared",
+   "curtain": "Colgar las cortinas",
+   "shelf": "Poner dos repisas",
+   "art": "Colgar el cuadro"
+  },
+  "need": {
+   "tv": "Primero el TV",
+   "dresser": "Primero la cómoda"
+  },
+  "from_": "desde {p}",
+  "short": "Faltan {p}",
+  "on": "hecho",
+  "tip": {
+   "start": "Toque cualquier cosa de la sala. El dinero no alcanza para todo.",
+   "dresser": "La cómoda no está fijada a la pared. Puede caerle encima a un niño.",
+   "tv": "El TV ya cuelga. Los cables también.",
+   "left": "Toque de nuevo un trabajo hecho y recupera el dinero."
+  },
+  "style": {
+   "cinema": [
+    "Noche de cine",
+    "Pantalla, sonido y ni un cable a la vista."
+   ],
+   "safe": [
+    "La seguridad primero",
+    "En esta sala nada se vuelca."
+   ],
+   "cozy": [
+    "Primero lo acogedor",
+    "El TV puede esperar; ya se siente como casa."
+   ],
+   "save": [
+    "Buen ahorro",
+    "Casi todo el dinero sigue siendo suyo."
+   ],
+   "none": [
+    "Las cajas pueden esperar",
+    "Se quedó con los $500."
+   ],
+   "mix": [
+    "Un poco de todo",
+    "En esta sala ya se puede vivir."
+   ]
+  },
+  "spent": "{s} de $500",
+  "loose": "La cómoda sigue sin fijar a la pared.",
+  "hold": "Mantenga pulsado para ver el antes",
+  "again": "Empezar de nuevo",
+  "friend": "¿Qué haría un amigo con $500?",
+  "friend_msg": "Esta es mi sala con $500. ¿Qué haría usted?",
+  "copied": "Enlace copiado",
+  "as_friend": "Abrir como lo verá su amigo",
+  "came": "Un amigo ya arregló esta sala. Le toca: la misma sala, los mismos $500.",
+  "you": "Usted",
+  "pal": "Su amigo",
+  "order": "Quiero esto en mi casa",
+  "zip": "Código postal de la casa (ZIP)",
+  "zip_go": "Seguir",
+  "zip_bad": "Deben ser cinco dígitos.",
+  "zip_no": "Por ahora solo trabajamos en el sur de Florida. La próxima sala le espera igual el sábado.",
+  "o_h": "Su solicitud está lista",
+  "o_total": "Total",
+  "o_min": "El mínimo por visita es {p}, así que este conjunto cuesta {p}.",
+  "o_fine": "TV de hasta 55 pulgadas en su soporte, pared con montantes de madera. Usted compra la canaleta. El precio de la cómoda es final tras una foto de la etiqueta de la caja.",
+  "o_go": "Abrir la solicitud",
+  "o_demo": "En la página abierta este botón llena nuestro formulario. En la vista previa no se envía nada.",
+  "o_text": "De la sala de la semana",
+  "mail_h": "Una sala nueva el sábado",
+  "mail_p": "Una sala por semana, por correo.",
+  "bad": "Revise el correo.",
+  "demo": "En la vista previa no se guardó ni se envió nada.",
+  "made": "Es nuestro propio 3D, no una foto de un trabajo. Los precios son de nuestro menú."
+ }
+}

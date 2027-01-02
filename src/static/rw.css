@@ -1,0 +1,83 @@
+/* The room of the week. Tokens come from styles.css, the email form from news.css. */
+.rw-closed{padding:10px 20px;background:var(--coral-fill);color:#fff;text-align:center;font-size:14px;font-weight:600}
+.rw [hidden]{display:none!important}
+.rw-wrap{padding-block:clamp(14px,2.4vw,36px) clamp(44px,5vw,80px)}
+.rw h1{font-size:clamp(25px,3.2vw,46px);line-height:1.08;text-wrap:balance}
+.rw h1:focus,.rw h2:focus{outline:0}
+.rw-came{margin-bottom:12px;font-weight:600;color:var(--teal)}
+.rw-two{display:grid;gap:14px clamp(24px,3.4vw,52px);margin-top:clamp(12px,1.8vw,26px)}
+.rw-stage{position:sticky;top:0;z-index:3;margin-inline:calc(-1*var(--edge));background:var(--sand)}
+.rw-stage{align-self:start}
+.rw-room{position:relative;aspect-ratio:6/5;overflow:hidden;background:#8d9c90;user-select:none;-webkit-user-select:none}
+.rw-room img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.rw-room [data-l]{opacity:0;transition:opacity .28s var(--ease)}
+.rw-room [data-l].on{opacity:1}
+.rw-room .in{animation:rw-in .35s var(--ease)}
+.rw-room .rock{animation:rw-rock .35s var(--ease) 2;transform-origin:22% 78%}
+@keyframes rw-in{from{transform:translateY(-3%)}}
+@keyframes rw-rock{30%{transform:rotate(.9deg)}70%{transform:rotate(-.6deg)}}
+/* the price tag pinned to the object: white tag, coral price, thin stem, dot */
+.rw-tags{position:absolute;inset:0 0 auto;aspect-ratio:6/5;pointer-events:none}
+.rw-tag{position:absolute;display:grid;place-items:center;width:max-content;min-width:48px;height:60px;margin:-54px 0 0;translate:-50%;padding:0 0 16px;border:0;background:none;pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rw-tag i{white-space:nowrap;position:relative;padding:5px 8px;border-radius:7px;background:var(--paper);color:var(--text-coral);font:600 14px/1.15 var(--body);font-variant-numeric:tabular-nums;box-shadow:0 2px 8px #14201f40;transition:transform .22s var(--ease)}
+.rw-tag i::before{content:"";position:absolute;left:50%;top:100%;width:1.5px;height:13px;margin-left:-.75px;background:var(--paper)}
+.rw-tag i::after{content:"";position:absolute;left:50%;top:calc(100% + 11px);width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:var(--paper);box-shadow:0 0 0 1px #14201f40}
+.rw-tag:hover i{transform:translateY(-2px)}
+.rw-tag.poor i{opacity:.55;color:var(--muted)}
+.rw-tag.warn i{background:var(--coral-fill);color:#fff}
+.rw-bar{display:flex;align-items:center;gap:14px;padding:10px var(--edge) 0}
+.rw-bar p{white-space:nowrap;font-size:14px;color:var(--muted)}
+.rw-bar strong{display:inline-block;font:500 27px/1 var(--headline);letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums}
+.rw-bar .btn{min-height:44px;padding:8px 20px}
+.rw-bar .btn[disabled]{opacity:.4}
+.rw-meter{flex:1;height:8px;border-radius:8px;background:var(--line);overflow:hidden}
+.rw-meter i{display:block;height:100%;border-radius:8px;background:var(--teal);transform-origin:0 50%;transition:transform .35s var(--ease)}
+.rw-tip{min-height:45px;padding:6px var(--edge) 8px;font-size:14px;line-height:1.35;color:var(--muted);border-bottom:1px solid var(--line)}
+.rw-tip.warn,.rw-loose{color:var(--text-coral);font-weight:600}
+.rw-menu{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:start}
+.rw-job{display:grid;align-content:start;gap:2px;min-height:84px;padding:12px 14px;border:1px solid var(--rule);border-radius:12px;background:var(--paper);color:var(--ink);text-align:left;cursor:pointer;transition:border-color .22s var(--ease),box-shadow .22s var(--ease)}
+.rw-job b{font-size:16px;font-weight:600;line-height:1.2}
+.rw-job em{font-size:13px;font-style:normal;line-height:1.3;color:var(--muted)}
+.rw-job em:empty{display:none}
+.rw-job span{margin-top:auto;padding-top:4px;align-self:end;font-size:17px;font-weight:600;color:var(--text-coral);font-variant-numeric:tabular-nums}
+.rw-job[aria-pressed=true]{border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal)}
+.rw-job[aria-pressed=true] em{color:var(--teal);font-weight:600}
+.rw-job[aria-disabled=true]{border-style:dashed;background:none;cursor:default}
+.rw-job[aria-disabled=true] :is(b,span){color:var(--muted)}
+.rw-end h2{font-size:clamp(30px,3vw,44px)}
+.rw-sum{margin-top:8px;font-weight:600}
+.rw-end ul{margin-top:14px;border-top:1px solid var(--line)}
+.rw-end li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--line);font-size:16px}
+.rw-loose{margin-top:12px}
+.rw-acts{display:grid;gap:10px;margin-top:20px}
+.rw-link:not(:empty){margin-top:10px;font-size:15px}
+.rw-link a,.rw-again{font-weight:600;text-underline-offset:4px}
+.rw-again{min-height:44px;margin-top:10px;padding:0;border:0;background:none;color:var(--ink);text-decoration:underline;cursor:pointer}
+.rw-hold{width:100%;margin-top:0;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.rw-order{margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
+.rw-order h3{font-size:24px}
+.rw-order h3:focus{outline:0}
+.rw-order p{margin-top:10px;font-size:15px;color:var(--muted)}
+.rw-order .btn{margin-top:14px}
+.rw-order .nl .btn{margin-top:0}
+.rw-over .rw-stage{position:static}
+.rw-over .rw-tip,.rw-over .rw-meter,.rw-over .rw-bar p{display:none}
+.rw-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:28px}
+.rw-pair h3{margin-top:10px;font-size:clamp(19px,2vw,26px)}
+.rw-pair p{font-size:14px;color:var(--muted)}
+.rw-pair .rw-room{border-radius:6px}
+.rw-mail{display:grid;gap:18px clamp(28px,4vw,60px);margin-top:clamp(36px,4vw,60px);padding-top:clamp(24px,3vw,40px);border-top:1px solid var(--rule)}
+.rw-mail h2{font-size:clamp(27px,2.6vw,38px)}
+.rw-mail p{color:var(--muted)}
+.rw-made{margin-top:28px;font-size:14px;color:var(--muted)}
+@media(min-width:900px){
+  .rw-two{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+  .rw-stage{top:16px;margin-inline:0;max-width:calc(max(440px,100svh - 350px)*1.2)}
+  .rw-stage .rw-room{border-radius:6px}
+  .rw-bar,.rw-tip{padding-inline:0}
+  .rw-tip{font-size:16px;border:0}
+  .rw-tag i{white-space:nowrap;font-size:16px}
+  .rw-mail{grid-template-columns:1fr 1.4fr}
+}
+@media(max-width:899px) and (orientation:landscape){.rw-stage{position:static}}
+@media(prefers-reduced-motion:reduce){.rw *{animation:none!important;transition:none!important}}

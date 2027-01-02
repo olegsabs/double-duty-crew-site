@@ -114,6 +114,16 @@ The game is `src/static/pz.js`, the pictures are in `src/static/puzzles/`, how t
 
 Answers come only from pages of this site and from our own timings; a new puzzle that needs another fact gets the page with that fact first.
 
+## Room of the week (`src/room_week.py`, `src/room_week.json`)
+
+One 3D room after a move, $500 of play money and the crew's own menu: every tap changes the room, the money does not cover everything, some jobs wait for others.
+At the end: before and after, the sum, a link for a friend (their picks travel after `#`, both rooms stand side by side), the same set as a ready request for a South Florida ZIP, one email field.
+The game is `src/static/rw.js`, the layers are in `src/static/room-week/`, how they are rendered: `src/room_week_3d/README.md`. Prices are menu codes in `JOBS`.
+
+`"on": false` keeps it at the unlisted `/demo/...` address: noindex, no analytics, nothing can be sent; the build stops if it could.
+To open it: the owner has played it and said yes, then `"on": true`; the page moves to `/room-of-the-week/` and gets the live form and the real request.
+"What players picked" is not built: it needs its own counter in the Worker and may show a number only after a hundred real games.
+
 ## Links between pages (`src/links.py`, `src/links.json`)
 
 Rules for the words and the places: `principles/LINKS.md`. A new answer, guide or review goes out only with its own links and with two pages that lead to it; otherwise the build stops and prints the places

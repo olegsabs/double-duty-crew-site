@@ -3032,6 +3032,13 @@ def main(out):
     for f in puzzles.FILES:
         shutil.copy(os.path.join(here, "static", f), os.path.join(out, f))
     shutil.copytree(puzzles.DIR, os.path.join(out, "puzzles"), dirs_exist_ok=True)  # our own 3D, sources in src/puzzles_3d/
+    import room_week
+    for rel, page in room_week.pages(sys.modules[__name__]).items():
+        write(out, rel, page)  # unlisted until "on" in room_week.json
+        urls += [rel] if room_week.ON else []
+    for f in room_week.FILES:
+        shutil.copy(os.path.join(here, "static", f), os.path.join(out, f))
+    shutil.copytree(room_week.DIR, os.path.join(out, "room-week"), dirs_exist_ok=True)  # our own 3D, sources in src/room_week_3d/
     import memory_wall
     write(out, memory_wall.URL, memory_wall.page(sys.modules[__name__]))  # unlisted and closed until "on" in memory_wall.json
     import photo_wall
@@ -3126,6 +3133,7 @@ def main(out):
     groups += [{l: tv_url(l) for l in LANGS}] + [{l: tv_url(l, a["slug"]) for l in LANGS} for a in G.TV_ARTICLES]
     groups += [{l: NL.url(_me, l) for l in LANGS}] if SITE["newsletter"] else []
     groups += [{l: puzzles.url(_me, l, p) for l in LANGS} for p in ("", *puzzles.SLUG)] if puzzles.ON else []
+    groups += [{l: room_week.url(_me, l) for l in LANGS}] if room_week.ON else []
     sm = ""
     for g in groups:
         alts = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{SITE["domain"]}{g[l]}"/>' for l in LANGS)
